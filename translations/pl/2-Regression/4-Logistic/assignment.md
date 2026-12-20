@@ -1,16 +1,17 @@
-# Ponowne próby regresji
+# Ponowne podejście do regresji
 
 ## Instrukcje
 
-W lekcji używałeś wycinka danych o dyniach. Teraz wróć do oryginalnych danych i spróbuj wykorzystać je w całości, po ich oczyszczeniu i standaryzacji, aby zbudować model regresji logistycznej.
+W lekcji użyto podzbioru danych dotyczących dyni. Wróć teraz do oryginalnych danych i spróbuj wykorzystać je wszystkie — po oczyszczeniu i standaryzacji — do zbudowania modelu regresji logistycznej.
+## Rubryka oceniania
 
-## Kryteria oceny
-
-| Kryteria | Wzorowe                                                                | Wystarczające                                                | Wymaga poprawy                                              |
-| -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
-|          | Przedstawiono notebook z dobrze wyjaśnionym i dobrze działającym modelem | Przedstawiono notebook z modelem, który działa minimalnie    | Przedstawiono notebook z modelem o słabej wydajności lub brak modelu |
+| Kryteria | Wzorowo                                                               | Zadowalająco                                                     | Wymaga poprawy                                           |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+|          | Przedstawiono notatnik z dobrze objaśnionym i skutecznym modelem | Przedstawiono notatnik z modelem, który osiąga minimalną skuteczność | Przedstawiono notatnik z modelem osiągającym słabe wyniki lub bez modelu |
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za źródło autorytatywne. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,77 +1,77 @@
 # Regressão logística para prever categorias
 
-![Infográfico de regressão logística vs. regressão linear](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infográfico sobre regressão logística vs. regressão linear](../../../../translated_images/pt-PT/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
 > ### [Esta lição está disponível em R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Introdução
 
-Nesta última lição sobre Regressão, uma das técnicas básicas _clássicas_ de ML, vamos explorar a Regressão Logística. Esta técnica é usada para descobrir padrões e prever categorias binárias. Este doce é chocolate ou não? Esta doença é contagiosa ou não? Este cliente vai escolher este produto ou não?
+Nesta última lição sobre regressão, uma das técnicas básicas _clássicas_ de ML, vamos analisar a regressão logística. Esta técnica permite descobrir padrões para prever categorias binárias. Este doce é de chocolate ou não? Esta doença é contagiosa ou não? Este cliente vai escolher este produto ou não? 
 
-Nesta lição, você aprenderá:
+Nesta lição, vai aprender:
 
 - Uma nova biblioteca para visualização de dados
 - Técnicas de regressão logística
 
-✅ Aprofunde seu entendimento sobre como trabalhar com este tipo de regressão neste [módulo de aprendizado](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Aprofunde os seus conhecimentos sobre como trabalhar com este tipo de regressão neste [módulo de aprendizagem](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
-## Pré-requisito
+## Pré-requisitos
 
-Depois de trabalhar com os dados de abóbora, já estamos suficientemente familiarizados para perceber que há uma categoria binária com a qual podemos trabalhar: `Color`.
+Depois de trabalharmos com os dados das abóboras, já os conhecemos suficientemente bem para perceber que existe uma categoria binária com que podemos trabalhar: `Color`.
 
-Vamos construir um modelo de regressão logística para prever, com base em algumas variáveis, _qual é a cor provável de uma abóbora_ (laranja 🎃 ou branca 👻).
+Vamos criar um modelo de regressão logística para prever, com base em algumas variáveis, _qual será provavelmente a cor de uma determinada abóbora_ (laranja 🎃 ou branca 👻).
 
-> Por que estamos falando de classificação binária em uma lição sobre regressão? Apenas por conveniência linguística, já que a regressão logística é [na verdade um método de classificação](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), embora baseado em linearidade. Aprenda sobre outras formas de classificar dados no próximo grupo de lições.
+> Porque estamos a falar de classificação binária numa lição agrupada com outras sobre regressão? Apenas por conveniência linguística, pois a regressão logística é [na realidade um método de classificação](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), embora baseado numa abordagem linear. Na próxima secção de lições, ficará a conhecer outras formas de classificar dados.
 
-## Definir a questão
+## Definir a pergunta
 
-Para nossos propósitos, vamos expressar isso como um binário: 'Branca' ou 'Não Branca'. Há também uma categoria 'listrada' em nosso conjunto de dados, mas há poucos exemplos dela, então não a utilizaremos. Ela desaparece quando removemos os valores nulos do conjunto de dados, de qualquer forma.
+Para os nossos fins, vamos expressá-la como uma variável binária: «Branca» ou «Não branca». O nosso conjunto de dados também inclui uma categoria «às riscas», mas há poucas ocorrências, pelo que não a vamos utilizar. De qualquer forma, desaparece quando removemos os valores nulos do conjunto de dados.
 
-> 🎃 Curiosidade: às vezes chamamos as abóboras brancas de abóboras 'fantasma'. Elas não são muito fáceis de esculpir, então não são tão populares quanto as laranjas, mas têm um visual interessante! Assim, poderíamos reformular nossa questão como: 'Fantasma' ou 'Não Fantasma'. 👻
+> 🎃 Curiosidade: por vezes, chamamos às abóboras brancas abóboras «fantasma». Não são muito fáceis de esculpir, por isso não são tão populares como as laranjas, mas têm um aspeto interessante! Assim, também poderíamos reformular a pergunta como: «Fantasma» ou «Não fantasma». 👻
 
-## Sobre regressão logística
+## Sobre a regressão logística
 
-A regressão logística difere da regressão linear, que você aprendeu anteriormente, em alguns aspectos importantes.
+A regressão logística difere da regressão linear, que aprendeu anteriormente, em alguns aspetos importantes.
 
-[![ML para iniciantes - Entendendo a Regressão Logística para Classificação de Machine Learning](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML para iniciantes - Entendendo a Regressão Logística para Classificação de Machine Learning")
+[![ML para principiantes — Compreender a regressão logística para a classificação em aprendizagem automática](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Clique na imagem acima para um breve vídeo sobre regressão logística.
+> 🎥 Clique na imagem acima para ver uma breve apresentação em vídeo da regressão logística.
 
 ### Classificação binária
 
-A regressão logística não oferece os mesmos recursos que a regressão linear. A primeira oferece uma previsão sobre uma categoria binária ("branca ou não branca"), enquanto a segunda é capaz de prever valores contínuos, por exemplo, dado a origem de uma abóbora e o tempo de colheita, _quanto seu preço vai aumentar_.
+A regressão logística não oferece as mesmas funcionalidades que a regressão linear. A primeira permite fazer uma previsão sobre uma categoria binária, («branca ou não branca») enquanto a segunda permite prever valores contínuos. Por exemplo, com base na origem de uma abóbora e na época da colheita, _quanto irá aumentar o seu preço_.
 
-![Modelo de classificação de abóbora](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
-> Infográfico por [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Modelo de classificação de abóboras](../../../../translated_images/pt-PT/pumpkin-classifier.562771f104ad5436.webp)
+> Infográfico de [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Outras classificações
+### Outros tipos de classificação
 
-Existem outros tipos de regressão logística, incluindo multinomial e ordinal:
+Existem outros tipos de regressão logística, incluindo a multinomial e a ordinal:
 
-- **Multinomial**, que envolve mais de uma categoria - "Laranja, Branca e Listrada".
-- **Ordinal**, que envolve categorias ordenadas, útil se quisermos ordenar nossos resultados logicamente, como nossas abóboras que são ordenadas por um número finito de tamanhos (mini,pequeno,médio,grande,xl,xxl).
+- **Multinomial**, que envolve a existência de mais do que uma categoria — «Laranja, Branca e às riscas».
+- **Ordinal**, que envolve categorias ordenadas, útil se quiséssemos ordenar os resultados de forma lógica, como as abóboras, ordenadas por um número finito de tamanhos (mini, pequena, média, grande, extragrande, extra-extragrande).
 
-![Regressão multinomial vs ordinal](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Regressão multinomial vs. ordinal](../../../../translated_images/pt-PT/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### As variáveis NÃO precisam ser correlacionadas
+### As variáveis NÃO têm de estar correlacionadas
 
-Lembra como a regressão linear funcionava melhor com variáveis mais correlacionadas? A regressão logística é o oposto - as variáveis não precisam estar alinhadas. Isso funciona para este conjunto de dados, que tem correlações relativamente fracas.
+Lembra-se de como a regressão linear funcionava melhor com variáveis mais correlacionadas? Na regressão logística acontece o contrário: as variáveis não têm de estar alinhadas. Isso é vantajoso para estes dados, que apresentam correlações relativamente fracas.
 
-### Você precisa de muitos dados limpos
+### Precisa de muitos dados limpos
 
-A regressão logística fornecerá resultados mais precisos se você usar mais dados; nosso pequeno conjunto de dados não é ideal para esta tarefa, então tenha isso em mente.
+A regressão logística produz resultados mais precisos se utilizar mais dados; o nosso pequeno conjunto de dados não é ideal para esta tarefa, por isso, tenha isso em conta.
 
-[![ML para iniciantes - Análise e Preparação de Dados para Regressão Logística](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML para iniciantes - Análise e Preparação de Dados para Regressão Logística")
+[![ML para principiantes — Análise e preparação de dados para regressão logística](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Clique na imagem acima para um breve vídeo sobre preparação de dados para regressão linear.
+> 🎥 Clique na imagem acima para ver uma breve apresentação em vídeo sobre a preparação de dados para a regressão linear
 
-✅ Pense nos tipos de dados que se adaptariam bem à regressão logística.
+✅ Pense nos tipos de dados que seriam adequados para a regressão logística
 
-## Exercício - organizar os dados
+## Exercício — organizar os dados
 
-Primeiro, limpe os dados, removendo valores nulos e selecionando apenas algumas colunas:
+Primeiro, limpe um pouco os dados, removendo os valores nulos e selecionando apenas algumas colunas:
 
 1. Adicione o seguinte código:
 
@@ -80,22 +80,22 @@ Primeiro, limpe os dados, removendo valores nulos e selecionando apenas algumas 
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    Você sempre pode dar uma olhada no seu novo dataframe:
+    Pode sempre espreitar o seu novo dataframe:
 
     ```python
     pumpkins.info
     ```
 
-### Visualização - gráfico categórico
+### Visualização — gráfico categórico
 
-Agora que você carregou o [notebook inicial](../../../../2-Regression/4-Logistic/notebook.ipynb) com os dados de abóbora novamente e os limpou para preservar um conjunto de dados contendo algumas variáveis, incluindo `Color`, vamos visualizar o dataframe no notebook usando uma biblioteca diferente: [Seaborn](https://seaborn.pydata.org/index.html), que é construída sobre o Matplotlib que usamos anteriormente.
+Até agora, já carregou o [bloco de notas inicial](./notebook.ipynb) com os dados das abóboras mais uma vez e limpou-os de modo a conservar um conjunto de dados que contém algumas variáveis, incluindo `Color`. Vamos visualizar o dataframe no bloco de notas com uma biblioteca diferente: [Seaborn](https://seaborn.pydata.org/index.html), que se baseia no Matplotlib, utilizado anteriormente. 
 
-Seaborn oferece algumas maneiras interessantes de visualizar seus dados. Por exemplo, você pode comparar distribuições dos dados para cada `Variety` e `Color` em um gráfico categórico.
+O Seaborn oferece formas interessantes de visualizar os seus dados. Por exemplo, pode comparar as distribuições dos dados para cada `Variety` e `Color` num gráfico categórico.
 
-1. Crie tal gráfico usando a função `catplot`, com os dados de abóbora `pumpkins`, e especificando um mapeamento de cores para cada categoria de abóbora (laranja ou branca):
+1. Crie um gráfico deste tipo utilizando a `catplot` função, com os nossos dados das abóboras `pumpkins`, e especificando um mapeamento de cores para cada categoria de abóbora (laranja ou branca):
 
     ```python
     import seaborn as sns
@@ -111,19 +111,18 @@ Seaborn oferece algumas maneiras interessantes de visualizar seus dados. Por exe
     )
     ```
 
-    ![Uma grade de dados visualizados](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Grelha de dados visualizados](../../../../translated_images/pt-PT/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Observando os dados, você pode ver como os dados de `Color` se relacionam com `Variety`.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Dado este gráfico categórico, quais são algumas explorações interessantes que você pode imaginar?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
 ### Pré-processamento de dados: codificação de características e rótulos
+O nosso conjunto de dados das abóboras contém valores de texto em todas as colunas. Trabalhar com dados categóricos é intuitivo para as pessoas, mas não para as máquinas. Os algoritmos de aprendizagem automática funcionam bem com números. Por isso, a codificação é uma etapa muito importante na fase de pré-processamento dos dados, pois permite transformar dados categóricos em dados numéricos sem perder informação. Uma boa codificação contribui para a criação de um bom modelo.
 
-Nosso conjunto de dados de abóboras contém valores de string em todas as suas colunas. Trabalhar com dados categóricos é intuitivo para humanos, mas não para máquinas. Algoritmos de aprendizado de máquina funcionam bem com números. Por isso, a codificação é uma etapa muito importante na fase de pré-processamento de dados, pois permite transformar dados categóricos em dados numéricos, sem perder informações. Uma boa codificação leva à construção de um bom modelo.
+Para codificar características, existem dois tipos principais de codificadores:
 
-Para codificação de características, existem dois tipos principais de codificadores:
-
-1. Codificador ordinal: é adequado para variáveis ordinais, que são variáveis categóricas cujos dados seguem uma ordem lógica, como a coluna `Item Size` em nosso conjunto de dados. Ele cria um mapeamento em que cada categoria é representada por um número, que é a ordem da categoria na coluna.
+1. Codificador ordinal: é adequado para variáveis ordinais, que são variáveis categóricas cujos dados seguem uma ordem lógica, como a coluna `Item Size` do nosso conjunto de dados. Cria um mapeamento em que cada categoria é representada por um número, correspondente à posição da categoria na coluna.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -133,7 +132,7 @@ Para codificação de características, existem dois tipos principais de codific
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Codificador categórico: é adequado para variáveis nominais, que são variáveis categóricas cujos dados não seguem uma ordem lógica, como todas as características diferentes de `Item Size` em nosso conjunto de dados. É uma codificação one-hot, o que significa que cada categoria é representada por uma coluna binária: a variável codificada é igual a 1 se a abóbora pertence àquela `Variety` e 0 caso contrário.
+2. Codificador categórico: é adequado para variáveis nominais, que são variáveis categóricas cujos dados não seguem uma ordem lógica, como todas as características diferentes de `Item Size` no nosso conjunto de dados. Trata-se de uma codificação one-hot, o que significa que cada categoria é representada por uma coluna binária: a variável codificada é igual a 1 se a abóbora pertencer a essa variedade e a 0 caso contrário.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -141,8 +140,7 @@ Para codificação de características, existem dois tipos principais de codific
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-
-Então, `ColumnTransformer` é usado para combinar múltiplos codificadores em uma única etapa e aplicá-los às colunas apropriadas.
+Em seguida, `ColumnTransformer` é utilizado para combinar vários codificadores numa única etapa e aplicá-los às colunas adequadas.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -155,8 +153,7 @@ Então, `ColumnTransformer` é usado para combinar múltiplos codificadores em u
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-
-Por outro lado, para codificar o rótulo, usamos a classe `LabelEncoder` do scikit-learn, que é uma classe utilitária para ajudar a normalizar rótulos de forma que contenham apenas valores entre 0 e n_classes-1 (aqui, 0 e 1).
+Por outro lado, para codificar o rótulo, utilizamos a classe `LabelEncoder` do scikit-learn, uma classe utilitária que ajuda a normalizar os rótulos para que contenham apenas valores entre 0 e n_classes-1 (neste caso, 0 e 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -164,20 +161,17 @@ Por outro lado, para codificar o rótulo, usamos a classe `LabelEncoder` do scik
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-
-Depois de codificar as características e o rótulo, podemos mesclá-los em um novo dataframe `encoded_pumpkins`.
+Depois de codificarmos as características e o rótulo, podemos combiná-los num novo dataframe `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
+✅ Quais são as vantagens de utilizar um codificador ordinal para a coluna `Item Size` ?
 
-✅ Quais são as vantagens de usar um codificador ordinal para a coluna `Item Size`?
+### Analisar as relações entre variáveis
 
-### Analisar relações entre variáveis
-
-Agora que pré-processamos nossos dados, podemos analisar as relações entre as características e o rótulo para ter uma ideia de quão bem o modelo será capaz de prever o rótulo com base nas características. 
-
-A melhor maneira de realizar esse tipo de análise é plotando os dados. Usaremos novamente a função `catplot` do Seaborn para visualizar as relações entre `Item Size`, `Variety` e `Color` em um gráfico categórico. Para melhor plotar os dados, usaremos a coluna codificada `Item Size` e a coluna não codificada `Variety`.
+Agora que já pré-processámos os dados, podemos analisar as relações entre as características e o rótulo para perceber melhor até que ponto o modelo conseguirá prever o rótulo com base nas características.
+A melhor forma de fazer este tipo de análise é representar os dados graficamente. Vamos voltar a utilizar a função `catplot` do Seaborn para visualizar as relações entre `Item Size`,  `Variety` e `Color` num gráfico categórico. Para representar melhor os dados, vamos utilizar a coluna codificada `Item Size` e a coluna não codificada `Variety` .
 
 ```python
     palette = {
@@ -196,16 +190,15 @@ A melhor maneira de realizar esse tipo de análise é plotando os dados. Usaremo
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
+![Gráfico catplot de dados visualizados](../../../../translated_images/pt-PT/pumpkins_catplot_2.87a354447880b388.webp)
 
-![Um gráfico categórico de dados visualizados](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+### Utilizar um gráfico de enxame
 
-### Usar um gráfico de dispersão
+Como Color é uma categoria binária (Branca ou Não branca), é necessário adotar «uma [abordagem especializada](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) para a visualização». Existem outras formas de visualizar a relação desta categoria com outras variáveis. 
 
-Como `Color` é uma categoria binária (Branca ou Não), ela precisa de '[uma abordagem especializada](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) para visualização'. Existem outras maneiras de visualizar a relação dessa categoria com outras variáveis.
+Pode visualizar variáveis lado a lado com os gráficos do Seaborn.
 
-Você pode visualizar variáveis lado a lado com gráficos do Seaborn.
-
-1. Experimente um gráfico de dispersão ('swarm') para mostrar a distribuição de valores:
+1. Experimente um gráfico de enxame para mostrar a distribuição dos valores:
 
     ```python
     palette = {
@@ -215,27 +208,28 @@ Você pode visualizar variáveis lado a lado com gráficos do Seaborn.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Um gráfico de dispersão de dados visualizados](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Enxame de dados visualizados](../../../../translated_images/pt-PT/swarm_2.efeacfca536c2b57.webp)
 
-**Atenção**: o código acima pode gerar um aviso, já que o Seaborn pode falhar ao representar uma quantidade tão grande de pontos de dados em um gráfico de dispersão. Uma solução possível é diminuir o tamanho do marcador, usando o parâmetro 'size'. No entanto, esteja ciente de que isso afeta a legibilidade do gráfico.
+**Atenção**: o código acima pode gerar um aviso, uma vez que o Seaborn não consegue representar tantos pontos de dados num gráfico de enxame. Uma possível solução é reduzir o tamanho dos marcadores através do parâmetro «size». No entanto, tenha em conta que isso afeta a legibilidade do gráfico.
 
-> **🧮 Mostre-me a Matemática**
+
+> **🧮 A matemática por detrás**
 >
-> A regressão logística baseia-se no conceito de 'máxima verossimilhança' usando [funções sigmoides](https://wikipedia.org/wiki/Sigmoid_function). Uma 'Função Sigmoide' em um gráfico tem a forma de um 'S'. Ela pega um valor e o mapeia para algo entre 0 e 1. Sua curva também é chamada de 'curva logística'. Sua fórmula é assim:
+> A regressão logística baseia-se no conceito de «máxima verosimilhança», utilizando [funções sigmoides](https://wikipedia.org/wiki/Sigmoid_function). Num gráfico, uma «função sigmoide» tem a forma de um «S». Recebe um valor e mapeia-o para um valor entre 0 e 1. A sua curva também é chamada «curva logística». A fórmula é a seguinte:
 >
-> ![função logística](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![função logística](../../../../translated_images/pt-PT/sigmoid.8b7ba9d095c789cf.webp)
 >
-> onde o ponto médio da sigmoide encontra-se no ponto 0 de x, L é o valor máximo da curva, e k é a inclinação da curva. Se o resultado da função for maior que 0.5, o rótulo em questão será atribuído à classe '1' da escolha binária. Caso contrário, será classificado como '0'.
+> em que o ponto médio da sigmoide se encontra em x = 0, L é o valor máximo da curva e k representa a inclinação da curva. Se o resultado da função for superior a 0,5, o rótulo em questão receberá a classe «1» da escolha binária. Caso contrário, será classificado como «0».
 
-## Construir seu modelo
+## Criar o modelo
 
-Construir um modelo para encontrar essas classificações binárias é surpreendentemente simples no Scikit-learn.
+Criar um modelo para encontrar estas classificações binárias é surpreendentemente simples no Scikit-learn.
 
-[![ML para iniciantes - Regressão Logística para classificação de dados](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML para iniciantes - Regressão Logística para classificação de dados")
+[![ML para principiantes — Regressão logística para a classificação de dados](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Clique na imagem acima para um breve vídeo sobre construção de um modelo de regressão linear.
+> 🎥 Clique na imagem acima para ver uma breve apresentação em vídeo sobre a criação de um modelo de regressão linear
 
-1. Selecione as variáveis que deseja usar em seu modelo de classificação e divida os conjuntos de treinamento e teste chamando `train_test_split()`:
+1. Selecione as variáveis que pretende utilizar no modelo de classificação e divida os conjuntos de treino e de teste chamando `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -247,7 +241,7 @@ Construir um modelo para encontrar essas classificações binárias é surpreend
     
     ```
 
-2. Agora você pode treinar seu modelo, chamando `fit()` com seus dados de treinamento, e imprimir o resultado:
+2. Agora, pode treinar o modelo chamando `fit()` com os dados de treino e apresentar o resultado:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -262,7 +256,7 @@ Construir um modelo para encontrar essas classificações binárias é surpreend
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Veja o desempenho do seu modelo. Não está ruim, considerando que você tem apenas cerca de 1000 linhas de dados:
+    Consulte o quadro de resultados do modelo. Não está nada mal, tendo em conta que só tem cerca de 1000 linhas de dados:
 
     ```output
                        precision    recall  f1-score   support
@@ -283,75 +277,75 @@ Construir um modelo para encontrar essas classificações binárias é surpreend
         F1-score:  0.7457627118644068
     ```
 
-## Melhor compreensão via uma matriz de confusão
+## Compreender melhor através de uma matriz de confusão
 
-Embora você possa obter um relatório de desempenho [termos](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) imprimindo os itens acima, talvez consiga entender melhor seu modelo usando uma [matriz de confusão](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) para ajudar a avaliar como o modelo está se saindo.
+Embora possa obter um relatório de resultados [detalhado](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) ao imprimir os elementos acima, talvez consiga compreender melhor o modelo utilizando uma [matriz de confusão](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) para perceber como está a funcionar.
 
-> 🎓 Uma '[matriz de confusão](https://wikipedia.org/wiki/Confusion_matrix)' (ou 'matriz de erro') é uma tabela que expressa os verdadeiros vs. falsos positivos e negativos do seu modelo, avaliando assim a precisão das previsões.
+> 🎓 Uma «[matriz de confusão](https://wikipedia.org/wiki/Confusion_matrix)' (ou «matriz de erros») é uma tabela que apresenta os verdadeiros e falsos positivos e negativos do modelo, permitindo avaliar a precisão das previsões.
 
-1. Para usar uma matriz de confusão, chame `confusion_matrix()`:
+1. Para utilizar uma matriz de confusão, chame `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Veja a matriz de confusão do seu modelo:
+    Consulte a matriz de confusão do modelo:
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-No Scikit-learn, as linhas (eixo 0) são os rótulos reais e as colunas (eixo 1) são os rótulos previstos.
+No Scikit-learn, as linhas das matrizes de confusão (do eixo 0) correspondem aos rótulos reais e as colunas do (eixo 1) correspondem aos rótulos previstos.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
-|   0   |  TN   |  FP   |
-|   1   |  FN   |  TP   |
+|   0   |  VN   |  FP   |
+|   1   |  FN   |  VP   |
 
-O que está acontecendo aqui? Digamos que nosso modelo seja solicitado a classificar abóboras entre duas categorias binárias, categoria 'branca' e categoria 'não branca'.
+O que se passa aqui? Imaginemos que pedimos ao nosso modelo para classificar abóboras em duas categorias binárias: «branca» e «não branca».
 
-- Se o modelo prevê uma abóbora como não branca e ela realmente pertence à categoria 'não branca', chamamos isso de verdadeiro negativo, mostrado pelo número no canto superior esquerdo.
-- Se o modelo prevê uma abóbora como branca e ela realmente pertence à categoria 'não branca', chamamos isso de falso negativo, mostrado pelo número no canto inferior esquerdo.
-- Se o modelo prevê uma abóbora como não branca e ela realmente pertence à categoria 'branca', chamamos isso de falso positivo, mostrado pelo número no canto superior direito.
-- Se o modelo prevê uma abóbora como branca e ela realmente pertence à categoria 'branca', chamamos isso de verdadeiro positivo, mostrado pelo número no canto inferior direito.
+- Se o modelo prever que uma abóbora não é branca e, na realidade, ela pertencer à categoria «não branca», chamamos a isso um verdadeiro negativo, representado pelo número no canto superior esquerdo.
+- Se o modelo prever que uma abóbora é branca e, na realidade, ela pertencer à categoria «não branca», chamamos a isso um falso negativo, representado pelo número no canto inferior esquerdo. 
+- Se o modelo prever que uma abóbora não é branca e, na realidade, ela pertencer à categoria «branca», chamamos a isso um falso positivo, representado pelo número no canto superior direito. 
+- Se o modelo prever que uma abóbora é branca e, na realidade, ela pertencer à categoria «branca», chamamos a isso um verdadeiro positivo, representado pelo número no canto inferior direito.
 
-Como você deve ter imaginado, é preferível ter um número maior de verdadeiros positivos e verdadeiros negativos e um número menor de falsos positivos e falsos negativos, o que implica que o modelo está se saindo melhor.
-Como é que a matriz de confusão se relaciona com a precisão e o recall? Lembra-te, o relatório de classificação impresso acima mostrou precisão (0,85) e recall (0,67).
+Como já deve ter imaginado, é preferível ter um número maior de verdadeiros positivos e verdadeiros negativos e um número menor de falsos positivos e falsos negativos, o que indica que o modelo tem um melhor desempenho.
 
-Precisão = tp / (tp + fp) = 22 / (22 + 4) = 0,8461538461538461
+Como se relaciona a matriz de confusão com a precisão e a cobertura? Lembre-se de que o relatório de classificação apresentado acima indicava uma precisão de (0.85) e uma cobertura de (0.67).
 
-Recall = tp / (tp + fn) = 22 / (22 + 11) = 0,6666666666666666
+Precisão = VP / (VP + FP) = 22 / (22 + 4) = 0.8461538461538461
 
-✅ P: De acordo com a matriz de confusão, como se saiu o modelo? R: Não foi mau; há um bom número de verdadeiros negativos, mas também alguns falsos negativos.
+Cobertura = VP / (VP + FN) = 22 / (22 + 11) = 0.6666666666666666
 
-Vamos rever os termos que vimos anteriormente com a ajuda do mapeamento TP/TN e FP/FN da matriz de confusão:
+✅ P: De acordo com a matriz de confusão, qual foi o desempenho do modelo? R: Nada mau; há um bom número de verdadeiros negativos, mas também alguns falsos negativos. 
 
-🎓 Precisão: TP/(TP + FP) A fração de instâncias relevantes entre as instâncias recuperadas (ex.: quais etiquetas foram bem classificadas)
+Vamos rever os termos que vimos anteriormente com a ajuda do mapeamento da matriz de confusão de TP/TN e FP/FN:
 
-🎓 Recall: TP/(TP + FN) A fração de instâncias relevantes que foram recuperadas, independentemente de terem sido bem classificadas ou não
+🎓 Precisão: TP/(TP + FP) A fração de instâncias relevantes entre as instâncias recuperadas (por exemplo, que rótulos foram corretamente classificados)
 
-🎓 f1-score: (2 * precisão * recall)/(precisão + recall) Uma média ponderada da precisão e do recall, sendo o melhor 1 e o pior 0
+🎓 Revocação: TP/(TP + FN) A fração de instâncias relevantes que foram recuperadas, independentemente de terem sido corretamente classificadas ou não
 
-🎓 Suporte: O número de ocorrências de cada etiqueta recuperada
+🎓 Pontuação F1: (2 * precisão * revocação)/(precisão + revocação) Uma média ponderada da precisão e da revocação, em que o melhor resultado é 1 e o pior é 0
 
-🎓 Precisão (Accuracy): (TP + TN)/(TP + TN + FP + FN) A percentagem de etiquetas previstas corretamente para uma amostra.
+🎓 Suporte: o número de ocorrências de cada rótulo recuperado
 
-🎓 Macro Avg: O cálculo da média não ponderada das métricas para cada etiqueta, sem considerar o desequilíbrio entre etiquetas.
+🎓 Exatidão: (TP + TN)/(TP + TN + FP + FN) A percentagem de rótulos previstos corretamente para uma amostra.
 
-🎓 Weighted Avg: O cálculo da média das métricas para cada etiqueta, considerando o desequilíbrio entre etiquetas ao ponderá-las pelo seu suporte (o número de instâncias verdadeiras para cada etiqueta).
+🎓 Média macro: o cálculo da média não ponderada das métricas de cada rótulo, sem ter em conta o desequilíbrio entre rótulos.
 
-✅ Consegues pensar em qual métrica deves prestar atenção se quiseres que o teu modelo reduza o número de falsos negativos?
+🎓 Média ponderada: o cálculo da média das métricas de cada rótulo, tendo em conta o desequilíbrio entre rótulos ao ponderá-las pelo respetivo suporte (o número de instâncias verdadeiras de cada rótulo).
 
-## Visualizar a curva ROC deste modelo
+✅ Consegues pensar em que métrica deves acompanhar se quiseres que o teu modelo reduza o número de falsos negativos?
 
-[![ML para principiantes - Análise do Desempenho da Regressão Logística com Curvas ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML para principiantes - Análise do Desempenho da Regressão Logística com Curvas ROC")
+## Visualiza a curva ROC deste modelo
 
+[![Aprendizagem automática para principiantes - Análise do desempenho da regressão logística com curvas ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 Clica na imagem acima para uma breve explicação sobre curvas ROC
+> 🎥 Clica na imagem acima para veres uma breve apresentação em vídeo das curvas ROC
 
-Vamos fazer mais uma visualização para ver a chamada curva 'ROC':
+Vamos fazer mais uma visualização para ver a chamada curva «ROC»:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -371,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Usando Matplotlib, desenha a [Curva Característica de Operação do Recetor](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) ou ROC do modelo. As curvas ROC são frequentemente usadas para obter uma visão do desempenho de um classificador em termos de verdadeiros positivos vs. falsos positivos. "As curvas ROC geralmente apresentam a taxa de verdadeiros positivos no eixo Y e a taxa de falsos positivos no eixo X." Assim, a inclinação da curva e o espaço entre a linha do meio e a curva são importantes: queres uma curva que rapidamente suba e ultrapasse a linha. No nosso caso, há falsos positivos no início, e depois a linha sobe e ultrapassa corretamente:
+Usando Matplotlib, traça a [Característica de Operação do Recetor](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) ou ROC. As curvas ROC são frequentemente usadas para obter uma perspetiva dos resultados de um classificador em termos de verdadeiros e falsos positivos. «As curvas ROC apresentam normalmente a taxa de verdadeiros positivos no eixo Y e a taxa de falsos positivos no eixo X.» Assim, a inclinação da curva e o espaço entre a linha do ponto médio e a curva são importantes: pretende-se uma curva que suba rapidamente e ultrapasse a linha. No nosso caso, há falsos positivos no início e, depois, a linha sobe e ultrapassa a linha corretamente:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/pt-PT/ROC_2.777f20cdfc4988ca.webp)
 
-Por fim, usa a API [`roc_auc_score`](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) do Scikit-learn para calcular a 'Área Sob a Curva' (AUC):
+Por fim, usa a [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) do Scikit-learn para calcular a «Área sob a curva» real (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-O resultado é `0.9749908725812341`. Dado que o AUC varia de 0 a 1, queres um valor elevado, já que um modelo que acerta 100% nas suas previsões terá um AUC de 1; neste caso, o modelo é _bastante bom_.
+O resultado é `0.9749908725812341`. Dado que a AUC varia entre 0 e 1, pretende-se uma pontuação elevada, uma vez que um modelo cujas previsões estão 100% corretas terá uma AUC de 1; neste caso, o modelo é _bastante bom_. 
 
-Em futuras lições sobre classificações, vais aprender como iterar para melhorar os resultados do teu modelo. Mas, por agora, parabéns! Completaste estas lições sobre regressão!
+Nas próximas aulas sobre classificação, vais aprender a iterar para melhorar as pontuações do teu modelo. Mas, por agora, parabéns! Concluíste estas aulas sobre regressão!
 
 ---
-## 🚀Desafio
+## 🚀 Desafio
 
-Há muito mais para explorar sobre regressão logística! Mas a melhor forma de aprender é experimentar. Encontra um conjunto de dados que se preste a este tipo de análise e constrói um modelo com ele. O que aprendes? dica: experimenta [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) para conjuntos de dados interessantes.
+Há muito mais para explorar sobre a regressão logística! Mas a melhor forma de aprender é experimentar. Encontra um conjunto de dados adequado a este tipo de análise e cria um modelo com ele. O que aprendes? Dica: experimenta [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) para encontrares conjuntos de dados interessantes.
 
-## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
-## Revisão & Estudo Individual
+## Revisão e estudo autónomo
 
-Lê as primeiras páginas [deste artigo de Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) sobre alguns usos práticos da regressão logística. Pensa em tarefas que sejam mais adequadas para um ou outro tipo de regressão entre as que estudámos até agora. O que funcionaria melhor?
+Lê as primeiras páginas de [deste artigo de Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) sobre algumas utilizações práticas da regressão logística. Pensa em tarefas mais adequadas a um ou a outro tipo de regressão que estudámos até agora. Qual seria a melhor opção?
 
-## Tarefa 
+## Trabalho 
 
 [Repetir esta regressão](assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original no seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

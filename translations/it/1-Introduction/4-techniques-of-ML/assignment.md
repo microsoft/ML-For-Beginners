@@ -2,15 +2,17 @@
 
 ## Istruzioni
 
-Nella tua azienda, in un gruppo di utenti, tra i tuoi amici o compagni di studio, parla con qualcuno che lavora professionalmente come data scientist. Scrivi un breve articolo (500 parole) sulle loro occupazioni quotidiane. Sono specialisti o lavorano in modalità 'full stack'?
+Nella tua azienda, in un gruppo di utenti o tra i tuoi amici o compagni di studio, parla con qualcuno che lavora professionalmente come data scientist. Scrivi un breve elaborato (500 parole) sulle sue attività quotidiane. È uno specialista o lavora «full stack»?
 
-## Rubrica
+## Criteri di valutazione
 
-| Criteri  | Esemplare                                                                            | Adeguato                                                           | Da migliorare         |
+| Criteri | Eccellente                                                                            | Adeguato                                                           | Da migliorare     |
 | -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
-|          | Un saggio della lunghezza corretta, con fonti attribuite, presentato come file .doc  | Il saggio è attribuito in modo insufficiente o più corto del richiesto | Nessun saggio presentato |
+|          | Viene presentato un elaborato della lunghezza corretta, con fonti correttamente attribuite, come file .doc | L'elaborato cita le fonti in modo inadeguato o è più breve della lunghezza richiesta | Non viene presentato alcun elaborato |
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

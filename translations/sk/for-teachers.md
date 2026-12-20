@@ -1,26 +1,28 @@
 ## Pre pedagógov
 
-Chceli by ste použiť tento učebný plán vo svojej triede? Prosím, pokojne!
+Chceli by ste použiť tieto učebné materiály vo svojej triede? Smelo do toho!
 
-V skutočnosti ho môžete použiť priamo v GitHube pomocou GitHub Classroom.
+V skutočnosti ich môžete používať priamo na GitHube pomocou služby GitHub Classroom.
 
-Na to musíte vytvoriť fork tohto repozitára. Budete potrebovať vytvoriť repozitár pre každú lekciu, takže budete musieť každú zložku extrahovať do samostatného repozitára. Týmto spôsobom [GitHub Classroom](https://classroom.github.com/classrooms) zvládne načítať každú lekciu samostatne.
+Ak to chcete urobiť, vytvorte fork tohto repozitára. Budete musieť vytvoriť repozitár pre každú lekciu, takže budete musieť presunúť každý priečinok do samostatného repozitára. Takto [GitHub Classroom](https://classroom.github.com/classrooms) môže samostatne načítať každú lekciu. 
 
-Tieto [úplné inštrukcie](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vám poskytnú predstavu, ako nastaviť vašu triedu.
+Tieto [podrobné pokyny](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vám napovedia, ako si nastaviť triedu.
 
-## Použitie repozitára tak, ako je
+## Používanie repozitára v jeho súčasnej podobe
 
-Ak by ste chceli použiť tento repozitár v aktuálnom stave, bez využitia GitHub Classroom, aj to je možné. Budete však potrebovať svojim študentom oznámiť, ktorú lekciu majú spoločne prejsť.
+Ak chcete používať tento repozitár v jeho súčasnej podobe bez služby GitHub Classroom, dá sa to tiež. So študentmi sa budete musieť dohodnúť, ktorú lekciu si spoločne prejdete.
 
-V online formáte (Zoom, Teams alebo iné) môžete vytvárať skupinky pre kvízy a mentorovať študentov, aby sa pripravili na učenie. Potom pozvite študentov, aby vyplnili kvízy a zaslali svoje odpovede ako „issues“ v určenom čase. Rovnako môžete postupovať aj pri zadaniach, ak chcete, aby študenti spolupracovali verejne.
+Pri notebookoch Python požiadajte študentov, aby používali Python 3.11 alebo novší a nainštalovali si balíky kurzu z koreňového adresára repozitára pomocou `python -m pip install -r requirements.txt`. Pri lekciách R nainštalujte balíky uvedené v `r-packages.txt` pomocou `pak`; v [úvodnej príručke](README.md#getting-started) nájdete príkazy pre obe prostredia. Niektoré lekcie vyžadujú aj súbor údajov alebo ďalší balík uvedený v súbore README danej lekcie.
 
-Ak preferujete viac súkromný formát, požiadajte svojich študentov, aby si učebný plán jednotlivých lekcií forkovali do vlastných GitHub repozitárov ako súkromných repozitárov a poskytli vám prístup. Potom môžu kvízy a zadania dokončovať súkromne a odovzdávať vám ich prostredníctvom issues vo vašom triednom repozitári.
+V online prostredí (platforme Zoom, Teams alebo inej) môžete vytvoriť skupinové miestnosti na kvízy a pomôcť študentom pripraviť sa na učenie. Potom študentov vyzvite, aby vypracovali kvízy a v určenom čase odovzdali svoje odpovede ako „issues“. Rovnako môžete postupovať aj pri zadaniach, ak chcete, aby študenti spolupracovali verejne.
 
-Existuje mnoho spôsobov, ako to zvládnuť v online formáte triedy. Prosím, dajte nám vedieť, čo vám najviac vyhovuje!
+Ak uprednostňujete súkromnejší formát, požiadajte študentov, aby si každú lekciu učebných materiálov samostatne rozvetvili do vlastných súkromných repozitárov na GitHube a poskytli vám k nim prístup. Potom môžu súkromne vypracovať kvízy a zadania a odovzdať vám ich prostredníctvom issues vo vašom triednom repozitári.
 
-## Dajte nám, prosím, vedieť váš názor!
+Existuje mnoho spôsobov, ako to zariadiť v online triede. Dajte nám vedieť, čo vám najviac vyhovuje!
 
-Chceme, aby tento učebný plán fungoval pre vás a vašich študentov. Prosím, poskytnite nám [spätnú väzbu](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Podeľte sa s nami o svoje názory!
+
+Chceme, aby tieto učebné materiály vyhovovali vám aj vašim študentom. Pošlite nám [spätnú väzbu](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

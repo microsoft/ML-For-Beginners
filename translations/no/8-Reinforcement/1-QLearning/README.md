@@ -1,47 +1,47 @@
 # Introduksjon til forsterkende læring og Q-læring
 
-![Oppsummering av forsterkning i maskinlæring i en sketchnote](../../../../translated_images/no/ml-reinforcement.94024374d63348db.webp)
+![Sammendrag av forsterkning i maskinlæring i en sketchnote](../../../../translated_images/no/ml-reinforcement.94024374d63348db.webp)
 > Sketchnote av [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Forsterkende læring involverer tre viktige konsepter: agenten, noen tilstander, og et sett med handlinger per tilstand. Ved å utføre en handling i en spesifisert tilstand, gis agenten en belønning. Forestill deg igjen dataspillet Super Mario. Du er Mario, du er i et spillnivå, stående ved kanten av en klippe. Over deg er det en mynt. Du som Mario, i et spillnivå, på en spesifikk posisjon ... det er din tilstand. Å ta et steg til høyre (en handling) vil føre deg over kanten, og det vil gi deg en lav poengsum. Men, å trykke på hopp-knappen vil la deg score et poeng og du vil forbli i live. Det er et positivt utfall, og det burde gi deg en positiv numerisk poengsum.
+Forsterkende læring omfatter tre viktige begreper: agenten, noen tilstander og et sett med handlinger for hver tilstand. Når agenten utfører en handling i en angitt tilstand, får den en belønning. Tenk igjen på dataspillet Super Mario. Du er Mario, og du står i et spillnivå ved kanten av et stup. Over deg er det en mynt. At du er Mario i et spillnivå på en bestemt posisjon ... det er tilstanden din. Hvis du beveger deg ett steg mot høyre (en handling) faller du utfor kanten, og det gir deg en lav numerisk poengsum. Men hvis du trykker på hoppknappen, får du et poeng og overlever. Det er et positivt resultat, og det bør gi deg en positiv numerisk poengsum.
 
-Ved å bruke forsterkende læring og en simulator (spillet), kan du lære hvordan du spiller spillet for å maksimere belønningen, som er å holde deg i live og score så mange poeng som mulig.
+Ved å bruke forsterkende læring og en simulator (spillet), kan du lære å spille spillet slik at du maksimerer belønningen, det vil si å overleve og få så mange poeng som mulig.
 
-[![Intro til forsterkende læring](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
+[![Introduksjon til forsterkende læring](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Klikk på bildet over for å høre Dmitry diskutere forsterkende læring
+> 🎥 Klikk på bildet ovenfor for å høre Dmitry snakke om forsterkende læring
 
-## [Før-forelesningsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før forelesningen](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
 ## Forutsetninger og oppsett
 
-I denne leksjonen skal vi eksperimentere med noe kode i Python. Du bør kunne kjøre Jupyter Notebook-koden fra denne leksjonen, enten på din egen datamaskin eller et sted i skyen.
+I denne leksjonen skal vi eksperimentere med kode i Python. Du bør kunne kjøre Jupyter Notebook-koden fra denne leksjonen, enten på datamaskinen din eller i skyen.
 
-Du kan åpne [leksjonsnotatboken](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) og gå gjennom denne leksjonen for å bygge.
+Du kan åpne [leksjonens notatbok](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) og følge denne leksjonen for å bygge.
 
-> **Merk:** Hvis du åpner denne koden fra skyen, må du også hente [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) filen, som brukes i notatbok-koden. Legg den i samme katalog som notatboken.
+> **Merk:** Hvis du åpner denne koden fra skyen, må du også hente [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) filen, som brukes i notatbokskoden. Legg den i samme katalog som notatboken. Sørg for at `numpy`, `matplotlib`, og `opencv-python` er installert (`pip install numpy matplotlib opencv-python`), ettersom `rlboard.py` bruker OpenCV (`cv2`) til å gjengi brettet.
 
 ## Introduksjon
 
-I denne leksjonen skal vi utforske verden av **[Peter og ulven](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, inspirert av et musikalsk eventyr av en russisk komponist, [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Vi skal bruke **forsterkende læring** for å la Peter utforske miljøet sitt, samle deilige epler og unngå å møte ulven.
+I denne leksjonen skal vi utforske verdenen til **[Peter og ulven](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, som er inspirert av et musikalsk eventyr av den russiske komponisten [Sergej Prokofjev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Vi skal bruke **forsterkende læring** til å la Peter utforske omgivelsene sine, samle smakfulle epler og unngå å møte ulven.
 
-**Forsterkende læring** (RL) er en læringsteknikk som gjør oss i stand til å lære optimal oppførsel av en **agent** i et **miljø** ved å kjøre mange eksperimenter. En agent i dette miljøet skal ha et **mål**, definert av en **belønningsfunksjon**.
+**Forsterkende læring** (FL) er en læringsteknikk som gjør det mulig for oss å lære optimal atferd hos en **agent** i et **miljø** ved å gjennomføre mange eksperimenter. En agent i dette miljøet bør ha et **mål**, som defineres av en **belønningsfunksjon**.
 
 ## Miljøet
 
-For enkelhets skyld, la oss anta at Peters verden er et kvadratisk brett av størrelse `width` x `height`, som dette:
+For enkelhets skyld kan vi si at Peters verden er et kvadratisk brett med størrelse `width` x `height`, slik som dette:
 
 ![Peters miljø](../../../../translated_images/no/environment.40ba3cb66256c93f.webp)
 
-Hver celle i dette brettet kan enten være:
+Hver rute på brettet kan være én av følgende:
 
 * **bakke**, som Peter og andre skapninger kan gå på.
-* **vann**, som du tydeligvis ikke kan gå på.
-* et **tre** eller **gress**, et sted hvor du kan hvile.
-* et **eple**, som representerer noe Peter ville bli glad for å finne for å mate seg selv.
+* **vann**, som du selvsagt ikke kan gå på.
+* et **tre** eller **gress**, et sted der du kan hvile.
+* et **eple**, som representerer noe Peter gjerne vil finne for å få mat.
 * en **ulv**, som er farlig og bør unngås.
 
-Det finnes en separat Python-modul, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), som inneholder koden for å jobbe med dette miljøet. Fordi denne koden ikke er viktig for å forstå konseptene våre, skal vi importere modulen og bruke den til å lage eksempelbrettet (kodeblokk 1):
+Det finnes en egen Python-modul [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), som inneholder koden for å arbeide med dette miljøet. Siden denne koden ikke er viktig for å forstå konseptene våre, importerer vi modulen og bruker den til å opprette eksempelbrettet (kodeblokk 1):
 
 ```python
 from rlboard import *
@@ -52,63 +52,63 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Denne koden skal skrive ut et bilde av miljøet som ligner på det ovenfor.
+Denne koden skal skrive ut et bilde av miljøet som ligner på bildet ovenfor.
 
 ## Handlinger og policy
 
-I vårt eksempel ville Peters mål være å finne et eple, samtidig som han unngår ulven og andre hindringer. For å gjøre dette kan han i det vesentlige gå rundt til han finner et eple.
+I eksempelet vårt er målet til Peter å finne et eple samtidig som han unngår ulven og andre hindringer. For å gjøre dette kan han ganske enkelt gå rundt til han finner et eple.
 
-Derfor kan han på enhver posisjon velge mellom følgende handlinger: opp, ned, venstre og høyre.
+Derfor kan han på enhver posisjon velge mellom én av følgende handlinger: opp, ned, venstre og høyre.
 
-Vi skal definere disse handlingene som en ordbok, og kartlegge dem til par av tilsvarende koordinatendringer. For eksempel vil det å bevege seg til høyre (`R`) tilsvare et par `(1,0)`. (kodeblokk 2):
+Vi definerer disse handlingene som en ordliste og knytter dem til par med tilsvarende koordinatendringer. For eksempel vil det å bevege seg mot høyre (`R`) tilsvare et par `(1,0)`. (kodeblokk 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-For å oppsummere, strategien og målet for dette scenarioet er som følger:
+Kort oppsummert er strategien og målet i dette scenariet som følger:
 
-- **Strategien**, for vår agent (Peter) er definert av en såkalt **policy**. En policy er en funksjon som returnerer handlingen i enhver gitt tilstand. I vårt tilfelle representeres problemets tilstand av brettet, inkludert spillerens nåværende posisjon.
+- **Strategien**, til agenten vår (Peter) er definert av en såkalt **policy**. En policy er en funksjon som returnerer handlingen for enhver gitt tilstand. I vårt tilfelle er problemets tilstand representert av brettet, inkludert spillerens nåværende posisjon.
 
-- **Målet**, med forsterkende læring er å til slutt lære en god policy som lar oss løse problemet effektivt. Men som et utgangspunkt, la oss vurdere den enkleste policyen kalt **tilfeldig gange**.
+- **Målet**, med forsterkende læring er å etter hvert lære en god policy som gjør at vi kan løse problemet effektivt. Som et utgangspunkt kan vi imidlertid se på den enkleste policyen, som kalles **tilfeldig vandring**.
 
-## Tilfeldig gange
+## Tilfeldig vandring
 
-La oss først løse problemet vårt ved å implementere en strategi for tilfeldig gange. Med tilfeldig gange vil vi tilfeldig velge neste handling fra de tillatte handlingene, til vi når eplet (kodeblokk 3).
+La oss først løse problemet ved å implementere en strategi med tilfeldig vandring. Med tilfeldig vandring velger vi tilfeldig den neste handlingen blant de tillatte handlingene, helt til vi når eplet (kodeblokk 3).
 
-1. Implementer tilfeldig gange med koden nedenfor:
+1. Implementer tilfeldig vandring med koden nedenfor:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # antall skritt
-        # sett startposisjon
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # suksess!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # spist av ulv eller druknet
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # utfør selve flyttingen
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    Kallet til `walk` skal returnere lengden på den tilsvarende veien, som kan variere fra en kjøring til en annen.
+    Kallet til `walk` skal returnere lengden på den tilsvarende banen, som kan variere fra én kjøring til en annen. 
 
-1. Kjør gang-eksperimentet flere ganger (for eksempel 100), og skriv ut de resulterende statistikkene (kodeblokk 4):
+1. Kjør vandringseksperimentet flere ganger (for eksempel 100 ganger), og skriv ut statistikken for resultatene (kodeblokk 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ La oss først løse problemet vårt ved å implementere en strategi for tilfeldi
     print_statistics(random_policy)
     ```
 
-    Merk at gjennomsnittlig lengde på en rute er rundt 30-40 steg, noe som er ganske mye, gitt at gjennomsnittsavstanden til nærmeste eple er rundt 5-6 steg.
+    Merk at gjennomsnittslengden på en bane er rundt 30–40 steg, noe som er ganske mye, med tanke på at den gjennomsnittlige avstanden til nærmeste eple er rundt 5–6 steg.
 
-    Du kan også se hvordan Peters bevegelser ser ut under den tilfeldige gangen:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Peters tilfeldige gange](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
 ## Belønningsfunksjon
 
-For å gjøre policyen vår mer intelligent, må vi forstå hvilke trekk som er "bedre" enn andre. For å gjøre dette må vi definere målet vårt.
+For å gjøre policyen vår mer intelligent må vi forstå hvilke trekk som er «bedre» enn andre. For å gjøre dette må vi definere målet vårt.
 
-Målet kan defineres i form av en **belønningsfunksjon**, som returnerer en poengsum for hver tilstand. Jo høyere tallet er, desto bedre er belønningsfunksjonen. (kodeblokk 5)
+Målet kan defineres ved hjelp av en **belønningsfunksjon**, som returnerer en poengverdi for hver tilstand. Jo høyere tallet er, desto bedre er belønningen. (kodeblokk 5)
 
 ```python
 move_reward = -0.1
@@ -154,70 +154,70 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-En interessant ting med belønningsfunksjoner er at i de fleste tilfeller *får vi kun en betydelig belønning ved slutten av spillet*. Det betyr at algoritmen vår på en måte må huske "gode" steg som fører til positiv belønning til slutt, og øke viktigheten av dem. Tilsvarende bør alle trekk som leder til dårlige resultater frarådes.
+Et interessant poeng ved belønningsfunksjoner er at vi i de fleste tilfeller *bare får en betydelig belønning på slutten av spillet*. Dette betyr at algoritmen vår på en eller annen måte bør huske «gode» steg som fører til en positiv belønning til slutt, og øke betydningen deres. Tilsvarende bør alle trekk som fører til dårlige resultater, motvirkes.
 
 ## Q-læring
 
-En algoritme vi skal diskutere her kalles **Q-læring**. I denne algoritmen defineres policyen av en funksjon (eller en datastruktur) kalt en **Q-tabell**. Den registrerer "godheten" til hver handling i en gitt tilstand.
+En algoritme vi skal diskutere her, kalles **Q-læring**. I denne algoritmen defineres policyen av en funksjon (eller en datastruktur) som kalles en **Q-tabell**. Den registrerer hvor «gode» de ulike handlingene er i en gitt tilstand.
 
-Den kalles Q-tabell fordi det ofte er praktisk å representere den som en tabell, eller et multidimensjonalt matrise. Siden brettet vårt har dimensjoner `width` x `height`, kan vi representere Q-tabellen som et numpy-array med form `width` x `height` x `len(actions)`: (kodeblokk 6)
+Den kalles en Q-tabell fordi det ofte er praktisk å representere den som en tabell eller en flerdimensjonal matrise. Siden brettet vårt har dimensjonene `width` x `height`, kan vi representere Q-tabellen med en numpy-matrise med formen `width` x `height` x `len(actions)`: (kodeblokk 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
-Merk at vi initialiserer alle verdiene i Q-tabellen med samme verdi, i vårt tilfelle - 0.25. Dette tilsvarer "tilfeldig gange"-policyen, fordi alle trekk i hver tilstand er like gode. Vi kan sende Q-tabellen til `plot` funksjonen for å visualisere tabellen på brettet: `m.plot(Q)`.
+Legg merke til at vi initialiserer alle verdiene i Q-tabellen med den samme verdien, i vårt tilfelle 0,25. Dette tilsvarer policyen «tilfeldig vandring», fordi alle trekk i hver tilstand er like gode. Vi kan sende Q-tabellen til `plot` funksjonen for å visualisere tabellen på brettet: `m.plot(Q)`.
 
 ![Peters miljø](../../../../translated_images/no/env_init.04e8f26d2d60089e.webp)
 
-I midten av hver celle er det en "pil" som indikerer den foretrukne bevegelsesretningen. Siden alle retninger er like, vises et punkt.
+Midt i hver rute er det en «pil» som viser den foretrukne bevegelsesretningen. Siden alle retningene er like gode, vises det en prikk.
 
-Nå må vi kjøre simuleringen, utforske miljøet vårt og lære en bedre fordeling av Q-tabellverdier, som lar oss finne veien til eplet mye raskere.
+Nå må vi kjøre simuleringen, utforske miljøet vårt og lære en bedre fordeling av Q-tabellverdier. Da kan vi finne veien til eplet mye raskere.
 
-## Kjernen i Q-læring: Bellman-ligning
+## Kjernen i Q-læring: Bellman-ligningen
 
-Når vi begynner å bevege oss, vil hver handling ha en tilsvarende belønning, dvs. vi kan teoretisk velge neste handling basert på høyest umiddelbar belønning. Men i de fleste tilstander vil ikke trekket oppnå vårt mål om å nå eplet, og derfor kan vi ikke umiddelbart avgjøre hvilken retning som er best.
+Når vi begynner å bevege oss, får hver handling en tilhørende belønning, det vil si at vi i teorien kan velge den neste handlingen basert på den høyeste umiddelbare belønningen. I de fleste tilstander vil trekket imidlertid ikke føre oss til målet om å nå eplet, og derfor kan vi ikke umiddelbart avgjøre hvilken retning som er best.
 
-> Husk at det ikke er det umiddelbare resultatet som betyr noe, men heller det endelige resultatet, som vi får ved slutten av simuleringen.
+> Husk at det ikke er det umiddelbare resultatet som betyr noe, men sluttresultatet som vi får ved slutten av simuleringen.
 
-For å ta hensyn til denne forsinkede belønningen må vi bruke prinsippene i **[dynamisk programmering](https://en.wikipedia.org/wiki/Dynamic_programming)**, som lar oss tenke på problemet vårt rekursivt.
+For å ta hensyn til denne forsinkede belønningen må vi bruke prinsippene for **[dynamisk programmering](https://en.wikipedia.org/wiki/Dynamic_programming)**, som gjør at vi kan tenke rekursivt om problemet vårt.
 
-La oss anta at vi nå er i tilstand *s*, og vi vil bevege oss til neste tilstand *s'*. Ved å gjøre dette vil vi motta den umiddelbare belønningen *r(s,a)*, definert av belønningsfunksjonen, pluss noe fremtidig belønning. Hvis vi antar at Q-tabellen vår korrekt reflekterer "attraktiviteten" til hver handling, vil vi i tilstand *s'* velge en handling *a* som tilsvarer maksimumsverdien av *Q(s',a')*. Dermed vil den beste mulige fremtidige belønningen vi kan få i tilstand *s* bli definert som `max`<sub>a'</sub>*Q(s',a')* (maksimum her beregnes over alle mulige handlinger *a'* i tilstand *s'*).
+Anta at vi nå er i tilstanden *s*, og ønsker å gå til den neste tilstanden *s'*. Når vi gjør det, får vi den umiddelbare belønningen *r(s,a)*, som defineres av belønningsfunksjonen, pluss en fremtidig belønning. Hvis vi antar at Q-tabellen gjenspeiler «attraktiviteten» til hver handling korrekt, vil vi i tilstanden *s'* velge en handling *a* som tilsvarer den høyeste verdien av *Q(s',a')*. Dermed er den best mulige fremtidige belønningen vi kan få i tilstanden *s* definert som `max`<sub>a'</sub>*Q(s',a')* (maksimum beregnes her over alle mulige handlinger *a'* i tilstanden *s'*).
 
-Dette gir den **Bellman-formelen** for å beregne verdien i Q-tabellen i tilstand *s*, gitt handling *a*:
+Dette gir **Bellman-formelen** for å beregne verdien av Q-tabellen i tilstanden *s*, for den gitte handlingen *a*:
 
-<img src="../../../../translated_images/no/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/no/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
-Her er γ den såkalte **diskonteringsfaktoren** som bestemmer i hvilken grad du bør foretrekke nåværende belønning fremfor fremtidig belønning, og omvendt.
+Her er γ den såkalte **diskonteringsfaktoren** som bestemmer i hvilken grad du bør foretrekke den nåværende belønningen fremfor den fremtidige belønningen, og omvendt.
 
 ## Læringsalgoritme
 
-Gitt ligningen over kan vi nå skrive pseudokode for læringsalgoritmen vår:
+Med utgangspunkt i ligningen ovenfor kan vi nå skrive pseudokode for læringsalgoritmen vår:
 
 * Initialiser Q-tabellen Q med like tall for alle tilstander og handlinger
-* Sett læringsrate α ← 1
+* Sett læringsraten α ← 1
 * Gjenta simuleringen mange ganger
    1. Start på en tilfeldig posisjon
    1. Gjenta
-        1. Velg en handling *a* i tilstand *s*
-        2. Utfør handling ved å gå til en ny tilstand *s'*
-        3. Hvis vi møter slutten-av-spillet-betingelsen, eller total belønning er for lav - avslutt simuleringen  
+        1. Velg en handling *a* i tilstanden *s*
+        2. Utfør handlingen ved å gå til en ny tilstand *s'*
+        3. Hvis vi møter en betingelse for slutten av spillet, eller den samlede belønningen er for lav, avslutter vi simuleringen  
         4. Beregn belønningen *r* i den nye tilstanden
-        5. Oppdater Q-funksjonen i henhold til Bellman-ligningen: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        5. Oppdater Q-funksjonen i henhold til Bellman-ligningen: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ maks<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
-        7. Oppdater total belønning og reduser α.
+        7. Oppdater den samlede belønningen og reduser α.
 
-## Utnytte vs utforske
+## Utnytte eller utforske
 
-I algoritmen ovenfor spesifiserte vi ikke nøyaktig hvordan vi burde velge handlingen i steg 2.1. Hvis vi velger handlingen tilfeldig, vil vi tilfeldig **utforske** miljøet, og vi har ganske stor sannsynlighet for å dø ofte samt utforske områder hvor vi normalt ikke ville gått. Et alternativt tilnærming er å **utnytte** verdiene i Q-tabellen som vi allerede kjenner, og dermed velge den beste handlingen (med høyest Q-verdi) i tilstand *s*. Dette vil imidlertid forhindre oss fra å utforske andre tilstander, og det er sannsynlig at vi ikke finner den optimale løsningen.
+I algoritmen ovenfor spesifiserte vi ikke nøyaktig hvordan vi skal velge en handling i trinn 2.1. Hvis vi velger handlingen tilfeldig, vil vi utforske **miljøet** tilfeldig, og det er også ganske sannsynlig at vi dør ofte og utforsker områder vi vanligvis ikke ville gått til. Et alternativ er å **utnytte** verdiene i Q-tabellen som vi allerede kjenner, og dermed velge den beste handlingen (med høyere Q-tabellverdi) i tilstanden *s*. Dette hindrer oss imidlertid i å utforske andre tilstander, og det er sannsynlig at vi ikke finner den optimale løsningen.
 
-Derfor er den beste tilnærmingen å finne en balanse mellom utforskning og utnyttelse. Dette kan gjøres ved å velge en handling i tilstand *s* med sannsynlighet proporsjonal med verdiene i Q-tabellen. I begynnelsen, når alle Q-verdiene er like, vil dette tilsvare et tilfeldig valg, men etter hvert som vi lærer mer om miljøet vårt, vil vi sannsynligvis følge den optimale ruten samtidig som agenten av og til får velge en uutforsket vei.
+Den beste tilnærmingen er derfor å finne en balanse mellom utforskning og utnyttelse. Dette kan gjøres ved å velge handlingen i tilstanden *s* med sannsynligheter som står i forhold til verdiene i Q-tabellen. I begynnelsen, når alle verdiene i Q-tabellen er like, tilsvarer dette et tilfeldig valg. Etter hvert som vi lærer mer om miljøet, vil vi imidlertid oftere følge den optimale ruten, samtidig som vi av og til lar agenten velge en sti den ikke har utforsket.
 
 ## Implementering i Python
 
-Vi er nå klare til å implementere læringsalgoritmen. Før vi gjør det, trenger vi også en funksjon som konverterer vilkårlige tall i Q-tabellen til en sannsynlighetsvektor for de tilsvarende handlingene.
+Nå er vi klare til å implementere læringsalgoritmen. Før vi gjør det, trenger vi også en funksjon som konverterer vilkårlige tall i Q-tabellen til en sannsynlighetsvektor for de tilsvarende handlingene.
 
-1. Lag en funksjon `probs()`:
+1. Opprett en funksjon `probs()`:
 
     ```python
     def probs(v,eps=1e-4):
@@ -226,43 +226,43 @@ Vi er nå klare til å implementere læringsalgoritmen. Før vi gjør det, treng
         return v
     ```
 
-    Vi legger til noen `eps` til den originale vektoren for å unngå divisjon med 0 i starten, når alle komponentene i vektoren er identiske.
+    Vi legger til noen få `eps` i den opprinnelige vektoren for å unngå divisjon med 0 i starttilfellet, når alle komponentene i vektoren er identiske.
 
 Kjør læringsalgoritmen gjennom 5000 eksperimenter, også kalt **epoker**: (kodeblokk 8)
 ```python
-    for epoch in range(5000):
-    
-        # Velg startpunkt
-        m.random_start()
-        
-        # Begynn å reise
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # vi tillater spilleren å bevege seg utenfor brettet, noe som avslutter episoden
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
-Etter at denne algoritmen er kjørt, skal Q-tabellen være oppdatert med verdier som definerer attraktiviteten til ulike handlinger på hvert steg. Vi kan prøve å visualisere Q-tabellen ved å tegne en vektor i hver celle som peker i ønsket bevegelsesretning. For enkelhetens skyld tegner vi en liten sirkel i stedet for en pilspiss.
+Når denne algoritmen er kjørt, skal Q-tabellen være oppdatert med verdier som angir hvor attraktive de ulike handlingene er i hvert steg. Vi kan prøve å visualisere Q-tabellen ved å tegne en vektor i hver rute som peker i den ønskede bevegelsesretningen. For enkelhets skyld tegner vi en liten sirkel i stedet for pilspissen.
 
-<img src="../../../../translated_images/no/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/no/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
-## Sjekke policyen
+## Kontrollere policyen
 
-Siden Q-tabellen viser "attraktiviteten" til hver handling i hver tilstand, er det ganske enkelt å bruke den til effektiv navigasjon i vår verden. I den enkleste versjonen kan vi velge den handlingen som tilsvarer den høyeste Q-verdien: (kodeblokk 9)
+Siden Q-Table viser hvor «attraktiv» hver handling er i hver tilstand, er det ganske enkelt å bruke den til å definere effektiv navigasjon i verdenen vår. I det enkleste tilfellet kan vi velge handlingen som svarer til den høyeste verdien i Q-Table: (kodeblokk 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
-
-> Hvis du prøver koden over flere ganger, kan du legge merke til at den noen ganger "henger", og du må trykke på STOPP-knappen i notatboken for å avbryte den. Dette skjer fordi det kan oppstå situasjoner der to tilstander "peker" på hverandre når det gjelder optimal Q-verdi, og i så fall ender agenten opp med å bevege seg mellom disse tilstandene på ubestemt tid.
+> Hvis du prøver koden ovenfor flere ganger, vil du kanskje legge merke til at den noen ganger «henger», og at du må trykke på STOPP-knappen i notatblokken for å avbryte den. Dette skjer fordi det kan oppstå situasjoner der to tilstander «peker» på hverandre når det gjelder optimal Q-verdi. Da ender agenten opp med å bevege seg mellom disse tilstandene på ubestemt tid.
 
 ## 🚀Utfordring
 
-> **Oppgave 1:** Endre `walk`-funksjonen slik at den begrenser maksimal lengde på stien til et visst antall steg (si 100), og se hvordan koden over returnerer denne verdien fra tid til annen.
+> **Oppgave 1:** Endre `walk` funksjonen slik at den begrenser den maksimale banelengden til et visst antall steg (for eksempel 100), og se at koden ovenfor av og til returnerer denne verdien.
 
-> **Oppgave 2:** Endre `walk`-funksjonen slik at den ikke går tilbake til steder den tidligere har vært. Dette vil forhindre at `walk` havner i en løkke, men agenten kan fortsatt ende opp "fanget" på et sted den ikke klarer å unnslippe fra.
+> **Oppgave 2:** Endre `walk` funksjonen slik at den ikke går tilbake til steder den allerede har vært. Dette vil hindre `walk` i å gå i løkker, men agenten kan likevel ende opp med å bli «fanget» på et sted den ikke klarer å komme seg ut fra.
 
 ## Navigasjon
 
-En bedre navigasjonspolicy vil være den vi brukte under trening, som kombinerer utnyttelse og utforskning. I denne policyen velger vi hver handling med en viss sannsynlighet, proporsjonal med verdiene i Q-tabellen. Denne strategien kan fortsatt føre til at agenten returnerer til en posisjon den allerede har utforsket, men som du kan se fra koden nedenfor, resulterer det i en veldig kort gjennomsnittlig sti til ønsket lokasjon (husk at `print_statistics` kjører simuleringen 100 ganger): (kodeblokk 10)
+En bedre navigeringsstrategi ville være den vi brukte under treningen, som kombinerer utnyttelse og utforskning. Med denne strategien velger vi hver handling med en viss sannsynlighet, proporsjonal med verdiene i Q-Table. Denne strategien kan fortsatt føre til at agenten vender tilbake til en posisjon den allerede har utforsket, men som du kan se av koden nedenfor, gir den en svært kort gjennomsnittlig bane til ønsket sted (husk at `print_statistics` kjører simuleringen 100 ganger): (kodeblokk 10)
 
 ```python
 def qpolicy(m):
@@ -297,25 +296,25 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Etter å ha kjørt denne koden, bør du få en mye mindre gjennomsnittlig stilengde enn før, i området 3-6.
+Når du har kjørt denne koden, bør du få en mye kortere gjennomsnittlig banelengde enn før, i området 3–6.
 
-## Undersøke læringsprosessen
+## Undersøkelse av læringsprosessen
 
-Som vi har nevnt, er læringsprosessen en balanse mellom utforskning og utnyttelse av oppnådd kunnskap om strukturen i problemrommet. Vi har sett at resultatene av læring (evnen til å hjelpe en agent med å finne en kort vei til målet) har blitt bedre, men det er også interessant å observere hvordan gjennomsnittlig stilengde utvikler seg under læringsprosessen:
+Som vi har nevnt, handler læringsprosessen om å balansere utforskning med utnyttelse av kunnskapen vi har fått om strukturen i problemområdet. Vi har sett at læringsresultatene (evnen til å hjelpe en agent med å finne en kort vei til målet) har blitt bedre, men det er også interessant å se hvordan den gjennomsnittlige banelengden utvikler seg under læringsprosessen:
 
-<img src="../../../../translated_images/no/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/no/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
-Lærdommene kan oppsummeres som:
+Lærdommen kan oppsummeres slik:
 
-- **Gjennomsnittlig stilengde øker**. Det vi ser her er at først øker gjennomsnittlig stilengde. Dette skyldes sannsynligvis at når vi ikke vet noe om miljøet, er det sannsynlig at vi blir fanget i dårlige tilstander, som vann eller ulv. Når vi lærer mer og begynner å bruke denne kunnskapen, kan vi utforske miljøet lenger, men vi vet fortsatt ikke godt hvor eplene er.
+- **Den gjennomsnittlige banelengden øker**. Her ser vi at den gjennomsnittlige banelengden først øker. Dette skyldes sannsynligvis at vi, når vi ikke vet noe om omgivelsene, lett kan bli fanget i dårlige tilstander, som vann eller ulv. Etter hvert som vi lærer mer og begynner å bruke denne kunnskapen, kan vi utforske omgivelsene lenger, men vi vet fortsatt ikke så godt hvor eplene er.
 
-- **Stilengden avtar etter hvert som vi lærer mer**. Når vi har lært nok, blir det enklere for agenten å nå målet, og stilengden begynner å avta. Men vi er fortsatt åpne for utforskning, så vi avviker ofte fra den beste veien for å utforske nye muligheter, noe som gjør stien lengre enn optimal.
+- **Banelengden avtar etter hvert som vi lærer mer**. Når vi har lært nok, blir det enklere for agenten å nå målet, og banelengden begynner å avta. Vi er imidlertid fortsatt åpne for utforskning, så vi avviker ofte fra den beste banen og utforsker nye muligheter, noe som gjør banen lengre enn optimalt.
 
-- **Lengden øker brått**. Det vi også ser på denne grafen, er at lengden på et tidspunkt økte brått. Dette indikerer prosessens stokastiske natur, og at vi på et tidspunkt kan "ødelegge" Q-tabellkoeffisientene ved å overskrive dem med nye verdier. Dette bør ideelt sett minimeres ved å redusere læringsraten (for eksempel mot slutten av treningen justerer vi kun Q-tabellverdiene med små verdier).
+- **Lengden øker brått**. Det vi også ser i denne grafen, er at lengden på et tidspunkt økte brått. Dette viser at prosessen er stokastisk, og at vi på et tidspunkt kan «ødelegge» koeffisientene i Q-Table ved å overskrive dem med nye verdier. Ideelt sett bør dette minimeres ved å redusere læringsraten (for eksempel ved at vi mot slutten av treningen bare justerer verdiene i Q-Table litt).
 
-Generelt er det viktig å huske at suksess og kvalitet på læringsprosessen avhenger betydelig av parametere som læringsrate, nedgang i læringsrate og diskonteringsfaktor. Disse kalles ofte **hyperparametere** for å skille dem fra **parametere**, som vi optimerer under trening (for eksempel Q-tabellkoeffisienter). Prosessen med å finne de beste hyperparameterverdiene kalles **hyperparameteroptimalisering**, og det fortjener et eget tema.
+Alt i alt er det viktig å huske at hvor vellykket og god læringsprosessen er, i stor grad avhenger av parametere som læringsrate, reduksjon av læringsraten og diskonteringsfaktor. Disse kalles ofte **hyperparametere**, for å skille dem fra **parametere**, som vi optimaliserer under treningen (for eksempel koeffisientene i Q-Table). Prosessen med å finne de beste verdiene for hyperparametrene kalles **hyperparameteroptimalisering**, og fortjener et eget tema.
 
-## [Post-forelesningsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
 ## Oppgave 
 [En mer realistisk verden](assignment.md)

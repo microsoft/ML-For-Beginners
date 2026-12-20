@@ -1,118 +1,118 @@
-# Sentimentų analizė su viešbučių apžvalgomis - duomenų apdorojimas
+# Sentimentų analizė pagal viešbučių atsiliepimus – duomenų apdorojimas
 
-Šiame skyriuje naudosite ankstesnėse pamokose išmoktas technikas, kad atliktumėte didelio duomenų rinkinio tyrimą. Kai gerai suprasite įvairių stulpelių naudingumą, išmoksite:
+Šiame skyriuje pritaikysite ankstesnėse pamokose išmoktas technikas didelei duomenų aibei tirti ir atlikti tiriamąją duomenų analizę. Gerai supratę įvairių stulpelių naudą, sužinosite: 
 
 - kaip pašalinti nereikalingus stulpelius
 - kaip apskaičiuoti naujus duomenis remiantis esamais stulpeliais
-- kaip išsaugoti gautą duomenų rinkinį, kad galėtumėte jį naudoti galutiniame iššūkyje
+- kaip išsaugoti gautą duomenų rinkinį, kad galėtumėte jį naudoti baigiamajame iššūkyje
 
-## [Prieš paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Viktorina prieš paskaitą](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Įvadas
 
-Iki šiol sužinojote, kad tekstiniai duomenys labai skiriasi nuo skaitinių duomenų tipų. Jei tekstą parašė ar pasakė žmogus, jį galima analizuoti, kad būtų nustatyti modeliai, dažniai, sentimentai ir prasmė. Ši pamoka nukelia jus į realų duomenų rinkinį su realiu iššūkiu: **[515K viešbučių apžvalgos Europoje](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, kuris turi [CC0: viešosios domeno licenciją](https://creativecommons.org/publicdomain/zero/1.0/). Duomenys buvo surinkti iš Booking.com viešų šaltinių. Duomenų rinkinio kūrėjas yra Jiashen Liu.
+Iki šiol sužinojote, kad tekstiniai duomenys gerokai skiriasi nuo skaitinių duomenų. Jei tekstą parašė ar ištarė žmogus, jį galima analizuoti ieškant dėsningumų ir dažnių, nuotaikų bei reikšmių. Šioje pamokoje nagrinėsite tikrą duomenų rinkinį ir spręsite tikrą iššūkį: **[515 tūkst. viešbučių atsiliepimų Europoje](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** ir jam taikoma [CC0: viešojo domeno licencija](https://creativecommons.org/publicdomain/zero/1.0/). Duomenys buvo surinkti iš viešų Booking.com šaltinių. Duomenų rinkinio kūrėjas – Jiashen Liu.
 
 ### Pasiruošimas
 
 Jums reikės:
 
-* Galimybės paleisti .ipynb užrašų knygeles naudojant Python 3
+* galimybės naudoti .ipynb bloknotus su Python 3
 * pandas
-* NLTK, [kurį turėtumėte įdiegti lokaliai](https://www.nltk.org/install.html)
-* Duomenų rinkinio, kuris yra prieinamas Kaggle [515K viešbučių apžvalgos Europoje](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Jo dydis yra apie 230 MB išpakuotas. Atsisiųskite jį į šaknies `/data` aplanką, susijusį su šiomis NLP pamokomis.
+* NLTK, [kurį reikėtų įsidiegti vietoje](https://www.nltk.org/install.html)
+* duomenų rinkinio, pasiekiamo Kaggle platformoje [515 tūkst. viešbučių atsiliepimų Europoje](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Išskleistas jis užima apie 230 MB. Atsisiųskite jį į šakniniame kataloge esantį `/data` aplanką, susietą su šiomis NLP pamokomis.
 
-## Duomenų tyrimas
+## Tiriamoji duomenų analizė
 
-Šis iššūkis daro prielaidą, kad kuriate viešbučių rekomendacijų botą, naudodami sentimentų analizę ir svečių apžvalgų įvertinimus. Duomenų rinkinys, kurį naudosite, apima 1493 skirtingų viešbučių apžvalgas iš 6 miestų.
+Šiame iššūkyje daroma prielaida, kad kuriate viešbučių rekomendavimo pokalbių robotą, naudojantį nuotaikų analizę ir svečių atsiliepimų balus. Naudojamame duomenų rinkinyje yra atsiliepimų apie 1493 skirtingus viešbučius 6 miestuose. 
 
-Naudodami Python, viešbučių apžvalgų duomenų rinkinį ir NLTK sentimentų analizę, galite sužinoti:
+Naudodami Python, viešbučių atsiliepimų duomenų rinkinį ir NLTK nuotaikų analizę, galėtumėte išsiaiškinti:
 
-* Kokie yra dažniausiai naudojami žodžiai ir frazės apžvalgose?
-* Ar oficialios *žymos*, apibūdinančios viešbutį, koreliuoja su apžvalgų įvertinimais (pvz., ar tam tikro viešbučio *Šeima su mažais vaikais* apžvalgos yra labiau neigiamos nei *Kelionė vienam*, galbūt nurodant, kad jis geriau tinka *Kelionėms vienam*)?
-* Ar NLTK sentimentų įvertinimai „sutampa“ su viešbučio apžvalgininko skaitiniu įvertinimu?
+* Kokie žodžiai ir frazės atsiliepimuose vartojami dažniausiai?
+* Ar oficialios *žymos,* apibūdinančios viešbutį, susijusios su atsiliepimų balais, (pavyzdžiui, ar tam tikras viešbutis sulaukia daugiau neigiamų atsiliepimų iš  *Family with young children* nei iš *Solo traveller,*, galbūt tai rodytų, kad viešbutis labiau tinka *Solo travellers?*?)
+* Ar NLTK nuotaikų balai „sutampa“ su skaitiniu viešbučio vertintojo balu?
 
 #### Duomenų rinkinys
 
-Išnagrinėkime duomenų rinkinį, kurį atsisiuntėte ir išsaugojote lokaliai. Atidarykite failą redaktoriuje, pvz., VS Code arba net Excel.
+Panagrinėkime jūsų atsisiųstą ir vietoje išsaugotą duomenų rinkinį. Atidarykite failą naudodami redaktorių, pavyzdžiui, VS Code, arba net Excel.
 
-Duomenų rinkinio antraštės yra tokios:
+Duomenų rinkinio antraštės:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-Čia jos suskirstytos į grupes, kad būtų lengviau jas analizuoti:  
-##### Viešbučių stulpeliai
+Štai jos sugrupuotos taip, kad jas būtų lengviau peržiūrėti: 
+##### Viešbučio stulpeliai
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (platuma), `lng` (ilguma)
-  * Naudodami *lat* ir *lng* galite sukurti žemėlapį su Python, rodantį viešbučių vietas (galbūt spalvotai koduotas pagal neigiamas ir teigiamas apžvalgas)
-  * Hotel_Address nėra akivaizdžiai naudingas mums, ir greičiausiai jį pakeisime šalimi, kad būtų lengviau rūšiuoti ir ieškoti
+  * Naudodami *lat* ir *lng* galėtumėte su Python nubraižyti žemėlapį, kuriame būtų parodytos viešbučių vietos (galbūt spalvomis pažymint teigiamus ir neigiamus atsiliepimus)
+  * Hotel_Address mums nėra akivaizdžiai naudingas, todėl tikriausiai pakeisime jį šalies pavadinimu, kad būtų lengviau rūšiuoti ir ieškoti
 
-**Viešbučių meta-apžvalgų stulpeliai**
+**Viešbučio metaduomenų stulpeliai**
 
 * `Average_Score`
-  * Pasak duomenų rinkinio kūrėjo, šis stulpelis yra *Vidutinis viešbučio įvertinimas, apskaičiuotas remiantis naujausiu komentaru per pastaruosius metus*. Tai atrodo neįprastas būdas apskaičiuoti įvertinimą, tačiau tai yra surinkti duomenys, todėl kol kas galime juos priimti kaip faktą. 
+  * Pasak duomenų rinkinio kūrėjo, šis stulpelis rodo *vidutinį viešbučio balą, apskaičiuotą pagal naujausią per pastaruosius metus pateiktą komentarą*. Tai gana neįprastas balo apskaičiavimo būdas, bet tokie duomenys buvo surinkti, tad kol kas priimkime juos tokius, kokie yra. 
   
-  ✅ Remiantis kitais šio duomenų rinkinio stulpeliais, ar galite sugalvoti kitą būdą apskaičiuoti vidutinį įvertinimą?
+  ✅ Remdamiesi kitais šio rinkinio stulpeliais, ar galite sugalvoti kitą būdą vidutiniam balui apskaičiuoti?
 
 * `Total_Number_of_Reviews`
-  * Bendras apžvalgų skaičius, kurį šis viešbutis gavo - nėra aišku (be kodo rašymo), ar tai reiškia apžvalgas duomenų rinkinyje.
+  * Bendras šio viešbučio gautų atsiliepimų skaičius – neaišku, (jei neparašysime kodo,) ar tai nurodo duomenų rinkinyje esančių atsiliepimų skaičių.
 * `Additional_Number_of_Scoring`
-  * Tai reiškia, kad buvo pateiktas apžvalgos įvertinimas, bet apžvalgininkas neparašė teigiamos ar neigiamos apžvalgos
+  * Tai reiškia, kad buvo pateiktas atsiliepimo balas, tačiau vertintojas neparašė nei teigiamo, nei neigiamo atsiliepimo
 
-**Apžvalgų stulpeliai**
+**Atsiliepimų stulpeliai**
 
 - `Reviewer_Score`
-  - Tai skaitinė reikšmė su daugiausia 1 dešimtainiu skaičiumi tarp minimalių ir maksimalių reikšmių 2.5 ir 10
-  - Nėra paaiškinta, kodėl mažiausias galimas įvertinimas yra 2.5
+  - Tai skaitinė reikšmė su ne daugiau kaip vienu skaitmeniu po kablelio, patenkanti į intervalą nuo 2.5 iki 10
+  - Nepaaiškinta, kodėl mažiausias galimas balas yra 2.5
 - `Negative_Review`
-  - Jei apžvalgininkas nieko neparašė, šiame lauke bus "**No Negative**"
-  - Atkreipkite dėmesį, kad apžvalgininkas gali parašyti teigiamą apžvalgą neigiamų apžvalgų stulpelyje (pvz., "šiame viešbutyje nėra nieko blogo")
+  - Jei vertintojas nieko neparašė, šiame lauke bus nurodyta "**No Negative**"
+  - Atkreipkite dėmesį, kad vertintojas neigiamo atsiliepimo stulpelyje gali parašyti teigiamą atsiliepimą, (pavyzdžiui, „šiame viešbutyje nėra nieko blogo“)
 - `Review_Total_Negative_Word_Counts`
-  - Didesnis neigiamų žodžių skaičius rodo žemesnį įvertinimą (neatsižvelgiant į sentimentus)
+  - Didesnis neigiamų žodžių skaičius reiškia žemesnį balą, (neatsižvelgiant į teksto nuotaiką)
 - `Positive_Review`
-  - Jei apžvalgininkas nieko neparašė, šiame lauke bus "**No Positive**"
-  - Atkreipkite dėmesį, kad apžvalgininkas gali parašyti neigiamą apžvalgą teigiamų apžvalgų stulpelyje (pvz., "šiame viešbutyje nėra nieko gero")
+  - Jei vertintojas nieko neparašė, šiame lauke bus nurodyta "**No Positive**"
+  - Atkreipkite dėmesį, kad vertintojas teigiamo atsiliepimo stulpelyje gali parašyti neigiamą atsiliepimą, (pavyzdžiui, „šiame viešbutyje visiškai nėra nieko gero“)
 - `Review_Total_Positive_Word_Counts`
-  - Didesnis teigiamų žodžių skaičius rodo aukštesnį įvertinimą (neatsižvelgiant į sentimentus)
+  - Didesnis teigiamų žodžių skaičius reiškia aukštesnį balą, (neatsižvelgiant į teksto nuotaiką)
 - `Review_Date` ir `days_since_review`
-  - Galima taikyti šviežumo ar senumo matą apžvalgai (senesnės apžvalgos gali būti ne tokios tikslios kaip naujesnės, nes viešbučio valdymas pasikeitė, buvo atlikti renovacijos darbai, pridėtas baseinas ir pan.)
+  - Atsiliepimui galima pritaikyti naujumo arba senumo rodiklį, (nes senesni atsiliepimai gali būti ne tokie tikslūs kaip naujesni: galėjo pasikeisti viešbučio vadovybė, būti atlikta renovacija, įrengtas baseinas ir pan.)
 - `Tags`
-  - Tai trumpi aprašymai, kuriuos apžvalgininkas gali pasirinkti, kad apibūdintų, kokio tipo svečias jis buvo (pvz., vienas ar šeima), kokio tipo kambarį turėjo, kiek laiko viešėjo ir kaip pateikė apžvalgą. 
-  - Deja, šių žymų naudojimas yra problematiškas, žr. skyrių žemiau, kuriame aptariamas jų naudingumas
+  - Tai trumpi aprašai, kuriuos vertintojas gali pasirinkti, norėdamas nurodyti, kokio tipo svečias buvo, (pavyzdžiui, keliavo vienas arba su šeima), kokio tipo kambaryje apsistojo, kiek laiko viešėjo ir kaip pateikė atsiliepimą. 
+  - Deja, šių žymų naudojimas kelia problemų. Jų naudingumas aptariamas toliau esančiame skyriuje.
 
-**Apžvalgininkų stulpeliai**
+**Vertintojų stulpeliai**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Tai gali būti veiksnys rekomendacijų modelyje, pavyzdžiui, jei galėtumėte nustatyti, kad produktyvesni apžvalgininkai, turintys šimtus apžvalgų, dažniau būna neigiami nei teigiami. Tačiau bet kurioje konkrečioje apžvalgoje apžvalgininkas nėra identifikuojamas unikaliu kodu, todėl jo negalima susieti su apžvalgų rinkiniu. Yra 30 apžvalgininkų, turinčių 100 ar daugiau apžvalgų, tačiau sunku suprasti, kaip tai gali padėti rekomendacijų modeliui.
+  - Tai galėtų būti veiksnys rekomendavimo modelyje, pavyzdžiui, jei pavyktų nustatyti, kad itin aktyvūs vertintojai, parašę šimtus atsiliepimų, dažniau pateikia neigiamus, o ne teigiamus atsiliepimus. Tačiau konkretaus atsiliepimo vertintojas nėra nurodytas unikaliu kodu, todėl jo negalima susieti su atsiliepimų rinkiniu. Yra 30 vertintojų, parašiusių bent 100 atsiliepimų, bet sunku įsivaizduoti, kaip tai galėtų padėti rekomendavimo modeliui.
 - `Reviewer_Nationality`
-  - Kai kurie žmonės gali manyti, kad tam tikros tautybės yra labiau linkusios pateikti teigiamą ar neigiamą apžvalgą dėl nacionalinio polinkio. Būkite atsargūs, kurdami tokius anekdotinius požiūrius į savo modelius. Tai yra nacionaliniai (ir kartais rasiniai) stereotipai, o kiekvienas apžvalgininkas buvo individas, kuris rašė apžvalgą remdamasis savo patirtimi. Ji galėjo būti filtruota per daugelį lęšių, tokių kaip ankstesni viešbučių apsilankymai, kelionės atstumas ir asmeninis temperamentas. Manyti, kad jų tautybė buvo apžvalgos įvertinimo priežastis, yra sunku pateisinti.
+  - Kai kas gali manyti, kad tam tikrų tautybių žmonės dėl tautinio polinkio dažniau pateikia teigiamus arba neigiamus atsiliepimus. Būkite atsargūs įtraukdami tokias anekdotines įžvalgas į savo modelius. Tai tautiniai, (o kartais ir rasiniai,) stereotipai; kiekvienas vertintojas buvo atskiras žmogus, parašęs atsiliepimą remdamasis savo patirtimi. Ją galėjo paveikti daugybė veiksnių, pavyzdžiui, ankstesnės viešnagės viešbučiuose, kelionės atstumas ir asmeninis temperamentas. Sunku pagrįsti teiginį, kad atsiliepimo balą lėmė vertintojo tautybė.
 
 ##### Pavyzdžiai
 
-| Vidutinis Įvertinimas | Bendras Apžvalgų Skaičius | Apžvalgininko Įvertinimas | Neigiama <br />Apžvalga                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Teigiama Apžvalga                 | Žymos                                                                                      |
-| --------------------- | ------------------------ | ------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8                  | 1945                    | 2.5                      | Šiuo metu tai nėra viešbutis, o statybvietė. Buvau terorizuotas nuo ankstyvo ryto ir visą dieną nepriimtinu statybų triukšmu, ilsėdamasis po ilgos kelionės ir dirbdamas kambaryje. Žmonės dirbo visą dieną, t. y. su gręžtuvais gretimuose kambariuose. Paprašiau pakeisti kambarį, bet tylus kambarys nebuvo prieinamas. Dar blogiau, man buvo per daug apmokestinta. Išsiregistravau vakare, nes turėjau ankstyvą skrydį ir gavau tinkamą sąskaitą. Kitą dieną viešbutis be mano sutikimo padarė dar vieną mokestį, viršijantį užsakymo kainą. Tai siaubinga vieta. Nepunykite savęs užsisakydami čia. | Nieko. Siaubinga vieta. Venkite. | Verslo kelionė, Pora, Standartinis dvivietis kambarys, Viešėjo 2 naktis |
+| Vidutinis balas | Bendras atsiliepimų skaičius | Vertintojo balas | Neigiamas <br />atsiliepimas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Teigiamas atsiliepimas                 | Žymos                                                                                      |
+| -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| 7.8            | 1945                   | 2.5              | Šiuo metu tai ne viešbutis, o statybvietė. Nuo pat ankstyvo ryto ir visą dieną, kol ilsėjausi po ilgos kelionės ir dirbau kambaryje, mane kankino nepriimtinas statybų triukšmas. Žmonės visą dieną dirbo gretimuose kambariuose, pavyzdžiui, kalė perforatoriais. Paprašiau pakeisti kambarį, bet laisvo tylaus kambario nebuvo. Dar blogiau – iš manęs paėmė per didelį mokestį. Kadangi turėjau išvykti labai anksti, vakare išsiregistravau ir gavau tinkamą sąskaitą. Po dienos viešbutis be mano sutikimo nuskaičiavo dar vieną sumą, viršijančią užsakymo kainą. Tai siaubinga vieta. Nekankinkite savęs – neužsisakykite čia. | Nieko. Siaubinga vieta. Venkite jos. | Verslo kelionė                                Pora Standartinis dvivietis kambarys Viešnagė truko 2 naktis |
 
-Kaip matote, šis svečias neturėjo laimingos viešnagės šiame viešbutyje. Viešbutis turi gerą vidutinį įvertinimą - 7.8 ir 1945 apžvalgas, tačiau šis apžvalgininkas suteikė jam 2.5 ir parašė 115 žodžių apie tai, kaip neigiama buvo jų viešnagė. Jei jie nieko neparašė teigiamų apžvalgų stulpelyje, galite manyti, kad nebuvo nieko teigiamo, tačiau jie parašė 7 įspėjimo žodžius. Jei tiesiog skaičiuotume žodžius, o ne jų prasmę ar sentimentus, galėtume turėti iškreiptą apžvalgininko ketinimų vaizdą. Keista, jų įvertinimas 2.5 yra painus, nes jei viešnagė buvo tokia bloga, kodėl suteikti bet kokius taškus? Išnagrinėjus duomenų rinkinį atidžiai, matysite, kad mažiausias galimas įvertinimas yra 2.5, o ne 0. Didžiausias galimas įvertinimas yra 10.
+Kaip matote, šis svečias viešbutyje praleido nemalonią viešnagę. Vidutinis viešbučio balas yra geras – 7.8, o atsiliepimų skaičius siekia 1945, tačiau šis vertintojas skyrė 2.5 balo ir parašė 115 žodžių apie tai, kokia nemaloni buvo jo viešnagė. Jei jis nebūtų parašęs nieko į Positive_Review stulpelį, galėtumėte manyti, kad nebuvo nieko teigiamo, bet jis parašė 7 įspėjamuosius žodžius. Jei skaičiuotume vien žodžius, neatsižvelgdami į jų reikšmę ar nuotaiką, galėtume klaidingai suprasti vertintojo ketinimus. Keista, bet jo 2.5 balo įvertinimas glumina: jei viešnagė buvo tokia bloga, kodėl jis skyrė bent kiek balų? Atidžiai išnagrinėję duomenų rinkinį pamatysite, kad mažiausias galimas balas yra 2.5, o ne 0. Didžiausias galimas balas – 10.
 
 ##### Žymos
 
-Kaip minėta aukščiau, iš pirmo žvilgsnio idėja naudoti `Tags` duomenims kategorizuoti atrodo prasminga. Deja, šios žymos nėra standartizuotos, o tai reiškia, kad tam tikrame viešbutyje pasirinkimai gali būti *Vienvietis kambarys*, *Dviejų lovų kambarys* ir *Dvivietis kambarys*, tačiau kitame viešbutyje jie yra *Deluxe vienvietis kambarys*, *Klasikinis karalienės kambarys* ir *Executive karaliaus kambarys*. Tai gali būti tie patys dalykai, tačiau yra tiek daug variantų, kad pasirinkimas tampa:
+Kaip minėta pirmiau, iš pirmo žvilgsnio atrodo prasminga naudoti `Tags` duomenims suskirstyti pagal kategorijas. Deja, šios žymos nėra standartizuotos, todėl skirtinguose viešbučiuose galimi tokie variantai: *Single room*, *Twin room*, ir *Double room,*, o kitame viešbutyje – *Deluxe Single Room,*, *Classic Queen Room*, ir *Executive King Room.*. Tai gali reikšti tą patį, tačiau variantų tiek daug, kad tenka rinktis iš dviejų galimybių:
 
-1. Bandymas pakeisti visus terminus į vieną standartą, kuris yra labai sunkus, nes neaišku, koks būtų konversijos kelias kiekvienu atveju (pvz., *Klasikinis vienvietis kambarys* atitinka *Vienvietis kambarys*, tačiau *Superior Queen Room with Courtyard Garden or City View* yra daug sunkiau susieti)
+1. Pabandyti visus terminus suvienodinti, o tai labai sudėtinga, nes neaišku, kaip kiekvienu atveju juos reikėtų konvertuoti (pavyzdžiui, *Classic single room* atitinka *Single room,* tačiau *Superior Queen Room with Courtyard Garden or City View* susieti su atitinkamu variantu daug sunkiau)
 
-1. Galime taikyti NLP metodą ir matuoti tam tikrų terminų, pvz., *Solo*, *Verslo keliautojas* arba *Šeima su mažais vaikais*, dažnį, kaip jie taikomi kiekvienam viešbučiui, ir įtraukti tai į rekomendaciją  
+1. Galime taikyti NLP metodą ir išmatuoti tam tikrų terminų, pavyzdžiui, *Solo,*, *Business Traveller,*, arba *Family with young kids,* dažnį kiekviename viešbutyje ir įtraukti šį veiksnį į rekomendaciją  
 
-Žymos paprastai (bet ne visada) yra vienas laukas, kuriame yra 5–6 kableliais atskirtos reikšmės, atitinkančios *Kelionės tipą*, *Svečių tipą*, *Kambario tipą*, *Naktų skaičių* ir *Įrenginį, kuriuo pateikta apžvalga*. Tačiau kadangi kai kurie apžvalgininkai neužpildo kiekvieno lauko (jie gali palikti vieną tuščią), reikšmės ne visada yra ta pačia tvarka.
+Žymos paprastai būna (bet ne visada –) viename lauke pateiktas 5–6 kableliais atskirtų reikšmių sąrašas, atitinkantis šias kategorijas: *kelionės tipas*, *svečių tipas*, *kambario tipas*, *naktų skaičius*, ir *įrenginio, kuriuo pateiktas atsiliepimas, tipas*. Tačiau kai kurie vertintojai užpildo ne visus laukus, (vieną lauką gali palikti tuščią,)todėl reikšmių tvarka ne visada vienoda.
 
-Pavyzdžiui, paimkime *Grupės tipą*. Šiame lauke `Tags` stulpelyje yra 1025 unikalios galimybės, ir, deja, tik kai kurios iš jų nurodo grupę (kai kurios yra kambario tipas ir pan.). Jei filtruojate tik tuos, kurie mini šeimą, rezultatai apima daugybę *Šeimos kambario* tipo rezultatų. Jei įtraukiate terminą *su*, t. y. skaičiuojate *Šeima su* reikšmes, rezultatai yra geresni, nes daugiau nei 80 000 iš 515 000 rezultatų turi frazę "Šeima su mažais vaikais" arba "Šeima su vyresniais vaikais".
+Pavyzdžiui, panagrinėkime *grupės tipą.*. Šiame lauke yra 1025 unikalios reikšmės `Tags` stulpelyje, ir, deja, tik dalis jų nurodo grupę; (kai kurios nurodo kambario tipą ir pan.). Jei atrinksite tik tas reikšmes, kuriose minima šeima, rezultatuose bus daug *Family room* tipo reikšmių. Jei įtrauksite žodį *with,*, t. y. skaičiuosite reikšmes, kuriose yra *Family with,* rezultatai bus geresni: iš 515 000 rezultatų daugiau nei 80 000 bus su frazėmis „Family with young children“ arba „Family with older children“.
 
-Tai reiškia, kad žymų stulpelis nėra visiškai nenaudingas mums, tačiau reikės šiek tiek darbo, kad jis būtų naudingas.
+Taigi žymų stulpelis nėra visiškai nenaudingas, tačiau reikės padirbėti, kad jis taptų naudingas.
 
-##### Vidutinis viešbučio įvertinimas
+##### Vidutinis viešbučio balas
 
-Duomenų rinkinyje yra keletas keistenybių ar neatitikimų, kurių negaliu suprasti, tačiau jie iliustruojami čia, kad būtumėte informuoti apie juos, kai kuriate savo modelius. Jei suprasite, prašome pranešti mums diskusijų skyriuje!
+Duomenų rinkinyje yra keletas keistų dalykų ar neatitikimų, kurių negaliu paaiškinti. Juos pateikiu čia, kad žinotumėte apie juos kurdami savo modelius. Jei rasite paaiškinimą, praneškite mums diskusijų skiltyje!
 
-Duomenų rinkinyje yra šie stulpeliai, susiję su vidutiniu įvertinimu ir apžvalgų skaičiumi:
+Duomenų rinkinyje yra šie stulpeliai, susiję su vidutiniu balu ir atsiliepimų skaičiumi: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,20 +120,26 @@ Duomenų rinkinyje yra šie stulpeliai, susiję su vidutiniu įvertinimu ir apž
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Viešbutis, turintis daugiausiai apžvalgų šiame duomenų rinkinyje, yra *Britannia International Hotel Canary Wharf* su 4789 apžvalgomis iš 515 000. Tačiau jei pažvelgsime į `Total_Number_of_Reviews` reikšmę šiam viešbučiui, ji yra 9086. Galite manyti, kad yra daug daugiau įvertinimų be apžvalgų, todėl galbūt turėtume pridėti `Additional_Number_of_Scoring` stulpelio reikšmę. Ta reikšmė yra 2682, ir pridėjus ją prie 4789 gauname 7471, kuris vis dar yra 1615 mažesnis nei `Total_Number_of_Reviews`.
+Daugiausia atsiliepimų šiame duomenų rinkinyje turintis viešbutis yra *Britannia International Hotel Canary Wharf* – 4789 iš 515 000 atsiliepimų. Tačiau pažvelgus į šio viešbučio `Total_Number_of_Reviews` reikšmę, matyti, kad ji yra 9086. Galima numanyti, kad yra daug daugiau balų be atsiliepimų, tad gal reikėtų pridėti `Additional_Number_of_Scoring` stulpelio reikšmę. Ji yra 2682, o pridėjus ją prie 4789 gauname 7471 – vis tiek 1615 mažiau nei `Total_Number_of_Reviews`. 
 
-Jei paimsite `Average_Score` stulpelį, galite manyti, kad tai yra vidurkis apžvalgų duomenų rinkinyje, tačiau Kaggle aprašymas yra "*Vidutinis viešbučio įvertinimas, apskaičiuotas remiantis naujausiu komentaru per pastaruosius metus*". Tai neatrodo labai naudinga, tačiau galime apskaičiuoti savo vidurk
-> 🚨 Pastaba dėl atsargumo
+Jei paimtumėte `Average_Score` stulpelius, galėtumėte manyti, kad tai yra duomenų rinkinio atsiliepimų vidurkis, tačiau Kaggle pateiktame apraše nurodyta, kad tai yra "*vidutinis viešbučio balas, apskaičiuotas pagal naujausią per pastaruosius metus pateiktą komentarą*". Tai neatrodo labai naudinga, tačiau galime apskaičiuoti savo vidurkį pagal duomenų rinkinyje pateiktus atsiliepimų balus. Pavyzdžiui, to paties viešbučio nurodytas vidutinis balas yra 7.1, o apskaičiuotas balas – (vidutinis vertintojų balas *šiame* duomenų rinkinyje) – 6.8. Tai artima, bet ne ta pati reikšmė, ir galime tik spėlioti, kad atsiliepimų balai `Additional_Number_of_Scoring` padidino vidurkį iki 7.1. Deja, neturėdami būdo šiam teiginiui patikrinti ar įrodyti, negalime patikimai naudoti `Average_Score`, `Additional_Number_of_Scoring` ir `Total_Number_of_Reviews` kai jie pagrįsti duomenimis, kurių neturime, arba į juos nurodo.
+
+Dar painiau, kad antras pagal atsiliepimų skaičių viešbutis turi apskaičiuotą 8.12 vidutinį balą, o duomenų rinkinyje nurodyta `Average_Score` 8.1. Ar šis teisingas balas tėra sutapimas, ar pirmojo viešbučio reikšmė yra neatitikimas? 
+
+Jei manytume, kad šie viešbučiai gali būti išskirtys, o daugumos reikšmės sutampa, (bet kai kurios dėl tam tikros priežasties – ne,) toliau parašysime trumpą programą, kad išnagrinėtume duomenų rinkinio reikšmes ir nustatytume, kaip jas reikėtų naudoti, (arba nenaudoti,) .
+
+> 🚨 Įspėjimas
 >
-> Dirbant su šiuo duomenų rinkiniu, jūs rašysite kodą, kuris apskaičiuos kažką iš teksto, nereikalaujant, kad jūs patys skaitytumėte ar analizuotumėte tekstą. Tai yra NLP esmė – interpretuoti prasmę ar nuotaiką, nereikalaujant žmogaus įsikišimo. Tačiau gali būti, kad jūs perskaitysite kai kurias neigiamas apžvalgas. Rekomenduoju to nedaryti, nes to nereikia. Kai kurios iš jų yra kvailos arba nesvarbios neigiamos viešbučių apžvalgos, pavyzdžiui, „Oras nebuvo geras“, kas yra už viešbučio ar bet kieno kontrolės ribų. Tačiau kai kurios apžvalgos turi ir tamsiąją pusę. Kartais neigiamos apžvalgos yra rasistinės, seksistinės ar diskriminuojančios pagal amžių. Tai yra apmaudu, bet tikėtina, kai duomenų rinkinys surinktas iš viešos svetainės. Kai kurie apžvalgininkai palieka atsiliepimus, kurie gali būti nemalonūs, nepatogūs ar sukelti neigiamas emocijas. Geriau leisti kodui įvertinti nuotaiką, nei skaityti juos pačiam ir jaustis prastai. Vis dėlto, tokių apžvalgų yra mažuma, tačiau jos vis tiek egzistuoja.
-## Pratimai - Duomenų tyrinėjimas
-### Duomenų įkėlimas
+> Dirbdami su šiuo duomenų rinkiniu rašysite kodą, kuris apskaičiuoja tam tikrus dalykus iš teksto, jums patiems jo neskaitant ir neanalizuojant. Tai ir yra NLP esmė – suprasti reikšmę ar nuotaiką, kai to nereikia daryti žmogui. Vis dėlto gali būti, kad perskaitysite kai kuriuos neigiamus atsiliepimus. Raginu jūsų to nedaryti, nes to nereikia. Kai kurie atsiliepimai yra kvaili arba nepagrįstai neigiami, pavyzdžiui: „Oras nebuvo puikus“ – tai nepriklauso nuo viešbučio ar, tiesą sakant, nuo niekieno. Tačiau kai kuriuose atsiliepimuose esama ir tamsiosios pusės. Kartais neigiami atsiliepimai būna rasistiniai, seksistiniai arba diskriminuojantys dėl amžiaus. Tai apgailėtina, tačiau to galima tikėtis iš viešoje svetainėje surinkto duomenų rinkinio. Kai kurie atsiliepimų autoriai rašo tai, kas jums gali pasirodyti atgrasu, kelti nejaukumą ar nuliūdinti. Verčiau leiskite kodui įvertinti nuotaiką, užuot patys skaitę atsiliepimus ir dėl jų nusiminę. Vis dėlto tokius dalykus rašo tik mažuma, nors tokių žmonių yra. 
 
-Užteks vizualiai nagrinėti duomenis, dabar parašysite šiek tiek kodo ir gausite atsakymus! Šiame skyriuje naudojama pandas biblioteka. Pirmoji užduotis – įsitikinti, kad galite įkelti ir perskaityti CSV duomenis. Pandas biblioteka turi greitą CSV įkėlimo funkciją, o rezultatas patalpinamas į duomenų rėmelį, kaip ir ankstesnėse pamokose. CSV, kurį įkeliame, turi daugiau nei pusę milijono eilučių, bet tik 17 stulpelių. Pandas suteikia daug galingų būdų sąveikauti su duomenų rėmeliu, įskaitant galimybę atlikti operacijas kiekvienoje eilutėje.
+## Praktinė užduotis – duomenų tyrinėjimas
+### Įkelkite duomenis
 
-Nuo šios pamokos dalies bus pateikiami kodo fragmentai, paaiškinimai apie kodą ir diskusijos apie tai, ką reiškia rezultatai. Naudokite pridėtą _notebook.ipynb_ savo kodui.
+Pakanka apžiūrinėti duomenis – dabar parašysite kodą ir gausite atsakymus! Šiame skyriuje naudojama pandas biblioteka. Pirmiausia turite įsitikinti, kad galite įkelti ir perskaityti CSV duomenis. pandas bibliotekoje yra greita CSV įkėlimo priemonė, o rezultatas įkeliamas į duomenų rėmelį, kaip ir ankstesnėse pamokose. Įkeliamame CSV faile yra daugiau nei pusė milijono eilučių, bet tik 17 stulpelių. pandas suteikia daug veiksmingų būdų dirbti su duomenų rėmeliu, įskaitant galimybę atlikti operacijas su kiekviena eilute. 
 
-Pradėkime nuo duomenų failo įkėlimo, kurį naudosite:
+Toliau šioje pamokoje rasite kodo fragmentų, paaiškinimų apie kodą ir aptarimų, ką reiškia gauti rezultatai. Naudokite pridėtą _notebook.ipynb_ savo kodui rašyti.
+
+Pradėkime nuo duomenų failo, kurį naudosite, įkėlimo:
 
 ```python
 # Load the hotel reviews from CSV
@@ -148,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Kai duomenys jau įkelti, galime atlikti tam tikras operacijas su jais. Laikykite šį kodą programos viršuje kitai daliai.
+Dabar, kai duomenys įkelti, galime atlikti su jais įvairias operacijas. Kitoje dalyje palikite šį kodą programos viršuje.
 
-## Duomenų tyrinėjimas
+## Tyrinėkite duomenis
 
-Šiuo atveju duomenys jau yra *švarūs*, tai reiškia, kad jie paruošti darbui ir neturi simbolių kitomis kalbomis, kurie galėtų sutrikdyti algoritmus, tikinčius, kad duomenys yra tik anglų kalba.
+Šiuo atveju duomenys jau yra *išvalyti*, tai reiškia, kad jie paruošti darbui ir juose nėra kitų kalbų simbolių, kurie galėtų suklaidinti algoritmus, tikinčius, jog tekstą sudaro tik angliški simboliai. 
 
-✅ Gali tekti dirbti su duomenimis, kuriems reikalingas pradinis apdorojimas prieš taikant NLP technikas, bet ne šį kartą. Jei reikėtų, kaip tvarkytumėte ne angliškus simbolius?
+✅ Gali tekti dirbti su duomenimis, kuriuos prieš taikant NLP metodus reikia iš anksto apdoroti ir suformatuoti, tačiau šįkart to nereikia. Kaip tvarkytumėtės su kitų kalbų simboliais, jei to prireiktų?
 
-Skirkite akimirką, kad įsitikintumėte, jog įkėlus duomenis galite juos tyrinėti naudodami kodą. Labai lengva susitelkti į `Negative_Review` ir `Positive_Review` stulpelius. Jie užpildyti natūraliu tekstu, kurį apdoros jūsų NLP algoritmai. Bet palaukite! Prieš pasinerdami į NLP ir sentimentų analizę, turėtumėte sekti žemiau pateiktą kodą, kad patikrintumėte, ar duomenų rinkinyje pateiktos reikšmės atitinka tas, kurias apskaičiuojate naudodami pandas.
+Skirkite akimirką ir įsitikinkite, kad įkėlę duomenis galite juos tyrinėti naudodami kodą. Labai lengva susitelkti į `Negative_Review` ir `Positive_Review` stulpelius. Juose yra natūralios kalbos tekstas, kurį apdoros jūsų NLP algoritmai. Bet palaukite! Prieš imdamiesi NLP ir nuotaikų analizės, vadovaukitės toliau pateiktu kodu ir patikrinkite, ar duomenų rinkinyje pateiktos reikšmės sutampa su tomis, kurias apskaičiuojate naudodami pandas.
 
-## Duomenų rėmelio operacijos
+## Operacijos su duomenų rėmeliais
 
-Pirmoji užduotis šioje pamokoje yra patikrinti, ar šie teiginiai teisingi, parašant kodą, kuris nagrinėja duomenų rėmelį (jo nekeisdami).
+Pirmoji šios pamokos užduotis – parašyti kodą, kuris išnagrinėja duomenų rėmelį ir patikrina, ar teisingi šie teiginiai (jo nekeisdamas).
 
-> Kaip ir daugelis programavimo užduočių, yra keletas būdų tai atlikti, tačiau gera praktika yra tai daryti kuo paprasčiau ir lengviau, ypač jei tai bus lengviau suprasti, kai vėliau grįšite prie šio kodo. Dirbant su duomenų rėmeliais, yra išsamus API, kuris dažnai turi efektyvų būdą atlikti tai, ko norite.
+> Kaip ir daugelį programavimo užduočių, šią galima atlikti keliais būdais, tačiau patartina rinktis paprasčiausią ir lengviausiai suprantamą būdą, ypač jei vėliau norėsite grįžti prie šio kodo. Duomenų rėmeliams skirtas išsamus API, kuriame dažnai rasite veiksmingą būdą norimam rezultatui pasiekti.
 
-Traktuokite šiuos klausimus kaip programavimo užduotis ir pabandykite atsakyti į juos nesinaudodami sprendimu.
+Laikykite šiuos klausimus programavimo užduotimis ir pabandykite į juos atsakyti nežiūrėdami į sprendimą. 
 
-1. Išspausdinkite duomenų rėmelio *formą* (forma – tai eilučių ir stulpelių skaičius).
-2. Apskaičiuokite apžvalgininkų tautybių dažnio skaičiavimą:
+1. Atspausdinkite duomenų rėmelio *shape* kurį ką tik įkėlėte, (shape nurodo eilučių ir stulpelių skaičių)
+2. Apskaičiuokite atsiliepimų autorių tautybių dažnių pasiskirstymą:
    1. Kiek skirtingų reikšmių yra stulpelyje `Reviewer_Nationality` ir kokios jos?
-   2. Kokia apžvalgininkų tautybė yra dažniausia duomenų rinkinyje (išspausdinkite šalį ir apžvalgų skaičių)?
-   3. Kokios yra kitos 10 dažniausiai pasitaikančių tautybių ir jų dažnio skaičiavimas?
-3. Koks buvo dažniausiai apžvelgtas viešbutis kiekvienai iš 10 dažniausiai pasitaikančių apžvalgininkų tautybių?
-4. Kiek apžvalgų yra kiekvienam viešbučiui (viešbučių dažnio skaičiavimas) duomenų rinkinyje?
-5. Nors duomenų rinkinyje yra stulpelis `Average_Score` kiekvienam viešbučiui, taip pat galite apskaičiuoti vidutinį balą (apskaičiuodami visų apžvalgininkų balų vidurkį duomenų rinkinyje kiekvienam viešbučiui). Pridėkite naują stulpelį prie savo duomenų rėmelio su stulpelio pavadinimu `Calc_Average_Score`, kuriame yra apskaičiuotas vidurkis.
-6. Ar yra viešbučių, kurių (suapvalinus iki 1 dešimtainės vietos) `Average_Score` ir `Calc_Average_Score` yra vienodi?
-   1. Pabandykite parašyti Python funkciją, kuri priima Series (eilutę) kaip argumentą ir palygina reikšmes, išspausdindama pranešimą, kai reikšmės nesutampa. Tada naudokite `.apply()` metodą, kad apdorotumėte kiekvieną eilutę su funkcija.
-7. Apskaičiuokite ir išspausdinkite, kiek eilučių turi stulpelio `Negative_Review` reikšmes "No Negative".
-8. Apskaičiuokite ir išspausdinkite, kiek eilučių turi stulpelio `Positive_Review` reikšmes "No Positive".
-9. Apskaičiuokite ir išspausdinkite, kiek eilučių turi stulpelio `Positive_Review` reikšmes "No Positive" **ir** stulpelio `Negative_Review` reikšmes "No Negative".
+   2. Kokia atsiliepimų autoriaus tautybė duomenų rinkinyje pasitaiko dažniausiai (atspausdinkite šalį ir atsiliepimų skaičių)?
+   3. Kokios yra kitos 10 dažniausiai pasitaikančių tautybių ir koks jų dažnis?
+3. Kuris viešbutis sulaukė daugiausia atsiliepimų iš kiekvienos iš 10 dažniausiai pasitaikančių atsiliepimų autorių tautybių?
+4. Kiek atsiliepimų tenka kiekvienam viešbučiui (viešbučių dažnių pasiskirstymas) duomenų rinkinyje?
+5. Nors duomenų rinkinyje kiekvienam viešbučiui yra `Average_Score` stulpelis, taip pat galite apskaičiuoti vidutinį balą (apskaičiuodami kiekvieno viešbučio visų duomenų rinkinio atsiliepimų autorių balų vidurkį). Įtraukite į duomenų rėmelį naują stulpelį, kurio antraštė `Calc_Average_Score` ir kuriame būtų apskaičiuotas vidurkis. 
+6. Ar yra viešbučių, kurių (suapvalintas iki vieno skaitmens po kablelio) `Average_Score` ir `Calc_Average_Score`?
+   1. Pabandykite parašyti Python funkciją, kuri priima Series (eilutę) kaip argumentą ir palygina reikšmes, o kai jos nesutampa, išspausdina pranešimą. Tada naudokite `.apply()` metodą, kad funkcija būtų pritaikyta kiekvienai eilutei.
+7. Apskaičiuokite ir atspausdinkite eilučių, kurių stulpelio `Negative_Review` reikšmė yra „No Negative“, skaičių 
+8. Apskaičiuokite ir atspausdinkite eilučių, kurių stulpelio `Positive_Review` reikšmė yra „No Positive“, skaičių
+9. Apskaičiuokite ir atspausdinkite eilučių, kurių stulpelio `Positive_Review` reikšmė yra „No Positive“, skaičių **ir** `Negative_Review` reikšmė yra „No Negative“
+### Kodo sprendimai
 
-### Kodo atsakymai
-
-1. Išspausdinkite duomenų rėmelio *formą* (forma – tai eilučių ir stulpelių skaičius).
+1. Atspausdinkite duomenų rėmelio *shape* kurį ką tik įkėlėte, (shape nurodo eilučių ir stulpelių skaičių)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Apskaičiuokite apžvalgininkų tautybių dažnio skaičiavimą:
+2. Apskaičiuokite atsiliepimų autorių tautybių dažnių pasiskirstymą:
 
    1. Kiek skirtingų reikšmių yra stulpelyje `Reviewer_Nationality` ir kokios jos?
-   2. Kokia apžvalgininkų tautybė yra dažniausia duomenų rinkinyje (išspausdinkite šalį ir apžvalgų skaičių)?
+   2. Kokia atsiliepimų autoriaus tautybė duomenų rinkinyje pasitaiko dažniausiai (atspausdinkite šalį ir atsiliepimų skaičių)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -216,7 +221,7 @@ Traktuokite šiuos klausimus kaip programavimo užduotis ir pabandykite atsakyti
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Kokios yra kitos 10 dažniausiai pasitaikančių tautybių ir jų dažnio skaičiavimas?
+   3. Kokios yra kitos 10 dažniausiai pasitaikančių tautybių ir koks jų dažnis?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -239,7 +244,7 @@ Traktuokite šiuos klausimus kaip programavimo užduotis ir pabandykite atsakyti
        France                        7296
       ```
 
-3. Koks buvo dažniausiai apžvelgtas viešbutis kiekvienai iš 10 dažniausiai pasitaikančių apžvalgininkų tautybių?
+3. Kuris viešbutis sulaukė daugiausia atsiliepimų iš kiekvienos iš 10 dažniausiai pasitaikančių atsiliepimų autorių tautybių?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -263,7 +268,7 @@ Traktuokite šiuos klausimus kaip programavimo užduotis ir pabandykite atsakyti
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Kiek apžvalgų yra kiekvienam viešbučiui (viešbučių dažnio skaičiavimas) duomenų rinkinyje?
+4. Kiek atsiliepimų tenka kiekvienam viešbučiui (viešbučių dažnių pasiskirstymas) duomenų rinkinyje?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -286,9 +291,9 @@ Traktuokite šiuos klausimus kaip programavimo užduotis ir pabandykite atsakyti
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Galite pastebėti, kad *skaičiuojami duomenų rinkinyje* rezultatai nesutampa su `Total_Number_of_Reviews` reikšme. Neaišku, ar ši reikšmė duomenų rinkinyje atspindėjo bendrą viešbučio apžvalgų skaičių, bet ne visos buvo surinktos, ar tai buvo kitas skaičiavimas. `Total_Number_of_Reviews` nėra naudojamas modelyje dėl šio neaiškumo.
+   Galbūt pastebėsite, kad *duomenų rinkinyje suskaičiuoti* rezultatai nesutampa su reikšme `Total_Number_of_Reviews`Neaišku, ar ši duomenų rinkinio reikšmė nurodo bendrą viešbučio atsiliepimų skaičių, iš kurio ne visi atsiliepimai buvo surinkti, ar ji apskaičiuota kitu būdu. `Total_Number_of_Reviews` dėl šio neaiškumo modelyje nenaudojama.
 
-5. Nors duomenų rinkinyje yra stulpelis `Average_Score` kiekvienam viešbučiui, taip pat galite apskaičiuoti vidutinį balą (apskaičiuodami visų apžvalgininkų balų vidurkį duomenų rinkinyje kiekvienam viešbučiui). Pridėkite naują stulpelį prie savo duomenų rėmelio su stulpelio pavadinimu `Calc_Average_Score`, kuriame yra apskaičiuotas vidurkis. Išspausdinkite stulpelius `Hotel_Name`, `Average_Score` ir `Calc_Average_Score`.
+5. Nors duomenų rinkinyje kiekvienam viešbučiui yra `Average_Score` stulpelis, taip pat galite apskaičiuoti vidutinį balą (apskaičiuodami kiekvieno viešbučio visų duomenų rinkinio atsiliepimų autorių balų vidurkį). Įtraukite į duomenų rėmelį naują stulpelį, kurio antraštė `Calc_Average_Score` ir kuriame būtų apskaičiuotas vidurkis. Atspausdinkite stulpelius `Hotel_Name`, `Average_Score`, ir `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -310,7 +315,7 @@ Traktuokite šiuos klausimus kaip programavimo užduotis ir pabandykite atsakyti
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Galite taip pat stebėtis `Average_Score` reikšme ir kodėl ji kartais skiriasi nuo apskaičiuoto vidutinio balo. Kadangi negalime žinoti, kodėl kai kurios reikšmės sutampa, o kitos turi skirtumą, saugiausia šiuo atveju naudoti apžvalgų balus, kuriuos turime, kad patys apskaičiuotume vidurkį. Vis dėlto skirtumai paprastai yra labai maži, štai viešbučiai su didžiausiu nukrypimu nuo duomenų rinkinio vidurkio ir apskaičiuoto vidurkio:
+   Taip pat gali kilti klausimas dėl `Average_Score` reikšmės ir kodėl ji kartais skiriasi nuo apskaičiuoto vidutinio balo. Negalime žinoti, kodėl kai kurios reikšmės sutampa, o kitos skiriasi, todėl šiuo atveju saugiausia patiems apskaičiuoti vidurkį pagal turimus atsiliepimų balus. Skirtumai paprastai būna labai maži. Štai viešbučiai, kurių duomenų rinkinio vidurkis labiausiai skiriasi nuo apskaičiuoto vidurkio:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -326,13 +331,13 @@ Traktuokite šiuos klausimus kaip programavimo užduotis ir pabandykite atsakyti
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Kadangi tik 1 viešbutis turi balų skirtumą, didesnį nei 1, tai reiškia, kad galime ignoruoti skirtumą ir naudoti apskaičiuotą vidutinį balą.
+   Kadangi tik vieno viešbučio balų skirtumas yra didesnis nei 1, tikriausiai galime jo nepaisyti ir naudoti apskaičiuotą vidutinį balą.
 
-6. Apskaičiuokite ir išspausdinkite, kiek eilučių turi stulpelio `Negative_Review` reikšmes "No Negative".
+6. Apskaičiuokite ir atspausdinkite eilučių, kurių stulpelio `Negative_Review` reikšmė yra „No Negative“, skaičių 
 
-7. Apskaičiuokite ir išspausdinkite, kiek eilučių turi stulpelio `Positive_Review` reikšmes "No Positive".
+7. Apskaičiuokite ir atspausdinkite eilučių, kurių stulpelio `Positive_Review` reikšmė yra „No Positive“, skaičių
 
-8. Apskaičiuokite ir išspausdinkite, kiek eilučių turi stulpelio `Positive_Review` reikšmes "No Positive" **ir** stulpelio `Negative_Review` reikšmes "No Negative".
+8. Apskaičiuokite ir atspausdinkite eilučių, kurių stulpelio `Positive_Review` reikšmė yra „No Positive“, skaičių **ir** `Negative_Review` reikšmė yra „No Negative“
 
    ```python
    # with lambdas:
@@ -356,7 +361,7 @@ Traktuokite šiuos klausimus kaip programavimo užduotis ir pabandykite atsakyti
 
 ## Kitas būdas
 
-Kitas būdas skaičiuoti elementus be Lambdas ir naudoti sumą eilučių skaičiavimui:
+Kitas būdas – suskaičiuoti elementus nenaudojant lambda funkcijų, o eilutėms suskaičiuoti naudoti sum:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -379,26 +384,28 @@ Kitas būdas skaičiuoti elementus be Lambdas ir naudoti sumą eilučių skaiči
    Sum took 0.19 seconds
    ```
 
-   Galbūt pastebėjote, kad yra 127 eilutės, kurios turi tiek "No Negative", tiek "No Positive" reikšmes stulpeliuose `Negative_Review` ir `Positive_Review`. Tai reiškia, kad apžvalgininkas suteikė viešbučiui skaitinį balą, bet atsisakė rašyti tiek teigiamą, tiek neigiamą apžvalgą. Laimei, tai yra nedidelis eilučių skaičius (127 iš 515738, arba 0,02%), todėl tai greičiausiai nesukels modelio ar rezultatų iškraipymo, tačiau galbūt nesitikėjote, kad apžvalgų duomenų rinkinyje bus eilučių be apžvalgų, todėl verta tyrinėti duomenis, kad atrastumėte tokias eilutes.
+   Galbūt pastebėjote, kad 127 eilutėse stulpelių reikšmės yra „No Negative“ ir „No Positive“ `Negative_Review` ir `Positive_Review` atitinkamai. Tai reiškia, kad atsiliepimo autorius įvertino viešbutį skaitiniu balu, bet neparašė nei teigiamo, nei neigiamo atsiliepimo. Laimei, tokių eilučių yra nedaug (127 iš 515738, arba 0,02 %), todėl tai tikriausiai neiškreips mūsų modelio ar rezultatų kuria nors kryptimi. Vis dėlto galbūt nesitikėjote, kad atsiliepimų duomenų rinkinyje bus eilučių be atsiliepimų, todėl verta tyrinėti duomenis ir aptikti tokius atvejus.
 
-Dabar, kai ištyrėte duomenų rinkinį, kitoje pamokoje filtruosite duomenis ir pridėsite sentimentų analizę.
+Dabar, kai ištyrinėjote duomenų rinkinį, kitoje pamokoje filtruosite duomenis ir pridėsite nuotaikų analizę.
 
 ---
 ## 🚀Iššūkis
 
-Ši pamoka parodo, kaip matėme ankstesnėse pamokose, kaip svarbu kritiškai suprasti savo duomenis ir jų ypatybes prieš atliekant operacijas su jais. Teksto pagrindu sukurti duomenys, ypač, reikalauja atidaus nagrinėjimo. Peržiūrėkite įvairius tekstui skirtus duomenų rinkinius ir pažiūrėkite, ar galite atrasti sritis, kurios galėtų įvesti šališkumą ar iškraipytą sentimentą į modelį.
+Kaip matėme ankstesnėse pamokose, ši pamoka parodo, kaip svarbu gerai suprasti duomenis ir jų ypatumus prieš atliekant su jais operacijas. Tekstinius duomenis ypač svarbu atidžiai išnagrinėti. Išnagrinėkite įvairius tekstinius duomenų rinkinius ir pabandykite aptikti aspektų, galinčių sukelti šališkumą arba iškreipti modelio nustatomą nuotaiką. 
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Baigiamosios paskaitos viktorina](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Pasinaudokite [šiuo NLP mokymosi keliu](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott), kad atrastumėte įrankius, kuriuos galite išbandyti kurdami kalbos ir teksto pagrindu sukurtus modelius.
+Išbandykite [šį NLP mokymosi kelią](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) ir susipažinkite su įrankiais, kuriuos galite išbandyti kurdami kalbos ir tekstinius modelius.
 
-## Užduotis
+## Užduotis 
 
 [NLTK](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

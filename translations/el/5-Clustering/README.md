@@ -1,31 +1,31 @@
-# Μοντέλα ομαδοποίησης για μηχανική μάθηση
+# Μοντέλα συσταδοποίησης για τη μηχανική μάθηση
 
-Η ομαδοποίηση είναι μια εργασία μηχανικής μάθησης όπου επιδιώκει να βρει αντικείμενα που μοιάζουν μεταξύ τους και να τα ομαδοποιήσει σε ομάδες που ονομάζονται συστάδες. Αυτό που διαφοροποιεί την ομαδοποίηση από άλλες προσεγγίσεις στη μηχανική μάθηση, είναι ότι τα πράγματα συμβαίνουν αυτόματα, στην πραγματικότητα, είναι δίκαιο να πούμε ότι είναι το αντίθετο της εποπτευόμενης μάθησης.
+Η συσταδοποίηση είναι μια εργασία μηχανικής μάθησης που επιχειρεί να εντοπίσει αντικείμενα τα οποία μοιάζουν μεταξύ τους και να τα ομαδοποιήσει σε ομάδες που ονομάζονται συστάδες. Αυτό που διαφοροποιεί τη συσταδοποίηση από άλλες προσεγγίσεις στη μηχανική μάθηση είναι ότι όλα γίνονται αυτόματα· στην πραγματικότητα, θα μπορούσε κανείς να πει ότι είναι το αντίθετο της επιβλεπόμενης μάθησης.
 
-## Περιφερειακό θέμα: μοντέλα ομαδοποίησης για τη μουσική γεύση του νιγηριανού κοινού 🎧
+## Θεματική ενότητα ανά περιοχή: μοντέλα συσταδοποίησης για τις μουσικές προτιμήσεις του κοινού της Νιγηρίας 🎧
 
-Το διαπολιτισμικό κοινό της Νιγηρίας έχει διαφορετικές μουσικές προτιμήσεις. Χρησιμοποιώντας δεδομένα που συλλέχθηκαν από το Spotify (ενέπνευσης [από αυτό το άρθρο](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421), ας δούμε μερικά δημοφιλή τραγούδια στη Νιγηρία. Αυτό το σύνολο δεδομένων περιλαμβάνει στοιχεία για τη «χορευτικότητα» (danceability), την «ακουστικότητα» (acousticness), την ένταση, την «ομιλητικότητα» (speechiness), τη δημοφιλία και την ενέργεια των διάφορων τραγουδιών. Θα είναι ενδιαφέρον να ανακαλύψουμε μοτίβα σε αυτά τα δεδομένα!
+Το ποικιλόμορφο κοινό της Νιγηρίας έχει ποικίλα μουσικά γούστα. Χρησιμοποιώντας δεδομένα που συλλέχθηκαν από το Spotify (με έμπνευση από [αυτό το άρθρο](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), ας εξετάσουμε κάποια δημοφιλή μουσική στη Νιγηρία. Αυτό το σύνολο δεδομένων περιλαμβάνει πληροφορίες για διάφορα τραγούδια, όπως τη βαθμολογία «χορευτικότητας», την «ακουστικότητα», την ένταση, την «ομιλητικότητα», τη δημοτικότητα και την ενέργειά τους. Θα έχει ενδιαφέρον να ανακαλύψουμε μοτίβα σε αυτά τα δεδομένα!
 
-![Μια πικάπ](../../../translated_images/el/turntable.f2b86b13c53302dc.webp)
+![Ένα πικάπ](../../../translated_images/el/turntable.f2b86b13c53302dc.webp)
 
-> Φωτογραφία από <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> στο <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Φωτογραφία από τον/την <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> στο <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Σε αυτή τη σειρά μαθημάτων, θα ανακαλύψετε νέους τρόπους ανάλυσης δεδομένων χρησιμοποιώντας τεχνικές ομαδοποίησης. Η ομαδοποίηση είναι ιδιαίτερα χρήσιμη όταν το σύνολο δεδομένων σας δεν έχει ετικέτες. Αν έχει ετικέτες, τότε τεχνικές ταξινόμησης όπως αυτές που μάθατε σε προηγούμενα μαθήματα μπορεί να είναι πιο χρήσιμες. Αλλά σε περιπτώσεις όπου θέλετε να ομαδοποιήσετε χωρίς ετικέτες δεδομένα, η ομαδοποίηση είναι ένας εξαιρετικός τρόπος για να ανακαλύψετε μοτίβα.
+Σε αυτή τη σειρά μαθημάτων, θα ανακαλύψετε νέους τρόπους ανάλυσης δεδομένων με τη χρήση τεχνικών συσταδοποίησης. Η συσταδοποίηση είναι ιδιαίτερα χρήσιμη όταν το σύνολο δεδομένων σας δεν έχει ετικέτες. Αν έχει ετικέτες, τότε οι τεχνικές ταξινόμησης, όπως αυτές που μάθατε σε προηγούμενα μαθήματα, ενδέχεται να είναι πιο χρήσιμες. Όμως, όταν θέλετε να ομαδοποιήσετε δεδομένα χωρίς ετικέτες, η συσταδοποίηση είναι ένας εξαιρετικός τρόπος για να ανακαλύψετε μοτίβα.
 
-> Υπάρχουν χρήσιμα εργαλεία με χαμηλό κώδικα που μπορούν να σας βοηθήσουν να μάθετε να εργάζεστε με μοντέλα ομαδοποίησης. Δοκιμάστε το [Azure ML για αυτή την εργασία](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Υπάρχουν χρήσιμα εργαλεία χαμηλού κώδικα που μπορούν να σας βοηθήσουν να μάθετε πώς να εργάζεστε με μοντέλα συσταδοποίησης. Δοκιμάστε [το Azure ML για αυτή την εργασία](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Μαθήματα
 
-1. [Εισαγωγή στην ομαδοποίηση](1-Visualize/README.md)
-2. [Ομαδοποίηση με K-Means](2-K-Means/README.md)
+1. [Εισαγωγή στη συσταδοποίηση](1-Visualize/README.md)
+2. [Συσταδοποίηση K-Means](2-K-Means/README.md)
 
-## Πηγή
+## Συντελεστές
 
-Αυτά τα μαθήματα γράφτηκαν με 🎶 από τη [Jen Looper](https://www.twitter.com/jenlooper) με χρήσιμες κριτικές από τους [Rishit Dagli](https://rishit_dagli/) και [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Αυτά τα μαθήματα γράφτηκαν με 🎶 από τον/την [Jen Looper](https://www.twitter.com/jenlooper) με χρήσιμες αξιολογήσεις από τον/την [Rishit Dagli](https://twitter.com/rishit_dagli) και τον/την [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-Το σύνολο δεδομένων [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) προέρχεται από το Kaggle και συλλέχθηκε από το Spotify.
+Το σύνολο δεδομένων [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) προέρχεται από το Kaggle και δημιουργήθηκε από δεδομένα που συλλέχθηκαν από το Spotify.
 
-Χρήσιμα παραδείγματα K-Means που βοήθησαν στη δημιουργία αυτού του μαθήματος περιλαμβάνουν αυτή την [εξερεύνηση iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), αυτό το [εισαγωγικό σημειωματάριο](https://www.kaggle.com/prashant111/k-means-clustering-with-python) και αυτό το [υποθετικό παράδειγμα ΜΚΟ](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Χρήσιμα παραδείγματα K-Means που συνέβαλαν στη δημιουργία αυτού του μαθήματος περιλαμβάνουν αυτή την [εξερεύνηση του iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), αυτό το [εισαγωγικό σημειωματάριο](https://www.kaggle.com/prashant111/k-means-clustering-with-python), καθώς και ένα υποθετικό παράδειγμα ΜΚΟ από τον χρήστη του Kaggle ankandash, το οποίο δεν είναι πλέον διαθέσιμο.
 
 ---
 

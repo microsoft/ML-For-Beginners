@@ -1,18 +1,20 @@
-# Regresija s Scikit-learnom
+# Regresija sa Scikit-learnom
 
 ## Upute
 
-Pogledajte [Linnerud dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) u Scikit-learnu. Ovaj dataset ima više [ciljeva](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): 'Sastoji se od tri varijable vezane uz vježbanje (podaci) i tri fiziološke varijable (ciljevi) prikupljene od dvadeset muškaraca srednje dobi u fitness klubu'.
+Pogledajte [skup podataka Linnerud](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) u Scikit-learnu. Ovaj skup podataka sadrži više [ciljnih varijabli](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): „Sastoji se od triju vježbovnih (podataka) i triju fizioloških (ciljnih) varijabli prikupljenih od dvadeset muškaraca srednje dobi u fitness-klubu.”
 
-Svojim riječima, opišite kako kreirati model regresije koji bi prikazao odnos između opsega struka i broja izvedenih trbušnjaka. Učinite isto za ostale podatke u ovom datasetu.
+Svojim riječima opišite kako izraditi regresijski model kojim bi se prikazao odnos između opsega struka i broja izvedenih trbušnjaka. Učinite isto i za ostale podatkovne točke u ovom skupu podataka.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij                       | Primjerno                           | Zadovoljavajuće               | Potrebno poboljšanje       |
+| Kriteriji                       | Izvrsno                           | Zadovoljavajuće                      | Potrebno poboljšati          |
 | ------------------------------ | ----------------------------------- | ----------------------------- | -------------------------- |
-| Dostaviti opisni paragraf      | Dostavljen je dobro napisan paragraf | Dostavljeno je nekoliko rečenica | Nije dostavljen opis       |
+| Predajte opisni odlomak | Predan je dobro napisan odlomak | Predano je nekoliko rečenica | Opis nije priložen |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešne interpretacije koje mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

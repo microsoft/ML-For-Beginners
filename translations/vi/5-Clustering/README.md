@@ -1,31 +1,31 @@
-# Mô hình phân cụm cho học máy
+# Các mô hình phân cụm trong học máy
 
-Phân cụm là một nhiệm vụ học máy nhằm tìm các đối tượng giống nhau và nhóm chúng lại thành các nhóm gọi là cụm. Điều khác biệt của phân cụm so với các phương pháp khác trong học máy là mọi thứ diễn ra tự động, thực tế có thể nói đây là điều ngược lại với học có giám sát.
+Phân cụm là một tác vụ học máy nhằm tìm những đối tượng tương tự nhau và nhóm chúng thành các nhóm gọi là cụm. Điểm khác biệt giữa phân cụm và các phương pháp học máy khác là mọi việc diễn ra tự động; thực tế, có thể nói đây là điều ngược lại với học có giám sát.
 
-## Chủ đề khu vực: mô hình phân cụm cho sở thích âm nhạc của khán giả Nigeria 🎧
+## Chủ đề khu vực: các mô hình phân cụm cho thị hiếu âm nhạc của khán giả Nigeria 🎧
 
-Khán giả đa dạng của Nigeria có sở thích âm nhạc đa dạng. Sử dụng dữ liệu lấy từ Spotify (lấy cảm hứng từ [bài viết này](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), chúng ta hãy xem xét một số bài hát phổ biến tại Nigeria. Bộ dữ liệu này bao gồm các thông tin về điểm 'danceability' (khả năng khiêu vũ), 'acousticness' (độ acoustic), âm lượng, 'speechiness' (độ lời nói), độ phổ biến và năng lượng của các bài hát khác nhau. Sẽ rất thú vị khi khám phá các mẫu trong dữ liệu này!
+Khán giả Nigeria có thị hiếu âm nhạc đa dạng. Sử dụng dữ liệu được thu thập từ Spotify (lấy cảm hứng từ [bài viết này](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), hãy cùng xem một số bản nhạc phổ biến ở Nigeria. Bộ dữ liệu này bao gồm thông tin về điểm số 'khả năng nhảy', 'độ acoustic', độ lớn âm thanh, 'độ giống lời nói', mức độ phổ biến và năng lượng của nhiều bài hát. Sẽ rất thú vị khi khám phá các mẫu trong dữ liệu này!
 
-![Một bàn xoay đĩa](../../../translated_images/vi/turntable.f2b86b13c53302dc.webp)
+![Một chiếc đĩa than](../../../translated_images/vi/turntable.f2b86b13c53302dc.webp)
 
-> Ảnh bởi <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> trên <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Ảnh của <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> trên <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Trong chuỗi bài học này, bạn sẽ khám phá những cách mới để phân tích dữ liệu bằng kỹ thuật phân cụm. Phân cụm đặc biệt hữu ích khi bộ dữ liệu của bạn không có nhãn. Nếu có nhãn, thì các kỹ thuật phân loại như bạn đã học trong các bài trước có thể sẽ hữu dụng hơn. Nhưng trong trường hợp bạn muốn nhóm dữ liệu chưa được gán nhãn, phân cụm là cách tuyệt vời để khám phá các mẫu.
+Trong loạt bài học này, bạn sẽ khám phá những cách mới để phân tích dữ liệu bằng các kỹ thuật phân cụm. Phân cụm đặc biệt hữu ích khi bộ dữ liệu của bạn không có nhãn. Nếu dữ liệu có nhãn, thì các kỹ thuật phân loại như những kỹ thuật bạn đã học trong các bài trước có thể hữu ích hơn. Tuy nhiên, khi muốn nhóm dữ liệu chưa được gắn nhãn, phân cụm là một cách tuyệt vời để khám phá các mẫu.
 
-> Có những công cụ low-code hữu ích có thể giúp bạn học cách làm việc với các mô hình phân cụm. Hãy thử [Azure ML cho nhiệm vụ này](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Có những công cụ ít cần viết mã hữu ích có thể giúp bạn tìm hiểu cách làm việc với các mô hình phân cụm. Hãy thử [Azure ML cho tác vụ này](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Các bài học
 
 1. [Giới thiệu về phân cụm](1-Visualize/README.md)
 2. [Phân cụm K-Means](2-K-Means/README.md)
 
-## Tác giả
+## Ghi công
 
-Các bài học này được viết cùng với âm nhạc 🎶 bởi [Jen Looper](https://www.twitter.com/jenlooper) với sự góp ý hữu ích từ [Rishit Dagli](https://rishit_dagli/) và [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Các bài học này được viết với 🎶 bởi [Jen Looper](https://www.twitter.com/jenlooper) với phần đánh giá hữu ích từ [Rishit Dagli](https://twitter.com/rishit_dagli) và [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-Bộ dữ liệu [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) được lấy từ Kaggle, thu thập từ Spotify.
+Bộ dữ liệu [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) được lấy từ Kaggle, dữ liệu được thu thập từ Spotify.
 
-Các ví dụ K-Means hữu ích hỗ trợ trong việc tạo bài học này bao gồm ví dụ khám phá [hoa iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), sổ tay [giới thiệu](https://www.kaggle.com/prashant111/k-means-clustering-with-python) và ví dụ [tổ chức phi chính phủ giả định](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Một số ví dụ K-Means hữu ích góp phần tạo nên bài học này bao gồm ví dụ [khám phá iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), [sổ tay hướng dẫn nhập môn](https://www.kaggle.com/prashant111/k-means-clustering-with-python)và một ví dụ giả định về tổ chức phi chính phủ của người dùng Kaggle ankandash hiện không còn truy cập được.
 
 ---
 

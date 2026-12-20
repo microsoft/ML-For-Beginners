@@ -1,32 +1,34 @@
 # درجہ بندی کے ساتھ شروعات
 
-## علاقائی موضوع: مزیدار ایشیائی اور بھارتی کھانے 🍜
+## علاقائی موضوع: لذیذ ایشیائی اور بھارتی کھانے 🍜
 
-ایشیا اور بھارت میں کھانے کی روایات بے حد متنوع اور بہت مزیدار ہیں! آئیے علاقائی کھانوں کے بارے میں ڈیٹا دیکھتے ہیں تاکہ ان کے اجزاء کو سمجھنے کی کوشش کریں۔
+ایشیا اور بھارت میں کھانے کی روایات انتہائی متنوع اور بے حد لذیذ ہیں! آئیے علاقائی کھانوں کے ڈیٹا پر نظر ڈالیں تاکہ ان کے اجزا کو سمجھنے کی کوشش کر سکیں۔
 
-![تھائی کھانے بیچنے والا](../../../translated_images/ur/thai-food.c47a7a7f9f05c218.webp)
-> تصویر از <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">لی شینگ چانگ</a>، <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> پر
-
+![تھائی کھانا فروخت کرنے والا](../../../translated_images/ur/thai-food.c47a7a7f9f05c218.webp)
+> تصویر از <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> پر <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  
 ## آپ کیا سیکھیں گے
 
-اس حصے میں، آپ اپنی پچھلی ریگریشن کی تعلیم پر مزید کام کریں گے اور دیگر درجہ بندی کرنے والے ماڈلز کے بارے میں سیکھیں گے جو آپ کو ڈیٹا کو بہتر طور پر سمجھنے میں مدد دے سکتے ہیں۔
+اس حصے میں، آپ ریگریشن کے بارے میں اپنی سابقہ تعلیم کو آگے بڑھائیں گے اور دوسرے درجہ بندی کنندگان کے بارے میں سیکھیں گے، جنہیں آپ ڈیٹا کو بہتر طور پر سمجھنے کے لیے استعمال کر سکتے ہیں۔
 
-> ایسے مفید کم کوڈ والے ٹولز موجود ہیں جو آپ کو درجہ بندی ماڈلز کے ساتھ کام کرنے کے بارے میں سیکھنے میں مدد دے سکتے ہیں۔ اس کام کے لیے [Azure ML آزمائیں](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> کم کوڈ والے مفید ٹولز موجود ہیں جو درجہ بندی کے ماڈلز کے ساتھ کام کرنے کا طریقہ سیکھنے میں آپ کی مدد کر سکتے ہیں۔ اس کام کے لیے [Azure ML آزمائیں](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## اسباق
 
-1. [درجہ بندی کا تعارف](1-Introduction/README.md)  
-2. [مزید درجہ بندی کرنے والے ماڈلز](2-Classifiers-1/README.md)  
-3. [دیگر درجہ بندی کرنے والے ماڈلز](3-Classifiers-2/README.md)  
-4. [عملی مشین لرننگ: ایک ویب ایپ بنائیں](4-Applied/README.md)  
+1. [درجہ بندی کا تعارف](1-Introduction/README.md)
+2. [مزید درجہ بندی کنندگان](2-Classifiers-1/README.md)
+3. [دیگر درجہ بندی کنندگان](3-Classifiers-2/README.md)
+4. [عملی مشین لرننگ: ویب ایپ بنائیں](4-Applied/README.md)
 
-## کریڈٹس
+## اعترافات
 
-"درجہ بندی کے ساتھ شروعات" کو ♥️ کے ساتھ [کاسی بریویو](https://www.twitter.com/cassiebreviu) اور [جن لوپر](https://www.twitter.com/jenlooper) نے لکھا ہے۔
+"درجہ بندی کے ساتھ شروعات" تحریر کیا گیا، محبت کے ساتھ ♥️، از [Cassie Breviu](https://www.twitter.com/cassiebreviu) اور [Jen Looper](https://www.twitter.com/jenlooper)
 
-مزیدار کھانوں کا ڈیٹا سیٹ [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines) سے حاصل کیا گیا ہے۔
+لذیذ کھانوں کا ڈیٹاسیٹ یہاں سے حاصل کیا گیا [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
 
 ---
 
-**ڈس کلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے پوری کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستگی ہو سکتی ہیں۔ اصل دستاویز، جو اس کی اصل زبان میں ہے، کو مستند ماخذ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے لیے ہم ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

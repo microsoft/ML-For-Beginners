@@ -1,109 +1,124 @@
 # Vertaling en sentimentanalyse met ML
 
-In de vorige lessen heb je geleerd hoe je een eenvoudige bot kunt bouwen met `TextBlob`, een bibliotheek die machine learning achter de schermen gebruikt om basis NLP-taken uit te voeren, zoals het extraheren van zelfstandige naamwoordgroepen. Een andere belangrijke uitdaging in de computationele taalkunde is het nauwkeurig _vertalen_ van een zin van de ene gesproken of geschreven taal naar de andere.
+In de vorige lessen heb je geleerd hoe je een eenvoudige bot bouwt met `TextBlob`, een bibliotheek die achter de schermen ML gebruikt voor basistaken op het gebied van NLP, zoals het extraheren van zelfstandignaamwoordgroepen. Een andere belangrijke uitdaging in de computationele taalkunde is het nauwkeurig _vertalen_ van een zin van de ene gesproken of geschreven taal naar een andere.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Vertalen is een zeer complex probleem, mede door het feit dat er duizenden talen zijn, elk met zeer verschillende grammaticaregels. Een benadering is om de formele grammaticaregels van een taal, zoals Engels, om te zetten in een structuur die niet afhankelijk is van een specifieke taal, en deze vervolgens te vertalen door terug te converteren naar een andere taal. Deze aanpak omvat de volgende stappen:
+Vertalen is een zeer moeilijk probleem, mede doordat er duizenden talen zijn en elke taal heel andere grammaticaregels kan hebben. Een aanpak is om de formele grammaticaregels van één taal, zoals het Engels, om te zetten in een taalonafhankelijke structuur en die vervolgens te vertalen door de structuur om te zetten naar een andere taal. Deze aanpak houdt in dat je de volgende stappen uitvoert:
 
-1. **Identificatie**. Identificeer of label de woorden in de invoertaal als zelfstandige naamwoorden, werkwoorden, enz.
-2. **Maak een vertaling**. Maak een directe vertaling van elk woord in het formaat van de doeltaal.
+1. **Identificatie**. Identificeer of label de woorden in de brontaal als zelfstandige naamwoorden, werkwoorden enzovoort.
+2. **Vertaling maken**. Maak een directe vertaling van elk woord in de vorm van de doeltaal.
 
-### Voorbeeldzin, Engels naar Iers
+### Voorbeeldzin, van Engels naar Iers
 
-In het 'Engels' bestaat de zin _I feel happy_ uit drie woorden in de volgorde:
+In het ‘Engels’ bestaat de zin _Ik voel me blij_ uit drie woorden in deze volgorde:
 
-- **onderwerp** (I)
-- **werkwoord** (feel)
-- **bijvoeglijk naamwoord** (happy)
+- **onderwerp** (ik)
+- **werkwoord** (voel)
+- **bijvoeglijk naamwoord** (blij)
 
-In de 'Ierse' taal heeft dezelfde zin echter een heel andere grammaticale structuur - emoties zoals "*happy*" of "*sad*" worden uitgedrukt als iets dat *op* jou is.
+In de Ierse taal heeft dezelfde zin echter een heel andere grammaticale structuur: emoties zoals "*blij*" of "*verdrietig*" worden uitgedrukt als iets dat zich bevindt *op* jou.
 
-De Engelse zin `I feel happy` zou in het Iers worden vertaald als `Tá athas orm`. Een *letterlijke* vertaling zou zijn `Happy is upon me`.
+De Engelse uitdrukking `I feel happy` zou in het Iers zijn `Tá athas orm`. Een *letterlijke* vertaling zou zijn `Happy is upon me`.
 
-Een Iers spreker die naar het Engels vertaalt, zou zeggen `I feel happy`, niet `Happy is upon me`, omdat ze de betekenis van de zin begrijpen, zelfs als de woorden en zinsstructuur anders zijn.
+Een Ierse spreker die naar het Engels vertaalt, zou zeggen `I feel happy`, niet `Happy is upon me`, omdat die de betekenis van de zin begrijpt, ook al zijn de woorden en de zinsstructuur anders.
 
-De formele volgorde voor de zin in het Iers is:
+De formele woordvolgorde van de Ierse zin is:
 
 - **werkwoord** (Tá of is)
-- **bijvoeglijk naamwoord** (athas, of happy)
-- **onderwerp** (orm, of upon me)
+- **bijvoeglijk naamwoord** (áthas, of blij)
+- **onderwerp** (orm, of op mij)
 
 ## Vertaling
 
-Een naïef vertaalprogramma zou alleen woorden vertalen en de zinsstructuur negeren.
+Een naïef vertaalprogramma zou alleen woorden kunnen vertalen en de zinsstructuur negeren.
 
-✅ Als je als volwassene een tweede (of derde of meer) taal hebt geleerd, ben je misschien begonnen met denken in je moedertaal, waarbij je een concept woord voor woord in je hoofd naar de tweede taal vertaalt en vervolgens je vertaling uitspreekt. Dit lijkt op wat naïeve vertaalprogramma's doen. Het is belangrijk om voorbij deze fase te komen om vloeiendheid te bereiken!
+✅ Als je als volwassene een tweede (of derde of nog meer) taal hebt geleerd, ben je misschien begonnen met denken in je moedertaal: je vertaalde in gedachten een begrip woord voor woord naar de tweede taal en sprak daarna je vertaling uit. Dit is vergelijkbaar met wat naïeve vertaalprogramma’s doen. Om vloeiend te worden, is het belangrijk om deze fase achter je te laten!
 
-Naïeve vertaling leidt tot slechte (en soms hilarische) mistranslaties: `I feel happy` wordt letterlijk vertaald naar `Mise bhraitheann athas` in het Iers. Dat betekent (letterlijk) `me feel happy` en is geen geldige Ierse zin. Hoewel Engels en Iers talen zijn die worden gesproken op twee dicht bij elkaar gelegen eilanden, zijn het zeer verschillende talen met verschillende grammaticale structuren.
+Naïef vertalen leidt tot slechte (en soms hilarische) verkeerde vertalingen: `I feel happy` wordt letterlijk vertaald als `Mise bhraitheann athas` in het Iers. Dat betekent (letterlijk) `me feel happy` en is geen geldige Ierse zin. Hoewel Engels en Iers worden gesproken op twee eilanden die dicht bij elkaar liggen, zijn het zeer verschillende talen met verschillende grammaticale structuren.
 
-> Je kunt enkele video's bekijken over Ierse taalkundige tradities, zoals [deze](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Je kunt enkele video’s bekijken over Ierse taaltradities, zoals [deze](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
-### Machine learning benaderingen
+### Benaderingen met machine learning
 
-Tot nu toe heb je geleerd over de formele regelsbenadering van natuurlijke taalverwerking. Een andere benadering is om de betekenis van de woorden te negeren en _in plaats daarvan machine learning te gebruiken om patronen te detecteren_. Dit kan werken bij vertaling als je veel tekst (een *corpus*) of teksten (*corpora*) hebt in zowel de oorspronkelijke als de doeltaal.
+Tot nu toe heb je geleerd over de aanpak waarbij natuurlijke taalverwerking gebruikmaakt van formele regels. Een andere aanpak is om de betekenis van de woorden te negeren en _in plaats daarvan machine learning te gebruiken om patronen te herkennen_. Dit kan werken bij vertalingen als je veel tekst hebt (een *corpus*) of teksten (*corpora*) in zowel de bron- als de doeltaal.
 
-Bijvoorbeeld, neem het geval van *Pride and Prejudice*, een bekende Engelse roman geschreven door Jane Austen in 1813. Als je het boek in het Engels en een menselijke vertaling van het boek in het *Frans* raadpleegt, kun je zinnen in de ene taal detecteren die _idiomatisch_ zijn vertaald naar de andere. Dat ga je zo doen.
+Denk bijvoorbeeld aan *Pride and Prejudice*, een bekende Engelse roman uit 1813 van Jane Austen. Als je het boek in het Engels en een menselijke vertaling van het boek in het *Frans*, bekijkt, kun je uitdrukkingen in de ene taal herkennen die in de andere _idiomatisch_ worden vertaald. Dat ga je zo meteen doen.
 
-Bijvoorbeeld, wanneer een Engelse zin zoals `I have no money` letterlijk wordt vertaald naar het Frans, kan het worden `Je n'ai pas de monnaie`. "Monnaie" is een lastig Frans 'false cognate', omdat 'money' en 'monnaie' niet synoniem zijn. Een betere vertaling die een mens zou maken, zou zijn `Je n'ai pas d'argent`, omdat dit beter de betekenis overbrengt dat je geen geld hebt (in plaats van 'kleingeld', wat de betekenis van 'monnaie' is).
+Als bijvoorbeeld een Engelse uitdrukking zoals `I have no money` letterlijk naar het Frans wordt vertaald, kan dat `Je n'ai pas de monnaie`worden. ‘Monnaie’ is een lastig Frans ‘vals vriend’, omdat ‘money’ en ‘monnaie’ geen synoniemen zijn. Een betere vertaling die een mens zou kunnen maken, is `Je n'ai pas d'argent`, omdat die de betekenis beter weergeeft: je hebt geen geld (in plaats van ‘kleingeld’, wat de betekenis is van ‘monnaie’).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/nl/monnaie.606c5fa8369d5c3b.webp)
 
-> Afbeelding door [Jen Looper](https://twitter.com/jenlooper)
+> Afbeelding van [Jen Looper](https://twitter.com/jenlooper)
 
-Als een ML-model genoeg menselijke vertalingen heeft om een model op te bouwen, kan het de nauwkeurigheid van vertalingen verbeteren door veelvoorkomende patronen te identificeren in teksten die eerder zijn vertaald door deskundige menselijke sprekers van beide talen.
+Als een ML-model genoeg menselijke vertalingen heeft om op te worden getraind, kan het de nauwkeurigheid van vertalingen verbeteren door veelvoorkomende patronen te herkennen in teksten die eerder zijn vertaald door deskundige moedertaalsprekers van beide talen.
 
-### Oefening - vertaling
+### Optionele oefening - automatische vertaling
 
-Je kunt `TextBlob` gebruiken om zinnen te vertalen. Probeer de beroemde eerste zin van **Pride and Prejudice**:
+`TextBlob.translate()` is verwijderd in TextBlob 0.18.0. De sentimentoefeningen hieronder gebruiken `TextBlob` en hebben geen vertaaldienst nodig. Als je automatische vertaling wilt verkennen, kun je optioneel `GoogleTranslator` uit de `deep-translator` bibliotheek gebruiken.
+
+Live vertaling is optioneel. Als je toegang tot internet hebt en Google Translate beschikbaar is, installeer je de bibliotheken in je actieve Python-omgeving:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Probeer de beroemde eerste zin van **Pride and Prejudice**. Wanneer je dit voorbeeld uitvoert, wordt de zin naar de externe vertaaldienst van Google verstuurd. Gebruik daarom alleen deze gepubliceerde tekst van Jane Austen, en nooit persoonlijke, privé- of gevoelige tekst:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` doet een behoorlijk goede vertaling: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate kan bijvoorbeeld een vertaling opleveren zoals: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". Dit is een illustratief voorbeeld, geen uitvoer van je huidige uitvoering; de exacte uitvoer kan veranderen wanneer de dienst wordt bijgewerkt.
 
-Er kan worden gesteld dat de vertaling van TextBlob veel nauwkeuriger is dan de Franse vertaling van het boek uit 1932 door V. Leconte en Ch. Pressoir:
+Vergelijk dit met de Franse vertaling uit 1932 van het boek, door V. Leconte en Ch. Pressoir:
 
 "C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
 
-In dit geval doet de door ML geïnformeerde vertaling het beter dan de menselijke vertaler, die onnodig woorden in de mond van de oorspronkelijke auteur legt voor 'duidelijkheid'.
+De versie uit 1932 bevat details die niet in de oorspronkelijke zin staan. Gebruik de voorbeelden om na te denken over de invloed die vertaalkeuzes kunnen hebben op betekenis en context; een machinevertaling is niet altijd beter of slechter dan een menselijke vertaling.
 
-> Wat gebeurt hier? En waarom is TextBlob zo goed in vertalen? Wel, achter de schermen gebruikt het Google Translate, een geavanceerde AI die miljoenen zinnen kan analyseren om de beste strings voor de taak te voorspellen. Er gebeurt hier niets handmatig en je hebt een internetverbinding nodig om `blob.translate` te gebruiken.
+> Wat gebeurt hier? Achter de schermen `GoogleTranslator` gebruikt dit Google Translate, een geavanceerde AI die miljoenen uitdrukkingen kan analyseren om de beste formuleringen voor de betreffende taak te voorspellen. Voor dit voorbeeld is een internetverbinding nodig, maar geen API-sleutel. De tekst wordt naar een externe dienst gestuurd, dus gebruik geen gevoelige of privétekst. De beschikbaarheid van de dienst en limieten voor het aantal verzoeken kunnen van invloed zijn op de oefening.
 
-✅ Probeer enkele andere zinnen. Welke is beter, ML of menselijke vertaling? In welke gevallen?
+Als je Google Translate niet kunt bereiken, of als de dienst niet beschikbaar is of het aantal verzoeken beperkt, sla dan het livevoorbeeld over en gebruik de twee voorbeelden hierboven. Je hoeft geen Frans te kennen of een bibliotheek te installeren: de Engelse zin zegt dat van een rijke, ongehuwde man wordt verwacht dat hij een vrouw wil. In de passage uit 1932 wordt verder beschreven hoe buren hem als mogelijke echtgenoot voor hun dochters zien. Deze context helpt je de betekenis te bespreken, maar alleen de lengte zegt niets over nauwkeurigheid of toon. Denk daarna na over het volgende:
+
+- Welke ideeën uit de Engelse zin komen in elk voorbeeld terug? Welk extra idee staat in de passage uit 1932?
+- Welke invloed heeft die extra context op betekenis en nauwkeurigheid?
+- Wat valt je op aan de lengte en formulering? Voor welke oordelen over de exacte betekenis of toon zou je Frans moeten kennen?
+- Maakt het toevoegen van details een vertaling automatisch beter? Waarom wel of niet?
+
+✅ Als live vertaling beschikbaar is, probeer dan nog enkele zinnen. Vergelijk de resultaten met de gegeven voorbeelden en bespreek wanneer verschillende vertaalkeuzes nuttig kunnen zijn.
 
 ## Sentimentanalyse
 
-Een ander gebied waar machine learning zeer goed kan werken, is sentimentanalyse. Een niet-ML-benadering van sentiment is het identificeren van woorden en zinnen die 'positief' en 'negatief' zijn. Vervolgens, gegeven een nieuw stuk tekst, bereken je de totale waarde van de positieve, negatieve en neutrale woorden om het algemene sentiment te identificeren.
+Een ander gebied waarop machine learning heel goed kan werken, is sentimentanalyse. Een aanpak voor sentiment zonder ML is het herkennen van woorden en uitdrukkingen die ‘positief’ en ‘negatief’ zijn. Bereken vervolgens voor een nieuw stuk tekst de totale waarde van de positieve, negatieve en neutrale woorden om het algemene sentiment vast te stellen. 
 
-Deze aanpak is gemakkelijk te misleiden, zoals je misschien hebt gezien in de Marvin-taak - de zin `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` is een sarcastische, negatieve zin, maar het eenvoudige algoritme detecteert 'great', 'wonderful', 'glad' als positief en 'waste', 'lost' en 'dark' als negatief. Het algemene sentiment wordt beïnvloed door deze tegenstrijdige woorden.
+Deze aanpak is gemakkelijk voor de gek te houden, zoals je misschien hebt gezien bij de Marvin-opdracht: de zin `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` drukt een sarcastisch, negatief sentiment uit, maar het eenvoudige algoritme herkent ‘geweldig’, ‘fantastisch’ en ‘blij’ als positief en ‘verspilling’, ‘verloren’ en ‘donker’ als negatief. Het algehele sentiment wordt beïnvloed door deze tegenstrijdige woorden.
 
-✅ Stop even en denk na over hoe we sarcasme overbrengen als menselijke sprekers. Toonhoogte speelt een grote rol. Probeer de zin "Well, that film was awesome" op verschillende manieren te zeggen om te ontdekken hoe je stem betekenis overbrengt.
+✅ Sta even stil bij de manier waarop wij als mensen sarcasme overbrengen. Intonatie speelt daarbij een grote rol. Probeer de zin "Nou, die film was geweldig" op verschillende manieren uit te spreken en ontdek hoe je stem de betekenis overbrengt.
 
 ### ML-benaderingen
 
-De ML-benadering zou zijn om handmatig negatieve en positieve tekstverzamelingen te verzamelen - tweets, of filmrecensies, of alles waarbij de mens een score *en* een geschreven mening heeft gegeven. Vervolgens kunnen NLP-technieken worden toegepast op meningen en scores, zodat patronen ontstaan (bijvoorbeeld, positieve filmrecensies bevatten vaker de zin 'Oscar worthy' dan negatieve filmrecensies, of positieve restaurantrecensies zeggen 'gourmet' veel vaker dan 'disgusting').
+De ML-aanpak zou zijn om handmatig verzamelingen positieve en negatieve teksten bijeen te brengen, zoals tweets, filmrecensies of andere teksten waarvoor iemand een score heeft gegeven *en* een schriftelijke mening. Vervolgens kunnen NLP-technieken worden toegepast op meningen en scores, zodat patronen zichtbaar worden (bijvoorbeeld: positieve filmrecensies bevatten vaker de uitdrukking ‘Oscarwaardig’ dan negatieve filmrecensies, en in positieve restaurantrecensies staat ‘gastronomisch’ veel vaker dan ‘walgelijk’).
 
-> ⚖️ **Voorbeeld**: Stel dat je in het kantoor van een politicus werkt en er wordt een nieuwe wet besproken. Kiezers kunnen het kantoor e-mails sturen ter ondersteuning of tegen de nieuwe wet. Stel dat je de taak krijgt om de e-mails te lezen en ze in 2 stapels te sorteren, *voor* en *tegen*. Als er veel e-mails zijn, kun je overweldigd raken door ze allemaal te lezen. Zou het niet fijn zijn als een bot ze allemaal voor je kon lezen, begrijpen en je kon vertellen in welke stapel elke e-mail thuishoort? 
+> ⚖️ **Voorbeeld**: Als je bij een politicus op kantoor werkte en er een nieuwe wet werd besproken, zouden kiezers het kantoor e-mails kunnen sturen waarin ze voor of tegen die wet zijn. Stel dat je de e-mails moet lezen en in twee stapels moet sorteren: *voor* en *tegen*. Als er veel e-mails waren, zou je misschien overweldigd raken als je ze allemaal moest lezen. Zou het niet fijn zijn als een bot ze allemaal voor je kon lezen, begrijpen en vertellen bij welke stapel elke e-mail hoort? 
 > 
-> Een manier om dat te bereiken is door Machine Learning te gebruiken. Je zou het model trainen met een deel van de *tegen* e-mails en een deel van de *voor* e-mails. Het model zou neigen naar het associëren van zinnen en woorden met de tegenkant en de voorkant, *maar het zou geen enkele inhoud begrijpen*, alleen dat bepaalde woorden en patronen vaker voorkomen in een *tegen* of een *voor* e-mail. Je zou het kunnen testen met enkele e-mails die je niet hebt gebruikt om het model te trainen, en kijken of het tot dezelfde conclusie komt als jij. Zodra je tevreden bent met de nauwkeurigheid van het model, kun je toekomstige e-mails verwerken zonder ze allemaal te hoeven lezen.
+> Een manier om dat te bereiken is machine learning te gebruiken. Je zou het model trainen met een deel van de *tegen* e-mails en een deel van de *voor* e-mails. Het model zou uitdrukkingen en woorden in verband brengen met de tegen- en voor-kant, *maar het zou de inhoud niet begrijpen*, alleen dat bepaalde woorden en patronen vaker voorkomen in een *tegen* of een *voor* e-mail. Je zou het kunnen testen met e-mails die je niet hebt gebruikt om het model te trainen en nagaan of het tot dezelfde conclusie komt als jij. Als je vervolgens tevreden bent met de nauwkeurigheid van het model, kun je toekomstige e-mails verwerken zonder ze allemaal te hoeven lezen.
 
 ✅ Klinkt dit proces als processen die je in eerdere lessen hebt gebruikt?
 
-## Oefening - sentimentele zinnen
+## Oefening - zinnen met sentiment
 
-Sentiment wordt gemeten met een *polariteit* van -1 tot 1, waarbij -1 het meest negatieve sentiment is en 1 het meest positieve. Sentiment wordt ook gemeten met een score van 0 - 1 voor objectiviteit (0) en subjectiviteit (1).
+Sentiment wordt gemeten met een *polariteit* van -1 tot 1; -1 staat voor het meest negatieve sentiment en 1 voor het meest positieve. Sentiment wordt ook gemeten met een score van 0 tot 1 voor objectiviteit (0) en subjectiviteit (1).
 
-Bekijk Jane Austen's *Pride and Prejudice* opnieuw. De tekst is hier beschikbaar op [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Het onderstaande voorbeeld toont een kort programma dat het sentiment van de eerste en laatste zinnen van het boek analyseert en de polariteit en subjectiviteit/objectiviteitsscore weergeeft.
+Bekijk opnieuw Jane Austens *Pride and Prejudice*. De tekst is hier beschikbaar op [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Het onderstaande voorbeeld toont een kort programma dat het sentiment van de eerste en laatste zinnen van het boek analyseert en de polariteit en subjectiviteit van het sentiment weergeeft/en de objectiviteitsscore.
 
-Je moet de `TextBlob`-bibliotheek (hierboven beschreven) gebruiken om `sentiment` te bepalen (je hoeft geen eigen sentimentcalculator te schrijven) in de volgende taak.
+Deze oefening wordt lokaal uitgevoerd met TextBlob, dat is opgenomen in de [vereisten voor de cursus](../../../../requirements.txt). Als je alleen deze oefening doet, installeer het dan met `python -m pip install textblob` in je actieve omgeving. Je hebt de download van het boek niet nodig, en ook niet `deep-translator` om een score aan deze twee zinnen toe te kennen.
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Je ziet de volgende uitvoer:
+Lees de `polarity` en `subjectivity` waarden die naast elke zin worden afgedrukt. Welke zin beoordeelt TextBlob als positiever? Vergelijk die keuze met jouw interpretatie van de woorden *geluk* en *warmste dankbaarheid*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## Uitdaging - sentimentpolariteit controleren
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
-
-## Uitdaging - controleer sentimentpolariteit
-
-Je taak is om, met behulp van sentimentpolariteit, te bepalen of *Pride and Prejudice* meer absoluut positieve zinnen heeft dan absoluut negatieve. Voor deze taak kun je aannemen dat een polariteitsscore van 1 of -1 absoluut positief of negatief is.
+Je moet met behulp van sentimentpolariteit bepalen of *Pride and Prejudice* meer absoluut positieve zinnen dan absoluut negatieve zinnen bevat. Voor deze opdracht mag je aannemen dat een polariteitsscore van respectievelijk 1 of -1 absoluut positief of negatief is.
 
 **Stappen:**
 
-1. Download een [kopie van Pride and Prejudice](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) van Project Gutenberg als een .txt-bestand. Verwijder de metadata aan het begin en einde van het bestand, zodat alleen de originele tekst overblijft.
-2. Open het bestand in Python en haal de inhoud op als een string.
-3. Maak een TextBlob met de boekstring.
-4. Analyseer elke zin in het boek in een lus.
-   1. Als de polariteit 1 of -1 is, sla de zin op in een array of lijst van positieve of negatieve berichten.
-5. Print aan het einde alle positieve en negatieve zinnen (apart) en het aantal van elk.
+1. Kies **Platte tekst UTF-8** op de [boekpagina van Project Gutenberg](https://www.gutenberg.org/ebooks/1342). Sla het bestand op als `pride.txt` naast het notebook dat je gaat uitvoeren. Verwijder de metadata aan het begin en einde, zodat alleen de boektekst overblijft. Voor deze oefening met het volledige boek heeft TextBlob ook de Engelse zinssegmentatie van NLTK nodig: voer `python -m nltk.downloader punkt_tab` eenmalig uit in je actieve omgeving.
+2. Open het bestand in Python en haal de inhoud eruit als een tekenreeks
+3. Maak een TextBlob aan met de boektekst
+4. Analyseer elke zin in het boek in een lus
+   1. Als de polariteit 1 of -1 is, sla de zin dan op in een array of lijst met positieve of negatieve berichten
+5. Druk aan het einde alle positieve en negatieve zinnen af (afzonderlijk) samen met het aantal van elk.
 
 Hier is een voorbeeld [oplossing](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
 ✅ Kenniscontrole
 
-1. Het sentiment is gebaseerd op woorden die in de zin worden gebruikt, maar begrijpt de code *de woorden*?
-2. Denk je dat de sentimentpolariteit nauwkeurig is, of met andere woorden, ben je het *eens* met de scores?
-   1. Ben je het in het bijzonder eens of oneens met de absolute **positieve** polariteit van de volgende zinnen?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. Het sentiment is gebaseerd op de woorden in de zin, maar begrijpt de code de woorden *echt* ?
+2. Denk je dat de sentimentpolariteit nauwkeurig is, of, met andere woorden, ben je het *eens* met de scores?
+   1. Ben je het in het bijzonder eens of oneens met de absoluut **positieve** polariteit van de volgende zinnen?
+      * “Wat een voortreffelijke vader heb je, meisjes!”, zei ze toen de deur gesloten was.
+      * “Uw onderzoek naar Mr. Darcy is afgerond, neem ik aan,” zei Miss Bingley. “En wat is de uitkomst, mag ik vragen?” “Ik ben er volkomen van overtuigd dat Mr. Darcy geen enkel gebrek heeft.
+      * Wat komen dit soort dingen toch wonderbaarlijk vaak voor!
+      * Ik heb de grootste afkeer van dat soort dingen ter wereld.
+      * Charlotte is, durf ik te zeggen, een uitstekende manager.
+      * “Dit is werkelijk verrukkelijk!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. De volgende 3 zinnen werden beoordeeld met een absolute positieve sentiment, maar bij nader inzien zijn het geen positieve zinnen. Waarom dacht de sentimentanalyse dat ze positieve zinnen waren?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
+   2. De volgende 3 zinnen kregen een absoluut positief sentiment, maar bij nadere lezing zijn het geen positieve zinnen. Waarom dacht de sentimentanalyse dat het positieve zinnen waren?
+      * Gelukkig zal ik zijn wanneer zijn verblijf in Netherfield voorbij is!” “Ik wou dat ik iets kon zeggen om je te troosten,” antwoordde Elizabeth; “maar dat is geheel buiten mijn macht.
+      * Als ik je maar gelukkig kon zien!
+      * Ons verdriet, lieve Lizzy, is zeer groot.
    3. Ben je het eens of oneens met de absolute **negatieve** polariteit van de volgende zinnen?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+      - Iedereen walgt van zijn trots.
+      - “Ik zou graag willen weten hoe hij zich tegenover vreemden gedraagt.” “Dan zul je het horen, maar bereid je voor op iets heel vreselijks.
+      - De stilte was verschrikkelijk voor Elizabeth.
+      - Het zou vreselijk zijn!
 
-✅ Elke liefhebber van Jane Austen zal begrijpen dat ze haar boeken vaak gebruikt om de meer belachelijke aspecten van de Engelse Regency-samenleving te bekritiseren. Elizabeth Bennett, de hoofdpersoon in *Pride and Prejudice*, is een scherpe sociale waarnemer (zoals de auteur) en haar taalgebruik is vaak sterk genuanceerd. Zelfs Mr. Darcy (de liefde in het verhaal) merkt Elizabeth's speelse en plagerige gebruik van taal op: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ Elke liefhebber van Jane Austen zal begrijpen dat ze haar boeken vaak gebruikt om de belachelijkere aspecten van de Engelse samenleving tijdens de regentschapsperiode te bekritiseren. Elizabeth Bennett, de hoofdpersoon in *Trots en vooroordeel*, is een scherpzinnige waarnemer van de samenleving (net als de auteur) en haar taal is vaak rijk aan nuances. Zelfs meneer Darcy (de romantische geliefde in het verhaal) merkt Elizabeths speelse en plagerige taalgebruik op: "Ik heb lang genoeg het genoegen gehad je te kennen om te weten dat je er veel plezier aan beleeft af en toe meningen te verkondigen die in werkelijkheid niet de jouwe zijn."
 
 ---
 
 ## 🚀Uitdaging
 
-Kun je Marvin nog beter maken door andere kenmerken uit de gebruikersinvoer te extraheren?
+Kun je Marvin nog beter maken door andere kenmerken uit de gebruikersinvoer te halen?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na het college](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## Review & Zelfstudie
-Er zijn veel manieren om sentiment uit tekst te halen. Denk aan de zakelijke toepassingen die gebruik kunnen maken van deze techniek. Denk ook na over hoe het mis kan gaan. Lees meer over geavanceerde, bedrijfsgerichte systemen die sentiment analyseren, zoals [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Test enkele van de zinnen uit Pride and Prejudice hierboven en kijk of het nuances kan detecteren.
+## Herhaling en zelfstudie
 
-## Opdracht
+Er zijn veel manieren om sentiment in tekst te schatten. Bedenk zakelijke toepassingen die deze techniek zouden kunnen gebruiken en hoe die verkeerd zouden kunnen uitpakken. Bekijk de *Trots en vooroordeel* voorbeelden hierboven opnieuw: welke context of nuance mist een score op basis van woorden?
 
-[Poëtische vrijheid](assignment.md)
+## Opdracht 
+
+[Dichterlijke vrijheid](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,15 +2,17 @@
 
 ## Instrukcijos
 
-Dabar, kai išmokote naudoti NLTK tekstų nuotaikai nustatyti, išbandykite kitą duomenų rinkinį. Tikriausiai reikės atlikti tam tikrą duomenų apdorojimą, todėl sukurkite užrašų knygelę ir užfiksuokite savo mąstymo eigą. Ką pastebite?
+Dabar, kai jau sužinojote, kaip naudojant NLTK tekstui priskirti sentimentą, išbandykite kitą duomenų rinkinį. Tikriausiai reikės jį šiek tiek apdoroti, todėl sukurkite užrašinę ir užfiksuokite savo mąstymo procesą. Ką atrandate?
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai                                                                                                         | Pakankamai                               | Reikia patobulinimų    |
-| ---------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------- |
-|            | Pateikta pilna užrašų knygelė ir duomenų rinkinys su gerai dokumentuotomis langelėmis, paaiškinančiomis, kaip nustatoma nuotaika | Užrašų knygelėje trūksta gerų paaiškinimų | Užrašų knygelė turi trūkumų |
+| Kriterijai | Puikiai                                                                                                         | Patenkinamai                                  | Reikia tobulinti      |
+| -------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
+|          | Pateikta išsami užrašinė ir duomenų rinkinys, o langeliai gerai dokumentuoti ir paaiškina, kaip priskiriamas sentimentas | Užrašinėje trūksta aiškių paaiškinimų | Užrašinė turi trūkumų |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

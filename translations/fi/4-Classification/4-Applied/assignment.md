@@ -2,15 +2,17 @@
 
 ## Ohjeet
 
-Tämän oppitunnin harjoitusten perusteella osaat nyt rakentaa JavaScript-pohjaisen verkkosovelluksen käyttämällä Onnx Runtimea ja muunnettua Onnx-mallia. Kokeile rakentaa uusi suosittelija käyttäen näiden oppituntien dataa tai muualta hankittua dataa (muista antaa kunnia lähteelle). Voit esimerkiksi luoda lemmikkisuosittelijan, joka perustuu erilaisiin persoonallisuuspiirteisiin, tai musiikkigenresuosittelijan, joka perustuu henkilön mielialaan. Ole luova!
+Tämän oppitunnin harjoitusten perusteella tiedät nyt, miten JavaScript-pohjainen verkkosovellus rakennetaan Onnx Runtimea ja muunnettua Onnx-mallia käyttäen. Kokeile rakentaa uusi suosittelija näiden oppituntien tiedoilla tai muualta hankituilla tiedoilla (mainitse lähde, kiitos). Voit esimerkiksi luoda lemmikkisuosittelijan erilaisten persoonallisuuspiirteiden perusteella tai musiikkigenren suosittelijan henkilön mielialan mukaan. Ole luova!
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen                                                           | Riittävä                              | Parannusta tarvitaan              |
-| -------- | --------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|          | Verkkosovellus ja muistikirja on esitetty, molemmat hyvin dokumentoitu ja toimivat | Jompikumpi puuttuu tai on puutteellinen | Molemmat puuttuvat tai ovat puutteellisia |
+| Kriteerit | Erinomainen                                                              | Tyydyttävä                              | Parannettavaa                 |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
+|          | Verkkosovellus ja muistikirja on esitelty, molemmat hyvin dokumentoituja ja toimivia | Toinen niistä puuttuu tai on puutteellinen | Molemmat puuttuvat tai ovat puutteellisia |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

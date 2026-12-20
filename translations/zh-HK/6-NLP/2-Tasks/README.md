@@ -1,46 +1,46 @@
-# 常見自然語言處理任務與技術
+# 常見自然語言處理任務和技術
 
-對於大多數*自然語言處理*任務，需將待處理的文本分解、分析，並將結果存儲或與規則和數據集交叉參照。這些任務使程式設計師能夠推導出文本中的_含義_、_意圖_或僅僅是_詞語頻率_。
+對大多數 <em>自然語言處理</em> 任務而言，必須拆解、檢查要處理的文字，並儲存結果，或將結果與規則和資料集交叉參照。這些任務讓程式設計師能夠推斷文字中的 _意思_ 或 _意圖_ 或僅僅是 _頻率_ 。
 
-## [課前測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-讓我們探索處理文本時常用的技術。結合機器學習，這些技術能幫助你高效地分析大量文本。然而，在將機器學習應用於這些任務之前，我們需要了解自然語言處理專家所遇到的問題。
+讓我們看看處理文字時常用的技術。結合機器學習，這些技術能協助你有效率地分析大量文字。不過，在將機器學習應用於這些任務之前，讓我們先了解自然語言處理專家會遇到的問題。
 
 ## 自然語言處理的常見任務
 
-分析文本有多種方式。你可以執行一些任務，通過這些任務來理解文本並得出結論。通常這些任務是按順序進行的。
+分析文字有不同的方法。你可以執行各種任務，透過這些任務了解文字並得出結論。通常你會按順序執行這些任務。
 
-### 分詞（Tokenization）
+### 詞元化
 
-大多數自然語言處理算法的第一步通常是將文本分割成詞元或單詞。雖然這聽起來很簡單，但考慮到標點符號以及不同語言的單詞和句子分隔符，這可能會變得很棘手。你可能需要使用多種方法來確定分界。
+大多數自然語言處理演算法首先要做的，很可能就是把文字拆分成詞元或單字。這聽起來很簡單，但要兼顧標點符號，以及不同語言的詞語和句子分隔符號，就可能變得棘手。你或許要使用不同方法來判定分界。
 
-![分詞](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> 從**傲慢與偏見**中分詞的例子。資訊圖表由 [Jen Looper](https://twitter.com/jenlooper) 製作
+![詞元化](../../../../translated_images/zh-HK/tokenization.1641a160c66cd2d9.webp)
+> 從《 <strong>傲慢與偏見</strong>. 資訊圖由 [Jen Looper 製作](https://twitter.com/jenlooper)
 
-### 嵌入（Embeddings）
+### 詞嵌入
 
-[詞嵌入](https://wikipedia.org/wiki/Word_embedding)是一種將文本數據轉換為數字形式的方法。嵌入的方式使得具有相似含義或經常一起使用的詞語聚集在一起。
+[詞嵌入](https://wikipedia.org/wiki/Word_embedding) 是一種將文字資料轉換成數值的方法。詞嵌入會以一種方式呈現，讓意思相近或經常一起使用的詞語聚集在一起。
 
-![詞嵌入](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "我對你的神經非常尊重，它們是我的老朋友。" - **傲慢與偏見**中的一句話的詞嵌入。資訊圖表由 [Jen Looper](https://twitter.com/jenlooper) 製作
+![詞嵌入](../../../../translated_images/zh-HK/embedding.2cf8953c4b3101d1.webp)
+> 「我最關心你的神經，它們是我的老朋友。」——《 <strong>傲慢與偏見</strong>. 資訊圖由 [Jen Looper 製作](https://twitter.com/jenlooper)
 
-✅ 試試[這個有趣的工具](https://projector.tensorflow.org/)，用來實驗詞嵌入。點擊一個詞可以看到相似詞的聚集，例如：'toy' 與 'disney'、'lego'、'playstation' 和 'console' 聚集在一起。
+✅ 試試 [這個有趣的工具](https://projector.tensorflow.org/) 來試驗詞嵌入。按一下某個詞語，就會顯示相似詞語的群組：「toy」會與「disney」、「lego」、「playstation」和「console」聚在一起。
 
-### 解析與詞性標註（Parsing & Part-of-speech Tagging）
+### 句法分析和詞性標註
 
-每個被分詞的詞都可以被標註為詞性，例如名詞、動詞或形容詞。句子 `the quick red fox jumped over the lazy brown dog` 可能被詞性標註為 fox = 名詞，jumped = 動詞。
+每個已完成詞元化的詞語都可以標註詞性，例如名詞、動詞或形容詞。句子 `the quick red fox jumped over the lazy brown dog` 可以標註詞性為 fox = 名詞、jumped = 動詞。
 
-![解析](../../../../6-NLP/2-Tasks/images/parse.png)
+![句法分析](../../../../translated_images/zh-HK/parse.d0c5bbe1106eae8f.webp)
 
-> 從**傲慢與偏見**中解析句子的例子。資訊圖表由 [Jen Looper](https://twitter.com/jenlooper) 製作
+> 分析從《 <strong>傲慢與偏見</strong>. 資訊圖由 [Jen Looper 製作](https://twitter.com/jenlooper)
 
-解析是識別句子中哪些詞語彼此相關，例如 `the quick red fox jumped` 是形容詞-名詞-動詞的序列，與 `lazy brown dog` 序列分開。
+句法分析是辨認句子中哪些詞語彼此相關——例如 `the quick red fox jumped` 是形容詞－名詞－動詞序列，與 `lazy brown dog` 序列各自分開。  
 
-### 詞語與短語頻率
+### 詞語和詞組頻率
 
-分析大量文本時，一個有用的步驟是建立一個字典，記錄每個感興趣的詞語或短語及其出現頻率。句子 `the quick red fox jumped over the lazy brown dog` 中，詞語 "the" 的頻率為 2。
+分析大量文字時，一個實用的做法是建立詞語或詞組清單，記錄每項出現的次數。詞組 `the quick red fox jumped over the lazy brown dog` 的詞頻為 2。
 
-讓我們看一段文本，計算詞語的頻率。拉迪亞德·吉卜林的詩《The Winners》中有以下詩句：
+讓我們看看一段計算詞頻的示例文字。Rudyard Kipling 的詩《The Winners》包含以下詩句：
 
 ```output
 What the moral? Who rides may read.
@@ -51,13 +51,13 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-由於短語頻率可以根據需要設置為大小寫敏感或不敏感，短語 `a friend` 的頻率為 2，`the` 的頻率為 6，而 `travels` 的頻率為 2。
+詞組頻率可按需要設定為不區分大小寫或區分大小寫，詞組 `a friend` 的頻率為 2，而 `the` 的頻率為 6，並且 `travels` 為 2。
 
-### N-grams
+### N 元語法
 
-文本可以被分割成固定長度的詞語序列，例如單詞（unigram）、兩個詞（bigram）、三個詞（trigram）或任意數量的詞（n-grams）。
+文字可以拆分成指定長度的詞語序列：一個詞語稱為 (一元語法)，兩個詞語稱為 (二元語法)，三個詞語稱為 (三元語法) ，也可以是任意數目的詞語，稱為 (N 元語法).
 
-例如，句子 `the quick red fox jumped over the lazy brown dog` 的 n-gram 值為 2，生成以下 n-grams：
+例如， `the quick red fox jumped over the lazy brown dog` 以 n 元語法分數 2 處理後，會產生以下 n 元語法：
 
 1. the quick 
 2. quick red 
@@ -69,7 +69,7 @@ He travels the fastest who travels alone.
 8. lazy brown 
 9. brown dog
 
-可以將其視為句子上的滑動框。以下是 n-grams 為 3 的情況，每個句子中的 n-gram 用粗體表示：
+把它想像成一個在句子上滑動的方框，可能會比較容易理解。以下是由 3 個詞語組成的 n 元語法；每個句子中的 n 元語法都以粗體標示：
 
 1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
 2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
@@ -80,51 +80,53 @@ He travels the fastest who travels alone.
 7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
 8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
-![n-grams 滑動窗口](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![n 元語法滑動視窗](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-gram 值為 3：資訊圖表由 [Jen Looper](https://twitter.com/jenlooper) 製作
+> n 元語法值為 3：資訊圖由 [Jen Looper 製作](https://twitter.com/jenlooper)
 
-### 名詞短語提取
+### 名詞詞組擷取
 
-在大多數句子中，存在一個名詞作為主語或賓語。在英文中，通常可以通過其前面是否有 'a'、'an' 或 'the' 來識別。通過提取名詞短語來識別句子的主語或賓語，是自然語言處理中試圖理解句子含義時的一個常見任務。
+大部分句子都有作為主語或賓語的名詞。在英文中，名詞前面通常會有「a」、「an」或「the」，因此往往容易辨認。嘗試理解句子意思時，透過「擷取名詞詞組」來辨認句子的主語或賓語，是自然語言處理中的常見任務。
 
-✅ 在句子 "I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun." 中，你能識別出名詞短語嗎？
+✅ 在句子「我無法確定時間、地點、神情或言詞，那些奠定了一切的根基。那已是很久以前的事了。我還未察覺自己已開始時，早已身在其中。」中，你能找出名詞詞組嗎？
 
-在句子 `the quick red fox jumped over the lazy brown dog` 中，有兩個名詞短語：**quick red fox** 和 **lazy brown dog**。
+在句子 `the quick red fox jumped over the lazy brown dog` 中，有 2 個名詞詞組： **quick red fox** 和 **lazy brown dog**.
 
 ### 情感分析
 
-句子或文本可以被分析其情感，即*正面*或*負面*。情感通過*極性*和*客觀性/主觀性*來衡量。極性從 -1.0 到 1.0（負面到正面），客觀性從 0.0 到 1.0（最客觀到最主觀）。
+可以分析句子或文字的情感，判斷它有多 <em>正面</em> 或 <em>負面</em> 。情感以 <em>極性</em> 和 *客觀性/主觀性*. 來衡量。極性分數介乎 -1.0 至 1.0 (（由負面至正面）) 而 0.0 至 1.0 (則由最客觀至最主觀。).
 
-✅ 稍後你會學到使用機器學習來判斷情感的不同方法，但其中一種方法是擁有一個由人類專家分類為正面或負面的詞語和短語列表，並將該模型應用於文本以計算極性分數。你能看出這種方法在某些情況下有效，而在其他情況下效果不佳嗎？
+✅ 之後你會學到如何利用機器學習以不同方式判斷情感；其中一種方法是由人類專家把詞語和詞組分類為正面或負面，再將該模型套用到文字上計算極性分數。你看得出這種方法在某些情況下為何有效，在其他情況下又為何不太理想嗎？
 
-### 詞形變化（Inflection）
+自然語言處理工具會從用來建構它們的文字中學習模式，因此在不同語言、方言和文化背景下，表現可能有所不同。情感分數可能無法辨識反諷、慣用語、否定詞或上下文。請把分數視為值得進一步探究的線索，而非對某個人的判斷。
 
-詞形變化使你能夠獲得詞語的單數或複數形式。
+### 詞形變化
 
-### 詞形還原（Lemmatization）
+詞形變化讓你可以取得詞語的單數或複數形式。
 
-*詞形還原*是指將一組詞還原到其根詞或詞頭，例如 *flew*、*flies*、*flying* 的詞形還原為動詞 *fly*。
+### 詞形還原
 
-此外，對於自然語言處理研究者來說，有一些非常有用的數據庫，例如：
+詞元 *是某組詞語的詞根或基本詞形，例如* flew *flies*, *flying*, <em>的詞元都是動詞</em> fly *。*.
+
+自然語言處理研究人員也可以使用一些實用資料庫，當中尤其值得一提的是：
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) 是一個包含詞語、同義詞、反義詞以及許多其他細節的數據庫，涵蓋多種語言。它在構建翻譯、拼寫檢查器或任何類型的語言工具時非常有用。
+[WordNet](https://wordnet.princeton.edu/) 是一個詞語資料庫，收錄多種語言中每個詞語的同義詞、反義詞及許多其他資料。在建構翻譯工具、拼字檢查程式或任何類型的語言工具時，它非常有用。
 
-## 自然語言處理庫
+## 自然語言處理程式庫
 
-幸運的是，你不需要自己構建所有這些技術，因為有一些出色的 Python 庫使得非自然語言處理或機器學習專家的開發者也能輕鬆使用。接下來的課程中會包含更多這些庫的例子，但在這裡你將學到一些有用的例子，幫助你完成下一個任務。
+幸好，你不必自行建構所有這些技術，因為有不少優秀的 Python 程式庫可供使用，讓未有專門研究自然語言處理或機器學習的開發人員也能更容易應用這些技術。接下來的課程會提供更多相關例子；在這裏，你會學到一些實用例子，協助你完成下一項任務。
 
-### 練習 - 使用 `TextBlob` 庫
+### 練習——使用 `TextBlob` 程式庫
 
-讓我們使用一個名為 TextBlob 的庫，因為它包含了處理這些任務的有用 API。TextBlob "基於 [NLTK](https://nltk.org) 和 [pattern](https://github.com/clips/pattern) 的強大基礎，並與它們良好兼容。" 它的 API 中嵌入了大量機器學習功能。
+讓我們使用名為 TextBlob 的程式庫，因為它包含有助處理這類任務的 API。TextBlob「站在巨人的肩膀上，採用了 [NLTK](https://nltk.org) 和 [pattern](https://github.com/clips/pattern)，而且兩者都能與它順利配合。」它的 API 內建了大量機器學習功能。
 
-> 注意：TextBlob 提供了一個有用的[快速入門指南](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart)，推薦給有經驗的 Python 開發者。
+> 注意：TextBlob 提供實用的 [快速入門](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) 指南，建議有經驗的 Python 開發人員參閱。 
 
-在嘗試識別*名詞短語*時，TextBlob 提供了多種提取器選項來找到名詞短語。
+嘗試辨認 <em>名詞詞組</em>, 時，TextBlob 提供多種擷取器選項來找出名詞詞組。 
 
-1. 看看 `ConllExtractor`。
+1. 看看 `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -138,24 +140,24 @@ He travels the fastest who travels alone.
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > 這裡發生了什麼？[ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) 是 "一個使用基於 ConLL-2000 訓練語料庫的塊解析進行名詞短語提取的工具。" ConLL-2000 指的是 2000 年的計算自然語言學習會議。每年會議都會舉辦一個工作坊來解決棘手的自然語言處理問題，而 2000 年的主題是名詞短語解析。一個模型基於《華爾街日報》進行訓練，使用 "第 15-18 節作為訓練數據（211727 個詞元），第 20 節作為測試數據（47377 個詞元）"。你可以查看使用的程序[這裡](https://www.clips.uantwerpen.be/conll2000/chunking/)以及[結果](https://ifarm.nl/erikt/research/np-chunking.html)。
+    > 這裏發生了甚麼事？ [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) 是「一種名詞詞組擷取器，使用以 ConLL-2000 訓練語料庫訓練的區塊解析。」ConLL-2000 指的是 2000 年計算自然語言學習會議。該會議每年都會舉辦工作坊，處理一項棘手的自然語言處理問題；2000 年的主題是名詞區塊。研究人員以《華爾街日報》訓練模型，並使用「第 15 至 18 節作為訓練資料 (211727 個詞元) 以及第 20 節作為測試資料 (47377 個詞元)」。你可以閱讀 [共享任務論文](https://aclanthology.org/W00-0726/) 和 [結果](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### 挑戰 - 使用自然語言處理改進你的機器人
+### 挑戰——利用自然語言處理改良你的聊天機械人
 
-在上一課中，你構建了一個非常簡單的問答機器人。現在，你將讓 Marvin 更具同理心，通過分析你的輸入情感並打印出匹配情感的回應。你還需要識別一個 `noun_phrase` 並詢問相關話題。
+上一課中，你建立了一個非常簡單的問答聊天機械人。現在，你會透過分析輸入文字的情感，並輸出相應的回應，讓 Marvin 更體貼。你還需要找出一個 `noun_phrase` 並就此提問。
 
-構建更好的對話機器人的步驟：
+建立更好的對話式聊天機械人時，請按以下步驟進行：
 
-1. 打印指示，告知用戶如何與機器人互動
-2. 開始循環 
-   1. 接收用戶輸入
-   2. 如果用戶要求退出，則退出
-   3. 處理用戶輸入並確定適當的情感回應
-   4. 如果在情感中檢測到名詞短語，將其變為複數並詢問該話題的更多信息
-   5. 打印回應
+1. 列印指示，告訴使用者如何與聊天機械人互動
+2. 開始迴圈 
+   1. 接收使用者輸入
+   2. 如果使用者要求退出，就結束
+   3. 處理使用者輸入，並判斷適當的情感回應
+   4. 如果在情感內容中偵測到名詞詞組，就將它改為複數形式，並就該主題要求更多輸入
+   5. 列印回應
 3. 返回步驟 2
 
-以下是使用 TextBlob 確定情感的程式碼片段。注意，只有四種*情感回應梯度*（如果你願意，可以設置更多）：
+以下是使用 TextBlob 判斷情感的程式碼片段。請注意，情感回應只有四個 <em>程度</em> 可選 (；你也可以自行增加。):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-以下是一些示例輸出（用戶輸入以 > 開頭的行）：
+以下是一些示例輸出，供你參考 (使用者輸入位於以 >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-任務的一個可能解決方案在[這裡](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+開頭的各行 [這裏](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
 ✅ 知識檢查
 
-1. 你認為同理心的回應能否讓人覺得機器人真的理解了他們？
-2. 識別名詞短語是否讓機器人更具“可信度”？
-3. 為什麼從句子中提取“名詞短語”是一件有用的事情？
+1. 你認為這些體貼的回應會否「欺騙」別人，令他們以為聊天機械人真的明白自己？
+2. 找出名詞詞組會否令聊天機械人更「可信」？
+3. 從句子中擷取「名詞詞組」有甚麼用？
 
 ---
 
-實現上述知識檢查中的機器人，並測試它與朋友的互動。它能騙過他們嗎？你能讓你的機器人更具“可信度”嗎？
+在上一個知識檢查中實作聊天機械人，並找朋友試用。它能騙過他們嗎？你能否令聊天機械人更「可信」？
 
-## 🚀挑戰
+## 🚀 挑戰
 
-嘗試實現上述知識檢查中的任務。測試機器人與朋友的互動。它能騙過他們嗎？你能讓你的機器人更具“可信度”嗎？
+從上一個知識檢查中選擇一項任務，嘗試實作。找朋友試用聊天機械人。它能騙過他們嗎？你能否令聊天機械人更「可信」？
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## 回顧與自學
+## 複習和自學
 
-在接下來的幾課中，你將學到更多關於情感分析的內容。研究這項有趣技術的文章，例如 [KDNuggets](https://www.kdnuggets.com/tag/nlp) 上的文章。
+接下來幾課，你會進一步了解情感分析。請閱讀以下文章，研究這項有趣的技術： [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## 作業 
 
-[讓機器人回應](assignment.md)
+[讓聊天機械人作出回應](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

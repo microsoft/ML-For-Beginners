@@ -2,15 +2,17 @@
 
 ## Maelekezo
 
-Sasa kwa kuwa umejifunza kuhusu kutumia NLTK kuhusisha hisia na maandishi, jaribu seti tofauti ya data. Huenda ukahitaji kufanya usindikaji wa data kuhusiana nayo, kwa hivyo unda daftari na ueleze mchakato wako wa mawazo. Unagundua nini?
+Sasa kwa kuwa umejifunza kuhusu kutumia NLTK kuainisha hisia katika maandishi, jaribu seti tofauti ya data. Huenda ukahitaji kuichakata data kwa namna fulani, kwa hivyo unda daftari na uandike mchakato wako wa kufikiri. Unagundua nini?
 
-## Rubric
+## Vigezo vya tathmini
 
-| Vigezo  | Bora Zaidi                                                                                                        | Inayotosheleza                          | Inahitaji Kuboresha    |
-| -------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------- |
-|          | Daftari kamili na seti ya data vinawasilishwa na seli zilizoelezwa vizuri kuhusu jinsi hisia zinavyohusishwa       | Daftari linakosa maelezo mazuri         | Daftari lina kasoro    |
+| Vigezo | Bora kabisa                                                                                                         | Inatosha                                  | Inahitaji kuboreshwa      |
+| -------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
+|          | Daftari kamili na seti ya data zimewasilishwa pamoja na visanduku vilivyoandikwa maelezo vizuri, vinavyoeleza jinsi hisia zinavyotambuliwa | Daftari halina maelezo mazuri | Daftari lina kasoro |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,17 @@
-# Try different clustering methods
+# Try different ways to cluster data
 
 ## Instructions
 
-For dis lesson, you don learn about K-Means clustering. Sometimes K-Means no go work well for your data. Create one notebook wey go use data from dis lessons or from another place (make sure you give credit to di source) and show one different clustering method wey no be K-Means. Wetin you learn? 
-
+For dis lesson, you don learn about K-Means clustering. Sometimes K-Means no dey suit your data. Make notebook wey use data from dis lessons or from somewhere else (give credit to your source) and show different clustering method wey NO use K-Means. Wetin you learn? 
 ## Rubric
 
-| Criteria | Exemplary                                                       | Adequate                                                             | Needs Improvement            |
+| Criteria | Excellent                                                       | E dey okay                                                             | E need improvement            |
 | -------- | --------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
-|          | Notebook dey show well-documented clustering model              | Notebook dey show clustering model but e no get good documentation or e dey incomplete | Work wey no complete dey submitted |
+|          | Dem present notebook wey get clustering model wey dem document well | Dem present notebook wey no get good documentation and/or wey no complete | Dem submit incomplete work |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am correct, abeg make you sabi say AI transle-shon fit get mistake or no dey accurate well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

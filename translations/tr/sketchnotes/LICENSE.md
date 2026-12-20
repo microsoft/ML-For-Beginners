@@ -1,25 +1,25 @@
-Attribution-ShareAlike 4.0 Uluslararası
+Attribution-ShareAlike 4.0 International
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") bir hukuk firması değildir ve
-hukuki hizmet veya hukuki tavsiye vermez. Creative Commons
-kamu lisanslarının dağıtılması, avukat-müvekkil veya
-başka bir ilişki oluşturmaz. Creative Commons, lisanslarını ve ilgili
-bilgileri "olduğu gibi" esasına göre sunar. Creative Commons, lisansları,
-koşullarına tabi olarak lisanslanan herhangi bir materyal veya ilgili
-bilgiler için hiçbir garanti vermez. Creative Commons,
-kullanımından kaynaklanan tüm zararlara ilişkin sorumluluğu
-mümkün olan en geniş ölçüde reddeder.
+Creative Commons Corporation (“Creative Commons”) bir hukuk bürosu değildir ve
+hukuki hizmet veya hukuki danışmanlık sağlamaz. Creative Commons kamu lisanslarının
+dağıtımı, avukat-müvekkil ilişkisi veya başka bir
+ilişki oluşturmaz. Creative Commons, lisanslarını ve ilgili
+bilgileri “olduğu gibi” sunar. Creative Commons, lisansları, bunların
+hüküm ve koşulları kapsamında lisanslanan herhangi bir materyal veya ilgili herhangi bir bilgi hakkında
+hiçbir garanti vermez. Creative Commons, bunların kullanımından kaynaklanan zararlar konusundaki tüm sorumluluğunu
+mümkün olan en geniş ölçüde
+reddeder.
 
 Creative Commons Kamu Lisanslarının Kullanımı
 
-Creative Commons kamu lisansları, yaratıcıların ve diğer hak sahiplerinin
-orijinal eserleri ve aşağıdaki kamu lisansında belirtilen telif hakkı ve belirli
-diğer haklara tabi diğer materyalleri paylaşmasında kullanılabilecek
-standart bir dizi şart ve koşul sağlar. Aşağıdaki hususlar yalnızca bilgilendirme amaçlıdır,
-eksiksiz değildir ve lisanslarımızın bir parçasını oluşturmaz.
-
+Creative Commons kamu lisansları; eser sahiplerinin ve diğer hak sahiplerinin,
+orijinal eserlerini ve telif hakkına tabi
+diğer materyalleri ve aşağıdaki kamu lisansında belirtilen diğer bazı hakları paylaşmak için kullanabileceği
+standart bir hüküm ve koşul dizisi sunar. Aşağıdaki
+hususlar yalnızca bilgilendirme amaçlıdır, kapsamlı değildir
+ve lisanslarımızın bir parçasını oluşturmaz.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,95 +54,95 @@ eksiksiz değildir ve lisanslarımızın bir parçasını oluşturmaz.
 
 =======================================================================
 
-Creative Commons Attribution-ShareAlike 4.0 Uluslararası Kamu
+Creative Commons Atıf-AynıLisanslaPaylaş 4.0 Uluslararası Kamu
 Lisansı
 
-Lisans Verilen Hakları (aşağıda tanımlandığı şekilde) kullanarak, bu Creative Commons
-Attribution-ShareAlike 4.0 Uluslararası Kamu Lisansı'na ("Kamu Lisansı") tabi olmayı kabul
-ve koşullarını kabul etmiş olursunuz. Bu Kamu Lisansı bir sözleşme olarak yorumlanabilir
-ölçüde, bu şartları kabul etmeniz karşılığında size Lisans Verilen Haklar tanınır ve
-Lisans Veren, Lisans Verilen Materyali bu şartlar ve koşullar altında sunarak fayda sağlamasının
-karşılığında size bu hakları verir.
+Lisanslanan Hakları kullanarak (aşağıda tanımlanan)Lisanslanan Hakları kullanmanızla, bu Creative Commons
+Atıf-AynıLisanslaPaylaş 4.0 Uluslararası Kamu Lisansının hüküm ve koşullarına
+tabi olmayı kabul etmiş olursunuz (Kamu
+Lisansı). Bu Kamu Lisansının bir sözleşme olarak yorumlanabileceği ölçüde,
+bu hüküm ve koşulları kabul etmeniz karşılığında Lisanslanan Haklar size verilir ve Lisans Veren,
+Lisanslanan Materyali bu hüküm ve
+koşullar kapsamında erişime sunması karşılığında elde ettiği yararlar
+karşılığında size bu hakları
+tanır.
 
 
-Bölüm 1 -- Tanımlar.
+Bölüm 1 — Tanımlar.
+
+  a. Uyarlanmış Materyal, Telif Hakkı ve Benzer
+     Haklara tabi olan ve Lisanslanan Materyalden türetilen veya buna dayanan,
+     Lisanslanan Materyalin çevrildiği, değiştirildiği,
+     düzenlendiği, dönüştürüldüğü veya Telif Hakkı ve Benzer Haklar kapsamında
+     Lisans Verenin sahip olduğu izin gerektiren başka bir şekilde değiştirildiği materyal anlamına gelir. Bu Kamu
+     Lisansının amaçları bakımından, Lisanslanan Materyal bir müzik eseri,
+     icra veya ses kaydı olduğunda, Lisanslanan Materyalin
+     hareketli görüntüyle zaman açısından eşzamanlı hâle getirildiği her durumda
+     Uyarlanmış Materyal oluşur.
+
+  b. Uyarlayanın Lisansı, bu Kamu Lisansının hüküm ve koşullarına
+     uygun olarak Uyarlanmış Materyale yaptığınız katkılardaki Telif Hakkı
+     ve Benzer Haklara uyguladığınız lisans anlamına gelir.
+
+  c. BY-SA Uyumlu Lisans, creativecommons.org/
+     compatiblelicenses adresinde listelenen ve Creative/Commons tarafından bu Kamu Lisansının özünde dengi olarak onaylanan
+     lisans anlamına gelir.
+
+  d. Telif Hakkı ve Benzer Haklar, telif hakkı ve/veya benzer haklar anlamına gelir;
+     bunlara, sınırlama olmaksızın, telif hakkıyla yakından ilişkili olan
+     icra, yayın, ses kaydı ve Sui Generis Veritabanı
+     Hakları da dahildir; hakların nasıl adlandırıldığı veya
+     sınıflandırıldığı dikkate alınmaz. Bu Kamu Lisansının amaçları bakımından, Bölüm 2
+     b’de(belirtilen haklar)(1)-(2) Telif Hakkı ve Benzer
+     Haklar değildir.
+
+  e. Etkili Teknolojik Önlemler, uygun yetki olmaksızın, 20 Aralık 1996’da kabul edilen WIPO Telif Hakkı
+     Antlaşmasının 11. Maddesi kapsamındaki yükümlülükleri yerine getiren yasalar uyarınca
+     aşılamayan önlemler anlamına gelir
+     ve/veya benzer uluslararası
+     anlaşmalar.
+
+  f. İstisnalar ve Sınırlamalar, adil kullanım, adil işlem ve/veya
+     Lisanslanan Materyali kullanımınıza uygulanan Telif Hakkı ve Benzer Haklara ilişkin
+     diğer herhangi bir istisna veya sınırlama anlamına gelir.
+
+  g. Lisans Unsurları, bir Creative Commons Kamu Lisansının adında
+     belirtilen lisans özellikleri anlamına gelir. Bu
+     Kamu Lisansının Lisans Unsurları Atıf ve AynıLisanslaPaylaş’tır.
+
+  h. Lisanslanan Materyal, Lisans Verenin bu Kamu
+     Lisansını uyguladığı sanatsal veya edebî eser, veritabanı
+     ya da başka bir materyal anlamına gelir.
+
+  i. Lisanslanan Haklar, bu Kamu Lisansının hüküm ve koşullarına tabi olarak
+     size verilen ve Lisanslanan Materyali kullanımınıza uygulanan, ayrıca Lisans Verenin lisanslama yetkisine sahip olduğu
+     Telif Hakkı ve Benzer Hakların tümüyle sınırlı olan haklar anlamına gelir.
+     j. Lisans Veren, bu Kamu Lisansı kapsamında hakları
+
+  veren(kişi veya) kuruluş(kuruluşlar) anlamına gelir
+     .
+
+  k. Paylaşmak, Lisanslanan Haklar kapsamında izin gerektiren herhangi bir araç veya
+     yöntemle materyali kamuya sunmak anlamına gelir; buna
+     çoğaltma, kamuya sergileme, kamuya icra etme, dağıtma,
+     yayma, iletme veya içe aktarma dahildir; ayrıca materyali
+     kamuya, kişilerin materyale
+     kendi seçtikleri yer ve zamanda erişebilecekleri yollar da dahil olmak üzere, erişilebilir
+     kılmak anlamına gelir.
+
+  l. Sui Generis Veritabanı Hakları, Avrupa Parlamentosu ve Konseyinin veritabanlarının hukuki korunmasına ilişkin 11 Mart 1996 tarihli 96
+     /9//9/EC sayılı Direktifinden kaynaklanan telif hakkı dışındaki haklar
+     anlamına gelir;
+     değiştirildiği ve/veya yerini esas itibarıyla
+     eşdeğer başka hakların aldığı durumlar ve dünyanın herhangi bir yerindeki diğer esas itibarıyla eşdeğer haklar da dahildir.
+
+  m. Siz, bu Kamu Lisansı kapsamında Lisanslanan Hakları kullanan kişi veya kuruluş anlamına gelir.
+     Sizin sözcüğü de buna karşılık gelen anlama sahiptir.
 
 
-  a. Uyarlanmış Materyal, Telif Hakkı ve Benzeri Haklara tabi olup Lisans Verilen Materyalden
+Bölüm 2 — Kapsam.
 
-     düzenlendiği, dönüştürüldüğü veya başka şekilde Telif Hakkı ve Benzeri Haklar kapsamında
-     Lisans Verenin iznine tabi olacak şekilde değiştirilmiş materyalleri ifade eder. Bu Kamu
-     Lisansı kapsamında, Lisans Verilen Materyal müzik eseri, performans veya ses kaydı ise,
-     Uyarlanmış Materyal, Lisans Verilen Materyalin zaman uyumlu olarak bir hareketli görüntü ile
-     senkronize edildiği durumlarda her zaman üretilir.
-
-  b. Uyarlayanın Lisansı, sizin Uyarlanmış Materyale yaptığınız katkılar üzerindeki
-     Telif Hakkı ve Benzeri Haklara uyguladığınız lisans anlamına gelir ve bu Kamu Lisansının
-     şart ve koşullarına uygun olarak verilir.
-
-  c. BY-SA Uyumluluğundaki Lisans, creativecommons.org/compatiblelicenses adresinde listelenen,
-     Creative Commons tarafından bu Kamu Lisansının eşdeğeri olarak onaylanmış lisansları ifade eder.
-
-
-     sınırlama olmadan performans, yayın, ses kaydı ve Sui Generis Veri Tabanı Haklarını,
-     hakların nasıl adlandırıldığı veya kategorize edildiğine bakılmaksızın ifade eder. Bu Kamu Lisansı amacıyla,
-     Bölüm 2(b)(1)-(2) kapsamında belirtilen haklar Telif Hakkı ve Benzeri Haklar kapsamında değildir.
-
-  e. Etkili Teknolojik Önlemler, 20 Aralık 1996 tarihinde kabul edilen WIPO Telif Hakkı Antlaşmasının
-     11. Maddesi kapsamında yükümlülükleri yerine getiren ve uygun yetki olmaksızın aşılması
-     yasaklanan yasal önlemleri ifade eder ve/veya benzer uluslararası anlaşmaları kapsar.
-
-  f. İstisnalar ve Sınırlamalar, adil kullanım, adil muamele ve/veya Telif Hakkı ve Benzeri Haklar için
-     uygulanan ve Lisans Verilen Materyali kullanmanızda geçerli olan herhangi başka istisna veya sınırlamaları ifade eder.
-
-
-     Bu Kamu Lisansının Lisans Unsurları Attribution ve ShareAlike öğelerini içerir.
-
-  h. Lisans Verilen Materyal, Lisans Verenin bu Kamu Lisansını uyguladığı sanatsal veya edebi eser, veri tabanı
-     veya diğer materyali ifade eder.
-
-
-     Bu haklar, Lisans Verilen Materyali kullanımınızda geçerli olan ve Lisans Verenin lisans verme yetkisine sahip
-     tüm Telif Hakkı ve Benzeri Haklarla sınırlıdır.
-
-
-
-  k. Paylaşma, Lisans Verilen Haklar kapsamında izne tabi herhangi bir yol veya süreçle materyali kamuya
-     sağlamayı ifade eder; çoğaltma, halka gösterim, halka performans, dağıtım,
-
-     materyale kendi seçtikleri yer ve zamanda erişimini de kapsar.
-
-  l. Sui Generis Veri Tabanı Hakları, 11 Mart 1996 tarihli Avrupa Parlamentosu ve Konseyi Direktifi 96/9/EC
-
-  i. Lisanslı Haklar, size bu Kamu Lisansı’nın şart ve koşullarına tabi olarak verilen haklar anlamına gelir ve Bu haklar, Lisans Verenin lisanslama yetkisine sahip olduğu ve Lisanslı Materyalin kullanımıyla ilgili tüm Telif Hakları ve Benzer Haklarla sınırlıdır.
-     şart ve koşullarına tabi olarak verilen haklar anlamına gelir ve Bu haklar, Lisans Verenin lisanslama yetkisine sahip olduğu ve Lisanslı Materyalin kullanımıyla ilgili tüm Telif Hakları ve Benzer Haklarla sınırlıdır.
-     Lisanslı Materyalin kullanımıyla ilgili tüm Telif Hakları ve Benzer Haklarla sınırlıdır.
-     Lisans Verenin lisanslama yetkisine sahip olduğu ve Lisanslı Materyalin kullanımıyla ilgili tüm Telif Hakları ve Benzer Haklarla sınırlıdır.
-
-  j. Lisans Veren, bu Kamu Lisansı kapsamında haklar veren birey(ler) veya kuruluş(lar) anlamına gelir.
-
-
-  k. Paylaşmak, Lisanslı Haklar kapsamında izin gerektiren herhangi bir yöntemi veya süreci kullanarak materyali kamuya sunmak anlamına gelir; çoğaltma, kamuya gösterim, kamuya sunum, dağıtım, yayma, iletme veya ithalat gibi ve materyali kamuya, materyale üyelerinin erişebileceği şekilde, bir yerden ve seçtikleri zamana göre erişilebilir kılmak dahil.
-     süreçleri kullanarak materyali kamuya sunmak anlamına gelir; çoğaltma, kamuya gösterim, kamuya sunum, dağıtım,
-     yayma, iletme veya ithalat gibi ve materyali kamuya, materyale üyelerinin
-     erişebileceği şekilde, bir yerden ve seçtikleri zamana göre erişilebilir
-     kılmak dahil.
-     erişebileceği şekilde, bir yerden ve seçtikleri zamana göre erişilebilir
-     kılmak dahil.
-
-  l. Sui Generis Veri Tabanı Hakları, 11 Mart 1996 tarihli Avrupa Parlamentosu ve Konseyi Direktif 96/9/EC uyarınca veri tabanlarının yasal korumasına dair haklar anlamına gelir; bu Direktif değiştirilmiş ve/veya yerini almış olup, ayrıca diğer esasen
-     sonucu olmayan telif hakları dışında kalan haklardır
-     Avrupa Parlamentosu ve Konseyi'nin 11 Mart 1996 tarihli Direktifi 96/9, veri tabanlarının yasal korunmasına ilişkin,
-     değiştirilmiş ve/veya yerini almış olan, ayrıca diğer esasen
-     dünyanın herhangi bir yerinde eşdeğer haklar.
-
-  m. Siz, bu Kamu Lisansı kapsamında Lisanslı Hakları kullanan birey veya kurumu ifade eder. Sizin de karşılık gelen anlamı vardır.
-     Bu Kamu Lisansı kapsamında Lisanslı Hakları kullanan birey veya kurumu ifade eder. Sizin de karşılık gelen anlamı vardır.
-
-
-Bölüm 2 -- Kapsam.
-
-  a. Lisans verme.
+  a. Lisans verilmesi.
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -223,10 +223,10 @@ Bölüm 2 -- Kapsam.
           reserves any right to collect such royalties.
 
 
-Bölüm 3 -- Lisans Koşulları.
+Bölüm 3 — Lisans Koşulları.
 
-Lisanslı Haklarınızı kullanmanız açıkça aşağıdaki koşullara tabidir.
-
+Lisanslanan Hakları kullanmanız, açıkça aşağıdaki koşullara
+tabidir.
 
   a. Atıf.
 
@@ -270,7 +270,7 @@ Lisanslı Haklarınızı kullanmanız açıkça aşağıdaki koşullara tabidir.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. Aynı Şekilde Paylaş.
+  b. AynıLisanslaPaylaş.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ Lisanslı Haklarınızı kullanmanız açıkça aşağıdaki koşullara tabidir.
           rights granted under the Adapter's License You apply.
 
 
-Bölüm 4 -- Sui Generis Veri Tabanı Hakları.
+Bölüm 4 — Sui Generis Veritabanı Hakları.
 
-Eğer Lisanslı Haklar, Lisanslı Materyal kullanımınıza uygulanan Sui Generis Veri Tabanı Haklarını içeriyorsa:
+Lisanslanan Haklar, Lisanslanan Materyali kullanımınıza
+uygulanan Sui Generis Veritabanı Haklarını içeriyorsa:
 
+  a. tereddüde mahal vermemek adına, Bölüm 2’nin(a)(1) bendi size şu hakkı
+     verir: veritabanı içeriğinin tamamını veya önemli bir bölümünü çıkarmak, yeniden kullanmak, çoğaltmak ve
+     Paylaşmak;
 
-
-
-
-
-  b. Veritabanı içeriklerinin tamamını veya önemli bir bölümünü Sui Generis Veritabanı
-     Haklarına sahip olduğunuz bir veritabanına dahil ederseniz, o zaman Sui Generis Veritabanı
-     Haklarına sahip olduğunuz veritabanı (bireysel içerikleri değil) Uyarlanmış Materyal
-     sayılır,
+  b. veritabanı içeriğinin tamamını veya önemli bir bölümünü, Sui Generis Veritabanı
+     Haklarına sahip olduğunuz bir veritabanına dahil ederseniz, Sui Generis Veritabanı
+     Haklarına sahip olduğunuz veritabanı
+     — (tek tek içerikleri hariç —) Uyarlanmış Materyal sayılır;
 
      including for purposes of Section 3(b); and
-  c. Veritabanının tümünü veya önemli bir bölümünü Paylaşırsanız, Bölüm 3(a)’daki koşullara
-     uymanız gerekir.
+  c. veritabanı içeriğinin tamamını veya önemli bir bölümünü Paylaşıyorsanız, Bölüm 3’ün(a) bendindeki koşullara
+     uymalısınız.
 
-Şüpheye mahal vermemek için, bu Bölüm 4, Lisanslı Haklar diğer Telif Hakkı ve Benzer Hakları içeriyorsa,
-bu Kamu Lisansı kapsamındaki yükümlülüklerinizi tamamlar ve yerine geçmez.
-
-
-
+Tereddüde mahal vermemek adına, bu Bölüm 4, Lisanslanan Hakların başka Telif Hakkı ve Benzer Hakları
+içermesi hâlinde bu Kamu Lisansı kapsamındaki yükümlülüklerinizi
+tamamlar; onların yerine geçmez.
 
 
-     LİSANS VEREN, LİSANSLI MATERYALİ OLDĞU GİBİ VE OLDUĞU ŞEKİLDE SUNAR VE
-     LİSANSLI MATERYALLE İLGİLİ HERHANGİ BİR TÜRDE, AÇIK, ÖRTÜLÜ, YASAL YA DA DİĞER
-     BİR GARANTİ YA DA BEYAN YAPMAZ. BU, SINIRLAMA OLMAKSIZIN, MÜLKİYET,
-     SATILABİLİRLİK, BELİRLİ BİR AMACA UYGUNLUK, İHLAL EDİLMEME, GİZLİ YA DA DİĞER
-     KUSURLARIN OLMAMASI, DOĞRULUK YA DA HATA VARLIĞI YA DA YOKLUĞU GARANTİLERİNİ
-     KAPSAR, BİLİNSİN YA DA KEŞFEDİLSİN KEŞFEDİLMEKSİZİN. GARANTİ FERAGATLARININ
-     TAM YA DA KISMEN İZİN VERİLMEDİĞİ YERLERDE, BU FERAGAT SİZE UYGULANMAYABİLİR.
+Bölüm 5 — Garanti Reddi ve Sorumluluğun Sınırlandırılması.
 
-  b. MÜMKÜN OLDUĞU ÖLÇÜDE, LİSANS VEREN, HİÇBİR HUKUKİ TEORİYE (İHMAL DAHİL
-     ANCAK BUNUNLA SINIRLI OLMAMAK ÜZERE) DAYALI OLARAK SİZE KARŞI BU KAMU LİSANSI
+  LİSANS VERENİN AYRICA ÜSTLENDİĞİ BİR YÜKÜMLÜLÜK BULUNMADIĞI SÜRECE, MÜMKÜN OLDUĞU
+     ÖLÇÜDE LİSANS VEREN, LİSANSLANAN MATERYALİ OLDUĞU GİBİ VE MEVCUT HÂLİYLE SUNAR
+     VE LİSANSLANAN MATERYALLE İLGİLİ OLARAK AÇIK,
+     ZIMNİ, YASAL VEYA BAŞKA TÜRLÜ HİÇBİR BEYAN VEYA GARANTİ VERMEZ. BUNA
+     SINIRLAMA OLMAKSIZIN, MÜLKİYET, TİCARİ ELVERİŞLİLİK, BELİRLİ BİR
+     AMACA UYGUNLUK, İHLAL ETMEME, GİZLİ VEYA BAŞKA KUSURLARIN BULUNMAMASI,
+     DOĞRULUK VE HATALARIN BULUNUP BULUNMAMASI
+     DAHİLDİR; HATALAR BİLİNİYOR VEYA TESPİT EDİLEBİLİYOR OLSUN YA DA OLMASIN. GARANTİ REDDİNE
+     TAMAMEN VEYA KISMEN İZİN VERİLMEDİĞİ DURUMLARDA, BU GARANTİ REDDİ
+     SİZİN İÇİN GEÇERLİ OLMAYABİLİR.
 
-     ÖZEL, DOLAYLI, TESADÜFİ, SONUÇSAL, CEZALANDIRICI, ÖRNEK OLARAK YA DA DİĞER
-     KAYIPLAR, MALİYETLER, GİDERLER YA DA ZARARLAR KONUSUNDA SORUMLU OLMAYACAKTIR,
-     LİSANS VERENİN BÖYLE KAYIP, MALİYET, GİDER YA DA ZARAR OLASILIĞI KONUSUNDA
-     BİLGİLENDİRİLMİŞ OLMASINA BAKILMAKSIZIN. SORUMLULUK SINIRLAMALARININ TAM OLARAK
-     YA DA KISMEN İZİN VERİLMEDİĞİ YERLERDE, BU SINIRLAMA SİZE UYGULANMAYABİLİR.
+  MÜMKÜN OLDUĞU ÖLÇÜDE, LİSANS VEREN HİÇBİR DURUMDA SİZE KARŞI
+     HERHANGİ BİR HUKUKİ SORUMLULUK ESASIYLA (SINIRLAMA OLMAKSIZIN
+     İHMAL) VEYA BAŞKA BİR NEDENLE, DOĞRUDAN, ÖZEL, DOLAYLI,
+     ARIZİ, NETİCE KABİLİNDEN, CEZAİ, ÖRNEK NİTELİĞİNDEKİ VEYA BAŞKA TÜRLÜ KAYIPLARDAN,
+     MASRAFLARDAN, GİDERLERDEN VEYA ZARARLARDAN; BU KAMU LİSANSINDAN VEYA
+     LİSANSLANAN MATERYALİN KULLANIMINDAN KAYNAKLANANLAR DAHİL OLMAK ÜZERE, LİSANS VEREN
+     BU KAYIP, MASRAF, GİDER VEYA ZARARLARIN OLASILIĞI KONUSUNDA ÖNCEDEN
+     BİLGİLENDİRİLMİŞ OLSA BİLE SORUMLU TUTULAMAZ. SORUMLULUĞUN SINIRLANDIRILMASINA TAMAMEN VEYA
+     KISMEN İZİN VERİLMEDİĞİ DURUMLARDA, BU SINIRLAMA SİZİN İÇİN GEÇERLİ OLMAYABİLİR.
 
-  c. Yukarıdaki garanti feragatları ve sorumluluk sınırlandırmaları, mümkün olduğu
-     ölçüde, tam bir feragat ve tüm sorumluluklardan vazgeçme durumunu en yakından
-     yansıtacak şekilde yorumlanacaktır.
+  c. Yukarıda belirtilen garanti reddi ve sorumluluk sınırlandırması,
+     mümkün olduğu ölçüde mutlak bir ret ve
+     sorumluluktan
+     feragat sonucuna en yakın biçimde yorumlanacaktır.
 
 
-Bölüm 6 -- Süre ve Fesih.
+Bölüm 6 — Süre ve Fesih.
 
-  a. Bu Kamu Lisansı, Telif Hakkı ve
+  a. Bu Kamu Lisansı, burada lisanslanan Telif Hakkı ve
+     Benzer Hakların koruma süresi boyunca geçerlidir. Ancak bu Kamu Lisansına
+     uymamanız hâlinde, bu Kamu Lisansı kapsamındaki haklarınız
+     otomatik olarak sona erer.
 
-
-Bölüm 6 -- Süre ve Fesih.
-
-  a. Bu Genel Lisans, Telif Hakkı süresi boyunca geçerlidir ve
-     Burada Benzer Haklar lisanslanmıştır. Ancak, bu Kamu Lisansına uymamanız durumunda,
-     bu Kamu Lisansı kapsamındaki haklarınız otomatik olarak sona erer.
-     .
-
-  b. Lisanslı Materyali kullanma hakkınız 6(a) Bölümü uyarınca sona ermiş ise,
-     haklarınız yeniden geçerli olur:
+  b. Lisanslanan Materyali kullanma hakkınız Bölüm 6’nın
+     a(bendi uyarınca sona erdiğinde, bu hak)yeniden yürürlüğe girer:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ Bölüm 6 -- Süre ve Fesih.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Şüpheye mahal vermemek için, Lisans Veren ayrıca Lisanslı Materyali ayrı
-     şartlar veya koşullar altında sunabilir ya da Lisanslı Materyalin dağıtımını
-     istediği zaman durdurabilir; ancak bu, bu Kamu Lisansını sona erdirmez.
+  c. Tereddüde mahal vermemek adına, Lisans Veren Lisanslanan Materyali ayrıca farklı hüküm veya koşullar kapsamında da sunabilir ya da
+     Lisanslanan Materyalin dağıtımını istediği zaman durdurabilir; ancak bunların
+     hiçbiri
+     bu Kamu Lisansını sona erdirmez.
+
+  d. 1, 5, 6, 7 ve 8. Bölümler, bu Kamu Lisansının
+     sona ermesinden sonra da yürürlükte kalır.
 
 
-  d. 1, 5, 6, 7 ve 8. bölümler bu Kamu Lisansının sona ermesinden sonra da geçerlidir.
-     .
+Bölüm 7 — Diğer Hüküm ve Koşullar.
+
+  a. Lisans Veren, açıkça kabul etmediği sürece, Sizin bildirdiğiniz ek veya farklı
+     hüküm ya da koşullarla bağlı değildir.
+
+  b. Lisanslanan Materyalle ilgili olup burada belirtilmeyen her türlü
+     düzenleme, mutabakat veya anlaşma, bu Kamu Lisansının hüküm ve koşullarından ayrı
+     ve bağımsızdır.
 
 
-Bölüm 7 -- Diğer Şartlar ve Koşullar.
+Bölüm 8 — Yorum.
 
-  a. Lisans Veren, açıkça kabul edilmedikçe, Sizin tarafınızdan iletilen herhangi
-     bir ek veya farklı hüküm veya koşullara bağlı olmayacaktır.
+  a. Tereddüde mahal vermemek adına, bu Kamu Lisansı, bu lisans olmaksızın hukuken
+     izin alınmadan yapılabilecek Lisanslanan Materyal kullanımlarını azaltacak, sınırlayacak, kısıtlayacak veya bunlara
+     koşul getirecek şekilde yorumlanamaz
+     ve bu yönde yorumlanmamalıdır.
 
-  b. Burada belirtilmeyen Lisanslı Materyal ile ilgili herhangi bir düzenleme,
-     anlayış veya anlaşma, bu Kamu Lisansının şartları ve koşullarından bağımsızdır.
+  b. Mümkün olduğu ölçüde, bu Kamu Lisansının herhangi bir hükmünün
+     uygulanamaz olduğu kabul edilirse, uygulanabilir hâle gelmesi için
+     gereken asgari ölçüde otomatik olarak yeniden düzenlenir. Hüküm
+     yeniden düzenlenemiyorsa, kalan hüküm ve koşulların uygulanabilirliğini etkilemeksizin
+     bu Kamu Lisansından
+     çıkarılır.
 
+  c. Bu Kamu Lisansının hiçbir hüküm veya koşulundan feragat edilmiş sayılmaz ve
+     herhangi bir uyumsuzluğa, Lisans Veren açıkça kabul etmedikçe,
+     rıza gösterilmiş sayılmaz.
 
-
-
-
-     yasal olarak kullanılabilecek herhangi bir kullanımı azaltmaz, sınırlandırmaz,
-     kısıtlamaz veya koşul getirmez.
-
-
-
-     uygulanabilir hale getirmek için gerekli asgari ölçüde otomatik olarak yeniden şekillendirilecektir.
-     Eğer yeniden şekillendirilemiyorsa, bu hüküm Kamu Lisansından çıkarılacak olup,
-     kalan şartların uygulanabilirliğini etkilemeyecektir.
-
-
-  c. Bu Kamu Lisansının hiçbir hükmü feragat edilmiş sayılmaz ve uyumsuzluk
-
+  d. Bu Kamu Lisansındaki hiçbir husus, Lisans Verene veya Size uygulanan ayrıcalık ve dokunulmazlıkları sınırlamaz veya bunlardan feragat edildiği şeklinde
+     yorumlanamaz; bunlara, herhangi bir yargı yeri veya makamın
+     hukuki süreçlerine karşı sahip olunanlar da dahildir.
+     —
 
 
-  d. Bu Kamu Lisansında yer alan hiçbir şey Lisans Veren veya Sizin sahip olduğunuz
+=======================================================================
 
-     Bunlar, herhangi bir yargı bölgesinin veya yetki makamının hukuki süreçleri de dahil olmak üzere geçerlidir.
+Creative Commons, kamu
+lisanslarının tarafı değildir. Bununla birlikte Creative Commons, kamu lisanslarından birini
+yayımladığı materyale uygulamayı seçebilir ve bu durumlarda
+“Lisans Veren” olarak kabul edilir. Creative Commons kamu lisanslarının metni, CC0 Kamu
+Malı Adaması kapsamında kamu malına adanmıştır. Creative Commons politikalarında yayımlanan
+creativecommons.org/policies hükümlerince aksi yönde izin verilmedikçe veya
+materyalin bir Creative Commons kamu lisansı kapsamında paylaşıldığını belirtmek için sınırlı amaç dışında,
+Creative Commons, önceden yazılı izni olmaksızın “Creative Commons” ticari markasının veya Creative Commons’a ait başka herhangi bir ticari markanın ya da logonun
+kullanılmasına izin vermez; buna, sınırlama olmaksızın,/kamu lisanslarında yapılan izinsiz değişikliklerle veya lisanslı materyalin kullanımına ilişkin diğer düzenlemeler,
+mutabakatlar ya da anlaşmalarla bağlantılı kullanım da dahildir. Tereddüde mahal vermemek adına, bu paragraf
+kamu lisanslarının bir parçasını
+oluşturmaz.
+—
+—
+—
+—
 
-
-
-
-
-Creative Commons, bu kamu lisanslarının tarafı değildir. Ancak, Creative Commons,
-
-bu durumlarda “Lisans Veren” olarak kabul edilir. Creative Commons kamu lisanslarının
-metinleri, CC0 Kamu Alanı Bağışı kapsamında kamu malı ilan edilmiştir.
-Creative Commons, materyalin bir Creative Commons kamu lisansı kapsamında paylaşıldığını
-belirtmek veya creativecommons.org/policies adresinde yayımlanan Creative Commons politikaları
-uyarınca izin verilen durumlar dışında, "Creative Commons" markasının ya da başka
-Creative Commons marka veya logolarının önceden yazılı izni olmadan kullanılmasını
-yetkilendirmez. Bu, özellikle kamu lisanslarının yetkisiz değişiklikleri veya
-lisanslı materyalin kullanımıyla ilgili diğer düzenlemeler, anlayışlar veya anlaşmalarla bağlantılıdır.
-Şüpheye mahal vermemek için, bu paragraf kamu lisanslarının bir parçası değildir.
-
-Creative Commons ile creativecommons.org adresinden iletişime geçilebilir.
-herhangi bir yetkisiz değişiklik ile ilgili olarak, sınırlama olmaksızın
-herhangi bir kamu lisansına ya da lisanslı materyalin kullanımıyla ilgili diğer düzenlemelere,
-anlayışlara veya anlaşmalara ilişkin. Şüpheye mahal vermemek için, bu paragraf
-kamu lisanslarının bir parçasını oluşturmaz.
-
-
-Creative Commons ile creativecommons.org adresinden iletişime geçilebilir.
+Creative Commons’a creativecommons.org adresinden ulaşılabilir.
 
 ---
 

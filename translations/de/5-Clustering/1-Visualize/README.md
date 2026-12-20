@@ -1,115 +1,115 @@
 # Einführung in Clustering
 
-Clustering ist eine Art des [Unüberwachten Lernens](https://wikipedia.org/wiki/Unsupervised_learning), die davon ausgeht, dass ein Datensatz unbeschriftet ist oder seine Eingaben nicht mit vordefinierten Ausgaben abgeglichen werden. Es verwendet verschiedene Algorithmen, um unbeschriftete Daten zu sortieren und Gruppen gemäß den Mustern bereitzustellen, die es in den Daten erkennt.
+Clustering ist eine Art des [Unüberwachten Lernens](https://wikipedia.org/wiki/Unsupervised_learning) , bei der davon ausgegangen wird, dass ein Datensatz nicht beschriftet ist oder seine Eingaben keinen vordefinierten Ausgaben zugeordnet sind. Dabei werden verschiedene Algorithmen verwendet, um nicht beschriftete Daten zu sortieren und anhand der darin erkannten Muster zu gruppieren. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You von PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Klicke auf das obige Bild für ein Video. Während du dich mit maschinellem Lernen und Clustering beschäftigst, genieße einige Nigerian Dance Hall Tracks – dies ist ein hoch bewertetes Lied von 2014 von PSquare.
+> 🎥 Klicke auf das Bild oben, um ein Video anzusehen. Während du dich mit maschinellem Lernen und Clustering beschäftigst, kannst du nigerianische Dancehall-Musik genießen – dieser Song von PSquare aus dem Jahr 2014 wurde hoch bewertet.
 
-## [Vorlesungsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Einführung
 
-[Clustering](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) ist sehr nützlich zur Datenexploration. Schauen wir, ob es helfen kann, Trends und Muster in der Art und Weise zu entdecken, wie nigerianische Zuhörer Musik konsumieren.
+[Clustering](https://doi.org/10.1007/978-0-387-30164-8_124) ist für die Datenexploration sehr nützlich. Schauen wir, ob es dabei helfen kann, Trends und Muster darin zu entdecken, wie das nigerianische Publikum Musik konsumiert.
 
-✅ Nimm dir eine Minute Zeit, um über die Verwendungsmöglichkeiten von Clustering nachzudenken. Im wirklichen Leben findet Clustering statt, wenn du einen Wäscheberg hast und die Kleidung deiner Familienmitglieder sortieren musst 🧦👕👖🩲. In der Datenwissenschaft findet Clustering statt, wenn versucht wird, die Vorlieben eines Nutzers zu analysieren oder die Eigenschaften eines unbeschrifteten Datensatzes zu bestimmen. Clustering hilft gewissermaßen dabei, Chaos zu verstehen, wie eine Sockenschublade.
+✅ Nimm dir eine Minute Zeit und überlege, wozu Clustering eingesetzt werden kann. Im Alltag begegnet dir Clustering, wenn du einen Wäscheberg hast und die Kleidungsstücke deiner Familienmitglieder sortieren musst 🧦👕👖🩲. In der Data Science kommt Clustering zum Einsatz, wenn man die Vorlieben einer Person analysiert oder die Merkmale eines nicht beschrifteten Datensatzes ermitteln möchte. Clustering hilft gewissermaßen, Ordnung ins Chaos zu bringen – wie bei einer Sockenschublade.
 
-[![Einführung in ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Einführung ins Clustering")
+[![Einführung in ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Klicke auf das obige Bild für ein Video: John Guttag vom MIT stellt Clustering vor.
+> 🎥 Klicke auf das Bild oben, um ein Video anzusehen: John Guttag vom MIT stellt Clustering vor
 
-In einem professionellen Umfeld kann Clustering verwendet werden, um Dinge wie Marktsegmentierung zu bestimmen, zum Beispiel welche Altersgruppen welche Artikel kaufen. Eine weitere Anwendung wäre die Anomalieerkennung, z.B. um Betrug anhand eines Datensatzes von Kreditkartentransaktionen zu erkennen. Oder du könntest Clustering verwenden, um Tumore in einer Reihe medizinischer Scans zu bestimmen.
+Im beruflichen Umfeld kann Clustering beispielsweise dazu dienen, Marktsegmente zu bestimmen oder herauszufinden, welche Altersgruppen welche Produkte kaufen. Eine weitere Anwendung ist die Anomalieerkennung, etwa um anhand eines Datensatzes mit Kreditkartentransaktionen Betrug aufzudecken. Oder du könntest Clustering verwenden, um Tumore in einer Reihe medizinischer Scans zu erkennen. 
 
-✅ Überlege eine Minute, wie du Clusterings „in freier Wildbahn“ in einem Bank-, E-Commerce- oder Geschäftsumfeld begegnet bist.
+✅ Überlege kurz, wo dir Clustering schon einmal „in der Praxis“ begegnet sein könnte, etwa im Bankwesen, im E-Commerce oder im geschäftlichen Umfeld.
 
-> 🎓 Interessanterweise stammt die Clusteranalyse aus den Bereichen Anthropologie und Psychologie in den 1930ern. Kannst du dir vorstellen, wie sie damals verwendet worden sein könnte?
+> 🎓 Interessanterweise hat die Clusteranalyse ihren Ursprung in den 1930er-Jahren in der Anthropologie und Psychologie. Kannst du dir vorstellen, wozu sie damals eingesetzt worden sein könnte?
 
-Alternativ kannst du es zur Gruppierung von Suchergebnissen verwenden – zum Beispiel nach Einkaufslinks, Bildern oder Rezensionen. Clustering ist nützlich, wenn du einen großen Datensatz hast, den du reduzieren und auf dem du eine detailliertere Analyse durchführen möchtest. So kann die Technik verwendet werden, um Daten kennenzulernen, bevor andere Modelle erstellt werden.
+Alternativ könntest du damit Suchergebnisse gruppieren, zum Beispiel nach Shopping-Links, Bildern oder Rezensionen. Clustering ist nützlich, wenn du einen großen Datensatz verkleinern und anschließend detaillierter analysieren möchtest. Mit dieser Technik kannst du Daten untersuchen, bevor weitere Modelle erstellt werden.
 
-✅ Sobald deine Daten in Clustern organisiert sind, weist du ihnen eine Cluster-ID zu, und diese Technik kann nützlich sein, um die Privatsphäre eines Datensatzes zu wahren; du kannst stattdessen auf einen Datenpunkt durch seine Cluster-ID verweisen, anstatt durch offenlegende identifizierende Daten. Fallen dir weitere Gründe ein, warum du zur Identifikation eines Clusters lieber die Cluster-ID statt anderer Cluster-Elemente verwenden würdest?
+✅ Sobald deine Daten in Clustern organisiert sind, weist du ihnen eine Cluster-ID zu. Diese Technik kann nützlich sein, um die Privatsphäre eines Datensatzes zu schützen: Du kannst dich auf einen Datenpunkt anhand seiner Cluster-ID beziehen, statt auf stärker identifizierende Daten. Fallen dir weitere Gründe ein, warum man zur Identifizierung eine Cluster-ID statt anderer Elemente des Clusters verwenden könnte?
 
-Vertiefe dein Verständnis von Clustering-Techniken in diesem [Learn-Modul](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
-## Einstieg in Clustering
+Vertiefe dein Verständnis von Clustering-Techniken in diesem [Lernmodul](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Erste Schritte mit Clustering
 
-[Scikit-learn bietet eine große Auswahl](https://scikit-learn.org/stable/modules/clustering.html) an Methoden zur Durchführung von Clustering. Die Wahl hängt von deinem Anwendungsfall ab. Laut Dokumentation hat jede Methode verschiedene Vorteile. Hier ist eine vereinfachte Tabelle der von Scikit-learn unterstützten Methoden und ihrer geeigneten Anwendungsfälle:
+[Scikit-learn bietet eine große Auswahl](https://scikit-learn.org/stable/modules/clustering.html) an Methoden für Clustering. Welche Methode du wählst, hängt von deinem Anwendungsfall ab. Laut Dokumentation hat jede Methode unterschiedliche Vorteile. Hier findest du eine vereinfachte Tabelle der von Scikit-learn unterstützten Methoden und ihrer passenden Anwendungsfälle:
 
-| Methodenname                 | Anwendungsfall                                                       |
-| :--------------------------- | :------------------------------------------------------------------ |
-| K-Means                      | Allgemeiner Zweck, induktiv                                          |
-| Affinity propagation         | viele, ungleichmäßige Cluster, induktiv                              |
-| Mean-shift                   | viele, ungleichmäßige Cluster, induktiv                              |
-| Spectral clustering          | wenige, gleichmäßige Cluster, transduktiv                           |
-| Ward hierarchisches Clustering | viele, eingeschränkte Cluster, transduktiv                        |
-| Agglomeratives Clustering    | viele, eingeschränkt, nicht-euklidische Distanzen, transduktiv      |
-| DBSCAN                       | nicht-flache Geometrie, ungleichmäßige Cluster, transduktiv         |
+| Methodenname                  | Anwendungsfall                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | universell einsetzbar, induktiv                                             |
+| Affinitätspropagation         | viele ungleichmäßige Cluster, induktiv                                       |
+| Mean-Shift                   | viele ungleichmäßige Cluster, induktiv                                       |
+| Spektrales Clustering          | wenige gleichmäßige Cluster, transduktiv                                       |
+| Hierarchisches Ward-Clustering | viele eingeschränkte Cluster, transduktiv                               |
+| Agglomeratives Clustering     | viele eingeschränkte Cluster, nicht-euklidische Distanzen, transduktiv               |
+| DBSCAN                       | nicht-flache Geometrie, ungleichmäßige Cluster, transduktiv                       |
 | OPTICS                       | nicht-flache Geometrie, ungleichmäßige Cluster mit variabler Dichte, transduktiv |
-| Gaussian mixtures            | flache Geometrie, induktiv                                          |
-| BIRCH                        | großer Datensatz mit Ausreißern, induktiv                          |
+| Gaußsche Mischmodelle            | flache Geometrie, induktiv                                               |
+| BIRCH                        | großer Datensatz mit Ausreißern, induktiv                                 |
 
-> 🎓 Wie wir Cluster erstellen, hat viel damit zu tun, wie wir die Datenpunkte in Gruppen zusammenfassen. Lass uns etwas Vokabular aufschlüsseln:
+> 🎓 Die Art, wie wir Cluster bilden, hängt stark davon ab, wie wir Datenpunkte zu Gruppen zusammenfassen. Sehen wir uns einige Begriffe an:
 >
-> 🎓 ['Transduktiv' vs. 'induktiv'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [„Transduktiv“ vs. „induktiv“](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Transduktive Inferenz wird von beobachteten Trainingsfällen abgeleitet, die spezifische Testfälle abbilden. Induktive Inferenz wird von Trainingsfällen abgeleitet, die allgemeine Regeln bilden, die dann erst auf Testfälle angewendet werden.
+> Transduktive Inferenz leitet sich aus beobachteten Trainingsfällen ab, die bestimmten Testfällen zugeordnet werden. Induktive Inferenz leitet sich aus Trainingsfällen ab, aus denen allgemeine Regeln abgeleitet werden, die erst anschließend auf Testfälle angewendet werden. 
 > 
-> Ein Beispiel: Stell dir vor, du hast einen Datensatz, der nur teilweise beschriftet ist. Manche Dinge sind „Schallplatten“, manche „CDs“ und manche sind leer. Deine Aufgabe ist es, die leeren Elemente zu beschriften. Wenn du einen induktiven Ansatz wählst, trainierst du ein Modell, das nach „Schallplatten“ und „CDs“ sucht, und wendest diese Beschriftungen auf deine unbeschrifteten Daten an. Dieser Ansatz wird Schwierigkeiten haben, Dinge zu klassifizieren, die tatsächlich „Kassetten“ sind. Ein transduktiver Ansatz hingegen behandelt unbekannte Daten effektiver, weil er ähnliche Elemente zusammenführt und dann einer Gruppe eine Bezeichnung zuweist. In diesem Fall könnten Cluster „runde Musiksachen“ und „quadratische Musiksachen“ reflektieren.
+> Ein Beispiel: Stell dir vor, du hast einen Datensatz, der nur teilweise beschriftet ist. Einige Elemente sind „Schallplatten“, andere „CDs“, und einige sind unbeschriftet. Deine Aufgabe ist es, die unbeschrifteten Elemente zu kennzeichnen. Bei einem induktiven Ansatz würdest du ein Modell trainieren, das nach „Schallplatten“ und „CDs“ sucht, und diese Beschriftungen auf deine unbeschrifteten Daten anwenden. Dieser Ansatz hätte Schwierigkeiten, Dinge zu klassifizieren, die eigentlich „Kassetten“ sind. Ein transduktiver Ansatz kommt dagegen mit diesen unbekannten Daten besser zurecht, weil er ähnliche Elemente zu Gruppen zusammenfasst und dann einer Gruppe eine Beschriftung zuweist. In diesem Fall könnten die Cluster „runde Musikdinge“ und „eckige Musikdinge“ abbilden. 
 > 
-> 🎓 ['Nicht-flache' vs. 'flache' Geometrie](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [„Nicht-flache“ vs. „flache“ Geometrie](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Abgeleitet aus der mathematischen Terminologie bezieht sich „nicht-flache“ vs. „flache“ Geometrie auf die Maßnahme der Abstände zwischen Punkten durch entweder „flache“ ([euklidische](https://wikipedia.org/wiki/Euclidean_geometry)) oder „nicht-flache“ (nicht-euklidische) geometrische Methoden.
+> Aus der mathematischen Terminologie abgeleitet, bezeichnet nicht-flache bzw. flache Geometrie die Messung von Abständen zwischen Punkten mithilfe von „flachen“ ([euklidischen](https://wikipedia.org/wiki/Euclidean_geometry)) oder „nicht-flachen“ (nichteuklidischen) geometrischen Methoden. 
 >
-> „Flach“ bezieht sich in diesem Kontext auf die euklidische Geometrie (Teile davon werden als „ebene“ Geometrie gelehrt) und „nicht-flach“ auf nicht-euklidische Geometrie. Was hat Geometrie mit maschinellem Lernen zu tun? Nun, da beide Bereiche in der Mathematik verankert sind, muss es eine gemeinsame Möglichkeit geben, Abstände zwischen Punkten in Clustern zu messen, und dies kann „flach“ oder „nicht-flach“ erfolgen, abhängig von der Natur der Daten. [Euklidische Abstände](https://wikipedia.org/wiki/Euclidean_distance) werden als Länge eines Liniensegments zwischen zwei Punkten gemessen. [Nicht-euklidische Abstände](https://wikipedia.org/wiki/Non-Euclidean_geometry) werden entlang einer Kurve gemessen. Wenn deine Daten visualisiert zu sein scheinen, als existierten sie nicht auf einer Ebene, brauchst du möglicherweise einen spezialisierten Algorithmus, um sie zu handhaben.
+>„Flach“ bezieht sich in diesem Zusammenhang auf die euklidische Geometrie (deren Teile als „ebene“ Geometrie gelehrt werden), und nicht-flach bezieht sich auf die nichteuklidische Geometrie. Was hat Geometrie mit maschinellem Lernen zu tun? Nun, da beide Fachgebiete in der Mathematik verwurzelt sind, muss es eine gemeinsame Möglichkeit geben, Abstände zwischen Punkten in Clustern zu messen. Je nach Art der Daten kann dies auf „flache“ oder „nicht-flache“ Weise geschehen. [Euklidische Distanzen](https://wikipedia.org/wiki/Euclidean_distance) werden als Länge der Strecke zwischen zwei Punkten gemessen. [Nichteuklidische Distanzen](https://wikipedia.org/wiki/Non-Euclidean_geometry) werden entlang einer Kurve gemessen. Wenn deine Daten in einer Visualisierung offenbar nicht auf einer Ebene liegen, brauchst du möglicherweise einen speziellen Algorithmus, um damit umzugehen.
 >
-![Flache vs. nicht-flache Geometrie Infografik](../../../../translated_images/de/flat-nonflat.d1c8c6e2a96110c1.webp)
+![Infografik zu flacher und nicht-flacher Geometrie](../../../../translated_images/de/flat-nonflat.d1c8c6e2a96110c1.webp)
 > Infografik von [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Abstände'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [„Distanzen“](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Cluster werden durch ihre Distanzmatrix definiert, z.B. die Abstände zwischen Punkten. Dieser Abstand kann auf verschiedene Weise gemessen werden. Euklidische Cluster werden durch den Durchschnitt der Punktwerte definiert und enthalten einen „Zentrumspunkt“ oder Zentroid. Entsprechend werden Abstände durch die Distanz zu diesem Zentroid gemessen. Nicht-euklidische Abstände beziehen sich auf „Clustroide“, den Punkt, der anderen Punkten am nächsten ist. Clustroide können wiederum auf verschiedene Weise definiert werden.
+> Cluster werden durch ihre Distanzmatrix definiert, zum Beispiel durch die Abstände zwischen den Punkten. Diese Abstände lassen sich auf verschiedene Weise messen. Euklidische Cluster werden über den Mittelwert der Punktwerte definiert und enthalten einen „Zentroid“ oder Mittelpunkt. Die Abstände werden daher anhand der Entfernung zu diesem Zentroid gemessen. Bei nichteuklidischen Distanzen spricht man von „Clustroiden“ – dem Punkt, der den anderen Punkten am nächsten liegt. Clustroide lassen sich wiederum auf verschiedene Weise definieren.
 > 
-> 🎓 ['Eingeschränkt'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [„Eingeschränkt“](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Constrained Clustering](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) führt „semi-supervised“ Lernen in diese unüberwachte Methode ein. Die Beziehungen zwischen Punkten werden als „darf nicht verbunden“ oder „muss verbunden sein“ markiert, sodass einige Regeln für den Datensatz erzwungen werden.
+> [Eingeschränktes Clustering](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) führt „teilüberwachtes“ Lernen in diese unüberwachte Methode ein. Die Beziehungen zwischen Punkten werden als „darf nicht verknüpft werden“ oder „muss verknüpft werden“ gekennzeichnet, sodass dem Datensatz bestimmte Regeln auferlegt werden.
 >
->Ein Beispiel: Wenn ein Algorithmus auf eine Menge unbeschrifteter oder halb-beschrifteter Daten losgelassen wird, können die erzeugten Cluster von minderer Qualität sein. Im obigen Beispiel könnten die Cluster „runde Musiksachen“ und „quadratische Musiksachen“ und „dreieckige Dinge“ und „Kekse“ gruppieren. Werden einige Einschränkungen oder Regeln („der Artikel muss aus Plastik sein“, „der Artikel muss in der Lage sein, Musik zu produzieren“) vorgegeben, kann dies helfen, den Algorithmus zu zwingen, bessere Entscheidungen zu treffen.
+>Ein Beispiel: Wenn ein Algorithmus auf einen Satz unbeschrifteter oder teilweise beschrifteter Daten losgelassen wird, können die erzeugten Cluster von schlechter Qualität sein. Im obigen Beispiel könnten die Cluster „runde Musikdinge“, „eckige Musikdinge“, „dreieckige Dinge“ und „Kekse“ umfassen. Wenn du bestimmte Einschränkungen oder Regeln vorgibst, die eingehalten werden müssen, („der Gegenstand muss aus Kunststoff bestehen“, „der Gegenstand muss Musik wiedergeben können“) kann das den Algorithmus dabei unterstützen, bessere Entscheidungen zu treffen.
 > 
-> 🎓 'Dichte'
+> 🎓 „Dichte“
 > 
-> Daten, die „rauschbehaftet“ sind, gelten als „dicht“. Die Abstände zwischen Punkten in jedem ihrer Cluster können bei genauer Betrachtung mehr oder weniger dicht oder „überfüllt“ sein, weshalb diese Daten mit der geeigneten Clustering-Methode analysiert werden müssen. [Dieser Artikel](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) zeigt den Unterschied zwischen K-Means Clustering und HDBSCAN Algorithmen bei der Untersuchung eines verrauschten Datensatzes mit ungleichmäßiger Clusterdichte.
+> Daten mit „Rauschen“ gelten als „dicht“. Bei näherer Betrachtung können die Abstände zwischen den Punkten in den einzelnen Clustern mehr oder weniger dicht beziehungsweise „gedrängt“ sein. Daher müssen diese Daten mit einer geeigneten Clustering-Methode analysiert werden. [Dieser Artikel](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) zeigt den Unterschied zwischen der Verwendung von K-Means-Clustering und HDBSCAN-Algorithmen zur Untersuchung eines verrauschten Datensatzes mit unterschiedlich dichten Clustern.
 
 ## Clustering-Algorithmen
 
-Es gibt über 100 Clustering-Algorithmen, und ihr Einsatz hängt von der Natur der vorliegenden Daten ab. Lass uns einige der wichtigsten besprechen:
+Es gibt über 100 Clustering-Algorithmen. Welche davon eingesetzt werden, hängt von der Beschaffenheit der vorliegenden Daten ab. Sehen wir uns einige der wichtigsten an:
 
-- **Hierarchisches Clustering**. Wenn ein Objekt nach seiner Nähe zu einem benachbarten Objekt klassifiziert wird, statt zu einem weiter entfernten, werden Cluster auf Basis der Entfernung ihrer Mitglieder zu und von anderen Objekten gebildet. Das Agglomerative Clustering von Scikit-learn ist hierarchisch.
+- **Hierarchisches Clustering**. Wird ein Objekt anhand seiner Nähe zu einem benachbarten Objekt klassifiziert und nicht anhand seiner Nähe zu einem weiter entfernten Objekt, entstehen Cluster, die auf den Abständen ihrer Elemente zu anderen Objekten basieren. Das agglomerative Clustering von Scikit-learn ist hierarchisch.
 
-   ![Hierarchisches Clustering Infografik](../../../../translated_images/de/hierarchical.bf59403aa43c8c47.webp)
+   ![Infografik zum hierarchischen Clustering](../../../../translated_images/de/hierarchical.bf59403aa43c8c47.webp)
    > Infografik von [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Zentroid-basiertes Clustering**. Dieser populäre Algorithmus erfordert die Wahl von „k“, also der Anzahl der zu bildenden Cluster, wonach der Algorithmus den Mittelpunkt eines Clusters bestimmt und Daten um diesen Punkt gruppiert. [K-means Clustering](https://wikipedia.org/wiki/K-means_clustering) ist eine beliebte Version des zentroid-basierten Clustering. Der Mittelpunkt wird durch den nächstgelegenen Mittelwert bestimmt, daher der Name. Die quadratische Distanz vom Cluster wird minimiert.
+- **Zentroid-Clustering**. Bei diesem beliebten Algorithmus muss zunächst „k“ gewählt werden, also die Anzahl der zu bildenden Cluster. Anschließend ermittelt der Algorithmus den Mittelpunkt eines Clusters und ordnet Daten in seiner Umgebung zusammen. [K-Means-Clustering](https://wikipedia.org/wiki/K-means_clustering) ist eine beliebte Variante des Zentroid-Clusterings. Der Mittelpunkt wird anhand des nächstgelegenen Mittelwerts bestimmt – daher der Name. Die quadrierte Distanz zum Cluster wird minimiert.
 
-   ![Zentroid-basiertes Clustering Infografik](../../../../translated_images/de/centroid.097fde836cf6c918.webp)
+   ![Infografik zum Zentroid-Clustering](../../../../translated_images/de/centroid.097fde836cf6c918.webp)
    > Infografik von [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Verteilungsbasiertes Clustering**. Basierend auf statistischen Modellen konzentriert sich das verteilungsbasierte Clustering darauf, die Wahrscheinlichkeit zu bestimmen, dass ein Datenpunkt zu einem Cluster gehört, und ordnet ihn entsprechend zu. Gaussian Mixture-Methoden gehören zu diesem Typ.
+- **Verteilungsbasiertes Clustering**. Das auf statistischer Modellierung basierende verteilungsbasierte Clustering ermittelt die Wahrscheinlichkeit, dass ein Datenpunkt zu einem Cluster gehört, und ordnet ihn entsprechend zu. Gaußsche Mischmodelle gehören zu diesem Typ.
 
-- **Dichte-basiertes Clustering**. Datenpunkte werden Clustern basierend auf ihrer Dichte oder ihrer Gruppierung um einander zugeordnet. Datenpunkte, die weit entfernt von der Gruppe liegen, gelten als Ausreißer oder Rauschen. DBSCAN, Mean-shift und OPTICS gehören zu diesem Clustering-Typ.
+- **Dichtebasiertes Clustering**. Datenpunkte werden anhand ihrer Dichte oder ihrer Gruppierung mit anderen Punkten Clustern zugeordnet. Datenpunkte, die weit von der Gruppe entfernt sind, gelten als Ausreißer oder Rauschen. DBSCAN, Mean-Shift und OPTICS gehören zu diesem Clustering-Typ.
 
-- **Raster-basiertes Clustering**. Für mehrdimensionale Datensätze wird ein Raster erstellt und die Daten auf die Zellen des Rasters verteilt, wodurch Cluster entstehen.
+- **Rasterbasiertes Clustering**. Bei mehrdimensionalen Datensätzen wird ein Raster erstellt und die Daten werden auf dessen Zellen verteilt, wodurch Cluster entstehen.
 
-## Übung - Clustere deine Daten
+## Übung – Clustere deine Daten
 
-Clustering als Technik wird durch eine gute Visualisierung stark unterstützt, also lasst uns mit der Visualisierung unserer Musikdaten beginnen. Diese Übung hilft uns dabei zu entscheiden, welche der Clustering-Methoden wir für die Art dieser Daten am effektivsten einsetzen sollten.
+Clustering als Technik profitiert stark von einer geeigneten Visualisierung. Beginnen wir also mit der Visualisierung unserer Musikdaten. Diese Übung hilft uns dabei, zu entscheiden, welche Clustering-Methode sich am besten für die Beschaffenheit dieser Daten eignet.
 
-1. Öffne die Datei [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) in diesem Ordner.
+1. Öffne die [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) Datei in diesem Ordner.
 
-1. Importiere das `Seaborn` Paket für gute Datenvisualisierung.
+1. Importiere das `Seaborn` Paket für eine gute Datenvisualisierung.
 
     ```python
     !pip install seaborn
     ```
 
-1. Füge die Lieddaten aus [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv) hinzu. Lade einen Dataframe mit einigen Daten über die Songs. Mache dich bereit, diese Daten zu erkunden, indem du die Bibliotheken importierst und die Daten ausgibst:
+1. Füge die Songdaten aus [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Lade einen DataFrame mit einigen Daten zu den Songs. Bereite dich darauf vor, diese Daten zu untersuchen, indem du die Bibliotheken importierst und die Daten ausgibst:
 
     ```python
     import matplotlib.pyplot as plt
@@ -119,23 +119,23 @@ Clustering als Technik wird durch eine gute Visualisierung stark unterstützt, a
     df.head()
     ```
 
-    Überprüfe die ersten Zeilen der Daten:
+    Sieh dir die ersten Zeilen der Daten an:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
     | 0   | Sparky                   | Mandy & The Jungle           | Cruel Santino       | alternative r&b  | 2019         | 144000 | 48         | 0.666        | 0.851        | 0.42   | 0.534            | 0.11     | -6.699   | 0.0829      | 133.015 | 5              |
     | 1   | shuga rush               | EVERYTHING YOU HEARD IS TRUE | Odunsi (The Engine) | afropop          | 2020         | 89488  | 30         | 0.71         | 0.0822       | 0.683  | 0.000169         | 0.101    | -5.64    | 0.36        | 129.993 | 3              |
-    | 2   | LITT!                    | LITT!                        | AYLØ                | Indie R&B       | 2018         | 207758 | 40         | 0.836        | 0.272        | 0.564  | 0.000537         | 0.11     | -7.127   | 0.0424      | 130.005 | 4              |
-    | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | Nigerian Pop    | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
-    | 4   | wanted you               | rare.                        | Odunsi (The Engine) | Afropop         | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
+    | 2   | LITT!                    | LITT!                        | AYLØ                | indie r&b        | 2018         | 207758 | 40         | 0.836        | 0.272        | 0.564  | 0.000537         | 0.11     | -7.127   | 0.0424      | 130.005 | 4              |
+    | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
+    | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Holen Sie sich einige Informationen über das DataFrame, indem Sie `info()` aufrufen:
+1. Rufen Sie die folgende Funktion auf, um Informationen über den DataFrame zu erhalten: `info()`:
 
     ```python
     df.info()
     ```
 
-   Die Ausgabe sieht so aus:
+   Die Ausgabe sieht folgendermaßen aus:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -163,7 +163,7 @@ Clustering als Technik wird durch eine gute Visualisierung stark unterstützt, a
     memory usage: 66.4+ KB
     ```
 
-1. Überprüfen Sie doppelt auf Nullwerte, indem Sie `isnull()` aufrufen und die Summe 0 bestätigen:
+1. Überprüfen Sie, ob Nullwerte vorhanden sind, indem Sie `isnull()` aufrufen und sicherstellen, dass die Summe 0 beträgt:
 
     ```python
     df.isnull().sum()
@@ -197,22 +197,22 @@ Clustering als Technik wird durch eine gute Visualisierung stark unterstützt, a
     df.describe()
     ```
 
-    |       | release_date | length      | popularity | danceability | acousticness | energy   | instrumentalness | liveness | loudness  | speechiness | tempo      | time_signature |
+    |       | release_date | Länge      | Beliebtheit | Tanzbarkeit | Akustik | Energie   | Instrumentalität | Livehaftigkeit | Lautheit  | Sprachanteil | Tempo      | time_signature |
     | ----- | ------------ | ----------- | ---------- | ------------ | ------------ | -------- | ---------------- | -------- | --------- | ----------- | ---------- | -------------- |
-    | count | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
-    | mean  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
-    | std   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
-    | min   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
+    | Anzahl | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
+    | Mittelwert  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
+    | Standardabweichung   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
+    | Minimum   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
     | 25%   | 2014         | 199305      | 0          | 0.681        | 0.089525     | 0.669    | 0                | 0.07565  | -6.29875  | 0.0591      | 102.96125  | 4              |
     | 50%   | 2016         | 218509      | 13         | 0.761        | 0.2205       | 0.7845   | 0.000004         | 0.1035   | -4.5585   | 0.09795     | 112.7145   | 4              |
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
-    | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
+    | Maximum   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Wenn wir mit Clustering arbeiten, einer unüberwachten Methode, die keine gelabelten Daten benötigt, warum zeigen wir diese Daten mit Labels? In der Datenexplorationsphase sind sie nützlich, aber sie sind für das Funktionieren der Clustering-Algorithmen nicht erforderlich. Sie könnten auch einfach die Spaltenüberschriften entfernen und sich auf die Daten mit Spaltennummern beziehen.
+> 🤔 Wenn wir mit Clustering arbeiten, einer unüberwachten Methode, für die keine gekennzeichneten Daten erforderlich sind, warum zeigen wir diese Daten dann mit Kennzeichnungen? In der Phase der Datenexploration sind sie hilfreich, aber für die Clustering-Algorithmen nicht erforderlich. Sie könnten genauso gut die Spaltenüberschriften entfernen und auf die Daten anhand der Spaltennummer verweisen. 
 
-Sehen Sie sich die allgemeinen Werte der Daten an. Beachten Sie, dass Popularität '0' sein kann, was Songs zeigt, die keine Rangfolge haben. Lassen Sie uns diese bald entfernen.
+Sehen Sie sich die allgemeinen Werte der Daten an. Beachten Sie, dass die Beliebtheit den Wert „0“ haben kann. Das betrifft Songs, die keine Bewertung haben. Diese entfernen wir gleich.
 
-1. Verwenden Sie ein Balkendiagramm, um die beliebtesten Genres herauszufinden:
+1. Verwenden Sie ein Balkendiagramm, um die beliebtesten Genres zu ermitteln:
 
     ```python
     import seaborn as sns
@@ -224,11 +224,11 @@ Sehen Sie sich die allgemeinen Werte der Daten an. Beachten Sie, dass Popularit�
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/de/popular.9c48d84b3386705f.webp)
+    ![beliebteste](../../../../translated_images/de/popular.9c48d84b3386705f.webp)
 
-✅ Wenn Sie mehr Top-Werte sehen möchten, ändern Sie `[:5]` auf einen größeren Wert oder entfernen Sie es, um alle zu sehen.
+✅ Wenn Sie weitere Spitzenwerte sehen möchten, ändern Sie den Wert von top `[:5]` auf einen höheren Wert oder entfernen Sie ihn, um alle Werte zu sehen.
 
-Beachten Sie, wenn das Top-Genre als 'Missing' beschrieben wird, bedeutet dies, dass Spotify es nicht klassifiziert hat, also lassen wir es weg.
+Wenn das Genre als „Missing“ angegeben wird, bedeutet das, dass Spotify es nicht klassifiziert hat. Entfernen wir es also.
 
 1. Entfernen Sie fehlende Daten, indem Sie sie herausfiltern
 
@@ -241,15 +241,17 @@ Beachten Sie, wenn das Top-Genre als 'Missing' beschrieben wird, bedeutet dies, 
     plt.title('Top genres',color = 'blue')
     ```
 
-    Überprüfen Sie jetzt erneut die Genres:
+    Überprüfen Sie nun erneut die Genres:
 
     ![most popular](../../../../translated_images/de/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Bei weitem dominieren die drei Top-Genres diesen Datensatz. Konzentrieren wir uns auf `afro dancehall`, `afropop` und `nigerian pop` und filtern zusätzlich den Datensatz, um alles mit einem Popularitätswert von 0 zu entfernen (was bedeutet, dass es im Datensatz keine Popularitätsklassifizierung gab und für unsere Zwecke als Rauschen betrachtet werden kann):
+1. Mit großem Abstand dominieren die drei beliebtesten Genres diesen Datensatz. Konzentrieren wir uns auf `afro dancehall`, `afropop`, und `nigerian pop`, und filtern wir zusätzlich alle Einträge mit einem Beliebtheitswert von 0 heraus (das heißt, sie wurden im Datensatz nicht nach Beliebtheit eingestuft und können für unsere Zwecke als Rauschen betrachtet werden):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Beachten Sie, wenn das Top-Genre als 'Missing' beschrieben wird, bedeutet dies, 
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Führen Sie einen kurzen Test durch, um zu sehen, ob die Daten in irgendeiner besonders starken Weise korrelieren:
+1. Führen Sie einen kurzen Test durch, um festzustellen, ob die Daten auf besonders starke Weise miteinander korrelieren:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -265,21 +267,21 @@ Beachten Sie, wenn das Top-Genre als 'Missing' beschrieben wird, bedeutet dies, 
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/de/correlation.a9356bb798f5eea5.webp)
+    ![Korrelationen](../../../../translated_images/de/correlation.a9356bb798f5eea5.webp)
 
-    Die einzige starke Korrelation besteht zwischen `energy` und `loudness`, was nicht allzu überraschend ist, da laute Musik in der Regel ziemlich energetisch ist. Ansonsten sind die Korrelationen relativ schwach. Es wird interessant sein zu sehen, was ein Clustering-Algorithmus aus diesen Daten machen kann.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Beachten Sie, dass Korrelation keine Kausalität impliziert! Wir haben den Beweis für eine Korrelation, aber keinen Beweis für eine Kausalität. Eine [amüsante Webseite](https://tylervigen.com/spurious-correlations) zeigt einige Visualisierungen, die diesen Punkt hervorheben.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Gibt es eine Konvergenz in diesem Datensatz bezüglich der wahrgenommenen Popularität und Tanzbarkeit eines Songs? Ein FacetGrid zeigt konzentrische Kreise, die unabhängig vom Genre übereinstimmen. Könnte es sein, dass sich der nigerianische Geschmack auf ein bestimmtes Maß an Tanzbarkeit für dieses Genre einpendelt?
+Gibt es in diesem Datensatz eine Konvergenz hinsichtlich der wahrgenommenen Beliebtheit und Tanzbarkeit eines Songs? Ein FacetGrid zeigt konzentrische Kreise, die unabhängig vom Genre aufeinander ausgerichtet sind. Könnte es sein, dass sich der Musikgeschmack in Nigeria bei diesem Genre auf ein bestimmtes Maß an Tanzbarkeit einpendelt?  
 
-✅ Probieren Sie verschiedene Datenpunkte (energy, loudness, speechiness) und mehr oder andere Musikgenres aus. Was können Sie entdecken? Schauen Sie sich die Tabelle `df.describe()` an, um die allgemeine Verteilung der Datenpunkte zu sehen.
+✅ Probieren Sie verschiedene Datenpunkte aus (Energie, Lautheit, Sprachanteil) sowie weitere oder andere Musikgenres. Was können Sie entdecken? Sehen Sie sich die `df.describe()` Tabelle an, um die allgemeine Verteilung der Datenpunkte zu sehen.
 
-### Übung - Datenverteilung
+### Übung – Datenverteilung
 
-Unterscheiden sich diese drei Genres signifikant in der Wahrnehmung ihrer Tanzbarkeit, basierend auf ihrer Popularität?
+Unterscheiden sich diese drei Genres hinsichtlich der wahrgenommenen Tanzbarkeit, basierend auf ihrer Beliebtheit, signifikant?
 
-1. Untersuchen Sie die Verteilung der Daten der drei Top-Genres hinsichtlich Popularität und Tanzbarkeit entlang einer gegebenen x- und y-Achse.
+1. Untersuchen Sie die Datenverteilung der drei beliebtesten Genres in Bezug auf Beliebtheit und Tanzbarkeit entlang einer x- und einer y-Achse.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,11 +293,11 @@ Unterscheiden sich diese drei Genres signifikant in der Wahrnehmung ihrer Tanzba
     )
     ```
 
-    Sie können konzentrische Kreise um einen allgemeinen Konvergenzpunkt entdecken, die die Verteilung der Punkte zeigen.
+    Sie können konzentrische Kreise um einen allgemeinen Konvergenzpunkt erkennen, die die Verteilung der Punkte zeigen.
 
-    > 🎓 Beachten Sie, dass dieses Beispiel ein KDE (Kernel Density Estimate) Diagramm verwendet, das die Daten mittels einer kontinuierlichen Wahrscheinlichkeitsdichtekurve darstellt. Dies ermöglicht uns die Interpretation von Daten bei der Arbeit mit mehreren Verteilungen.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Im Allgemeinen stimmen die drei Genres lose in Bezug auf ihre Popularität und Tanzbarkeit überein. Die Bestimmung von Clustern in diesen lose ausgerichteten Daten wird eine Herausforderung sein:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/de/distribution.9be11df42356ca95.webp)
 
@@ -307,29 +309,29 @@ Unterscheiden sich diese drei Genres signifikant in der Wahrnehmung ihrer Tanzba
        .add_legend()
     ```
 
-    Ein Streudiagramm mit denselben Achsen zeigt ein ähnliches Konvergenzmuster
+    Ein Streudiagramm mit denselben Achsen zeigt ein ähnliches Konvergenzmuster.
 
     ![Facetgrid](../../../../translated_images/de/facetgrid.9b2e65ce707eba1f.webp)
 
-Im Allgemeinen können Sie für Clustering Streudiagramme verwenden, um Cluster von Daten zu zeigen, daher ist das Beherrschen dieser Art der Visualisierung sehr nützlich. In der nächsten Lektion werden wir diese gefilterten Daten verwenden und k-Means-Clustering anwenden, um Gruppen in diesen Daten zu entdecken, die sich auf interessante Weise überschneiden.
+Im Allgemeinen können Sie beim Clustering Streudiagramme verwenden, um Datencluster darzustellen. Daher ist es sehr nützlich, diese Art der Visualisierung zu beherrschen. In der nächsten Lektion verwenden wir diese gefilterten Daten und das k-Means-Clustering, um Gruppen in den Daten zu ermitteln, die sich auf interessante Weise zu überschneiden scheinen.
 
 ---
 
-## 🚀 Herausforderung
+## 🚀Herausforderung
 
-Bereiten Sie für die nächste Lektion ein Diagramm über die verschiedenen Clustering-Algorithmen vor, die Sie entdecken und in einer Produktionsumgebung verwenden könnten. Welche Arten von Problemen versucht das Clustering zu lösen?
+Erstellen Sie zur Vorbereitung auf die nächste Lektion ein Diagramm zu den verschiedenen Clustering-Algorithmen, die Sie möglicherweise entdecken und in einer Produktionsumgebung verwenden. Welche Probleme soll das Clustering lösen?
 
-## [Post-Lecture-Quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Bevor Sie Clustering-Algorithmen anwenden, ist es, wie wir gelernt haben, eine gute Idee, die Natur Ihres Datensatzes zu verstehen. Lesen Sie mehr zu diesem Thema [hier](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Wie wir gelernt haben, ist es eine gute Idee, sich mit den Eigenschaften Ihres Datensatzes vertraut zu machen, bevor Sie Clustering-Algorithmen anwenden. Lesen Sie mehr zu diesem Thema [hier](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Dieser hilfreiche Artikel](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) führt Sie durch die verschiedenen Verhaltensweisen der Clustering-Algorithmen, abhängig von unterschiedlichen Datenformen.
+[Dieser hilfreiche Artikel](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) führt Sie durch die verschiedenen Verhaltensweisen unterschiedlicher Clustering-Algorithmen bei verschiedenen Datenformen.
 
 ## Aufgabe
 
-[Forschen Sie nach weiteren Visualisierungen für Clustering](assignment.md)
+[Recherchieren Sie weitere Visualisierungen für Clustering](assignment.md)
 
 ---
 

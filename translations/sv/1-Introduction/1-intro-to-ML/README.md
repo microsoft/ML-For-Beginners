@@ -1,148 +1,148 @@
 # Introduktion till maskininlärning
 
-## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML for beginners - Introduction to Machine Learning for Beginners](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
+[![ML för nybörjare – Introduktion till maskininlärning för nybörjare](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-> 🎥 Klicka på bilden ovan för en kort video som går igenom denna lektion.
+> 🎥 Klicka på bilden ovan för att se en kort video som går igenom lektionen.
 
-Välkommen till denna kurs om klassisk maskininlärning för nybörjare! Oavsett om du är helt ny inom detta ämne, eller en erfaren ML-utövare som vill fräscha upp ett område, är vi glada att ha dig med oss! Vi vill skapa en vänlig startpunkt för dina ML-studier och är glada att utvärdera, svara på och införliva din [feedback](https://github.com/microsoft/ML-For-Beginners/discussions).
+Välkommen till den här kursen om klassisk maskininlärning för nybörjare! Oavsett om du är helt ny inom ämnet eller en erfaren ML-utövare som vill fräscha upp kunskaperna inom ett område är vi glada att du är med! Vi vill skapa en välkomnande startpunkt för dina ML-studier och tar gärna emot, besvarar och införlivar din [feedback](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Introduction to ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
+[![Introduktion till ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
 
-> 🎥 Klicka på bilden ovan för en video: MIT:s John Guttag introducerar maskininlärning
+> 🎥 Klicka på bilden ovan för en video där John Guttag från MIT introducerar maskininlärning
 
 ---
 ## Kom igång med maskininlärning
 
-Innan du börjar med detta utbildningsprogram behöver du ha din dator uppsatt och klar för att köra notebooks lokalt.
+Innan du börjar med den här läroplanen behöver du konfigurera datorn så att den är redo att köra notebooks lokalt.
 
-- **Konfigurera din maskin med dessa videor**. Använd följande länkar för att lära dig [hur man installerar Python](https://youtu.be/CXZYvNRIAKM) i ditt system och [sätter upp en textredigerare](https://youtu.be/EU8eayHWoZg) för utveckling.
-- **Lär dig Python**. Det rekommenderas också att ha en grundläggande förståelse för [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), ett programmeringsspråk användbart för dataforskare som vi använder i denna kurs.
-- **Lär dig Node.js och JavaScript**. Vi använder också JavaScript ett par gånger i denna kurs när vi bygger webbappar, så du behöver ha [node](https://nodejs.org) och [npm](https://www.npmjs.com/) installerade, samt [Visual Studio Code](https://code.visualstudio.com/) tillgängligt för både Python- och JavaScript-utveckling.
-- **Skapa ett GitHub-konto**. Eftersom du hittade oss här på [GitHub](https://github.com) kanske du redan har ett konto, men annars, skapa ett och gör en fork av detta läroprogram för att använda själv. (Känn dig fri att ge oss en stjärna också 😊)
-- **Utforska Scikit-learn**. Bekanta dig med [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), en uppsättning ML-bibliotek som vi refererar till i dessa lektioner.
+- **Konfigurera datorn med hjälp av de här videorna**. Använd följande länkar för att lära dig [installera Python](https://youtu.be/CXZYvNRIAKM) på ditt system och [konfigurera en textredigerare](https://youtu.be/EU8eayHWoZg) för utveckling.
+- **Lär dig Python**. Vi rekommenderar också att du har grundläggande kunskaper i [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), ett programmeringsspråk som är användbart för dataforskare och som vi använder i den här kursen.
+- **Lär dig Node.js och JavaScript**. Vi använder också JavaScript några gånger i den här kursen när vi bygger webbappar, så du behöver ha [node](https://nodejs.org) och [npm](https://www.npmjs.com/) installerade, samt [Visual Studio Code](https://code.visualstudio.com/) tillgängligt för utveckling i både Python och JavaScript.
+- **Skapa ett GitHub-konto**. Eftersom du hittade oss här på [GitHub](https://github.com)kanske du redan har ett konto, men om inte, skapa ett och forka sedan den här läroplanen för att använda den på egen hand. (Ge oss gärna en stjärna också 😊)
+- **Utforska Scikit-learn**. Bekanta dig med [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), en uppsättning ML-bibliotek som vi hänvisar till i de här lektionerna.
 
 ---
 ## Vad är maskininlärning?
 
-Termen 'maskininlärning' är en av de mest populära och frekvent använda termerna idag. Det är en icke-trivial möjlighet att du har hört detta ord minst en gång om du har någon form av bekantskap med teknik, oavsett vilket område du arbetar inom. Mekaniken bakom maskininlärning är dock en gåta för de flesta. För en nybörjare inom maskininlärning kan ämnet ibland kännas överväldigande. Därför är det viktigt att förstå vad maskininlärning egentligen är och att lära sig om det steg för steg, genom praktiska exempel.
+Begreppet ”maskininlärning” är ett av dagens mest populära och ofta använda begrepp. Om du har någon form av teknikkunskap, oavsett vilket område du arbetar inom, är det ganska troligt att du har hört begreppet åtminstone en gång. Men för de flesta är mekanismerna bakom maskininlärning ett mysterium. För den som är nybörjare inom maskininlärning kan ämnet ibland kännas överväldigande. Därför är det viktigt att förstå vad maskininlärning faktiskt är och lära sig om det steg för steg genom praktiska exempel.
 
 ---
 ## Hypekurvan
 
-![ml hype curve](../../../../translated_images/sv/hype.07183d711a17aafe.webp)
+![hypekurva för ML](../../../../translated_images/sv/hype.07183d711a17aafe.webp)
 
-> Google Trends visar den senaste 'hypekurvan' för termen 'maskininlärning'
+> Google Trends visar den senaste ”hypekurvan” för termen ”maskininlärning”
 
 ---
 ## Ett mystiskt universum
 
-Vi lever i ett universum fullt av fascinerande mysterier. Stora vetenskapsmän såsom Stephen Hawking, Albert Einstein och många fler har ägnat sina liv åt att söka meningsfull information som avslöjar mysterierna i världen omkring oss. Detta är människans villkor för lärande: ett barn lär sig nya saker och upptäcker strukturen i sin värld år efter år när hen växer upp till vuxen.
+Vi lever i ett universum fullt av fascinerande mysterier. Stora forskare som Stephen Hawking, Albert Einstein och många fler har ägnat sina liv åt att söka efter meningsfull information som avslöjar mysterierna i världen omkring oss. Detta är en del av människans natur: ett människobarn lär sig nya saker och upptäcker hur världen är uppbyggd, år efter år, medan det växer upp till vuxen ålder.
 
 ---
 ## Barnets hjärna
 
-Ett barns hjärna och sinnen uppfattar fakta om sin omgivning och lär sig gradvis livets dolda mönster som hjälper barnet att skapa logiska regler för att identifiera inlärda mönster. Mänskliga hjärnans inlärningsprocess gör människor till den mest sofistikerade levande varelsen på denna värld. Att ständigt lära genom att upptäcka dolda mönster och sedan förnya dessa mönster gör att vi kan göra oss själva bättre och bättre under hela vår livstid. Denna inlärningskapacitet och utvecklande förmåga är kopplad till ett begrepp som kallas [hjärnplasticitet](https://www.simplypsychology.org/brain-plasticity.html). Ytligt kan vi dra vissa motiverande likheter mellan den mänskliga hjärnans inlärningsprocess och koncepten bakom maskininlärning.
+Ett barns hjärna och sinnen uppfattar fakta om omgivningen och lär sig gradvis livets dolda mönster. Dessa hjälper barnet att utforma logiska regler för att identifiera de mönster det har lärt sig. Den mänskliga hjärnans inlärningsprocess gör människan till den mest avancerade levande varelsen i världen. Genom att hela tiden lära oss genom att upptäcka dolda mönster och sedan utveckla nya idéer utifrån dem kan vi bli bättre och bättre under hela livet. Denna inlärningsförmåga och utvecklingskapacitet hänger samman med ett begrepp som kallas [hjärnplasticitet](https://www.simplypsychology.org/brain-plasticity.html). Ytligt sett kan vi dra några motiverande paralleller mellan den mänskliga hjärnans inlärningsprocess och begreppen inom maskininlärning.
 
 ---
 ## Den mänskliga hjärnan
 
-Den [mänskliga hjärnan](https://www.livescience.com/29365-human-brain.html) uppfattar saker från den verkliga världen, bearbetar den uppfattade informationen, fattar rationella beslut och utför vissa handlingar baserade på omständigheter. Detta är vad vi kallar att bete sig intelligent. När vi programmerar en avbild av denna intelligenta beteendeprocess till en maskin kallas det artificiell intelligens (AI).
+Den [mänskliga hjärnan](https://www.livescience.com/29365-human-brain.html) uppfattar saker från den verkliga världen, bearbetar den uppfattade informationen, fattar rationella beslut och utför vissa handlingar utifrån omständigheterna. Detta är vad vi kallar att bete sig intelligent. När vi programmerar en maskin att efterlikna den intelligenta beteendeprocessen kallas det artificiell intelligens (AI).
 
 ---
-## Vissa termer
+## Några begrepp
 
-Även om termerna kan blandas ihop är maskininlärning (ML) en viktig delmängd av artificiell intelligens. **ML handlar om att använda specialiserade algoritmer för att avslöja meningsfull information och hitta dolda mönster från uppfattade data för att styrka den rationella beslutsprocessen**.
+Även om begreppen kan förväxlas är maskininlärning (ML) en viktig delmängd av artificiell intelligens. **ML handlar om att använda specialiserade algoritmer för att hitta meningsfull information och upptäcka dolda mönster i uppfattade data, som underlag för rationella beslut**.
 
 ---
 ## AI, ML, djupinlärning
 
-![AI, ML, deep learning, data science](../../../../translated_images/sv/ai-ml-ds.537ea441b124ebf6.webp)
+![AI, ML, djupinlärning, datavetenskap](../../../../translated_images/sv/ai-ml-ds.537ea441b124ebf6.webp)
 
-> En diagram som visar relationerna mellan AI, ML, djupinlärning och data science. Infografik av [Jen Looper](https://twitter.com/jenlooper) inspirerad av [den här grafiken](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
-
----
-## Begrepp att täcka
-
-I detta utbildningsprogram kommer vi endast att täcka de grundläggande begreppen i maskininlärning som en nybörjare måste känna till. Vi täcker vad vi kallar 'klassisk maskininlärning' främst med hjälp av Scikit-learn, ett utmärkt bibliotek som många studenter använder för att lära sig grunderna. För att förstå bredare begrepp som artificiell intelligens eller djupinlärning är en stark grundkunskap i maskininlärning oumbärlig, och därför vill vi erbjuda den här.
+> Ett diagram som visar sambanden mellan AI, ML, djupinlärning och datavetenskap. Infografik av [Jen Looper](https://twitter.com/jenlooper) inspirerad av [den här bilden](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## I denna kurs kommer du att lära dig:
+## Begrepp som tas upp
+
+I den här läroplanen går vi bara igenom de grundläggande begrepp inom maskininlärning som en nybörjare behöver känna till. Vi går igenom det vi kallar ”klassisk maskininlärning”, främst med Scikit-learn, ett utmärkt bibliotek som många studenter använder för att lära sig grunderna. För att förstå bredare begrepp inom artificiell intelligens eller djupinlärning är gedigna grundkunskaper i maskininlärning oumbärliga, och därför vill vi erbjuda dem här.
+
+---
+## I den här kursen får du lära dig:
 
 - grundläggande begrepp inom maskininlärning
-- historien om ML
+- ML:s historia
 - ML och rättvisa
-- regressionsbaserade ML-tekniker
-- klassificeringsbaserade ML-tekniker
-- klustringsbaserade ML-tekniker
+- ML-tekniker för regression
+- ML-tekniker för klassificering
+- ML-tekniker för klustring
 - ML-tekniker för naturlig språkbehandling
 - ML-tekniker för tidsserieprognoser
 - förstärkningsinlärning
-- verkliga tillämpningar av ML
+- tillämpningar av ML i verkligheten
 
 ---
-## Vad vi inte kommer att täcka
+## Vad vi inte kommer att gå igenom
 
 - djupinlärning
 - neurala nätverk
 - AI
 
-För att skapa en bättre lärandeupplevelse kommer vi att undvika komplexiteten i neurala nätverk, 'djupinlärning' – flerskiktsmodelluppbyggnad med neurala nätverk – och AI, vilket vi kommer att diskutera i ett annat utbildningsprogram. Vi kommer också att erbjuda ett kommande data science-utbildningsprogram som fokuserar på den aspekten av detta större område.
+För att skapa en bättre lärandeupplevelse undviker vi komplexiteten hos neurala nätverk, ”djupinlärning” – modellbygge i många lager med neurala nätverk – och AI, som vi går igenom i en annan läroplan. Vi kommer också att erbjuda en läroplan i datavetenskap framöver, med fokus på den delen av detta större område.
 
 ---
 ## Varför studera maskininlärning?
 
-Maskininlärning definieras, ur ett systemperspektiv, som skapandet av automatiserade system som kan lära sig dolda mönster från data för att hjälpa till att fatta intelligenta beslut.
+Ur ett systemperspektiv definieras maskininlärning som skapandet av automatiserade system som kan lära sig dolda mönster från data för att bidra till intelligenta beslut.
 
-Denna motivation är löst inspirerad av hur den mänskliga hjärnan lär sig vissa saker baserat på data den uppfattar från omvärlden.
+Den här tanken är löst inspirerad av hur den mänskliga hjärnan lär sig vissa saker utifrån data som den uppfattar från omvärlden.
 
-✅ Tänk en stund på varför ett företag skulle vilja försöka använda maskininlärningsstrategier istället för att skapa en hårdkodad regelbaserad motor.
+✅ Fundera en stund på varför ett företag skulle vilja använda maskininlärningsstrategier i stället för att skapa en regelbaserad motor med hårdkodade regler.
 
 ---
-## Varför datakvalitet är viktig
+## Därför är datakvalitet viktig
 
-Högkvalitativ data förbättrar modellens prestanda. Dålig eller brusig data kan leda till felaktiga förutsägelser, även när avancerade maskininlärningsalgoritmer används.
+Data av hög kvalitet förbättrar modellens prestanda. Data av låg kvalitet eller brusiga data kan leda till felaktiga förutsägelser, även när avancerade maskininlärningsalgoritmer används.
 
 ---
 ## Tillämpningar av maskininlärning
 
-Tillämpningar av maskininlärning är nu nästan överallt och lika allmänt förekommande som den data som flödar runt i våra samhällen, genererad av våra smarta telefoner, uppkopplade enheter och andra system. Med tanke på den enorma potentialen i toppmoderna maskininlärningsalgoritmer har forskare utforskat deras förmåga att lösa multidimensionella och multidisciplinära verkliga problem med stora positiva resultat.
+Tillämpningar av maskininlärning finns nu nästan överallt och är lika utbredda som de data som flödar genom våra samhällen och genereras av våra smarta telefoner, uppkopplade enheter och andra system. Med tanke på den enorma potentialen hos de senaste maskininlärningsalgoritmerna har forskare undersökt deras förmåga att lösa multidimensionella och tvärvetenskapliga problem från verkligheten, med mycket positiva resultat.
 
 ---
 ## Exempel på tillämpad ML
 
 **Du kan använda maskininlärning på många sätt**:
 
-- För att förutsäga sannolikheten för sjukdom utifrån en patients sjukdomshistoria eller rapporter.
-- För att utnyttja väderdata för att förutsäga väderhändelser.
-- För att förstå känslan i en text.
-- För att upptäcka fejkade nyheter för att stoppa spridningen av propaganda.
+- Förutsäga sannolikheten för sjukdom utifrån en patients sjukdomshistoria eller journaler.
+- Använda väderdata för att förutsäga väderhändelser.
+- Förstå sentimentet i en text.
+- Upptäcka falska nyheter för att stoppa spridningen av propaganda.
 
-Finans, ekonomi, jordvetenskap, rymdforskning, biomedicinsk teknik, kognitiv vetenskap och till och med humaniora har anpassat maskininlärning för att lösa de tunga, dataintensiva problem som finns inom deras områden.
+Finans, ekonomi, geovetenskap, rymdforskning, biomedicinsk teknik, kognitionsvetenskap och till och med humaniora har anpassat maskininlärning för att lösa de krävande och databehandlingstunga problemen inom sina områden.
 
 ---
 ## Slutsats
 
-Maskininlärning automatiserar processen att upptäcka mönster genom att hitta meningsfulla insikter från verkliga eller genererade data. Det har visat sig vara mycket värdefullt inom affärer, hälsa och finans, bland annat.
+Maskininlärning automatiserar processen att upptäcka mönster genom att hitta meningsfulla insikter i data från verkligheten eller genererade data. Tekniken har visat sig vara mycket värdefull inom bland annat affärsverksamhet, hälsa och finans.
 
-Framöver kommer det att vara ett måste för personer i alla domäner att förstå grunderna i maskininlärning på grund av dess utbredda användning.
+Inom en nära framtid kommer det att vara nödvändigt för människor inom alla områden att förstå grunderna i maskininlärning, eftersom tekniken används så brett.
 
 ---
 # 🚀 Utmaning
 
-Skissa, på papper eller med en online-app som [Excalidraw](https://excalidraw.com/), din förståelse av skillnaderna mellan AI, ML, djupinlärning och data science. Lägg till några idéer om problem som varje teknik är bra på att lösa.
+Skissa, på papper eller med en app online som [Excalidraw](https://excalidraw.com/), din förståelse av skillnaderna mellan AI, ML, djupinlärning och datavetenskap. Lägg till några exempel på problem som var och en av dessa tekniker är bra på att lösa.
 
-# [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/)
+# [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
-# Repetition & Självstudier
+# Repetition och självstudier
 
-För att lära dig mer om hur du kan arbeta med ML-algoritmer i molnet, följ denna [Learning Path](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+Följ den här om du vill lära dig mer om hur du kan arbeta med ML-algoritmer i molnet [Lärväg](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
 
-Gå en [Learning Path](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) om grunderna i ML.
+Gå en [lärväg](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) om grunderna i ML.
 
 ---
 # Uppgift

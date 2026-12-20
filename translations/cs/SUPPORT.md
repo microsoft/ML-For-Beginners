@@ -1,20 +1,24 @@
 # Podpora
 ## Jak nahlásit problémy a získat pomoc  
 
-Než nahlásíte problém, podívejte se do našeho [Průvodce řešením problémů](TROUBLESHOOTING.md) pro řešení běžných potíží s instalací, nastavením a provozem lekcí.
+Před nahlášením problému si prosím přečtěte [Průvodce řešením problémů](TROUBLESHOOTING.md) a najděte v něm řešení běžných problémů s instalací, nastavením a spouštěním lekcí.
 
-Tento projekt používá GitHub Issues pro sledování chyb a požadavků na nové funkce. Před vytvořením nového problému prosím prohledejte existující problémy, abyste se vyhnuli duplicitám. Pro nové problémy vytvořte nový Issue s popisem chyby nebo požadavku na funkci.
+Tento projekt používá GitHub Issues ke sledování chyb a žádostí o nové funkce. Projděte si prosím stávající 
+problémy, než nahlásíte nové, abyste předešli duplicitám. Novou chybu nebo 
+žádost o novou funkci nahlaste jako nový problém.
 
-Pro pomoc a dotazy týkající se používání tohoto projektu můžete také:
-- Podívat se do [Průvodce řešením problémů](TROUBLESHOOTING.md)
-- Navštívit náš [kanál #ml-for-beginners na Discordu](https://aka.ms/foundry/discord)
+S žádostí o pomoc a dotazy ohledně používání tohoto projektu se můžete také obrátit na:
+- Podívejte se na [Průvodce řešením problémů](TROUBLESHOOTING.md)
+- Navštivte naše [Diskuze na Discordu #ml-for-beginners kanál](https://aka.ms/foundry/discord)
 - Nahlásit problém
 
-## Podpora od Microsoftu  
+## Zásady podpory společnosti Microsoft  
 
-Podpora pro toto úložiště je omezena na výše uvedené zdroje.
+Podpora tohoto úložiště je omezena na výše uvedené zdroje.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

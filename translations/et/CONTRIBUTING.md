@@ -1,16 +1,28 @@
 # Kaastöö tegemine
 
-See projekt tervitab kaastöid ja ettepanekuid. Enamik kaastöid nõuab, et te nõustuksite Kaastöö Litsentsilepinguga (CLA), mis kinnitab, et teil on õigus ja te tegelikult annate meile õiguse teie kaastööd kasutada. Lisateabe saamiseks külastage https://cla.microsoft.com.
+See projekt ootab kaastöid ja ettepanekuid. Enamiku kaastööde puhul peate
+nõustuma kaastöölitsentsi lepinguga (CLA) milles kinnitate, et teil on õigus
+ja annate meile ka tegelikult õiguse oma kaastööd kasutada. Üksikasju leiate
+https://cla.microsoft.com.
 
-> Tähtis: selle repo teksti tõlkimisel veenduge, et te ei kasutaks masintõlget. Me kontrollime tõlkeid kogukonna kaudu, seega palun tehke tõlkeid ainult keeltes, milles olete vilunud.
+> Oluline! Selles hoidlas teksti tõlkides ärge kasutage masintõlget. Kontrollime tõlkeid kogukonna abiga, seega võtke tõlkimine enda peale ainult keeltes, mida valdate.
 
-Kui esitate pull request'i, määrab CLA-bot automaatselt, kas peate CLA esitama, ja lisab PR-ile vastavad märgised (nt silt, kommentaar). Järgige lihtsalt boti antud juhiseid. Seda peate tegema ainult üks kord kõigi meie CLA-d kasutavate repositooriumide puhul.
+Pull request’i esitamisel teeb CLA-bot automaatselt kindlaks, kas peate
+esitama CLA ja märgistama PR-i asjakohaselt (nt silt või kommentaar). Järgige lihtsalt
+boti antud juhiseid. Seda tuleb teha ainult üks kord kõigis meie CLA-d kasutavates hoidlates.
 
-See projekt on omaks võtnud [Microsofti avatud lähtekoodi käitumisjuhendi](https://opensource.microsoft.com/codeofconduct/).
-Lisateabe saamiseks vaadake [käitumisjuhendi KKK-d](https://opensource.microsoft.com/codeofconduct/faq/) 
-või võtke ühendust [opencode@microsoft.com](mailto:opencode@microsoft.com), kui teil on täiendavaid küsimusi või kommentaare.
+See projekt järgib [Microsofti avatud lähtekoodi käitumiskoodeksit](https://opensource.microsoft.com/codeofconduct/).
+Lisateavet leiate [käitumiskoodeksi KKK-st](https://opensource.microsoft.com/codeofconduct/faq/)
+või võtke ühendust aadressil [opencode@microsoft.com](mailto:opencode@microsoft.com) kui teil on lisaküsimusi või kommentaare.
+
+## R-õppetunni HTML-i uuesti genereerimine
+
+Pärast R Markdowni õppetunni renderdamist järgige [R HTML-i turvalisemaks muutmise juhiseid](docs/r-html-hardening.md)
+enne uuesti genereeritud HTML-i esitamist.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

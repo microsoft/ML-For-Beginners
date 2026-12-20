@@ -1,25 +1,25 @@
-Atribuire-DistribuireIdentic 4.0 Internațional
+Atribuire-Distribuire în condiții identice 4.0 Internațională
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") nu este o firmă de avocatură și
-nu oferă servicii juridice sau consultanță legală. Distribuirea
+Creative Commons Corporation („Creative Commons”) nu este o firmă de avocatură și
+nu furnizează servicii juridice sau consultanță juridică. Distribuirea
 licențelor publice Creative Commons nu creează o relație avocat-client sau
-altă relație. Creative Commons face licențele sale și informațiile conexe
-disponibile "ca atare". Creative Commons nu oferă
-garanții privind licențele sale, orice material licențiat în condițiile
-acestora, sau orice informație aferentă. Creative Commons
-își declină toată răspunderea pentru daunele rezultate din folosirea acestora
-în cea mai mare măsură posibilă.
+o altă relație. Creative Commons pune la dispoziție licențele și informațiile
+aferente „ca atare”. Creative Commons nu oferă nicio
+garanție cu privire la licențele sale, la niciun material licențiat în temeiul
+termenilor și condițiilor acestora sau la nicio informație aferentă. Creative Commons
+își declină orice răspundere pentru daunele care rezultă din utilizarea lor, în măsura
+maximă permisă de lege.
 
-Utilizarea Licențelor Publice Creative Commons
+Utilizarea licențelor publice Creative Commons
 
 Licențele publice Creative Commons oferă un set standard de termeni și
-condiții pe care creatorii și alți deținători de drepturi le pot utiliza pentru a
-distribui lucrări originale de autor și alte materiale supuse dreptului de autor
-și anumitor alte drepturi specificate în licența publică de mai jos. Considerațiile
-următoare sunt doar în scop informativ, nu sunt exhaustive,
-și nu fac parte din licențele noastre.
+condiții pe care creatorii și alți titulari de drepturi le pot folosi pentru a distribui
+opere originale de autor și alte materiale supuse drepturilor de autor
+și anumitor alte drepturi specificate în licența publică de mai jos. Următoarele
+considerații au doar scop informativ, nu sunt
+exhaustive și nu fac parte din licențele noastre.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,93 +54,93 @@ următoare sunt doar în scop informativ, nu sunt exhaustive,
 
 =======================================================================
 
-Licența Publică Creative Commons Atribuire-DistribuireIdentic 4.0 Internațională
+Creative Commons Atribuire-Distribuire în condiții identice 4.0 Internațională Publică
+Licență
+
+Prin exercitarea Drepturilor licențiate (definite mai jos), acceptați și sunteți de acord
+să respectați termenii și condițiile acestei Licențe publice Creative Commons
+Atribuire-Distribuire în condiții identice 4.0 Internațională, Licență publică („Licență
+publică”). În măsura în care această Licență publică poate fi interpretată ca un
+contract, vi se acordă Drepturile licențiate în schimbul
+acceptării de către dumneavoastră a acestor termeni și condiții, iar Licențiatorul vă acordă
+aceste drepturi în schimbul beneficiilor pe care Licențiatorul le obține
+punând Materialul licențiat la dispoziție în temeiul acestor termeni și
+condiții.
 
 
-să respecți termenii și condițiile acestei Licențe Publice Creative Commons
-Atribuire-DistribuireIdentic 4.0 Internaționale ("Licența Publică").
-În măsura în care această Licență Publică poate fi interpretată ca un
-contract, ți se acordă Drepturile Licențiate ca urmare a acceptării
-acestor termeni și condiții, iar Licențiatorul îți acordă
-aceste drepturi în schimbul beneficiilor pe care le primește ca urmare a
-punerii la dispoziție a Materialului Licențiat în condițiile
-și termenii prezentei licențe.
+Secțiunea 1 -- Definiții.
 
+  a. Material adaptat înseamnă material supus Drepturilor de autor și drepturilor conexe
+     care derivă din Materialul licențiat sau se bazează pe acesta
+     și în care Materialul licențiat este tradus, modificat,
+     aranjat, transformat sau modificat în alt mod, într-o manieră care necesită
+     permisiunea titularului Drepturilor de autor și drepturilor conexe
+     deținute de Licențiator. În sensul acestei Licențe publice, atunci când
+     Materialul licențiat este o operă muzicală, o interpretare sau o înregistrare sonoră,
+     Materialul adaptat este întotdeauna creat atunci când Materialul licențiat este
+     sincronizat în timp cu imagini în mișcare.
 
+  b. Licența adaptatorului înseamnă licența pe care o aplicați Drepturilor de autor
+     și drepturilor conexe asupra contribuțiilor dumneavoastră la Materialul adaptat,
+     în conformitate cu termenii și condițiile acestei Licențe publice.
 
+  c. Licență compatibilă BY-SA înseamnă o licență enumerată la
+     creativecommons.org/compatiblelicenses, aprobată de Creative
+     Commons ca fiind, în esență, echivalentă cu această Licență publică.
 
+  d. Drepturile de autor și drepturile/sau drepturile similare
+     strâns legate de drepturile de autor, inclusiv, fără limitare,
+     drepturile asupra interpretărilor, emisiunilor, înregistrărilor sonore și bazelor de date sui generis,
+     indiferent de modul în care sunt denumite sau
+     clasificate. În sensul acestei Licențe publice, drepturile
+     specificate în Secțiunea 2(b)(1)-(2) nu sunt Drepturi de autor și drepturi
+     conexe.
 
-     derivat din sau bazat pe Materialul Licențiat și în care Materialul
-     Licențiat este tradus, modificat, aranjat, transformat sau altfel
-     modificat într-un mod care necesită permisiune sub Drepturile de Autor și Drepturile
-     Asemănătoare deținute de Licențiator. În scopul acestei Licențe Publice, unde Materialul
-     Licențiat este o lucrare muzicală, performanță sau înregistrare sonoră,
-     Materialul Adaptat este întotdeauna produs dacă Materialul Licențiat este sincronizat
-     în legătură temporizată cu o imagine în mișcare.
+  e. Măsuri tehnologice eficiente înseamnă acele măsuri care, în
+     absența unei autorizații corespunzătoare, nu pot fi eludate în temeiul legilor
+     care pun în aplicare obligațiile prevăzute la articolul 11 din Tratatul OMPI privind drepturile de autor,
+     adoptat la 20 decembrie 1996, și/sau al acordurilor internaționale
+     similare.
 
-  b. Licența Adaptatorului este licența pe care o aplici Drepturilor Tale de Autor
+  f. Excepții și limitări înseamnă utilizarea loială, practicile comerciale loiale și/sau
+     orice altă excepție sau limitare a Drepturilor de autor și drepturilor conexe
+     care se aplică utilizării de către dumneavoastră a Materialului licențiat.
 
-     conform termenilor și condițiilor acestei Licențe Publice.
+  g. Elementele licenței înseamnă atributele licenței enumerate în denumirea
+     unei Licențe publice Creative Commons. Elementele licenței din această
+     Licență publică sunt Atribuire și Distribuire în condiții identice.
 
-  c. Licență Compatibilă BY-SA înseamnă o licență listată pe
+  h. Material licențiat înseamnă opera artistică sau literară, baza de date
+     sau alt material căruia Licențiatorul i-a aplicat această Licență
+     publică.
 
-     în esență acestei Licențe Publice.
+  i. Drepturi licențiate înseamnă drepturile acordate dumneavoastră, sub rezerva
+     termenilor și condițiilor acestei Licențe publice, care se limitează la
+     toate Drepturile de autor și drepturile conexe aplicabile utilizării de către dumneavoastră a
+     Materialului licențiat și pe care Licențiatorul are dreptul să le licențieze.
 
-  d. Drepturile de Autor și Drepturile Asemănătoare se referă la drepturile de autor și/sau drepturi similare
+  j. Licențiator înseamnă persoana(sau) entitatea(ățile) care acordă drepturi
+     în temeiul acestei Licențe publice.
 
-     performanță, difuzare, înregistrare sonoră și Drepturile Sui Generis ale Bazelor de Date,
-     indiferent de modul în care aceste drepturi sunt denumite sau
-     clasificate. În scopul acestei Licențe Publice, drepturile
-     specificate în Secțiunea 2(b)(1)-(2) nu sunt considerate Drepturi de Autor și Drepturi Asemănătoare.
+  k. A distribui înseamnă a pune materiale la dispoziția publicului prin orice mijloace sau
+     procedee care necesită permisiunea în temeiul Drepturilor licențiate, precum
+     reproducerea, afișarea publică, interpretarea publică, distribuirea,
+     diseminarea, comunicarea sau importul și a pune materialele
+     la dispoziția publicului, inclusiv în moduri care permit membrilor publicului
+     să acceseze materialul dintr-un loc și la un moment
+     alese individual de aceștia.
 
-  e. Măsuri Tehnologice Efective înseamnă acele măsuri care, în
-     absența unei autorizații, nu pot fi ocolite conform legilor
-
-     adoptat la 20 decembrie 1996, și/sau acordurilor internaționale similare.
-
-  f. Excepții și Limitări înseamnă utilizarea echitabilă, tratamentul echitabil, și/sau
-     orice altă excepție sau limitare a Drepturilor de Autor și Drepturilor Asemănătoare
-     ce se aplică utilizării tale a Materialului Licențiat.
-
-  g. Elementele Licenței înseamnă atributele licenței listate în denumirea
-     unei Licențe Publice Creative Commons. Elementele Licenței acestei
-     Licențe Publice sunt Atribuirea și DistribuireIdentic.
-
-  h. Materialul Licențiat înseamnă lucrarea artistică sau literară, baza de date,
-     sau alt material asupra căruia Licențiatorul a aplicat această
-     Licență Publică.
-
-  i. Drepturile Licențiate sunt drepturile acordate ție, supuse
-     termenilor și condițiilor acestei Licențe Publice, care se limitează la
-     toate Drepturile de Autor și Drepturile Asemănătoare ce se aplică utilizării tale a
-
-
-  j. Licențiatorul înseamnă persoana sau entitatea care acordă drepturi
-     prin această Licență Publică.
-
-
-     proces care necesită permisiune sub Drepturile Licențiate, cum ar fi reproducerea,
-     afișarea publică, reprezentarea publică, distribuția,
-
-     accesibil publicului inclusiv în moduri prin care membrii publicului
-     pot accesa materialul dintr-un loc și într-un timp
-     ales individual de către ei.
-
-     disponibil publicului, inclusiv în moduri prin care membrii
-     publicului pot accesa materialul dintr-un loc și la un moment
-     ales individual de ei.
-
-  l. Drepturile Sui Generis asupra Bazei de Date înseamnă drepturi altele decât drepturile de autor
-     rezultate din Directiva 96/9/CE a Parlamentului European și a
+  l. Drepturile sui generis asupra bazelor de date înseamnă drepturile, altele decât drepturile de autor,
+     care decurg din Directiva 96/9/CE a Parlamentului European și a
      Consiliului din 11 martie 1996 privind protecția juridică a bazelor de date,
-     așa cum a fost modificată și/sau succedată, precum și alte drepturi
-     esențial echivalente oriunde în lume.
+     astfel cum a fost modificată și/sau înlocuită, precum și alte drepturi în esență
+     echivalente oriunde în lume.
 
-  m. Dumneavoastră înseamnă persoana fizică sau entitatea care exercită Drepturile Licențiate
-     în baza acestei Licențe Publice. Al dumneavoastră are un înțeles corespunzător.
+  m. Dumneavoastră înseamnă persoana sau entitatea care exercită Drepturile licențiate
+     în temeiul acestei Licențe publice. „Al dumneavoastră” are un sens corespunzător.
 
 
-Secțiunea 2 -- Domeniu de aplicare.
+Secțiunea 2 -- Domeniul de aplicare.
 
   a. Acordarea licenței.
 
@@ -223,9 +223,9 @@ Secțiunea 2 -- Domeniu de aplicare.
           reserves any right to collect such royalties.
 
 
-Secțiunea 3 -- Condiții ale licenței.
+Secțiunea 3 -- Condițiile licenței.
 
-Exercitarea Drepturilor Licențiate de către dumneavoastră este în mod expres supusă
+Exercitarea de către dumneavoastră a Drepturilor licențiate este supusă în mod expres
 următoarelor condiții.
 
   a. Atribuire.
@@ -270,7 +270,7 @@ următoarelor condiții.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. ShareAlike (Distribuirea în condiții identice).
+  b. Distribuire în condiții identice.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ următoarelor condiții.
           rights granted under the Adapter's License You apply.
 
 
-Secțiunea 4 -- Drepturi Sui Generis asupra bazelor de date.
+Secțiunea 4 -- Drepturi sui generis asupra bazelor de date.
 
-Dacă Drepturile Licențiate includ Drepturi Sui Generis asupra bazelor de date care
-se aplică utilizării de către dumneavoastră a Materialului Licențiat:
+În cazul în care Drepturile licențiate includ Drepturi sui generis asupra bazelor de date care
+se aplică utilizării de către dumneavoastră a Materialului licențiat:
 
-  a. pentru evitarea oricărei îndoieli, Secțiunea 2(a)(1) vă acordă dreptul
-     de a extrage, reutiliza, reproduce și Distribui toată sau o porțiune substanțială
-     din conținutul bazei de date;
+  a. pentru evitarea oricărui dubiu, Secțiunea 2(a)(1) vă acordă dreptul
+     de a extrage, reutiliza, reproduce și distribui întreaga bază de date sau o parte substanțială
+     a conținutului acesteia;
 
-  b. dacă includeți toată sau o porțiune substanțială din conținutul bazei de date
-     într-o bază de date în care dețineți Drepturi Sui Generis asupra bazelor de date,
-     atunci baza de date în care dețineți Drepturi Sui Generis asupra bazelor de date
-     (dar nu conținutul său individual) este Material Adaptat,
+  b. dacă includeți întreaga bază de date sau o parte substanțială a conținutului acesteia
+     într-o bază de date asupra căreia dețineți Drepturi sui generis asupra bazelor
+     de date, atunci baza de date asupra căreia dețineți Drepturi sui generis asupra bazelor
+     de date (dar nu și conținutul său individual) constituie Material adaptat,
 
      including for purposes of Section 3(b); and
-  c. Trebuie să respectați condițiile din Secțiunea 3(a) dacă Distribuiți
-     toată sau o porțiune substanțială din conținutul bazei de date.
+  c. trebuie să respectați condițiile din Secțiunea 3(a) dacă distribuiți
+     întreaga bază de date sau o parte substanțială a conținutului acesteia.
 
-Pentru evitarea orice îndoieli, această Secțiune 4 suplimentează și nu
-înlocuiește obligațiile dumneavoastră în temeiul acestei Licențe Publice atunci când
-Drepturile Licențiate includ alte Drepturi de Autor și Drepturi Asemănătoare.
+Pentru evitarea oricărui dubiu, această Secțiune 4 completează și nu
+înlocuiește obligațiile dumneavoastră în temeiul acestei Licențe publice, atunci când Drepturile licențiate
+includ alte Drepturi de autor și drepturi conexe.
 
 
-Secțiunea 5 -- Declinare a garanțiilor și limitarea răspunderii.
+Secțiunea 5 -- Exonerarea de garanții și limitarea răspunderii.
 
-  a. DACĂ NU ESTE ANGAJAT ALTFEL SEPARAT DE CĂTRE LICENȚIATOR, ÎN MĂSURA
-     POSIBILĂ, LICENȚIATORUL OFERĂ MATERIALUL LICENȚIAT „AȘA CUM ESTE”
-     ȘI „ATÂT CÂT ESTE DISPONIBIL” ȘI NU FORMULEAZĂ NICIUN FEL DE DECLARAȚII SAU
-     GARANȚII DE ORICE FEL PRIVIND MATERIALUL LICENȚIAT, FIE ELE EXPRIMATE,
-     IMPLICITE, STATUTARE SAU ALTELE. ACEASTA INCLUDE, FĂRĂ LIMITĂRI,
-     GARANȚIILE DE TITLU, COMERCIALIZABILITATE, POTRIVIRE PENTRU UN SCOP
-     ANUME, NEÎNCĂLCARE, ABSENȚA DEFECTELOR LATENTE SAU ALTE DEFECTE,
-     ACURATEȚE, SAU PREZENȚA SAU ABSENȚA ERORILOR, FIE CĂ SUNT CUNOSCUTE SAU
-     DESCOPERIBILE. UNDE DECLINĂRILE DE GARANȚII NU SUNT PERMISE ÎN TOTALITATE SAU
-     PARȚIAL, ACEASTĂ DECLINARE S-AR PUTEA SĂ NU SE APLICE PENTRU DUMNEAVOASTRĂ.
+  CU EXCEPȚIA CAZULUI ÎN CARE LICENȚIATORUL ȘI-A ASUMAT ALTFEL, ÎN MĂSURA
+     MAXIMĂ POSIBILĂ, LICENȚIATORUL OFERĂ MATERIALUL LICENȚIAT CA ATARE
+     ȘI ÎN FUNCȚIE DE DISPONIBILITATE ȘI NU OFERĂ NICIO DECLARAȚIE SAU GARANȚIE
+     DE NICIUN FEL CU PRIVIRE LA MATERIALUL LICENȚIAT, FIE EXPRESĂ,
+     IMPLICITĂ, LEGALĂ SAU DE ALTĂ NATURĂ. ACEASTA INCLUDE, FĂRĂ LIMITARE,
+     GARANȚIILE PRIVIND TITLUL DE PROPRIETATE, VANDABILITATEA, ADECVAREA PENTRU UN
+     ANUMIT SCOP, NEÎNCĂLCAREA DREPTURILOR, ABSENȚA DEFECTELOR ASCUNSE SAU A ALTOR DEFECTE,
+     ACURATEȚEA SAU PREZENȚA SAU ABSENȚA ERORILOR, INDIFERENT DACĂ SUNT SAU NU
+     CUNOSCUTE ORI DETECTABILE. ÎN CAZUL ÎN CARE EXONERAREA DE GARANȚII NU ESTE
+     PERMISĂ ÎN TOTALITATE SAU PARȚIAL, ESTE POSIBIL CA ACEASTĂ EXONERARE SĂ NU VI SE APLICE.
 
-  b. ÎN MĂSURA POSIBILĂ, NICIODATĂ LICENȚIATORUL NU VA FI RĂSPUNZĂTOR
-     FAȚĂ DE DUMNEAVOASTRĂ PE NICI O TEORIE LEGALĂ (INCLUSIV, FĂRĂ LIMITĂRI,
-     NEGLIJENȚĂ) SAU ALTFEL PENTRU NICI UN FEL DE PIERDERI DIRECTE, SPECIALE,
-     INDIRECTE, INCIDENTALE, CONSECINȚIALE, PUNITIVE, EXEMPLARE SAU ALTELE,
-     COSTURI, CHELTUIELI SAU DETERIORĂRI CE REZULTĂ DIN ACEASTĂ LICENȚĂ PUBLICĂ SAU
-     DIN UTILIZAREA MATERIALULUI LICENȚIAT, CHIAR DACĂ LICENȚIATORUL A FOST
-     AVERTIZAT DESPRE POSIBILITATEA UNOR ASTFEL DE PIERDERI, COSTURI, CHELTUIELI SAU
-     DETERIORĂRI. UNDE O LIMITARE A RĂSPUNDERII NU ESTE PERMISĂ ÎN TOTAL SAU
-     PARȚIAL, ACEASTĂ LIMITARE S-AR PUTEA SĂ NU SE APLICE PENTRU DUMNEAVOASTRĂ.
+  b. ÎN MĂSURA MAXIMĂ POSIBILĂ, LICENȚIATORUL NU VA FI, ÎN NICIO SITUAȚIE, RĂSPUNZĂTOR
+     FAȚĂ DE DUMNEAVOASTRĂ, ÎN TEMEIUL NICIUNEI TEORII JURIDICE, (INCLUSIV, FĂRĂ LIMITARE,
+     NEGLIJENȚĂ,) SAU ÎN ALT MOD, PENTRU NICIO PIERDERE DIRECTĂ, SPECIALĂ, INDIRECTĂ,
+     INCIDENTALĂ, SUBSECVENTĂ, PUNITIVĂ, EXEMPLARĂ SAU DE ALTĂ NATURĂ, NICI PENTRU COSTURI,
+     CHELTUIELI SAU DAUNE CARE REZULTĂ DIN ACEASTĂ LICENȚĂ PUBLICĂ SAU DIN
+     UTILIZAREA MATERIALULUI LICENȚIAT, CHIAR DACĂ LICENȚIATORUL A FOST
+     INFORMAT CU PRIVIRE LA POSIBILITATEA UNOR ASTFEL DE PIERDERI, COSTURI, CHELTUIELI SAU
+     DAUNE. ÎN CAZUL ÎN CARE LIMITAREA RĂSPUNDERII NU ESTE PERMISĂ ÎN TOTALITATE SAU
+     PARȚIAL, ESTE POSIBIL CA ACEASTĂ LIMITARE SĂ NU VI SE APLICE.
 
-  c. Declarea de renunțare la garanții și limitarea răspunderii prevăzute
-     mai sus trebuie interpretată într-un mod care, în măsura în care
-     este posibil, să se apropie cât mai mult de o renunțare absolută și
-     o scutire de orice răspundere.
+  c. Exonerarea de garanții și limitarea răspunderii prevăzute
+     mai sus se interpretează astfel încât, în măsura
+     posibilă, să se apropie cât mai mult de o exonerare absolută și de o
+     renunțare la orice răspundere.
 
 
 Secțiunea 6 -- Durata și încetarea.
 
-  a. Această Licență Publică se aplică pe durata Drepturilor de Autor și a
-     Drepturilor Asemănătoare licențiate aici. Cu toate acestea, dacă nu respectați
-     această Licență Publică, drepturile dumneavoastră în baza acestei Licențe Publice
+  a. Această Licență publică se aplică pe durata Drepturilor de autor și a
+     drepturilor conexe licențiate prin prezenta. Cu toate acestea, dacă nu respectați
+     această Licență publică, drepturile dumneavoastră în temeiul acesteia
      încetează automat.
 
-  b. În cazul în care dreptul dumneavoastră de a utiliza Materialul Licențiat a încetat în temeiul
-     Secțiunii 6(a), acesta se reia:
+  b. În cazul în care dreptul dumneavoastră de a utiliza Materialul licențiat a încetat în temeiul
+     Secțiunii 6(a), acesta se restabilește:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,66 +362,66 @@ Secțiunea 6 -- Durata și încetarea.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Pentru evitarea oricărei îndoieli, Licențiatorul poate de asemenea să ofere
-     Materialul Licențiat în baza unor termeni sau condiții separate sau să înceteze
-     distribuirea Materialului Licențiat în orice moment; totuși, aceasta
-     nu va înceta această Licență Publică.
+  c. Pentru evitarea oricărui dubiu, Licențiatorul poate, de asemenea, să ofere
+     Materialul licențiat în temeiul unor termeni sau condiții separate ori să înceteze
+     distribuirea Materialului licențiat în orice moment; totuși, acest lucru
+     nu va duce la încetarea acestei Licențe publice.
 
-  d. Secțiunile 1, 5, 6, 7 și 8 supraviețuiesc încetării acestei Licențe Publice.
-
-
-
+  d. Secțiunile 1, 5, 6, 7 și 8 rămân în vigoare după încetarea acestei Licențe
+     publice.
 
 
+Secțiunea 7 -- Alți termeni și condiții.
 
-  b. Orice aranjamente, înțelegeri sau acorduri privind Materialul Licențiat care nu sunt enunțate aici sunt separate și
+  a. Licențiatorul nu este ținut de niciun termen sau condiție suplimentară ori diferită
+     comunicată de dumneavoastră, cu excepția cazului în care și-a dat acordul expres.
 
+  b. Orice aranjamente, înțelegeri sau acorduri referitoare la
+     Materialul licențiat, care nu sunt prevăzute aici, sunt separate și
+     independente de termenii și condițiile acestei Licențe publice.
 
 
 Secțiunea 8 -- Interpretare.
 
+  a. Pentru evitarea oricărui dubiu, această Licență publică nu reduce și nici
+     nu se interpretează ca reducând, limitând, restricționând sau impunând
+     condiții asupra niciunei utilizări a Materialului licențiat care ar putea fi făcută în mod legal
+     fără permisiunea prevăzută de această Licență publică.
 
-     condiții asupra oricărei utilizări a Materialului Licențiat care ar putea fi făcută legal
+  b. În măsura posibilului, dacă o prevedere a acestei Licențe publice este
+     considerată inaplicabilă, aceasta va fi reformată automat în
+     măsura minimă necesară pentru a deveni aplicabilă. Dacă prevederea
+     nu poate fi reformată, aceasta va fi separată de această Licență publică
+     fără a afecta aplicabilitatea celorlalți termeni și
+     condiții.
 
+  c. Niciun termen sau nicio condiție a acestei Licențe publice nu va fi considerată ca fiind înlăturată și nicio
+     nerespectare nu va fi consimțită decât dacă Licențiatorul și-a dat acordul expres.
+     Licențiatorului.
 
-  b. În măsura posibilă, dacă orice prevedere a acestei Licențe Publice este
-     considerată inaplicabilă, aceasta va fi reformulată automat în
-     măsura minimă necesară pentru a o face aplicabilă. Dacă prevederea
-
-     fără a afecta valabilitatea celorlalți termeni și condiții.
-
-  c. Niciun termen sau condiție a acestei Licențe Publice nu va fi renunțat și niciun
-     eșec de a respecta nu va fi consimțit decât dacă este convenit expres de către
-     Licențiator.
-
-
-     ca o limitare sau renunțare la orice privilegii și imunități
-     care se aplică Licențiatorului sau dumneavoastră, inclusiv în fața proceselor
-     legale ale oricărei jurisdicții sau autorități.
+  d. Nicio prevedere din această Licență publică nu constituie și nu poate fi interpretată
+     ca o limitare sau o renunțare la privilegiile și imunitățile
+     aplicabile Licențiatorului sau dumneavoastră, inclusiv în raport cu procedurile
+     juridice din orice jurisdicție sau ale oricărei autorități.
 
 
 =======================================================================
 
-Creative Commons nu este parte a licențelor sale publice. Cu toate acestea, Creative Commons poate alege să aplice una dintre
-
-
-CC0 Public Domain Dedication. Cu excepția scopului limitat de a indica că
-
+Creative Commons nu este parte la licențele sale
+publice. Cu toate acestea, Creative Commons poate alege să aplice una dintre
+licențele sale publice materialelor pe care le publică și, în astfel de cazuri,
+va fi considerată „Licențiatorul”. Textul licențelor publice Creative Commons
+este dedicat domeniului public în temeiul Declarației de dedicare domeniului public CC0.
+Cu excepția scopului limitat de a indica faptul că
+materialul este distribuit în temeiul unei licențe publice Creative Commons sau în alte moduri
+permise de politicile Creative Commons publicate la
 creativecommons.org/policies, Creative Commons nu autorizează
-utilizarea mărcii înregistrate „Creative Commons” sau a oricărei alte mărci sau logo
-ale Creative Commons fără consimțământul scris prealabil, inclusiv,
+utilizarea mărcii comerciale „Creative Commons” sau a oricărei alte mărci comerciale ori sigle
+Creative Commons fără acordul său prealabil în scris, inclusiv,
 fără limitare, în legătură cu orice modificări neautorizate
-la oricare dintre licențele sale publice sau alte aranjamente,
-înțelegeri sau acorduri cu privire la utilizarea materialelor licențiate. Pentru
-evitarea oricărei îndoieli, acest paragraf nu face parte din
-licențele publice.
-
-Creative Commons poate fi contactat la creativecommons.org.
-ale Creative Commons fără consimțământul său prealabil scris, inclusiv,
-fără limitare, în legătură cu orice modificări neautorizate
-asupra oricăreia dintre licențele sale publice sau orice alte aranjamente,
+ale oricăreia dintre licențele sale publice sau cu orice alte aranjamente,
 înțelegeri sau acorduri privind utilizarea materialului licențiat. Pentru
-evitarea oricărei îndoieli, acest paragraf nu face parte din
+evitarea oricărui dubiu, acest paragraf nu face parte din
 licențele publice.
 
 Creative Commons poate fi contactată la creativecommons.org.

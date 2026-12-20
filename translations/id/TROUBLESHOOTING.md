@@ -1,18 +1,18 @@
 # Panduan Pemecahan Masalah
 
-Panduan ini membantu Anda menyelesaikan masalah umum saat bekerja dengan kurikulum Machine Learning untuk Pemula. Jika Anda tidak menemukan solusi di sini, silakan cek [Diskusi Discord](https://aka.ms/foundry/discord) atau [buka masalah baru](https://github.com/microsoft/ML-For-Beginners/issues).
+Panduan ini membantu Anda mengatasi masalah umum saat menggunakan kurikulum Machine Learning for Beginners. Jika Anda tidak menemukan solusinya di sini, silakan kunjungi [Diskusi Discord](https://aka.ms/foundry/discord) atau [ajukan issue](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Daftar Isi
 
-- [Masalah Instalasi](../..)
-- [Masalah Jupyter Notebook](../..)
-- [Masalah Paket Python](../..)
-- [Masalah Lingkungan R](../..)
-- [Masalah Aplikasi Kuis](../..)
-- [Masalah Data dan Jalur File](../..)
-- [Pesan Kesalahan Umum](../..)
-- [Masalah Performa](../..)
-- [Lingkungan dan Konfigurasi](../..)
+- [Masalah Instalasi](#installation-issues)
+- [Masalah Jupyter Notebook](#jupyter-notebook-issues)
+- [Masalah Paket Python](#python-package-issues)
+- [Masalah Lingkungan R](#r-environment-issues)
+- [Masalah Aplikasi Kuis](#quiz-application-issues)
+- [Masalah Data dan Jalur File](#data-and-file-path-issues)
+- [Pesan Kesalahan Umum](#common-error-messages)
+- [Masalah Kinerja](#performance-issues)
+- [Lingkungan dan Konfigurasi](#environment-and-configuration)
 
 ---
 
@@ -23,11 +23,11 @@ Panduan ini membantu Anda menyelesaikan masalah umum saat bekerja dengan kurikul
 **Masalah**: `python: command not found`
 
 **Solusi**:
-1. Instal Python 3.8 atau versi lebih tinggi dari [python.org](https://www.python.org/downloads/)
+1. Instal Python 3.11 atau versi lebih baru dari [python.org](https://www.python.org/downloads/)
 2. Verifikasi instalasi: `python --version` atau `python3 --version`
 3. Di macOS/Linux, Anda mungkin perlu menggunakan `python3` alih-alih `python`
 
-**Masalah**: Konflik karena beberapa versi Python
+**Masalah**: Beberapa versi Python menimbulkan konflik
 
 **Solusi**:
 ```bash
@@ -47,11 +47,11 @@ source ml-env/bin/activate
 
 **Solusi**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -74,9 +74,10 @@ jupyter notebook --browser=chrome
 
 **Solusi**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
@@ -97,20 +98,20 @@ IRkernel::installspec(user = TRUE)
 
 ### Masalah Kernel
 
-**Masalah**: Kernel terus mati atau restart
+**Masalah**: Kernel terus berhenti atau dimulai ulang
 
 **Solusi**:
-1. Restart kernel: `Kernel → Restart`
-2. Hapus output dan restart: `Kernel → Restart & Clear Output`
-3. Periksa masalah memori (lihat [Masalah Performa](../..))
+1. Mulai ulang kernel: `Kernel → Restart`
+2. Hapus output dan mulai ulang: `Kernel → Restart & Clear Output`
+3. Periksa masalah memori (lihat [Masalah Kinerja](#performance-issues))
 4. Coba jalankan sel satu per satu untuk mengidentifikasi kode yang bermasalah
 
-**Masalah**: Kernel Python yang salah dipilih
+**Masalah**: Kernel Python yang dipilih salah
 
 **Solusi**:
 1. Periksa kernel saat ini: `Kernel → Change Kernel`
 2. Pilih versi Python yang benar
-3. Jika kernel hilang, buat kernel baru:
+3. Jika kernel tidak ada, buat:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
@@ -120,8 +121,8 @@ python -m ipykernel install --user --name=ml-env
 **Solusi**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
@@ -129,35 +130,35 @@ python -m ipykernel install --user
 
 ### Masalah Sel Notebook
 
-**Masalah**: Sel berjalan tetapi tidak menunjukkan output
+**Masalah**: Sel berjalan tetapi tidak menampilkan output
 
 **Solusi**:
-1. Periksa apakah sel masih berjalan (lihat indikator `[*]`)
-2. Restart kernel dan jalankan semua sel: `Kernel → Restart & Run All`
-3. Periksa konsol browser untuk kesalahan JavaScript (F12)
+1. Periksa apakah sel masih berjalan (cari `[*]` indikator)
+2. Mulai ulang kernel dan jalankan semua sel: `Kernel → Restart & Run All`
+3. Periksa kesalahan JavaScript di konsol browser (F12)
 
-**Masalah**: Tidak dapat menjalankan sel - tidak ada respons saat mengklik "Run"
+**Masalah**: Tidak dapat menjalankan sel—tidak ada respons saat mengeklik "Run"
 
 **Solusi**:
 1. Periksa apakah server Jupyter masih berjalan di terminal
-2. Refresh halaman browser
-3. Tutup dan buka kembali notebook
-4. Restart server Jupyter
+2. Muat ulang halaman browser
+3. Tutup lalu buka kembali notebook
+4. Mulai ulang server Jupyter
 
 ---
 
 ## Masalah Paket Python
 
-### Kesalahan Import
+### Kesalahan Impor
 
 **Masalah**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **Solusi**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Masalah**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Solusi**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -181,27 +182,29 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Masalah**: `pip install` gagal dengan kesalahan izin
+**Masalah**: `pip install` gagal karena kesalahan izin
 
 **Solusi**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Masalah Pemrosesan Data
+### Masalah Pemuatan Data
 
 **Masalah**: `FileNotFoundError` saat memuat file CSV
 
@@ -224,7 +227,7 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ### Instalasi Paket
 
-**Masalah**: Instalasi paket gagal dengan kesalahan kompilasi
+**Masalah**: Instalasi paket gagal karena kesalahan kompilasi
 
 **Solusi**:
 ```r
@@ -244,14 +247,10 @@ R.version.string
 
 **Solusi**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### Masalah RMarkdown
@@ -260,13 +259,13 @@ install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
 
 **Solusi**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**Masalah**: Port 8080 sudah digunakan
+**Masalah**: Port 8080 sedang digunakan
 
 **Solusi**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Masalah**: Kesalahan linting mencegah build
+**Masalah**: Kesalahan linting menghalangi proses build
 
 **Solusi**:
 ```bash
@@ -346,7 +345,7 @@ npm run lint -- --fix
 **Masalah**: File data tidak ditemukan saat menjalankan notebook
 
 **Solusi**:
-1. **Selalu jalankan notebook dari direktori tempat file berada**
+1. **Selalu jalankan notebook dari direktori tempat notebook tersebut berada**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
@@ -372,9 +371,9 @@ npm run lint -- --fix
 **Masalah**: File dataset hilang
 
 **Solusi**:
-1. Periksa apakah data seharusnya ada di repositori - sebagian besar dataset sudah disertakan
-2. Beberapa pelajaran mungkin memerlukan pengunduhan data - periksa README pelajaran
-3. Pastikan Anda telah menarik perubahan terbaru:
+1. Periksa apakah data seharusnya ada di repositori—sebagian besar dataset sudah disertakan
+2. Beberapa pelajaran mungkin memerlukan pengunduhan data—lihat README pelajaran
+3. Pastikan Anda sudah mengambil perubahan terbaru:
    ```bash
    git pull origin main
    ```
@@ -385,7 +384,7 @@ npm run lint -- --fix
 
 ### Kesalahan Memori
 
-**Kesalahan**: `MemoryError` atau kernel mati saat memproses data
+**Kesalahan**: `MemoryError` atau kernel berhenti saat memproses data
 
 **Solusi**:
 ```python
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Masalah Plotting
+### Masalah Plot
 
-**Masalah**: Plot tidak muncul di Jupyter
+**Masalah**: Plot tidak ditampilkan di Jupyter
 
 **Solusi**:
 ```python
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**Masalah**: Plot Seaborn terlihat berbeda atau menghasilkan kesalahan
+**Masalah**: Plot Seaborn terlihat berbeda atau menimbulkan kesalahan
 
 **Solusi**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Kesalahan Unicode/Encoding
+### Unicode/Kesalahan Encoding
 
 **Masalah**: `UnicodeDecodeError` saat membaca file
 
@@ -465,21 +464,21 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ---
 
-## Masalah Performa
+## Masalah Kinerja
 
 ### Eksekusi Notebook Lambat
 
-**Masalah**: Notebook sangat lambat dijalankan
+**Masalah**: Notebook berjalan sangat lambat
 
 **Solusi**:
-1. **Restart kernel untuk membebaskan memori**: `Kernel → Restart`
-2. **Tutup notebook yang tidak digunakan** untuk membebaskan sumber daya
+1. **Mulai ulang kernel untuk mengosongkan memori**: `Kernel → Restart`
+2. **Tutup notebook yang tidak digunakan** untuk mengosongkan sumber daya
 3. **Gunakan sampel data yang lebih kecil untuk pengujian**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Profil kode Anda** untuk menemukan hambatan:
+4. **Buat profil kode Anda** untuk menemukan hambatan kinerja:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
@@ -487,7 +486,7 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ### Penggunaan Memori Tinggi
 
-**Masalah**: Sistem kehabisan memori
+**Masalah**: Memori sistem hampir habis
 
 **Solusi**:
 ```python
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Masalah**: Paket terinstal tetapi tidak ditemukan di notebook
+**Masalah**: Paket sudah diinstal tetapi tidak ditemukan di notebook
 
 **Solusi**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Masalah Git
 
-**Masalah**: Tidak dapat menarik perubahan terbaru - konflik merge
+**Masalah**: Tidak dapat mengambil perubahan terbaru—konflik penggabungan
 
 **Solusi**:
 ```bash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### Integrasi VS Code
 
-**Masalah**: Notebook Jupyter tidak dapat dibuka di VS Code
+**Masalah**: Jupyter notebook tidak dapat dibuka di VS Code
 
 **Solusi**:
 1. Instal ekstensi Python di VS Code
 2. Instal ekstensi Jupyter di VS Code
 3. Pilih interpreter Python yang benar: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. Restart VS Code
+4. Mulai ulang VS Code
 
 ---
 
 ## Sumber Daya Tambahan
 
-- **Diskusi Discord**: [Ajukan pertanyaan dan bagikan solusi di channel #ml-for-beginners](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [Modul ML untuk Pemula](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Tutorial Video**: [Playlist YouTube](https://aka.ms/ml-beginners-videos)
-- **Pelacak Masalah**: [Laporkan bug](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Diskusi Discord**: [Ajukan pertanyaan dan bagikan solusi di #saluran ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Modul ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Tutorial Video**: [Daftar Putar YouTube](https://aka.ms/ml-beginners-videos)
+- **Pelacak Issue**: [Laporkan bug](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
 ## Masih Mengalami Masalah?
 
-Jika Anda telah mencoba solusi di atas dan masih mengalami masalah:
+Jika Anda sudah mencoba solusi di atas tetapi masih mengalami masalah:
 
-1. **Cari masalah yang sudah ada**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Periksa diskusi di Discord**: [Diskusi Discord](https://aka.ms/foundry/discord)
-3. **Buka masalah baru**: Sertakan:
+1. **Cari issue yang sudah ada**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Lihat diskusi di Discord**: [Diskusi Discord](https://aka.ms/foundry/discord)
+3. **Buat issue baru**: Sertakan:
    - Sistem operasi dan versinya
-   - Versi Python/R
-   - Pesan kesalahan (traceback lengkap)
+   - Versi Python/Versi R
+   - Pesan kesalahan (pelacakan tumpukan lengkap)
    - Langkah-langkah untuk mereproduksi masalah
-   - Apa yang sudah Anda coba
+   - Hal-hal yang sudah Anda coba
 
 Kami siap membantu! 🚀
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

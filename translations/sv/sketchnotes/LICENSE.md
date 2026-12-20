@@ -1,25 +1,25 @@
-Attribution-ShareAlike 4.0 International
+Erkännande-DelaLika 4.0 Internationell
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") är inte en advokatbyrå och
-tillhandahåller inte juridiska tjänster eller juridisk rådgivning. Distribution av
-Creative Commons offentliga licenser skapar inte en advokat-klient- eller
-annan relation. Creative Commons gör sina licenser och relaterad
-information tillgänglig på "som den är"-basis. Creative Commons lämnar inga
-garantier angående sina licenser, något material licensierat under deras
-villkor, eller någon relaterad information. Creative Commons
-frånsäger sig allt ansvar för skador som uppstår vid användning till
-största möjliga omfattning.
+Creative Commons Corporation (Creative Commons) är inte en advokatbyrå och
+tillhandahåller inte juridiska tjänster eller juridisk rådgivning. Spridning av
+Creative Commons offentliga licenser skapar inte ett advokat-klientförhållande eller
+något annat förhållande. Creative Commons tillhandahåller sina licenser och relaterad
+information i befintligt skick. Creative Commons lämnar inga
+garantier avseende sina licenser, material som licensieras enligt deras
+villkor eller någon relaterad information. Creative Commons
+friskriver sig i största möjliga utsträckning från allt ansvar för skador som uppstår till följd av deras användning.
+i den utsträckning det är möjligt.
 
-Användning av Creative Commons Offentliga Licenser
+Användning av Creative Commons offentliga licenser
 
-Creative Commons offentliga licenser tillhandahåller en standarduppsättning av villkor som
+Creative Commons offentliga licenser tillhandahåller en standarduppsättning villkor som
 skapare och andra rättighetsinnehavare kan använda för att dela
-ursprungliga verk av upphovsrättsskyddat material och annat material som omfattas av upphovsrätt
-och vissa andra rättigheter specificerade i den offentliga licensen nedan. De
-följande övervägandena är endast för informationsändamål, är inte
-uttömmande och ingår inte i våra licenser.
+originalverk och annat material som omfattas av upphovsrätt
+och vissa andra rättigheter som anges i den offentliga licensen nedan. Följande
+överväganden är endast avsedda som information, är inte
+uttömmande och utgör inte en del av våra licenser.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,95 +54,95 @@ uttömmande och ingår inte i våra licenser.
 
 =======================================================================
 
-Creative Commons Attribution-ShareAlike 4.0 International Offentlig Licens
+Creative Commons Erkännande-DelaLika 4.0 Internationell offentlig
+licens
+
+Genom att utöva de Licensierade Rättigheterna (såsom definieras nedan), accepterar och samtycker Du
+till att vara bunden av villkoren i denna offentliga Creative Commons-licens
+Erkännande-DelaLika 4.0 Internationell (offentlig
+licens). I den utsträckning denna offentliga licens kan tolkas som ett
+avtal beviljas Du de Licensierade Rättigheterna i utbyte mot att Du
+accepterar dessa villkor, och Licensgivaren beviljar Dig
+dessa rättigheter i utbyte mot de fördelar som Licensgivaren får genom att
+göra det Licensierade Materialet tillgängligt enligt dessa
+villkor.
 
 
-till att vara bunden av villkoren i denna Creative Commons
-Attribution-ShareAlike 4.0 International Offentlig Licens ("Offentlig
-Licens"). I den mån denna Offentliga Licens kan tolkas som ett
-avtal, beviljas Du de Licensierade Rättigheterna som ersättning för Din
-acceptans av dessa villkor, och Licensgivaren ger Dig
-sådana rättigheter som ersättning för de fördelar Licensgivaren erhåller genom
-att göra det Licensierade Materialet tillgängligt under dessa villkor.
+Avsnitt 1 – Definitioner.
 
+  a. Bearbetat Material avser material som omfattas av Upphovsrätt och Närstående
+     Rättigheter och som härrör från eller bygger på det Licensierade Materialet
+     och där det Licensierade Materialet har översatts, ändrats,
+     arrangerats, omvandlats eller på annat sätt modifierats på ett sätt som kräver
+     tillstånd enligt den Upphovsrätt och de Närstående Rättigheter som
+     innehas av Licensgivaren. I denna offentliga licens gäller att när det Licensierade
+     Materialet är ett musikaliskt verk, ett framförande eller en ljudupptagning,
+     så uppstår Bearbetat Material alltid när det Licensierade Materialet
+     synkroniseras tidsmässigt med en rörlig bild.
 
+  b. Bearbetarlicens avser den licens som Du tillämpar på Din Upphovsrätt
+     och Dina Närstående Rättigheter till Dina bidrag till Bearbetat Material, i enlighet med
+     villkoren i denna offentliga licens.
 
+  c. BY-SA-kompatibel licens avser en licens som anges på
+     creativecommons.org/compatiblelicenses och som godkänts av Creative
+     Commons som i allt väsentligt motsvarande denna offentliga licens.
 
-  a. Anpassat Material betyder material som omfattas av Upphovsrätt och Liknande
-
-     och där det Licensierade Materialet är översatt, ändrat,
-     arrangerat, transformerat eller på annat sätt modifierat på ett sätt som kräver
-     tillstånd enligt de Upphovsrättsliga och Liknande Rättigheter som Licensgivaren innehar. För
-     syfte med denna Offentliga Licens, där det Licensierade
-     Materialet är ett musikaliskt verk, framförande eller ljudinspelning,
-     produceras Anpassat Material alltid när det Licensierade Materialet är
-     synkroniserat i tidsmässig relation med en rörlig bild.
-
-  b. Anpassarens Licens betyder den licens Du tillämpar på Dina Upphovsrättsliga
-
-     enlighet med villkoren i denna Offentliga Licens.
-
-  c. BY-SA Kompatibel Licens betyder en licens listad på
-
-     Commons som i princip motsvarande denna Offentliga Licens.
-
-  d. Upphovsrätt och Liknande Rättigheter betyder upphovsrätt och/eller liknande rättigheter
-
-     framförande, utsändning, ljudinspelning och Sui Generis Databas
-     Rättigheter, oberoende av hur rättigheterna benämns eller
-     kategoriseras. För syfte av denna Offentliga Licens är rättigheterna
-     specificerade i Sektion 2(b)(1)-(2) inte Upphovsrätt och Liknande
+  d. Upphovsrätt och Närstående Rättigheter avser upphovsrätt och/eller liknande rättigheter
+     med nära anknytning till upphovsrätt, inklusive, utan begränsning,
+     rättigheter till framföranden, utsändningar, ljudupptagningar och sui generis-databaser,
+     oavsett hur rättigheterna benämns eller
+     kategoriseras. I denna offentliga licens är de rättigheter som
+     anges i avsnitt 2(b)(1)-(2) inte Upphovsrätt eller Närstående
      Rättigheter.
 
-  e. Effektiva Tekniska Åtgärder betyder de åtgärder som, i avsaknad av giltigt tillstånd, inte får kringgås enligt lagar
+  e. Effektiva tekniska åtgärder avser sådana åtgärder som, i
+     avsaknad av behörigt tillstånd, inte får kringgås enligt lagar
+     som uppfyller skyldigheterna enligt artikel 11 i WIPO:s upphovsrättsfördrag
+     som antogs den 20 december 1996, och/eller liknande internationella
+     överenskommelser.
 
-     fördrag antaget den 20 december 1996 och/eller liknande internationella
-     avtal.
+  f. Undantag och inskränkningar avser tillåten användning, skälig användning och/eller
+     alla andra undantag eller inskränkningar i Upphovsrätt och Närstående Rättigheter
+     som gäller för Din användning av det Licensierade Materialet.
 
-  f. Undantag och Begränsningar betyder rättvis användning, rättvist utnyttjande och/eller
-     vilket som helst annat undantag eller begränsning av Upphovsrätt och Liknande Rättigheter
+  g. Licenselement avser de licensegenskaper som anges i namnet
+     på en offentlig Creative Commons-licens. Licensens element i denna
+     offentliga licens är Erkännande och DelaLika.
 
+  h. Licensierat Material avser det konstnärliga eller litterära verket, databasen
+     eller annat material på vilket Licensgivaren har tillämpat denna offentliga
+     licens.
 
-  g. Licenselement betyder de licensegenskaper som listas i namnet
-     på en Creative Commons Offentlig Licens. Licenselementen i denna
-
-
-  h. Licensierat Material betyder det konstnärliga eller litterära verket, databasen
-     eller annat material som Licensgivaren tillämpat denna Offentliga
-
-
-  i. Licensierade Rättigheter betyder de rättigheter som beviljas Dig under
-     villkoren i denna Offentliga Licens, vilka är begränsade till
-
+  i. Licensierade Rättigheter avser de rättigheter som beviljas Dig i enlighet med
+     villkoren i denna offentliga licens, och som är begränsade till
+     all Upphovsrätt och alla Närstående Rättigheter som gäller för Din användning av det
      Licensierade Materialet och som Licensgivaren har rätt att licensiera.
 
-  j. Licensgivare betyder den/de individ(er) eller enhet(er) som beviljar rättigheter
-     under denna Offentliga Licens.
+  j. Licensgivare avser en(-) eller(-) som beviljar rättigheter
+     enligt denna offentliga licens.
 
-  k. Dela betyder att tillhandahålla material till allmänheten genom vilket som helst medel eller
-     process som kräver tillstånd enligt de Licensierade Rättigheterna, såsom
+  k. Dela avser att tillhandahålla material till allmänheten med hjälp av ett medel eller
+     en process som kräver tillstånd enligt de Licensierade Rättigheterna, till exempel
+     mångfaldigande, offentlig visning, offentligt framförande, spridning,
+     distribution, överföring eller import, samt att göra material
+     tillgängligt för allmänheten, bland annat på sätt som gör att medlemmar av
+     allmänheten kan ta del av materialet från en plats och vid en tidpunkt
+     som de själva väljer.
 
-     spridning, kommunikation eller import, och att göra material
-     tillgängligt för allmänheten inklusive på sätt som medlemmar av
-     allmänheten kan få tillgång till materialet från en plats och vid en tidpunkt
-     som den enskilde väljer.
-
-  l. Sui Generis Databasrättigheter betyder rättigheter andra än upphovsrätt
-     som härrör från Direktiv 96/9/EG från Europaparlamentet och
-
-     med ändringar och/eller efterföljare, liksom andra i princip
+  l. Sui generis-databasrättigheter avser andra rättigheter än upphovsrätt
+     som följer av direktiv 96/9/EG från Europaparlamentet och
+     rådet av den 11 mars 1996 om rättsligt skydd för databaser,
+     i dess ändrade lydelse och/eller efterföljande lydelser, samt andra i allt väsentligt
      motsvarande rättigheter var som helst i världen.
 
-  m. Du betyder den individ eller enhet som utövar de Licensierade Rättigheterna
-     under denna Offentliga Licens. Ditt har en motsvarande betydelse.
+  m. Du avser den person eller enhet som utövar de Licensierade Rättigheterna
+     enligt denna offentliga licens. Din har motsvarande betydelse.
 
 
-Sektion 2 -- Omfattning.
+Avsnitt 2 – Omfattning.
 
-
-
-
-  a. Licenstillstånd.
+  a. Beviljande av licens.
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -202,7 +202,7 @@ Sektion 2 -- Omfattning.
           the Licensor or others designated to receive attribution as
           provided in Section 3(a)(1)(A)(i).
 
-  b. Andra rättigheter.
+  b. Övriga rättigheter.
 
        1. Moral rights, such as the right of integrity, are not
           licensed under this Public License, nor are publicity,
@@ -223,9 +223,9 @@ Sektion 2 -- Omfattning.
           reserves any right to collect such royalties.
 
 
-Sektion 3 -- Licensvillkor.
+Avsnitt 3 – Licensvillkor.
 
-Din utövning av de licensierade rättigheterna är uttryckligen föremål för
+Ditt utövande av de Licensierade Rättigheterna är uttryckligen underkastat
 följande villkor.
 
   a. Erkännande.
@@ -270,7 +270,7 @@ följande villkor.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. Dela på samma villkor.
+  b. DelaLika.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ följande villkor.
           rights granted under the Adapter's License You apply.
 
 
-Sektion 4 -- Sui Generis databasrättigheter.
+Avsnitt 4 – Sui generis-databasrättigheter.
 
-När de licensierade rättigheterna inkluderar Sui Generis databasrättigheter som
-gäller för din användning av det licensierade materialet:
+Om de Licensierade Rättigheterna omfattar sui generis-databasrättigheter som
+gäller för Din användning av det Licensierade Materialet:
 
-  a. för att undvika tvekan, ger Sektion 2(a)(1) dig rätt att
-     extrahera, återanvända, reproducera och dela hela eller en väsentlig
-     del av innehållet i databasen;
+  a. för tydlighetens skull beviljar avsnitt 2(a)(1) Dig rätten
+     att ta ut, återanvända, mångfaldiga och Dela hela eller en väsentlig
+     del av databasens innehåll;
 
-  b. om du inkluderar hela eller en väsentlig del av databasens
-     innehåll i en databas där du har Sui Generis databasrättigheter,
-     är den databas där du har Sui Generis databasrättigheter (men inte dess
-     individuella innehåll) anpassat material,
+  b. om Du inkluderar hela eller en väsentlig del av databasens
+     innehåll i en databas till vilken Du har sui generis-databasrättigheter,
+     är databasen till vilken Du har sui generis-databasrättigheter
+     men inte dess enskilda innehåll (Bearbetat Material,) c. Du måste uppfylla villkoren i avsnitt 3
 
      including for purposes of Section 3(b); and
-  c. Du måste följa villkoren i Sektion 3(a) om du delar
-     hela eller en väsentlig del av innehållet i databasen.
+  a(om Du Delar) hela eller en väsentlig del av databasens innehåll.
+     För tydlighetens skull kompletterar detta avsnitt 4 och ersätter inte
 
-För att undvika tvekan kompletterar denna Sektion 4 och ersätter inte
-dina skyldigheter enligt denna offentliga licens när de licensierade
-rättigheterna inkluderar andra upphovsrättsliga och liknande rättigheter.
-
-
-Sektion 5 -- Friskrivning av garantier och begränsning av ansvar.
-
-  a. OM INTE ANNARS UTTRYCKLIGEN ÅTAGITS AV LICENSGIVAREN, I DEN
-     MÖJLIGA UTSTRäckNINGEN, ERBJUDER LICENSGIVAREN DET LICENSIERADE
-     MATERIALET I BEFINTLIGT SKICK OCH MED TILLGÄNGLIGHET SOM DET ÄR, OCH
-     GÖR INGA UTFäSTELSER ELLER GARANTIER AV NÅGOT SLAG ANGÅENDE DET
-     LICENSIERADE MATERIALET, VARE SIG UTTRYCKLIGA, UNDERFÖRSTÅDDA,
-     LAGSTADGADE ELLER ANDRA. DETTA INNEFATTAR, UTAN BEGRÄNSNING,
-     GARANTIER OM ÄGARSKAP, SÄLJBARHET, LÄMPLIGHET FÖR ETT VISST
-     ÄNDAMÅL, ICKE-INGREPP, FRÅNVARO AV DOLDA ELLER ANDRA FEL,
-     NOGGRANNHET, ELLER NÄRVARO ELLER FRÅNVARO AV FEL, VARE SIG DE ÄR
-     KÄNDA ELLER UPPTÄCKBARA. DÄR FRISKRIVNINGAR AV GARANTIER INTE ÄR
+Dina skyldigheter enligt denna offentliga licens när de Licensierade
+Rättigheterna omfattar annan Upphovsrätt och andra Närstående Rättigheter.
+Avsnitt 5 – Friskrivning från garantier och ansvarsbegränsning.
 
 
-  b. I DEN MÖJLIGA UTSTRäckNINGEN KOMMER LICENSGIVAREN UNDER INGA
-     OMSTÄNDIGHETER VARA ANSVARIG MOT DIG PÅ NÅGON JURIDISK GRUND (INNEBÖR
-     BLAND ANNAT OAKTSAMHET) ELLER ANNARS FÖR NÅGON DIREKT, SPECIELL,
-     INDIREKT, TILLFÄLLIG, FÖLJBASERAD, STRAFFANDE, EXEMPLARISK ELLER ANNAN
-     FÖRLUST, KOSTNAD, UTGIFT ELLER SKADA SOM UPPSTÅR UR DENNA OFFENTLIGA
-     LICENS ELLER ANVÄNDNING AV DET LICENSIERADE MATERIALET, ÄVEN OM
-     LICENSGIVAREN HAR BLIVIT RÅDD OM RISKEN FÖR SÅDANA FÖRLUSTER,
-     KOSTNADER, UTGIFTER ELLER SKADOR. DÄR EN BEGRÄNSNING AV ANSVAR
+a. OM LICENSGIVAREN INTE UTTRYCKLIGEN HAR ÅTAGIT SIG NÅGOT ANNAT, ERBJUDER
 
-     TILLÄMPAS PÅ DIG.
+  LICENSGIVAREN, I STÖRSTA MÖJLIGA UTSTRÄCKNING, DET LICENSIERADE MATERIALET I BEFINTLIGT SKICK
+     OCH I MÅN AV TILLGÅNG, OCH LÄMNAR INGA UTFÄSTELSER ELLER GARANTIER AV
+     NÅGOT SLAG AVSEENDE DET LICENSIERADE MATERIALET, VARE SIG UTTRYCKLIGA,
+     UNDERFÖRSTÅDDA, LAGSTADGADE ELLER ANDRA. DETTA INBEGRIPER, UTAN BEGRÄNSNING,
+     GARANTIER OM ÄGANDERÄTT, SÄLJBARHET, LÄMPLIGHET FÖR ETT VISST
+     ÄNDAMÅL, ICKE-INTRÅNG, FRÅNVARO AV DOLDA ELLER ANDRA FEL,
+     RIKTIGHET ELLER FÖREKOMST ELLER FRÅNVARO AV FEL, OAVSETT OM DE ÄR
+     KÄNDA ELLER KAN UPPTÄCKAS. OM FRISKRIVNING FRÅN GARANTIER INTE ÄR
+     TILLÅTEN, HELT ELLER DELVIS, KANSKE DENNA FRISKRIVNING INTE GÄLLER DIG.
+     b. I STÖRSTA MÖJLIGA UTSTRÄCKNING SKA LICENSGIVAREN UNDER INGA OMSTÄNDIGHETER VARA ANSVARIG
 
-  c. Friskrivningen av garantier och begränsning av ansvar som anges
-     ovan ska tolkas på ett sätt som, i den mån det är möjligt,
+  GENTEMOT DIG PÅ NÅGON RÄTTSLIG GRUND
+     INKLUSIVE, UTAN BEGRÄNSNING, (FÖRSUMMELSE
+     ELLER ANNAT, FÖR DIREKTA, SÄRSKILDA, INDIREKTA,) TILLFÄLLIGA, FÖLJD-, STRAFF-, AVSKRÄCKANDE ELLER ANDRA FÖRLUSTER,
+     KOSTNADER, UTGIFTER ELLER SKADOR SOM UPPSTÅR TILL FÖLJD AV DENNA OFFENTLIGA LICENS ELLER
+     ANVÄNDNING AV DET LICENSIERADE MATERIALET, ÄVEN OM LICENSGIVAREN HAR
+     UNDERRÄTTATS OM RISKEN FÖR SÅDANA FÖRLUSTER, KOSTNADER, UTGIFTER ELLER
+     SKADOR. OM EN ANSVARSBEGRÄNSNING INTE ÄR TILLÅTEN, HELT ELLER
+     DELVIS, KANSKE DENNA BEGRÄNSNING INTE GÄLLER DIG.
+     c. Friskrivningen från garantier och ansvarsbegränsningen ovan ska
+
+  tolkas på ett sätt som, i den utsträckning det är
+     möjligt, ligger så nära en fullständig friskrivning och
+     ansvarsbefrielse som möjligt.
+     Avsnitt 6 – Giltighetstid och upphörande.
 
 
+a. Denna offentliga licens gäller under giltighetstiden för den upphovsrätt och de
 
+  Närstående Rättigheter som licensieras här. Om Du däremot inte följer
+     denna offentliga licens upphör Dina rättigheter enligt denna offentliga licens
+     automatiskt.
+     b. Om Din rätt att använda det Licensierade Materialet har upphört enligt
 
-
-  a. Denna offentliga licens gäller under tiden för de upphovsrättsliga och
-     liknande rättigheter som licensieras här. Om du dock inte följer
-     denna offentliga licens upphör dina rättigheter enligt denna offentliga licens automatiskt.
-
-  b. När din rätt att använda det licensierade materialet har upphört
-     enligt Sektion 6(a) återställs den:
+  avsnitt 6
+     a(, återinträder den:)c. För tydlighetens skull kan Licensgivaren även erbjuda det
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,67 +362,67 @@ Sektion 5 -- Friskrivning av garantier och begränsning av ansvar.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. För att undvika tvekan kan licensgivaren också erbjuda
-     det licensierade materialet under separata villkor eller sluta
-     distribuera det licensierade materialet när som helst; detta
-     kommer dock inte att upphäva denna offentliga licens.
+  Licensierade Materialet enligt separata villkor eller upphöra med
+     distributionen av det Licensierade Materialet när som helst; detta
+     medför dock inte att denna offentliga licens upphör.
+     d. Avsnitten 1, 5, 6, 7 och 8 fortsätter att gälla efter att denna offentliga
 
-  d. Sektionerna 1, 5, 6, 7 och 8 gäller även efter uppsägning av denna
-     offentliga licens.
+  licens har upphört.
+     Avsnitt 7 – Övriga villkor.
 
 
-Sektion 7 -- Andra villkor och bestämmelser.
+a. Licensgivaren är inte bunden av några ytterligare eller avvikande
 
-  a. Licensgivaren ska inte vara bunden av några ytterligare eller andra
-     villkor eller bestämmelser som kommuniceras av dig om inte uttryckligen överenskommits.
+  villkor som Du meddelar, såvida Licensgivaren inte uttryckligen samtycker till dem.
+     b. Eventuella arrangemang, överenskommelser eller avtal om det
 
-  b. Eventuella arrangemang, överenskommelser eller förstånd gällande
-     det licensierade materialet som inte anges här är separata från och
+  Licensierade Materialet som inte anges här är separata från och
      oberoende av villkoren i denna offentliga licens.
+     Avsnitt 8 – Tolkning.
 
 
-Sektion 8 -- Tolkning.
+a. För tydlighetens skull innebär och ska denna offentliga licens inte
 
-  a. För att undvika tvekan minskar, begränsar, inskränker eller pålägger denna
-     offentliga licens inte några villkor på någon användning av det licensierade
-     materialet som lagen tillåter utan tillstånd enligt denna offentliga licens.
+  tolkas så att den minskar, begränsar, inskränker eller inför
+     villkor för någon användning av det Licensierade Materialet som lagligen
+     kan ske utan tillstånd enligt denna offentliga licens.
+     b. I den utsträckning det är möjligt ska varje bestämmelse i denna offentliga licens som
 
+  bedöms vara ogenomförbar automatiskt omformuleras i minsta möjliga
+     omfattning för att bli genomförbar. Om bestämmelsen
+     inte kan omformuleras ska den skiljas från denna offentliga licens
+     utan att det påverkar genomförbarheten av de återstående villkoren.
+     c. Inget villkor i denna offentliga licens ska frångås, och inget
+     underlåtenhet att följa licensen ska anses ha godkänts, om inte Licensgivaren uttryckligen samtycker till detta.
 
-     anses vara ogenomförbar, ska den automatiskt omformas i den
-     minsta omfattning som behövs för att göra den genomförbar. Om bestämmelsen
-     inte kan omformas, ska den avskiljas från denna offentliga licens
-     utan att påverka genomförbarheten av de återstående villkoren.
+  d. Ingenting i denna offentliga licens utgör eller får tolkas
+     som en begränsning av eller ett avstående från några privilegier och immuniteter
+     som gäller för Licensgivaren eller Dig, inklusive i förhållande till rättsliga
 
-  c. Ingen bestämmelse i denna offentliga licens kommer att avtalas bort och ingen
-
-
-  d. Ingenting i denna offentliga licens utgör eller kan tolkas som en begränsning av,
-     eller avstående från, några privilegier och immuniteter som gäller för
-
+  förfaranden i någon jurisdiktion eller hos någon myndighet.
+     Creative Commons är inte part i sina offentliga
+     licenser. Creative Commons kan dock välja att tillämpa en av
+     sina offentliga licenser på material som organisationen publicerar och ska i sådana fall
 
 
 =======================================================================
 
-
-
-sina offentliga licenser på material som det publicerar och i dessa fall
-
-offentliga licenser är tillägnad allmän egendom under CC0 Public
-Domain Dedication. Med undantag för det begränsade syftet att indikera att
-material delas under en Creative Commons offentlig licens eller som
-annars tillåts enligt Creative Commons policyer publicerade på
-creativecommons.org/policies, godkänner Creative Commons inte användningen av
-varumärket "Creative Commons" eller något annat varumärke eller logo
-från Creative Commons utan dess föregående skriftliga medgivande, inklusive,
-utan begränsning, i samband med några obehöriga ändringar
-till någon av dess offentliga licenser eller andra arrangemang,
-överenskommelser eller avtal angående användningen av licensierat material. För
-att undvika tvekan, ingår inte detta stycke som en del av
-de offentliga licenserna.
-
+anses vara ”Licensgivaren”. Texten i Creative Commons
+offentliga licenser har överlåtits till allmänheten enligt CC0 Public
+Domain Dedication. Förutom det begränsade syftet att ange att
+material delas enligt en offentlig Creative Commons-licens eller vad som
+annars tillåts enligt Creative Commons policyer som publicerats på
+creativecommons.org
+policies, godkänner Creative Commons inte
+användning av varumärket ”Creative Commons” eller något annat varumärke eller någon logotyp
+som tillhör Creative Commons utan föregående skriftligt samtycke, inklusive/utan begränsning, i samband med obehöriga ändringar
+av någon av dess offentliga licenser eller andra arrangemang,
+överenskommelser eller avtal om användning av licensierat material. För
+tydlighetens skull utgör denna punkt inte en del av de
+offentliga licenserna.
 Creative Commons kan kontaktas på creativecommons.org.
-för att undvika tvekan, denna paragraf utgör inte en del av
-de offentliga licenserna.
+Creative Commons kan kontaktas på creativecommons.org.
+Creative Commons kan kontaktas på creativecommons.org.
 
 Creative Commons kan kontaktas på creativecommons.org.
 

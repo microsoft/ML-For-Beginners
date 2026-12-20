@@ -1,31 +1,31 @@
 # Vianmääritysopas
 
-Tämä opas auttaa ratkaisemaan yleisiä ongelmia Machine Learning for Beginners -opetussuunnitelman parissa. Jos et löydä ratkaisua täältä, tarkista [Discord-keskustelut](https://aka.ms/foundry/discord) tai [avaa ongelma](https://github.com/microsoft/ML-For-Beginners/issues).
+Tämä opas auttaa ratkaisemaan yleisiä ongelmia, joita voi ilmetä työskenneltäessä Machine Learning for Beginners -opetussuunnitelman parissa. Jos et löydä ratkaisua täältä, tarkista myös [Discord-keskustelut](https://aka.ms/foundry/discord) tai [ilmoita ongelmasta](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Sisällysluettelo
 
-- [Asennusongelmat](../..)
-- [Jupyter Notebook -ongelmat](../..)
-- [Python-paketti-ongelmat](../..)
-- [R-ympäristöongelmat](../..)
-- [Tietovisa-sovelluksen ongelmat](../..)
-- [Data- ja tiedostopolkuongelmat](../..)
-- [Yleiset virheilmoitukset](../..)
-- [Suorituskykyongelmat](../..)
-- [Ympäristö ja konfiguraatio](../..)
+- [Asennusongelmat](#installation-issues)
+- [Jupyter Notebook -ongelmat](#jupyter-notebook-issues)
+- [Python-pakettien ongelmat](#python-package-issues)
+- [R-ympäristön ongelmat](#r-environment-issues)
+- [Tietovisäsovelluksen ongelmat](#quiz-application-issues)
+- [Data- ja tiedostopolkuongelmat](#data-and-file-path-issues)
+- [Yleiset virheilmoitukset](#common-error-messages)
+- [Suorituskykyongelmat](#performance-issues)
+- [Ympäristö ja määritykset](#environment-and-configuration)
 
 ---
 
 ## Asennusongelmat
 
-### Python-asennus
+### Pythonin asennus
 
 **Ongelma**: `python: command not found`
 
 **Ratkaisu**:
-1. Asenna Python 3.8 tai uudempi [python.org](https://www.python.org/downloads/) -sivustolta
-2. Varmista asennus: `python --version` tai `python3 --version`
-3. macOS/Linuxissa saatat joutua käyttämään `python3` sijasta `python`
+1. Asenna Python 3.11 tai uudempi osoitteesta [python.org](https://www.python.org/downloads/)
+2. Tarkista asennus: `python --version` tai `python3 --version`
+3. macOS:ssä/Linuxissa saatat joutua käyttämään komentoa `python3` komennon sijaan `python`
 
 **Ongelma**: Useat Python-versiot aiheuttavat ristiriitoja
 
@@ -41,23 +41,23 @@ ml-env\Scripts\activate
 source ml-env/bin/activate
 ```
 
-### Jupyter-asennus
+### Jupyterin asennus
 
 **Ongelma**: `jupyter: command not found`
 
 **Ratkaisu**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**Ongelma**: Jupyter ei avaudu selaimessa
+**Ongelma**: Jupyter ei käynnisty selaimessa
 
 **Ratkaisu**:
 ```bash
@@ -68,21 +68,22 @@ jupyter notebook --browser=chrome
 # Look for: http://localhost:8888/?token=...
 ```
 
-### R-asennus
+### R:n asennus
 
-**Ongelma**: R-paketit eivät asennu
+**Ongelma**: R-pakettien asennus ei onnistu
 
 **Ratkaisu**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**Ongelma**: IRkernel ei ole saatavilla Jupyterissa
+**Ongelma**: IRkernel ei ole käytettävissä Jupyterissä
 
 **Ratkaisu**:
 ```r
@@ -95,58 +96,58 @@ IRkernel::installspec(user = TRUE)
 
 ## Jupyter Notebook -ongelmat
 
-### Kernel-ongelmat
+### Ytimen ongelmat
 
-**Ongelma**: Kernel kaatuu tai käynnistyy uudelleen jatkuvasti
+**Ongelma**: Ydin kaatuu tai käynnistyy jatkuvasti uudelleen
 
 **Ratkaisu**:
-1. Käynnistä kernel uudelleen: `Kernel → Restart`
+1. Käynnistä ydin uudelleen: `Kernel → Restart`
 2. Tyhjennä tulosteet ja käynnistä uudelleen: `Kernel → Restart & Clear Output`
-3. Tarkista muistiongelmat (katso [Suorituskykyongelmat](../..))
-4. Suorita solut yksitellen ongelmallisen koodin tunnistamiseksi
+3. Tarkista muistiongelmat (katso [Suorituskykyongelmat](#performance-issues))
+4. Kokeile suorittaa solut yksitellen ongelmallisen koodin löytämiseksi
 
-**Ongelma**: Väärä Python-kernel valittu
+**Ongelma**: Väärä Python-ydin on valittuna
 
 **Ratkaisu**:
-1. Tarkista nykyinen kernel: `Kernel → Change Kernel`
+1. Tarkista nykyinen ydin: `Kernel → Change Kernel`
 2. Valitse oikea Python-versio
-3. Jos kernel puuttuu, luo se:
+3. Jos ydin puuttuu, luo se:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Ongelma**: Kernel ei käynnisty
+**Ongelma**: Ydin ei käynnisty
 
 **Ratkaisu**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook-solujen ongelmat
+### Muistikirjan solujen ongelmat
 
-**Ongelma**: Solut suoritetaan, mutta tuloste ei näy
-
-**Ratkaisu**:
-1. Tarkista, onko solu edelleen käynnissä (etsi `[*]`-merkintä)
-2. Käynnistä kernel uudelleen ja suorita kaikki solut: `Kernel → Restart & Run All`
-3. Tarkista selaimen konsoli JavaScript-virheiden varalta (F12)
-
-**Ongelma**: Soluja ei voi suorittaa - "Run"-painike ei reagoi
+**Ongelma**: Solut suoritetaan, mutta tulosteita ei näy
 
 **Ratkaisu**:
-1. Tarkista, onko Jupyter-palvelin edelleen käynnissä terminaalissa
-2. Päivitä selaimen sivu
-3. Sulje ja avaa notebook uudelleen
+1. Tarkista, onko solu yhä suorituksessa (etsi `[*]` ilmaisin)
+2. Käynnistä ydin uudelleen ja suorita kaikki solut: `Kernel → Restart & Run All`
+3. Tarkista selaimen konsolista JavaScript-virheet (F12)
+
+**Ongelma**: Soluja ei voi suorittaa – "Suorita"-painikkeen napsauttaminen ei aiheuta mitään
+
+**Ratkaisu**:
+1. Tarkista, onko Jupyter-palvelin yhä käynnissä päätteessä
+2. Päivitä selain
+3. Sulje muistikirja ja avaa se uudelleen
 4. Käynnistä Jupyter-palvelin uudelleen
 
 ---
 
-## Python-paketti-ongelmat
+## Python-pakettien ongelmat
 
 ### Tuontivirheet
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **Ratkaisu**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Ongelma**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Ratkaisu**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### Versioristiriidat
 
-**Ongelma**: Pakettiversioiden yhteensopimattomuusvirheet
+**Ongelma**: Pakettien versioiden yhteensopimattomuusvirheet
 
 **Ratkaisu**:
 ```bash
@@ -181,27 +182,29 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
 **Ongelma**: `pip install` epäonnistuu käyttöoikeusvirheiden vuoksi
 
 **Ratkaisu**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Datan latausongelmat
+### Datan lataamiseen liittyvät ongelmat
 
 **Ongelma**: `FileNotFoundError` CSV-tiedostoja ladattaessa
 
@@ -220,11 +223,11 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## R-ympäristöongelmat
+## R-ympäristön ongelmat
 
 ### Pakettien asennus
 
-**Ongelma**: Pakettien asennus epäonnistuu käännösvirheiden vuoksi
+**Ongelma**: Paketin asennus epäonnistuu käännösvirheiden vuoksi
 
 **Ratkaisu**:
 ```r
@@ -240,18 +243,14 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**Ongelma**: `tidyverse` ei asennu
+**Ongelma**: `tidyverse` asennus ei onnistu
 
 **Ratkaisu**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### RMarkdown-ongelmat
@@ -260,22 +259,22 @@ install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
 
 **Ratkaisu**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Tietovisa-sovelluksen ongelmat
+## Tietovisäsovelluksen ongelmat
 
-### Rakennus ja asennus
+### Koonti ja asennus
 
 **Ongelma**: `npm install` epäonnistuu
 
@@ -310,7 +309,7 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Rakennusvirheet
+### Koontivirheet
 
 **Ongelma**: `npm run build` epäonnistuu
 
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Ongelma**: Lint-virheet estävät rakennuksen
+**Ongelma**: Linttausvirheet estävät koonnin
 
 **Ratkaisu**:
 ```bash
@@ -343,10 +342,10 @@ npm run lint -- --fix
 
 ### Polkuongelmat
 
-**Ongelma**: Datatiedostoja ei löydy notebookeja suoritettaessa
+**Ongelma**: Datatiedostoja ei löydy muistikirjoja suoritettaessa
 
 **Ratkaisu**:
-1. **Suorita notebookit aina niiden sisältävästä hakemistosta**
+1. **Suorita muistikirjat aina niiden sisältävästä hakemistosta**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
@@ -369,11 +368,11 @@ npm run lint -- --fix
 
 ### Puuttuvat datatiedostot
 
-**Ongelma**: Dataset-tiedostot puuttuvat
+**Ongelma**: Aineistotiedostot puuttuvat
 
 **Ratkaisu**:
-1. Tarkista, kuuluuko data olla repositoriossa - useimmat datasetit sisältyvät
-2. Jotkut oppitunnit saattavat vaatia datan lataamista - tarkista oppitunnin README
+1. Tarkista, pitäisikö datan olla repositoriossa – useimmat aineistot sisältyvät siihen
+2. Joillakin oppitunneilla data on ladattava erikseen – tarkista oppitunnin README-tiedosto
 3. Varmista, että olet hakenut uusimmat muutokset:
    ```bash
    git pull origin main
@@ -385,7 +384,7 @@ npm run lint -- --fix
 
 ### Muistivirheet
 
-**Virhe**: `MemoryError` tai kernel kaatuu datan käsittelyn aikana
+**Virhe**: `MemoryError` tai ydin kaatuu dataa käsiteltäessä
 
 **Ratkaisu**:
 ```python
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Piirto-ongelmat
+### Kaavioiden ongelmat
 
-**Ongelma**: Piirrokset eivät näy Jupyterissa
+**Ongelma**: Kaaviot eivät näy Jupyterissä
 
 **Ratkaisu**:
 ```python
@@ -436,15 +435,15 @@ plt.plot(data)
 plt.show()
 ```
 
-**Ongelma**: Seaborn-piirrokset näyttävät erilaisilta tai aiheuttavat virheitä
+**Ongelma**: Seaborn-kaaviot näyttävät erilaisilta tai aiheuttavat virheitä
 
 **Ratkaisu**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
 ### Unicode-/koodausvirheet
@@ -467,27 +466,27 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Suorituskykyongelmat
 
-### Hidas notebookin suoritus
+### Muistikirjan suoritus on hidasta
 
-**Ongelma**: Notebookien suoritus on erittäin hidasta
+**Ongelma**: Muistikirjojen suoritus on hyvin hidasta
 
 **Ratkaisu**:
-1. **Käynnistä kernel uudelleen vapauttaaksesi muistia**: `Kernel → Restart`
-2. **Sulje käyttämättömät notebookit** vapauttaaksesi resursseja
-3. **Käytä pienempiä datanäytteitä testaukseen**:
+1. **Käynnistä ydin uudelleen vapauttaaksesi muistia**: `Kernel → Restart`
+2. **Sulje muistikirjat, joita et käytä** resurssien vapauttamiseksi
+3. **Käytä testauksessa pienempiä dataotoksia**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Profiloi koodisi** pullonkaulojen löytämiseksi:
+4. **Profiloi koodisi** suorituskyvyn pullonkaulojen löytämiseksi:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### Korkea muistin käyttö
+### Suuri muistinkulutus
 
-**Ongelma**: Järjestelmästä loppuu muisti
+**Ongelma**: Järjestelmän muisti on loppumassa
 
 **Ratkaisu**:
 ```python
@@ -507,9 +506,9 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## Ympäristö ja konfiguraatio
+## Ympäristö ja määritykset
 
-### Virtuaaliympäristöongelmat
+### Virtuaaliympäristön ongelmat
 
 **Ongelma**: Virtuaaliympäristö ei aktivoidu
 
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Ongelma**: Paketit asennettu, mutta eivät löydy notebookista
+**Ongelma**: Paketit on asennettu, mutta niitä ei löydy muistikirjasta
 
 **Ratkaisu**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Git-ongelmat
 
-**Ongelma**: Uusimpia muutoksia ei voi hakea - yhdistämisristiriidat
+**Ongelma**: Uusimpien muutosten haku ei onnistu – yhdistämisristiriitoja
 
 **Ratkaisu**:
 ```bash
@@ -561,7 +560,7 @@ git checkout --ours path/to/file    # Keep your version
 
 ### VS Code -integraatio
 
-**Ongelma**: Jupyter-notebookit eivät avaudu VS Codessa
+**Ongelma**: Jupyter-muistikirjat eivät avaudu VS Codessa
 
 **Ratkaisu**:
 1. Asenna Python-laajennus VS Codeen
@@ -573,29 +572,31 @@ git checkout --ours path/to/file    # Keep your version
 
 ## Lisäresurssit
 
-- **Discord-keskustelut**: [Esitä kysymyksiä ja jaa ratkaisuja #ml-for-beginners-kanavalla](https://aka.ms/foundry/discord)
+- **Discord-keskustelut**: [Esitä kysymyksiä ja jaa ratkaisuja kanavalla #ml-for-beginners](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [ML for Beginners -moduulit](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Videotutoriaalit**: [YouTube-soittolista](https://aka.ms/ml-beginners-videos)
-- **Ongelmanseuranta**: [Ilmoita virheistä](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Video-opetusohjelmat**: [YouTube-soittolista](https://aka.ms/ml-beginners-videos)
+- **Ongelmaseuranta**: [Ilmoita virheistä](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
 ## Onko ongelmia edelleen?
 
-Jos olet kokeillut yllä olevia ratkaisuja ja ongelmat jatkuvat:
+Jos olet kokeillut yllä olevia ratkaisuja ja ongelmia esiintyy yhä:
 
-1. **Etsi olemassa olevia ongelmia**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Tarkista keskustelut Discordissa**: [Discord-keskustelut](https://aka.ms/foundry/discord)
-3. **Avaa uusi ongelma**: Sisällytä:
+1. **Etsi aiemmin ilmoitettuja ongelmia**: [GitHub-ongelmat](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Tarkista Discord-keskustelut**: [Discord-keskustelut](https://aka.ms/foundry/discord)
+3. **Avaa uusi ongelmailmoitus**: Sisällytä siihen:
    - Käyttöjärjestelmäsi ja sen versio
    - Python/R-versio
-   - Virheilmoitus (koko traceback)
-   - Vaiheet ongelman toistamiseksi
+   - Virheilmoitus (koko virheen jäljitys)
+   - Ongelman toistamiseen tarvittavat vaiheet
    - Mitä olet jo kokeillut
 
-Olemme täällä auttamassa! 🚀
+Autamme mielellämme! 🚀
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

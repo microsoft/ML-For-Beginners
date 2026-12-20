@@ -2,7 +2,7 @@
   - [Johdatus koneoppimiseen](../1-Introduction/1-intro-to-ML/README.md)
   - [Koneoppimisen historia](../1-Introduction/2-history-of-ML/README.md)
   - [Koneoppiminen ja oikeudenmukaisuus](../1-Introduction/3-fairness/README.md)
-  - [Koneoppimisen tekniikat](../1-Introduction/4-techniques-of-ML/README.md)
+  - [Koneoppimisen menetelmät](../1-Introduction/4-techniques-of-ML/README.md)
 
 - Regressio
   - [Työkalut](../2-Regression/1-Tools/README.md)
@@ -15,18 +15,18 @@
 
 - Luokittelu
   - [Johdatus luokitteluun](../4-Classification/1-Introduction/README.md)
-  - [Luokittelijat 1](../4-Classification/2-Classifiers-1/README.md)
-  - [Luokittelijat 2](../4-Classification/3-Classifiers-2/README.md)
-  - [Sovellettu koneoppiminen](../4-Classification/4-Applied/README.md)
+  - [Luokittimet 1](../4-Classification/2-Classifiers-1/README.md)
+  - [Luokittimet 2](../4-Classification/3-Classifiers-2/README.md)
+  - [Koneoppimisen sovelluksia](../4-Classification/4-Applied/README.md)
 
 - Klusterointi
   - [Visualisoi datasi](../5-Clustering/1-Visualize/README.md)
-  - [K-Means](../5-Clustering/2-K-Means/README.md)
+  - [K-keskiarvot](../5-Clustering/2-K-Means/README.md)
 
 - NLP
-  - [Johdatus luonnollisen kielen käsittelyyn](../6-NLP/1-Introduction-to-NLP/README.md)
+  - [Johdatus NLP:hen](../6-NLP/1-Introduction-to-NLP/README.md)
   - [NLP-tehtävät](../6-NLP/2-Tasks/README.md)
-  - [Käännös ja sentimentti](../6-NLP/3-Translation-Sentiment/README.md)
+  - [Kääntäminen ja tunteiden tunnistaminen](../6-NLP/3-Translation-Sentiment/README.md)
   - [Hotelliarvostelut 1](../6-NLP/4-Hotel-Reviews-1/README.md)
   - [Hotelliarvostelut 2](../6-NLP/5-Hotel-Reviews-2/README.md)
 
@@ -36,13 +36,15 @@
   - [SVR](../7-TimeSeries/3-SVR/README.md)
 
 - Vahvistusoppiminen
-  - [Q-Learning](../8-Reinforcement/1-QLearning/README.md)
-  - [Gym](../8-Reinforcement/2-Gym/README.md)
+  - [Q-oppiminen](../8-Reinforcement/1-QLearning/README.md)
+  - [Gymnasium](../8-Reinforcement/2-Gym/README.md)
 
-- Koneoppiminen tosielämässä
+- Koneoppiminen todellisessa maailmassa
   - [Sovellukset](../9-Real-World/1-Applications/README.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

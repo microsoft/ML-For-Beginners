@@ -1,46 +1,46 @@
 # Sarcini și tehnici comune de procesare a limbajului natural
 
-Pentru majoritatea sarcinilor de *procesare a limbajului natural*, textul care trebuie procesat trebuie să fie descompus, examinat, iar rezultatele stocate sau corelate cu reguli și seturi de date. Aceste sarcini permit programatorului să derive _semnificația_ sau _intenția_ sau doar _frecvența_ termenilor și cuvintelor dintr-un text.
+Pentru majoritatea *sarcinilor de procesare a limbajului natural* textul care urmează să fie procesat trebuie împărțit, analizat, iar rezultatele trebuie stocate sau corelate cu reguli și seturi de date. Aceste sarcini îi permit programatorului să deducă _sensul_ sau _intenția_ sau doar _frecvența_ termenilor și cuvintelor dintr-un text.
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Să descoperim tehnicile comune utilizate în procesarea textului. Combinate cu învățarea automată, aceste tehnici te ajută să analizezi eficient cantități mari de text. Totuși, înainte de a aplica ML acestor sarcini, să înțelegem problemele întâmpinate de un specialist NLP.
+Să descoperim tehnicile obișnuite folosite pentru procesarea textului. Combinate cu învățarea automată, aceste tehnici te ajută să analizezi eficient cantități mari de text. Totuși, înainte de a aplica învățarea automată acestor sarcini, să înțelegem problemele cu care se confruntă un specialist în procesarea limbajului natural.
 
-## Sarcini comune în NLP
+## Sarcini obișnuite în procesarea limbajului natural
 
-Există diferite moduri de a analiza un text pe care lucrezi. Există sarcini pe care le poți efectua și, prin aceste sarcini, poți înțelege textul și trage concluzii. De obicei, aceste sarcini sunt realizate într-o anumită ordine.
+Există diferite moduri de a analiza un text la care lucrezi. Poți efectua diverse sarcini, iar prin intermediul lor poți înțelege textul și poți trage concluzii. De obicei, efectuezi aceste sarcini într-o anumită ordine.
 
 ### Tokenizare
 
-Probabil primul lucru pe care majoritatea algoritmilor NLP trebuie să-l facă este să împartă textul în tokeni sau cuvinte. Deși pare simplu, luarea în considerare a punctuației și a delimitatorilor de cuvinte și propoziții din diferite limbi poate fi complicată. Este posibil să fie nevoie să folosești diverse metode pentru a determina delimitările.
+Probabil, primul lucru pe care trebuie să-l facă majoritatea algoritmilor de procesare a limbajului natural este să împartă textul în tokenuri sau cuvinte. Deși pare simplu, luarea în considerare a punctuației și a delimitatorilor de cuvinte și propoziții din diferite limbi poate complica lucrurile. Este posibil să fie nevoie să folosești diverse metode pentru a determina delimitările.
 
-![tokenizare](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Tokenizarea unei propoziții din **Mândrie și Prejudecată**. Infografic de [Jen Looper](https://twitter.com/jenlooper)
+![tokenizare](../../../../translated_images/ro/tokenization.1641a160c66cd2d9.webp)
+> Tokenizarea unei propoziții din **Mândrie și prejudecată**. Infografic realizat de [Jen Looper](https://twitter.com/jenlooper)
 
-### Embedding-uri
+### Reprezentări vectoriale
 
-[Embedding-urile de cuvinte](https://wikipedia.org/wiki/Word_embedding) sunt o modalitate de a converti datele text în format numeric. Embedding-urile sunt realizate astfel încât cuvintele cu semnificații similare sau cuvintele utilizate împreună să se grupeze.
+[Reprezentările vectoriale ale cuvintelor](https://wikipedia.org/wiki/Word_embedding) sunt o modalitate de a converti datele text în valori numerice. Reprezentările vectoriale sunt create astfel încât cuvintele cu sensuri similare sau cuvintele folosite împreună să se grupeze.
 
-![embedding-uri de cuvinte](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "Am cel mai mare respect pentru nervii tăi, sunt prietenii mei vechi." - Embedding-uri de cuvinte pentru o propoziție din **Mândrie și Prejudecată**. Infografic de [Jen Looper](https://twitter.com/jenlooper)
+![reprezentări vectoriale ale cuvintelor](../../../../translated_images/ro/embedding.2cf8953c4b3101d1.webp)
+> „Am cel mai mare respect pentru nervii dumneavoastră, sunt vechii mei prieteni.” — Reprezentări vectoriale pentru o propoziție din **Mândrie și prejudecată**. Infografic realizat de [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Încearcă [acest instrument interesant](https://projector.tensorflow.org/) pentru a experimenta cu embedding-uri de cuvinte. Clic pe un cuvânt arată grupuri de cuvinte similare: 'jucărie' se grupează cu 'disney', 'lego', 'playstation' și 'consolă'.
+✅ Încearcă [acest instrument interesant](https://projector.tensorflow.org/) pentru a experimenta cu reprezentările vectoriale ale cuvintelor. Dacă faci clic pe un cuvânt, se afișează grupuri de cuvinte similare: „jucărie” se grupează cu „Disney”, „Lego”, „PlayStation” și „consolă”.
 
-### Parsing și Etichetarea părților de vorbire
+### Analiză sintactică și etichetarea părților de vorbire
 
-Fiecare cuvânt care a fost tokenizat poate fi etichetat ca parte de vorbire - substantiv, verb sau adjectiv. Propoziția `vulpea roșie rapidă a sărit peste câinele maro leneș` ar putea fi etichetată POS astfel: vulpea = substantiv, sărit = verb.
+Fiecare cuvânt tokenizat poate fi etichetat ca parte de vorbire — substantiv, verb sau adjectiv. Propoziția `the quick red fox jumped over the lazy brown dog` ar putea fi etichetată astfel: fox = substantiv, jumped = verb.
 
-![parsing](../../../../6-NLP/2-Tasks/images/parse.png)
+![analiză sintactică](../../../../translated_images/ro/parse.d0c5bbe1106eae8f.webp)
 
-> Parsing-ul unei propoziții din **Mândrie și Prejudecată**. Infografic de [Jen Looper](https://twitter.com/jenlooper)
+> Analizarea sintactică a unei propoziții din **Mândrie și prejudecată**. Infografic realizat de [Jen Looper](https://twitter.com/jenlooper)
 
-Parsing-ul înseamnă recunoașterea cuvintelor care sunt legate între ele într-o propoziție - de exemplu, `vulpea roșie rapidă a sărit` este o secvență adjectiv-substantiv-verb care este separată de secvența `câinele maro leneș`.
+Analiza sintactică identifică relațiile dintre cuvintele dintr-o propoziție — de exemplu, `the quick red fox jumped` este o succesiune adjectiv-substantiv-verb, distinctă de succesiunea `lazy brown dog` .  
 
-### Frecvența cuvintelor și expresiilor
+### Frecvența cuvintelor și a expresiilor
 
-O procedură utilă atunci când analizezi un corp mare de text este să construiești un dicționar al fiecărui cuvânt sau expresie de interes și cât de des apare. Expresia `vulpea roșie rapidă a sărit peste câinele maro leneș` are o frecvență de 2 pentru cuvântul "the".
+O procedură utilă pentru analizarea unui corpus mare de text este crearea unui dicționar cu fiecare cuvânt sau expresie de interes și cu numărul de apariții ale acestora. Expresia `the quick red fox jumped over the lazy brown dog` are frecvența 2 pentru cuvântul „the”.
 
-Să analizăm un exemplu de text în care numărăm frecvența cuvintelor. Poemul lui Rudyard Kipling, The Winners, conține următorul vers:
+Să analizăm un text exemplu în care numărăm frecvența cuvintelor. Poemul The Winners de Rudyard Kipling conține următoarea strofă:
 
 ```output
 What the moral? Who rides may read.
@@ -51,78 +51,82 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Deoarece frecvențele expresiilor pot fi insensibile sau sensibile la majuscule, expresia `un prieten` are o frecvență de 2, `the` are o frecvență de 6, iar `travels` are o frecvență de 2.
+Deoarece frecvențele expresiilor pot ține cont sau nu de diferența dintre majuscule și minuscule, după cum este necesar, expresia `a friend` are frecvența 2, iar expresia `the` are frecvența 6, iar expresia `travels` are frecvența 2.
 
-### N-gramuri
+### N-grame
 
-Un text poate fi împărțit în secvențe de cuvinte de o lungime setată, un singur cuvânt (unigram), două cuvinte (bigram), trei cuvinte (trigram) sau orice număr de cuvinte (n-gramuri).
+Un text poate fi împărțit în secvențe de cuvinte cu o lungime stabilită: un singur cuvânt, numit (unigramă), două cuvinte, numite (bigramă), trei cuvinte, numite (trigramă) sau orice număr de cuvinte, numite (n-grame).
 
-De exemplu, `vulpea roșie rapidă a sărit peste câinele maro leneș` cu un scor n-gram de 2 produce următoarele n-gramuri:
+De exemplu, `the quick red fox jumped over the lazy brown dog` cu un scor de n-grame de 2 produce următoarele n-grame:
 
-1. vulpea roșie  
-2. roșie rapidă  
-3. rapidă a  
-4. a sărit  
-5. sărit peste  
-6. peste câinele  
-7. câinele maro  
-8. maro leneș  
+1. vulpea cea 
+2. cea roșcată 
+3. roșcată și
+4. și iute 
+5. iute a 
+6. a sărit 
+7. sărit peste 
+8. peste câinele 
+9. câinele leneș
 
-Ar putea fi mai ușor să vizualizezi acest lucru ca o fereastră glisantă peste propoziție. Iată cum arată pentru n-gramuri de 3 cuvinte, n-gramul fiind evidențiat în fiecare propoziție:
+Poate fi mai ușor să vizualizezi acest lucru ca pe o fereastră glisantă peste propoziție. Iată cum arată pentru n-grame de 3 cuvinte; n-grama este evidențiată cu caractere aldine în fiecare propoziție:
 
-1.   <u>**vulpea roșie rapidă**</u> a sărit peste câinele maro leneș  
-2.   vulpea **<u>roșie rapidă a</u>** sărit peste câinele maro leneș  
-3.   vulpea roșie **<u>rapidă a sărit</u>** peste câinele maro leneș  
-4.   vulpea roșie rapidă **<u>a sărit peste</u>** câinele maro leneș  
-5.   vulpea roșie rapidă a **<u>sărit peste câinele</u>** maro leneș  
-6.   vulpea roșie rapidă a sărit **<u>peste câinele maro</u>** leneș  
-7.   vulpea roșie rapidă a sărit peste <u>**câinele maro leneș**</u>  
+1.   <u>**vulpea cea roșcată**</u> și iute a sărit peste câinele leneș
+2.   vulpea **<u>cea roșcată și</u>** iute a sărit peste câinele leneș
+3.   vulpea cea **<u>roșcată și iute</u>** a sărit peste câinele leneș
+4.   vulpea cea roșcată **<u>și iute a sărit</u>** peste câinele leneș
+5.   vulpea cea roșcată și **<u>iute a sărit peste</u>** câinele leneș
+6.   vulpea cea roșcată și iute **<u>a sărit peste</u>** câinele leneș
+7.   vulpea cea roșcată și iute a <u>**sărit peste câinele**</u> leneș
+8.   vulpea cea roșcată și iute a sărit **<u>peste câinele leneș</u>**
 
-![fereastră glisantă n-gramuri](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![Fereastră glisantă pentru n-grame](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> Valoare n-gram de 3: Infografic de [Jen Looper](https://twitter.com/jenlooper)
+> Valoarea n-gramei 3: Infografic realizat de [Jen Looper](https://twitter.com/jenlooper)
 
-### Extracția expresiilor nominale
+### Extragerea grupurilor nominale
 
-În majoritatea propozițiilor, există un substantiv care este subiectul sau obiectul propoziției. În engleză, acesta poate fi identificat adesea prin prezența cuvintelor 'a', 'an' sau 'the' înaintea sa. Identificarea subiectului sau obiectului unei propoziții prin 'extracția expresiei nominale' este o sarcină comună în NLP atunci când se încearcă înțelegerea semnificației unei propoziții.
+În majoritatea propozițiilor există un substantiv care este subiectul sau obiectul propoziției. În engleză, acesta poate fi adesea identificat prin prezența cuvintelor „a”, „an” sau „the” înaintea lui. Identificarea subiectului sau obiectului unei propoziții prin „extragerea grupului nominal” este o sarcină obișnuită în procesarea limbajului natural, atunci când se încearcă înțelegerea sensului unei propoziții.
 
-✅ În propoziția "Nu pot fixa ora, sau locul, sau privirea sau cuvintele, care au pus bazele. Este prea demult. Eram în mijloc înainte să știu că am început.", poți identifica expresiile nominale?
+✅ În propoziția „Nu-mi amintesc exact ora, locul, privirea sau cuvintele care au pus bazele. A trecut prea mult timp. Eram deja în mijlocul lucrurilor înainte să-mi dau seama că începusem.”, poți identifica grupurile nominale?
 
-În propoziția `vulpea roșie rapidă a sărit peste câinele maro leneș` există 2 expresii nominale: **vulpea roșie rapidă** și **câinele maro leneș**.
+În propoziția `the quick red fox jumped over the lazy brown dog` există 2 grupuri nominale: **vulpea cea roșcată și iute** și **câinele leneș**.
 
-### Analiza sentimentului
+### Analiza sentimentelor
 
-O propoziție sau un text poate fi analizat pentru sentiment, sau cât de *pozitiv* sau *negativ* este. Sentimentul este măsurat în *polaritate* și *obiectivitate/subiectivitate*. Polaritatea este măsurată de la -1.0 la 1.0 (negativ la pozitiv) și de la 0.0 la 1.0 (cel mai obiectiv la cel mai subiectiv).
+O propoziție sau un text poate fi analizat pentru a-i determina sentimentul, adică cât de *pozitiv* sau *negativ* este. Sentimentul este măsurat prin *polaritate* și *obiectivitate/subiectivitate*. Polaritatea se măsoară de la -1,0 la 1,0 (de la negativ la pozitiv) iar obiectivitatea, de la 0,0 la 1,0 (de la cel mai obiectiv la cel mai subiectiv).
 
-✅ Mai târziu vei învăța că există diferite moduri de a determina sentimentul folosind învățarea automată, dar un mod este să ai o listă de cuvinte și expresii care sunt categorisite ca pozitive sau negative de un expert uman și să aplici acel model textului pentru a calcula un scor de polaritate. Poți vedea cum ar funcționa acest lucru în unele circumstanțe și mai puțin bine în altele?
+✅ Mai târziu vei învăța că există diferite moduri de a determina sentimentul folosind învățarea automată. O metodă constă în folosirea unei liste de cuvinte și expresii clasificate drept pozitive sau negative de către un expert uman și aplicarea acestui model textului pentru a calcula un scor de polaritate. Îți poți da seama în ce situații ar funcționa bine și în care mai puțin bine?
+
+Instrumentele de procesare a limbajului natural învață tipare din textele folosite pentru a le construi, așa că pot funcționa diferit în funcție de limbă, dialect și context cultural. Un scor al sentimentului poate să nu surprindă sarcasmul, expresiile idiomatice, negațiile sau conversația din jur. Consideră scorul un indiciu de explorat, nu o judecată despre o persoană.
 
 ### Flexiune
 
-Flexiunea îți permite să iei un cuvânt și să obții forma singulară sau plurală a acestuia.
+Flexiunea îți permite să obții forma singulară sau plurală a unui cuvânt.
 
-### Lemmatizare
+### Lematizare
 
-Un *lemma* este rădăcina sau cuvântul principal pentru un set de cuvinte, de exemplu *zburat*, *zboară*, *zburând* au ca lemma verbul *a zbura*.
+O *lemă* este forma de bază sau cuvântul-titlu pentru un grup de cuvinte, de exemplu, *flew*, *flies*, *flying* au ca lemă verbul *fly*.
 
-Există, de asemenea, baze de date utile disponibile pentru cercetătorii NLP, în special:
+Există și baze de date utile pentru cercetătorii în procesarea limbajului natural, în special:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) este o bază de date de cuvinte, sinonime, antonime și multe alte detalii pentru fiecare cuvânt în multe limbi diferite. Este incredibil de utilă atunci când se încearcă construirea de traduceri, verificatoare ortografice sau instrumente lingvistice de orice tip.
+[WordNet](https://wordnet.princeton.edu/) este o bază de date cu cuvinte, sinonime, antonime și multe alte detalii despre fiecare cuvânt din numeroase limbi. Este extrem de utilă la crearea traducerilor, a verificatoarelor ortografice sau a oricărui tip de instrument lingvistic.
 
-## Biblioteci NLP
+## Biblioteci pentru procesarea limbajului natural
 
-Din fericire, nu trebuie să construiești toate aceste tehnici singur, deoarece există biblioteci excelente de Python disponibile care le fac mult mai accesibile pentru dezvoltatorii care nu sunt specializați în procesarea limbajului natural sau învățarea automată. Lecțiile următoare includ mai multe exemple despre acestea, dar aici vei învăța câteva exemple utile pentru a te ajuta cu următoarea sarcină.
+Din fericire, nu trebuie să implementezi singur toate aceste tehnici, deoarece există biblioteci Python excelente, care le fac mult mai accesibile dezvoltatorilor fără specializare în procesarea limbajului natural sau învățarea automată. Lecțiile următoare includ mai multe exemple, dar aici vei învăța câteva exemple utile pentru următoarea sarcină.
 
-### Exercițiu - utilizarea bibliotecii `TextBlob`
+### Exercițiu — folosind biblioteca `TextBlob` library
 
-Să folosim o bibliotecă numită TextBlob, deoarece conține API-uri utile pentru abordarea acestor tipuri de sarcini. TextBlob "se bazează pe umerii giganților [NLTK](https://nltk.org) și [pattern](https://github.com/clips/pattern), și funcționează bine cu ambele." Are o cantitate considerabilă de ML integrată în API-ul său.
+Să folosim o bibliotecă numită TextBlob, deoarece conține API-uri utile pentru rezolvarea acestor tipuri de sarcini. TextBlob „se bazează pe umerii giganților [NLTK](https://nltk.org) și [pattern](https://github.com/clips/pattern), și funcționează bine cu ambele.” API-ul său include o cantitate considerabilă de învățare automată.
 
-> Notă: Un [Ghid de Start Rapid](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) util este disponibil pentru TextBlob și este recomandat pentru dezvoltatorii Python experimentați.
+> Notă: Un ghid util de [pornire rapidă](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) este disponibil pentru TextBlob și este recomandat dezvoltatorilor Python cu experiență 
 
-Când încerci să identifici *expresii nominale*, TextBlob oferă mai multe opțiuni de extractoare pentru a găsi expresii nominale.
+Când încerci să identifici *grupuri nominale*, TextBlob oferă mai multe opțiuni de extractoare pentru a găsi grupuri nominale. 
 
-1. Aruncă o privire la `ConllExtractor`.
+1. Consultă `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -136,24 +140,24 @@ Când încerci să identifici *expresii nominale*, TextBlob oferă mai multe op�
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Ce se întâmplă aici? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) este "Un extractor de expresii nominale care folosește parsing-ul de fragmente antrenat cu corpusul de antrenament ConLL-2000." ConLL-2000 se referă la Conferința din 2000 despre Învățarea Computațională a Limbajului Natural. Fiecare an, conferința a găzduit un workshop pentru a aborda o problemă dificilă NLP, iar în 2000 aceasta a fost fragmentarea expresiilor nominale. Un model a fost antrenat pe Wall Street Journal, cu "secțiunile 15-18 ca date de antrenament (211727 tokeni) și secțiunea 20 ca date de testare (47377 tokeni)". Poți consulta procedurile utilizate [aici](https://www.clips.uantwerpen.be/conll2000/chunking/) și [rezultatele](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Ce se întâmplă aici? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) este „un extractor de grupuri nominale care folosește analiza grupurilor sintactice, antrenat cu corpusul de antrenare ConLL-2000”. ConLL-2000 se referă la Conferința din 2000 despre învățarea computațională a limbajului natural. În fiecare an, conferința organiza un atelier pentru abordarea unei probleme dificile din procesarea limbajului natural, iar în 2000 tema a fost identificarea grupurilor nominale. Un model a fost antrenat pe Wall Street Journal, folosind „secțiunile 15–18 ca date de antrenare (211727 de tokenuri) și secțiunea 20 ca date de testare (47377 de tokenuri)”. Poți citi [lucrarea despre competiția comună](https://aclanthology.org/W00-0726/) și [rezultatele](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Provocare - îmbunătățirea botului tău cu NLP
+### Provocare — îmbunătățește-ți botul cu procesarea limbajului natural
 
-În lecția anterioară ai construit un bot foarte simplu de întrebări și răspunsuri. Acum, vei face ca Marvin să fie puțin mai empatic analizând inputul tău pentru sentiment și afișând un răspuns care să se potrivească sentimentului. De asemenea, va trebui să identifici o `expresie nominală` și să întrebi despre aceasta.
+În lecția precedentă ai creat un bot foarte simplu de întrebări și răspunsuri. Acum îl vei face pe Marvin puțin mai empatic, analizând sentimentul mesajului tău și afișând un răspuns potrivit. De asemenea, va trebui să identifici un `noun_phrase` și să întrebi despre acesta.
 
-Pașii tăi pentru construirea unui bot conversațional mai bun:
+Pașii pentru a crea un bot conversațional mai bun:
 
-1. Afișează instrucțiuni care sfătuiesc utilizatorul cum să interacționeze cu botul  
-2. Pornește bucla  
-   1. Acceptă inputul utilizatorului  
-   2. Dacă utilizatorul a cerut să iasă, atunci ieși  
-   3. Procesează inputul utilizatorului și determină răspunsul adecvat pentru sentiment  
-   4. Dacă se detectează o expresie nominală în sentiment, pluralizeaz-o și cere mai multe informații despre acel subiect  
-   5. Afișează răspunsul  
-3. Revino la pasul 2  
+1. Afișează instrucțiuni care explică utilizatorului cum să interacționeze cu botul
+2. Pornește bucla 
+   1. Preia mesajul utilizatorului
+   2. Dacă utilizatorul a cerut să iasă, atunci ieși
+   3. Procesează mesajul utilizatorului și determină răspunsul potrivit în funcție de sentiment
+   4. Dacă sentimentul conține un grup nominal, pune-l la plural și cere mai multe informații despre acel subiect
+   5. Afișează răspunsul
+3. revino la pasul 2
 
-Iată fragmentul de cod pentru determinarea sentimentului folosind TextBlob. Observă că există doar patru *grade* de răspunsuri la sentiment (poți avea mai multe dacă dorești):
+Iată fragmentul de cod care determină sentimentul folosind TextBlob. Reține că există doar patru *niveluri* de răspunsuri în funcție de sentiment (dar poți adăuga mai multe dacă dorești):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -166,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Iată un exemplu de output pentru a te ghida (inputul utilizatorului este pe liniile care încep cu >):
+Iată un exemplu de rezultat care te poate ghida (mesajul utilizatorului apare pe liniile care încep cu >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -185,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-O soluție posibilă pentru sarcină este [aici](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+O posibilă soluție la sarcină este [aici](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
-✅ Verificare cunoștințe
+✅ Verificarea cunoștințelor
 
-1. Crezi că răspunsurile empatice ar putea 'păcăli' pe cineva să creadă că botul chiar îi înțelege?  
-2. Face identificarea expresiei nominale botul mai 'credibil'?  
-3. De ce ar fi utilă extragerea unei 'expresii nominale' dintr-o propoziție?  
-
----
-
-Implementează botul din verificarea cunoștințelor anterioare și testează-l pe un prieten. Poate să-l păcălească? Poți face botul tău mai 'credibil'?
-
-## 🚀Provocare
-
-Ia o sarcină din verificarea cunoștințelor anterioare și încearcă să o implementezi. Testează botul pe un prieten. Poate să-l păcălească? Poți face botul tău mai 'credibil'?
-
-## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ml/)
-
-## Recapitulare și Studiu Individual
-
-În următoarele câteva lecții vei învăța mai multe despre analiza sentimentului. Cercetează această tehnică interesantă în articole precum cele de pe [KDNuggets](https://www.kdnuggets.com/tag/nlp)
-
-## Temă
-
-[Fă un bot să răspundă](assignment.md)
+1. Crezi că răspunsurile empatice ar putea „păcăli” pe cineva, făcându-l să creadă că botul chiar l-a înțeles?
+2. Identificarea grupului nominal face botul mai „credibil”?
+3. De ce ar fi utilă extragerea unui „grup nominal” dintr-o propoziție?
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+Implementează botul din verificarea anterioară a cunoștințelor și testează-l pe un prieten. Îl poate păcăli? Îți poți face botul mai „credibil”?
+
+## 🚀 Provocare
+
+Alege o sarcină din verificarea anterioară a cunoștințelor și încearcă să o implementezi. Testează botul pe un prieten. Îl poate păcăli? Îți poți face botul mai „credibil”?
+
+## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ml/quiz/34)
+
+## Recapitulare și studiu individual
+
+În următoarele câteva lecții vei afla mai multe despre analiza sentimentelor. Documentează-te despre această tehnică interesantă în articole precum cele de pe [KDNuggets](https://www.kdnuggets.com/tag/nlp)
+
+## Temă 
+
+[Fă un bot care să răspundă](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

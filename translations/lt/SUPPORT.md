@@ -1,20 +1,24 @@
 # Palaikymas
-## Kaip pateikti problemas ir gauti pagalbą  
+## Kaip pateikti problemas ir gauti pagalbos  
 
-Prieš pateikdami problemą, peržiūrėkite mūsų [Trikčių šalinimo vadovą](TROUBLESHOOTING.md), kuriame rasite sprendimus dažniausiai pasitaikančioms problemoms, susijusioms su diegimu, nustatymu ir pamokų vykdymu.
+Prieš pateikdami problemą, peržiūrėkite mūsų [Trikčių šalinimo vadovą](TROUBLESHOOTING.md) — jame rasite dažniausių diegimo, sąrankos ir pamokų vykdymo problemų sprendimus.
 
-Šis projektas naudoja „GitHub Issues“ klaidoms ir funkcijų užklausoms stebėti. Prieš pateikdami naują problemą, ieškokite esamų problemų, kad išvengtumėte dubliavimo. Naujas problemas pateikite kaip naują „Issue“, nurodydami klaidą arba funkcijos užklausą.
+Šiame projekte klaidoms ir funkcijų užklausoms sekti naudojama „GitHub Issues“. Prieš pateikdami naujas problemas, atlikite paiešką tarp esamų 
+problemų, kad išvengtumėte pasikartojimų. Jei norite pateikti naują problemą, užregistruokite klaidą arba 
+funkcijos užklausą kaip naują problemą.
 
-Pagalbos ir klausimų apie šio projekto naudojimą galite gauti:
-- Peržiūrėdami [Trikčių šalinimo vadovą](TROUBLESHOOTING.md)
-- Apsilankę mūsų [Discord Discussions #ml-for-beginners kanale](https://aka.ms/foundry/discord)
-- Pateikdami problemą
+Jei reikia pagalbos ar turite klausimų apie šio projekto naudojimą, taip pat galite:
+- Peržiūrėkite [Trikčių šalinimo vadovą](TROUBLESHOOTING.md)
+- Apsilankykite mūsų [„Discord“ diskusijose #ml-for-beginners kanale](https://aka.ms/foundry/discord)
+- Pateikite problemą
 
-## Microsoft palaikymo politika  
+## „Microsoft“ palaikymo politika  
 
-Šio saugyklos palaikymas apsiriboja aukščiau išvardytais ištekliais.
+Šios saugyklos palaikymas apsiriboja pirmiau išvardytais ištekliais.
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# Mielipiteiden analysointi hotelliarvosteluista
+# Mielipideanalyysi hotelliarvosteluista
 
-Nyt kun olet tutkinut datasettiä yksityiskohtaisesti, on aika suodattaa sarakkeita ja käyttää NLP-tekniikoita datasetissä saadaksesi uusia näkemyksiä hotelleista.
+Nyt kun olet tutustunut aineistoon yksityiskohtaisesti, on aika suodattaa sarakkeita ja käyttää sitten aineistoon NLP-tekniikoita uusien havaintojen tekemiseksi hotelleista.
 
-## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Suodatus- ja mielipiteiden analysointitoiminnot
+### Suodatus- ja mielipideanalyysitoiminnot
 
-Kuten olet ehkä huomannut, datasetissä on joitakin ongelmia. Jotkut sarakkeet sisältävät turhaa tietoa, toiset vaikuttavat virheellisiltä. Vaikka ne olisivat oikein, on epäselvää, miten ne on laskettu, eikä vastauksia voi itsenäisesti varmistaa omilla laskelmilla.
+Kuten olet luultavasti huomannut, aineistossa on joitakin ongelmia. Osa sarakkeista sisältää hyödytöntä tietoa, ja osa vaikuttaa virheelliseltä. Jos tiedot ovat oikein, niiden laskentatapa ei ole selvä, eikä vastauksia voi varmentaa riippumattomasti omilla laskelmillasi.
 
-## Harjoitus: hieman lisää datan käsittelyä
+## Harjoitus: hieman lisää tietojenkäsittelyä
 
-Puhdista dataa hieman lisää. Lisää sarakkeita, jotka ovat hyödyllisiä myöhemmin, muuta arvoja muissa sarakkeissa ja poista joitakin sarakkeita kokonaan.
+Siisti aineistoa vielä hieman. Lisää sarakkeita, joista on hyötyä myöhemmin, muuta muiden sarakkeiden arvoja ja poista joitakin sarakkeita kokonaan.
 
-1. Alkuperäinen sarakkeiden käsittely
+1. Sarakkeiden alustava käsittely
 
    1. Poista `lat` ja `lng`
 
-   2. Korvaa `Hotel_Address`-arvot seuraavilla arvoilla (jos osoite sisältää kaupungin ja maan nimen, muuta se pelkästään kaupungiksi ja maaksi).
+   2. Korvaa `Hotel_Address` arvot seuraavilla arvoilla (jos osoite sisältää kaupungin ja maan nimen, muuta se muotoon, jossa on vain kaupunki ja maa).
 
-      Nämä ovat datasetin ainoat kaupungit ja maat:
+      Nämä ovat aineiston ainoat kaupungit ja maat:
 
       Amsterdam, Alankomaat
 
@@ -53,7 +53,7 @@ Puhdista dataa hieman lisää. Lisää sarakkeita, jotka ovat hyödyllisiä myö
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Nyt voit tehdä kyselyitä maan tasolla:
+      Nyt voit tehdä kyselyitä maatasolla:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -61,64 +61,64 @@ Puhdista dataa hieman lisää. Lisää sarakkeita, jotka ovat hyödyllisiä myö
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Alankomaat  |    105     |
-      | Barcelona, Espanja     |    211     |
+      | Amsterdam, Alankomaat |    105     |
+      | Barcelona, Espanja       |    211     |
       | Lontoo, Yhdistynyt kuningaskunta |    400     |
-      | Milano, Italia         |    162     |
-      | Pariisi, Ranska        |    458     |
-      | Wien, Itävalta         |    158     |
+      | Milano, Italia           |    162     |
+      | Pariisi, Ranska          |    458     |
+      | Wien, Itävalta        |    158     |
 
-2. Hotellin meta-arvostelusarakkeiden käsittely
+2. Käsittele hotellien metaarvostelusarakkeita
 
   1. Poista `Additional_Number_of_Scoring`
 
-  1. Korvaa `Total_Number_of_Reviews` hotellin todellisella datasetissä olevien arvostelujen määrällä 
+  1. Korvaa `Total_Number_of_Reviews` hotellin aineistossa olevien arvostelujen kokonaismäärällä 
 
-  1. Korvaa `Average_Score` omalla lasketulla keskiarvolla
+  1. Korvaa `Average_Score` itse laskemallamme pistemäärällä
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Arvostelusarakkeiden käsittely
+3. Käsittele arvostelusarakkeita
 
    1. Poista `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` ja `days_since_review`
 
-   2. Säilytä `Reviewer_Score`, `Negative_Review` ja `Positive_Review` sellaisenaan
+   2. Säilytä `Reviewer_Score`, `Negative_Review`, ja `Positive_Review` sellaisinaan,
      
    3. Säilytä `Tags` toistaiseksi
 
-     - Teemme lisäsuodatuksia tageille seuraavassa osiossa, ja sen jälkeen tagit poistetaan
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Arvostelijan sarakkeiden käsittely
+4. Käsittele arvostelijoiden sarakkeita
 
   1. Poista `Total_Number_of_Reviews_Reviewer_Has_Given`
   
   2. Säilytä `Reviewer_Nationality`
 
-### Tag-sarakkeet
+### Tunnistesarakkeet
 
-`Tag`-sarake on ongelmallinen, koska se sisältää listan (tekstimuodossa), joka on tallennettu sarakkeeseen. Valitettavasti tämän sarakkeen osioiden järjestys ja määrä eivät ole aina samat. Ihmisen on vaikea tunnistaa oikeita kiinnostavia fraaseja, koska datasetissä on 515 000 riviä ja 1427 hotellia, ja jokaisella on hieman erilaisia vaihtoehtoja, joita arvostelija voi valita. Tässä NLP on hyödyllinen. Voit skannata tekstiä ja löytää yleisimmät fraasit sekä laskea niiden esiintymät.
+Tämä `Tag` -sarake on ongelmallinen, sillä se on luettelo (tekstimuodossa) tallennettuna sarakkeeseen. Valitettavasti tämän sarakkeen alaosioiden järjestys ja määrä eivät ole aina samat. Ihmisen on vaikea tunnistaa, mitkä ilmaukset ovat olennaisia, sillä rivejä on 515 000 ja hotelleja 1 427, ja kunkin hotellin kohdalla arvostelija on voinut valita hieman erilaisia vaihtoehtoja. Tässä NLP pääsee oikeuksiinsa. Voit käydä tekstin läpi, etsiä yleisimmät ilmaukset ja laskea niiden esiintymät.
 
-Valitettavasti emme ole kiinnostuneita yksittäisistä sanoista, vaan monisanaisista fraaseista (esim. *Liikematka*). Monisanaisen frekvenssijakauma-algoritmin suorittaminen näin suurelle datalle (6762646 sanaa) voisi viedä huomattavan paljon aikaa, mutta ilman datan tarkastelua vaikuttaa siltä, että se on välttämätön kustannus. Tässä tutkimuksellinen datan analyysi on hyödyllinen, koska olet nähnyt otoksen tageista, kuten `[' Liikematka  ', ' Yksin matkustava ', ' Yhden hengen huone ', ' Viipyi 5 yötä ', ' Lähetetty mobiililaitteesta ']`, voit alkaa kysyä, onko mahdollista vähentää merkittävästi käsittelyä, jota sinun täytyy tehdä. Onneksi se on mahdollista - mutta ensin sinun täytyy seurata muutamia vaiheita kiinnostavien tagien selvittämiseksi.
+Valitettavasti emme ole kiinnostuneita yksittäisistä sanoista vaan usean sanan ilmauksista (esim. *Työmatka*). Usean sanan ilmausten frekvenssijakauman laskeminen näin suuresta aineistosta (6 762 646 sanan) osalta voisi viedä poikkeuksellisen paljon aikaa, mutta aineistoa tarkastelematta vaikuttaisi siltä, että se olisi välttämätöntä. Tässä kuvaileva data-analyysi on hyödyksi, sillä olet nähnyt tunnisteista esimerkkejä, kuten `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , ja voit alkaa pohtia, voisiko käsittelyä vähentää huomattavasti. Onneksi se on mahdollista, mutta ensin sinun on tehtävä muutama asia, jotta saat selville, mitkä tunnisteet ovat olennaisia.
 
-### Tagien suodatus
+### Tunnisteiden suodattaminen
 
-Muista, että datasetin tavoitteena on lisätä mielipiteitä ja sarakkeita, jotka auttavat sinua valitsemaan parhaan hotellin (itsellesi tai ehkä asiakkaalle, joka pyytää sinua tekemään hotellisuositusbotin). Sinun täytyy kysyä itseltäsi, ovatko tagit hyödyllisiä lopullisessa datasetissä. Tässä yksi tulkinta (jos tarvitsisit datasettiä muihin tarkoituksiin, eri tagit saattaisivat jäädä mukaan/pois valinnasta):
+Muista, että aineiston tavoitteena on lisätä mielipidetietoa ja sarakkeita, joiden avulla voit valita parhaan hotellin (itsellesi tai ehkä asiakkaalle, joka on pyytänyt sinua tekemään hotellisuosituksia antavan botin). Sinun on pohdittava, ovatko tunnisteet hyödyllisiä lopullisessa aineistossa. Tässä on yksi tulkinta (jos tarvitsisit aineistoa muihin tarkoituksiin, mukana voisi olla erilaisia tunnisteita/tai niitä voisi jättää pois valinnasta):
 
-1. Matkan tyyppi on olennainen, ja sen pitäisi jäädä
-2. Vierasryhmän tyyppi on tärkeä, ja sen pitäisi jäädä
-3. Huoneen, sviitin tai studion tyyppi, jossa vieras yöpyi, on merkityksetön (kaikilla hotelleilla on käytännössä samat huoneet)
-4. Laite, jolla arvostelu lähetettiin, on merkityksetön
-5. Yöpyneiden öiden määrä *voisi* olla merkityksellinen, jos pidempiä oleskeluja yhdistettäisiin hotellin pitämiseen enemmän, mutta se on kaukaa haettua ja todennäköisesti merkityksetön
+1. Matkan tyyppi on olennainen, joten se kannattaa säilyttää
+2. Vierasseurueen tyyppi on tärkeä, joten se kannattaa säilyttää
+3. Vieraan huoneen, sviitin tai yksiön tyyppi ei ole olennainen (kaikissa hotelleissa on käytännössä samat huoneet)
+4. Laite, jolla arvostelu lähetettiin, ei ole olennainen
+5. Arvostelijan yöpymien öiden määrä *voisi* olla olennainen, jos yhdistäisit pidemmät yöpymiset siihen, että asiakas piti hotellista enemmän, mutta tämä on melko kaukaa haettua ja todennäköisesti epäolennaista
 
-Yhteenvetona, **säilytä 2 tagityyppiä ja poista muut**.
+Yhteenvetona: **säilytä kahdenlaiset tunnisteet ja poista muut**.
 
-Ensiksi, et halua laskea tageja ennen kuin ne ovat paremmassa muodossa, joten se tarkoittaa hakasulkeiden ja lainausmerkkien poistamista. Voit tehdä tämän useilla tavoilla, mutta haluat nopeimman, koska suuren datan käsittely voi kestää kauan. Onneksi pandas tarjoaa helpon tavan tehdä jokainen näistä vaiheista.
+Ensin tunnisteita ei kannata laskea, ennen kuin niiden muoto on parempi. Tämä tarkoittaa hakasulkeiden ja lainausmerkkien poistamista. Voit tehdä tämän usealla tavalla, mutta kannattaa valita nopein, sillä suuren tietomäärän käsittely voi kestää kauan. Onneksi pandas tarjoaa helpon tavan tehdä nämä kaikki vaiheet.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Jokainen tagi muuttuu muotoon: `Liikematka, Yksin matkustava, Yhden hengen huone, Viipyi 5 yötä, Lähetetty mobiililaitteesta`. 
+Kukin tunniste muuttuu esimerkiksi tällaiseksi: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Seuraavaksi kohtaamme ongelman. Joissakin arvosteluissa tai riveissä on 5 saraketta, joissakin 3, joissakin 6. Tämä johtuu siitä, miten datasetti on luotu, ja sitä on vaikea korjata. Haluat saada frekvenssilaskennan jokaisesta fraasista, mutta ne ovat eri järjestyksessä jokaisessa arvostelussa, joten laskenta voi olla väärä, eikä hotelli saa sille kuuluvaa tagia.
+Seuraavaksi törmäämme ongelmaan. Joissakin arvosteluissa eli riveissä on viisi saraketta, joissakin kolme ja joissakin kuusi. Tämä johtuu aineiston muodostamistavasta, ja sitä on vaikea korjata. Haluat laskea kunkin ilmauksen esiintymistiheyden, mutta ilmaukset ovat eri järjestyksessä eri arvosteluissa, joten laskentatulos voi olla väärä eikä hotellille välttämättä anneta sille kuuluvaa tunnistetta.
 
-Sen sijaan käytät eri järjestystä hyödyksi, koska jokainen tagi on monisanainen mutta myös erotettu pilkulla! Yksinkertaisin tapa tehdä tämä on luoda 6 väliaikaista saraketta, joihin jokainen tagi lisätään sarakkeeseen, joka vastaa sen järjestystä tagissa. Voit sitten yhdistää 6 saraketta yhdeksi suureksi sarakkeeksi ja suorittaa `value_counts()`-menetelmän tuloksena olevassa sarakkeessa. Tulostamalla sen näet, että oli 2428 uniikkia tagia. Tässä pieni otos:
+Sen sijaan hyödynnät järjestyksen vaihtelua, sillä kukin tunniste koostuu useasta sanasta ja tunnisteet on erotettu pilkulla! Yksinkertaisin tapa on luoda kuusi väliaikaista saraketta ja sijoittaa kukin tunniste sarakkeeseen sen järjestyksen mukaan tunnisteessa. Tämän jälkeen voit yhdistää kuusi saraketta yhdeksi suureksi sarakkeeksi ja suorittaa `value_counts()` -menetelmän tuloksena olevalle sarakkeelle. Kun tulostat sen, näet, että yksilöllisiä tunnisteita oli 2 428. Tässä pieni esimerkki:
 
-| Tag                            | Count  |
+| Tunniste                            | Määrä  |
 | ------------------------------ | ------ |
-| Lomamatka                     | 417778 |
-| Lähetetty mobiililaitteesta   | 307640 |
-| Pariskunta                    | 252294 |
-| Viipyi 1 yön                  | 193645 |
-| Viipyi 2 yötä                 | 133937 |
-| Yksin matkustava              | 108545 |
-| Viipyi 3 yötä                 | 95821  |
-| Liikematka                    | 82939  |
-| Ryhmä                         | 65392  |
-| Perhe pienten lasten kanssa   | 61015  |
-| Viipyi 4 yötä                 | 47817  |
-| Kahden hengen huone           | 35207  |
-| Standard kahden hengen huone  | 32248  |
-| Superior kahden hengen huone  | 31393  |
-| Perhe vanhempien lasten kanssa| 26349  |
-| Deluxe kahden hengen huone    | 24823  |
-| Kahden hengen tai kahden erillisen sängyn huone | 22393  |
-| Viipyi 5 yötä                 | 20845  |
-| Standard kahden hengen tai kahden erillisen sängyn huone | 17483  |
-| Klassinen kahden hengen huone | 16989  |
-| Superior kahden hengen tai kahden erillisen sängyn huone | 13570 |
-| 2 huonetta                    | 12393  |
+| Lomamatka                   | 417778 |
+| Lähetetty mobiililaitteesta | 307640 |
+| Pariskunta                         | 252294 |
+| Yöpyi 1 yön                 | 193645 |
+| Yöpyi 2 yötä                | 133937 |
+| Yksin matkustava                  | 108545 |
+| Yöpyi 3 yötä                | 95821  |
+| Työmatka                  | 82939  |
+| Ryhmä                          | 65392  |
+| Perhe, jossa pieniä lapsia     | 61015  |
+| Yöpyi 4 yötä                | 47817  |
+| Kahden hengen huone                    | 35207  |
+| Standard-huone kahdelle           | 32248  |
+| Superior-huone kahdelle           | 31393  |
+| Perhe, jossa vanhempia lapsia     | 26349  |
+| Deluxe-huone kahdelle             | 24823  |
+| Kahden hengen huone tai twin-huone            | 22393  |
+| Yöpyi 5 yötä                | 20845  |
+| Standard-huone kahdelle tai twin-huone   | 17483  |
+| Classic-huone kahdelle            | 16989  |
+| Superior-huone kahdelle tai twin-huone   | 13570  |
+| 2 huonetta                        | 12393  |
 
-Jotkut yleisistä tageista, kuten `Lähetetty mobiililaitteesta`, eivät ole hyödyllisiä meille, joten voi olla järkevää poistaa ne ennen fraasien esiintymien laskemista, mutta se on niin nopea operaatio, että voit jättää ne mukaan ja vain ohittaa ne.
+Jotkin yleiset tunnisteet, kuten `Submitted from a mobile device` eivät hyödytä meitä, joten ne voisi olla järkevää poistaa ennen ilmausten esiintymien laskemista. Toimenpide on kuitenkin niin nopea, että ne voi jättää mukaan ja sivuuttaa.
 
-### Yöpymisen keston tagien poistaminen
+### Yöpymisen kestoa kuvaavien tunnisteiden poistaminen
 
-Näiden tagien poistaminen on ensimmäinen askel, se vähentää hieman tarkasteltavien tagien kokonaismäärää. Huomaa, että et poista niitä datasetistä, vaan valitset poistaa ne tarkastelusta arvostelujen datasetissä.
+Näiden tunnisteiden poistaminen on ensimmäinen vaihe, ja se vähentää hieman huomioon otettavien tunnisteiden kokonaismäärää. Huomaa, ettei niitä poisteta aineistosta, vaan ainoastaan jätetään pois laskettavien arvojen joukosta; ne/säilyvät arvosteluaineistossa.
 
-| Yöpymisen kesto | Count  |
+| Yöpymisen kesto   | Määrä  |
 | ---------------- | ------ |
-| Viipyi 1 yön     | 193645 |
-| Viipyi 2 yötä    | 133937 |
-| Viipyi 3 yötä    | 95821  |
-| Viipyi 4 yötä    | 47817  |
-| Viipyi 5 yötä    | 20845  |
-| Viipyi 6 yötä    | 9776   |
-| Viipyi 7 yötä    | 7399   |
-| Viipyi 8 yötä    | 2502   |
-| Viipyi 9 yötä    | 1293   |
+| Yöpyi 1 yön   | 193645 |
+| Yöpyi 2 yötä | 133937 |
+| Yöpyi 3 yötä  | 95821  |
+| Yöpyi 4 yötä | 47817  |
+| Yöpyi 5 yötä  | 20845  |
+| Yöpyi 6 yötä | 9776   |
+| Yöpyi 7 yötä  | 7399   |
+| Yöpyi 8 yötä | 2502   |
+| Yöpyi 9 yötä  | 1293   |
 | ...              | ...    |
 
-Huoneita, sviittejä, studioita, huoneistoja ja niin edelleen on valtava määrä. Ne kaikki tarkoittavat suunnilleen samaa asiaa eivätkä ole merkityksellisiä sinulle, joten poista ne tarkastelusta.
+Huoneita, sviittejä, yksiöitä, huoneistoja ja muita vastaavia on valtavasti erilaisia. Ne kaikki tarkoittavat suunnilleen samaa eivätkä ole sinulle olennaisia, joten jätä ne pois tarkastelusta.
 
-| Huonetyyppi                  | Count |
+| Huonetyyppi                  | Määrä |
 | ----------------------------- | ----- |
-| Kahden hengen huone          | 35207 |
-| Standard kahden hengen huone | 32248 |
-| Superior kahden hengen huone | 31393 |
-| Deluxe kahden hengen huone   | 24823 |
-| Kahden hengen tai kahden erillisen sängyn huone | 22393 |
-| Standard kahden hengen tai kahden erillisen sängyn huone | 17483 |
-| Klassinen kahden hengen huone | 16989 |
-| Superior kahden hengen tai kahden erillisen sängyn huone | 13570 |
+| Kahden hengen huone                   | 35207 |
+| Standard-huone kahdelle         | 32248 |
+| Superior-huone kahdelle          | 31393 |
+| Deluxe-huone kahdelle           | 24823 |
+| Kahden hengen huone tai twin-huone           | 22393 |
+| Standard-huone kahdelle tai twin-huone | 17483 |
+| Classic-huone kahdelle           | 16989 |
+| Superior-huone kahdelle tai twin-huone | 13570 |
 
-Lopuksi, ja tämä on ilahduttavaa (koska se ei vaatinut paljon käsittelyä), sinulle jää seuraavat *hyödylliset* tagit:
+Lopuksi, ja tämä on ilahduttavaa (koska käsittelyä tarvittiin hyvin vähän), jäljelle jäävät seuraavat *hyödylliset* tunnisteet:
 
-| Tag                                           | Count  |
+| Tunniste                                           | Määrä  |
 | --------------------------------------------- | ------ |
-| Lomamatka                                     | 417778 |
-| Pariskunta                                    | 252294 |
-| Yksin matkustava                              | 108545 |
-| Liikematka                                    | 82939  |
-| Ryhmä (yhdistetty Matkustajat ystävien kanssa)| 67535  |
-| Perhe pienten lasten kanssa                   | 61015  |
-| Perhe vanhempien lasten kanssa                | 26349  |
-| Lemmikin kanssa                               | 1405   |
+| Lomamatka                                  | 417778 |
+| Pariskunta                                        | 252294 |
+| Yksin matkustava                                | 108545 |
+| Työmatka                                 | 82939  |
+| Ryhmä (yhdistettynä tunnisteeseen Matkustaa ystävien kanssa) | 67535  |
+| Perhe, jossa pieniä lapsia                    | 61015  |
+| Perhe, jossa vanhempia lapsia                   | 26349  |
+| Lemmikin kanssa                                   | 1405   |
 
-Voit väittää, että `Matkustajat ystävien kanssa` on suunnilleen sama kuin `Ryhmä`, ja olisi perusteltua yhdistää nämä kaksi kuten yllä. Koodi oikeiden tagien tunnistamiseksi löytyy [Tags notebookista](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Voidaan väittää, että `Travellers with friends` on sama kuin `Group` suunnilleen, ja nämä kaksi voisi hyvin yhdistää yllä esitetyllä tavalla. Oikeiden tunnisteiden tunnistamiseen tarvittava koodi on [Tags-notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Viimeinen vaihe on luoda uudet sarakkeet jokaiselle näistä tageista. Sitten, jokaiselle arvosteluriville, jos `Tag`-sarake vastaa yhtä uusista sarakkeista, lisää 1, jos ei, lisää 0. Lopputuloksena on laskenta siitä, kuinka moni arvostelija valitsi tämän hotellin (yhteensä) esimerkiksi liikematkalle vs lomamatkalle tai lemmikin kanssa, ja tämä on hyödyllistä tietoa hotellia suositellessa.
+Viimeisessä vaiheessa luodaan kullekin näistä tunnisteista uusi sarake. Jos arvostelurivin `Tag` sarake vastaa jotakin uusista sarakkeista, lisää siihen arvon 1; muussa tapauksessa lisää arvo 0. Lopputuloksena saadaan lukumäärä siitä, kuinka moni arvostelija valitsi tämän hotellin (kaikkiaan) esimerkiksi työ- tai lomamatkalle tai lemmikin kanssa. Tämä on hyödyllistä tietoa hotellia suositellessa.
 
 ```python
 # Process the Tags into new columns
@@ -223,25 +223,25 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Tallenna tiedostosi
+### Tallenna tiedosto
 
-Lopuksi, tallenna dataset nykyisessä muodossaan uudella nimellä.
+Tallenna lopuksi aineisto tässä muodossaan uudella nimellä.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
 df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 ```
 
-## Mielipiteiden analysointitoiminnot
+## Mielipideanalyysitoiminnot
 
-Tässä viimeisessä osiossa sovellat mielipiteiden analysointia arvostelusarakkeisiin ja tallennat tulokset datasettiin.
+Tässä viimeisessä osiossa teet mielipideanalyysin arvostelusarakkeille ja tallennat tulokset aineistoon.
 
-## Harjoitus: lataa ja tallenna suodatettu data
+## Harjoitus: suodatettujen tietojen lataaminen ja tallentaminen
 
-Huomaa, että nyt lataat suodatetun datasetin, joka tallennettiin edellisessä osiossa, **ei** alkuperäistä datasettiä.
+Huomaa, että nyt lataat edellisessä osiossa tallentamasi suodatetun aineiston, **et** alkuperäistä aineistoa.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Stop-sanojen poistaminen
+### Yleissanaston sanojen poistaminen
 
-Jos suorittaisit mielipiteiden analysoinnin negatiivisille ja positiivisille arvostelusarakkeille, se voisi kestää kauan. Testattu tehokkaalla testiläppärillä, jossa on nopea prosessori, se kesti 12–14 minuuttia riippuen siitä, mitä mielipiteiden analysointikirjastoa käytettiin. Se on (suhteellisen) pitkä aika, joten kannattaa tutkia, voiko sitä nopeuttaa. 
+Jos tekisit mielipideanalyysin negatiivisten ja positiivisten arvostelujen sarakkeille, se voisi kestää kauan. Tehokkaalla testikannettavalla, jossa oli nopea suoritin, siihen kului 12–14 minuuttia käytetystä mielipidekirjastosta riippuen. Se on (suhteellisen) pitkä aika, joten kannattaa selvittää, voiko käsittelyä nopeuttaa. 
 
-Stop-sanojen, eli yleisten englanninkielisten sanojen, jotka eivät muuta lauseen mielipidettä, poistaminen on ensimmäinen askel. Poistamalla ne mielipiteiden analysoinnin pitäisi toimia nopeammin, mutta ei olla vähemmän tarkka (koska stop-sanat eivät vaikuta mielipiteeseen, mutta ne hidastavat analyysiä). 
+Yleissanaston sanojen eli sellaisten yleisten englannin sanojen poistaminen, jotka eivät muuta lauseen mielialaa, on ensimmäinen vaihe. Niiden poistaminen nopeuttaa mielipideanalyysiä, mutta ei heikennä sen tarkkuutta (sillä yleissanaston sanat eivät vaikuta mielialaan, mutta hidastavat analyysiä). 
 
-Pisimmän negatiivisen arvostelun pituus oli 395 sanaa, mutta stop-sanojen poistamisen jälkeen se on 195 sanaa.
+Pisin negatiivinen arvostelu oli 395 sanaa pitkä, mutta yleissanaston sanojen poistamisen jälkeen siinä on 195 sanaa.
 
-Stop-sanojen poistaminen on myös nopea operaatio, stop-sanojen poistaminen kahdesta arvostelusarakkeesta yli 515 000 riviltä kesti 3,3 sekuntia testilaitteella. Se voi kestää hieman enemmän tai vähemmän aikaa riippuen laitteen prosessorin nopeudesta, RAM-muistista, SSD:n olemassaolosta ja joistakin muista tekijöistä. Operaation suhteellinen lyhyys tarkoittaa, että jos se parantaa mielipiteiden analysoinnin aikaa, se on sen arvoista.
+Yleissanaston sanojen poistaminen on myös nopea toimenpide: niiden poistaminen kahdesta arvostelusarakkeesta 515 000 riviltä kesti testilaitteella 3,3 sekuntia. Sinulla siihen voi kulua hieman enemmän tai vähemmän aikaa laitteesi suorittimen nopeudesta, RAM-muistista, SSD-levystä ja muista tekijöistä riippuen. Koska toimenpide kestää suhteellisen vähän aikaa, se kannattaa tehdä, jos se nopeuttaa mielipideanalyysiä.
 
 ```python
 from nltk.corpus import stopwords
@@ -292,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Mielipiteiden analysoinnin suorittaminen
+### Mielipideanalyysin tekeminen
 
-Nyt sinun pitäisi laskea mielipiteiden analysointi sekä negatiivisille että positiivisille arvostelusarakkeille ja tallentaa tulos kahteen uuteen sarakkeeseen. Mielipiteiden testaus tapahtuu vertaamalla sitä arvostelijan antamaan pisteytykseen samasta arvostelusta. Esimerkiksi, jos mielipiteiden analyysi arvioi negatiivisen arvostelun mielipiteeksi 1 (äärimmäisen positiivinen mielipide) ja positiivisen arvostelun mielipiteeksi 1, mutta arvostelija antoi hotellille alhaisimman mahdollisen pisteen, silloin joko arvosteluteksti ei vastaa pisteytystä tai mielipiteiden analysoija ei pystynyt tunnistamaan mielipidettä oikein. Sinun pitäisi odottaa, että jotkut mielipiteiden pisteet ovat täysin vääriä, ja usein se on selitettävissä, esim. arvostelu voi olla erittäin sarkastinen "Tietenkin RAKASTIN nukkumista huoneessa ilman lämmitystä" ja mielipiteiden analysoija ajattelee, että se on positiivinen mielipide, vaikka ihminen lukisi sen tietäen, että se oli sarkasmia.
-NLTK tarjoaa erilaisia sentimenttianalysaattoreita, joita voit käyttää, ja voit vaihtaa niitä nähdäksesi, onko sentimentti tarkempi vai ei. Tässä käytetään VADER-sentimenttianalyysiä.
+Laske nyt mielipideanalyysin tulos sekä negatiivisten että positiivisten arvostelujen sarakkeille ja tallenna tulos kahteen uuteen sarakkeeseen. Mielipideanalyysin tulosta verrataan saman arvostelun arvostelijan antamaan pistemäärään. Jos esimerkiksi analyysin mukaan negatiivisen arvostelun mieliala on 1 (eli erittäin myönteinen) ja positiivisen arvostelun mieliala on 1, mutta arvostelija on antanut hotellille pienimmän mahdollisen pistemäärän, arvostelun teksti ei joko vastaa pistemäärää tai mielipideanalyysi ei ole tunnistanut mielialaa oikein. Osa mielialapisteistä on odotettavastikin täysin vääriä, ja usein sille on selitys: arvostelu voi olla hyvin sarkastinen, kuten ”Totta kai RAKASTIN nukkua huoneessa, jossa ei ollut lämmitystä”, jolloin mielipideanalyysi tulkitsee sen myönteiseksi, vaikka ihminen ymmärtäisi sen olevan sarkasmia. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, kesäkuu 2014.
+NLTK tarjoaa erilaisia mielipideanalyysityökaluja kokeiltavaksi. Voit vaihtaa työkalua ja katsoa, onko tulos enemmän tai vähemmän tarkka. Tässä käytetään VADER-mielipideanalyysiä.
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Niukkasanainen sääntöpohjainen malli sosiaalisen median tekstin tunneanalyysiin. Kahdeksas kansainvälinen verkkopäiväkirjojen ja sosiaalisen median konferenssi (ICWSM-14). Ann Arbor, MI, kesäkuu 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Myöhemmin ohjelmassasi, kun olet valmis laskemaan sentimentin, voit soveltaa sitä jokaiseen arvosteluun seuraavasti:
+Kun olet myöhemmin ohjelmassasi valmis laskemaan tunnepisteet, voit soveltaa niitä kuhunkin arvosteluun seuraavasti:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Tämä vie noin 120 sekuntia tietokoneellani, mutta aika vaihtelee tietokoneittain. Jos haluat tulostaa tulokset ja nähdä, vastaako sentimentti arvostelua:
+Tämä kestää tietokoneellani noin 120 sekuntia, mutta kesto vaihtelee tietokoneittain. Jos haluat tulostaa tulokset ja tarkistaa, vastaavatko tunnepisteet arvostelua:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Viimeinen asia, joka tiedostolle täytyy tehdä ennen kuin käytät sitä haasteessa, on tallentaa se! Kannattaa myös harkita kaikkien uusien sarakkeiden uudelleenjärjestämistä, jotta niiden kanssa olisi helpompi työskennellä (ihmisen näkökulmasta tämä on kosmeettinen muutos).
+Viimeinen tiedostolle tehtävä asia ennen sen käyttämistä haasteessa on tallentaa se! Kannattaa myös harkita kaikkien uusien sarakkeiden järjestämistä uudelleen, jotta niitä on helppo käsitellä (ihmiselle; kyse on kosmeettisesta muutoksesta).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Sinun tulisi ajaa koko koodi [analyysivihkosta](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (sen jälkeen kun olet ajanut [suodatusvihkon](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) luodaksesi Hotel_Reviews_Filtered.csv-tiedoston).
+Suorita koko koodi [analyysimuistikirjalle](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (sen jälkeen, kun olet suorittanut [suodatusmuistikirjasi](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) luodaksesi Hotel_Reviews_Filtered.csv-tiedoston).
 
-Kertauksena, vaiheet ovat:
+Yhteenvetona vaiheet ovat seuraavat:
 
-1. Alkuperäinen dataset-tiedosto **Hotel_Reviews.csv** tutkitaan edellisessä oppitunnissa [tutkimusvihkon](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb) avulla
-2. Hotel_Reviews.csv suodatetaan [suodatusvihkolla](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), jolloin syntyy **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv käsitellään [sentimenttianalyysivihkolla](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb), jolloin syntyy **Hotel_Reviews_NLP.csv**
+1. Alkuperäinen aineistotiedosto **Hotel_Reviews.csv** tutkitaan edellisellä oppitunnilla käyttäen [tutkimismuistikirjaa](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv suodatetaan käyttäen [suodatusmuistikirjaa](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) tuloksena syntyy **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv käsitellään käyttäen [tunneanalyysimuistikirjaa](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) tuloksena syntyy **Hotel_Reviews_NLP.csv**
 4. Käytä Hotel_Reviews_NLP.csv-tiedostoa alla olevassa NLP-haasteessa
 
 ### Yhteenveto
 
-Kun aloitit, sinulla oli datasetti, jossa oli sarakkeita ja dataa, mutta kaikkea ei voitu vahvistaa tai käyttää. Olet tutkinut dataa, suodattanut tarpeettoman pois, muuntanut tageja hyödyllisiksi, laskenut omia keskiarvoja, lisännyt sentimenttisarakkeita ja toivottavasti oppinut mielenkiintoisia asioita luonnollisen tekstin käsittelystä.
+Aloittaessasi sinulla oli aineisto, jossa oli sarakkeita ja tietoja, mutta kaikkea ei voinut vahvistaa tai käyttää. Olet tutkinut tietoja, suodattanut pois tarpeettomat osat, muuntanut tunnisteet hyödylliseen muotoon, laskenut omia keskiarvoja, lisännyt tunnepistesarakkeita ja toivottavasti oppinut mielenkiintoisia asioita luonnollisen kielen käsittelystä.
 
-## [Oppitunnin jälkeinen kysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Luentojakson jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Haaste
 
-Nyt kun datasetti on analysoitu sentimentin osalta, kokeile käyttää oppimiasi strategioita (ehkä klusterointia?) tunnistaaksesi sentimenttiin liittyviä kuvioita.
+Nyt kun olet analysoinut aineistosi tunnepisteiden osalta, kokeile, pystytkö hyödyntämään tällä opetussuunnitelmalla oppimiasi menetelmiä (ehkä klusterointia?) tunnepisteisiin liittyvien mallien tunnistamiseksi. 
 
-## Kertaus & Itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Käy läpi [tämä Learn-moduuli](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) oppiaksesi lisää ja käyttämään erilaisia työkaluja sentimentin tutkimiseen tekstissä.
+Suorita [tämä Learn-moduuli](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) oppia lisää ja käyttää erilaisia työkaluja tekstin tunnepisteiden tutkimiseen.
+## Tehtävä 
 
-## Tehtävä
-
-[Kokeile eri datasettiä](assignment.md)
+[Kokeile toista aineistoa](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

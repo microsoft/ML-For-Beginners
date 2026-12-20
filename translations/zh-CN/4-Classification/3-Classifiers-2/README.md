@@ -1,42 +1,42 @@
-# Cuisine classifiers 2
+# 美食分类器 2
 
-在第二节分类课程中，您将探索更多对数值数据进行分类的方法。您还将了解选择不同分类器的影响。
+在第二节分类课程中，你将探索更多对数值数据进行分类的方法。你还将了解选择一种分类器而非另一种分类器会带来的影响。
 
-## [课前测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课前测验](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
 ### 先决条件
 
-假设您已经完成了之前的课程，并且在该 4 节课程文件夹根目录的 `data` 文件夹中有一个清洗好的数据集文件 _cleaned_cuisines.csv_。
+我们假设你已完成前面的课程，并且在以下位置有一个清理好的数据集： `data` 名为 _cleaned_cuisines.csv_ 位于这 4 节课程文件夹的根目录中。
 
-### 准备工作
+### 准备
 
-我们已经加载了包含清洗后数据集的 _notebook.ipynb_ 文件，并将其分拆成 X 和 y 两个数据框，准备好进行模型构建。
+我们已将你的 _notebook.ipynb_ 文件加载了清理好的数据集，并将其划分为 X 和 y 两个数据框，已准备好用于模型构建过程。
 
-## 分类图谱
+## 分类地图
 
-之前，您通过微软的分类小抄了解了分类数据时的各种选择。Scikit-learn 提供了一个类似但更细致的分类小抄，可以进一步帮助收窄你的估计器（分类器）选择：
+之前，你了解了使用 Microsoft 的速查表对数据进行分类时可选的各种方案。Scikit-learn 提供了类似但更细致的速查表，可进一步帮助你缩小估算器的选择范围 (分类器的另一种说法):
 
-![ML Map from Scikit-learn](../../../../translated_images/zh-CN/map.e963a6a51349425a.webp)
-> 提示: [在线查看该图谱](https://scikit-learn.org/stable/tutorial/machine_learning_map/) 并点击路径查看文档。
+![Scikit-learn 的机器学习地图](../../../../translated_images/zh-CN/map.e963a6a51349425a.webp)
+> 提示： [在线查看此地图](https://scikit-learn.org/stable/tutorial/machine_learning_map/) 并沿着路径点击以阅读文档。
 
 ### 计划
 
-一旦您对数据有了清晰的理解，这张图谱非常有帮助，您可以沿着路径做决策：
+一旦你清楚地了解自己的数据，这张地图就会非常有用，因为你可以沿着路径“前行”，做出选择：
 
-- 我们有超过 50 个样本
+- 我们有 >50 个样本
 - 我们想预测一个类别
-- 我们有标签数据
-- 我们有少于 10 万个样本
+- 我们有带标签的数据
+- 我们的样本少于 100K
 - ✨ 我们可以选择线性 SVC
-- 如果不行，因为我们有数值数据
-    - 可以尝试 ✨ KNeighbors 分类器
-      - 如果不行，再尝试 ✨ SVC 和 ✨ 集成分类器
+- 如果效果不好，由于我们有数值数据
+    - 我们可以尝试 ✨ K 近邻分类器 
+      - 如果效果不好，可以尝试 ✨ SVC 和 ✨ 集成分类器
 
-这是一个很有帮助的思路路径。
+这是一条非常有用的参考路径。
 
 ## 练习 - 拆分数据
 
-沿着这个路径，先导入一些需要使用的库。
+按照这条路径，我们应先导入一些要使用的库。
 
 1. 导入所需的库：
 
@@ -50,31 +50,38 @@
     import numpy as np
     ```
 
-1. 拆分训练集和测试集：
+1. 拆分训练数据和测试数据：
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
+
+保持测试集不进行重采样，使其仅包含原始食谱，并保留其自然类别分布。为避免评估信息泄漏，SMOTE 必须在拆分之后仅对训练数据运行。以下结果仅为示例；分数可能因库版本和分类器的随机性而异。
 
 ## 线性 SVC 分类器
 
-支持向量机（SVC）是支持向量机家族的机器学习技术之一（后文将深入了解）。此方法中，您可以选用“核函数”来决定如何聚类标签。“C”参数指正则化，控制参数对模型的影响。核函数可以是 [多种](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC)之一；这里我们将其设为 'linear' 以使用线性 SVC。概率默认是 'false'；这里设置为 'true' 以收集概率估计。为了打乱数据并得到概率，我们将随机状态设为 '0'。
+支持向量聚类 (SVC) 属于支持向量机这一机器学习技术家族 (下文将详细介绍)。在这种方法中，你可以选择一个“核”来决定如何对标签进行聚类。“C”参数指的是“正则化”，用于调节参数的影响。核可以是 [几种](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC)；这里我们将其设为“linear”，以确保使用线性 SVC。概率选项默认为“false”；这里我们将其设为“true”，以获取概率估计值。我们将随机状态设为“0”，以打乱数据并获得概率值。
 
 ### 练习 - 应用线性 SVC
 
-先创建一个分类器数组，后续测试将逐步添加。
+首先创建一个分类器数组。随着测试的进行，你会逐步向这个数组中添加内容。 
 
-1. 先创建一个线性 SVC:
+1. 先从线性 SVC 开始：
 
     ```python
     C = 10
-    # 创建不同的分类器。
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
     ```
 
-2. 用线性 SVC 训练模型并打印报告：
+2. 使用线性 SVC 训练模型并打印报告：
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,159 +91,159 @@
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
     结果相当不错：
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-## K-邻近分类器
+## K 近邻分类器
 
-K-邻近属于邻居类机器学习方法，可用于有监督和无监督学习。此方法定义预设点数，数据聚集于这些点周围，从而预测数据的一般化标签。
+K 近邻属于机器学习方法中的“邻居”家族，可用于监督学习和无监督学习。在这种方法中，会预先确定一定数量的点，并围绕这些点收集数据，从而预测数据的通用标签。
 
-### 练习 - 应用 K-邻近分类器
+### 练习 - 应用 K 近邻分类器
 
-先前的分类器效果不错，并且适配数据，但我们可能能得到更好的准确率。试试 K-邻近分类器。
+前一个分类器表现不错，也很好地处理了数据，但准确率或许还能提高。试试 K 近邻分类器。
 
-1. 在分类器数组中添加一行（在线性 SVC 项后添加逗号）：
+1. 在分类器数组中添加一行 (在线性 SVC 项后添加一个逗号):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
     ```
 
-    结果稍差一点：
+    结果稍差一些：
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
-    ✅ 学习关于 [K-邻近](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
+    ✅ 了解 [K 近邻](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
 ## 支持向量分类器
 
-支持向量分类器是 [支持向量机](https://wikipedia.org/wiki/Support-vector_machine) 家族的机器学习方法，用于分类与回归任务。支持向量机“将训练样本映射为空间中的点”，以最大化两类别之间的距离。之后的数据映射进空间以预测类别。
+支持向量分类器属于 [支持向量机](https://wikipedia.org/wiki/Support-vector_machine) 这一机器学习方法家族，用于分类和回归任务。SVM 会“将训练示例映射为空间中的点”，以最大化两个类别之间的距离。后续数据也会映射到这个空间中，以便预测其类别。
 
 ### 练习 - 应用支持向量分类器
 
-尝试用支持向量分类器提升准确率。
+我们来试试支持向量分类器，看看准确率能否再提高一些。
 
-1. 在 K-邻近项后加逗号，然后添加此行：
+1. 在 K 近邻项后添加一个逗号，然后添加这一行：
 
     ```python
     'SVC': SVC(),
     ```
 
-    结果很不错！
+    结果相当不错!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
-    ✅ 学习关于 [支持向量](https://scikit-learn.org/stable/modules/svm.html#svm)
+    ✅ 了解 [支持向量](https://scikit-learn.org/stable/modules/svm.html#svm)
 
 ## 集成分类器
 
-我们沿路径尝试到最终，尽管之前测试效果不错，还是试试“集成分类器”，具体是随机森林和 AdaBoost：
+尽管上一次测试的结果相当不错，我们还是沿着这条路径走到最后。来试试一些“集成分类器”，具体来说是随机森林和 AdaBoost：
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-结果非常好，特别是随机森林：
+这些结果让我们可以在相同的原始测试食谱上比较随机森林和 AdaBoost：
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
-✅ 学习关于 [集成分类器](https://scikit-learn.org/stable/modules/ensemble.html)
+✅ 了解 [集成分类器](https://scikit-learn.org/stable/modules/ensemble.html)
 
-这种机器学习方法“结合多个基估计器的预测”来提升模型质量。在我们的示例中，使用了随机树和 AdaBoost。
+这种机器学习方法“结合多个基础估算器的预测结果”，以提高模型质量。在我们的示例中，我们使用了随机树和 AdaBoost。 
 
-- [随机森林](https://scikit-learn.org/stable/modules/ensemble.html#forest)，一种平均方法，构建大量注入随机性的“决策树”的森林以避免过拟合。n_estimators 参数设为树的数量。
+- [随机森林](https://scikit-learn.org/stable/modules/ensemble.html#forest)是一种平均方法，通过构建包含随机性的“决策树”“森林”来避免过拟合。 n_estimators 参数设为树的数量。
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) 拟合一个分类器到数据集，然后拟合该分类器的副本到同一数据集。它关注分类错误样本的权重，并调整后续分类器的拟合以纠正错误。
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) 会先在数据集上拟合一个分类器，然后在同一数据集上拟合该分类器的多个副本。它会重点关注被错误分类项的权重，并调整拟合结果，让下一个分类器进行纠正。
 
 ---
 
 ## 🚀挑战
 
-每种技术都有大量参数可调。研究它们各自的默认参数，思考调整这些参数对模型质量意味着什么。
+这些技术都有大量可调整的参数。研究每种技术的默认参数，并思考调整这些参数会对模型质量产生什么影响。
 
-## [课后测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课后测验](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
 ## 复习与自学
 
-这些课程中有大量术语，花点时间复习 [这份术语表](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) 吧！
+这些课程中有很多术语，花一点时间复习一下 [这份列表](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) 中的实用术语!
 
-## 作业
+## 作业 
 
-[参数练习](assignment.md)
+[参数探索](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。虽然我们努力确保准确性，但请注意自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于关键信息，建议使用专业人工翻译。我们不对因使用本翻译而产生的任何误解或误释承担责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

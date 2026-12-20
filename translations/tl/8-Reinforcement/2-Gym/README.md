@@ -1,95 +1,100 @@
-# CartPole Skating
+# Pag-skate ng CartPole
 
-Ang problemang tinutugunan natin sa nakaraang aralin ay maaaring parang larong laro lamang, hindi talaga naaangkop sa mga totoong sitwasyon sa buhay. Ngunit hindi ito ang kaso, dahil maraming totoong problema sa mundo ang may katulad na sitwasyon - kabilang ang paglalaro ng Chess o Go. Magkakatulad sila, dahil mayroon din tayong board na may mga itinakdang patakaran at isang **diskretong estado**.
+Maaaring magmukhang larong-laruan at hindi talaga naaangkop sa mga totoong sitwasyon ang problemang nilulutas natin sa nakaraang aralin. Hindi ito totoo, dahil marami ring problema sa totoong mundo ang may ganitong sitwasyon—kabilang ang paglalaro ng Chess o Go. Magkakatulad ang mga ito dahil mayroon din tayong board na may mga itinakdang tuntunin at **diskretong estado**.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Panimula
 
-Sa araling ito ay gagamitin natin ang parehong mga prinsipyo ng Q-Learning sa isang problemang may **tuloy-tuloy na estado**, ibig sabihin, ang estado ay ibinibigay ng isa o higit pang mga totoong numero. Tututukan natin ang sumusunod na problema:
+Sa araling ito, ilalapat natin ang parehong mga prinsipyo ng Q-Learning sa isang problemang may **tuloy-tuloy na estado**, ibig sabihin, estadong inilalarawan ng isa o higit pang tunay na numero. Tatalakayin natin ang sumusunod na problema:
 
-> **Problema**: Kung nais ni Peter na makatakas mula sa lobo, kailangan niyang makagalaw nang mas mabilis. Makikita natin kung paano matututo si Peter na mag-skate, partikular, kung paano mapanatili ang balanse, gamit ang Q-Learning.
+> **Problema**: Kung nais makatakas ni Peter mula sa lobo, kailangan niyang makakilos nang mas mabilis. Aalamin natin kung paano matututong mag-skate si Peter, lalo na kung paano mapanatili ang balanse, gamit ang Q-Learning.
 
-![The great escape!](../../../../translated_images/tl/escape.18862db9930337e3.webp)
+![Ang Dakilang Pagtakas!](../../../../translated_images/tl/escape.18862db9930337e3.webp)
 
-> Nagiging malikhain si Peter at ang kanyang mga kaibigan para makatakas sa lobo! Larawan mula kay [Jen Looper](https://twitter.com/jenlooper)
+> Nag-isip ng malikhaing paraan si Peter at ang kanyang mga kaibigan para makatakas sa lobo! Larawan ni [Jen Looper](https://twitter.com/jenlooper)
 
-Gagamit tayo ng isang pinaikling bersyon ng pagbalanse na kilala bilang **CartPole** problema. Sa mundo ng cartpole, mayroon tayong pahalang na slider na maaaring ilipat pakaliwa o pakanan, at ang layunin ay balansehin ang isang patayong poste sa ibabaw ng slider.
+Gagamit tayo ng pinasimpleng bersyon ng pagpapanatili ng balanse na kilala bilang **CartPole** na problema. Sa mundo ng cartpole, mayroon tayong pahalang na slider na maaaring gumalaw pakaliwa o pakanan, at ang layunin ay panatilihing nakabalanse ang patayong poste sa ibabaw ng slider.
 
 <img alt="a cartpole" src="../../../../translated_images/tl/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
-## Mga Kinakailangan
+## Mga Kailangan
 
-Sa araling ito, gagamit tayo ng isang library na tinatawag na **OpenAI Gym** upang simulahin ang iba't ibang **kapaligiran**. Maaari mong patakbuhin ang code ng araling ito nang lokal (hal., mula sa Visual Studio Code), kung saan ang simulation ay magbubukas sa bagong bintana. Kapag tumakbo ang code online, maaaring kailangan mong gumawa ng ilang pagbabago sa code, gaya ng nakasaad [dito](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
+Sa araling ito, gagamitin natin ang **Gymnasium** (na pinananatili at pumalit sa lumang OpenAI Gym) para gayahin ang iba't ibang **environment**. Maaari mong patakbuhin nang lokal ang code ng araling ito (halimbawa, mula sa Visual Studio Code o Jupyter Notebook), kung saan bubuksan ng paggawa ng environment gamit ang `render_mode="human"` ang simulation sa bagong window. Kapag tumatakbo ito sa headless o cloud environment na walang display, huwag isama ang `render_mode` habang nagsasanay, o gamitin ang `render_mode="rgb_array"` para makuha ang mga frame bilang mga larawan.
 
-## OpenAI Gym
+## Gymnasium
 
-Sa nakaraang aralin, ang mga patakaran ng laro at ang estado ay ibinigay ng `Board` na klase na ating inilagay. Dito gagamit tayo ng isang espesyal na **simulation environment**, na magsisimula ng pisika sa likod ng balanse ng poste. Isa sa mga pinakasikat na simulation environment para sa pagsasanay ng mga reinforcement learning algorithm ay tinatawag na [Gym](https://gym.openai.com/), na pinangangasiwaan ng [OpenAI](https://openai.com/). Sa pamamagitan ng paggamit ng gym na ito, maaari tayong gumawa ng iba't ibang **kapaligiran** mula sa simulation ng cartpole hanggang sa mga larong Atari.
+Sa nakaraang aralin, ang mga tuntunin ng laro at ang estado ay tinukoy ng `Board` klaseng tayo mismo ang nagtakda. Dito, gagamit tayo ng espesyal na **environment ng simulation**, na gagaya sa pisika sa likod ng poste na binabalanse. Isa sa mga pinakasikat na library ng simulation para magsanay ng mga algorithm ng reinforcement learning ay ang [Gymnasium](https://gymnasium.farama.org/), na pinananatili ng [Farama Foundation](https://farama.org/). Gamit ang Gymnasium, makakagawa tayo ng iba't ibang **environment**, mula sa mga klasikong problema sa control gaya ng CartPole hanggang sa mga laro sa Atari.
 
-> **Tandaan**: Maaari mong makita ang iba pang mga kapaligiran mula sa OpenAI Gym [dito](https://gym.openai.com/envs/#classic_control).
+> **Paalala**: Maaari mong tuklasin ang iba pang klasikong environment ng control sa [dokumentasyon ng Gymnasium](https://gymnasium.farama.org/environments/classic_control/).
 
-Una, i-install natin ang gym at i-import ang mga kinakailangang library (code block 1):
+Una, i-install natin ang Gymnasium (kasama ang `classic-control` dagdag para sa pag-render ng CartPole) at i-import ang mga kinakailangang library (code block 1):
 
 ```python
 import sys
-!{sys.executable} -m pip install gym 
+!{sys.executable} -m pip install -q "gymnasium[classic-control]"
 
-import gym
+import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
 import random
 ```
 
-## Ehersisyo - i-initialize ang cartpole environment
+## Ehersisyo - pagsisimula ng cartpole environment
 
-Para magtrabaho sa problemang pagbalanse ng cartpole, kailangan nating i-initialize ang kaukulang environment. Ang bawat environment ay may kaugnayan sa isang:
+Para gumawa ng problema sa pagbabalanse ng cartpole, kailangan nating simulan ang katumbas nitong environment. May kaugnay na:
 
-- **Observation space** na nagtutukoy ng istruktura ng impormasyong natatanggap natin mula sa environment. Sa cartpole na problema, natatanggap natin ang posisyon ng poste, bilis, at ilan pang mga halaga.
+- **Espasyo ng obserbasyon** na tumutukoy sa estruktura ng impormasyong natatanggap natin mula sa environment. Para sa problema ng cartpole, natatanggap natin ang posisyon ng poste, bilis nito, at ilang iba pang halaga.
 
-- **Action space** na nagtutukoy ng mga posibleng aksyon. Sa ating kaso, ang action space ay discrete, at binubuo ng dalawang aksyon - **kaliwa** at **kanan**. (code block 2)
+- **Espasyo ng aksyon** na tumutukoy sa mga posibleng aksyon. Sa kaso natin, diskreto ang espasyo ng aksyon at binubuo ito ng dalawang aksyon— **pakaliwa** at **pakanan**. (code block 2)
 
-1. Para i-initialize, i-type ang sumusunod na code:
+1. Para simulan ang environment gamit ang lokal na display window, ipasa ang `render_mode="human"` sa `gym.make`:
 
     ```python
-    env = gym.make("CartPole-v1")
+    env = gym.make("CartPole-v1", render_mode="human")
     print(env.action_space)
     print(env.observation_space)
     print(env.action_space.sample())
     ```
 
-Para makita kung paano gumagana ang environment, patakbuhin natin ang isang maikling simulation na may 100 hakbang. Sa bawat hakbang, magbibigay tayo ng isa sa mga aksyon na gagawin - sa simulation na ito ay pipili lamang tayo nang random ng aksyon mula sa `action_space`.
+Para makita kung paano gumagana ang environment, magpatakbo tayo ng maikling simulation na may 100 hakbang. Sa bawat hakbang, nagbibigay tayo ng isa sa mga aksyong gagawin—sa simulation na ito, basta na lang tayo random na pumipili ng aksyon mula sa `action_space`. 
 
-1. Patakbuhin ang code sa ibaba at tingnan kung ano ang mangyayari.
+1. Patakbuhin ang code sa ibaba at tingnan ang kalalabasan. Dahil ginawa ang environment gamit ang `render_mode="human"`, awtomatikong niro-render ng Gymnasium ang bawat hakbang—hindi na kailangang tawagin ang `env.render()` nang mano-mano. I-reset ang environment tuwing matatapos ang isang episode (`terminated or truncated`).
 
-    ✅ Tandaan na mas mainam patakbuhin ang code na ito sa lokal na pag-install ng Python! (code block 3)
+    ✅ Tandaan na mas mainam patakbuhin ang code na ito sa lokal na instalasyon ng Python! (code block 3)
 
     ```python
-    env.reset()
-    
-    for i in range(100):
-       env.render()
-       env.step(env.action_space.sample())
+    obs, info = env.reset()
+
+    for _ in range(100):
+        action = env.action_space.sample()
+        obs, rew, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            obs, info = env.reset()
+
     env.close()
     ```
 
-    Makikita mo ng halos ganito ang imahe:
+    Dapat ay may makita kang katulad ng larawang ito:
 
     ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Sa panahon ng simulation, kailangan natin kumuha ng mga obserbasyon upang makapagdesisyon kung paano kumilos. Sa katunayan, ang step function ay nagbabalik ng kasalukuyang mga obserbasyon, isang reward function, at ang done flag na nagsasaad kung may saysay pa ba na ipagpatuloy ang simulation o hindi: (code block 4)
+1. Sa panahon ng simulation, kailangan nating kumuha ng mga obserbasyon para makapagpasya kung paano kikilos. Sa Gymnasium, `reset()` ibinabalik `(observation, info)`at `step()` ibinabalik ang limang halaga: mga kasalukuyang obserbasyon, reward, isang `terminated` bandila (nahulog ang poste o lumabas ang cart sa mga hangganan), isang `truncated` bandila (umabot ang episode sa pinakamataas na limitasyon ng hakbang), at isang `info` diksyunaryo. Natatapos ang episode kapag alinman sa `terminated` o `truncated` ay `True`: (code block 4)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       print(f"{obs} -> {rew}")
+    env = gym.make("CartPole-v1", render_mode="human")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        print(f"{obs} -> {rew}")
+
     env.close()
     ```
 
-    Makikita mo ito sa output ng notebook na ganito:
+    May makikita kang ganito sa output ng notebook:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -102,7 +107,7 @@ Para makita kung paano gumagana ang environment, patakbuhin natin ang isang maik
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-    Ang observation vector na ibinabalik sa bawat hakbang ng simulation ay naglalaman ng mga sumusunod na halaga:
+    Naglalaman ang vector ng obserbasyon na ibinabalik sa bawat hakbang ng simulation ng mga sumusunod na halaga:
     - Posisyon ng cart
     - Bilis ng cart
     - Anggulo ng poste
@@ -115,231 +120,254 @@ Para makita kung paano gumagana ang environment, patakbuhin natin ang isang maik
     print(env.observation_space.high)
     ```
 
-    Mapapansin mo rin na ang reward na halaga sa bawat hakbang ng simulation ay palaging 1. Ito ay dahil ang ating layunin ay mabuhay nang pinakamatagal, ibig sabihin, panatilihin ang poste sa makatwirang patayong posisyon sa pinakamahabang panahon.
+    Mapapansin mo rin na laging 1 ang reward sa bawat hakbang ng simulation. Ito ay dahil layunin nating manatiling buhay hangga't maaari, ibig sabihin, panatilihing halos patayo ang poste sa pinakamahabang panahong posible.
 
-    ✅ Sa katunayan, ang CartPole simulation ay itinuturing na nalutas kung makakakuha tayo ng average reward na 195 sa loob ng 100 magkasunod na pagsubok.
+    ✅ In Gymnasium's `CartPole-v1`, episodes run up to 500 steps (`truncated=True` at step 500), and the registered reward threshold is **475** (`gym.spec("CartPole-v1").reward_threshold`), typically evaluated as the average reward over 100 consecutive episodes.
 
-## Pagdiskreto ng Estado
+## Pagdidiskreto ng estado
 
-Sa Q-Learning, kailangan nating bumuo ng Q-Table na nagtutukoy kung ano ang gagawin sa bawat estado. Upang magawa ito, kailangan nating gawing **diskreto** ang estado, mas partikular, dapat itong magkaroon ng hangganang bilang ng mga diskretong halaga. Kaya, kailangan nating **i-diskreto** ang ating mga obserbasyon, inilalapat ito sa isang hangganang hanay ng mga estado.
+Sa Q-Learning, kailangan nating gumawa ng Q-Table na tumutukoy kung ano ang gagawin sa bawat estado. Para magawa ito, kailangang maging **diskreto**, ang estado; mas tiyak, dapat itong maglaman ng may hangganang bilang ng mga diskretong halaga. Kaya kailangan nating kahit paano ay **diskretuhin** ang ating mga obserbasyon, at imapa ang mga ito sa may hangganang hanay ng mga estado.
 
 May ilang paraan para gawin ito:
 
-- **Hatiin sa mga bins**. Kung alam natin ang pagitan ng isang partikular na halaga, maaari nating hatiin ang pagitan na ito sa ilang bilang ng mga **bins**, at pagkatapos ay palitan ang halaga ng bilang ng bin kung saan ito kabilang. Maaari itong gawin gamit ang numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) na paraan. Sa ganitong kaso, eksaktong malalaman natin ang laki ng estado, dahil ito ay nakasalalay sa bilang ng mga bin na pinili natin para sa digitalization.
+- **Hatiin sa mga bin**. Kung alam natin ang pagitan ng isang halaga, maaari nating hatiin ang pagitan na ito sa ilang **bin**, at palitan ang halaga ng numero ng bin na kinabibilangan nito. Magagawa ito gamit ang paraang numpy na [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) . Sa ganitong paraan, malalaman natin nang eksakto ang laki ng estado dahil nakadepende ito sa bilang ng mga bin na pipiliin natin para sa pagdidiskreto.
   
-✅ Maaari tayong gumamit ng linear interpolation upang ilagay ang mga halaga sa isang hangganang pagitan (halimbawa, mula -20 hanggang 20), at pagkatapos ay gawing integer ang mga numero sa pamamagitan ng pag-round. Nagbibigay ito ng kaunting mas kaunting kontrol sa laki ng estado, lalo na kung hindi natin alam ang eksaktong saklaw ng mga input na halaga. Halimbawa, sa ating kaso, 2 sa 4 na halaga ay walang mga itinatakdang itaas/ibabang hangganan ng mga halaga, na maaaring magresulta sa walang katapusang bilang ng mga estado.
+✅ Maaari tayong gumamit ng linear interpolation para dalhin ang mga halaga sa isang may hangganang pagitan (halimbawa, mula -20 hanggang 20), at pagkatapos ay gawing integer ang mga numero sa pamamagitan ng pag-round. Mas kaunti ang kontrol natin sa laki ng estado sa ganitong paraan, lalo na kung hindi natin alam ang eksaktong saklaw ng mga input value. Halimbawa, sa kaso natin, walang itaas na/o ibabang hangganan ang mga halaga ng 2 sa 4 na value, kaya maaaring magkaroon ng walang-hanggang bilang ng mga estado.
 
-Sa ating halimbawa, pipiliin natin ang pangalawang paraan. Tulad ng mapapansin mo mamaya, sa kabila ng hindi itinatakdang mga itaas/ibabang hangganan, bihira lamang kuhanin ng mga halagang iyon ang mga halaga sa labas ng tiyak na mga hangganang interval, kaya ang mga estado na may matinding mga halaga ay magiging bihira.
+Sa halimbawa natin, gagamitin natin ang ikalawang paraan. Gaya ng mapapansin mo mamaya, bagama't walang tinukoy na itaas na/o ibabang hangganan, bihirang lumabas sa ilang may hangganang pagitan ang mga halagang ito, kaya napakabihira ng mga estado na may sukdulang halaga.
 
-1. Narito ang function na tatanggap ng obserbasyon mula sa ating modelo at gagawa ng tuple ng 4 na integer na halaga: (code block 6)
+1. Narito ang function na kukuha ng obserbasyon mula sa ating modelo at gagawa ng tuple na may 4 na integer value: (code block 6)
 
     ```python
     def discretize(x):
-        return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
+        return tuple((x / np.array([0.25, 0.25, 0.01, 0.1])).astype(int).tolist())
     ```
 
-1. Tuklasin natin ang isa pang paraan ng pagdiskreto gamit ang mga bins: (code block 7)
+1. Tuklasin din natin ang isa pang paraan ng pagdidiskreto gamit ang mga bin: (code block 7)
 
     ```python
-    def create_bins(i,num):
-        return np.arange(num+1)*(i[1]-i[0])/num+i[0]
-    
-    print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
-    
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # mga pagitan ng mga halaga para sa bawat parametro
-    nbins = [20,20,10,10] # bilang ng mga lalagyan para sa bawat parametro
-    bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
-    
+    def create_bins(i, num):
+        return np.arange(num + 1) * (i[1] - i[0]) / num + i[0]
+
+    print("Sample bins for interval (-5,5) with 10 bins\n", create_bins((-5, 5), 10))
+
+    ints = [(-5, 5), (-2, 2), (-0.5, 0.5), (-2, 2)]  # intervals of values for each parameter
+    nbins = [20, 20, 10, 10]  # number of bins for each parameter
+    bins = [create_bins(ints[i], nbins[i]) for i in range(4)]
+
     def discretize_bins(x):
-        return tuple(np.digitize(x[i],bins[i]) for i in range(4))
+        return tuple(int(np.digitize(x[i], bins[i])) for i in range(4))
     ```
 
-1. Patakbuhin natin ngayon ang isang maikling simulation at obserbahan ang mga diskretong halaga ng environment. Subukan mo ang pareho `discretize` at `discretize_bins` at tingnan kung may pagkakaiba.
+1. Magpatakbo tayo ngayon ng maikling simulation at obserbahan ang mga diskretong halaga ng environment. Subukan ang parehong `discretize` at `discretize_bins` at tingnan kung may pagkakaiba.
 
-    ✅ Ang discretize_bins ay nagbabalik ng bilang ng bin, na 0-based. Kaya para sa mga halaga ng input variable na malapit sa 0, ibinabalik nito ang numero mula sa gitna ng interval (10). Sa discretize, hindi natin pinansin ang saklaw ng output values, kaya maaari itong maging negatibo, kaya ang mga estado ay hindi na-shift, at ang 0 ay tumutugma sa 0. (code block 8)
+    ✅ discretize_bins ibinabalik ang numero ng bin, na nagsisimula sa 0. Kaya para sa mga input value na malapit sa 0, ibinabalik nito ang numerong nasa gitna ng pagitan (10). Sa discretize, hindi natin nilimitahan ang saklaw ng mga output value at pinayagan natin silang maging negatibo, kaya hindi inilipat ang mga halaga ng estado, at tumutugma ang 0 sa 0. (code block 8)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       #ipakita.env()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       #print(paghati_hati_bins(obs))
-       print(discretize(obs))
+    env = gym.make("CartPole-v1")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        # print(discretize_bins(obs))
+        print(discretize(obs))
+
     env.close()
     ```
 
-    ✅ I-uncomment ang linya na nagsisimula sa env.render kung gusto mong makita kung paano gumagana ang environment. Kung hindi, maaari mo itong patakbuhin sa background, na mas mabilis. Gagamitin natin ang "invisible" na pagpapatakbo na ito sa ating proseso ng Q-Learning.
+    ✅ Dahil hindi natin isinama ang `render_mode`, tumatakbo ang simulation na ito sa background nang walang graphical interface at hindi nagbubukas ng window, kaya mas mabilis ito. Ipasa ang `render_mode="human"` sa `gym.make` kung gusto mong panoorin itong tumakbo. Gagamitin natin ang headless mode na ito sa loop ng pagsasanay ng Q-Learning.
 
-## Ang istruktura ng Q-Table
+## Istruktura ng Q-Table
 
-Sa nakaraang aralin, ang estado ay isang simpleng pares ng numero mula 0 hanggang 8, kaya naging madali na i-representa ang Q-Table bilang isang numpy tensor na may hugis na 8x8x2. Kung gagamit tayo ng bins discretization, ang laki ng ating state vector ay kilala rin, kaya maaari nating gamitin ang parehong pamamaraang ito at i-representa ang estado bilang isang array ng hugis 20x20x10x10x2 (dito, ang 2 ay dimensyon ng action space, at ang mga pangunahing dimensyon ay tumutukoy sa bilang ng mga bin na pinili nating gamitin para sa bawat parameter sa observation space).
+Sa nakaraang aralin, simpleng pares ng mga numero mula 0 hanggang 8 ang estado, kaya madaling katawanin ang Q-Table bilang numpy tensor na may hugis na 8x8x2. Kung gagamit tayo ng pagdidiskreto gamit ang mga bin, alam din ang laki ng vector ng estado natin, kaya magagamit natin ang parehong paraan at kakatawanin ang estado bilang array na may hugis na 20x20x10x10x2 (dito, ang 2 ang dimensyon ng espasyo ng aksyon, at tumutugma ang mga unang dimensyon sa bilang ng mga bin na pinili nating gamitin para sa bawat parameter sa espasyo ng obserbasyon).
 
-Gayunpaman, minsan hindi alam ang tumpak na dimensyon ng observation space. Sa kaso ng `discretize` na function, maaaring hindi tayo sigurado na ang ating estado ay mananatili sa loob ng ilang limitasyon, dahil ang ilan sa mga orihinal na halaga ay walang hangganan. Kaya, gagamit tayo ng ibang pamamaraan at i-representa ang Q-Table bilang isang diksyunaryo.
+Gayunman, kung minsan ay hindi alam ang mga eksaktong dimensyon ng espasyo ng obserbasyon. Sa kaso ng `discretize` function, maaaring hindi natin matiyak kung mananatili sa loob ng ilang limitasyon ang ating estado, dahil walang hangganan ang ilan sa mga orihinal na halaga. Kaya gagamit tayo ng bahagyang naiibang paraan at kakatawanin ang Q-Table bilang diksyunaryo. 
 
-1. Gamitin ang pares na *(state, action)* bilang susi ng diksyunaryo, at ang halaga ay magiging kaugnay na Q-Table entry. (code block 9)
+1. Gamitin ang pares na *(estado,aksyon)* bilang susi ng diksyunaryo, at ang halaga naman ang magiging katumbas ng entry sa Q-Table. (code block 9)
 
     ```python
     Q = {}
-    actions = (0,1)
-    
+    actions = (0, 1)
+
     def qvalues(state):
-        return [Q.get((state,a),0) for a in actions]
+        return [Q.get((state, a), 0) for a in actions]
     ```
 
-    Dito rin tayo nagtatakda ng function na `qvalues()`, na nagbabalik ng listahan ng mga halaga ng Q-Table para sa isang ibinigay na estado na tumutugma sa lahat ng posibleng mga aksyon. Kapag wala ang entry sa Q-Table, magbabalik tayo ng 0 bilang default.
+    Dito rin tayo magtatakda ng function na `qvalues()`, na nagbabalik ng listahan ng mga halaga sa Q-Table para sa isang partikular na estado, na tumutugma sa lahat ng posibleng aksyon. Kung wala ang entry sa Q-Table, 0 ang ibabalik natin bilang default.
 
 ## Simulan natin ang Q-Learning
 
-Handa na tayong turuan si Peter na magbalanse!
+Handa na tayong turuang magbalanse si Peter!!
 
-1. Una, itakda natin ang ilang hyperparameters: (code block 10)
+1. Una, magtakda muna tayo ng ilang hyperparameter: (code block 10)
 
     ```python
-    # mga hyperparameter
+    # hyperparameters
     alpha = 0.3
     gamma = 0.9
     epsilon = 0.90
     ```
 
-    Dito, ang `alpha` ay ang **learning rate** na nagtutukoy kung hanggang saan natin dapat baguhin ang kasalukuyang mga halaga ng Q-Table sa bawat hakbang. Sa nakaraang aralin nagsimula tayo sa 1, at pagkatapos ay unti-unting binawasan ang `alpha` habang ang pagsasanay ay nagpapatuloy. Sa halimbawa na ito, panatilihin natin itong constant para sa pagiging simple, at maaari kang mag-eksperimento sa pag-adjust ng mga halaga ng `alpha` mamaya.
+    Dito, `alpha` ang **learning rate** na tumutukoy kung gaano kalaki ang iaangkop natin sa kasalukuyang mga halaga ng Q-Table sa bawat hakbang. Sa nakaraang aralin, nagsimula tayo sa 1, at pagkatapos ay binawasan ang `alpha` hanggang sa mas mabababang halaga habang nagsasanay. Sa halimbawang ito, pananatilihin natin itong pare-pareho para mas simple, at maaari mong subukang baguhin ang mga halaga ng `alpha` sa susunod.
 
-    Ang `gamma` ay ang **discount factor** na nagpapakita kung hanggang kailan natin priyoridadin ang hinaharap na reward kaysa sa kasalukuyang reward.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    Ang `epsilon` ay ang **exploration/exploitation factor** na tumutukoy kung mas gusto natin ang exploration kaysa exploitation o kabaligtaran. Sa ating algorithm, sa `epsilon` porsyento ng mga kaso ay pipili tayo ng susunod na aksyon ayon sa mga halaga ng Q-Table, at sa natitirang mga kaso ay magsasagawa tayo ng random na aksyon. Pinapayagan tayo nitong tuklasin ang mga bahagi ng search space na hindi pa natin nasusubukan.
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ Sa konteksto ng pagbalanse - ang pagpili ng random na aksyon (exploration) ay magsisilbing isang random na palo sa maling direksyon, at kailangang matuto ang poste kung paano ibalik ang balanse mula sa mga "pagkakamaling" iyon.
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Pagbutihin ang algorithm
+### Pagpapahusay sa algorithm
 
-Maaari rin nating gawin ang dalawang pagpapabuti sa ating algorithm mula sa nakaraang aralin:
+Maaari rin tayong gumawa ng dalawang pagpapahusay sa algorithm natin mula sa nakaraang aralin:
 
-- **Kalkulahin ang average cumulative reward**, sa isang bilang ng mga simulation. Ipi-print natin ang progreso bawat 5000 na iterasyon, at aaralin ang average ng ating cumulative reward sa loob ng panahong iyon. Nangangahulugan ito na kung makakakuha tayo ng higit sa 195 na puntos - maaari nating ituring na nalutas ang problema, na may mas mataas na kalidad kaysa sa kinakailangan.
+- **Kalkulahin ang karaniwang pinagsama-samang reward**, sa ilang simulation. Ipi-print natin ang progreso kada 5000 episode at kukunin ang karaniwang pinagsama-samang reward sa bawat saklaw na 5000 episode. Sa `CartPole-v1`ng Gymnasium, maaaring umabot sa 500 hakbang ang mga episode, at **475**.
   
-- **Kalkulahin ang maximum average cumulative result**, `Qmax`, at itatago natin ang Q-Table na tumutugma sa resulta na iyon. Kapag pinatakbo mo ang training mapapansin mo na minsan ang average cumulative result ay nagsisimulang bumaba, kaya nais nating panatilihin ang mga halaga ng Q-Table na tumutukoy sa pinakamahusay na modelong naobserbahan sa panahon ng pagsasanay.
+- **Kalkulahin ang pinakamataas na karaniwang pinagsama-samang resulta**, `Qmax`, at magtatabi tayo ng kopya ng Q-Table na tumutugma sa resultang iyon (`Qbest`). Kapag pinatakbo mo ang pagsasanay, mapapansin mong minsan ay nagsisimulang bumaba ang karaniwang pinagsama-samang resulta, kaya gusto nating panatilihin ang mga halaga ng Q-Table na tumutugma sa pinakamahusay na modelong nakita habang nagsasanay.
 
-1. Kolektahin lahat ng cumulative rewards sa bawat simulation sa `rewards` vector para sa susunod na pag-plot. (code block  11)
+1. Kolektahin ang lahat ng pinagsama-samang reward sa bawat simulation sa `rewards` vector para magamit sa pag-plot sa susunod. (code block 11)
 
     ```python
-    def probs(v,eps=1e-4):
-        v = v-v.min()+eps
-        v = v/v.sum()
+    def probs(v, eps=1e-4):
+        v = v - v.min() + eps
+        v = v / v.sum()
         return v
-    
+
+    env = gym.make("CartPole-v1")
     Qmax = 0
+    Qbest = {}
     cum_rewards = []
     rewards = []
+
     for epoch in range(100000):
-        obs = env.reset()
-        done = False
-        cum_reward=0
-        # == gawin ang simulasyon ==
-        while not done:
+        obs, info = env.reset()
+        terminated = False
+        truncated = False
+        cum_reward = 0
+
+        # == do the simulation ==
+        while not (terminated or truncated):
             s = discretize(obs)
-            if random.random()<epsilon:
-                # pagsasamantala - piliin ang aksyon ayon sa mga posibilidad ng Q-Table
+            if random.random() < epsilon:
+                # exploitation - choose an action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
-                a = random.choices(actions,weights=v)[0]
+                a = random.choices(actions, weights=v)[0]
             else:
-                # paggalugad - pumili ng aksyon nang random
-                a = np.random.randint(env.action_space.n)
-    
-            obs, rew, done, info = env.step(a)
-            cum_reward+=rew
+                # exploration - choose a random action
+                a = random.choice(actions)
+
+            obs, rew, terminated, truncated, info = env.step(a)
+            cum_reward += rew
             ns = discretize(obs)
-            Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
+            future_q = 0 if terminated else max(qvalues(ns))
+            Q[(s, a)] = (1 - alpha) * Q.get((s, a), 0) + alpha * (rew + gamma * future_q)
+
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
-        # == Panandaliang iprint ang mga resulta at kalkulahin ang average na gantimpala ==
-        if epoch%5000==0:
-            print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
-            if np.average(cum_rewards) > Qmax:
-                Qmax = np.average(cum_rewards)
-                Qbest = Q
-            cum_rewards=[]
+
+        # == Periodically print results and calculate average reward ==
+        if (epoch + 1) % 5000 == 0:
+            avg_reward = np.mean(cum_rewards)
+            print(f"{epoch + 1}: {avg_reward:.2f}, alpha={alpha}, epsilon={epsilon}")
+            if avg_reward > Qmax:
+                Qmax = avg_reward
+                Qbest = Q.copy()
+            cum_rewards = []
+
+    env.close()
     ```
 
-Ano ang maaaring mapansin mula sa mga resulta:
+Narito ang maaari mong mapansin sa mga resultang iyon:
 
-- **Malapit sa ating layunin**. Malapit na tayong maabot ang layuning makakuha ng 195 cumulative rewards sa loob ng higit sa 100 magkasunod na pagtakbo ng simulation, o maaaring nakamit na natin ito! Kahit pa makakuha tayo ng mas maliit na mga numero, hindi pa natin tiyak, dahil ang average ay kinuwenta sa 5000 na pagtakbo, at 100 lamang ang kinakailangan sa pormal na pamantayan.
+- **Paghahambing ng mga karaniwang resulta ng pagsasanay sa hangganan**. Habang nagsasanay, patuloy tayong nagsasagawa ng random na paggalugad (`1 - epsilon` ng mga pagkakataon) at kinukuha ang karaniwan sa 5000 episode, kaya maaaring mas mababa ang mga karaniwang resulta ng pagsasanay kaysa sa pagtatasa sa natutuhang policy nang sakim. Para tingnan kung naaabot ng policy ang `CartPole-v1`na hangganan ng reward na **475** (mula sa pinakamataas na 500 hakbang), tasahin ang `Qbest` sa 100 magkakahiwalay na episode nang walang paggalugad.
   
-- **Nagsisimulang bumaba ang reward**. Minsan nagsisimulang bumaba ang reward, na nangangahulugang maaari nating "sirain" ang mga natutunan nang mga halaga sa Q-Table gamit ang iba na nagpapalala ng sitwasyon.
+- **Nagsisimulang bumaba ang reward**. Minsan ay nagsisimulang bumaba ang reward, na nangangahulugang maaari nating “sirain” ang mga natutuhan nang halaga sa Q-Table at palitan ang mga ito ng mga halagang nagpapalala sa sitwasyon.
 
-Mas malinaw na mapapansin ito kung ipi-plot natin ang progreso ng training.
+Mas malinaw na makikita ang obserbasyong ito kapag iginuhit natin ang progreso ng pagsasanay.
 
-## Pag-plot ng Progreso ng Pagsasanay
+## Pag-plot sa Progreso ng Pagsasanay
 
-Sa panahon ng pagsasanay, nakolekta natin ang halaga ng cumulative reward sa bawat iterasyon sa loob ng `rewards` vector. Ganito ang hitsura kapag ipini-plot ito laban sa bilang ng iterasyon:
+Habang nagsasanay, kinolekta natin sa `rewards` vector ang pinagsama-samang halaga ng reward sa bawat pag-ulit. Ganito ang hitsura nito kapag iginuhit natin ito laban sa bilang ng pag-ulit:
 
 ```python
 plt.plot(rewards)
+plt.xlabel("Episode")
+plt.ylabel("Cumulative Reward")
+plt.title("Training Progress (Raw)")
+plt.show()
 ```
 
-![raw  progress](../../../../translated_images/tl/train_progress_raw.2adfdf2daea09c59.webp)
+![hilaw na progreso](../../../../translated_images/tl/train_progress_raw.2adfdf2daea09c59.webp)
 
-Mula sa grap na ito, hindi posible na malaman ang anumang bagay, dahil dulot ng kalikasan ng stochastic training process, ang haba ng mga session ng training ay napakahaba ang pagkakaiba. Para magkaroon ng mas malinaw na pagkakaintindi sa grap, maaari nating kalkulahin ang **running average** sa serye ng mga eksperimento, sabihin natin 100. Maaari itong gawin nang madaling gamit ang `np.convolve`: (code block 12)
+Mula sa graph na ito, wala tayong mahihinuha, dahil sa katangian ng stochastic na proseso ng pagsasanay, malaki ang pagkakaiba-iba ng haba ng mga sesyon ng pagsasanay. Upang mas maunawaan ang graph na ito, makakalkula natin ang **running average** sa sunod-sunod na mga eksperimento, halimbawa, 100. Madali itong magagawa gamit ang `np.convolve`: (code block 12)
 
 ```python
-def running_average(x,window):
-    return np.convolve(x,np.ones(window)/window,mode='valid')
+def running_average(x, window):
+    return np.convolve(x, np.ones(window) / window, mode="valid")
 
-plt.plot(running_average(rewards,100))
+plt.plot(running_average(rewards, 100))
+plt.xlabel("Episode")
+plt.ylabel("Average Reward (100-episode window)")
+plt.title("Training Progress (Running Average)")
+plt.show()
 ```
 
-![training progress](../../../../translated_images/tl/train_progress_runav.c71694a8fa9ab359.webp)
+![pag-usad ng pagsasanay](../../../../translated_images/tl/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Pagbabago ng hyperparameters
+## Pagbabago ng mga hyperparameter
 
-Para gawing mas matatag ang pagkatuto, makatuwiran na i-adjust ang ilan sa ating mga hyperparameters habang nagpapatuloy ang pagsasanay. Partikular:
+Upang maging mas matatag ang pagkatuto, makabubuting isaayos ang ilan sa ating mga hyperparameter habang nagsasanay. Partikular na:
 
-- **Para sa learning rate**, `alpha`, maaari tayong magsimula sa mga halagang malapit sa 1, at pagkatapos ay unti-unting babaan ang parametro. Sa paglipas ng panahon, magkakaroon tayo ng magagandang probabilidad sa Q-Table, kaya dapat natin itong i-adjust nang bahagya, at huwag ganap na palitan ng mga bagong halaga.
+- **Para sa learning rate**, `alpha`, maaari tayong magsimula sa mga halagang malapit sa 1, at pagkatapos ay patuloy na bawasan ang parameter. Sa paglipas ng panahon, makakakuha tayo ng magagandang halaga ng probability sa Q-Table, kaya dapat natin itong isaayos nang bahagya sa halip na lubusang palitan ng mga bagong halaga.
 
-- **Dagdagan ang epsilon**. Maaaring gusto nating unti-unting dagdagan ang `epsilon`, upang mas konti ang exploration at mas marami ang exploitation. Mukhang makatuwiran na magsimula sa mababang halaga ng `epsilon`, at unti-unting itaas ito hanggang halos 1.
+- **Dagdagan ang epsilon**. Maaaring gusto nating dahan-dahang dagdagan ang `epsilon` upang hindi gaanong mag-explore at mas mag-exploit. Malamang na makabubuting magsimula sa mas mababang halaga ng `epsilon`, at itaas ito hanggang halos 1.
 
-> **Gawain 1**: Maglaro sa mga halaga ng hyperparameter at tingnan kung makakamit mo ang mas mataas na cumulative reward. Nakukuha mo ba ang higit sa 195?
+> **Gawain 1**: Subukan ang iba't ibang halaga ng mga hyperparameter at tingnan kung makakamit mo ang mas mataas na pinagsama-samang reward. Gaano ka kalapit sa `CartPole-v1` hangganan ng reward na 475 (maximum na 500)?
 
+> **Gawain 2**: Suriin ang sinanay mong policy (`Qbest`) sa 100 magkakahiwalay na episode (nang naka-off ang exploration) at tingnan kung umaabot sa `CartPole-v1` hangganan na 475!
 
-> **Gawain 2**: Upang pormal na malutas ang problema, kailangan mong makakuha ng average na gantimpala na 195 sa loob ng 100 sunod-sunod na pagsubok. Sukatin iyon habang nagsasanay at tiyaking pormal mo nang nalutas ang problema!
+## Pagtingin sa resulta
 
-## Makita ang resulta sa aksyon
-
-Magiging kawili-wili na talagang makita kung paano kumikilos ang sinanay na modelo. Patakbuhin natin ang simulasyon at sundin ang parehong estratehiya ng pagpili ng aksyon gaya ng sa panahon ng pagsasanay, sampling ayon sa probability distribution sa Q-Table: (code block 13)
+Makabubuting makita kung paano talaga kumikilos ang sinanay na modelo. Patakbuhin natin ang simulation at sundin ang parehong estratehiya sa pagpili ng aksyon gaya noong nagsasanay, sa pamamagitan ng pagkuha ng mga sample ayon sa probability distribution sa Q-Table: (code block 13)
 
 ```python
-obs = env.reset()
-done = False
-while not done:
-   s = discretize(obs)
-   env.render()
-   v = probs(np.array(qvalues(s)))
-   a = random.choices(actions,weights=v)[0]
-   obs,_,done,_ = env.step(a)
+env = gym.make("CartPole-v1", render_mode="human")
+obs, info = env.reset()
+terminated = False
+truncated = False
+
+while not (terminated or truncated):
+    s = discretize(obs)
+    v = probs(np.array(qvalues(s)))
+    a = random.choices(actions, weights=v)[0]
+    obs, _, terminated, truncated, info = env.step(a)
+
 env.close()
 ```
 
-Dapat kang makakita ng isang bagay na tulad nito:
+Dapat ay may makita kang ganito:
 
-![a balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![cartpole na nagbabalanse](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
-## 🚀Hamunin
+## 🚀Hamon
 
-> **Gawain 3**: Dito, ginagamit natin ang huling kopya ng Q-Table, na maaaring hindi ang pinakamainam. Tandaan na itinatago natin ang pinakamagandang gumaganang Q-Table sa variable na `Qbest`! Subukan ang parehong halimbawa gamit ang pinakamagandang gumaganang Q-Table sa pamamagitan ng pagkopya ng `Qbest` papunta sa `Q` at tingnan kung mapapansin mo ang pagkakaiba.
+> **Gawain 3**: Dito, ginamit natin ang huling kopya ng Q-Table, na maaaring hindi ang pinakamahusay. Tandaan na inimbak natin ang Q-Table na may pinakamagandang performance sa `Qbest` variable! Subukan ang parehong halimbawa gamit ang Q-Table na may pinakamagandang performance sa pamamagitan ng pagkopya sa `Qbest` at paglilipat nito sa `Q` at tingnan kung may mapapansin kang pagkakaiba.
 
-> **Gawain 4**: Dito, hindi tayo pumipili ng pinakamainam na aksyon sa bawat hakbang, kundi sampling ayon sa katumbas na probability distribution. Mas makatuwiran ba na palaging piliin ang pinakamainam na aksyon, na may pinakamataas na halaga sa Q-Table? Maaaring gawin ito gamit ang `np.argmax` na function para malaman ang numero ng aksyon na may pinakamataas na halaga sa Q-Table. Ipatupad ang estratehiyang ito at tingnan kung napapabuti nito ang pagbalanse.
+> **Gawain 4**: Dito, hindi natin pinili ang pinakamahusay na aksyon sa bawat hakbang; sa halip, kumuha tayo ng sample ayon sa katumbas na probability distribution. Mas makabubuti kaya kung palaging pipiliin ang pinakamahusay na aksyon, na may pinakamataas na halaga sa Q-Table? Magagawa ito sa pamamagitan ng paggamit ng `np.argmax` function upang malaman ang numero ng aksyong tumutugma sa pinakamataas na halaga sa Q-Table. Ipatupad ang estratehiyang ito at tingnan kung mas mapapahusay nito ang pagbabalanse.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
-## Takdang Aralin
+## Takdang-aralin
 [Sanayin ang Mountain Car](assignment.md)
 
 ## Konklusyon
 
-Natutunan na natin ngayon kung paano sanayin ang mga ahente upang makamit ang magagandang resulta sa pamamagitan lamang ng pagbibigay sa kanila ng reward function na naglalarawan ng ninanais na estado ng laro, at sa pagbibigay ng pagkakataon sa kanila na matalinhagang tuklasin ang search space. Matagumpay nating naipinatupad ang Q-Learning algorithm sa mga kaso ng discrete at continuous na mga kapaligiran, pero may discrete na mga aksyon.
+Natutuhan na natin kung paano sanayin ang mga agent upang makamit ang magagandang resulta sa pamamagitan lamang ng pagbibigay sa mga ito ng reward function na tumutukoy sa ninanais na estado ng laro, at ng pagkakataong matalinong galugarin ang search space. Matagumpay nating nailapat ang Q-Learning algorithm sa mga discrete at continuous na environment, ngunit sa mga discrete na aksyon.
 
-Mahalaga ring pag-aralan ang mga sitwasyon kung saan ang action state ay continuous din, at kung ang observation space ay mas kumplikado, gaya ng imahe mula sa screen ng laro sa Atari. Sa mga problemang iyon, madalas nating kailanganing gumamit ng mas makapangyarihang mga teknik sa machine learning, gaya ng neural networks, upang makamit ang magagandang resulta. Ang mga mas advanced na paksa na iyon ay bahagi ng ating paparating na mas advanced na kurso sa AI.
+Mahalaga ring pag-aralan ang mga sitwasyong continuous din ang estado ng aksyon, at mas masalimuot ang observation space, gaya ng larawang mula sa screen ng larong Atari. Sa mga problemang iyon, madalas nating kailangang gumamit ng mas makapangyarihang mga teknik sa machine learning, gaya ng mga neural network, upang makamit ang magagandang resulta. Tatalakayin ang mga mas advanced na paksang ito sa susunod nating mas advanced na kurso sa AI.
 
 ---
 

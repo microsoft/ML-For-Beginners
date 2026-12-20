@@ -1,46 +1,49 @@
-# Trénovanie Mountain Car
+# Natrénujte Mountain Car
 
-[OpenAI Gym](http://gym.openai.com) je navrhnutý tak, že všetky prostredia poskytujú rovnaké API - teda rovnaké metódy `reset`, `step` a `render`, a rovnaké abstrakcie **akčného priestoru** a **pozorovacieho priestoru**. Preto by malo byť možné prispôsobiť rovnaké algoritmy posilneného učenia rôznym prostrediam s minimálnymi zmenami kódu.
+[Gymnasium](https://gymnasium.farama.org/) je navrhnuté tak, že všetky prostredia poskytujú rovnaké API, t. j. rovnaké metódy `reset`, `step` a `render`, ako aj rovnaké abstrakcie **priestoru akcií** a **priestoru pozorovaní**. Konkrétne, `reset()` vracia `(observation, info)`, `step(action)` vracia `(observation, reward, terminated, truncated, info)`, a vykresľovanie sa nastavuje pomocou `render_mode` pri volaní `gym.make(...)`. Preto by malo byť možné prispôsobiť rovnaké algoritmy posilňovaného učenia rôznym prostrediam s minimálnymi zmenami kódu.
 
 ## Prostredie Mountain Car
 
-[Prostredie Mountain Car](https://gym.openai.com/envs/MountainCar-v0/) obsahuje auto uviaznuté v údolí:
+[Prostredie Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) obsahuje auto uviaznuté v údolí:
 
-Cieľom je dostať sa z údolia a zachytiť vlajku, pričom na každom kroku vykonáte jednu z nasledujúcich akcií:
+<img src="../../../../translated_images/sk/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
+
+Cieľom je dostať sa z údolia a získať vlajku tak, že v každom kroku vykonáte jednu z nasledujúcich akcií:
 
 | Hodnota | Význam |
 |---|---|
-| 0 | Zrýchliť doľava |
+| 0 | Zrýchľovať doľava |
 | 1 | Nezrýchľovať |
-| 2 | Zrýchliť doprava |
+| 2 | Zrýchľovať doprava |
 
-Hlavný trik tohto problému však spočíva v tom, že motor auta nie je dostatočne silný na to, aby vyšiel na horu na jeden pokus. Jediný spôsob, ako uspieť, je jazdiť tam a späť, aby sa získala hybnosť.
+Hlavný háčik tohto problému však spočíva v tom, že motor auta nie je dostatočne výkonný na to, aby auto vyšlo na kopec na jeden raz. Jediný spôsob, ako uspieť, je preto jazdiť tam a späť a nabrať hybnosť.
 
-Pozorovací priestor pozostáva len z dvoch hodnôt:
+Priestor pozorovaní pozostáva iba z dvoch hodnôt:
 
-| Číslo | Pozorovanie  | Min | Max |
+| Č. v poradí | Pozorovanie  | Minimum | Maximum |
 |-----|--------------|-----|-----|
-|  0  | Poloha auta  | -1.2| 0.6 |
+|  0  | Poloha auta | -1.2| 0.6 |
 |  1  | Rýchlosť auta | -0.07 | 0.07 |
 
-Systém odmien pre Mountain Car je pomerne zložitý:
+Systém odmien v prostredí Mountain Car je pomerne zložitý:
 
- * Odmena 0 sa udeľuje, ak agent dosiahne vlajku (poloha = 0.5) na vrchole hory.
- * Odmena -1 sa udeľuje, ak je poloha agenta menšia ako 0.5.
+ * Agent dostáva odmenu vo výške `-1` v každom časovom kroku až do konca epizódy, čo ho motivuje dosiahnuť vlajku v čo najmenšom počte krokov (registrovaný prah odmeny je `-110`).
 
-Epizóda sa ukončí, ak je poloha auta väčšia ako 0.5, alebo ak dĺžka epizódy presiahne 200.
+Epizóda sa končí, keď auto dosiahne vlajku na pozícii `>= 0.5` (`terminated=True`), alebo keď sa dosiahne časový limit 200 krokov (`truncated=True`).
 ## Pokyny
 
-Prispôsobte náš algoritmus posilneného učenia na riešenie problému Mountain Car. Začnite s existujúcim kódom [notebook.ipynb](../../../../8-Reinforcement/2-Gym/notebook.ipynb), nahraďte nové prostredie, zmeňte funkcie na diskretizáciu stavu a pokúste sa upraviť existujúci algoritmus tak, aby sa trénoval s minimálnymi úpravami kódu. Optimalizujte výsledok úpravou hyperparametrov.
+Prispôsobte náš algoritmus posilňovaného učenia na vyriešenie problému Mountain Car. Začnite s existujúcim [notebook.ipynb](notebook.ipynb) kódom, nahraďte prostredie, upravte funkcie diskretizácie stavov a pokúste sa natrénovať existujúci algoritmus s minimálnymi úpravami kódu. Výsledok optimalizujte úpravou hyperparametrov.
 
-> **Poznámka**: Úprava hyperparametrov bude pravdepodobne potrebná na dosiahnutie konvergencie algoritmu. 
-## Hodnotenie
+> **Poznámka**: Na dosiahnutie konvergencie algoritmu bude pravdepodobne potrebné upraviť hyperparametre. 
+## Hodnotiace kritériá
 
-| Kritérium | Vynikajúce | Dostatočné | Potrebuje zlepšenie |
-| --------- | ---------- | ---------- | ------------------- |
-|          | Algoritmus Q-Learning je úspešne prispôsobený z príkladu CartPole s minimálnymi úpravami kódu, ktorý dokáže vyriešiť problém zachytenia vlajky do 200 krokov. | Bol prijatý nový algoritmus Q-Learning z internetu, ale je dobre zdokumentovaný; alebo bol prijatý existujúci algoritmus, ale nedosahuje požadované výsledky. | Študent nebol schopný úspešne prijať žiadny algoritmus, ale urobil podstatné kroky k riešeniu (implementoval diskretizáciu stavu, dátovú štruktúru Q-Table, atď.) |
+| Kritériá | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
+| -------- | --------- | -------- | ----------------- |
+|          | Algoritmus Q-Learning bol úspešne prispôsobený z príkladu CartPole s minimálnymi úpravami kódu a dokáže vyriešiť problém získania vlajky za menej ako 200 krokov. | Bol prevzatý nový algoritmus Q-Learning z internetu, ale je dobre zdokumentovaný; alebo bol prispôsobený existujúci algoritmus, ktorý však nedosahuje požadované výsledky | Študent nedokázal úspešne prispôsobiť žiadny algoritmus, ale podnikol významné kroky k riešeniu (implementoval diskretizáciu stavov, dátovú štruktúru Q-Table atď.) |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

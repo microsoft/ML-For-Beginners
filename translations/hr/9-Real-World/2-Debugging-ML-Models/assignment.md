@@ -1,16 +1,18 @@
-# Istražite nadzornu ploču za odgovornu umjetnu inteligenciju (RAI)
+# Istražite odgovornu umjetnu inteligenciju (RAI) na nadzornoj ploči
 
 ## Upute
 
-U ovoj lekciji ste naučili o nadzornoj ploči za odgovornu umjetnu inteligenciju (RAI), skupu komponenti izgrađenih na "open-source" alatima koji pomažu znanstvenicima za podatke u provođenju analize pogrešaka, istraživanju podataka, procjeni pravednosti, interpretaciji modela, procjenama "što-ako" i kontrafaktualnim analizama te uzročno-posljedičnim analizama AI sustava. Za ovaj zadatak istražite neke od uzoraka [bilježnica](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) s RAI nadzorne ploče i izložite svoja otkrića u radu ili prezentaciji.
+U ovoj ste lekciji naučili o nadzornoj ploči RAI, skupu komponenti izgrađenih na alatima otvorenog koda koji podatkovnim znanstvenicima pomažu u analizi pogrešaka, istraživanju podataka, procjeni pravednosti, tumačenju modela i protučinjeničnim/procjenama tipa što-ako te uzročnoj analizi sustava umjetne inteligencije. U ovom zadatku istražite neke od oglednih [bilježnica](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) nadzorne ploče RAI i iznesite svoja saznanja u radu ili prezentaciji.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
 | -------- | --------- | -------- | ----------------- |
-|          | Predstavljen je rad ili PowerPoint prezentacija koja raspravlja o komponentama RAI nadzorne ploče, bilježnici koja je pokrenuta i zaključcima donesenim iz njezina pokretanja | Predstavljen je rad bez zaključaka | Nije predstavljen rad |
+|          |  Predan je rad ili prezentacija u PowerPointu u kojoj se raspravlja o komponentama nadzorne ploče RAI, pokrenutoj bilježnici i zaključcima donesenima na temelju njezina pokretanja        |   Predan je rad bez zaključaka       |  Rad nije predan                 |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

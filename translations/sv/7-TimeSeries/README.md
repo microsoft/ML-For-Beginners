@@ -1,26 +1,26 @@
 # Introduktion till tidsserieprognoser
 
-Vad är tidsserieprognoser? Det handlar om att förutsäga framtida händelser genom att analysera trender från det förflutna.
+Vad är tidsserieprognoser? Det handlar om att förutsäga framtida händelser genom att analysera tidigare trender.
 
-## Regionalt ämne: global elförbrukning ✨
+## Regionalt ämne: global elanvändning ✨
 
-I dessa två lektioner kommer du att introduceras för tidsserieprognoser, ett något mindre känt område inom maskininlärning som ändå är extremt värdefullt för industri- och affärsapplikationer, bland andra områden. Medan neurala nätverk kan användas för att förbättra nyttan av dessa modeller, kommer vi att studera dem i kontexten av klassisk maskininlärning där modeller hjälper till att förutsäga framtida prestation baserat på det förflutna.
+I de här två lektionerna får du en introduktion till tidsserieprognoser, ett något mindre känt område inom maskininlärning som ändå är mycket värdefullt för industrin, affärsverksamhet och andra områden. Neurala nätverk kan användas för att förbättra nyttan av de här modellerna, men vi studerar dem inom ramen för klassisk maskininlärning, där modellerna hjälper till att förutsäga framtida resultat utifrån det förflutna.
 
-Vårt regionala fokus är elförbrukning i världen, en intressant datamängd för att lära sig om att prognostisera framtida elförbrukning baserat på mönster av tidigare belastning. Du kan se hur denna typ av prognoser kan vara extremt hjälpsam i en affärsmiljö.
+Vårt regionala fokus är elanvändningen i världen. Det är ett intressant dataset för att lära sig att prognostisera framtida elanvändning utifrån mönster i tidigare belastning. Du kan se hur den här typen av prognoser kan vara mycket användbara i en affärsmiljö.
 
-![electric grid](../../../translated_images/sv/electric-grid.0c21d5214db09ffa.webp)
+![elnät](../../../translated_images/sv/electric-grid.0c21d5214db09ffa.webp)
 
-Foto av [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) av elektriska stolpar på en väg i Rajasthan på [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Foto av [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) med elmaster längs en väg i Rajasthan på [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Lektioner
 
 1. [Introduktion till tidsserieprognoser](1-Introduction/README.md)
 2. [Bygga ARIMA-tidsseriemodeller](2-ARIMA/README.md)
-3. [Bygga Support Vector Regressor för tidsserieprognoser](3-SVR/README.md)
+3. [Bygga en supportvektorregressor för tidsserieprognoser](3-SVR/README.md)
 
-## Tack
+## Tack till
 
-"Introduktion till tidsserieprognoser" skrevs med ⚡️ av [Francesca Lazzeri](https://twitter.com/frlazzeri) och [Jen Looper](https://twitter.com/jenlooper). Anteckningsböckerna publicerades först online i [Azure "Deep Learning For Time Series"-repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) som ursprungligen skrevs av Francesca Lazzeri. SVR-lektionen skrevs av [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+”Introduktion till tidsserieprognoser” skrevs med ⚡️ av [Francesca Lazzeri](https://twitter.com/frlazzeri) och [Jen Looper](https://twitter.com/jenlooper). Anteckningsböckerna publicerades först online i [Azure-arkivet ”Deep Learning For Time Series”](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) som ursprungligen skrevs av Francesca Lazzeri. Lektionen om SVR skrevs av [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

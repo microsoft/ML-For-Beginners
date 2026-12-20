@@ -1,16 +1,18 @@
-# Naredite, da bot odgovarja
+# Poskrbi, da se bot odziva
 
 ## Navodila
 
-V preteklih lekcijah ste programirali osnovnega bota, s katerim se lahko pogovarjate. Ta bot daje naključne odgovore, dokler ne rečete 'bye'. Ali lahko naredite odgovore nekoliko manj naključne in sprožite specifične odgovore, če rečete določene stvari, kot so 'zakaj' ali 'kako'? Razmislite, kako bi strojno učenje lahko naredilo tovrstno delo manj ročno, ko boste razširili svojega bota. Uporabite knjižnice NLTK ali TextBlob, da si olajšate naloge.
+V prejšnjih nekaj lekcijah si sprogramiral/-a osnovnega bota za pogovor. Ta bot daje naključne odgovore, dokler ne rečeš »adijo«. Ali lahko poskrbiš, da bodo odgovori nekoliko manj naključni in da se bodo sprožili, ko rečeš določene stvari, na primer »zakaj« ali »kako«? Razmisli, kako bi lahko strojno učenje zmanjšalo količino ročnega dela pri tej nalogi, ko boš razširil/-a svojega bota. Za lažje delo lahko uporabiš knjižnici NLTK ali TextBlob.
 
-## Merila
+## Ocenjevalna lestvica
 
-| Merilo  | Odlično                                      | Zadostno                                       | Potrebna izboljšava     |
+| Merila | Odlično                                     | Zadostno                                         | Potrebne so izboljšave       |
 | -------- | --------------------------------------------- | ------------------------------------------------ | ----------------------- |
-|          | Predstavljen je nov bot.py datoteka in dokumentirana | Predstavljen je nov bot datoteka, vendar vsebuje napake | Datoteka ni predstavljena |
+|          | Predstavljena in dokumentirana je nova datoteka bot.py | Predstavljena je nova datoteka bota, vendar vsebuje napake | Datoteka ni predložena |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas opozarjamo, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi izhajale iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

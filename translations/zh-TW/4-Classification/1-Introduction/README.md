@@ -1,67 +1,67 @@
-# 分類介紹
+# 分類簡介
 
-在這四節課中，您將探索經典機器學習的一個基本重點——_分類_。我們將使用一個關於亞洲和印度美食的數據集，逐步了解各種分類算法。希望您已經準備好大快朵頤！
+在這四堂課中，你將探索經典機器學習的一個核心主題—— _分類_. 我們將使用一份涵蓋亞洲與印度各種精彩料理的資料集，逐步示範如何運用不同的分類演算法。希望你已經餓了!
 
-![只需一點點！](../../../../4-Classification/1-Introduction/images/pinch.png)
+![只要一小撮!](../../../../translated_images/zh-TW/pinch.1b035ec9ba7e0d40.webp)
 
-> 在這些課程中慶祝泛亞洲美食！圖片由 [Jen Looper](https://twitter.com/jenlooper) 提供
+> 在這幾堂課中，一起讚頌泛亞洲料理! 圖片來源： [Jen Looper](https://twitter.com/jenlooper)
 
-分類是一種[監督式學習](https://wikipedia.org/wiki/Supervised_learning)，與回歸技術有許多相似之處。如果機器學習的核心是通過使用數據集來預測事物的值或名稱，那麼分類通常分為兩類：_二元分類_和_多類分類_。
+分類是一種 [監督式學習](https://wikipedia.org/wiki/Supervised_learning) ，與迴歸技術有許多相似之處。如果機器學習的目標是透過資料集來預測數值或事物名稱，那麼分類通常可分為兩類： _二元分類_ 和 _多類別分類_.
 
-[![分類介紹](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "分類介紹")
+[![分類簡介](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 點擊上方圖片觀看影片：麻省理工學院的 John Guttag 介紹分類
+> 🎥 點選上方圖片觀看影片：MIT 的 John Guttag 介紹分類
 
 請記住：
 
-- **線性回歸** 幫助您預測變量之間的關係，並準確預測新數據點在該線性關係中的位置。例如，您可以預測_南瓜在九月和十二月的價格_。
-- **邏輯回歸** 幫助您發現「二元類別」：在這個價格範圍內，_這個南瓜是橙色還是非橙色_？
+- <strong>線性迴歸</strong> 能協助你預測變數之間的關係，並準確預測新的資料點相對於該直線的位置。因此，例如，你可以預測 _南瓜在九月和十二月的價格_, 會是多少。
+- <strong>邏輯斯迴歸</strong> 能協助你找出「二元類別」：在這個價格下， _這顆南瓜是橘色還是非橘色_?
 
-分類使用各種算法來確定數據點的標籤或類別。讓我們使用這些美食數據，看看是否可以通過觀察一組食材來確定其美食的來源。
+分類會運用不同的演算法，找出判定資料點標籤或類別的其他方法。讓我們使用這份料理資料，看看能否透過觀察一組食材，判斷它的來源料理類別。
 
-## [課前測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [本課程提供 R 版本！](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [本課程也提供 R 版本！!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
-### 介紹
+### 簡介
 
-分類是機器學習研究者和數據科學家的一項基本活動。從基本的二元值分類（「這封電子郵件是垃圾郵件還是非垃圾郵件？」），到使用計算機視覺進行複雜的圖像分類和分割，能夠將數據分成類別並提出問題始終是非常有用的。
+分類是機器學習研究人員與資料科學家的核心工作之一。從簡單的二元值分類，例如 (「這封電子郵件是垃圾郵件嗎？」)，到運用電腦視覺進行複雜的影像分類與分割，能夠將資料分類並據此提出問題，總是很有用。
 
-用更科學的方式來描述這個過程，您的分類方法會創建一個預測模型，使您能夠將輸入變量與輸出變量之間的關係進行映射。
+更科學地說，分類方法會建立一個預測模型，讓你能夠建立輸入變數與輸出變數之間的關係。
 
-![二元分類與多類分類](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![二元分類與多類別分類](../../../../translated_images/zh-TW/binary-multiclass.b56d0c86c81105a6.webp)
 
-> 二元分類與多類分類問題，供分類算法處理。信息圖由 [Jen Looper](https://twitter.com/jenlooper) 提供
+> 分類演算法要處理的二元與多類別問題。資訊圖表由 [Jen Looper](https://twitter.com/jenlooper)
 
-在開始清理數據、可視化數據並為機器學習任務做好準備之前，讓我們先了解一下機器學習分類數據的各種方式。
+在開始清理、視覺化資料，並為機器學習任務做好準備之前，先來了解機器學習如何運用不同方式為資料分類。
 
-分類源自[統計學](https://wikipedia.org/wiki/Statistical_classification)，使用經典機器學習技術，通過特徵（例如 `smoker`、`weight` 和 `age`）來確定_患某種疾病的可能性_。作為一種監督式學習技術，與您之前進行的回歸練習類似，您的數據是有標籤的，機器學習算法使用這些標籤來分類和預測數據集的類別（或「特徵」），並將它們分配到某個組或結果中。
+源自 [統計學](https://wikipedia.org/wiki/Statistical_classification)，使用經典機器學習進行分類時會運用特徵，例如 `smoker`, `weight`，以及 `age` 來判定 _罹患 X 疾病的可能性_. 這是一種監督式學習技術，與你先前進行的迴歸練習相似。你的資料已經有標籤，而機器學習演算法會運用這些標籤來分類並預測資料集的類別 (或「特徵」) ，並將它們指派到某個群組或結果。
 
-✅ 花點時間想像一個關於美食的數據集。多類模型能回答什麼問題？二元模型又能回答什麼問題？如果您想確定某種美食是否可能使用葫蘆巴葉呢？如果您想知道，假如收到一袋包含八角、洋薊、花椰菜和辣根的雜貨，您是否可以製作一道典型的印度菜？
+✅ 花點時間想像一份料理資料集。多類別模型可以回答什麼問題？二元模型又能回答什麼問題？如果你想判斷某種料理是否可能使用葫蘆巴呢？如果你想知道，給你一袋裝滿八角、朝鮮薊、花椰菜和辣根的食材時，能不能做出一道典型的印度料理呢？
 
-[![瘋狂的神秘籃子](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "瘋狂的神秘籃子")
+[![瘋狂神祕食材籃](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 點擊上方圖片觀看影片。節目《Chopped》的整個主題是「神秘籃子」，廚師必須用隨機選擇的食材製作菜餚。機器學習模型肯定能幫上忙！
+> 🎥 點選上方圖片觀看影片。《Chopped》節目的核心概念就是「神祕食材籃」：廚師必須用隨機挑選的食材做出一道料理。想必機器學習模型會很有幫助!
 
-## 你好，分類器
+## 哈囉，分類器
 
-我們想要問這個美食數據集的問題實際上是一個**多類問題**，因為我們有多個潛在的國家美食可以選擇。給定一批食材，這些多個類別中的哪一個最符合數據？
+我們想從這份料理資料集中探討的問題，其實是個 <strong>多類別問題</strong>, 因為我們有多種可能的國家料理類別可供選擇。給定一批食材，資料會符合這些類別中的哪一種？
 
-Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您想要解決的問題類型。在接下來的兩節課中，您將學習其中幾種算法。
+Scikit-learn 提供多種不同演算法，可依照你想解決的問題來為資料分類。在接下來的兩堂課中，你將認識其中幾種演算法。
 
-## 練習 - 清理並平衡數據
+## 練習－清理並平衡資料
 
-在開始這個項目之前的第一項任務是清理並**平衡**您的數據，以獲得更好的結果。從此文件夾根目錄中的空白 _notebook.ipynb_ 文件開始。
+開始這個專案前，首先要清理資料，並了解如何 <strong>平衡</strong> 資料。請從這個資料夾根目錄中的空白 _notebook.ipynb_ 檔案開始。
 
-第一件事是安裝 [imblearn](https://imbalanced-learn.org/stable/)。這是一個 Scikit-learn 套件，可以幫助您更好地平衡數據（您將在稍後了解更多有關此任務的內容）。
+首先要安裝的是 [imblearn](https://imbalanced-learn.org/stable/)。這是 Scikit-learn 的套件，可協助你更妥善地平衡資料 (稍後你會進一步了解這項任務).
 
-1. 要安裝 `imblearn`，請運行 `pip install`，如下所示：
+1. 若要安裝 `imblearn`，請執行 `pip install`，如下所示：
 
     ```python
     pip install imblearn
     ```
 
-1. 導入您需要的包以導入數據並可視化數據，還需要從 `imblearn` 中導入 `SMOTE`。
+1. 匯入所需套件，以便匯入並視覺化資料；另外也匯入 `SMOTE` 自 `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,23 +71,23 @@ Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您�
     from imblearn.over_sampling import SMOTE
     ```
 
-    現在您已準備好接下來導入數據。
+    現在已準備好，接下來可以讀取並匯入資料。
 
-1. 下一步是導入數據：
+1. 接下來要匯入資料：
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   使用 `read_csv()` 會讀取 csv 文件 _cusines.csv_ 的內容並將其放入變量 `df` 中。
+   使用 `read_csv()` 會讀取 csv 檔案的內容 _cusines.csv_ 並將內容放入變數 `df`.
 
-1. 檢查數據的形狀：
+1. 檢查資料的形狀：
 
     ```python
     df.head()
     ```
 
-   前五行看起來像這樣：
+   前五列如下所示：
 
     ```output
     |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
@@ -99,13 +99,13 @@ Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您�
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. 通過調用 `info()` 獲取有關此數據的信息：
+1. 呼叫以下函式來取得這份資料的資訊 `info()`:
 
     ```python
     df.info()
     ```
 
-    您的輸出類似於：
+    輸出結果如下：
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您�
     memory usage: 7.2+ MB
     ```
 
-## 練習 - 了解美食
+## 練習－認識料理資料
 
-現在工作開始變得有趣了。讓我們探索每種美食的數據分佈。
+現在開始進入比較有趣的部分。讓我們看看各種料理的資料分布 
 
-1. 通過調用 `barh()` 將數據繪製為條形圖：
+1. 呼叫以下函式，將資料繪製成長條圖 `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![美食數據分佈](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![料理資料分布](../../../../translated_images/zh-TW/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    美食的數量是有限的，但數據分佈是不均勻的。您可以修正它！在修正之前，先多探索一下。
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. 找出每種美食的數據量並打印出來：
+1. 找出每種料理有多少筆資料並列印出來：
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您�
     print(f'korean df: {korean_df.shape}')
     ```
 
-    輸出看起來像這樣：
+    輸出結果如下：
 
     ```output
     thai df: (289, 385)
@@ -157,9 +157,9 @@ Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您�
 
 ## 探索食材
 
-現在您可以更深入地挖掘數據，了解每種美食的典型食材。您應該清理掉在美食之間造成混淆的重複數據，因此讓我們了解這個問題。
+現在你可以深入檢視資料，了解各種料理常用哪些食材。你應該清除那些容易造成料理類別混淆的重複資料，讓我們來了解這個問題。
 
-1. 在 Python 中創建一個名為 `create_ingredient()` 的函數，用於創建食材數據框。此函數將首先刪除一個無用的列，並根據食材的數量進行排序：
+1. 建立一個函式 `create_ingredient()` ，在 Python 中建立食材資料框。這個函式會先刪除一個沒有幫助的欄位，再依照食材出現次數排序：
 
     ```python
     def create_ingredient_df(df):
@@ -170,56 +170,56 @@ Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您�
         return ingredient_df
     ```
 
-   現在您可以使用該函數了解每種美食前十名最受歡迎的食材。
+   現在可以使用這個函式，了解各種料理中最常見的前十種食材。
 
-1. 調用 `create_ingredient()` 並通過調用 `barh()` 繪製圖表：
+1. 呼叫 `create_ingredient()` 並呼叫以下函式繪製圖表 `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![泰國](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![泰國料理](../../../../translated_images/zh-TW/thai.0269dbab2e78bd38.webp)
 
-1. 對日本數據執行相同操作：
+1. 對日本料理資料也做同樣的處理：
 
     ```python
     japanese_ingredient_df = create_ingredient_df(japanese_df)
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![日本](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![日本料理](../../../../translated_images/zh-TW/japanese.30260486f2a05c46.webp)
 
-1. 現在是中國食材：
+1. 接著處理中國料理食材：
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![中國](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![中國料理](../../../../translated_images/zh-TW/chinese.e62cafa5309f111a.webp)
 
-1. 繪製印度食材：
+1. 繪製印度料理食材圖表：
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![印度](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![印度料理](../../../../translated_images/zh-TW/indian.2c4292002af1a1f9.webp)
 
-1. 最後，繪製韓國食材：
+1. 最後，繪製韓國料理食材圖表：
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![韓國](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![韓國料理](../../../../translated_images/zh-TW/korean.4a4f0274f3d9805a.webp)
 
-1. 現在，通過調用 `drop()` 刪除在不同美食之間造成混淆的最常見食材：
+1. 現在，呼叫以下函式，移除最常見、容易造成不同料理類別混淆的食材 `drop()`: 
 
-   每個人都喜歡米飯、大蒜和薑！
+   人人都愛米飯、大蒜和薑!
 
     ```python
     feature_df= df.drop(['cuisine','Unnamed: 0','rice','garlic','ginger'], axis=1)
@@ -227,27 +227,29 @@ Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您�
     feature_df.head()
     ```
 
-## 平衡數據集
+## 平衡資料集
 
-現在您已清理數據，使用 [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html)——「合成少數類別過採樣技術」——來平衡數據。
+現在資料已經清理完畢，請使用 [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) －「合成少數類別過度取樣技術」－來平衡資料。
 
-1. 調用 `fit_resample()`，此策略通過插值生成新樣本。
+這只是示範：我們會儲存清理過的原始資料，而不是這些合成樣本。在接下來的課程中，請先切分資料，再只對訓練集套用 SMOTE。在切分前重新取樣會讓訓練樣本與測試樣本之間發生資訊洩漏，並可能使評估分數偏高。測試集應只包含原始樣本，並維持其自然的類別分布。若要進行交叉驗證，請使用 `imblearn` 管線，讓 SMOTE 只在每個訓練摺疊中執行。
+
+1. 呼叫 `fit_resample()`，這個策略會透過插值產生新樣本。
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    通過平衡數據，您在分類時會獲得更好的結果。想想二元分類。如果您的大部分數據屬於一個類別，機器學習模型會更頻繁地預測該類別，僅僅因為該類別的數據更多。平衡數據可以消除這種不平衡。
+    平衡資料能讓分類結果更理想。想想二元分類的情況：如果大部分資料都屬於同一個類別，機器學習模型就會更常預測該類別，因為這類資料比較多。平衡資料可以處理資料偏斜，並協助消除這種不平衡。 
 
-1. 現在您可以檢查每種食材的標籤數量：
+1. 現在可以檢查每種食材的標籤數量：
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    您的輸出看起來像這樣：
+    輸出結果如下：
 
     ```output
     new label count: korean      799
@@ -264,35 +266,35 @@ Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您�
     Name: cuisine, dtype: int64
     ```
 
-    數據現在乾淨、平衡，而且非常美味！
+    資料清理得很好，也已平衡，而且看起來非常美味! 
 
-1. 最後一步是將平衡後的數據，包括標籤和特徵，保存到一個新的數據框中，並導出到文件中：
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. 您可以使用 `transformed_df.head()` 和 `transformed_df.info()` 再次查看數據。保存此數據的副本以供未來課程使用：
+1. 最後一步是合併原始標籤與清理後的特徵，並保留未平衡的資料供後續課程使用：
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    此新鮮的 CSV 現在可以在根數據文件夾中找到。
+1. 你可以使用以下函式再檢視一次資料 `cleaned_df.head()` 以及 `cleaned_df.info()`。儲存一份資料副本，供後續課程使用：
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    這份全新的 CSV 現在可以在 data 資料夾根目錄中找到。
 
 ---
 
 ## 🚀挑戰
 
-此課程包含幾個有趣的數據集。挖掘 `data` 文件夾，看看是否有適合二元或多類分類的數據集？您會問這些數據集什麼問題？
+本課程包含幾份有趣的資料集。請瀏覽 `data` 資料夾，看看其中是否有適合二元或多類別分類的資料集？你會針對這份資料集提出什麼問題？
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## 回顧與自學
+## 複習與自學
 
-探索 SMOTE 的 API。它最適合用於哪些用例？它解決了哪些問題？
+探索 SMOTE 的 API。它最適合用於哪些情境？能解決哪些問題？
 
 ## 作業 
 
@@ -300,5 +302,7 @@ Scikit-learn 提供了多種不同的算法來分類數據，具體取決於您�
 
 ---
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解讀概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

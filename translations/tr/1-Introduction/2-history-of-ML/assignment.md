@@ -1,16 +1,18 @@
 # Bir zaman çizelgesi oluşturun
 
-## Talimatlar
+## Yönergeler
 
-[Bu depo](https://github.com/Digital-Humanities-Toolkit/timeline-builder) kullanılarak, algoritmaların, matematiğin, istatistiğin, yapay zekanın veya makine öğreniminin tarihine dair bir zaman çizelgesi oluşturun ya da bunların bir kombinasyonunu ele alın. Bir kişiye, bir fikre veya uzun bir düşünce sürecine odaklanabilirsiniz. Multimedya öğeleri eklemeyi unutmayın.
+Bu depoyu [kullanarak](https://github.com/Digital-Humanities-Toolkit/timeline-builder), algoritmaların, matematiğin, istatistiğin, yapay zekânın veya makine öğreniminin tarihindeki bir konunun ya da bunların bir bileşiminin zaman çizelgesini oluşturun. Tek bir kişiye, bir fikre veya düşünce tarihinin uzun bir dönemine odaklanabilirsiniz. Çoklu ortam öğeleri eklemeyi unutmayın.
 
-## Değerlendirme Ölçütleri
+## Değerlendirme ölçütleri
 
-| Ölçüt    | Örnek Niteliğinde                                  | Yeterli                                | Geliştirme Gerektiriyor                                         |
-| -------- | -------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------- |
-|          | GitHub sayfası olarak yayınlanmış bir zaman çizelgesi sunuluyor | Kod eksik ve yayınlanmamış             | Zaman çizelgesi eksik, yeterince araştırılmamış ve yayınlanmamış |
+| Ölçütler | Üstün                                         | Yeterli                                | Geliştirilmeli                                                |
+| -------- | ------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+|          | GitHub sayfası olarak yayımlanmış bir zaman çizelgesi sunulmuştur | Kod tamamlanmamış ve yayımlanmamıştır | Zaman çizelgesi tamamlanmamış, yeterince araştırılmamış ve yayımlanmamıştır |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

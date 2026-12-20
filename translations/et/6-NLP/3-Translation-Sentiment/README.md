@@ -1,109 +1,124 @@
-# Tõlkimine ja meeleolu analüüs masinõppe abil
+# Tõlkimine ja sentimentanalüüs masinõppe abil
 
-Eelnevates tundides õppisite, kuidas luua lihtsat robotit, kasutades `TextBlob`-i, raamatukogu, mis rakendab masinõpet kulisside taga, et täita põhilisi loomuliku keele töötlemise ülesandeid, nagu nimisõnafraaside tuvastamine. Üks oluline väljakutse arvutilingvistikas on täpne _tõlkimine_ ühest kõneldavast või kirjutatud keelest teise.
+Eelmistes õppetundides õppisite, kuidas luua lihtsat robotit, kasutades `TextBlob`, teeki, mis kasutab taustal masinõpet põhiliste NLP&#45;ülesannete, näiteks nimisõnafraaside eraldamise jaoks&#46; Arvutuslingvistika teine oluline väljakutse on täpne _tõlkimine_ lausest ühest kõneldavast või kirjalikust keelest teise&#46;
 
-## [Eeltest](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Tõlkimine on väga keeruline probleem, mida raskendab asjaolu, et maailmas on tuhandeid keeli, millest igaühel võivad olla väga erinevad grammatikareeglid. Üks lähenemisviis on teisendada ühe keele, näiteks inglise keele, formaalsed grammatikareeglid keeleliselt sõltumatuks struktuuriks ja seejärel tõlkida need teise keelde, muutes struktuuri tagasi. See lähenemine hõlmab järgmisi samme:
+Tõlkimine on väga keeruline ülesanne, mida raskendab veelgi asjaolu, et keeli on tuhandeid ning igaühel võivad olla väga erinevad grammatikareeglid&#46; Üks lähenemisviis on teisendada ühe keele, näiteks inglise keele, formaalsed grammatikareeglid keelest sõltumatuks struktuuriks ja seejärel tõlkida see, teisendades struktuuri tagasi teise keelde&#46; Selle lähenemisviisi puhul tuleb teha järgmist&#58;
 
-1. **Tuvastamine**. Tuvastage või märgistage sisendkeele sõnad nimisõnadeks, tegusõnadeks jne.
-2. **Tõlke loomine**. Looge iga sõna otsene tõlge sihtkeele formaadis.
+1. **Tuvastamine**. Tuvasta või märgista sisendkeele sõnad nimisõnadeks, tegusõnadeks jne&#46;
+2. **Tõlke loomine**. Koosta iga sõna otsene tõlge sihtkeele vormingus&#46;
 
-### Näidislause, inglise keelest iiri keelde
+### Näitelause inglise keelest iiri keelde
 
-Inglise keeles on lause _I feel happy_ kolm sõna järjekorras:
+Inglise keeles koosneb lause _Tunnen end õnnelikuna_ kolmest sõnast järgmises järjestuses&#58;
 
-- **aluse** (I)
-- **tegusõna** (feel)
-- **omadussõna** (happy)
+- **alus** (mina)
+- **tegusõna** (tunnen)
+- **omadussõna** (õnnelik)
 
-Kuid iiri keeles on sama lause grammatiline struktuur väga erinev – emotsioone nagu "*õnnelik*" või "*kurb*" väljendatakse kui midagi, mis on *sinu peal*.
+Iiri keeles on aga sama lause grammatiline struktuur hoopis teistsugune – selliseid emotsioone nagu "*õnnelik*" või "*kurb*" väljendatakse nii, et need on *sinu peal* &#46;
 
-Inglise fraas `I feel happy` tõlgitakse iiri keelde kui `Tá athas orm`. *Sõnasõnaline* tõlge oleks `Õnnelik on minu peal`.
+Ingliskeelne väljend `I feel happy` oleks iiri keeles `Tá athas orm`&#46; Iiri keelt *sõna&#45;sõnalt* tõlkides oleks tulemus `Happy is upon me`.
 
-Iiri keelt kõnelev inimene tõlgiks selle inglise keelde kui `I feel happy`, mitte `Happy is upon me`, sest ta mõistab lause tähendust, isegi kui sõnad ja lause struktuur on erinevad.
+Iiri keelt kõnelev inimene ütleks inglise keelde tõlkides `I feel happy`, mitte `Happy is upon me`, sest ta mõistab lause tähendust ka siis, kui sõnad ja lauseehitus on erinevad&#46;
 
-Iiri keeles on lause formaalne järjekord:
+Iirikeelse lause grammatiline sõnajärg on järgmine&#58;
 
-- **tegusõna** (Tá ehk on)
-- **omadussõna** (athas ehk õnnelik)
-- **alus** (orm ehk minu peal)
+- **tegusõna** (Tá ehk „on“)
+- **omadussõna** (athas ehk „õnnelik“)
+- **alus** (orm ehk „minu peal“)
 
 ## Tõlkimine
 
-Naivistlik tõlkeprogramm võib tõlkida ainult sõnu, ignoreerides lause struktuuri.
+Lihtsakoeline tõlkeprogramm võib tõlkida ainult sõnu, eirates lauseehitust&#46;
 
-✅ Kui olete õppinud teist (või kolmandat või rohkemat) keelt täiskasvanuna, võisite alustada mõtlemisest oma emakeeles, tõlkides mõiste sõna-sõnalt oma peas teise keelde ja seejärel rääkides oma tõlke välja. See on sarnane sellele, mida naivistlikud tõlkeprogrammid teevad. Oluline on sellest faasist üle saada, et saavutada sujuvus!
+✅ Kui õppisid täiskasvanuna teise (või kolmanda või veel enama) keele, võisid alguses mõelda oma emakeeles, tõlkida mõtte oma peas sõna&#45;sõnalt teise keelde ja seejärel öelda tõlke välja&#46; Nii toimivad ka lihtsakoelised arvutitõlkeprogrammid&#46; Sujuva keeleoskuse saavutamiseks on oluline sellest etapist edasi liikuda&#46;!
 
-Naivistlik tõlkimine viib halva (ja mõnikord naljaka) valesti tõlgendamiseni: `I feel happy` tõlgitakse sõnasõnaliselt iiri keelde kui `Mise bhraitheann athas`. See tähendab (sõnasõnaliselt) `mina tunnen õnnelik` ja ei ole korrektne iiri lause. Kuigi inglise ja iiri keel on naabersaartel kõneldavad keeled, on need väga erinevad grammatilise struktuuriga keeled.
+Lihtsakoeline tõlge annab halbu (ja mõnikord lausa naeruväärseid) väärtõlkeid&#58; `I feel happy` tõlgitakse sõna&#45;sõnalt kui `Mise bhraitheann athas` iiri keeles&#46; See tähendab (sõna&#45;sõnalt) `me feel happy` ning ei ole korrektne iirikeelne lause&#46; Kuigi inglise ja iiri keel on kõrvuti asuvatel saartel kõneldavad keeled, on need väga erinevad ning nende grammatilised struktuurid on erinevad&#46;
 
-> Võite vaadata mõningaid videoid iiri keele traditsioonidest, näiteks [seda](https://www.youtube.com/watch?v=mRIaLSdRMMs).
+> Iiri keele traditsioonide kohta saab vaadata näiteks videoid, nagu [see video](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
-### Masinõppe lähenemisviisid
+### Masinõppepõhised lähenemisviisid
 
-Siiani olete õppinud loomuliku keele töötlemise formaalsete reeglite lähenemisviisi. Teine lähenemisviis on ignoreerida sõnade tähendust ja _kasutada masinõpet mustrite tuvastamiseks_. See võib tõlkimisel toimida, kui teil on palju tekste (*korpus*) või tekste (*korpused*) nii lähte- kui sihtkeeles.
+Seni olete õppinud loomuliku keele töötlemise formaalsete reeglite lähenemisviisi&#46; Teine lähenemisviis on sõnade tähendust eirata ja _kasutada mustrite tuvastamiseks hoopis masinõpet_. See võib tõlkimisel toimida, kui teil on palju tekste (ehk *korpuse*) või tekste (*korpusi*) nii lähte&#45; kui ka sihtkeeles&#46;
 
-Näiteks võtame *Uhkus ja eelarvamus*, tuntud ingliskeelse romaani, mille kirjutas Jane Austen 1813. aastal. Kui uurite raamatut inglise keeles ja selle inimtõlget *prantsuse* keelde, võite tuvastada fraase, mis on ühes keeles *idiomaatiliselt* tõlgitud teise keelde. Teete seda kohe.
+Vaatame näiteks *Uhkus ja eelarvamus*, Jane Austeni 1813&#46; aastal kirjutatud tuntud inglise romaani&#46; Kui uurite ingliskeelset raamatut ja selle inimtõlget *prantsuse keelde*, saate tuvastada fraase, mis on ühes keeles _idiomaatiliselt_ teise keelde tõlgitud&#46; Seda teete kohe&#46;
 
-Näiteks kui ingliskeelne fraas `I have no money` tõlgitakse sõnasõnaliselt prantsuse keelde, võib see muutuda `Je n'ai pas de monnaie`. "Monnaie" on keeruline prantsuse 'vale sõna', kuna 'money' ja 'monnaie' ei ole sünonüümid. Parem tõlge, mille inimene võiks teha, oleks `Je n'ai pas d'argent`, kuna see edastab paremini tähendust, et teil pole raha (mitte 'peenraha', mis on 'monnaie' tähendus).
+Näiteks ingliskeelne fraas `I have no money` võidakse sõna&#45;sõnalt prantsuse keelde tõlkida nii&#58; `Je n'ai pas de monnaie`&#46; „Monnaie“ on prantsuse keeles keeruline „petlik sarnassõna“, sest „money“ ja „monnaie“ ei tähenda sama&#46; Inimese tehtud parem tõlge oleks `Je n'ai pas d'argent`, sest see annab paremini edasi mõtte, et sul pole raha (mitte aga peenraha, mis on sõna „monnaie“ tähendus).
 
 ![monnaie](../../../../translated_images/et/monnaie.606c5fa8369d5c3b.webp)
 
-> Pilt autorilt [Jen Looper](https://twitter.com/jenlooper)
+> Pildi autor [Jen Looper](https://twitter.com/jenlooper)
 
-Kui ML-mudelil on piisavalt inimtõlkeid, mille põhjal mudelit luua, võib see parandada tõlgete täpsust, tuvastades mustreid tekstides, mida on varem tõlkinud mõlema keele eksperdid.
+Kui masinõppemudelil on piisavalt inimeste tehtud tõlkeid, mille põhjal õppida, saab see tõlgete täpsust parandada, tuvastades varem tõlgitud tekstidest levinud mustreid, mida on kasutanud mõlemat keelt valdavad asjatundjad&#46;
 
-### Harjutus - tõlkimine
+### Valikuline harjutus – masintõlge
 
-Saate kasutada `TextBlob`-i lausete tõlkimiseks. Proovige kuulsa esimese lauset **Uhkus ja eelarvamus**:
+`TextBlob.translate()` eemaldati TextBlobist versioonis 0&#46;18&#46;0&#46; Allpool olevates kohalikes sentimentanalüüsi harjutustes kasutatakse `TextBlob` ning tõlketeenust pole vaja&#46; Kui soovite masintõlget katsetada, võite soovi korral kasutada `GoogleTranslator` teegist `deep-translator` &#46;
+
+Reaalajas tõlkimine on valikuline&#46; Kui teil on internetiühendus ja Google Translate on saadaval, installige teegid aktiivsesse Pythoni keskkonda&#58;
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Proovige **Uhkus ja eelarvamus**. kuulsat esimest lauset&#46; Selle näite käivitamine saadab lause Google&#39;i välisesse tõlketeenusesse, seega kasutage ainult seda avaldatud Jane Austeni teksti, mitte kunagi isiklikke, privaatseid ega tundlikke tekste&#58;
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` teeb tõlkimisel üsna head tööd: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate võib anda näiteks sellise tõlke&#58; „C&#39;est une vérité universellement reconnue, qu&#39;un homme célibataire en possession d&#39;une bonne fortune doit avoir besoin d&#39;une femme!“&#46; See on näitlik näidis, mitte teie praeguse käivituse tulemus; täpne tulemus võib teenuse uuenedes muutuda&#46;
 
-Võib väita, et TextBlob'i tõlge on tegelikult palju täpsem kui 1932. aasta prantsuse tõlge, mille tegid V. Leconte ja Ch. Pressoir:
+Võrrelge seda V&#46; Leconte&#39;i ja Ch&#46; Pressoiri 1932&#46; aasta prantsuskeelse tõlkega&#58;
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+„C&#39;est une vérité universelle qu&#39;un célibataire pourvu d&#39;une belle fortune doit avoir envie de se marier, et, si peu que l&#39;on sache de son sentiment à cet egard, lorsqu&#39;il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l&#39;esprit de ses voisins qu&#39;ils le considèrent sur&#45;le&#45;champ comme la propriété légitime de l&#39;une ou l&#39;autre de leurs filles&#46;“
 
-Sel juhul teeb ML-i abil juhitud tõlge paremat tööd kui inimtõlkija, kes lisab originaalautori sõnadele tarbetult selgitusi.
+1932&#46; aasta versioon sisaldab algses lauses puuduvaid üksikasju&#46; Kasutage näiteid, et mõelda, kuidas tõlkevalikud võivad tähendust ja konteksti mõjutada; ei masintõlge ega inimtõlge pole alati parem&#46;
 
-> Mis siin toimub? Ja miks on TextBlob tõlkimisel nii hea? Noh, kulisside taga kasutab see Google Translate'i, keerukat AI-d, mis suudab analüüsida miljoneid fraase, et ennustada parimaid stringe antud ülesande jaoks. Siin ei toimu midagi käsitsi ja `blob.translate` kasutamiseks vajate internetiühendust.
+> Mis siin toimub? Taustal `GoogleTranslator` kasutab Google Translate&#39;i – keerukat tehisintellekti, mis suudab analüüsida miljoneid fraase, et ennustada konkreetse ülesande jaoks parimaid sõnastusi&#46; Näite kasutamiseks on vaja internetiühendust, kuid API&#45;võtit pole vaja&#46; Tekst saadetakse välisesse teenusesse, seega ärge kasutage tundlikke ega privaatseid tekste&#46; Teenuse kättesaadavus ja päringupiirangud võivad harjutuse läbiviimist mõjutada&#46;
 
-✅ Proovige veel mõningaid lauseid. Kumb on parem, ML või inimtõlge? Millistel juhtudel?
+Kui te ei pääse Google Translate&#39;ile ligi, see pole saadaval või päringute arv on piiratud, jätke reaalajas näide vahele ja kasutage kaht ülaltoodud näidist&#46; Te ei pea oskama prantsuse keelt ega teeki installima&#58; ingliskeelne lause ütleb, et jõukalt ja vallaliselt mehelt oodatakse soovi naist võtta&#46; 1932&#46; aasta tekst kirjeldab edasi, kuidas naabrid peavad teda oma tütardele sobivaks abikaasaks&#46; See kontekst aitab tähenduse üle arutleda, kuid üksnes teksti pikkusest ei saa järeldada selle täpsust ega tooni&#46; Seejärel mõelge järgmiste küsimuste üle&#58;
 
-## Meeleolu analüüs
+- Millised ingliskeelse lause mõtted esinevad kummaski näidises? Milline lisamõte on 1932&#46; aasta tekstis?
+- Kuidas mõjutab lisatud kontekst tähendust ja täpsust?
+- Mida märkate pikkuse ja sõnastuse kohta? Milliste hinnangute andmiseks täpse tähenduse või tooni kohta peaksite oskama prantsuse keelt?
+- Kas detailide lisamine muudab tõlke automaatselt paremaks? Miks või miks mitte?
 
-Teine valdkond, kus masinõpe võib väga hästi toimida, on meeleolu analüüs. Mitte-ML lähenemisviis meeleolu tuvastamiseks on tuvastada sõnad ja fraasid, mis on 'positiivsed' ja 'negatiivsed'. Seejärel, kui antakse uus tekst, arvutatakse positiivsete, negatiivsete ja neutraalsete sõnade koguväärtus, et tuvastada üldine meeleolu.
+✅ Kui reaalajas tõlkimine on saadaval, proovige veel mõnda lauset&#46; Võrrelge tulemusi näidistega ja arutlege, millal võivad erinevad tõlkevalikud kasulikud olla&#46;
 
-See lähenemisviis on kergesti petetav, nagu võisite näha Marvin'i ülesandes – lause `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` on sarkastiline, negatiivse meeleoluga lause, kuid lihtne algoritm tuvastab 'great', 'wonderful', 'glad' kui positiivsed ja 'waste', 'lost' ja 'dark' kui negatiivsed. Üldine meeleolu on segatud nende vastuoluliste sõnade tõttu.
+## Sentimentanalüüs
 
-✅ Peatu hetkeks ja mõtle, kuidas me inimestena sarkasmi edastame. Toonimuutus mängib suurt rolli. Proovige öelda fraas "Well, that film was awesome" erinevatel viisidel, et avastada, kuidas teie hääl edastab tähendust.
+Teine valdkond, kus masinõpe võib väga hästi toimida, on sentimentanalüüs&#46; Sentimendi määramiseks ilma masinõppeta võib tuvastada sõnad ja fraasid, mis on „positiivsed“ ja „negatiivsed“&#46; Seejärel saab uue tekstilõigu puhul positiivsete, negatiivsete ja neutraalsete sõnade väärtused kokku liita, et määrata teksti üldine sentiment&#46; 
 
-### ML lähenemisviisid
+Nagu võisite Marvini ülesandes näha, on seda lähenemisviisi lihtne eksitada – lause `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` väljendab sarkastilist negatiivset sentimenti, kuid lihtne algoritm tunneb sõnad „great“, „wonderful“ ja „glad“ positiivsetena ning „waste“, „lost“ ja „dark“ negatiivsetena&#46; Üldist sentimenti mõjutavad need vastandlikud sõnad&#46;
 
-ML lähenemisviis oleks käsitsi koguda negatiivseid ja positiivseid tekstikogumeid – näiteks säutse, filmide arvustusi või midagi, kus inimene on andnud hinnangu *ja* kirjaliku arvamuse. Seejärel saab NLP-tehnikaid rakendada arvamustele ja hinnangutele, nii et mustrid ilmnevad (nt positiivsetes filmide arvustustes esineb fraas 'Oscar worthy' sagedamini kui negatiivsetes arvustustes, või positiivsetes restoranide arvustustes öeldakse 'gourmet' palju sagedamini kui 'disgusting').
+✅ Peatuge hetkeks ja mõelge, kuidas me inimestena sarkasmi edasi anname&#46; Hääle intonatsioonil on suur roll&#46; Öelge fraas „Well, that film was awesome“ eri viisidel ja märgake, kuidas teie hääl tähendust edasi annab&#46;
 
-> ⚖️ **Näide**: Kui töötaksite poliitiku kontoris ja arutlusel oleks uus seadus, võiksid valijad kontorisse kirjutada e-kirju, mis toetavad või on vastu konkreetsele uuele seadusele. Oletame, et teie ülesandeks oleks lugeda e-kirju ja sorteerida need kahte hunnikusse, *poolt* ja *vastu*. Kui e-kirju oleks palju, võiksite olla ülekoormatud, püüdes neid kõiki lugeda. Kas poleks tore, kui robot saaks need kõik teie eest läbi lugeda, neid mõista ja öelda, millisesse hunnikusse iga e-kiri kuulub? 
+### Masinõppepõhised lähenemisviisid
+
+Masinõppepõhise lähenemisviisi korral kogutaks käsitsi kokku negatiivse ja positiivse sisuga tekstid – säutsud, filmiretsensioonid või muu, millele inimene on hinde andnud *ja* kirjaliku arvamuse lisanud&#46; Seejärel saab arvamustele ja hinnetele rakendada NLP&#45;meetodeid, et ilmneksid mustrid (näiteks kasutavad positiivsed filmiretsensioonid fraasi „Oscarile kandideerimist väärt“ sagedamini kui negatiivsed filmiretsensioonid või ütlevad positiivsed restoraniretsensioonid „gurmee“ palju sagedamini kui „vastik“&#46;).
+
+> ⚖️ **Näide**: Kui töötaksite poliitiku büroos ja arutlusel oleks uus seadus, võiksid valijad saata büroole e&#45;kirju, milles nad seadust toetavad või selle vastu on&#46; Oletame, et teie ülesanne on e&#45;kirjad läbi lugeda ja jagada need kahte kuhja&#58; *poolt* ja *vastu*. Kui e&#45;kirju oleks palju, võiks nende kõigi läbilugemine osutuda üle jõu käivaks&#46; Kas poleks tore, kui robot saaks need kõik teie eest läbi lugeda, neist aru saada ja öelda, millisesse hunnikusse iga e&#45;kiri kuulub? 
 > 
-> Üks viis selle saavutamiseks on kasutada masinõpet. Treeniksite mudelit osa *vastu* e-kirjade ja osa *poolt* e-kirjadega. Mudel seostaks fraase ja sõnu tõenäolisemalt vastu- või poolt-pooltega, *kuid see ei mõistaks sisu*, ainult seda, et teatud sõnad ja mustrid esinevad tõenäolisemalt vastu- või poolt-poolte e-kirjades. Testiksite seda mõne e-kirjaga, mida te ei kasutanud mudeli treenimiseks, ja vaataks, kas see jõuab samale järeldusele kui teie. Kui olete mudeli täpsusega rahul, saaksite tulevasi e-kirju töödelda ilma, et peaksite igaüht lugema.
+> Üks võimalus selle saavutamiseks on kasutada masinõpet&#46; Treeniksite mudelit osaga *vastu olevatest* kirjadest ja osaga *poolt olevatest* kirjadest&#46; Mudel seostaks tõenäoliselt teatud fraase ja sõnu vastuseisu või toetusega, *kuid see ei mõistaks sisu*, vaid teaks üksnes, et teatud sõnad ja mustrid esinevad tõenäolisemalt *vastu olevas* või *poolt olevas* kirjas&#46; Võiksite katsetada seda mõne e&#45;kirjaga, mida te mudeli treenimiseks ei kasutanud, ja vaadata, kas see jõuab teiega samale järeldusele&#46; Kui olete mudeli täpsusega rahul, saate edaspidi e&#45;kirju töödelda, ilma et peaksite igaühte ise läbi lugema&#46;
 
-✅ Kas see protsess kõlab nagu protsessid, mida olete kasutanud eelnevates tundides?
+✅ Kas see protsess meenutab mõnda varasemates õppetundides kasutatud protsessi?
 
-## Harjutus - meeleolukad laused
+## Harjutus – sentimenti väljendavad laused
 
-Meeleolu mõõdetakse *polariteediga* vahemikus -1 kuni 1, kus -1 on kõige negatiivsem meeleolu ja 1 on kõige positiivsem. Meeleolu mõõdetakse ka skooriga vahemikus 0 - 1 objektiivsuse (0) ja subjektiivsuse (1) jaoks.
+Sentimenti mõõdetakse *polaarsusega* vahemikus &#45;1 kuni 1&#58; &#45;1 tähendab kõige negatiivsemat ja 1 kõige positiivsemat sentimenti&#46; Objektiivsust mõõdetakse ka skaalal 0–1 (0) ning subjektiivsust&#46; (1).
 
-Vaadake uuesti Jane Austeni *Uhkus ja eelarvamus*. Tekst on saadaval siin: [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Allpool olev näidis näitab lühikest programmi, mis analüüsib raamatu esimese ja viimase lause meeleolu ning kuvab selle polariteedi ja subjektiivsuse/objektiivsuse skoori.
+Vaadake uuesti Jane Austeni teost *Uhkus ja eelarvamus*. Tekst on saadaval siin&#58; [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm)&#46; Allolevas näites analüüsib lühike programm raamatu esimese ja viimase lause sentimenti ning kuvab nende polaarsuse ja subjektiivsuse/ning objektiivsuse skoori&#46;
 
-Selle ülesande jaoks peaksite kasutama `TextBlob`-i raamatukogu (kirjeldatud eespool), et määrata `sentiment` (te ei pea ise meeleolu kalkulaatorit kirjutama).
+See harjutus töötab kohapeal TextBlobiga, mis kuulub [kursuse nõuete hulka](../../../../requirements.txt)&#46; Kui teete ainult seda harjutust, installige see aktiivsesse keskkonda käsuga `python -m pip install textblob` &#46; Te ei vaja raamatu allalaadimist ega `deep-translator` nende kahe lause hindamiseks&#46;
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Näete järgmist väljundit:
+Lugege iga lause kõrvale prinditud `polarity` ja `subjectivity` väärtusi&#46; Millise lause hindab TextBlob positiivsemaks? Võrrelge selle valikut oma hinnanguga sõnadele *hea õnn* ja *suurim tänutunne*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## Väljakutse – kontrollige sentimendi polaarsust
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
-
-## Väljakutse - kontrollige meeleolu polariteeti
-
-Teie ülesanne on määrata, kasutades meeleolu polariteeti, kas *Uhkus ja eelarvamus* sisaldab rohkem absoluutselt positiivseid lauseid kui absoluutselt negatiivseid. Selle ülesande jaoks võite eeldada, et polariteedi skoor 1 või -1 on absoluutselt positiivne või negatiivne vastavalt.
+Teie ülesanne on sentimendi polaarsuse abil kindlaks teha, kas teoses *Uhkus ja eelarvamus* on täiesti positiivseid lauseid rohkem kui täiesti negatiivseid&#46; Selle ülesande puhul võite eeldada, et polaarsusskoor 1 tähendab täiesti positiivset ja &#45;1 täiesti negatiivset sentimenti&#46;
 
 **Sammud:**
 
-1. Laadige alla [Uhkus ja eelarvamus](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) Project Gutenbergist .txt-failina. Eemaldage metaandmed faili algusest ja lõpust, jättes alles ainult originaalteksti.
-2. Avage fail Pythonis ja ekstraheerige sisu stringina.
-3. Looge TextBlob, kasutades raamatu stringi.
-4. Analüüsige raamatu iga lauset tsüklis.
-   1. Kui polariteet on 1 või -1, salvestage lause positiivsete või negatiivsete sõnumite massiivi või loendisse.
-5. Lõpus printige välja kõik positiivsed ja negatiivsed laused (eraldi) ning nende arv.
+1. Valige **Plain Text UTF-8** raamatu [Project Gutenbergi lehel](https://www.gutenberg.org/ebooks/1342)&#46; Salvestage fail nimega `pride.txt` märkmiku kõrvale, kus programmi käivitate&#46; Eemaldage algusest ja lõpust metaandmed ning jätke alles ainult raamatu tekst&#46; Kogu raamatu harjutuse jaoks vajab TextBlob ka NLTK ingliskeelsete lausete tokeniseerijat&#58; käivitage aktiivses keskkonnas üks kord `python -m nltk.downloader punkt_tab` &#46;
+2. Avage fail Pythonis ja eraldage selle sisu stringina
+3. Looge raamatu stringi põhjal TextBlob
+4. Analüüsige tsüklis raamatu iga lauset
+   1. Kui polaarsus on 1 või &#45;1, salvestage lause positiivsete või negatiivsete sõnumite massiivi või loendisse
+5. Lõpus väljastage kõik positiivsed ja negatiivsed laused (eraldi) ning kummagi arv&#46;
 
 Siin on näidis [lahendus](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
 ✅ Teadmiste kontroll
 
-1. Meeleolu põhineb lauses kasutatud sõnadel, kuid kas kood *mõistab* sõnu?
-2. Kas arvate, et meeleolu polariteet on täpne, või teisisõnu, kas te *nõustute* skooridega?
-   1. Eelkõige, kas nõustute või ei nõustu järgmiste lausete absoluutse **positiivse** polariteediga?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. Sentiment põhineb lauses kasutatud sõnadel, aga kas kood *mõistab* neid sõnu?
+2. Kas teie arvates on sentimendi polaarsus täpne ehk kas te *nõustute* skooridega?
+   1. Eelkõige, kas nõustute või ei nõustu sellega, et järgmiste lausete polaarsus on täiesti **positiivne** ?
+      * „Milline suurepärane isa teil on, tüdrukud!,“ ütles ta, kui uks oli suletud&#46;
+      * „Olete vist härra Darcy hindamise lõpetanud,“ ütles preili Bingley; „ja palun, millisele tulemusele jõudsite?“ „Olen täiesti veendunud, et härra Darcyl pole ühtegi puudust&#46;“
+      * Kui imeliselt sellised asjad juhtuvad!
+      * Ma ei salli maailmas midagi sellist rohkem kui seda&#46;
+      * Charlotte on minu arvates suurepärane majapidaja&#46;
+      * „See on tõesti võrratu“!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. Järgmised 3 lauset said absoluutse positiivse meeleolu skoori, kuid lähemal lugemisel ei ole need positiivsed laused. Miks arvas meeleolu analüüs, et need olid positiivsed laused?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Kas nõustute või ei nõustu järgmiste lausete absoluutse **negatiivse** polariteediga?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. Järgmised kolm lauset said absoluutse positiivse sentimenti hinnangu, kuid lähemal vaatlusel pole need positiivsed laused. Miks pidas sentimentanalüüs neid positiivseteks?
+      * Küll ma olen õnnelik, kui tema viibimine Netherfieldis läbi saab!” „Sooviksin, et oskaksin öelda midagi, mis teid lohutaks,“ vastas Elizabeth; „aga see on täiesti üle minu võimete.
+      * Kui ma vaid näeksin teid õnnelikuna!
+      * Meie mure, kallis Lizzy, on väga suur.
+   3. Kas nõustute või ei nõustu järgmiste lausete absoluutse **negatiivse** polaarsusega?
+      - Kõik jälestavad tema uhkust.
+      - „Tahaksin teada, kuidas ta võõraste seltsis käitub.“ „Siis saad teada — aga valmistu millekski väga kohutavaks.“
+      - Paus mõjus Elizabethi tunnetele kohutavalt.
+      - See oleks kohutav.!
 
-✅ Iga Jane Austeni austaja mõistab, et ta kasutab sageli oma raamatuid, et kritiseerida Inglise regendiajastu ühiskonna naeruväärsemaid aspekte. Elizabeth Bennett, *Uhkus ja eelarvamus* peategelane, on terav ühiskonna vaatleja (nagu autor ise) ja tema keel on sageli tugevalt nüansirikas. Isegi Mr. Darcy (lugu armastuse huvi) märgib Elizabethi mängulist ja kiuslikku keelekasutust: "Olen olnud teie tuttav piisavalt kaua, et teada, et leiate suurt naudingut aeg-ajalt arvamuste väljendamisest, mis tegelikult ei ole teie omad."
+✅ Iga Jane Austeni austaja mõistab, et ta kasutab oma raamatuid sageli Inglise regendiaja ühiskonna naeruväärsemate külgede kritiseerimiseks. Elizabeth Bennett, peategelane romaanis *Uhkus ja eelarvamus*, on tähelepanelik ühiskonnaelu vaatleja (nagu autor) ning tema keelekasutus on sageli väga nüansirikas. Isegi härra Darcy (loo armastushuvi) märgib Elizabethi mängulist ja tögavat keelekasutust: „Olen sind piisavalt kaua tundnud, et teada, kui suurt naudingut pakub sulle aeg-ajalt arvamuste avaldamine, mis tegelikult pole sinu omad.“
 
 ---
 
 ## 🚀Väljakutse
 
-Kas suudate Marvin'i veelgi paremaks muuta, ekstraheerides kasutaja sisendist muid omadusi?
+Kas suudad Marvinit veelgi paremaks muuta, eraldades kasutaja sisendist muid tunnuseid?
 
-## [Järgneva loengu test](https://ff-quizzes.netlify.app/en/ml/)
-## Ülevaade ja iseseisev õppimine
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-Tekstist sentimenti tuvastamiseks on palju erinevaid viise. Mõelge ärirakendustele, mis võiksid seda tehnikat kasutada. Mõelge ka sellele, kuidas see võib valesti minna. Lugege rohkem keerukate ettevõtetele mõeldud süsteemide kohta, mis analüüsivad sentimenti, näiteks [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Katsetage mõningaid ülaltoodud "Uhkus ja eelarvamus" lauseid ja vaadake, kas see suudab tuvastada nüansse.
+## Kordamine ja iseseisev õpe
 
-## Ülesanne
+Sentimenti saab tekstist hinnata mitmel moel. Mõelge, millised ärirakendused võiksid seda tehnikat kasutada ja kuidas see võib valesti minna. Vaadake uuesti üle *Uhkus ja eelarvamus* ülaltoodud näited: millise konteksti või nüansi jätab sõnapõhine skoor arvestamata?
 
-[Luulelitsents](assignment.md)
+## Ülesanne 
+
+[Poeetiline vabadus](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

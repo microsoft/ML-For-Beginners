@@ -1,153 +1,153 @@
 # Giới thiệu về học máy
 
-## [Bài quiz trước bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra trước bài học](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML for beginners - Introduction to Machine Learning for Beginners](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
+[![ML cho người mới bắt đầu - Giới thiệu về học máy cho người mới bắt đầu](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-> 🎥 Nhấn vào hình ảnh trên để xem video ngắn hướng dẫn bài học này.
+> 🎥 Nhấp vào hình ảnh phía trên để xem video ngắn hướng dẫn bài học này.
 
-Chào mừng bạn đến với khóa học về học máy cổ điển dành cho người mới bắt đầu! Cho dù bạn hoàn toàn mới với chủ đề này, hay là một người thực hành ML có kinh nghiệm muốn làm mới kiến thức ở một lĩnh vực, chúng tôi rất vui được chào đón bạn tham gia! Chúng tôi muốn tạo ra một điểm khởi đầu thân thiện cho việc học ML của bạn và rất mong nhận được, phản hồi, và tiếp thu [phản hồi](https://github.com/microsoft/ML-For-Beginners/discussions) của bạn.
+Chào mừng bạn đến với khóa học học máy cổ điển dành cho người mới bắt đầu! Dù bạn hoàn toàn mới với chủ đề này hay là một người làm ML giàu kinh nghiệm muốn ôn lại một lĩnh vực nào đó, chúng tôi rất vui khi có bạn tham gia! Chúng tôi muốn tạo một điểm khởi đầu thân thiện cho hành trình học ML của bạn và rất mong được đánh giá, phản hồi và tiếp nhận [ý kiến đóng góp của bạn](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Introduction to ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
+[![Giới thiệu về ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
 
-> 🎥 Nhấn vào hình ảnh trên để xem video: John Guttag của MIT giới thiệu về học máy
+> 🎥 Nhấp vào hình ảnh phía trên để xem video: John Guttag của MIT giới thiệu về học máy
 
 ---
 ## Bắt đầu với học máy
 
-Trước khi bắt đầu với chương trình học này, bạn cần chuẩn bị máy tính và sẵn sàng chạy các notebook cục bộ.
+Trước khi bắt đầu chương trình học này, bạn cần thiết lập máy tính để có thể chạy notebook ngay trên máy.
 
-- **Cấu hình máy của bạn với các video này**. Sử dụng các liên kết dưới đây để học [cách cài đặt Python](https://youtu.be/CXZYvNRIAKM) trên hệ thống của bạn và [cài đặt môi trường soạn thảo mã](https://youtu.be/EU8eayHWoZg) để phát triển.
-- **Học Python**. Bạn cũng nên có hiểu biết cơ bản về [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), một ngôn ngữ lập trình hữu ích cho các nhà khoa học dữ liệu mà chúng ta sẽ dùng trong khóa học này.
-- **Học Node.js và JavaScript**. Chúng tôi cũng sử dụng JavaScript vài lần trong khóa học khi xây dựng các ứng dụng web, vì vậy bạn cần cài đặt [node](https://nodejs.org) và [npm](https://www.npmjs.com/), cũng như có sẵn [Visual Studio Code](https://code.visualstudio.com/) để phát triển cả Python và JavaScript.
-- **Tạo tài khoản GitHub**. Nếu bạn tìm đến chúng tôi ở đây trên [GitHub](https://github.com), có thể bạn đã có tài khoản, nhưng nếu chưa thì hãy tạo một tài khoản và sau đó fork chương trình học này để sử dụng riêng. (Bạn cũng có thể đánh dấu sao cho chúng tôi nhé 😊)
-- **Tìm hiểu Scikit-learn**. Làm quen với [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), một bộ thư viện ML mà chúng tôi tham khảo trong các bài học này.
+- **Thiết lập máy tính của bạn bằng các video này**. Hãy sử dụng các liên kết sau để tìm hiểu [cách cài đặt Python](https://youtu.be/CXZYvNRIAKM) trên hệ thống của bạn và [cách thiết lập trình soạn thảo văn bản](https://youtu.be/EU8eayHWoZg) để phát triển.
+- **Học Python**. Bạn cũng nên có hiểu biết cơ bản về [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), một ngôn ngữ lập trình hữu ích cho các nhà khoa học dữ liệu mà chúng tôi sử dụng trong khóa học này.
+- **Học Node.js và JavaScript**. Chúng tôi cũng sử dụng JavaScript đôi lần trong khóa học này khi xây dựng ứng dụng web, vì vậy bạn cần cài đặt [node](https://nodejs.org) và [npm](https://www.npmjs.com/) , đồng thời có sẵn [Visual Studio Code](https://code.visualstudio.com/) để phát triển bằng Python và JavaScript.
+- **Tạo tài khoản GitHub**. Vì bạn đã tìm thấy chúng tôi trên [GitHub](https://github.com), có thể bạn đã có tài khoản; nếu chưa, hãy tạo một tài khoản rồi fork chương trình học này để sử dụng cho riêng mình. (Bạn cũng có thể tặng chúng tôi một ngôi sao 😊)
+- **Tìm hiểu Scikit-learn**. Làm quen với [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), bộ thư viện ML được nhắc đến trong các bài học này.
 
 ---
 ## Học máy là gì?
 
-Thuật ngữ 'học máy' là một trong những thuật ngữ phổ biến và được sử dụng nhiều nhất hiện nay. Có khả năng khá cao là bạn đã ít nhất một lần nghe thuật ngữ này nếu bạn có một số kiến thức về công nghệ, bất kể bạn làm việc trong lĩnh vực nào. Tuy nhiên, cơ chế của học máy là điều bí ẩn đối với đa số mọi người. Đối với người mới bắt đầu học máy, chủ đề này đôi khi có thể cảm thấy choáng ngợp. Do đó, điều quan trọng là hiểu học máy thực sự là gì, và học về nó từng bước, thông qua các ví dụ thực tế.
+Thuật ngữ 'học máy' là một trong những thuật ngữ phổ biến và được sử dụng thường xuyên nhất hiện nay. Nếu có chút hiểu biết về công nghệ, bất kể bạn làm việc trong lĩnh vực nào, rất có thể bạn đã từng nghe thuật ngữ này ít nhất một lần. Tuy nhiên, cơ chế của học máy vẫn còn là điều bí ẩn với hầu hết mọi người. Với người mới bắt đầu học máy, chủ đề này đôi khi có thể khiến họ choáng ngợp. Vì vậy, điều quan trọng là phải hiểu học máy thực sự là gì và tìm hiểu từng bước thông qua các ví dụ thực tế.
 
 ---
-## Đường cong "Hype"
+## Đường cong cường điệu
 
-![ml hype curve](../../../../translated_images/vi/hype.07183d711a17aafe.webp)
+![đường cong cường điệu của ML](../../../../translated_images/vi/hype.07183d711a17aafe.webp)
 
-> Google Trends cho thấy 'đường cong hype' gần đây của thuật ngữ 'machine learning'
-
----
-## Một vũ trụ bí ẩn
-
-Chúng ta sống trong một vũ trụ đầy những bí ẩn thú vị. Những nhà khoa học vĩ đại như Stephen Hawking, Albert Einstein, và nhiều người khác đã dành cả cuộc đời mình để tìm kiếm thông tin có ý nghĩa nhằm khám phá những bí ẩn của thế giới xung quanh chúng ta. Đây là điều kiện con người học hỏi: Một đứa trẻ học những điều mới và khám phá cấu trúc của thế giới của chúng theo từng năm khi lớn lên thành người trưởng thành.
+> Google Trends cho thấy 'đường cong cường điệu' gần đây của thuật ngữ 'học máy'
 
 ---
-## Bộ não của trẻ em
+## Vũ trụ bí ẩn
 
-Bộ não và các giác quan của trẻ nhận biết các sự vật xung quanh và từ từ học các mẫu ẩn của cuộc sống giúp trẻ tạo ra các quy tắc logic để nhận dạng các mẫu đã học. Quá trình học của bộ não con người khiến con người trở thành sinh vật tinh vi nhất trên thế giới này. Học liên tục bằng cách khám phá các mẫu ẩn rồi đổi mới dựa trên những mẫu đó giúp chúng ta làm cho bản thân trở nên tốt hơn và tốt hơn trong suốt cuộc đời. Khả năng học này và năng lực tiến hóa có liên quan đến một khái niệm gọi là [độ dẻo não](https://www.simplypsychology.org/brain-plasticity.html). Bề ngoài, chúng ta có thể vẽ một số điểm tương đồng truyền cảm hứng giữa quá trình học của bộ não con người và các khái niệm trong học máy.
+Chúng ta sống trong một vũ trụ đầy những điều bí ẩn hấp dẫn. Những nhà khoa học vĩ đại như Stephen Hawking, Albert Einstein và nhiều người khác đã dành cả cuộc đời để tìm kiếm những thông tin có ý nghĩa giúp vén màn bí ẩn của thế giới xung quanh. Đó là bản chất của việc học ở con người: một đứa trẻ học những điều mới và khám phá cấu trúc thế giới của mình qua từng năm khi lớn lên đến tuổi trưởng thành.
+
+---
+## Bộ não của trẻ
+
+Bộ não và các giác quan của trẻ cảm nhận những sự việc xung quanh rồi dần dần học được các quy luật ẩn giấu của cuộc sống, giúp trẻ hình thành những quy tắc logic để nhận diện các mẫu đã học. Quá trình học tập của bộ não khiến con người trở thành sinh vật sống tinh vi nhất trên thế giới này. Việc liên tục học hỏi bằng cách khám phá các quy luật ẩn giấu rồi đổi mới dựa trên những quy luật đó giúp chúng ta ngày càng hoàn thiện trong suốt cuộc đời. Năng lực học tập và khả năng phát triển này gắn liền với một khái niệm gọi là [tính dẻo của não bộ](https://www.simplypsychology.org/brain-plasticity.html). Xét ở bề ngoài, chúng ta có thể rút ra một số điểm tương đồng mang tính khích lệ giữa quá trình học tập của bộ não con người và các khái niệm về học máy.
 
 ---
 ## Bộ não con người
 
-[Bộ não con người](https://www.livescience.com/29365-human-brain.html) nhận biết các sự vật trong thế giới thực, xử lý thông tin nhận biết được, đưa ra quyết định hợp lý và thực hiện các hành động dựa trên hoàn cảnh. Đây chính là những gì ta gọi là hành xử thông minh. Khi chúng ta lập trình một mô hình hành xử thông minh cho máy, đó gọi là trí tuệ nhân tạo (AI).
+Bộ [não người](https://www.livescience.com/29365-human-brain.html) cảm nhận sự vật từ thế giới thực, xử lý thông tin đã cảm nhận, đưa ra quyết định hợp lý và thực hiện một số hành động nhất định tùy theo hoàn cảnh. Đó là điều chúng ta gọi là hành xử thông minh. Khi lập trình một bản mô phỏng quy trình hành vi thông minh này cho máy móc, nó được gọi là trí tuệ nhân tạo (AI).
 
 ---
 ## Một số thuật ngữ
 
-Mặc dù các thuật ngữ có thể gây nhầm lẫn, học máy (ML) là một phần quan trọng của trí tuệ nhân tạo. **ML liên quan đến việc sử dụng các thuật toán chuyên biệt để khai thác thông tin có ý nghĩa và tìm các mẫu ẩn từ dữ liệu để hỗ trợ quá trình ra quyết định hợp lý**.
+Dù các thuật ngữ này dễ bị nhầm lẫn, học máy (ML) là một nhánh quan trọng của trí tuệ nhân tạo. **ML tập trung vào việc sử dụng các thuật toán chuyên biệt để khám phá thông tin có ý nghĩa và tìm ra các quy luật ẩn trong dữ liệu được cảm nhận, nhằm củng cố quá trình ra quyết định hợp lý**.
 
 ---
 ## AI, ML, Học sâu
 
-![AI, ML, deep learning, data science](../../../../translated_images/vi/ai-ml-ds.537ea441b124ebf6.webp)
+![AI, ML, học sâu, khoa học dữ liệu](../../../../translated_images/vi/ai-ml-ds.537ea441b124ebf6.webp)
 
-> Sơ đồ thể hiện mối quan hệ giữa AI, ML, học sâu và khoa học dữ liệu. Đồ họa thông tin bởi [Jen Looper](https://twitter.com/jenlooper) lấy cảm hứng từ [bức tranh này](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
-
----
-## Các khái niệm sẽ học
-
-Trong chương trình học này, chúng ta sẽ chỉ trình bày các khái niệm cốt lõi của học máy mà người mới bắt đầu cần biết. Chúng ta gọi đó là 'học máy cổ điển' chủ yếu sử dụng Scikit-learn, một thư viện xuất sắc mà nhiều học sinh dùng để học các kiến thức cơ bản. Để hiểu các khái niệm rộng hơn về trí tuệ nhân tạo hoặc học sâu, kiến thức nền chắc chắn về học máy là điều không thể thiếu, và chúng tôi xin được cung cấp điều đó tại đây.
+> Sơ đồ thể hiện mối quan hệ giữa AI, ML, học sâu và khoa học dữ liệu. Đồ họa thông tin của [Jen Looper](https://twitter.com/jenlooper) lấy cảm hứng từ [hình minh họa này](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## Trong khóa học này bạn sẽ học:
+## Các khái niệm sẽ tìm hiểu
+
+Trong chương trình học này, chúng ta sẽ chỉ đề cập đến những khái niệm cốt lõi về học máy mà người mới bắt đầu cần biết. Chúng ta sẽ tập trung vào cái gọi là 'học máy cổ điển', chủ yếu sử dụng Scikit-learn, một thư viện tuyệt vời được nhiều học viên dùng để tìm hiểu các kiến thức cơ bản. Để hiểu các khái niệm rộng hơn về trí tuệ nhân tạo hoặc học sâu, kiến thức nền tảng vững chắc về học máy là điều không thể thiếu; vì vậy, chúng tôi muốn cung cấp kiến thức đó tại đây.
+
+---
+## Trong khóa học này, bạn sẽ tìm hiểu:
 
 - các khái niệm cốt lõi của học máy
 - lịch sử của ML
 - ML và tính công bằng
-- các kỹ thuật hồi quy ML
-- các kỹ thuật phân loại ML
-- các kỹ thuật tập cụm ML
-- các kỹ thuật xử lý ngôn ngữ tự nhiên ML
-- các kỹ thuật dự báo chuỗi thời gian ML
+- các kỹ thuật ML về hồi quy
+- các kỹ thuật ML về phân loại
+- các kỹ thuật ML về phân cụm
+- các kỹ thuật ML về xử lý ngôn ngữ tự nhiên
+- các kỹ thuật ML về dự báo chuỗi thời gian
 - học tăng cường
-- các ứng dụng thực tế cho ML
+- các ứng dụng ML trong thực tế
 
 ---
-## Những gì chúng ta sẽ không học
+## Những nội dung chúng ta sẽ không đề cập
 
 - học sâu
 - mạng nơ-ron
-- trí tuệ nhân tạo (AI)
+- AI
 
-Để mang lại trải nghiệm học tốt hơn, chúng ta sẽ tránh các phức tạp của mạng nơ-ron, học sâu - xây dựng mô hình nhiều lớp sử dụng mạng nơ-ron - và AI, những chủ đề này sẽ được thảo luận trong một chương trình học khác. Chúng tôi cũng sẽ cung cấp một chương trình khoa học dữ liệu sắp tới để tập trung vào khía cạnh lớn hơn của lĩnh vực này.
-
----
-## Tại sao nên học học máy?
-
-Từ góc nhìn hệ thống, học máy được định nghĩa là việc tạo ra các hệ thống tự động có thể học các mẫu ẩn từ dữ liệu để hỗ trợ đưa ra các quyết định thông minh.
-
-Động lực này được lấy cảm hứng một cách lỏng lẻo từ cách bộ não con người học một số điều dựa trên dữ liệu nó nhận biết từ thế giới bên ngoài.
-
-✅ Hãy nghĩ trong một phút tại sao một doanh nghiệp lại muốn thử sử dụng chiến lược học máy thay vì tạo một bộ quy tắc được lập trình cứng nhắc.
+Để giúp trải nghiệm học tập tốt hơn, chúng ta sẽ tránh đi sâu vào những nội dung phức tạp như mạng nơ-ron, 'học sâu' — xây dựng mô hình nhiều lớp bằng mạng nơ-ron — và AI; chúng sẽ được đề cập trong một chương trình học khác. Chúng tôi cũng sẽ cung cấp chương trình học khoa học dữ liệu trong thời gian tới để tập trung vào khía cạnh đó của lĩnh vực rộng lớn này.
 
 ---
-## Tại sao chất lượng dữ liệu quan trọng
+## Vì sao nên học máy?
 
-Dữ liệu chất lượng cao cải thiện hiệu quả mô hình. Dữ liệu kém chất lượng hoặc nhiễu có thể dẫn đến dự đoán không chính xác, ngay cả khi sử dụng các thuật toán học máy tiên tiến.
+Xét từ góc độ hệ thống, học máy được định nghĩa là việc tạo ra các hệ thống tự động có thể học những quy luật ẩn từ dữ liệu để hỗ trợ đưa ra quyết định thông minh.
+
+Động lực này phần nào lấy cảm hứng từ cách bộ não con người học hỏi một số điều dựa trên dữ liệu mà nó cảm nhận được từ thế giới bên ngoài.
+
+✅ Hãy dành một phút suy nghĩ xem vì sao một doanh nghiệp muốn thử sử dụng các chiến lược học máy thay vì tạo một hệ thống dựa trên các quy tắc được lập trình cứng.
+
+---
+## Vì sao chất lượng dữ liệu quan trọng
+
+Dữ liệu chất lượng cao giúp cải thiện hiệu suất mô hình. Dữ liệu kém chất lượng hoặc nhiễu có thể dẫn đến dự đoán không chính xác, ngay cả khi sử dụng các thuật toán học máy tiên tiến.
 
 ---
 ## Ứng dụng của học máy
 
-Ứng dụng của học máy hiện nay gần như ở khắp mọi nơi, và phổ biến như dữ liệu đang lưu thông trong xã hội chúng ta, được tạo ra bởi điện thoại thông minh, các thiết bị kết nối và các hệ thống khác. Xét về tiềm năng khổng lồ của các thuật toán học máy hiện đại, các nhà nghiên cứu đã khám phá khả năng của chúng trong việc giải quyết các vấn đề thực tế đa chiều và đa ngành với nhiều kết quả tích cực.
+Ngày nay, các ứng dụng của học máy hiện diện gần như ở khắp mọi nơi và phổ biến chẳng kém gì dữ liệu đang lưu chuyển trong xã hội chúng ta, được tạo ra bởi điện thoại thông minh, thiết bị kết nối và các hệ thống khác. Xét đến tiềm năng to lớn của các thuật toán học máy tiên tiến nhất, các nhà nghiên cứu đã và đang tìm hiểu khả năng giải quyết những vấn đề thực tế đa chiều và liên ngành của chúng, với nhiều kết quả tích cực.
 
 ---
 ## Ví dụ về ứng dụng ML
 
-**Bạn có thể sử dụng học máy theo nhiều cách**:
+**Bạn có thể ứng dụng học máy theo nhiều cách**:
 
-- Để dự đoán khả năng bệnh từ lịch sử hoặc báo cáo y tế của bệnh nhân.
-- Dùng dữ liệu thời tiết để dự báo các sự kiện thời tiết.
-- Để hiểu tâm trạng của một đoạn văn bản.
-- Để phát hiện tin giả nhằm ngăn chặn sự lan truyền tuyên truyền.
+- Dự đoán khả năng mắc bệnh dựa trên bệnh sử hoặc hồ sơ y tế của bệnh nhân.
+- Tận dụng dữ liệu thời tiết để dự đoán các hiện tượng thời tiết.
+- Phân tích sắc thái cảm xúc của văn bản.
+- Phát hiện tin giả để ngăn chặn sự lan truyền của tuyên truyền sai lệch.
 
-Tài chính, kinh tế, khoa học trái đất, không gian, kỹ thuật y sinh, khoa học nhận thức và thậm chí các lĩnh vực nhân văn đã áp dụng học máy để giải quyết các vấn đề nặng về xử lý dữ liệu trong lĩnh vực của mình.
+Các lĩnh vực tài chính, kinh tế, khoa học Trái Đất, khám phá không gian, kỹ thuật y sinh, khoa học nhận thức và thậm chí cả khoa học xã hội nhân văn đã ứng dụng học máy để giải quyết những vấn đề khó khăn, đòi hỏi xử lý nhiều dữ liệu trong lĩnh vực của mình.
 
 ---
 ## Kết luận
 
-Học máy tự động hóa quá trình khám phá mẫu bằng cách tìm ra các hiểu biết có ý nghĩa từ dữ liệu thực tế hoặc dữ liệu được tạo ra. Nó đã chứng minh giá trị cao trong các ứng dụng kinh doanh, y tế và tài chính, cùng nhiều lĩnh vực khác.
+Học máy tự động hóa quá trình khám phá quy luật bằng cách tìm ra những thông tin chuyên sâu có ý nghĩa từ dữ liệu thực tế hoặc dữ liệu được tạo ra. Công nghệ này đã chứng minh giá trị to lớn trong các ứng dụng kinh doanh, y tế, tài chính và nhiều lĩnh vực khác.
 
-Trong tương lai gần, việc hiểu các kiến thức cơ bản về học máy sẽ trở thành điều bắt buộc đối với mọi người từ bất kỳ lĩnh vực nào do sự phổ biến rộng rãi của nó.
+Trong tương lai gần, việc hiểu những kiến thức cơ bản về học máy sẽ trở thành điều cần thiết đối với mọi người thuộc mọi lĩnh vực, do công nghệ này đang được ứng dụng rộng rãi.
 
 ---
 # 🚀 Thử thách
 
-Phác thảo, trên giấy hoặc sử dụng ứng dụng trực tuyến như [Excalidraw](https://excalidraw.com/), hiểu biết của bạn về sự khác biệt giữa AI, ML, học sâu, và khoa học dữ liệu. Thêm một vài ý tưởng về các vấn đề mà mỗi kỹ thuật này giỏi giải quyết.
+Hãy phác thảo trên giấy hoặc dùng một ứng dụng trực tuyến như [Excalidraw](https://excalidraw.com/), những hiểu biết của bạn về sự khác biệt giữa AI, ML, học sâu và khoa học dữ liệu. Hãy nêu thêm một số loại vấn đề mà mỗi kỹ thuật này có thể giải quyết hiệu quả.
 
-# [Bài quiz sau bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+# [Bài kiểm tra sau bài học](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
 # Ôn tập & Tự học
 
-Để tìm hiểu thêm về cách bạn có thể làm việc với các thuật toán ML trên đám mây, hãy theo dõi [Lộ trình học](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+Để tìm hiểu thêm về cách làm việc với các thuật toán ML trên nền tảng đám mây, hãy theo dõi [Lộ trình học tập](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
 
-Tham gia [Lộ trình học](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) về kiến thức cơ bản của ML.
+Hãy tham gia [Lộ trình học tập](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) về những kiến thức cơ bản của ML.
 
 ---
 # Bài tập
 
-[Khởi động và chạy](assignment.md)
+[Bắt đầu và sẵn sàng sử dụng](assignment.md)
 
 ---
 

@@ -1,31 +1,31 @@
-# Модели за клъстериране в машинното обучение
+# Модели за клъстеризация в машинното обучение
 
-Клъстерирането е задача в машинното обучение, при която се търсят обекти, които си приличат, и ги групира в групи, наречени клъстери. Това, което отличава клъстерирането от други подходи в машинното обучение, е, че нещата се случват автоматично; всъщност може да се каже, че е противоположно на обучението с учител.
+Клъстеризацията е задача в машинното обучение, при която се търсят обекти, които си приличат, и те се групират в групи, наречени клъстери. Това, което отличава клъстеризацията от другите подходи в машинното обучение, е, че процесът се извършва автоматично — всъщност спокойно можем да кажем, че тя е противоположност на обучението с учител.
 
-## Регионална тема: модели за клъстериране за музикалните вкусове на нигерийската аудитория 🎧
+## Регионална тема: модели за клъстеризация на музикалните вкусове на нигерийската публика 🎧
 
-Нигерия има разнообразна аудитория с разнообразни музикални вкусове. Използвайки данни, изтеглени от Spotify (вдъхновени от [това статия](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), нека разгледаме някои популярни музикални песни в Нигерия. Този набор от данни включва информация за 'танцувалност', 'акустичност', сила на звука, 'говоримост', популярност и енергия на различни песни. Ще бъде интересно да открием закономерности в тези данни!
+Разнообразната публика в Нигерия има разнообразни музикални вкусове. Използвайки данни, извлечени от Spotify (вдъхновени от [тази статия](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), нека разгледаме популярна музика в Нигерия. Този набор от данни включва информация за различни песни: оценките им за „танцувалност“, „акустичност“, сила на звука, „речевост“, популярност и енергичност. Ще бъде интересно да открием закономерности в тези данни!
 
-![Плоча за грамофон](../../../translated_images/bg/turntable.f2b86b13c53302dc.webp)
+![Грамофон](../../../translated_images/bg/turntable.f2b86b13c53302dc.webp)
 
-> Снимка от <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Марсела Ласкоцки</a> в <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Снимка от <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> в <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-В тази серия уроци ще откриете нови начини за анализ на данни, използвайки техники за клъстериране. Клъстерирането е особено полезно, когато наборът ви от данни няма етикети. Ако има етикети, тогава техники за класификация, като тези, които научихте в предишните уроци, може да бъдат по-полезни. Но в случаи, когато търсите групиране на неетикирани данни, клъстерирането е отличен начин да се открият закономерности.
+В тази поредица от уроци ще откриете нови начини за анализ на данни с помощта на техники за клъстеризация. Клъстеризацията е особено полезна, когато наборът ви от данни няма етикети. Ако има етикети, тогава техниките за класификация, като тези, които научихте в предишните уроци, може да са по-подходящи. Но когато искате да групирате данни без етикети, клъстеризацията е чудесен начин да откриете закономерности.
 
-> Има полезни инструменти с нисък код, които могат да ви помогнат да научите как да работите с модели за клъстериране. Опитайте [Azure ML за тази задача](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Има полезни инструменти с малко кодиране, които могат да ви помогнат да научите повече за работата с модели за клъстеризация. Опитайте [Azure ML за тази задача](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Уроци
 
-1. [Въведение в клъстерирането](1-Visualize/README.md)
-2. [Клъстериране с K-средни](2-K-Means/README.md)
+1. [Въведение в клъстеризацията](1-Visualize/README.md)
+2. [Клъстеризация K-Means](2-K-Means/README.md)
 
-## Автори
+## Благодарности
 
-Тези уроци бяха написани с 🎶 от [Джен Лупър](https://www.twitter.com/jenlooper) с полезни рецензии от [Ришит Дагли](https://rishit_dagli/) и [Мохаммад Сакиб Хан Инан](https://twitter.com/Sakibinan).
+Тези уроци бяха написани с 🎶 от [Jen Looper](https://www.twitter.com/jenlooper) с полезни рецензии от [Rishit Dagli](https://twitter.com/rishit_dagli) и [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-Наборът от данни [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) е източник от Kaggle, изтеглен от Spotify.
+Наборът от данни [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) е взет от Kaggle и е събран чрез извличане на данни от Spotify.
 
-Полезни примери с K-средни, които помогнаха за създаването на този урок, включват това [изследване на ириси](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), този [въведение в запис](https://www.kaggle.com/prashant111/k-means-clustering-with-python) и този [хипотетичен пример с НПО](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Полезни примери за K-Means, допринесли за създаването на този урок, включват това [изследване на набора от данни iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), този [въвеждащ notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python), както и хипотетичен пример за неправителствена организация от потребителя на Kaggle ankandash, който вече не е достъпен.
 
 ---
 

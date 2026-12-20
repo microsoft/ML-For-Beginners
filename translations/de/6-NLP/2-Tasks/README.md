@@ -1,46 +1,46 @@
-# Häufige Aufgaben und Techniken der Verarbeitung natürlicher Sprache
+# Gängige Aufgaben und Verfahren der Verarbeitung natürlicher Sprache
 
-Für die meisten Aufgaben der *Verarbeitung natürlicher Sprache* muss der zu verarbeitende Text in kleinere Einheiten zerlegt, analysiert und die Ergebnisse gespeichert oder mit Regeln und Datensätzen abgeglichen werden. Diese Aufgaben ermöglichen es dem Programmierer, die _Bedeutung_ oder _Absicht_ oder lediglich die _Häufigkeit_ von Begriffen und Wörtern in einem Text abzuleiten.
+Bei den meisten *Aufgaben der Verarbeitung natürlicher Sprache* muss der zu verarbeitende Text zerlegt und untersucht werden; die Ergebnisse werden gespeichert oder mit Regeln und Datensätzen abgeglichen. Diese Aufgaben ermöglichen es Programmierenden, die _Bedeutung_ oder _Absicht_ oder lediglich die _Häufigkeit_ von Begriffen und Wörtern in einem Text abzuleiten.
 
-## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Lassen Sie uns gängige Techniken zur Verarbeitung von Texten entdecken. In Kombination mit maschinellem Lernen helfen diese Techniken, große Mengen an Text effizient zu analysieren. Bevor wir jedoch ML auf diese Aufgaben anwenden, sollten wir die Probleme verstehen, mit denen ein NLP-Spezialist konfrontiert ist.
+Entdecken wir gängige Verfahren zur Textverarbeitung. In Verbindung mit maschinellem Lernen helfen sie dir, große Textmengen effizient zu analysieren. Bevor wir ML auf diese Aufgaben anwenden, wollen wir jedoch zunächst die Herausforderungen verstehen, denen Fachleute für NLP begegnen.
 
-## Häufige Aufgaben in der NLP
+## Gängige Aufgaben der NLP
 
-Es gibt verschiedene Möglichkeiten, einen Text zu analysieren, an dem Sie arbeiten. Es gibt Aufgaben, die Sie durchführen können, und durch diese Aufgaben können Sie ein Verständnis für den Text gewinnen und Schlussfolgerungen ziehen. Diese Aufgaben werden in der Regel in einer bestimmten Reihenfolge durchgeführt.
+Es gibt verschiedene Möglichkeiten, einen Text zu analysieren. Du kannst verschiedene Aufgaben ausführen, um den Text besser zu verstehen und Schlussfolgerungen zu ziehen. Üblicherweise führst du diese Aufgaben nacheinander aus.
 
 ### Tokenisierung
 
-Wahrscheinlich ist das Erste, was die meisten NLP-Algorithmen tun müssen, den Text in Token oder Wörter zu zerlegen. Obwohl dies einfach klingt, kann es durch die Berücksichtigung von Satzzeichen und unterschiedlichen Wort- und Satzgrenzen in verschiedenen Sprachen kompliziert werden. Es kann erforderlich sein, verschiedene Methoden anzuwenden, um die Abgrenzungen zu bestimmen.
+Wahrscheinlich müssen die meisten NLP-Algorithmen als Erstes den Text in Tokens oder Wörter aufteilen. Das klingt einfach, doch Satzzeichen sowie die Wort- und Satztrennzeichen verschiedener Sprachen müssen berücksichtigt werden, was die Aufgabe knifflig machen kann. Möglicherweise musst du verschiedene Methoden verwenden, um die Grenzen zu bestimmen.
 
-![Tokenisierung](../../../../6-NLP/2-Tasks/images/tokenization.png)
+![Tokenisierung](../../../../translated_images/de/tokenization.1641a160c66cd2d9.webp)
 > Tokenisierung eines Satzes aus **Stolz und Vorurteil**. Infografik von [Jen Looper](https://twitter.com/jenlooper)
 
 ### Einbettungen
 
-[Wort-Einbettungen](https://wikipedia.org/wiki/Word_embedding) sind eine Möglichkeit, Ihre Textdaten numerisch darzustellen. Einbettungen werden so durchgeführt, dass Wörter mit ähnlicher Bedeutung oder Wörter, die zusammen verwendet werden, in Clustern gruppiert werden.
+[Worteinbettungen](https://wikipedia.org/wiki/Word_embedding) sind eine Möglichkeit, deine Textdaten in Zahlen umzuwandeln. Dabei werden Wörter so eingebettet, dass Wörter mit ähnlicher Bedeutung oder Wörter, die häufig zusammen verwendet werden, nahe beieinander gruppiert werden.
 
-![Wort-Einbettungen](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "Ich habe den größten Respekt vor Ihren Nerven, sie sind meine alten Freunde." - Wort-Einbettungen für einen Satz aus **Stolz und Vorurteil**. Infografik von [Jen Looper](https://twitter.com/jenlooper)
+![Worteinbettungen](../../../../translated_images/de/embedding.2cf8953c4b3101d1.webp)
+> „Ich habe die größte Achtung vor Ihren Nerven, sie sind meine alten Freunde.“ – Worteinbettungen für einen Satz aus **Stolz und Vorurteil**. Infografik von [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Probieren Sie [dieses interessante Tool](https://projector.tensorflow.org/) aus, um mit Wort-Einbettungen zu experimentieren. Wenn Sie auf ein Wort klicken, werden Cluster ähnlicher Wörter angezeigt: 'Spielzeug' gruppiert sich mit 'Disney', 'Lego', 'Playstation' und 'Konsole'.
+✅ Probiere [dieses interessante Tool](https://projector.tensorflow.org/) aus, um mit Worteinbettungen zu experimentieren. Wenn du auf ein Wort klickst, werden Gruppen ähnlicher Wörter angezeigt: „toy“ wird mit „disney“, „lego“, „playstation“ und „console“ gruppiert.
 
-### Parsing & Part-of-Speech-Tagging
+### Parsing und Wortarten-Tagging
 
-Jedes tokenisierte Wort kann als Wortart (Part of Speech) markiert werden – z. B. als Substantiv, Verb oder Adjektiv. Der Satz `der schnelle rote Fuchs sprang über den faulen braunen Hund` könnte beispielsweise wie folgt markiert werden: Fuchs = Substantiv, sprang = Verb.
+Jedes tokenisierte Wort kann als Wortart gekennzeichnet werden – als Substantiv, Verb oder Adjektiv. Der Satz `the quick red fox jumped over the lazy brown dog` könnte mit fox = Substantiv und jumped = Verb als Wortarten markiert werden.
 
-![Parsing](../../../../6-NLP/2-Tasks/images/parse.png)
+![Parsing](../../../../translated_images/de/parse.d0c5bbe1106eae8f.webp)
 
 > Parsing eines Satzes aus **Stolz und Vorurteil**. Infografik von [Jen Looper](https://twitter.com/jenlooper)
 
-Parsing bedeutet, zu erkennen, welche Wörter in einem Satz miteinander in Beziehung stehen – zum Beispiel ist `der schnelle rote Fuchs sprang` eine Adjektiv-Substantiv-Verb-Sequenz, die von der Sequenz `fauler brauner Hund` getrennt ist.
+Beim Parsing wird erkannt, welche Wörter in einem Satz miteinander verbunden sind – zum Beispiel `the quick red fox jumped` ist eine Adjektiv-Substantiv-Verb-Folge, die sich von der `lazy brown dog` Folge unterscheidet.  
 
 ### Wort- und Phrasenhäufigkeiten
 
-Ein nützliches Verfahren bei der Analyse eines großen Textkorpus ist der Aufbau eines Wörterbuchs mit allen interessanten Wörtern oder Phrasen und deren Häufigkeit. Die Phrase `der schnelle rote Fuchs sprang über den faulen braunen Hund` hat beispielsweise eine Wortfrequenz von 2 für das Wort "der".
+Ein nützliches Verfahren zur Analyse eines großen Textbestands besteht darin, ein Wörterbuch mit allen interessierenden Wörtern oder Phrasen und ihrer jeweiligen Häufigkeit zu erstellen. Die Phrase `the quick red fox jumped over the lazy brown dog` hat eine Worthäufigkeit von 2 für den Artikel „the“.
 
-Schauen wir uns einen Beispieltext an, in dem wir die Häufigkeit von Wörtern zählen. Rudyard Kiplings Gedicht "The Winners" enthält die folgende Strophe:
+Sehen wir uns einen Beispieltext an, in dem wir die Häufigkeit von Wörtern zählen. Rudyard Kiplings Gedicht „The Winners“ enthält die folgende Strophe:
 
 ```output
 What the moral? Who rides may read.
@@ -51,80 +51,82 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Da die Häufigkeit von Phrasen je nach Bedarf groß- und kleinschreibungsempfindlich sein kann, hat die Phrase `a friend` eine Häufigkeit von 2, `the` eine Häufigkeit von 6 und `travels` eine Häufigkeit von 2.
+Da bei Phrasenhäufigkeiten die Groß- und Kleinschreibung je nach Bedarf ignoriert oder berücksichtigt werden kann, hat die Phrase `a friend` eine Häufigkeit von 2 und `the` eine Häufigkeit von 6, und `travels` kommt 2-mal vor.
 
 ### N-Gramme
 
-Ein Text kann in Sequenzen von Wörtern einer bestimmten Länge aufgeteilt werden: ein einzelnes Wort (Unigramm), zwei Wörter (Bigramme), drei Wörter (Trigramme) oder eine beliebige Anzahl von Wörtern (N-Gramme).
+Ein Text kann in Wortfolgen einer festgelegten Länge unterteilt werden: ein einzelnes Wort (Unigramm), zwei Wörter (Bigramme), drei Wörter (Trigramme) oder eine beliebige Anzahl von Wörtern (N-Gramme).
 
-Zum Beispiel ergibt `der schnelle rote Fuchs sprang über den faulen braunen Hund` mit einem N-Gramm-Wert von 2 die folgenden N-Gramme:
+Zum Beispiel erzeugt `the quick red fox jumped over the lazy brown dog` bei einer N-Gramm-Größe von 2 die folgenden N-Gramme:
 
-1. der schnelle  
-2. schnelle rote  
-3. rote Fuchs  
-4. Fuchs sprang  
-5. sprang über  
-6. über den  
-7. den faulen  
-8. faulen braunen  
-9. braunen Hund  
+1. the quick 
+2. quick red 
+3. red fox
+4. fox jumped 
+5. jumped over 
+6. over the 
+7. the lazy 
+8. lazy brown 
+9. brown dog
 
-Es könnte einfacher sein, dies als ein gleitendes Fenster über den Satz zu visualisieren. Hier ist es für N-Gramme mit 3 Wörtern, wobei das N-Gramm in jedem Satz hervorgehoben ist:
+Man kann sich das leichter als ein über den Satz gleitendes Fenster vorstellen. Hier sind N-Gramme aus jeweils 3 Wörtern dargestellt; in jedem Satz ist das N-Gramm fett hervorgehoben:
 
-1.   <u>**der schnelle rote**</u> Fuchs sprang über den faulen braunen Hund  
-2.   der **<u>schnelle rote Fuchs</u>** sprang über den faulen braunen Hund  
-3.   der schnelle **<u>rote Fuchs sprang</u>** über den faulen braunen Hund  
-4.   der schnelle rote **<u>Fuchs sprang über</u>** den faulen braunen Hund  
-5.   der schnelle rote Fuchs **<u>sprang über den</u>** faulen braunen Hund  
-6.   der schnelle rote Fuchs sprang **<u>über den faulen</u>** braunen Hund  
-7.   der schnelle rote Fuchs sprang über <u>**den faulen braunen**</u> Hund  
-8.   der schnelle rote Fuchs sprang über den **<u>faulen braunen Hund</u>**  
+1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
+2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
+3.   the quick **<u>red fox jumped</u>** over the lazy brown dog
+4.   the quick red **<u>fox jumped over</u>** the lazy brown dog
+5.   the quick red fox **<u>jumped over the</u>** lazy brown dog
+6.   the quick red fox jumped **<u>over the lazy</u>** brown dog
+7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
+8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
-![N-Gramme gleitendes Fenster](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![Gleitfenster für N-Gramme](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-Gramm-Wert von 3: Infografik von [Jen Looper](https://twitter.com/jenlooper)
+> N-Gramm-Wert 3: Infografik von [Jen Looper](https://twitter.com/jenlooper)
 
 ### Extraktion von Nominalphrasen
 
-In den meisten Sätzen gibt es ein Substantiv, das das Subjekt oder Objekt des Satzes ist. Im Englischen ist es oft daran erkennbar, dass ihm 'a', 'an' oder 'the' vorangestellt ist. Das Identifizieren des Subjekts oder Objekts eines Satzes durch die 'Extraktion der Nominalphrase' ist eine gängige Aufgabe in der NLP, wenn versucht wird, die Bedeutung eines Satzes zu verstehen.
+In den meisten Sätzen gibt es ein Substantiv, das Subjekt oder Objekt des Satzes ist. Im Englischen ist es oft daran zu erkennen, dass ihm „a“, „an“ oder „the“ vorangestellt ist. Das Subjekt oder Objekt eines Satzes durch „Extraktion der Nominalphrase“ zu bestimmen, ist eine gängige NLP-Aufgabe, wenn die Bedeutung eines Satzes ermittelt werden soll.
 
-✅ Im Satz "I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.", können Sie die Nominalphrasen identifizieren?
+✅ Kannst du in dem Satz „Ich kann weder die Stunde noch den Ort, den Blick oder die Worte genau bestimmen, die den Grundstein legten. Das ist zu lange her. Ich war bereits mittendrin, bevor mir klar wurde, dass ich angefangen hatte.“ die Nominalphrasen erkennen?
 
-Im Satz `der schnelle rote Fuchs sprang über den faulen braunen Hund` gibt es 2 Nominalphrasen: **schneller roter Fuchs** und **fauler brauner Hund**.
+Im Satz `the quick red fox jumped over the lazy brown dog` gibt es 2 Nominalphrasen: **quick red fox** und **lazy brown dog**.
 
-### Sentiment-Analyse
+### Sentimentanalyse
 
-Ein Satz oder Text kann auf seine Stimmung analysiert werden, also wie *positiv* oder *negativ* er ist. Die Stimmung wird in *Polarität* und *Objektivität/Subjektivität* gemessen. Die Polarität wird von -1,0 bis 1,0 (negativ bis positiv) und die Objektivität von 0,0 bis 1,0 (am objektivsten bis am subjektivsten) gemessen.
+Ein Satz oder Text kann daraufhin analysiert werden, ob er *positiv* oder *negativ* ist. Das Sentiment wird anhand von *Polarität* und *Objektivität/Subjektivität*. Die Polarität wird auf einer Skala von -1,0 bis 1,0 gemessen (von negativ bis positiv) und auf einer Skala von 0,0 bis 1,0 (von am objektivsten bis am subjektivsten).
 
-✅ Später lernen Sie, dass es verschiedene Möglichkeiten gibt, die Stimmung mithilfe von maschinellem Lernen zu bestimmen. Eine Möglichkeit besteht jedoch darin, eine Liste von Wörtern und Phrasen zu haben, die von einem menschlichen Experten als positiv oder negativ kategorisiert wurden, und dieses Modell auf Text anzuwenden, um einen Polaritätswert zu berechnen. Können Sie sehen, wie dies in einigen Fällen funktioniert und in anderen weniger gut?
+✅ Später lernst du verschiedene Möglichkeiten kennen, mithilfe von maschinellem Lernen das Sentiment zu bestimmen. Eine Möglichkeit besteht darin, eine Liste von Wörtern und Phrasen zu verwenden, die von Fachleuten als positiv oder negativ kategorisiert wurden, und dieses Modell auf Texte anzuwenden, um einen Polaritätswert zu berechnen. Kannst du erkennen, in welchen Situationen das funktionieren würde und in welchen weniger gut?
+
+NLP-Tools lernen Muster aus den Texten, mit denen sie trainiert wurden. Daher können sie sich je nach Sprache, Dialekt und kulturellem Kontext unterschiedlich verhalten. Ein Sentimentwert erfasst möglicherweise weder Sarkasmus noch Redewendungen, Verneinungen oder den Gesprächskontext. Betrachte den Wert als Hinweis für weitere Untersuchungen, nicht als Urteil über eine Person.
 
 ### Flexion
 
-Die Flexion ermöglicht es Ihnen, ein Wort zu nehmen und die Einzahl oder Mehrzahl des Wortes zu erhalten.
+Mithilfe der Flexion kannst du ein Wort nehmen und seine Singular- oder Pluralform bilden.
 
 ### Lemmatisierung
 
-Ein *Lemma* ist die Grundform oder das Stammwort für eine Gruppe von Wörtern, zum Beispiel haben *flog*, *fliegt*, *fliegend* das Lemma des Verbs *fliegen*.
+Ein *Lemma* ist die Grundform oder das Stichwort einer Wortgruppe, zum Beispiel haben *flew*, *flies*, *flying* das Verb *fly*.
 
-Es gibt auch nützliche Datenbanken für NLP-Forscher, insbesondere:
+Für die NLP-Forschung stehen außerdem nützliche Datenbanken zur Verfügung, insbesondere:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) ist eine Datenbank von Wörtern, Synonymen, Antonymen und vielen anderen Details für jedes Wort in vielen verschiedenen Sprachen. Es ist unglaublich nützlich beim Erstellen von Übersetzungen, Rechtschreibprüfungen oder Sprachwerkzeugen jeglicher Art.
+[WordNet](https://wordnet.princeton.edu/) ist eine Datenbank mit Wörtern, Synonymen, Antonymen und vielen weiteren Informationen zu Wörtern in zahlreichen Sprachen. Sie ist äußerst nützlich, wenn Übersetzungen, Rechtschreibprüfungen oder Sprachwerkzeuge jeglicher Art entwickelt werden sollen.
 
 ## NLP-Bibliotheken
 
-Glücklicherweise müssen Sie nicht alle diese Techniken selbst entwickeln, da es ausgezeichnete Python-Bibliotheken gibt, die Entwicklern, die nicht auf die Verarbeitung natürlicher Sprache oder maschinelles Lernen spezialisiert sind, den Zugang erleichtern. In den nächsten Lektionen werden Sie mehr Beispiele dazu sehen, aber hier lernen Sie einige nützliche Beispiele kennen, die Ihnen bei der nächsten Aufgabe helfen.
+Zum Glück musst du nicht alle diese Verfahren selbst entwickeln, denn es gibt hervorragende Python-Bibliotheken, die sie auch für Entwicklerinnen und Entwickler leicht zugänglich machen, die nicht auf die Verarbeitung natürlicher Sprache oder maschinelles Lernen spezialisiert sind. In den nächsten Lektionen findest du weitere Beispiele. Hier lernst du jedoch einige nützliche Beispiele kennen, die dir bei der nächsten Aufgabe helfen.
 
-### Übung - Verwendung der `TextBlob`-Bibliothek
+### Übung – Verwendung der `TextBlob` Bibliothek
 
-Lassen Sie uns eine Bibliothek namens TextBlob verwenden, da sie hilfreiche APIs für diese Arten von Aufgaben enthält. TextBlob "steht auf den Schultern von [NLTK](https://nltk.org) und [pattern](https://github.com/clips/pattern) und arbeitet gut mit beiden zusammen." Es enthält eine beträchtliche Menge an ML in seiner API.
+Wir verwenden die Bibliothek TextBlob, da sie hilfreiche APIs für diese Aufgaben enthält. TextBlob „steht auf den Schultern von Riesen wie [NLTK](https://nltk.org) und [pattern](https://github.com/clips/pattern)und funktioniert mit beiden hervorragend“. Die API enthält eine beträchtliche Menge an integriertem ML.
 
-> Hinweis: Ein nützlicher [Quick Start](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart)-Leitfaden ist für TextBlob verfügbar und wird erfahrenen Python-Entwicklern empfohlen.
+> Hinweis: Ein hilfreicher [Schnellstart](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) Leitfaden für TextBlob ist verfügbar und wird erfahrenen Python-Entwicklern empfohlen 
 
-Wenn Sie versuchen, *Nominalphrasen* zu identifizieren, bietet TextBlob mehrere Optionen für Extraktoren, um Nominalphrasen zu finden.
+Beim Versuch, *Nominalphrasen*, zu erkennen, bietet TextBlob mehrere Extraktoren zur Auswahl. 
 
-1. Schauen Sie sich `ConllExtractor` an.
+1. Sieh dir `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -138,24 +140,24 @@ Wenn Sie versuchen, *Nominalphrasen* zu identifizieren, bietet TextBlob mehrere 
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Was passiert hier? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) ist "Ein Nominalphrasen-Extraktor, der Chunk-Parsing verwendet, das mit dem ConLL-2000-Trainingskorpus trainiert wurde." ConLL-2000 bezieht sich auf die Konferenz zur computergestützten Verarbeitung natürlicher Sprache im Jahr 2000. Jedes Jahr veranstaltete die Konferenz einen Workshop, um ein schwieriges NLP-Problem zu lösen, und 2000 war es das Chunking von Nominalphrasen. Ein Modell wurde auf dem Wall Street Journal trainiert, mit "Abschnitten 15-18 als Trainingsdaten (211727 Token) und Abschnitt 20 als Testdaten (47377 Token)". Sie können die verwendeten Verfahren [hier](https://www.clips.uantwerpen.be/conll2000/chunking/) und die [Ergebnisse](https://ifarm.nl/erikt/research/np-chunking.html) einsehen.
+    > Was passiert hier? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) an: „Ein Nominalphrasen-Extraktor, der Chunk-Parsing verwendet, das mit dem Trainingskorpus ConLL-2000 trainiert wurde.“ ConLL-2000 bezieht sich auf die Konferenz von 2000 zum computergestützten Lernen natürlicher Sprache. Die Konferenz veranstaltete jedes Jahr einen Workshop, um ein schwieriges NLP-Problem anzugehen. Im Jahr 2000 ging es um das Erkennen von Nominalphrasen. Ein Modell wurde anhand des Wall Street Journal trainiert, wobei „die Abschnitte 15–18 als Trainingsdaten (211727 Tokens) und Abschnitt 20 als Testdaten (47377 Tokens)verwendet wurden“. Den [Beitrag zur Shared Task](https://aclanthology.org/W00-0726/) und die [Ergebnisse](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Herausforderung - Verbesserung Ihres Bots mit NLP
+### Herausforderung – verbessere deinen Bot mit NLP
 
-In der vorherigen Lektion haben Sie einen sehr einfachen Q&A-Bot erstellt. Jetzt machen Sie Marvin etwas einfühlsamer, indem Sie Ihre Eingabe auf Stimmung analysieren und eine passende Antwort ausgeben. Sie müssen auch eine `noun_phrase` identifizieren und dazu weitere Eingaben anfordern.
+In der vorherigen Lektion hast du einen sehr einfachen Frage-Antwort-Bot erstellt. Jetzt machst du Marvin etwas einfühlsamer, indem du die Stimmung deiner Eingabe analysierst und eine passende Antwort ausgibst. Außerdem musst du ein `noun_phrase` erkennen und danach fragen.
 
-Ihre Schritte beim Erstellen eines besseren Konversationsbots:
+So gehst du vor, um einen besseren Konversationsbot zu erstellen:
 
-1. Anweisungen ausgeben, die den Benutzer darüber informieren, wie er mit dem Bot interagieren soll.
-2. Schleife starten  
-   1. Benutzereingabe akzeptieren  
-   2. Wenn der Benutzer um Beendigung bittet, dann beenden  
-   3. Benutzereingabe verarbeiten und passende Stimmungsantwort bestimmen  
-   4. Wenn eine Nominalphrase in der Stimmung erkannt wird, diese pluralisieren und weitere Eingaben zu diesem Thema anfordern  
-   5. Antwort ausgeben  
-3. Zurück zu Schritt 2  
+1. Gib Anweisungen aus, die dem Benutzer erklären, wie er mit dem Bot interagiert
+2. Starte eine Schleife 
+   1. Nimm eine Benutzereingabe entgegen
+   2. Wenn der Benutzer den Beenden-Befehl eingegeben hat, beende das Programm
+   3. Verarbeite die Benutzereingabe und ermittle eine passende Antwort auf das Sentiment
+   4. Wenn im Sentiment eine Nominalphrase erkannt wird, bilde den Plural und bitte um weitere Angaben zu diesem Thema
+   5. Gib eine Antwort aus
+3. Springe zurück zu Schritt 2
 
-Hier ist der Codeausschnitt, um die Stimmung mit TextBlob zu bestimmen. Beachten Sie, dass es nur vier *Abstufungen* der Stimmungsantwort gibt (Sie könnten mehr hinzufügen, wenn Sie möchten):
+Hier ist ein Codeausschnitt, mit dem sich das Sentiment mithilfe von TextBlob bestimmen lässt. Beachte, dass es nur vier *Abstufungen* für Sentiment-Antworten gibt (du kannst aber gern weitere hinzufügen):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Hier ist eine Beispielausgabe zur Orientierung (Benutzereingaben beginnen mit >):
+Hier findest du eine Beispielausgabe zur Orientierung (Die Benutzereingaben stehen in den Zeilen, die mit >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Eine mögliche Lösung für die Aufgabe finden Sie [hier](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+beginnen. Eine mögliche Lösung für die Aufgabe ist [hier](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
 ✅ Wissensüberprüfung
 
-1. Glauben Sie, dass die einfühlsamen Antworten jemanden dazu bringen könnten, zu denken, dass der Bot sie tatsächlich versteht?  
-2. Macht das Identifizieren der Nominalphrase den Bot glaubwürdiger?  
-3. Warum könnte das Extrahieren einer 'Nominalphrase' aus einem Satz nützlich sein?
+1. Glaubst du, die einfühlsamen Antworten würden jemanden „täuschen“ und glauben lassen, der Bot habe ihn tatsächlich verstanden?
+2. Wird der Bot durch das Erkennen der Nominalphrase „glaubwürdiger“?
+3. Warum ist es sinnvoll, eine „Nominalphrase“ aus einem Satz zu extrahieren?
 
 ---
 
-Implementieren Sie den Bot aus der vorherigen Wissensüberprüfung und testen Sie ihn mit einem Freund. Kann er sie täuschen? Können Sie Ihren Bot glaubwürdiger machen?
+Implementiere den Bot aus der vorherigen Wissensüberprüfung und teste ihn an einem Freund oder einer Freundin. Kann er diese Person täuschen? Kannst du deinen Bot „glaubwürdiger“ machen?
 
-## 🚀Herausforderung
+## 🚀 Herausforderung
 
-Nehmen Sie eine Aufgabe aus der vorherigen Wissensüberprüfung und versuchen Sie, sie zu implementieren. Testen Sie den Bot mit einem Freund. Kann er sie täuschen? Können Sie Ihren Bot glaubwürdiger machen?
+Wähle eine Aufgabe aus der vorherigen Wissensüberprüfung und versuche, sie zu implementieren. Teste den Bot an einem Freund oder einer Freundin. Kann er diese Person täuschen? Kannst du deinen Bot „glaubwürdiger“ machen?
 
-## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-In den nächsten Lektionen werden Sie mehr über Sentiment-Analyse erfahren. Recherchieren Sie diese interessante Technik in Artikeln wie diesen auf [KDNuggets](https://www.kdnuggets.com/tag/nlp).
+In den nächsten Lektionen erfährst du mehr über Sentimentanalyse. Informiere dich über dieses interessante Verfahren, zum Beispiel in Artikeln wie diesen auf [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## Aufgabe 
 
-[Bringen Sie einen Bot zum Antworten](assignment.md)
+[Lass einen Bot antworten](assignment.md)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

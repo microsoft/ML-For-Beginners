@@ -1,23 +1,25 @@
-# Posdata: Aplicaciones reales del aprendizaje automático clásico
+# Posdata: Aplicaciones del aprendizaje automático clásico en el mundo real
 
-En esta sección del currículo, se te presentarán algunas aplicaciones reales del aprendizaje automático clásico. Hemos investigado en internet para encontrar artículos y documentos técnicos sobre aplicaciones que han utilizado estas estrategias, evitando redes neuronales, aprendizaje profundo e inteligencia artificial tanto como sea posible. Aprende cómo se utiliza el aprendizaje automático en sistemas empresariales, aplicaciones ecológicas, finanzas, arte y cultura, entre otros.
+En esta sección del plan de estudios, conocerás algunas aplicaciones reales del aprendizaje automático clásico. Hemos recorrido internet en busca de artículos y documentos técnicos sobre aplicaciones que han empleado estas estrategias, evitando en la medida de lo posible las redes neuronales, el aprendizaje profundo y la inteligencia artificial. Descubre cómo se utiliza el aprendizaje automático en sistemas empresariales, aplicaciones ecológicas, finanzas, arte y cultura, entre otros ámbitos.
 
-![chess](../../../translated_images/es/chess.e704a268781bdad8.webp)
+![ajedrez](../../../translated_images/es/chess.e704a268781bdad8.webp)
 
-> Foto por <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> en <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Foto de <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> en <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Lección
 
-1. [Aplicaciones reales del aprendizaje automático](1-Applications/README.md)
-2. [Depuración de modelos en aprendizaje automático usando componentes del panel de Responsible AI](2-Debugging-ML-Models/README.md)
+1. [Aplicaciones del aprendizaje automático en el mundo real](1-Applications/README.md)
+2. [Depuración de modelos en el aprendizaje automático mediante componentes del panel de Responsible AI](2-Debugging-ML-Models/README.md)
 
 ## Créditos
 
-"Aplicaciones reales" fue escrito por un equipo de personas, incluyendo [Jen Looper](https://twitter.com/jenlooper) y [Ornella Altunyan](https://twitter.com/ornelladotcom).
+«Aplicaciones en el mundo real» fue escrito por un equipo que incluye a [Jen Looper](https://twitter.com/jenlooper) y [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-"Depuración de modelos en aprendizaje automático usando componentes del panel de Responsible AI" fue escrito por [Ruth Yakubu](https://twitter.com/ruthieyakubu)
+«Depuración de modelos en el aprendizaje automático mediante componentes del panel de Responsible AI» fue escrito por [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,28 @@
 ## För lärare
 
-Vill du använda detta läroplan i ditt klassrum? Var så god!
+Vill du använda den här läroplanen i ditt klassrum? Gör gärna!
 
-Faktiskt kan du använda det direkt inom GitHub med GitHub Classroom.
+Du kan faktiskt använda den direkt på GitHub med GitHub Classroom.
 
-För att göra det, gör en fork av detta repo. Du kommer behöva skapa ett repo för varje lektion, så du behöver extrahera varje mapp till ett separat repo. På så sätt kan [GitHub Classroom](https://classroom.github.com/classrooms) hämta varje lektion separat.
+För att göra det forkar du det här repot. Du behöver skapa ett repo för varje lektion, så du måste extrahera varje mapp till ett separat repo. På så sätt kan [GitHub Classroom](https://classroom.github.com/classrooms) hämta varje lektion separat. 
 
-Dessa [fullständiga instruktioner](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ger dig en uppfattning om hur du ställer in ditt klassrum.
+De här [fullständiga instruktionerna](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ger dig en uppfattning om hur du konfigurerar ditt klassrum.
 
 ## Använda repot som det är
 
-Om du vill använda detta repo som det är, utan att använda GitHub Classroom, går det också bra. Du behöver kommunicera med dina studenter vilken lektion de ska arbeta med tillsammans.
+Om du vill använda repot som det ser ut just nu, utan GitHub Classroom, går det också bra. Du behöver tala om för eleverna vilken lektion ni ska arbeta med tillsammans.
 
-I ett onlineformat (Zoom, Teams eller annat) kan du skapa grupprum för quizzen och handleda studenterna för att hjälpa dem göra sig redo att lära. Sedan bjuder du in eleverna att ta quizzen och skicka in sina svar som 'issues' vid en viss tidpunkt. Du kan göra samma sak med uppgifter, om du vill att eleverna ska arbeta tillsammans öppet.
+För Python-anteckningsböcker ber du deltagarna använda Python 3.11 eller senare och installera kurspaketen från repots rotmapp med `python -m pip install -r requirements.txt`. För R-lektioner installerar du paketen som listas i `r-packages.txt` med `pak`; [kom igång-guiden](README.md#getting-started) innehåller kommandon för båda miljöerna. Vissa lektioner kräver också en datamängd eller ett extra paket som anges i lektionens README-fil.
 
-Om du föredrar ett mer privat format, be dina elever göra en fork av läroplanen, lektion för lektion, till sina egna GitHub-repos som privata repos, och ge dig tillgång. Då kan de slutföra quizzer och uppgifter privat och skicka in dem till dig via issues på ditt klassrumsrepo.
+I ett onlineformat (Zoom, Teams eller annat) kan du skapa grupprum för frågesporterna och handleda eleverna så att de är redo att lära sig. Bjud sedan in eleverna att göra frågesporterna och skicka in sina svar som ”issues” vid en viss tidpunkt. Du kan göra samma sak med uppgifter om du vill att eleverna ska samarbeta öppet.
 
-Det finns många sätt att få detta att fungera i ett onlineklassrumsformat. Vänligen låt oss veta vad som fungerar bäst för dig!
+Om du föredrar ett mer privat format kan du be eleverna att forka läroplanen, lektion för lektion, till egna privata GitHub-repon och ge dig åtkomst. Då kan de göra frågesporter och uppgifter privat och skicka in dem till dig via issues i ditt klassrumsrepo.
 
-## Vänligen ge oss dina tankar!
+Det finns många sätt att få det här att fungera i ett onlineklassrum. Berätta gärna för oss vad som fungerar bäst för dig!
 
-Vi vill göra denna läroplan användbar för dig och dina studenter. Vänligen ge oss [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Berätta gärna vad du tycker!!
+
+Vi vill att den här läroplanen ska fungera för dig och dina elever. Skicka gärna [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

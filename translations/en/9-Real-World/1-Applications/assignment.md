@@ -2,17 +2,19 @@
 
 ## Instructions
 
-In this lesson, you learned about various real-world applications that were addressed using classical machine learning. While advancements in deep learning, new AI techniques and tools, and the use of neural networks have accelerated the development of solutions in these areas, classical machine learning techniques covered in this curriculum remain highly valuable.
+In this lesson, you learned about many real-life use cases that were solved using classical ML. While the use of deep learning, new techniques and tools in AI, and leveraging neural networks has helped speed up the production of tools to help in these sectors, classic ML using the techniques in this curriculum still hold great value.
 
-For this assignment, imagine you are participating in a hackathon. Use the knowledge gained from the curriculum to propose a solution using classical machine learning to tackle a problem in one of the sectors discussed in this lesson. Prepare a presentation explaining how you plan to implement your idea. Bonus points if you can collect sample data and build a machine learning model to support your concept!
+In this assignment, imagine that you are participating in a hackathon. Use what you learned in the curriculum to propose a solution using classic ML to solve a problem in one of the sectors discussed in this lesson. Create a presentation where you discuss how you will implement your idea. Bonus points if you can gather sample data and build a ML model to support your concept!
 
 ## Rubric
 
-| Criteria | Outstanding                                                        | Satisfactory                                     | Needs Improvement      |
-| -------- | ------------------------------------------------------------------ | ------------------------------------------------ | ---------------------- |
-|          | A PowerPoint presentation is provided - bonus for creating a model | A basic, non-innovative presentation is provided | The work is incomplete |
+| Criteria | Exemplary                                                           | Adequate                                          | Needs Improvement      |
+| -------- | ------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
+|          | A PowerPoint presentation is presented - bonus for building a model | A non-innovative, basic presentation is presented | The work is incomplete |
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

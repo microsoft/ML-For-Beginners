@@ -1,25 +1,25 @@
-Namensnennung - Weitergabe unter gleichen Bedingungen 4.0 International
+Namensnennung-Weitergabe unter gleichen Bedingungen 4.0 International
 
 =======================================================================
 
 Creative Commons Corporation („Creative Commons“) ist keine Anwaltskanzlei und
-bietet keine Rechtsdienstleistungen oder Rechtsberatung an. Die Verbreitung von
-Creative Commons öffentlichen Lizenzen begründet keine Anwalt-Mandant-Beziehung oder
-eine andere Beziehung. Creative Commons stellt seine Lizenzen und zugehörigen
-Informationen „wie besehen“ zur Verfügung. Creative Commons gibt keinerlei
-Garantien hinsichtlich seiner Lizenzen, jeglichen unter deren
-Bedingungen lizenzierten Materials oder jeglicher zugehöriger Informationen. Creative Commons
-lehnt jegliche Haftung für Schäden ab, die aus deren Verwendung resultieren, soweit gesetzlich zulässig.
+erbringt keine Rechtsdienstleistungen oder Rechtsberatung. Die Verbreitung von
+öffentlichen Creative-Commons-Lizenzen begründet weder ein Mandatsverhältnis noch ein
+sonstiges Verhältnis. Creative Commons stellt seine Lizenzen und zugehörigen
+Informationen ohne Mängelgewähr zur Verfügung. Creative Commons übernimmt keine
+Gewähr für seine Lizenzen, für unter deren Bedingungen lizenzierte Materialien
+oder für zugehörige Informationen. Creative Commons
+schließt jegliche Haftung für Schäden aus ihrer Nutzung im größtmöglichen
+gesetzlich zulässigen Umfang aus.
 
+Nutzung öffentlicher Creative-Commons-Lizenzen
 
-Verwendung der Creative Commons Public Lizenzen
-
-Creative Commons Public Lizenzen bieten einen standardisierten Satz von Bedingungen,
-die Urheber und andere Rechteinhaber nutzen können, um 
-originelle Werke und andere unter Urheberrecht stehende Materialien und
-bestimmte andere im Folgenden genannte Rechte unter dieser öffentlichen Lizenz zu teilen.
-Die folgenden Überlegungen dienen nur zu Informationszwecken, sind nicht
-vollständig und bilden keinen Bestandteil unserer Lizenzen.
+Öffentliche Creative-Commons-Lizenzen enthalten standardisierte Bedingungen, die Urheberinnen und Urheber sowie andere Rechteinhaber verwenden können, um
+ursprüngliche urheberrechtlich geschützte Werke
+und andere Materialien, die dem Urheberrecht
+und bestimmten weiteren, in der nachstehenden öffentlichen Lizenz genannten Rechten unterliegen, zu teilen. Die
+folgenden Hinweise dienen ausschließlich Informationszwecken, sind nicht
+abschließend und sind nicht Bestandteil unserer Lizenzen.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,95 +54,95 @@ vollständig und bilden keinen Bestandteil unserer Lizenzen.
 
 =======================================================================
 
-Creative Commons Namensnennung - Weitergabe unter gleichen Bedingungen 4.0 International Öffentliche
+Öffentliche Creative-Commons-Lizenz Namensnennung-Weitergabe unter gleichen Bedingungen 4.0 International
 Lizenz
 
-Indem Sie die lizenzierten Rechte ausüben (siehe unten), akzeptieren und stimmen Sie zu,
-an diese Bedingungen der Creative Commons
-Namensnennung - Weitergabe unter gleichen Bedingungen 4.0 International Öffentlichen Lizenz ("öffentliche Lizenz") gebunden zu sein.
-Soweit diese öffentliche Lizenz als Vertrag ausgelegt werden kann, werden Ihnen die lizenzierten Rechte
-im Austausch für die Annahme dieser Bedingungen eingeräumt, und der Lizenzgeber gewährt Ihnen
-diese Rechte in Erwägung der Vorteile, die er durch
-die Bereitstellung des lizenzierten Materials unter diesen Bedingungen
-erhält.
+Durch die Ausübung der lizenzierten Rechte (wie unten definiert)nehmen Sie an und erklären sich damit einverstanden,
+an die Bedingungen dieser öffentlichen Creative-Commons-Lizenz
+Namensnennung-Weitergabe unter gleichen Bedingungen 4.0 International („Öffentliche
+Lizenz“). Soweit diese Öffentliche Lizenz als Vertrag ausgelegt werden kann, werden Ihnen die lizenzierten Rechte als Gegenleistung für Ihre
+Zustimmung zu diesen Bedingungen eingeräumt, und der Lizenzgeber gewährt Ihnen
+diese Rechte als Gegenleistung für die Vorteile, die der Lizenzgeber daraus zieht,
+dass er das lizenzierte Material unter diesen Bedingungen
+zur Verfügung stellt.
+Abschnitt 1 – Begriffsbestimmungen.
 
 
+a. Bearbeitetes Material bezeichnet Material, das dem Urheberrecht und verwandten
 
+  Rechten unterliegt und vom lizenzierten Material abgeleitet ist oder darauf beruht
+     und in dem das lizenzierte Material übersetzt, verändert,
+     arrangiert, umgestaltet oder anderweitig bearbeitet wird, und zwar auf eine Weise, die
+     nach dem Urheberrecht und den verwandten Rechten des
+     Lizenzgebers dessen Zustimmung erfordert. Für die Zwecke dieser Öffentlichen
+     Lizenz gilt: Wenn es sich bei dem lizenzierten Material um ein Musikwerk, eine
+     Darbietung oder eine Tonaufnahme handelt,
+     entsteht stets Bearbeitetes Material, wenn das lizenzierte Material
+     zeitlich synchronisiert mit bewegten Bildern verwendet wird.
 
+  b. Lizenz für Bearbeitende bezeichnet die Lizenz, die Sie auf Ihre Urheberrechte
+     und verwandten Rechte an Ihren Beiträgen zu Bearbeitetem Material anwenden,
+     gemäß den Bedingungen dieser Öffentlichen Lizenz.
 
-     das vom lizenzierten Material abgeleitet oder darauf basiert und in dem das lizenzierte Material übersetzt,
-     verändert, umgeordnet, transformiert oder anderweitig in einer Weise modifiziert wird, die unter den vom
-     Lizenzgeber gehaltenen Urheberrechts- und ähnlichen Rechten eine Erlaubnis erfordert. Für die Zwecke dieser öffentlichen Lizenz,
-     wo das lizenzierte Material ein Musikwerk, eine Aufführung oder eine Tonaufnahme ist,
-     entsteht stets angepasstes Material, wenn das lizenzierte Material in zeitlicher Abstimmung mit einem bewegten Bild synchronisiert wird.
+  c. BY-SA-kompatible Lizenz bezeichnet eine Lizenz, die unter
+     creativecommons.org/compatiblelicenses aufgeführt und von Creative
+     Commons als im Wesentlichen gleichwertig mit dieser Öffentlichen Lizenz anerkannt ist.
 
-  b. Lizenz des Anpassers bezeichnet die Lizenz, die Sie für Ihre Urheberrechte
-     und ähnlichen Rechte an Ihren Beiträgen zu angepasstem Material
-     gemäß den Bedingungen dieser öffentlichen Lizenz gewähren.
+  d. Urheberrecht und verwandte Rechte bezeichnet das Urheberrecht und/oder ähnliche Rechte,
+     die eng mit dem Urheberrecht verbunden sind, einschließlich, aber nicht beschränkt auf,
+     Rechte an Darbietungen, Sendungen und Tonaufnahmen sowie Datenbankrechte sui generis,
+     unabhängig davon, wie diese Rechte bezeichnet oder
+     eingeordnet werden. Für die Zwecke dieser Öffentlichen Lizenz sind die in
+     Abschnitt 2(b)(1)-(2) genannten Rechte keine Urheberrechte oder verwandten
+     Rechte.
 
-  c. BY-SA-kompatible Lizenz ist eine Lizenz, die auf
-     creativecommons.org/compatiblelicenses gelistet ist und von Creative
-     Commons als grundsätzlich äquivalent zu dieser öffentlichen Lizenz anerkannt wird.
+  e. Wirksame Technische Maßnahmen bezeichnet Maßnahmen, die ohne entsprechende Befugnis
+     nach Gesetzen, die Verpflichtungen gemäß Artikel 11 des WIPO-Urheberrechtsvertrags
+     vom 20. Dezember 1996 erfüllen, nicht umgangen werden dürfen, sowie
+     und/oder vergleichbaren internationalen
+     Übereinkünften.
 
-  d. Urheberrecht und ähnliche Rechte bedeuten Urheberrechte und/oder ähnliche Rechte,
-     die eng mit dem Urheberrecht verbunden sind, einschließlich, aber nicht beschränkt auf
-     Aufführungs-, Rundfunk-, Tonaufnahme- und sui generis-Datenbankrechte,
-
-     genannten Rechte nicht als Urheberrecht und ähnliche Rechte anzusehen.
-
-  e. Effektive technische Maßnahmen sind jene Maßnahmen, die ohne entsprechende Erlaubnis nicht umgangen werden dürfen,
-     gemäß Gesetzen, die Verpflichtungen nach Artikel 11 des am 20. Dezember 1996 angenommenen WIPO-Urheberrechtsvertrags
-     und/oder ähnlichen internationalen Abkommen erfüllen.
-
-  f. Ausnahmen und Einschränkungen sind fair use, fair dealing und/oder
-
+  f. Ausnahmen und Beschränkungen bezeichnet Fair Use, Fair Dealing und/oder
+     alle sonstigen Ausnahmen oder Beschränkungen des Urheberrechts und verwandter Rechte,
      die auf Ihre Nutzung des lizenzierten Materials Anwendung finden.
 
-  g. Lizenzbestandteile sind die Lizenzmerkmale, die im Namen
-     einer Creative Commons Public Lizenz aufgeführt sind. Die Lizenzbestandteile dieser
-     öffentlichen Lizenz sind Namensnennung und Weitergabe unter gleichen Bedingungen.
+  g. Lizenzelemente bezeichnet die Lizenzmerkmale, die im Namen
+     einer öffentlichen Creative-Commons-Lizenz aufgeführt sind. Die Lizenzelemente dieser
+     Öffentlichen Lizenz sind Namensnennung und Weitergabe unter gleichen Bedingungen.
 
   h. Lizenziertes Material bezeichnet das künstlerische oder literarische Werk, die Datenbank
-     oder anderes Material, auf das der Lizenzgeber diese öffentliche
+     oder sonstiges Material, auf das der Lizenzgeber diese Öffentliche
      Lizenz angewendet hat.
 
-  i. Lizenzierte Rechte sind die Rechte, die Ihnen unter den Bedingungen und Konditionen
-     dieser öffentlichen Lizenz gewährt werden und die sich auf alle Urheberrechte und ähnlichen Rechte erstrecken,
-     die für Ihre Nutzung des lizenzierten Materials gelten und die der Lizenzgeber zu lizenzieren berechtigt ist.
+  i. Lizenzierte Rechte bezeichnet die Ihnen vorbehaltlich der
+     Bedingungen dieser Öffentlichen Lizenz gewährten Rechte, die auf
+     alle Urheberrechte und verwandten Rechte beschränkt sind, die für Ihre Nutzung des
+     lizenzierten Materials gelten und zu deren Lizenzierung der Lizenzgeber befugt ist.
 
-  j. Lizenzgeber bezeichnet die Person(en) oder Einrichtung(en), die Rechte
-     unter dieser öffentlichen Lizenz gewähren.
+  j. Lizenzgeber bezeichnet die natürliche Person(en) oder juristische Person(en) die Rechte gewährt
+     nach dieser Öffentlichen Lizenz.
 
+  k. Teilen bezeichnet, Material der Öffentlichkeit mit beliebigen Mitteln oder
+     Verfahren bereitzustellen, für die eine Erlaubnis gemäß den lizenzierten Rechten erforderlich ist, wie etwa
+     Vervielfältigung, öffentliche Ausstellung, öffentliche Wiedergabe, Verbreitung,
+     Weitergabe, Mitteilung oder Einfuhr, und Material der Öffentlichkeit
+     zugänglich zu machen, auch auf eine Weise, die es Mitgliedern der
+     Öffentlichkeit ermöglicht, von einem Ort und zu einer Zeit ihrer
+     individuellen Wahl auf das Material zuzugreifen.
 
-     Verfahren zugänglich zu machen, die eine Erlaubnis unter den lizenzierten Rechten erfordert, wie
-     Vervielfältigung, öffentliche Anzeige, öffentliche Aufführung, Verbreitung,
-     Verbreitung, Kommunikation oder Einfuhr, und das Material so zugänglich zu machen,
-     dass die Mitglieder der Öffentlichkeit auf das Material von einem Ort und zu einer Zeit
-
-
-  l. Sui Generis Datenbankrechte sind Rechte, die nicht Urheberrechte sind
-
-     Rates vom 11. März 1996 über den rechtlichen Schutz von Datenbanken,
-     in der jeweils geänderten und/oder ersetzten Fassung, sowie anderen im Wesentlichen
-
-     Verbreitung, Kommunikation oder Import und der Bereitstellung von Material
-     für die Öffentlichkeit, einschließlich in einer Weise, die es Mitgliedern der
-     Öffentlichkeit ermöglicht, auf das Material von einem Ort und zu einer Zeit
-     zuzugreifen, die sie individuell wählen.
-
-  l. Sui Generis Datenbankrechte bedeutet Rechte, die anders als das Urheberrecht
-     aus der Richtlinie 96/9/EG des Europäischen Parlaments und des
-     Rates vom 11. März 1996 über den rechtlichen Schutz von Datenbanken
-     entstehen, in der jeweils geltenden Fassung und/oder als Nachfolger sowie andere im Wesentlichen
+  l. Datenbankrechte sui generis bezeichnet andere Rechte als das Urheberrecht,
+     die sich aus der Richtlinie 96/9/EG des Europäischen Parlaments und des
+     Rates vom 11. März 1996 über den rechtlichen Schutz von Datenbanken ergeben,
+     in der jeweils geänderten und/oder ersetzten Fassung, sowie andere im Wesentlichen
      gleichwertige Rechte überall auf der Welt.
 
-  m. You bezeichnet die Person oder Organisation, die die Lizenzierten Rechte
-     unter dieser öffentlichen Lizenz ausübt. Your hat eine entsprechende Bedeutung.
+  m. Sie bezeichnet die natürliche oder juristische Person, die die lizenzierten Rechte
+     nach dieser Öffentlichen Lizenz ausübt. Ihr hat die entsprechende Bedeutung.
 
 
-Abschnitt 2 -- Geltungsbereich.
+Abschnitt 2 – Umfang.
 
-  a. Lizenzgewährung.
+  a. Lizenzeinräumung.
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -202,7 +202,7 @@ Abschnitt 2 -- Geltungsbereich.
           the Licensor or others designated to receive attribution as
           provided in Section 3(a)(1)(A)(i).
 
-  b. Andere Rechte.
+  b. Sonstige Rechte.
 
        1. Moral rights, such as the right of integrity, are not
           licensed under this Public License, nor are publicity,
@@ -223,9 +223,9 @@ Abschnitt 2 -- Geltungsbereich.
           reserves any right to collect such royalties.
 
 
-Abschnitt 3 -- Lizenzbedingungen.
+Abschnitt 3 – Lizenzbedingungen.
 
-Ihre Ausübung der Lizenzierten Rechte unterliegt ausdrücklich den
+Die Ausübung der lizenzierten Rechte durch Sie unterliegt ausdrücklich den
 folgenden Bedingungen.
 
   a. Namensnennung.
@@ -290,67 +290,67 @@ folgenden Bedingungen.
           rights granted under the Adapter's License You apply.
 
 
-Abschnitt 4 -- Sui Generis Datenbankrechte.
+Abschnitt 4 – Datenbankrechte sui generis.
 
-Wenn die Lizenzierten Rechte Sui Generis Datenbankrechte umfassen, die
-auf Ihre Nutzung des Lizenzmaterials Anwendung finden:
+Wenn die lizenzierten Rechte Datenbankrechte sui generis umfassen, die
+für Ihre Nutzung des lizenzierten Materials gelten:
 
-  a. zur Klarstellung gewährt Ihnen Abschnitt 2(a)(1) das Recht,
-     alle oder einen wesentlichen Teil der Inhalte der Datenbank zu extrahieren,
-     wiederzuverwenden, zu reproduzieren und weiterzugeben;
+  a. Zur Klarstellung: Abschnitt 2(a)(1) räumt Ihnen das Recht ein,
+     alle oder einen wesentlichen Teil des Inhalts der Datenbank zu entnehmen, wiederzuverwenden, zu vervielfältigen und zu teilen;
+     ;
 
-  b. wenn Sie alle oder einen wesentlichen Teil der Datenbankinhalte in eine Datenbank
-     aufnehmen, an der Sie Sui Generis Datenbankrechte besitzen,
-     stellt die Datenbank, an der Sie Sui Generis Datenbankrechte besitzen
-     (jedoch nicht ihre einzelnen Inhalte) bearbeitetes Material dar,
+  b. Wenn Sie alle oder einen wesentlichen Teil des Inhalts der Datenbank
+     in eine Datenbank aufnehmen, an der Ihnen Datenbankrechte sui generis
+     zustehen, gilt die Datenbank, an der Ihnen Datenbankrechte sui generis
+     zustehen, (nicht jedoch deren einzelne Inhalte,) als Bearbeitetes Material,
 
      including for purposes of Section 3(b); and
-  c. Sie müssen die Bedingungen in Abschnitt 3(a) erfüllen, wenn Sie
-     alle oder einen wesentlichen Teil der Inhalte der Datenbank weitergeben.
+  c. Sie müssen die Bedingungen aus Abschnitt 3(a) einhalten, wenn Sie
+     alle oder einen wesentlichen Teil des Inhalts der Datenbank teilen.
 
-Zur Klarstellung ergänzt dieser Abschnitt 4 Ihre Pflichten aus dieser öffentlichen
-Lizenz, wenn die Lizenzierten Rechte andere Urheber- und ähnliche Rechte umfassen,
-und ersetzt sie nicht.
-
-
-Abschnitt 5 -- Haftungsausschluss und Haftungsbeschränkung.
-
-  a. SOFERN NICHT ANDERS VOM LICENZGEBER GESETZT, BIETET DER LICENZGEBER DAS
-     LIZENZIERTE MATERIAL SOWEIT MÖGLICH WIE BESEHEN UND VERFÜGBAR AN UND
-     MACHT KEINE AUSSAGEN ODER GARANTIEN IRGENDER ART, OB AUSDRÜCKLICH,
-     STILLSCHWEIGEND, GESETZLICH ODER ANDERWEITIG. DIES UMFASST OHNE EINSCHRÄNKUNG
-     GARANTIEN ZUM TITEL, ZUR MARKTFÄHIGKEIT, EIGNUNG FÜR EINEN BESTIMMTEN ZWECK,
-     NICHTVERLETZUNG, FEHLEN VON VERSTECKTEN ODER ANDEREN FEHLERN,
-     GENAUIGKEIT ODER VORHANDENSEIN ODER FEHLEN VON FEHLERN, OB BEKANNT ODER
-     ERKENNBAR. SOFERN HAFTUNGSAUSSCHLÜSSE VOLLSTÄNDIG ODER TEILWEISE NICHT ERLAUBT SIND,
-     KANN DIESER HAFTUNGSAUSSCHLUSS FÜR SIE NICHT GELTEN.
+Zur Klarstellung: Dieser Abschnitt 4 ergänzt Ihre Pflichten aus dieser Öffentlichen Lizenz und
+ersetzt sie nicht, wenn die lizenzierten
+Rechte weitere Urheberrechte und verwandte Rechte umfassen.
 
 
-     RECHTSTHEORIE (EINSCHLIESSLICH, OHNE EINSCHRÄNKUNG, FAHRLÄSSIGKEIT) ODER ANDERWEITIG
-     HAFTBAR FÜR DIREKTE, SPEZIELLE, INDIREKTE, NEBEN-, FOLGE-, STRAF-, EXEMPLARISCHE
-     ODER ANDERE SCHÄDEN, KOSTEN, AUFWENDUNGEN ODER SCHADENERSATZ, DIE AUS DIESER
-     ÖFFENTLICHEN LIZENZ ODER DER NUTZUNG DES LIZENZIERTEN MATERIALS ENTSTEHEN,
-     SELBST WENN DER LICENZGEBER AUF DIE MÖGLICHKEIT SOLCHER SCHÄDEN, KOSTEN,
-     AUFWENDUNGEN ODER SCHADENERSATZ HINGEWIESEN WURDE. SOFERN EINE HAFTUNGS-
-     BESCHRÄNKUNG VOLLSTÄNDIG ODER TEILWEISE NICHT ERLAUBT IST, KANN DIESE BESCHRÄNKUNG
-     FÜR SIE NICHT GELTEN.
+Abschnitt 5 – Gewährleistungsausschluss und Haftungsbeschränkung.
+
+  a. SOFERN DER LIZENZGEBER NICHT AUSDRÜCKLICH ANDERWEITIGES VEREINBART HAT, STELLT ER DAS LIZENZIERTE MATERIAL IM GRÖSSTMÖGLICHEN
+     UMFANG OHNE MÄNGELGEWÄHR UND NACH VERFÜGBARKEIT BEREIT UND GIBT KEINE ZUSICHERUNGEN ODER GEWÄHRLEISTUNGEN
+     JEGLICHER ART IN BEZUG AUF DAS LIZENZIERTE MATERIAL AB, SEIEN SIE AUSDRÜCKLICH,
+     STILLSCHWEIGEND, GESETZLICH ODER SONSTIGER ART. DIES UMFASST, OHNE EINSCHRÄNKUNG,
+     GEWÄHRLEISTUNGEN HINSICHTLICH RECHTSINHABERSCHAFT, MARKTGÄNGIGKEIT, EIGNUNG FÜR EINEN BESTIMMTEN
+     ZWECK, NICHTVERLETZUNG VON RECHTEN, FEHLEN VERBORGENER ODER SONSTIGER MÄNGEL,
+     RICHTIGKEIT ODER VORHANDENSEIN ODER FEHLEN VON FEHLERN, UNABHÄNGIG DAVON, OB DIESE
+     BEKANNT ODER ERKENNBAR SIND. SOWEIT EIN GEWÄHRLEISTUNGSAUSSCHLUSS NICHT
+     VOLLSTÄNDIG ODER TEILWEISE ZULÄSSIG IST, GILT DIESER AUSSCHLUSS MÖGLICHERWEISE NICHT FÜR SIE.
+     b. IM GRÖSSTMÖGLICHEN UMFANG HAFTET DER LIZENZGEBER IHNEN UNTER KEINEN UMSTÄNDEN
+
+  AUFGRUND IRGENDEINER RECHTSTHEORIE
+     EINSCHLIESSLICH, OHNE EINSCHRÄNKUNG, (FAHRLÄSSIGKEIT
+     ODER ANDERWEITIG FÜR DIREKTE, BESONDERE, INDIREKTE,) ZUFÄLLIGE, FOLGE-, STRAF-, EXEMPLARISCHE ODER SONSTIGE VERLUSTE,
+     KOSTEN, AUFWENDUNGEN ODER SCHÄDEN, DIE AUS DIESER ÖFFENTLICHEN LIZENZ ODER DER
+     NUTZUNG DES LIZENZIERTEN MATERIALS ENTSTEHEN, SELBST WENN DER LIZENZGEBER AUF DIE MÖGLICHKEIT SOLCHER VERLUSTE, KOSTEN, AUFWENDUNGEN ODER
+     SCHÄDEN HINGEWIESEN WURDE. SOWEIT EINE HAFTUNGSBESCHRÄNKUNG NICHT
+     VOLLSTÄNDIG ODER TEILWEISE ZULÄSSIG IST, GILT DIESE BESCHRÄNKUNG MÖGLICHERWEISE NICHT FÜR SIE.
+     c. Der vorstehende Gewährleistungsausschluss und die Haftungsbeschränkung sind so
+     auszulegen, dass sie sich im größtmöglichen
+
+  Umfang einem vollständigen Haftungsausschluss und
+     Verzicht auf jegliche Haftung annähern.
+     Abschnitt 6 – Laufzeit und Beendigung.
+     a. Diese Öffentliche Lizenz gilt für die Dauer der hier lizenzierten Urheberrechte und
 
 
-     dass sie, soweit möglich, am ehesten einem absoluten Haftungsausschluss und
-     Verzicht auf jegliche Haftung entsprechen.
+verwandten Rechte. Wenn Sie jedoch gegen
 
+  diese Öffentliche Lizenz verstoßen, enden Ihre Rechte aus dieser Öffentlichen Lizenz
+     automatisch.
+     b. Wenn Ihr Recht zur Nutzung des lizenzierten Materials gemäß
+     Abschnitt 6
 
-
-
-  a. Diese öffentliche Lizenz gilt für die Laufzeit der hier lizenzierten Urheber- und
-
-     erlöschen Ihre Rechte unter dieser öffentlichen Lizenz automatisch.
-
-  b. Wenn Ihr Nutzungsrecht am Lizenzmaterial gemäß Abschnitt 6(a) erloschen ist,
-     wird es wiederhergestellt:
-
-  b. Wenn Ihr Recht zur Nutzung des Lizenzierten Materials gemäß
-     Abschnitt 6(a) beendet wurde, wird es wiederhergestellt:
+  a
+     beendet wurde, lebt es wieder auf:(c. Zur Klarstellung: Der Lizenzgeber kann das)lizenzierte Material auch zu gesonderten Bedingungen anbieten oder dessen
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ Abschnitt 5 -- Haftungsausschluss und Haftungsbeschränkung.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Um Zweifel zu vermeiden, darf der Lizenzgeber das lizenzierte Material
-     auch unter separaten Bedingungen oder Konditionen anbieten oder die
-     Verbreitung des lizenzierten Materials jederzeit einstellen; dies führt
-     jedoch nicht zur Beendigung dieser öffentlichen Lizenz.
+  Verbreitung jederzeit einstellen; dies führt jedoch
+     nicht zur Beendigung dieser Öffentlichen Lizenz.
+     d. Die Abschnitte 1, 5, 6, 7 und 8 gelten über die Beendigung dieser Öffentlichen
+     Lizenz hinaus fort.
 
-  d. Die Abschnitte 1, 5, 6, 7 und 8 bleiben auch nach Beendigung dieser
-     öffentlichen Lizenz gültig.
-
-
-Abschnitt 7 -- Sonstige Bedingungen und Konditionen.
-
-  a. Der Lizenzgeber ist nicht an zusätzliche oder abweichende Bedingungen
-     gebunden, die von Ihnen kommuniziert werden, es sei denn, dies wird
+  Abschnitt 7 – Sonstige Bedingungen.
+     a. Der Lizenzgeber ist nicht an zusätzliche oder abweichende
 
 
-  b. Jegliche Vereinbarungen, Abmachungen oder Übereinkommen bezüglich des
-     lizenzierten Materials, die hier nicht aufgeführt sind, sind getrennt
+Bedingungen gebunden, die Sie mitteilen, es sei denn, er stimmt ihnen ausdrücklich zu.
+
+  b. Vereinbarungen, Absprachen oder Verträge über das
+     lizenzierte Material, die hierin nicht genannt sind, bestehen unabhängig von den
+
+  Bedingungen dieser Öffentlichen Lizenz und sind
+     von ihnen unabhängig.
+     Abschnitt 8 – Auslegung.
 
 
-Abschnitt 8 -- Auslegung.
+a. Zur Klarstellung: Diese Öffentliche Lizenz schränkt eine Nutzung des lizenzierten Materials, die rechtmäßig
 
-  a. Um Missverständnisse zu vermeiden, reduziert, beschränkt, limitiert oder
-     legt diese öffentliche Lizenz keine Bedingungen für eine Nutzung des
-     lizenzierten Materials fest, die rechtmäßig ohne Erlaubnis unter dieser
-     öffentlichen Lizenz erfolgen könnte.
+  ohne Erlaubnis nach dieser Öffentlichen Lizenz möglich wäre, weder ein noch wird sie dahin gehend ausgelegt, eine solche Nutzung zu verringern, zu beschränken oder
+     Bedingungen dafür festzulegen.
+     b. Soweit möglich, wird eine Bestimmung dieser Öffentlichen Lizenz, falls sie
+     als nicht durchsetzbar gilt, automatisch auf das
 
-  b. Soweit möglich, wird jede Bestimmung dieser öffentlichen Lizenz, die als
-     nicht durchsetzbar gilt, automatisch so angepasst, dass sie mindestens
-     im notwendigen Umfang durchsetzbar wird. Kann die Bestimmung nicht
-     angepasst werden, wird sie von dieser öffentlichen Lizenz abgetrennt,
-     ohne die Durchsetzbarkeit der übrigen Bestimmungen zu beeinträchtigen.
+  geringstmögliche Maß beschränkt, das erforderlich ist, um sie durchsetzbar zu machen. Kann die Bestimmung
+     nicht entsprechend angepasst werden, wird sie von dieser Öffentlichen Lizenz
+     abgetrennt, ohne die Durchsetzbarkeit der verbleibenden Bedingungen
+     zu beeinträchtigen.
+     c. Auf keine Bestimmung dieser Öffentlichen Lizenz wird verzichtet und kein
+     Verstoß wird geduldet, es sei denn, der Lizenzgeber hat dem ausdrücklich zugestimmt.
 
+  d. Nichts in dieser Öffentlichen Lizenz stellt eine Beschränkung oder einen Verzicht
+     auf Privilegien und Immunitäten dar, die für den Lizenzgeber oder Sie gelten, und ist auch nicht als solcher auszulegen,
+     einschließlich solcher gegenüber den Rechtsverfahren jeder Gerichtsbarkeit oder Behörde.
 
-     Versäumnis zur Einhaltung stillschweigend akzeptiert, sofern nicht vom
-     Lizenzgeber ausdrücklich zugestimmt.
-
-
-     einen Verzicht auf Privilegien und Immunitäten dar oder darf so
-     ausgelegt werden, die dem Lizenzgeber oder Ihnen zustehen, einschließlich
-     Schutz vor Rechtsverfahren jeglicher Gerichtsbarkeit oder Behörde.
-
-
-
+  Creative Commons ist keine Partei ihrer öffentlichen
+     Lizenzen. Ungeachtet dessen kann Creative Commons beschließen, eine ihrer öffentlichen Lizenzen auf von ihr veröffentlichte Materialien anzuwenden; in diesen Fällen
+     gilt Creative Commons als „Lizenzgeber“. Der Text der öffentlichen Creative-Commons-Lizenzen
+     ist gemäß der CC0 Public Domain Dedication der Gemeinfreiheit gewidmet. Außer zu dem begrenzten Zweck, darauf hinzuweisen, dass
 
 
-kann Creative Commons wählen, eine ihrer öffentlichen Lizenzen auf von ihr
-veröffentlichte Materialien anzuwenden und gilt in solchen Fällen als „Lizenzgeber“.
-Der Text der Creative Commons öffentlichen Lizenzen ist unter der CC0 Public Domain
-Dedication der öffentlichen Domäne gewidmet. Abgesehen vom begrenzten Zweck,
-anzugeben, dass Materialien unter einer Creative Commons öffentlichen Lizenz
-geteilt werden oder wie sonst in den von Creative Commons unter
-creativecommons.org/policies veröffentlichten Richtlinien gestattet, autorisiert
-Creative Commons nicht die Nutzung der Marke „Creative Commons“ oder anderer
-Marken oder Logos von Creative Commons ohne vorherige schriftliche Zustimmung,
-einschließlich, aber nicht beschränkt auf, den Zusammenhang mit
-nicht autorisierten Änderungen an irgendeiner ihrer öffentlichen Lizenzen oder
-anderen Vereinbarungen, Abmachungen oder Übereinkünften bezüglich der Nutzung
-des lizenzierten Materials. Um Zweifel zu vermeiden, ist dieser Absatz kein
-Bestandteil der öffentlichen Lizenzen.
+=======================================================================
 
-Creative Commons kann unter creativecommons.org kontaktiert werden.
+Material unter einer öffentlichen Creative-Commons-Lizenz geteilt wird, oder soweit
+dies anderweitig durch die unter
+creativecommons.org
+policies veröffentlichten Richtlinien von Creative Commons gestattet ist, ermächtigt Creative Commons nicht zur
+Verwendung der Marke „Creative Commons“ oder einer anderen Marke oder eines Logos
+von Creative Commons ohne vorherige schriftliche Zustimmung, einschließlich
+insbesondere im Zusammenhang mit nicht autorisierten Änderungen
+an einer ihrer öffentlichen Lizenzen oder sonstigen Vereinbarungen,
+Absprachen oder Verträgen über die Nutzung lizenzierten Materials. Zur/Klarstellung: Dieser Absatz ist nicht Bestandteil der
+öffentlichen Lizenzen.
+Creative Commons ist unter creativecommons.org erreichbar.
+Creative Commons
+Öffentliche
+Lizenz
+Creative Commons
+ohne vorherige schriftliche Zustimmung
 
-Creative Commons ist erreichbar unter creativecommons.org.
+Creative Commons ist unter creativecommons.org erreichbar.
 
 ---
 

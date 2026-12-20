@@ -14,13 +14,13 @@
   - [Web App](../3-Web-App/1-Web-App/README.md)
 
 - Classification
-  - [Introduction to Classification](../4-Classification/1-Introduction/README.md)
+  - [Intro to Classification](../4-Classification/1-Introduction/README.md)
   - [Classifiers 1](../4-Classification/2-Classifiers-1/README.md)
   - [Classifiers 2](../4-Classification/3-Classifiers-2/README.md)
   - [Applied ML](../4-Classification/4-Applied/README.md)
 
 - Clustering
-  - [Visualize Your Data](../5-Clustering/1-Visualize/README.md)
+  - [Visualize your Data](../5-Clustering/1-Visualize/README.md)
   - [K-Means](../5-Clustering/2-K-Means/README.md)
 
 - NLP
@@ -37,12 +37,14 @@
 
 - Reinforcement Learning
   - [Q-Learning](../8-Reinforcement/1-QLearning/README.md)
-  - [Gym](../8-Reinforcement/2-Gym/README.md)
+  - [Gymnasium](../8-Reinforcement/2-Gym/README.md)
 
 - Real World ML
   - [Applications](../9-Real-World/1-Applications/README.md)
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

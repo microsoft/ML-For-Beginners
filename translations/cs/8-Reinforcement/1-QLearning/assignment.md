@@ -1,32 +1,32 @@
 # Realističtější svět
 
-V naší situaci se Peter mohl pohybovat téměř bez únavy nebo hladu. V realističtějším světě by si musel čas od času sednout a odpočinout si, stejně jako se najíst. Udělejme náš svět realističtější implementací následujících pravidel:
+V naší situaci se Peter mohl pohybovat téměř bez únavy a hladu. V realističtějším světě si musíme čas od času sednout a odpočinout si a také se najíst. Udělejme náš svět realističtějším implementací následujících pravidel:
 
-1. Při pohybu z jednoho místa na druhé Peter ztrácí **energii** a získává **únavu**.
-2. Peter může získat více energie tím, že jí jablka.
-3. Peter se může zbavit únavy odpočinkem pod stromem nebo na trávě (tj. vstupem na pole s umístěním stromu nebo trávy - zelené pole).
-4. Peter musí najít a zabít vlka.
-5. Aby mohl Peter zabít vlka, musí mít určité úrovně energie a únavy, jinak prohraje bitvu.
+1. Při přesunu z jednoho místa na druhé Peter ztrácí **energii** a získává určitou **únavu**.
+2. Peter může získat více energie tím, že bude jíst jablka.
+3. Peter se může zbavit únavy odpočinkem pod stromem nebo na trávě (tj. vstupem na políčko hrací desky se stromem nebo trávou – zelené pole)
+4. Peter musí najít vlka a zabít ho
+5. Aby Peter vlka zabil, musí mít určitou úroveň energie a únavy, jinak souboj prohraje.
+## Pokyny
 
-## Instrukce
+Jako výchozí bod pro své řešení použijte původní [notebook.ipynb](notebook.ipynb) sešit.
 
-Použijte původní [notebook.ipynb](../../../../8-Reinforcement/1-QLearning/notebook.ipynb) jako výchozí bod pro vaše řešení.
+Upravte výše uvedenou funkci odměny podle pravidel hry, spusťte algoritmus posilovaného učení, aby se naučil nejlepší strategii pro vítězství ve hře, a porovnejte výsledky náhodného pohybu a svého algoritmu z hlediska počtu vyhraných a prohraných her.
 
-Upravte výše uvedenou funkci odměny podle pravidel hry, spusťte algoritmus posilovaného učení, aby se naučil nejlepší strategii pro vítězství ve hře, a porovnejte výsledky náhodné procházky s vaším algoritmem z hlediska počtu vyhraných a prohraných her.
+> **Poznámka**: Ve vašem novém světě je stav složitější a kromě pozice člověka zahrnuje také úroveň únavy a energie. Stav můžete reprezentovat jako n-tici (Board,energy,fatigue), nebo definovat třídu pro stav (můžete ji také odvodit od `Board`), nebo dokonce upravit původní `Board` třídu v souboru [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py).
 
-> **Note**: Ve vašem novém světě je stav složitější a kromě pozice člověka zahrnuje také úrovně únavy a energie. Můžete se rozhodnout reprezentovat stav jako n-tici (Board, energy, fatigue), nebo definovat třídu pro stav (můžete ji také odvodit z `Board`), nebo dokonce upravit původní třídu `Board` uvnitř [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py).
+Ve svém řešení ponechte kód zodpovědný za strategii náhodného pohybu a na konci porovnejte výsledky svého algoritmu s náhodným pohybem.
 
-Ve vašem řešení prosím ponechte kód odpovědný za strategii náhodné procházky a na konci porovnejte výsledky vašeho algoritmu s náhodnou procházkou.
+> **Poznámka**: Možná budete muset upravit hyperparametry, aby algoritmus fungoval, zejména počet epoch. Protože úspěch ve hře (souboj s vlkem) je vzácnou událostí, můžete očekávat mnohem delší dobu trénování.
+## Hodnoticí kritéria
 
-> **Note**: Možná budete muset upravit hyperparametry, aby vše fungovalo, zejména počet epoch. Protože úspěch ve hře (boj s vlkem) je vzácná událost, můžete očekávat mnohem delší dobu trénování.
-
-## Hodnocení
-
-| Kritéria | Vynikající                                                                                                                                                                                             | Přiměřené                                                                                                                                                                               | Potřebuje zlepšení                                                                                                                         |
+| Kritéria | Vynikající                                                                                                                                                                                             | Dostatečné                                                                                                                                                                                | Je třeba zlepšit                                                                                                                          |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-|          | Notebook je prezentován s definicí nových pravidel světa, algoritmem Q-Learning a některými textovými vysvětleními. Q-Learning dokáže výrazně zlepšit výsledky ve srovnání s náhodnou procházkou.       | Notebook je prezentován, Q-Learning je implementován a zlepšuje výsledky ve srovnání s náhodnou procházkou, ale ne výrazně; nebo je notebook špatně dokumentován a kód není dobře strukturován | Byly učiněny pokusy o redefinici pravidel světa, ale algoritmus Q-Learning nefunguje, nebo funkce odměny není plně definována.              |
+|          | Notebook obsahuje definici pravidel nového světa, algoritmus Q-Learning a několik textových vysvětlení. Algoritmus Q-Learning dokáže výrazně zlepšit výsledky ve srovnání s náhodným pohybem. | Notebook je předložen, algoritmus Q-Learning je implementován a zlepšuje výsledky ve srovnání s náhodným pohybem, ale ne výrazně; nebo je notebook nedostatečně zdokumentován a kód nemá dobře strukturovaný. | Byl učiněn určitý pokus o nové definování pravidel světa, ale algoritmus Q-Learning nefunguje nebo není funkce odměny plně definována. |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro kritické informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

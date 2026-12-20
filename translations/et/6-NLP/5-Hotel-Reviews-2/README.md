@@ -1,24 +1,24 @@
-# Sentimentaanalüüs hotelliarvustustega
+# Hotelliarvustuste sentimentanalüüs
 
-Nüüd, kui olete andmestikku põhjalikult uurinud, on aeg filtreerida veerud ja kasutada NLP-tehnikaid, et saada hotellide kohta uusi teadmisi.
+Nüüd, kui olete andmestikku põhjalikult uurinud, on aeg veerud filtreerida ja seejärel kasutada andmestikul NLP-tehnikaid, et saada hotellide kohta uusi teadmisi.
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Filtreerimis- ja sentimentaanalüüsi toimingud
+### Filtreerimine ja sentimentanalüüsi toimingud
 
-Nagu olete ilmselt märganud, on andmestikul mõned probleemid. Mõned veerud sisaldavad kasutut teavet, teised tunduvad ebatäpsed. Kui need on õiged, on ebaselge, kuidas need arvutati, ja vastuseid ei saa iseseisvalt oma arvutustega kontrollida.
+Nagu olete ilmselt märganud, on andmestikul mõned probleemid. Mõned veerud on täidetud tarbetu teabega, teised tunduvad olevat valed. Isegi kui need on õiged, pole selge, kuidas need arvutati, ja vastuseid ei saa oma arvutuste abil sõltumatult kontrollida.
 
-## Harjutus: veidi rohkem andmetöötlust
+## Harjutus: veel veidi andmetöötlust
 
-Puhastage andmeid veelgi. Lisage veerud, mis on hiljem kasulikud, muutke väärtusi teistes veergudes ja kustutage teatud veerud täielikult.
+Puhastage andmeid veel pisut. Lisage hiljem kasulikud veerud, muutke teiste veergude väärtusi ja eemaldage mõned veerud täielikult.
 
-1. Esmane veerutöötlus
+1. Veergude esmane töötlemine
 
-   1. Kustutage `lat` ja `lng`
+   1. Eemaldage `lat` ja `lng`
 
    2. Asendage `Hotel_Address` väärtused järgmiste väärtustega (kui aadress sisaldab linna ja riigi nime, muutke see ainult linnaks ja riigiks).
 
-      Need on ainsad linnad ja riigid andmestikus:
+      Need on andmestikus ainsad linnad ja riigid:
 
       Amsterdam, Holland
 
@@ -53,7 +53,7 @@ Puhastage andmeid veelgi. Lisage veerud, mis on hiljem kasulikud, muutke väärt
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Nüüd saate pärida riigi tasemel andmeid:
+      Nüüd saate teha päringuid riigi tasemel andmete kohta:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -61,64 +61,64 @@ Puhastage andmeid veelgi. Lisage veerud, mis on hiljem kasulikud, muutke väärt
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Netherlands |    105     |
-      | Barcelona, Spain       |    211     |
-      | London, United Kingdom |    400     |
-      | Milan, Italy           |    162     |
-      | Paris, France          |    458     |
-      | Vienna, Austria        |    158     |
+      | Amsterdam, Holland |    105     |
+      | Barcelona, Hispaania       |    211     |
+      | London, Ühendkuningriik |    400     |
+      | Milano, Itaalia           |    162     |
+      | Pariis, Prantsusmaa          |    458     |
+      | Viin, Austria        |    158     |
 
-2. Töötlege hotelli meta-arvustuste veerge
+2. Hotellide koondhinnangute veergude töötlemine
 
-  1. Kustutage `Additional_Number_of_Scoring`
+  1. Eemaldage `Additional_Number_of_Scoring`
 
-  1. Asendage `Total_Number_of_Reviews` selle hotelliga seotud arvustuste koguarvuga, mis tegelikult andmestikus on 
+  1. Asendage `Total_Number_of_Reviews` selle hotelli andmestikus olevate arvustuste koguarvuga 
 
-  1. Asendage `Average_Score` meie enda arvutatud skooriga
+  1. Asendage `Average_Score` meie enda arvutatud hindega
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Töötlege arvustuste veerge
+3. Arvustusveergude töötlemine
 
-   1. Kustutage `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` ja `days_since_review`
+   1. Eemaldage `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` ja `days_since_review`
 
-   2. Säilitage `Reviewer_Score`, `Negative_Review` ja `Positive_Review` nii nagu need on,
+   2. Jätke alles `Reviewer_Score`, `Negative_Review`, ja `Positive_Review` nagu need on,
      
-   3. Säilitage `Tags` praegu
+   3. Jätke alles `Tags` esialgu
 
-     - Järgmises osas teeme täiendavaid filtreerimistoiminguid siltidega ja siis need kustutatakse
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Töötlege arvustaja veerge
+4. Arvustajate veergude töötlemine
 
-  1. Kustutage `Total_Number_of_Reviews_Reviewer_Has_Given`
+  1. Eemaldage `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-  2. Säilitage `Reviewer_Nationality`
+  2. Jätke alles `Reviewer_Nationality`
 
-### Siltide veerud
+### Sildiveerud
 
-`Tag` veerg on probleemne, kuna see on loend (tekstivormis), mis on veerus salvestatud. Kahjuks ei ole selle veeru alajaotuste järjekord ja arv alati ühesugused. Inimesel on raske tuvastada õigeid fraase, mis võiksid huvi pakkuda, kuna andmestikus on 515 000 rida ja 1427 hotelli, ning igal hotellil on veidi erinevad valikud, mida arvustaja võiks valida. Siin tuleb appi NLP. Teksti saab skaneerida, leida kõige levinumad fraasid ja neid loendada.
+Sildi `Tag` veerg on probleemne, kuna see on loend (teksti kujul) veergu salvestatuna. Kahjuks pole selle veeru alajaotiste järjekord ja arv alati sama. Inimesel on raske kindlaks teha, millised fraasid on olulised, sest ridu on 515 000 ja hotelle 1427 ning igal hotellil on veidi erinevad valikud, mida arvustaja saab valida. Siin tuleb NLP appi. Saate teksti läbi vaadata, leida kõige sagedamini esinevad fraasid ja need kokku lugeda.
 
-Kahjuks ei huvita meid üksiksõnad, vaid mitmesõnalised fraasid (nt *Ärireis*). Mitmesõnalise sagedusjaotuse algoritmi käivitamine sellisel hulgal andmetel (6762646 sõna) võib võtta erakordselt palju aega, kuid ilma andmeid vaatamata tundub, et see on vajalik kulu. Siin tuleb kasuks uuriv andmeanalüüs, kuna olete näinud siltide näidist, nagu `[' Ärireis  ', ' Üksik reisija ', ' Üksik tuba ', ' Viibis 5 ööd ', ' Esitatud mobiilseadme kaudu ']`, saate hakata küsima, kas on võimalik oluliselt vähendada töötlemist, mida peate tegema. Õnneks on see võimalik - kuid kõigepealt peate järgima mõningaid samme, et kindlaks teha huvipakkuvad sildid.
+Kahjuks ei huvita meid üksikud sõnad, vaid mitmest sõnast koosnevad fraasid (nt *Ärireis*). Nii suure andmehulga puhul võib mitmesõnaliste fraaside sagedusjaotuse algoritmi käivitamine (6 762 646 sõna) võtta erakordselt kaua, kuid andmeid uurimata tunduks see vajalik kulu. Siin on uuriv andmeanalüüs kasulik, sest olete näinud siltide näidiseid, näiteks `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , ning saate hakata küsima, kas töötlemismahtu on võimalik märkimisväärselt vähendada. Õnneks on see võimalik, kuid esmalt tuleb huvipakkuvate siltide kindlakstegemiseks läbida mõned sammud.
 
 ### Siltide filtreerimine
 
-Pidage meeles, et andmestiku eesmärk on lisada sentiment ja veerud, mis aitavad teil valida parima hotelli (enda jaoks või võib-olla kliendi jaoks, kes palub teil luua hotelli soovitamise bot). Peate endalt küsima, kas sildid on lõplikus andmestikus kasulikud või mitte. Siin on üks tõlgendus (kui vajate andmestikku muudel põhjustel, võivad erinevad sildid jääda valikusse või välja):
+Pidage meeles, et andmestiku eesmärk on lisada sentiment ja veerud, mis aitavad teil valida parima hotelli (endale või ehk kliendile, kes palub teil koostada hotellisoovituste roboti). Peate endalt küsima, kas sildid on lõplikus andmestikus kasulikud. Üks võimalik tõlgendus on järgmine (kui vajaksite andmestikku muudel põhjustel, võiksid valikus olla teised sildid/valikust välja):
 
-1. Reisi tüüp on asjakohane ja see peaks jääma
-2. Külaliste grupi tüüp on oluline ja see peaks jääma
-3. Tuba, sviit või stuudio, kus külaline viibis, on ebaoluline (kõigil hotellidel on põhimõtteliselt samad toad)
-4. Seade, mille kaudu arvustus esitati, on ebaoluline
-5. Ööbimiste arv *võiks* olla asjakohane, kui seostate pikema viibimise hotelliga rahuloluga, kuid see on kahtlane ja tõenäoliselt ebaoluline
+1. Reisi tüüp on asjakohane ja see tuleks alles jätta
+2. Külaliste rühma tüüp on oluline ja see tuleks alles jätta
+3. Külalise kasutatud toa, sviidi või stuudio tüüp pole oluline (kõigis hotellides on põhimõtteliselt samasugused toad)
+4. Seade, mille kaudu arvustus saadeti, pole oluline
+5. Arvustaja peatumisööde arv *võiks* olla asjakohane, kui eeldada, et pikem peatumine tähendab, et hotell meeldis talle rohkem, kuid see on üsna kaudne seos ja tõenäoliselt ebaoluline
 
-Kokkuvõttes **säilitage 2 tüüpi silte ja eemaldage teised**.
+Kokkuvõtteks, **jätke alles kahte tüüpi sildid ja eemaldage ülejäänud**.
 
-Esiteks, te ei soovi silte loendada, kuni need on paremas vormingus, mis tähendab, et eemaldage nurksulud ja jutumärgid. Seda saab teha mitmel viisil, kuid soovite kiireimat, kuna suure hulga andmete töötlemine võib võtta kaua aega. Õnneks on pandasel lihtne viis iga sammu tegemiseks.
+Esmalt ei soovi te silte kokku lugeda enne, kui need on paremas vormingus, seega tuleb eemaldada nurksulud ja jutumärgid. Seda saab teha mitmel viisil, kuid peaksite valima kiireima, sest suure andmehulga töötlemine võib võtta kaua aega. Õnneks on pandasel kõigi nende sammude jaoks lihtne lahendus.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Iga silt muutub millekski selliseks: `Ärireis, Üksik reisija, Üksik tuba, Viibis 5 ööd, Esitatud mobiilseadme kaudu`. 
+Iga silt muutub millekski selliseks: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Järgmisena ilmneb probleem. Mõned arvustused või read sisaldavad 5 veergu, mõned 3, mõned 6. See on tingitud sellest, kuidas andmestik loodi, ja seda on raske parandada. Soovite saada iga fraasi sagedusloendit, kuid need on igas arvustuses erinevas järjekorras, mistõttu loend võib olla vale ja hotell ei pruugi saada talle kuuluvat silti.
+Järgmisena ilmneb probleem. Mõnel arvustusel ehk real on 5 veergu, mõnel 3 ja mõnel 6. See tuleneb andmestiku loomise viisist ning seda on raske parandada. Soovite saada iga fraasi sageduse, kuid need esinevad eri arvustustes erinevas järjekorras, mistõttu võib loendus olla vale ning hotellile võidakse jätta määramata silt, mille see oleks pidanud saama.
 
-Selle asemel kasutate erinevat järjekorda enda kasuks, kuna iga silt on mitmesõnaline, kuid ka komaga eraldatud! Lihtsaim viis seda teha on luua 6 ajutist veergu, kus iga silt sisestatakse veergu, mis vastab selle järjekorrale sildis. Seejärel saate need 6 veergu ühendada üheks suureks veeruks ja käivitada `value_counts()` meetodi tulemuseks saadud veerul. Selle välja trükkides näete, et oli 2428 unikaalset silti. Siin on väike näidis:
+Selle asemel kasutate erinevat järjekorda enda kasuks, sest iga silt koosneb mitmest sõnast ja on komaga eraldatud! Lihtsaim viis selleks on luua 6 ajutist veergu ja lisada iga silt selle järjekorrale vastavasse veergu. Seejärel saate ühendada 6 veergu üheks suureks veeruks ja käivitada `value_counts()` meetodi saadud veerul. Kui selle välja prindite, näete, et ainulaadseid silte oli 2428. Siin on väike näidis:
 
-| Silt                           | Loendus |
-| ------------------------------ | ------- |
-| Vaba aja reis                 | 417778  |
-| Esitatud mobiilseadme kaudu   | 307640  |
-| Paar                          | 252294  |
-| Viibis 1 öö                   | 193645  |
-| Viibis 2 ööd                  | 133937  |
-| Üksik reisija                 | 108545  |
-| Viibis 3 ööd                  | 95821   |
-| Ärireis                      | 82939   |
-| Grupp                         | 65392   |
-| Pere väikeste lastega         | 61015   |
-| Viibis 4 ööd                  | 47817   |
-| Kaheinimese tuba              | 35207   |
-| Standard kaheinimese tuba     | 32248   |
-| Superior kaheinimese tuba     | 31393   |
-| Pere vanemate lastega         | 26349   |
-| Deluxe kaheinimese tuba       | 24823   |
-| Kaheinimese või kahe voodiga tuba | 22393 |
-| Viibis 5 ööd                  | 20845   |
-| Standard kaheinimese või kahe voodiga tuba | 17483 |
-| Klassikaline kaheinimese tuba | 16989   |
-| Superior kaheinimese või kahe voodiga tuba | 13570 |
-| 2 tuba                        | 12393   |
+| Silt                            | Arv  |
+| ------------------------------ | ------ |
+| Puhkusereis                   | 417778 |
+| Saadetud mobiilseadmest | 307640 |
+| Paar                         | 252294 |
+| Peatus 1 öö                 | 193645 |
+| Peatus 2 ööd                | 133937 |
+| Üksikreisija                  | 108545 |
+| Peatus 3 ööd                | 95821  |
+| Ärireis                  | 82939  |
+| Rühm                          | 65392  |
+| Perekond väikelastega     | 61015  |
+| Peatus 4 ööd                | 47817  |
+| Kahekohaline tuba                    | 35207  |
+| Standardne kahekohaline tuba           | 32248  |
+| Superior-kahekohaline tuba           | 31393  |
+| Perekond suuremate lastega     | 26349  |
+| Deluxe-kahekohaline tuba             | 24823  |
+| Kahe- või kaheinimesevoodiga tuba            | 22393  |
+| Peatus 5 ööd                | 20845  |
+| Standardne kahe- või kaheinimesevoodiga tuba   | 17483  |
+| Klassikaline kahekohaline tuba            | 16989  |
+| Superior-kahe- või kaheinimesevoodiga tuba   | 13570  |
+| 2 tuba                        | 12393  |
 
-Mõned levinud sildid, nagu `Esitatud mobiilseadme kaudu`, ei ole meile kasulikud, seega võib olla tark need enne fraasi esinemise loendamist eemaldada, kuid see on nii kiire toiming, et võite need sisse jätta ja ignoreerida.
+Mõned levinud sildid, näiteks `Submitted from a mobile device` ei ole meile kasulikud, seega võib olla mõistlik need enne fraaside esinemissageduse kokkulugemist eemaldada, kuid see toiming on nii kiire, et võite need alles jätta ja lihtsalt eirata.
 
-### Ööbimiste pikkuse siltide eemaldamine
+### Peatumise kestuse siltide eemaldamine
 
-Nende siltide eemaldamine on esimene samm, see vähendab veidi arvestatavate siltide koguarvu. Pange tähele, et te ei eemalda neid andmestikust, vaid otsustate need arvustuste andmestikus loendamise/kasutamise väärtustest välja jätta.
+Nende siltide eemaldamine on esimene samm; see vähendab veidi arvesse võetavate siltide koguarvu. Pange tähele, et te ei eemalda neid andmestikust, vaid jätate need lihtsalt arvutatavate väärtustena arvestamata, kuid/jätate need arvustuste andmestikku alles.
 
-| Ööbimise pikkus | Loendus |
-| ---------------- | ------- |
-| Viibis 1 öö      | 193645  |
-| Viibis 2 ööd     | 133937  |
-| Viibis 3 ööd     | 95821   |
-| Viibis 4 ööd     | 47817   |
-| Viibis 5 ööd     | 20845   |
-| Viibis 6 ööd     | 9776    |
-| Viibis 7 ööd     | 7399    |
-| Viibis 8 ööd     | 2502    |
-| Viibis 9 ööd     | 1293    |
-| ...              | ...     |
+| Peatumise kestus   | Arv  |
+| ---------------- | ------ |
+| Peatus 1 öö   | 193645 |
+| Peatus 2 ööd | 133937 |
+| Peatus 3 ööd  | 95821  |
+| Peatus 4 ööd | 47817  |
+| Peatus 5 ööd  | 20845  |
+| Peatus 6 ööd | 9776   |
+| Peatus 7 ööd  | 7399   |
+| Peatus 8 ööd | 2502   |
+| Peatus 9 ööd  | 1293   |
+| ...              | ...    |
 
-Toatüüpe, sviite, stuudioid, kortereid ja nii edasi on tohutult palju. Need kõik tähendavad enam-vähem sama ja ei ole teile asjakohased, seega eemaldage need arvestusest.
+Tubasid, sviite, stuudioid, kortereid ja muud sellist on väga palju. Need tähendavad kõik ligikaudu sama ning pole teile olulised, seega jätke need arvestusest välja.
 
-| Toatüüp                     | Loendus |
-| --------------------------- | ------- |
-| Kaheinimese tuba            | 35207   |
-| Standard kaheinimese tuba   | 32248   |
-| Superior kaheinimese tuba   | 31393   |
-| Deluxe kaheinimese tuba     | 24823   |
-| Kaheinimese või kahe voodiga tuba | 22393 |
-| Standard kaheinimese või kahe voodiga tuba | 17483 |
-| Klassikaline kaheinimese tuba | 16989   |
-| Superior kaheinimese või kahe voodiga tuba | 13570 |
+| Toa tüüp                  | Arv |
+| ----------------------------- | ----- |
+| Kahekohaline tuba                   | 35207 |
+| Standardne kahekohaline tuba         | 32248 |
+| Superior-kahekohaline tuba          | 31393 |
+| Deluxe-kahekohaline tuba           | 24823 |
+| Kahe- või kaheinimesevoodiga tuba           | 22393 |
+| Standardne kahe- või kaheinimesevoodiga tuba | 17483 |
+| Klassikaline kahekohaline tuba           | 16989 |
+| Superior-kahe- või kaheinimesevoodiga tuba | 13570 |
 
-Lõpuks, ja see on rõõmustav (sest see ei nõudnud peaaegu üldse töötlemist), jäävad teile järgmised *kasulikud* sildid:
+Lõpuks, ja see on tore (sest töötlemist oli väga vähe vaja), jäävad teile järgmised *kasulikud* sildid:
 
-| Silt                                         | Loendus |
-| ------------------------------------------- | ------- |
-| Vaba aja reis                               | 417778  |
-| Paar                                        | 252294  |
-| Üksik reisija                               | 108545  |
-| Ärireis                                    | 82939   |
-| Grupp (ühendatud sõpradega reisijatega)     | 67535   |
-| Pere väikeste lastega                       | 61015   |
-| Pere vanemate lastega                       | 26349   |
-| Lemmikloomaga                               | 1405    |
+| Silt                                           | Arv  |
+| --------------------------------------------- | ------ |
+| Puhkusereis                                  | 417778 |
+| Paar                                        | 252294 |
+| Üksikreisija                                | 108545 |
+| Ärireis                                 | 82939  |
+| Rühm (koos sõpradega reisijatega ühendatuna) | 67535  |
+| Perekond väikelastega                    | 61015  |
+| Perekond suuremate lastega                   | 26349  |
+| Lemmikloomaga                                   | 1405   |
 
-Võite väita, et `Sõpradega reisijad` on enam-vähem sama mis `Grupp`, ja oleks õiglane need kaks ühendada, nagu eespool. Õige siltide tuvastamise koodi leiate [siltide märkmikust](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Võib väita, et `Travellers with friends` on enam-vähem sama mis `Group` ja nii oleks õiglane need eespool näidatud viisil ühendada. Õigete siltide tuvastamise kood asub failis [Tags-märkmik](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Viimane samm on luua uued veerud iga sildi jaoks. Seejärel, iga arvustuse rea puhul, kui `Tag` veerg vastab ühele uuest veerust, lisage 1, kui mitte, lisage 0. Lõpptulemusena saate loenduse, kui palju arvustajaid valis selle hotelli (kogumis) näiteks ärireisiks või vaba aja veetmiseks või lemmiklooma kaasa võtmiseks, ja see on kasulik teave hotelli soovitamisel.
+Viimase sammuna looge iga sellise sildi jaoks uus veerg. Seejärel lisage iga arvustuse reale 1, kui `Tag` veerg vastab mõnele uuele veerule, ja muul juhul 0. Tulemuseks on arv, mis näitab, kui paljud arvustajad selle hotelli valisid (kokkuvõttes) näiteks äri- või puhkusereisiks või lemmikloomaga reisimiseks; see on hotelli soovitamisel kasulik teave.
 
 ```python
 # Process the Tags into new columns
@@ -223,25 +223,25 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Salvestage oma fail
+### Salvestage fail
 
 Lõpuks salvestage andmestik praegusel kujul uue nimega.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
 df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 ```
 
-## Sentimentaanalüüsi toimingud
+## Sentimentanalüüsi toimingud
 
-Selles viimases osas rakendate sentimentaanalüüsi arvustuste veergudele ja salvestate tulemused andmestikku.
+Selles viimases jaotises rakendate arvustusveergudele sentimentanalüüsi ja salvestate tulemused andmestikku.
 
-## Harjutus: laadige ja salvestage filtreeritud andmed
+## Harjutus: filtreeritud andmete laadimine ja salvestamine
 
-Pange tähele, et nüüd laadite filtreeritud andmestiku, mis salvestati eelmises osas, **mitte** algset andmestikku.
+Pange tähele, et nüüd laadite filtreeritud andmestikku, mis salvestati eelmises jaotises, **mitte** algset andmestikku.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Stoppsõnade eemaldamine
+### Tühisõnade eemaldamine
 
-Kui teeksite sentimentaanalüüsi negatiivsete ja positiivsete arvustuste veergudel, võib see võtta kaua aega. Testitud võimsal test-sülearvutil kiire protsessoriga, kulus 12–14 minutit sõltuvalt sellest, millist sentimentaanalüüsi teeki kasutati. See on (suhteliselt) pikk aeg, seega tasub uurida, kas seda saab kiirendada. 
+Kui käivitaksite sentimentanalüüsi negatiivsete ja positiivsete arvustuste veergudel, võib see võtta kaua aega. Kiire protsessoriga võimsas katsesülearvutis tehtud katse kestis 12–14 minutit, olenevalt kasutatud sentimentanalüüsi teegist. See on (suhteliselt) pikk aeg, seega tasub uurida, kas seda saaks kiirendada. 
 
-Stoppsõnade, ehk tavaliste ingliskeelsete sõnade, mis ei muuda lause sentimenti, eemaldamine on esimene samm. Nende eemaldamisega peaks sentimentaanalüüs töötama kiiremini, kuid mitte vähem täpselt (kuna stoppsõnad ei mõjuta sentimenti, kuid aeglustavad analüüsi). 
+Tühisõnade ehk levinud ingliskeelsete sõnade, mis ei muuda lause sentimenti, eemaldamine on esimene samm. Nende eemaldamine peaks sentimentanalüüsi kiirendama, kuid täpsus ei tohiks väheneda, (sest tühisõnad ei mõjuta sentimenti, kuid aeglustavad analüüsi). 
 
-Pikim negatiivne arvustus oli 395 sõna, kuid pärast stoppsõnade eemaldamist on see 195 sõna.
+Pikim negatiivne arvustus oli 395 sõna pikk, kuid pärast tühisõnade eemaldamist oli selles 195 sõna.
 
-Stoppsõnade eemaldamine on samuti kiire toiming, nende eemaldamine 2 arvustuste veerust üle 515 000 rea võttis testseadmel 3,3 sekundit. See võib teie jaoks võtta veidi rohkem või vähem aega sõltuvalt teie seadme protsessori kiirusest, RAM-ist, sellest, kas teil on SSD või mitte, ja mõnest muust tegurist. Toimingu suhteline lühidus tähendab, et kui see parandab sentimentaanalüüsi aega, siis tasub seda teha.
+Tühisõnade eemaldamine on samuti kiire toiming: kahe arvustusveeru tühisõnade eemaldamine 515 000 realt võttis testseadmes 3,3 sekundit. Teie puhul võib see võtta veidi vähem või rohkem aega, olenevalt protsessori kiirusest, RAM-ist, sellest, kas teil on SSD, ja muudest teguritest. Kuna toiming on suhteliselt lühike, tasub seda teha, kui see sentimentanalüüsi kiirendab.
 
 ```python
 from nltk.corpus import stopwords
@@ -292,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Sentimentaanalüüsi läbiviimine
+### Sentimentanalüüsi tegemine
 
-Nüüd peaksite arvutama sentimentaanalüüsi nii negatiivsete kui positiivsete arvustuste veergude jaoks ja salvestama tulemuse 2 uude veergu. Sentimendi testiks on võrrelda seda sama arvustuse arvustaja skooriga. Näiteks, kui sentiment arvab, et negatiivsel arvustusel oli sentiment 1 (äärmiselt positiivne sentiment) ja positiivse arvustuse sentiment 1, kuid arvustaja andis hotellile madalaima võimaliku skoori, siis kas arvustuse tekst ei vasta skoorile või sentimentaanalüsaator ei suutnud sentimenti õigesti tuvastada. Peaksite eeldama, et mõned sentimenti skoorid on täiesti valed, ja sageli on see seletatav, näiteks arvustus võib olla äärmiselt sarkastiline: "Muidugi MA ARMASTASIN magamist toas, kus polnud kütet" ja sentimentaanalüsaator arvab, et see on positiivne sentiment, kuigi inimene, kes seda loeb, teaks, et see oli sarkasm. 
-NLTK pakub erinevaid sentimenti analüüsi tööriistu, millega saab õppida, ja neid saab asendada, et näha, kas sentimenti analüüs on täpsem või mitte. Siin kasutatakse VADER sentimenti analüüsi.
+Nüüd peaksite arvutama sentimentanalüüsi nii negatiivsete kui ka positiivsete arvustusveergude jaoks ning salvestama tulemused kahte uude veergu. Sentimendi kontrollimiseks võrrelge seda arvustaja sama arvustuse hindega. Näiteks kui sentimentanalüüs annab negatiivsele arvustusele sentimendiks 1 (äärmiselt positiivse sentimendi) ja positiivse arvustuse sentimendiks samuti 1, kuid arvustaja andis hotellile madalaima võimaliku hinde, siis kas arvustuse tekst ei vasta hindele või ei suutnud sentimentanalüsaator sentimenti õigesti ära tunda. Arvestage, et mõned sentimenthinded on täiesti valed, ning sageli on sellele selgitus: näiteks võib arvustus olla äärmiselt sarkastiline („Muidugi ARMASTASIN magada kütteta toas“), kuid sentimentanalüsaator peab seda positiivseks, kuigi teksti lugev inimene mõistaks sarkasmi. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, juuni 2014.
+NLTK pakub õppimiseks erinevaid sentimentanalüsaatoreid; võite need asendada ja vaadata, kas sentiment on enam-vähem täpne. Siin kasutatakse VADERi sentimentanalüüsi.
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER: sotsiaalmeedia teksti sentimentanalüüsi säästlik reeglipõhine mudel. Kaheksas rahvusvaheline ajaveebide ja sotsiaalmeedia konverents (ICWSM-14). Ann Arbor, MI, juuni 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Hiljem, kui oled valmis sentimenti arvutama, saad seda rakendada igale arvustusele järgmiselt:
+Hiljem programmis, kui oled valmis sentimenti arvutama, saad seda rakendada igale arvustusele järgmiselt:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-See võtab minu arvutis umbes 120 sekundit, kuid see võib varieeruda sõltuvalt arvutist. Kui soovid tulemusi välja printida ja näha, kas sentiment vastab arvustusele:
+Minu arvutis võtab see aega umbes 120 sekundit, kuid aeg võib arvutiti erineda. Kui soovid tulemused välja printida ja vaadata, kas sentiment vastab arvustusele:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Viimane asi, mida failiga enne väljakutse kasutamist teha, on selle salvestamine! Samuti tasub kaaluda kõigi uute veergude ümberjärjestamist, et nendega oleks lihtsam töötada (inimese jaoks on see kosmeetiline muudatus).
+Viimane asi, mida failiga enne selle väljakutses kasutamist teha, on see salvestada! Samuti tasub kõik uued veerud ümber järjestada, et nendega oleks lihtne töötada (inimese jaoks on see kosmeetiline muudatus).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Sa peaksid käivitama kogu koodi [analüüsi märkmikust](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (pärast seda, kui oled käivitanud [filtreerimise märkmiku](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), et genereerida Hotel_Reviews_Filtered.csv fail).
+Käivita kogu [analüüsimärkmiku kood](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) ((pärast seda, kui oled käivitanud [oma filtreerimismärkmiku](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) , et luua Hotel_Reviews_Filtered.csv-faili).
 
-Kokkuvõtteks, sammud on järgmised:
+Kokkuvõtteks on sammud järgmised:
 
-1. Algne andmefail **Hotel_Reviews.csv** uuritakse eelmises õppetükis [uurimise märkmiku](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb) abil
-2. Hotel_Reviews.csv filtreeritakse [filtreerimise märkmiku](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) abil, mille tulemuseks on **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv töödeldakse [sentimenti analüüsi märkmiku](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) abil, mille tulemuseks on **Hotel_Reviews_NLP.csv**
-4. Kasuta Hotel_Reviews_NLP.csv allpool NLP väljakutses
+1. Algse andmestiku fail **Hotel_Reviews.csv** uuriti eelmises õppetunnis, kasutades [uurimismärkmikku](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv filtreeriti [filtreerimismärkmikus](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) mille tulemusel saadi **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv töödeldi [sentimentanalüüsi märkmikus](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) mille tulemusel saadi **Hotel_Reviews_NLP.csv**
+4. Kasuta Hotel_Reviews_NLP.csv allpool olevas NLP-väljakutses
 
 ### Kokkuvõte
 
-Kui alustasid, oli sul andmestik veergude ja andmetega, kuid mitte kõik ei olnud kontrollitav või kasutatav. Oled andmeid uurinud, filtreerinud välja, mida ei vaja, konverteerinud sildid millekski kasulikuks, arvutanud oma keskmised, lisanud sentimenti veerud ja loodetavasti õppinud huvitavaid asju loomuliku teksti töötlemise kohta.
+Alustades oli sul andmestik veergude ja andmetega, kuid kõike selles sisalduvat ei saanud kontrollida ega kasutada. Uurisid andmeid, filtreerisid välja selle, mida sul vaja polnud, teisendasid sildid kasulikuks infoks, arvutasid ise keskmisi ja lisasid sentimenti kirjeldavaid veerge. Loodetavasti õppisid ka midagi huvitavat loomuliku teksti töötlemise kohta.
 
-## [Loengu järgne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Väljakutse
 
-Nüüd, kui sinu andmestik on sentimenti analüüsitud, proovi kasutada õppekavas õpitud strateegiaid (näiteks klasterdamist), et määrata sentimenti mustreid.
+Nüüd, kui oled oma andmestiku sentimenti järgi analüüsinud, vaata, kas suudad kasutada selles õppekavas õpitud strateegiaid ((näiteks klasterdamist?)) sentimenti puudutavate mustrite leidmiseks. 
 
 ## Ülevaade ja iseseisev õppimine
 
-Võta [see Learn moodul](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott), et õppida rohkem ja kasutada erinevaid tööriistu sentimenti uurimiseks tekstis.
+Tutvu [selle Learn-mooduliga](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) et rohkem õppida ning kasutada teksti sentimenti uurimiseks erinevaid tööriistu.
+## Ülesanne 
 
-## Ülesanne
-
-[Proovi teistsugust andmestikku](assignment.md)
+[Proovi mõnda muud andmestikku](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

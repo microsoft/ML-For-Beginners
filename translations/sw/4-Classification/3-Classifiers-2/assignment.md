@@ -1,16 +1,18 @@
-# Mchezo wa Vigezo
+# Jaribio la Vigezo
 
 ## Maelekezo
 
-Kuna vigezo vingi ambavyo vimewekwa kwa chaguo-msingi unapotumia viainishi hivi. Intellisense katika VS Code inaweza kukusaidia kuchunguza vigezo hivyo. Chagua mojawapo ya Mbinu za Uainishaji wa ML katika somo hili na ufunze upya mifano ukibadilisha thamani mbalimbali za vigezo. Tengeneza daftari la maelezo linaloeleza kwa nini baadhi ya mabadiliko yanaboresha ubora wa mfano huku mengine yakiharibu. Kuwa na maelezo ya kina katika jibu lako.
+Kuna vigezo vingi vinavyowekwa kwa chaguomsingi unapofanya kazi na viainishaji hivi. IntelliSense katika VS Code inaweza kukusaidia kuvichunguza kwa undani. Chagua mojawapo ya Mbinu za Uainishaji wa ML katika somo hili na ufundishe modeli upya huku ukibadilisha thamani mbalimbali za vigezo. Unda daftari linaloeleza kwa nini baadhi ya mabadiliko huboresha ubora wa modeli huku mengine yakiudhoofisha. Toa maelezo ya kina katika jibu lako.
 
-## Rubric
+## Vigezo vya Upimaji
 
-| Kigezo  | Kilele                                                                                                                  | Kinachokubalika                                     | Kinachohitaji Kuboresha      |
+| Kigezo | Bora kabisa                                                                                                              | Inatosha                                              | Inahitaji Kuboresha             |
 | -------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------- |
-|          | Daftari la maelezo linawasilishwa likiwa na kiainishi kilichojengwa kikamilifu na vigezo vyake vimebadilishwa na mabadiliko yameelezwa katika visanduku vya maandishi | Daftari la maelezo linawasilishwa kwa sehemu au limeelezwa vibaya | Daftari la maelezo lina hitilafu au kasoro |
+|          | Daftari limewasilishwa likiwa na kiainishaji kilichoundwa kikamilifu, vigezo vyake vikiwa vimebadilishwa, na mabadiliko yakielezwa katika visanduku vya maandishi | Daftari limewasilishwa kwa sehemu au limeelezwa vibaya | Daftari lina hitilafu au dosari |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

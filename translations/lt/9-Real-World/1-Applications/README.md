@@ -1,136 +1,153 @@
-# Postscriptas: Mašininis mokymasis realiame pasaulyje
+# Pabaigai: mašininis mokymasis realiame pasaulyje
 
-![Mašininio mokymosi realiame pasaulyje santrauka sketchnote piešinyje](../../../../sketchnotes/ml-realworld.png)  
-> Sketchnote piešinys: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Šioje mokymo programoje išmokote daugybę būdų, kaip paruošti duomenis mokymui ir kurti mašininio mokymosi modelius. Jūs sukūrėte klasikinius regresijos, klasterizavimo, klasifikavimo, natūralios kalbos apdorojimo ir laiko eilučių modelius. Sveikiname! Dabar galbūt klausiate savęs, kam visa tai... kokios yra šių modelių realaus pasaulio taikymo sritys?
+![Mašininio mokymosi realiame pasaulyje santrauka vizualinių užrašų forma](../../../../translated_images/lt/ml-realworld.26ee274671615577.webp)
+> Vizualinius užrašus sukūrė [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Nors pramonėje daug dėmesio sulaukia dirbtinis intelektas, kuris dažniausiai remiasi giluminiu mokymusi, klasikiniai mašininio mokymosi modeliai vis dar turi vertingų pritaikymo galimybių. Galbūt kai kurias iš jų jau naudojate šiandien! Šioje pamokoje tyrinėsite, kaip aštuonios skirtingos pramonės šakos ir teminės sritys naudoja šiuos modelius, kad jų taikomosios programos būtų našesnės, patikimesnės, protingesnės ir vertingesnės vartotojams.
+Šioje mokymo programoje išmokote daugybę būdų paruošti duomenis mokymui ir kurti mašininio mokymosi modelius. Sukūrėte keletą klasikinių regresijos, klasterizavimo, klasifikavimo, natūraliosios kalbos apdorojimo ir laiko eilučių modelių. Sveikiname! Dabar jums gali kilti klausimas, kam visa tai skirta... kaip šie modeliai taikomi realiame pasaulyje?
 
-## [Prieš paskaitą: testas](https://ff-quizzes.netlify.app/en/ml/)
+Nors pramonėje daug dėmesio sulaukė dirbtinis intelektas, kuriame dažniausiai naudojamas gilusis mokymasis, klasikiniai mašininio mokymosi modeliai taip pat turi vertingų taikymo sričių. Galbūt kai kuriomis iš jų naudojatės jau šiandien! Šioje pamokoje sužinosite, kaip aštuonios skirtingos pramonės šakos ir dalykinės sritys naudoja šių tipų modelius, kad jų programos būtų našesnės, patikimesnės, išmanesnės ir naudingesnės naudotojams.
+
+## [Testas prieš pamoką](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Finansai
 
-Finansų sektorius siūlo daugybę galimybių mašininiam mokymuisi. Daugelis šios srities problemų gali būti modeliuojamos ir sprendžiamos naudojant ML.
+Finansų sektoriuje yra daug galimybių taikyti mašininį mokymąsi. Daugelį šios srities problemų galima modeliuoti ir spręsti pasitelkiant ML.
 
-### Kredito kortelių sukčiavimo aptikimas
+### Kreditinių kortelių sukčiavimo aptikimas
 
-Anksčiau kurse mokėmės apie [k-means klasterizavimą](../../5-Clustering/2-K-Means/README.md), bet kaip jis gali būti naudojamas sprendžiant kredito kortelių sukčiavimo problemas?
+Anksčiau kurse sužinojome apie [k-means klasterizavimą](../../5-Clustering/2-K-Means/README.md) bet kaip jį galima pritaikyti su kreditinių kortelių sukčiavimu susijusioms problemoms spręsti?
 
-K-means klasterizavimas yra naudingas kredito kortelių sukčiavimo aptikimo technikoje, vadinamoje **išskirtinių atvejų aptikimu**. Išskirtiniai atvejai arba duomenų rinkinio stebėjimų nukrypimai gali parodyti, ar kredito kortelė naudojama įprastai, ar vyksta kažkas neįprasto. Kaip parodyta žemiau pateiktame straipsnyje, galite rūšiuoti kredito kortelių duomenis naudodami k-means klasterizavimo algoritmą ir priskirti kiekvieną operaciją klasteriui pagal tai, kiek ji atrodo išskirtinė. Tada galite įvertinti rizikingiausius klasterius, kad atskirtumėte sukčiavimą nuo teisėtų operacijų.  
-[Nuoroda](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+K-means klasterizavimas praverčia taikant kreditinių kortelių sukčiavimo aptikimo metodą, vadinamą **nuokrypių aptikimu**. Nuokrypiai arba duomenų rinkinio stebėjimų nukrypimai gali parodyti, ar kreditinė kortelė naudojama įprastai, ar vyksta kas nors neįprasto. Toliau pateiktame straipsnyje parodyta, kaip kreditinių kortelių duomenis galima suskirstyti naudojant k-means klasterizavimo algoritmą ir kiekvieną operaciją priskirti klasteriui pagal tai, kiek ji atrodo kaip nuokrypis. Tada galima įvertinti rizikingiausius klasterius ir nustatyti, kurios operacijos yra apgaulingos, o kurios teisėtos.
+[Šaltinis](https://ijariie.com/manuscript/4783)
 
 ### Turto valdymas
 
-Turto valdyme asmuo ar įmonė valdo investicijas savo klientų vardu. Jų darbas yra ilgalaikėje perspektyvoje išlaikyti ir auginti turtą, todėl labai svarbu pasirinkti gerai veikiančias investicijas.
+Turto valdymo srityje asmuo ar įmonė tvarko klientų investicijas. Jų užduotis – išsaugoti ir ilgainiui didinti turtą, todėl būtina pasirinkti gerai veikiančias investicijas.
 
-Vienas iš būdų įvertinti, kaip tam tikra investicija veikia, yra statistinė regresija. [Linijinė regresija](../../2-Regression/1-Tools/README.md) yra vertingas įrankis, padedantis suprasti, kaip fondas veikia, palyginti su tam tikru etalonu. Taip pat galime nustatyti, ar regresijos rezultatai yra statistiškai reikšmingi, arba kiek jie paveiktų kliento investicijas. Galite dar labiau išplėsti savo analizę naudodami daugybinę regresiją, kurioje atsižvelgiama į papildomus rizikos veiksnius. Kaip tai veiktų konkrečiam fondui, galite pamatyti žemiau pateiktame straipsnyje apie fondo veiklos vertinimą naudojant regresiją.  
-[Nuoroda](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
+Vienas iš būdų įvertinti konkrečios investicijos rezultatus – statistinė regresija. [Tiesinė regresija](../../2-Regression/1-Tools/README.md) yra vertingas įrankis, padedantis suprasti, kaip fondas veikia, palyginti su tam tikru etalonu. Taip pat galime nustatyti, ar regresijos rezultatai yra statistiškai reikšmingi ir kokį poveikį jie galėtų turėti kliento investicijoms. Analizę galima dar labiau išplėsti naudojant daugialypę regresiją, kurioje atsižvelgiama į papildomus rizikos veiksnius. Toliau pateiktame straipsnyje apie fondo rezultatų vertinimą naudojant regresiją rasite konkretaus fondo pavyzdį.
+[Šaltinis](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Švietimas
 
-Švietimo sektorius taip pat yra labai įdomi sritis, kurioje galima taikyti ML. Čia galima spręsti įdomias problemas, tokias kaip sukčiavimo testuose ar rašiniuose aptikimas arba šališkumo, tyčinio ar netyčinio, valdymas vertinimo procese.
+Švietimo sektorius taip pat yra labai įdomi sritis, kurioje galima taikyti ML. Čia esama įdomių problemų, kurias reikia spręsti, pavyzdžiui, aptikti sukčiavimą per testus ar rašant esė arba valdyti tyčinį ar netyčinį šališkumą vertinimo procese.
 
-### Studentų elgesio prognozavimas
+### Mokinių elgesio prognozavimas
 
-[Coursera](https://coursera.com), internetinė atvirų kursų platforma, turi puikų technologijų tinklaraštį, kuriame aptariami įvairūs inžineriniai sprendimai. Šiame atvejo tyrime jie nubrėžė regresijos liniją, siekdami ištirti, ar yra kokia nors koreliacija tarp žemo NPS (Net Promoter Score) įvertinimo ir kurso išlaikymo ar nutraukimo.  
-[Nuoroda](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
+[Coursera](https://www.coursera.org/), atviruosius internetinius kursus teikianti platforma, savo technologijų tinklaraštyje aptaria daugybę inžinerinių sprendimų. Šiame atvejo tyrime jie nubraižė regresijos tiesę, kad išnagrinėtų, ar yra ryšys tarp žemo NPS (grynojo rekomendavimo balo) įvertinimo ir kurso lankymo tęstinumo arba nutraukimo.
+[Šaltinis](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
 ### Šališkumo mažinimas
 
-[Grammarly](https://grammarly.com), rašymo asistentas, tikrinantis rašybos ir gramatikos klaidas, savo produktuose naudoja sudėtingas [natūralios kalbos apdorojimo sistemas](../../6-NLP/README.md). Jie paskelbė įdomų atvejo tyrimą savo technologijų tinklaraštyje apie tai, kaip jie sprendė lyčių šališkumo problemą mašininiame mokymesi, apie kurią sužinojote mūsų [įvadinėje pamokoje apie sąžiningumą](../../1-Introduction/3-fairness/README.md).  
-[Nuoroda](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
+[Grammarly](https://grammarly.com), rašymo pagalbinė priemonė, tikrinanti rašybos ir gramatikos klaidas, savo produktuose naudoja pažangias [natūraliosios kalbos apdorojimo sistemas](../../6-NLP/README.md) . Savo technologijų tinklaraštyje jie paskelbė įdomų atvejo tyrimą apie tai, kaip sprendė lyčių šališkumo problemą mašininiame mokymesi, apie kurią sužinojote mūsų [įvadinėje sąžiningumo pamokoje](../../1-Introduction/3-fairness/README.md).
+[Šaltinis](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
 ## 👜 Mažmeninė prekyba
 
-Mažmeninės prekybos sektorius tikrai gali pasinaudoti ML, pradedant nuo geresnės klientų kelionės kūrimo iki optimalaus atsargų valdymo.
+Mažmeninės prekybos sektorius tikrai gali pasinaudoti ML – nuo geresnės klientų patirties kūrimo iki optimalaus atsargų kaupimo.
 
 ### Kliento kelionės personalizavimas
 
-Wayfair, įmonė, prekiaujanti namų apyvokos prekėmis, tokiomis kaip baldai, siekia padėti klientams rasti tinkamus produktus pagal jų skonį ir poreikius. Šiame straipsnyje įmonės inžinieriai aprašo, kaip jie naudoja ML ir NLP, kad „pateiktų tinkamus rezultatus klientams“. Ypač jų Užklausų ketinimų variklis buvo sukurtas naudoti subjektų išskyrimą, klasifikatorių mokymą, turto ir nuomonių išskyrimą bei nuotaikų žymėjimą klientų atsiliepimuose. Tai yra klasikinis NLP naudojimo internetinėje mažmeninėje prekyboje pavyzdys.  
-[Nuoroda](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
+„Wayfair“ – namų apyvokos prekių, pavyzdžiui, baldų, pardavėjos – prioritetas yra padėti klientams rasti jų skonį ir poreikius atitinkančius produktus. Šiame straipsnyje bendrovės inžinieriai aprašo, kaip jie naudoja ML ir NLP, kad „klientams pateiktų tinkamus rezultatus“. Pažymėtina, kad jų „Query Intent Engine“ sukurta taip, kad būtų naudojamas esybių išskyrimas, klasifikatorių mokymas, objektų ir nuomonių išskyrimas bei klientų atsiliepimų sentimentų žymėjimas. Tai klasikinis NLP taikymo internetinėje mažmeninėje prekyboje pavyzdys.
+[Šaltinis](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
 ### Atsargų valdymas
 
-Inovatyvios, lanksčios įmonės, tokios kaip [StitchFix](https://stitchfix.com), dėžutės paslauga, siunčianti drabužius vartotojams, labai remiasi ML rekomendacijoms ir atsargų valdymui. Jų stilistų komandos dirba kartu su prekybos komandomis: „vienas iš mūsų duomenų mokslininkų eksperimentavo su genetiniu algoritmu ir pritaikė jį drabužiams, kad numatytų, kokie drabužiai būtų sėkmingi, nors dar neegzistuoja. Mes tai pristatėme prekybos komandai, ir dabar jie gali naudoti tai kaip įrankį.“  
-[Nuoroda](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
+Inovatyvios ir lanksčios įmonės, tokios kaip [StitchFix](https://stitchfix.com), drabužius vartotojams siunčianti prenumeratos dėžutės paslauga, rekomendacijoms ir atsargoms valdyti labai pasikliauja ML. Jų stilistų ir prekybos komandos iš tiesų dirba kartu: „Vienas iš mūsų duomenų mokslininkų išbandė genetinį algoritmą ir pritaikė jį drabužiams, kad prognozuotų, koks neegzistuojantis drabužis galėtų būti sėkmingas. Parodėme tai prekių komandai, o dabar jie gali naudoti šį įrankį.“
+[Šaltinis](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
 ## 🏥 Sveikatos priežiūra
 
-Sveikatos priežiūros sektorius gali pasinaudoti ML optimizuodamas tyrimų užduotis ir logistikos problemas, tokias kaip pacientų pakartotinis priėmimas ar ligų plitimo stabdymas.
+Sveikatos priežiūros sektoriuje ML galima pasitelkti tyrimų užduotims optimizuoti, taip pat logistikos problemoms spręsti, pavyzdžiui, pakartotiniam pacientų hospitalizavimui mažinti ar ligų plitimui stabdyti.
 
-### Klinikiniai tyrimai
+### Klinikinių tyrimų valdymas
 
-Toksikologija klinikiniuose tyrimuose yra didelis rūpestis vaistų kūrėjams. Kiek toksikologijos yra toleruotina? Šiame tyrime, analizuojant įvairius klinikinių tyrimų metodus, buvo sukurtas naujas požiūris į klinikinių tyrimų rezultatų prognozavimą. Konkrečiai, jie sugebėjo naudoti atsitiktinių miškų algoritmą, kad sukurtų [klasifikatorių](../../4-Classification/README.md), kuris gali atskirti vaistų grupes.  
-[Nuoroda](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
+Klinikinių tyrimų toksiškumas kelia didelį susirūpinimą vaistų gamintojams. Koks toksiškumo lygis yra priimtinas? Šiame tyrime išanalizavus įvairius klinikinių tyrimų metodus buvo sukurtas naujas būdas prognozuoti klinikinių tyrimų baigčių tikimybę. Visų pirma, naudojant atsitiktinių miškų metodą buvo sukurtas [klasifikatorius](../../4-Classification/README.md) , galintis atskirti vaistų grupes.
+[Šaltinis](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
-### Ligoninių pakartotinio priėmimo valdymas
+### Pakartotinio pacientų hospitalizavimo valdymas
 
-Ligoninės priežiūra yra brangi, ypač kai pacientai turi būti pakartotinai priimami. Šiame straipsnyje aptariama įmonė, kuri naudoja ML, kad prognozuotų pakartotinio priėmimo tikimybę naudodama [klasterizavimo](../../5-Clustering/README.md) algoritmus. Šie klasteriai padeda analitikams „atrasti pakartotinių priėmimų grupes, kurios gali turėti bendrą priežastį“.  
-[Nuoroda](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
+Ligoninės paslaugos brangios, ypač kai pacientus tenka hospitalizuoti pakartotinai. Šiame straipsnyje aptariama įmonė, kuri ML algoritmais prognozuoja pakartotinio hospitalizavimo tikimybę naudodama [klasterizavimo](../../5-Clustering/README.md) algoritmus. Šie klasteriai padeda analitikams „atrasti pakartotinio hospitalizavimo grupes, kurių priežastis gali būti bendra“.
+[Šaltinis](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
-### Ligos valdymas
+### Ligų valdymas
 
-Neseniai vykusi pandemija atskleidė, kaip mašininis mokymasis gali padėti sustabdyti ligų plitimą. Šiame straipsnyje atpažinsite ARIMA, logistinių kreivių, linijinės regresijos ir SARIMA naudojimą. „Šis darbas yra bandymas apskaičiuoti šio viruso plitimo greitį ir taip prognozuoti mirčių, pasveikimų ir patvirtintų atvejų skaičių, kad galėtume geriau pasiruošti ir išgyventi.“  
-[Nuoroda](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+COVID-19 pandemijos metu mokslininkai palygino SIR, tiesinės regresijos, logistinės funkcijos ir ARIMA modelius, kad prognozuotų užsikrėtimo atvejus.
+[Šaltinis](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
-## 🌲 Ekologija ir žaliųjų technologijų sektorius
+## 🌲 Ekologija ir žaliosios technologijos
 
-Gamta ir ekologija susideda iš daugybės jautrių sistemų, kuriose dėmesys sutelkiamas į gyvūnų ir gamtos sąveiką. Labai svarbu tiksliai išmatuoti šias sistemas ir tinkamai reaguoti, jei kažkas nutinka, pavyzdžiui, miško gaisras ar gyvūnų populiacijos sumažėjimas.
+Gamtoje ir ekologijoje veikia daug jautrių sistemų, kuriose svarbi gyvūnų ir gamtos sąveika. Svarbu gebėti tiksliai išmatuoti šias sistemas ir tinkamai reaguoti, jei kas nors nutinka, pavyzdžiui, kyla miško gaisras arba sumažėja gyvūnų populiacija.
 
 ### Miškų valdymas
 
-Ankstesnėse pamokose mokėtės apie [stiprinamąjį mokymąsi](../../8-Reinforcement/README.md). Jis gali būti labai naudingas prognozuojant gamtos dėsningumus. Pavyzdžiui, jis gali būti naudojamas ekologinėms problemoms, tokioms kaip miško gaisrai ar invazinių rūšių plitimas, stebėti. Kanadoje tyrėjų grupė naudojo stiprinamąjį mokymąsi, kad sukurtų miško gaisrų dinamikos modelius iš palydovinių vaizdų. Naudodami inovatyvų „erdvinio plitimo procesą (SSP)“, jie įsivaizdavo miško gaisrą kaip „agentą bet kurioje kraštovaizdžio vietoje“. „Veiksmų rinkinys, kurį gaisras gali atlikti iš bet kurios vietos bet kuriuo metu, apima plitimą į šiaurę, pietus, rytus, vakarus arba neplitimą.“  
+Ankstesnėse pamokose sužinojote apie [mokymąsi pastiprinimu](../../8-Reinforcement/README.md) . Jis gali būti labai naudingas bandant prognozuoti gamtos reiškinių dėsningumus. Visų pirma, jį galima naudoti ekologinėms problemoms, tokioms kaip miškų gaisrai ir invazinių rūšių plitimas, stebėti. Kanadoje mokslininkų grupė, naudodama mokymąsi pastiprinimu, iš palydovinių vaizdų sukūrė miško gaisrų dinamikos modelius. Taikydami novatorišką „erdvinio plitimo proceso (SSP)“ metodą, jie miško gaisrą įsivaizdavo kaip „agentą bet kuriame kraštovaizdžio langelyje“. „Bet kuriuo laiko momentu gaisras iš savo buvimo vietos gali plisti į šiaurę, pietus, rytus ar vakarus arba visai neplisti.“
 
-Šis požiūris apverčia įprastą RL nustatymą, nes atitinkamo Markovo sprendimų proceso (MDP) dinamika yra žinoma funkcija tiesioginiam gaisro plitimui. Daugiau apie šios grupės naudojamus klasikinius algoritmus skaitykite žemiau pateiktoje nuorodoje.  
-[Nuoroda](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
+Šis metodas apverčia įprastą mokymosi pastiprinimu sąranką, nes atitinkamo Markovo sprendimų proceso dinamika (MDP) yra žinoma tiesioginio gaisro plitimo funkcija.“ Daugiau apie klasikinius šios grupės naudotus algoritmus skaitykite toliau pateiktoje nuorodoje.
+[Šaltinis](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
 ### Gyvūnų judėjimo stebėjimas
 
-Nors giluminis mokymasis sukėlė revoliuciją vizualiai stebint gyvūnų judėjimą (galite sukurti savo [poliarinių lokių stebėjimo įrankį](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) čia), klasikinis ML vis dar turi savo vietą šioje užduotyje.
+Nors gilusis mokymasis sukėlė revoliuciją vizualiai stebint gyvūnų judėjimą (galite patys sukurti [baltųjų lokių stebėjimo sistemą](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) čia), tačiau klasikinis ML šioje užduotyje vis dar naudingas.
 
-Jutikliai, skirti stebėti ūkinių gyvūnų judėjimą, ir IoT naudoja tokio tipo vizualų apdorojimą, tačiau paprastesni ML metodai yra naudingi duomenims apdoroti. Pavyzdžiui, šiame straipsnyje buvo stebimos ir analizuojamos avių laikysenos naudojant įvairius klasifikatorių algoritmus. Galbūt atpažinsite ROC kreivę 335 puslapyje.  
-[Nuoroda](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
+Ūkinių gyvūnų judėjimui stebėti skirti jutikliai ir daiktų internetas naudoja tokio tipo vaizdo apdorojimą, tačiau duomenims iš anksto apdoroti praverčia ir paprastesni ML metodai. Pavyzdžiui, šiame straipsnyje avių pozos buvo stebimos ir analizuojamos naudojant įvairius klasifikavimo algoritmus. 335 puslapyje galite atpažinti ROC kreivę.
+[Šaltinis](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
 ### ⚡️ Energijos valdymas
-
-Mūsų pamokose apie [laiko eilučių prognozavimą](../../7-TimeSeries/README.md) buvo aptarta išmaniųjų stovėjimo skaitiklių koncepcija, siekiant generuoti pajamas miestui, remiantis pasiūlos ir paklausos supratimu. Šiame straipsnyje išsamiai aptariama, kaip klasterizavimas, regresija ir laiko eilučių prognozavimas kartu padėjo prognozuoti būsimą energijos naudojimą Airijoje, remiantis išmaniaisiais skaitikliais.  
-[Nuoroda](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+  
+Pamokose apie [laiko eilučių prognozavimą](../../7-TimeSeries/README.md), aptarėme išmaniųjų stovėjimo parkomatų koncepciją, kuri miestui padėtų gauti pajamų atsižvelgiant į pasiūlą ir paklausą. Šiame straipsnyje išsamiai aptariama, kaip klasterizavimas, regresija ir laiko eilučių prognozavimas kartu padėjo numatyti būsimą energijos suvartojimą Airijoje, remiantis išmaniaisiais skaitikliais.
+[Šaltinis](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Draudimas
 
-Draudimo sektorius yra dar viena sritis, kurioje naudojamas ML, siekiant sukurti ir optimizuoti gyvybingus finansinius ir aktuarinius modelius.
+Draudimo sektorius taip pat naudoja ML perspektyviems finansiniams ir aktuariniams modeliams kurti bei optimizuoti. 
 
-### Kintamumo valdymas
+### Nepastovumo valdymas
 
-MetLife, gyvybės draudimo teikėjas, atvirai dalijasi, kaip jie analizuoja ir mažina kintamumą savo finansiniuose modeliuose. Šiame straipsnyje pastebėsite dvejetainės ir ranginės klasifikacijos vizualizacijas. Taip pat atrasite prognozavimo vizualizacijas.  
-[Nuoroda](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+Gyvybės draudimo paslaugų teikėja „MetLife“ atvirai pasakoja, kaip analizuoja ir mažina savo finansinių modelių nepastovumą. Šiame straipsnyje pastebėsite dvejetainės ir ranginės klasifikacijos vizualizacijas. Taip pat rasite prognozavimo vizualizacijų.
+[Šaltinis](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (archyvuota kopija)
 
-## 🎨 Menai, kultūra ir literatūra
+## 🎨 Menas, kultūra ir literatūra
 
-Meno srityje, pavyzdžiui, žurnalistikoje, yra daug įdomių problemų. Netikrų naujienų aptikimas yra didelė problema, nes įrodyta, kad jos gali paveikti žmonių nuomonę ir netgi sugriauti demokratijas. Muziejai taip pat gali pasinaudoti ML, pradedant nuo ryšių tarp artefaktų paieškos iki išteklių planavimo.
+Meno srityje, pavyzdžiui, žurnalistikoje, kyla daug įdomių problemų. Melagingų naujienų aptikimas yra didžiulė problema, nes įrodyta, kad jos veikia žmonių nuomonę ir net gali sužlugdyti demokratijas. Muziejams ML taip pat gali būti naudingas – nuo sąsajų tarp artefaktų paieškos iki išteklių planavimo.
 
-### Netikrų naujienų aptikimas
+### Melagingų naujienų aptikimas
 
-Netikrų naujienų aptikimas šiandieninėje žiniasklaidoje tapo katės ir pelės žaidimu. Šiame straipsnyje tyrėjai siūlo sistemą, kuri sujungia kelias ML technikas, kurias mes studijavome, ir gali būti išbandyta, o geriausias modelis pritaikytas: „Ši sistema remiasi natūralios kalbos apdorojimu, kad išgautų duomenų ypatybes, o tada šios ypatybės naudojamos mašininio mokymosi klasifikatorių, tokių kaip Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD) ir Logistic Regression (LR), mokymui.“  
-[Nuoroda](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
+Šiandieninėje žiniasklaidoje melagingų naujienų aptikimas tapo nuolatine kova. Šiame straipsnyje mokslininkai siūlo išbandyti sistemą, apjungiančią keletą mūsų nagrinėtų ML metodų, ir įdiegti geriausią modelį: „Ši sistema pagrįsta natūraliosios kalbos apdorojimu, kuriuo iš duomenų išskiriamos ypatybės, o tada jos naudojamos mašininio mokymosi klasifikatoriams, pavyzdžiui, Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD)ir Logistic Regression(LR)."
+[Šaltinis](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Šis straipsnis parodo, kaip skirtingų ML sričių derinimas gali duoti įdomių rezultatų, kurie padeda sustabdyti netikrų naujienų plitimą ir sukeliamą realią žalą; šiuo atveju impulsas buvo gandų apie COVID gydymą plitimas, kuris sukėlė smurtą.
+Šiame straipsnyje parodyta, kad skirtingų ML sričių metodų derinimas gali duoti įdomių rezultatų ir padėti sustabdyti melagingų naujienų plitimą bei jų daromą realią žalą; šiuo atveju paskata buvo gandų apie COVID gydymą sklaida, sukėlusi minios smurtą.
 
-### Muziejų ML
+### ML muziejuose
 
-Muziejai yra ant AI revoliucijos slenksčio, kai kolekcijų katalogavimas ir skaitmeninimas bei ryšių tarp artefaktų paieška tampa lengvesni, kai technologijos tobulėja. Tokie projektai kaip [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) padeda atskleisti neprieinam
-## [Po paskaitos viktorina](https://ff-quizzes.netlify.app/en/ml/)
+Muziejai atsidūrė ant dirbtinio intelekto revoliucijos slenksčio: tobulėjant technologijoms, kolekcijas vis lengviau kataloguoti ir skaitmeninti, taip pat rasti sąsajas tarp artefaktų. Tokie projektai kaip [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) padeda atskleisti tokių neprieinamų kolekcijų, kaip Vatikano archyvai, paslaptis. Tačiau ML modeliai naudingi ir muziejų verslo aspektams.
 
-## Peržiūra ir savarankiškas mokymasis
+Pavyzdžiui, Čikagos meno institutas sukūrė modelius, kad prognozuotų, kuo domisi lankytojai ir kada jie lankysis parodose. Tikslas – kiekvieno apsilankymo metu sukurti individualizuotą ir optimizuotą lankytojo patirtį. „2017 finansiniais metais modelis lankomumą ir bilietų pardavimą prognozavo 1 procento tikslumu, – sako Andrew Simnick, vyresnysis Čikagos meno instituto viceprezidentas.“
+[Šaltinis](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
-Wayfair duomenų mokslo komanda turi keletą įdomių vaizdo įrašų apie tai, kaip jie naudoja mašininį mokymąsi savo įmonėje. Verta [pažiūrėti](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+## 🏷 Rinkodara
+
+### Klientų segmentavimas
+
+Veiksmingiausios rinkodaros strategijos skirtingai taikomos klientams, suskirstytiems į įvairias grupes. Klasterių analizė gali padėti nustatyti klientų grupes, kurioms būtų galima taikyti tikslingesnę rinkodarą. Daugiau apie tai sužinosite šiame [klasterių analizės rinkodaroje apžvalginiame straipsnyje](https://business.adobe.com/blog/basics/cluster-analysis).
+
+## 🚀 Užduotis
+
+Nurodykite kitą sektorių, kuriam naudingi kai kurie šioje mokymo programoje aptarti metodai, ir išsiaiškinkite, kaip jame naudojamas ML.
+
+## [Testas po pamokos](https://ff-quizzes.netlify.app/en/ml/quiz/50)
+
+## Apžvalga ir savarankiškas mokymasis
+
+„Wayfair“ duomenų mokslo komanda yra parengusi keletą įdomių vaizdo įrašų apie tai, kaip jų įmonėje naudojamas ML. Verta [juos peržiūrėti](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Užduotis
 
-[Mašininio mokymosi lobio paieška](assignment.md)
+[ML paieškos lobio medžioklė](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

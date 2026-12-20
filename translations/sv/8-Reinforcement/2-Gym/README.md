@@ -1,95 +1,100 @@
-# CartPole Skridskoåkning
+# CartPole-skating
 
-Problemet vi har löst i föregående lektion kan verka som ett lekproblem, inte riktigt tillämpligt på verkliga scenarier. Så är dock inte fallet, eftersom många verkliga problem också delar detta scenario – inklusive att spela schack eller Go. De är liknande eftersom vi också har ett bräde med givna regler och ett **diskret tillstånd**.
+Problemet som vi löste i föregående lektion kan verka som ett leksaksproblem, som inte riktigt går att tillämpa på verkliga situationer. Så är inte fallet, eftersom många verkliga problem också har samma upplägg – däribland att spela schack eller Go. De liknar varandra eftersom vi också har ett bräde med givna regler och ett **diskret tillstånd**.
 
-## [Förföreläsningsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Frågesport före lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Introduktion
 
-I denna lektion kommer vi att applicera samma principer för Q-Learning på ett problem med **kontinuerligt tillstånd**, dvs ett tillstånd som ges av ett eller flera reella tal. Vi kommer att hantera följande problem:
+I den här lektionen tillämpar vi samma principer för Q-Learning på ett problem med **kontinuerligt tillstånd**, det vill säga ett tillstånd som anges av ett eller flera reella tal. Vi ska behandla följande problem:
 
-> **Problem**: Om Peter vill fly från vargen måste han kunna röra sig snabbare. Vi kommer att se hur Peter kan lära sig att åka skridskor, framförallt att hålla balansen, med hjälp av Q-Learning.
+> **Problem**: Om Peter vill fly från vargen måste han kunna röra sig snabbare. Vi ska se hur Peter kan lära sig att åka skridskor och i synnerhet att hålla balansen med hjälp av Q-Learning.
 
 ![Den stora flykten!](../../../../translated_images/sv/escape.18862db9930337e3.webp)
 
-> Peter och hans vänner blir kreativa för att fly från vargen! Bild av [Jen Looper](https://twitter.com/jenlooper)
+> Peter och hans vänner kommer på ett kreativt sätt att fly från vargen! Bild av [Jen Looper](https://twitter.com/jenlooper)
 
-Vi kommer att använda en förenklad version av balansering känd som ett **CartPole**-problem. I cartpole-världen har vi en horisontell slider som kan röra sig åt vänster eller höger, och målet är att balansera en vertikal stång ovanpå slidern.
+Vi använder en förenklad version av balansproblemet, som kallas **CartPole** problem. I CartPole-världen har vi en horisontell skena som kan röra sig åt vänster eller höger, och målet är att balansera en lodrät stång ovanpå skenan.
 
 <img alt="a cartpole" src="../../../../translated_images/sv/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
 ## Förkunskaper
 
-I denna lektion kommer vi att använda ett bibliotek kallat **OpenAI Gym** för att simulera olika **miljöer**. Du kan köra lektionens kod lokalt (t.ex. från Visual Studio Code), då öppnas simuleringen i ett nytt fönster. När du kör koden online kan du behöva göra vissa justeringar i koden, som beskrivs [här](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
+I den här lektionen använder vi **Gymnasium** (den underhållna efterföljaren till det äldre OpenAI Gym) för att simulera olika **miljöer**. Du kan köra koden i den här lektionen lokalt (till exempel i Visual Studio Code eller Jupyter Notebook), i så fall öppnar det att skapa en miljö med `render_mode="human"` simuleringen i ett nytt fönster. Om du kör i en miljö utan grafiskt gränssnitt, till exempel i molnet, utelämnar du `render_mode` under träningen eller använder `render_mode="rgb_array"` för att fånga bildrutor som bilder.
 
-## OpenAI Gym
+## Gymnasium
 
-I föregående lektion gavs reglerna för spelet och tillståndet av `Board`-klassen som vi definierade själva. Här kommer vi att använda en speciell **simuleringsmiljö**, som simulerar fysiken bakom balansstången. En av de mest populära simuleringsmiljöerna för träning av förstärkningsinlärningsalgoritmer kallas [Gym](https://gym.openai.com/), som underhålls av [OpenAI](https://openai.com/). Genom att använda detta gym kan vi skapa olika **miljöer** från en cartpole-simulering till Atari-spel.
+I föregående lektion angavs spelets regler och tillstånd av `Board` klassen som vi definierade själva. Här använder vi en särskild **simuleringsmiljö**, som simulerar fysiken bakom balansstången. Ett av de mest populära simuleringsbiblioteken för träning av algoritmer för förstärkningsinlärning är [Gymnasium](https://gymnasium.farama.org/), som underhålls av [Farama Foundation](https://farama.org/). Med Gymnasium kan vi skapa olika **miljöer**, för allt från klassiska kontrollproblem som CartPole till Atari-spel.
 
-> **Notis**: Du kan se andra miljöer tillgängliga från OpenAI Gym [här](https://gym.openai.com/envs/#classic_control). 
+> **Obs!**: Du kan utforska andra klassiska kontrollmiljöer i [Gymnasiums dokumentation](https://gymnasium.farama.org/environments/classic_control/).
 
-Först, låt oss installera gym och importera nödvändiga bibliotek (kodblock 1):
+Först installerar vi Gymnasium (inklusive `classic-control` tillägget för rendering av CartPole) och importerar de bibliotek som behövs (kodblock 1):
 
 ```python
 import sys
-!{sys.executable} -m pip install gym 
+!{sys.executable} -m pip install -q "gymnasium[classic-control]"
 
-import gym
+import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
 import random
 ```
 
-## Övning - initiera en cartpole-miljö
+## Övning – initiera en CartPole-miljö
 
-För att arbeta med ett cartpole-balansproblem behöver vi initiera motsvarande miljö. Varje miljö är associerad med en:
+För att arbeta med ett balansproblem med CartPole behöver vi initiera motsvarande miljö. Varje miljö har ett:
 
-- **Observationsutrymme** som definierar strukturen för informationen vi får från miljön. För cartpole-problemet får vi positionen för stången, hastighet och några andra värden.
+- **Observationsutrymme** som definierar strukturen på den information vi får från miljön. I CartPole-problemet får vi stångens position, hastighet och några andra värden.
 
-- **Aktionsutrymme** som definierar möjliga handlingar. I vårt fall är aktionsutrymmet diskret och består av två handlingar – **vänster** och **höger**. (kodblock 2)
+- **Åtgärdsutrymme** som definierar möjliga åtgärder. I vårt fall är åtgärdsutrymmet diskret och består av två åtgärder – **vänster** och **höger**. (kodblock 2)
 
-1. För att initiera, skriv följande kod:
+1. För att initiera miljön med ett lokalt visningsfönster skickar du `render_mode="human"` till `gym.make`:
 
     ```python
-    env = gym.make("CartPole-v1")
+    env = gym.make("CartPole-v1", render_mode="human")
     print(env.action_space)
     print(env.observation_space)
     print(env.action_space.sample())
     ```
 
-För att se hur miljön fungerar, kör en kort simulering på 100 steg. Vid varje steg ger vi en av handlingarna som ska utföras – i denna simulering väljer vi helt enkelt en slumpmässig handling från `action_space`. 
+För att se hur miljön fungerar kör vi en kort simulering med 100 steg. Vid varje steg anger vi en av åtgärderna som ska utföras – i den här simuleringen väljer vi en åtgärd slumpmässigt från `action_space`. 
 
-1. Kör koden nedan och se vad det leder till.
+1. Kör koden nedan och se vad resultatet blir. Eftersom miljön skapades med `render_mode="human"`, återger Gymnasium automatiskt varje steg – du behöver inte anropa `env.render()` manuellt. Återställ miljön när ett avsnitt tar slut (`terminated or truncated`).
 
-    ✅ Kom ihåg att det är att föredra att köra denna kod på en lokal Python-installation! (kodblock 3)
+    ✅ Kom ihåg att det är bäst att köra den här koden med en lokal Python-installation! (kodblock 3)
 
     ```python
-    env.reset()
-    
-    for i in range(100):
-       env.render()
-       env.step(env.action_space.sample())
+    obs, info = env.reset()
+
+    for _ in range(100):
+        action = env.action_space.sample()
+        obs, rew, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            obs, info = env.reset()
+
     env.close()
     ```
 
-    Du bör se något liknande denna bild:
+    Du bör se något som liknar den här bilden:
 
-    ![icke-balans cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Under simuleringen behöver vi få observationer för att kunna avgöra hur vi ska agera. Faktum är att stegfunktionen returnerar aktuella observationer, en belöningsfunktion och en done-flagga som indikerar om det är meningsfullt att fortsätta simuleringen eller inte: (kodblock 4)
+1. Under simuleringen behöver vi hämta observationer för att avgöra hur vi ska agera. I Gymnasium `reset()` returnerar `(observation, info)`, och `step()` returnerar fem värden: aktuella observationer, en belöning, en `terminated` flagga (som anger om stången föll eller vagnen hamnade utanför gränserna), en `truncated` flagga (som anger om avsnittet nådde det maximala antalet steg)samt en `info` ordbok. Ett avsnitt avslutas när antingen `terminated` eller `truncated` är `True`: (kodblock 4)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       print(f"{obs} -> {rew}")
+    env = gym.make("CartPole-v1", render_mode="human")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        print(f"{obs} -> {rew}")
+
     env.close()
     ```
 
-    Du kommer att se något liknande detta i notebook-utdata:
+    Du bör se något i stil med detta i anteckningsbokens utdata:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -102,244 +107,267 @@ För att se hur miljön fungerar, kör en kort simulering på 100 steg. Vid varj
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-    Observationsvektorn som returneras vid varje steg av simuleringen innehåller följande värden:
-    - Position för vagnen
-    - Hastighet för vagnen
-    - Vinkel för stången
-    - Rotationshastighet för stången
+    Observationsvektorn som returneras vid varje simuleringssteg innehåller följande värden:
+    - Vagnens position
+    - Vagnens hastighet
+    - Stångens vinkel
+    - Stångens rotationshastighet
 
-1. Hämta min- och maxvärde för dessa siffror: (kodblock 5)
+1. Hämta minimivärdet och maximivärdet för dessa tal: (kodblock 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    Du kommer också att märka att belöningsvärdet vid varje simuleringsteg alltid är 1. Detta beror på att vårt mål är att överleva så länge som möjligt, dvs att hålla stången i en rimligt vertikal position under längst tid.
+    Du kanske också märker att belöningsvärdet vid varje simuleringssteg alltid är 1. Det beror på att målet är att överleva så länge som möjligt, det vill säga hålla stången någorlunda lodrät så länge som möjligt.
 
-    ✅ Faktiskt betraktas CartPole-simuleringen som löst om vi lyckas få ett genomsnittligt belöningsvärde på 195 över 100 på varandra följande försök.
+    ✅ In Gymnasium's `CartPole-v1`, episodes run up to 500 steps (`truncated=True` at step 500), and the registered reward threshold is **475** (`gym.spec("CartPole-v1").reward_threshold`), typically evaluated as the average reward over 100 consecutive episodes.
 
 ## Diskretisering av tillstånd
 
-I Q-Learning behöver vi bygga en Q-tabell som definierar vad vi ska göra i varje tillstånd. För att kunna göra detta behöver tillståndet vara **diskret**, närmare bestämt ska det innehålla ett ändligt antal diskreta värden. Vi behöver alltså på något sätt **diskretisera** våra observationer och mappa dem till ett ändligt antal tillstånd.
+I Q-Learning behöver vi skapa en Q-Table som anger vad vi ska göra i varje tillstånd. För att kunna göra det måste tillståndet vara **diskret**, mer exakt bör det innehålla ett ändligt antal diskreta värden. Därför behöver vi på något sätt **diskretisera** våra observationer och avbilda dem till en ändlig mängd tillstånd.
 
-Det finns några sätt att göra detta på:
+Det finns några olika sätt att göra det på:
 
-- **Dela in i fack (bins)**. Om vi vet intervallet för ett visst värde kan vi dela in detta intervall i ett antal **bins**, och ersätta värdet med det bin-nummer det tillhör. Detta kan göras med numpy-metoden [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html). I detta fall kommer vi exakt veta storleken på tillståndet, eftersom det beror på antalet bins vi valt för digitaliseringen.
+- **Dela upp i intervall**. Om vi känner till intervallet för ett visst värde kan vi dela upp intervallet i ett antal **intervall**, och sedan ersätta värdet med numret på det intervall det tillhör. Det går att göra med numpy-metoden [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) . I så fall vet vi exakt hur stort tillståndet är, eftersom det beror på antalet intervall vi väljer för diskretiseringen.
   
-✅ Vi kan använda linjär interpolation för att föra värden till ett ändligt intervall (t.ex. från -20 till 20), och sedan konvertera talen till heltal genom att avrunda dem. Detta ger oss mindre kontroll över tillståndets storlek, särskilt om vi inte känner till exakta intervall för indata. Till exempel har 2 av 4 värden i vårt fall inga övre eller nedre gränser, vilket kan leda till ett oändligt antal tillstånd.
+✅ Vi kan använda linjär interpolation för att omvandla värden till ett visst ändligt intervall (säg från -20 till 20), och sedan omvandla talen till heltal genom avrundning. Det ger oss lite mindre kontroll över tillståndets storlek, särskilt om vi inte känner till de exakta intervallen för indatavärdena. I vårt fall saknar till exempel 2 av 4 värden övre/och nedre gränser, vilket kan leda till ett oändligt antal tillstånd.
 
-I vårt exempel kommer vi att välja det andra tillvägagångssättet. Som du kan märka senare, trots odefinierade övre/nedre gränser, tar dessa värden sällan värden utanför vissa ändliga intervall, så tillstånd med extrema värden kommer att vara mycket sällsynta.
+I vårt exempel använder vi den andra metoden. Som du kanske märker senare ligger värdena sällan utanför vissa ändliga intervall, trots att det saknas övre/och nedre gränser. Därför kommer tillstånd med extrema värden att vara mycket ovanliga.
 
-1. Här är funktionen som tar en observation från vår modell och producerar en tupel med 4 heltalsvärden: (kodblock 6)
+1. Här är funktionen som hämtar observationen från vår modell och skapar en tupel med fyra heltalsvärden: (kodblock 6)
 
     ```python
     def discretize(x):
-        return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
+        return tuple((x / np.array([0.25, 0.25, 0.01, 0.1])).astype(int).tolist())
     ```
 
-1. Låt oss också utforska en annan diskretiseringsmetod med bins: (kodblock 7)
+1. Vi utforskar också en annan diskretiseringsmetod med intervall: (kodblock 7)
 
     ```python
-    def create_bins(i,num):
-        return np.arange(num+1)*(i[1]-i[0])/num+i[0]
-    
-    print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
-    
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # intervall av värden för varje parameter
-    nbins = [20,20,10,10] # antal fack för varje parameter
-    bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
-    
+    def create_bins(i, num):
+        return np.arange(num + 1) * (i[1] - i[0]) / num + i[0]
+
+    print("Sample bins for interval (-5,5) with 10 bins\n", create_bins((-5, 5), 10))
+
+    ints = [(-5, 5), (-2, 2), (-0.5, 0.5), (-2, 2)]  # intervals of values for each parameter
+    nbins = [20, 20, 10, 10]  # number of bins for each parameter
+    bins = [create_bins(ints[i], nbins[i]) for i in range(4)]
+
     def discretize_bins(x):
-        return tuple(np.digitize(x[i],bins[i]) for i in range(4))
+        return tuple(int(np.digitize(x[i], bins[i])) for i in range(4))
     ```
 
-1. Låt oss nu köra en kort simulering och observera dessa diskreta miljövärden. Prova gärna både `discretize` och `discretize_bins` och se om det finns någon skillnad.
+1. Nu kör vi en kort simulering och observerar dessa diskreta miljövärden. Prova gärna både `discretize` och `discretize_bins` och se om det blir någon skillnad.
 
-    ✅ discretize_bins returnerar bin-numret, som är 0-baserat. Så för värden nära 0 returnerar det ett nummer från mitten av intervallet (10). I discretize brydde vi oss inte om utdata-värdenas intervall, vilket tillåter negativa värden, så tillståndsvärdena är inte förskjutna och 0 motsvarar 0. (kodblock 8)
+    ✅ discretize_bins returnerar intervallets nummer, som börjar på 0. Därför returneras ett tal från mitten av intervallet för indatavärden nära 0 (10). I discretize tog vi inte hänsyn till utdataintervallet och tillät negativa värden. Därför förskjuts inte tillståndsvärdena, och 0 motsvarar 0. (kodblock 8)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       #env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       #print(discretize_bins(obs))
-       print(discretize(obs))
+    env = gym.make("CartPole-v1")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        # print(discretize_bins(obs))
+        print(discretize(obs))
+
     env.close()
     ```
 
-    ✅ Avkommentera raden som börjar med env.render om du vill se hur miljön körs. Annars kan du köra den i bakgrunden, vilket är snabbare. Vi kommer att använda denna "osynliga" körning under vår Q-Learning-process.
+    ✅ Eftersom vi utelämnar `render_mode`körs simuleringen i bakgrunden utan grafiskt gränssnitt och utan att öppna ett fönster, vilket går mycket snabbare. Skicka `render_mode="human"` till `gym.make` om du vill se hur den körs. Vi använder det här läget utan grafiskt gränssnitt i vår Q-Learning-träningsloop.
 
-## Q-Tabellens struktur
+## Q-Table-strukturen
 
-I vår föregående lektion var tillståndet ett enkelt par tal från 0 till 8, och det var därför praktiskt att representera Q-tabellen med en numpy-tensor med formen 8x8x2. Om vi använder bins-diskretisering är storleken på vår tillståndsvektor också känd, så vi kan använda samma metod och representera tillstånd som en array i formen 20x20x10x10x2 (här är 2 dimensionen för aktionsutrymmet, och de första dimensionerna motsvarar antalet bins vi valt att använda för varje parameter i observationsutrymmet).
+I föregående lektion var tillståndet ett enkelt par tal mellan 0 och 8, och därför var det praktiskt att representera Q-Table med en numpy-tensor med formen 8x8x2. Om vi använder intervallsdiskretisering är storleken på tillståndsvektorn också känd, så vi kan använda samma metod och representera tillståndet med en matris med formen 20x20x10x10x2 (där 2 är dimensionen på åtgärdsutrymmet och de första dimensionerna motsvarar antalet intervall vi har valt för varje parameter i observationsutrymmet).
 
-Men ibland är inte de exakta dimensionerna för observationsutrymmet kända. I fallet med `discretize`-funktionen kan vi aldrig vara säkra på att vårt tillstånd håller sig inom vissa gränser, eftersom några av de ursprungliga värdena är obundna. Därför kommer vi att använda en något annan metod och representera Q-tabellen som en ordlista. 
+Ibland känner vi dock inte till observationsutrymmets exakta dimensioner. När vi använder funktionen `discretize` kan vi aldrig vara säkra på att vårt tillstånd håller sig inom vissa gränser, eftersom vissa ursprungliga värden saknar begränsning. Därför använder vi en något annorlunda metod och representerar Q-Table med en ordlista. 
 
-1. Använd paret *(tillstånd, handling)* som nyckel i ordlistan, och värdet motsvarar värdet i Q-tabellen för denna post. (kodblock 9)
+1. Använd paret *(tillstånd, åtgärd)* som nyckel i ordlistan; värdet motsvarar Q-Table-postens värde. (kodblock 9)
 
     ```python
     Q = {}
-    actions = (0,1)
-    
+    actions = (0, 1)
+
     def qvalues(state):
-        return [Q.get((state,a),0) for a in actions]
+        return [Q.get((state, a), 0) for a in actions]
     ```
 
-    Här definierar vi också en funktion `qvalues()`, som returnerar en lista av Q-tabellvärden för ett givet tillstånd som motsvarar alla möjliga handlingar. Om posten inte finns i Q-tabellen returnerar vi 0 som standard.
+    Här definierar vi också en funktion `qvalues()`, som returnerar en lista med Q-Table-värden för ett givet tillstånd och alla möjliga åtgärder. Om posten inte finns i Q-Table returnerar vi 0 som standardvärde.
 
-## Låt oss börja med Q-Learning
+## Nu börjar vi med Q-Learning
 
-Nu är vi redo att lära Peter att balansera!
+Nu är vi redo att lära Peter att hålla balansen!
 
-1. Först sätter vi några hyperparametrar: (kodblock 10)
+1. Först anger vi några hyperparametrar: (kodblock 10)
 
     ```python
-    # hyperparametrar
+    # hyperparameters
     alpha = 0.3
     gamma = 0.9
     epsilon = 0.90
     ```
 
-    Här är `alpha` **inlärningshastigheten** som definierar i vilken utsträckning vi ska justera aktuella Q-tabellvärden vid varje steg. I föregående lektion började vi med 1 och sänkte sedan `alpha` till lägre värden under träningen. I detta exempel håller vi den konstant för enkelhetens skull, och du kan experimentera med att justera `alpha`-värden senare.
+    Här är `alpha` den **inlärningshastighet** som avgör i vilken utsträckning vi ska justera de aktuella Q-Table-värdena vid varje steg. I föregående lektion började vi med 1 och minskade sedan `alpha` till lägre värden under träningen. I det här exemplet håller vi den konstant för enkelhets skull, men du kan experimentera med att justera `alpha` värden senare.
 
-    `gamma` är **diskonteringsfaktorn** som visar i vilken grad vi ska prioritera framtida belöning över nuvarande belöning.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon` är **utforsknings-/utnyttjandefaktorn** som avgör om vi bör föredra utforskning eller utnyttjande. I vår algoritm kommer vi i `epsilon` procent av fallen att välja nästa handling enligt Q-tabellvärdena, och i återstående fall utför vi en slumpmässig handling. Detta möjliggör utforskning av områden i sökutrymmet vi aldrig tidigare sett. 
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ När det gäller balansen – att välja en slumpmässig handling (utforskning) fungerar som en slumpmässig knuff i fel riktning, och stången måste lära sig hur den ska återhämta balansen från dessa "misstag".
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
 ### Förbättra algoritmen
 
-Vi kan också göra två förbättringar jämfört med vår algoritm från föregående lektion:
+Vi kan också göra två förbättringar av algoritmen från föregående lektion:
 
-- **Beräkna genomsnittlig kumulativ belöning** över ett antal simuleringar. Vi skriver ut framsteg var 5000:e iteration och tar genomsnitt av vår kumulativa belöning över denna period. Det betyder att om vi får mer än 195 poäng kan vi betrakta problemet som löst, med högre kvalitet än krävt.
+- **Beräkna den genomsnittliga kumulativa belöningen**, över ett antal simuleringar. Vi skriver ut förloppet var 5 000:e avsnitt och beräknar den kumulativa belöningens medelvärde för varje fönster på 5 000 avsnitt. I Gymnasium kan `CartPole-v1`avsnitten vara upp till 500 steg långa, och den registrerade belöningströskeln är **475**.
   
-- **Beräkna maximalt genomsnittligt kumulativt resultat**, `Qmax`, och spara den Q-tabell som motsvarar detta resultat. Under träningen kommer du märka att det genomsnittliga kumulativa resultatet ibland börjar sjunka, och vi vill behålla Q-tabellens värden som motsvarar den bästa modellen som observerats under träningen.
+- **Beräkna den högsta genomsnittliga kumulativa belöningen**, `Qmax`och spara en kopia av Q-Table som motsvarar det resultatet (`Qbest`). När du kör träningen märker du att den genomsnittliga kumulativa belöningen ibland börjar sjunka. Då vill vi behålla Q-Table-värdena som hör till den bästa modellen vi har sett under träningen.
 
-1. Samla alla kumulativa belöningar från varje simulering i vektorn `rewards` för senare visualisering. (kodblock 11)
+1. Samla in alla kumulativa belöningar för varje simulering i `rewards` vektorn för att kunna rita upp dem senare. (kodblock 11)
 
     ```python
-    def probs(v,eps=1e-4):
-        v = v-v.min()+eps
-        v = v/v.sum()
+    def probs(v, eps=1e-4):
+        v = v - v.min() + eps
+        v = v / v.sum()
         return v
-    
+
+    env = gym.make("CartPole-v1")
     Qmax = 0
+    Qbest = {}
     cum_rewards = []
     rewards = []
+
     for epoch in range(100000):
-        obs = env.reset()
-        done = False
-        cum_reward=0
-        # == utför simuleringen ==
-        while not done:
+        obs, info = env.reset()
+        terminated = False
+        truncated = False
+        cum_reward = 0
+
+        # == do the simulation ==
+        while not (terminated or truncated):
             s = discretize(obs)
-            if random.random()<epsilon:
-                # exploatering - välj åtgärden enligt Q-Tabellens sannolikheter
+            if random.random() < epsilon:
+                # exploitation - choose an action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
-                a = random.choices(actions,weights=v)[0]
+                a = random.choices(actions, weights=v)[0]
             else:
-                # utforskning - välj åtgärden slumpmässigt
-                a = np.random.randint(env.action_space.n)
-    
-            obs, rew, done, info = env.step(a)
-            cum_reward+=rew
+                # exploration - choose a random action
+                a = random.choice(actions)
+
+            obs, rew, terminated, truncated, info = env.step(a)
+            cum_reward += rew
             ns = discretize(obs)
-            Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
+            future_q = 0 if terminated else max(qvalues(ns))
+            Q[(s, a)] = (1 - alpha) * Q.get((s, a), 0) + alpha * (rew + gamma * future_q)
+
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
-        # == Skriv ut resultat periodvis och beräkna genomsnittlig belöning ==
-        if epoch%5000==0:
-            print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
-            if np.average(cum_rewards) > Qmax:
-                Qmax = np.average(cum_rewards)
-                Qbest = Q
-            cum_rewards=[]
+
+        # == Periodically print results and calculate average reward ==
+        if (epoch + 1) % 5000 == 0:
+            avg_reward = np.mean(cum_rewards)
+            print(f"{epoch + 1}: {avg_reward:.2f}, alpha={alpha}, epsilon={epsilon}")
+            if avg_reward > Qmax:
+                Qmax = avg_reward
+                Qbest = Q.copy()
+            cum_rewards = []
+
+    env.close()
     ```
 
-Vad du kan notera från dessa resultat:
+Det här kan du lägga märke till i resultaten:
 
-- **Nästan vid vårt mål**. Vi är mycket nära att uppnå målet att få 195 kumulativa belöningar över 100+ på varandra följande körningar av simuleringen, eller så har vi faktiskt redan uppnått det! Även om vi får lägre siffror vet vi inte säkert, eftersom vi tar genomsnitt över 5000 körningar och formellt krävs bara 100 körningar.
+- **Jämförelse mellan träningsmedelvärdena och tröskelvärdet**. Under träningen utforskar vi fortfarande slumpmässigt (`1 - epsilon` av tiden) och beräknar medelvärdet över 5 000 avsnitt. Därför kan träningsmedelvärdena vara lägre än vid en girig utvärdering av den inlärda policyn. För att kontrollera om policyn når `CartPole-v1`Gymnasiums belöningströskel på **475** (av maximalt 500 steg), utvärderar du `Qbest` under 100 oberoende avsnitt utan utforskning.
   
-- **Belöningen börjar sjunka**. Ibland börjar belöningen sjunka, vilket betyder att vi kan "förstöra" redan inlärda värden i Q-tabellen med sådana som försämrar situationen.
+- **Belöningen börjar sjunka**. Ibland börjar belöningen sjunka, vilket innebär att vi kan ”förstöra” redan inlärda värden i Q-Table genom att ersätta dem med värden som försämrar situationen.
 
-Denna observation syns tydligare om vi plottar träningsframstegen.
+Det här syns tydligare om vi ritar upp träningsförloppet.
 
-## Plotting av träningsframsteg
+## Rita upp träningsförloppet
 
-Under träningen har vi samlat värdet för kumulativ belöning vid varje iteration i vektorn `rewards`. Så här ser det ut när vi plottar det mot iterationsnumret:
+Under träningen har vi samlat in det kumulativa belöningsvärdet för varje iteration i `rewards` vektorn. Så här ser den ut när vi ritar upp den mot iterationsnumret:
 
 ```python
 plt.plot(rewards)
+plt.xlabel("Episode")
+plt.ylabel("Cumulative Reward")
+plt.title("Training Progress (Raw)")
+plt.show()
 ```
 
-![råa framsteg](../../../../translated_images/sv/train_progress_raw.2adfdf2daea09c59.webp)
+![råa förloppet](../../../../translated_images/sv/train_progress_raw.2adfdf2daea09c59.webp)
 
-Från denna graf är det svårt att dra slutsatser, eftersom längden på träningssessionerna varierar mycket på grund av den stokastiska träningens natur. För att göra grafen mer meningsfull kan vi beräkna **rullande medelvärde** över en serie experiment, låt säga 100. Detta kan göras smidigt med `np.convolve`: (kodblock 12)
+Utifrån den här grafen går det inte att dra några slutsatser, eftersom träningssessionernas längd varierar kraftigt på grund av den stokastiska träningsprocessens natur. För att få en bättre bild av grafen kan vi beräkna det **glidande medelvärdet** över en serie experiment, säg 100. Detta kan enkelt göras med hjälp av `np.convolve`: (kodblock 12)
 
 ```python
-def running_average(x,window):
-    return np.convolve(x,np.ones(window)/window,mode='valid')
+def running_average(x, window):
+    return np.convolve(x, np.ones(window) / window, mode="valid")
 
-plt.plot(running_average(rewards,100))
+plt.plot(running_average(rewards, 100))
+plt.xlabel("Episode")
+plt.ylabel("Average Reward (100-episode window)")
+plt.title("Training Progress (Running Average)")
+plt.show()
 ```
 
-![träningsframsteg](../../../../translated_images/sv/train_progress_runav.c71694a8fa9ab359.webp)
+![träningsförlopp](../../../../translated_images/sv/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Variera hyperparametrar
+## Variera hyperparametrarna
 
-För att göra inlärningen mer stabilt är det meningsfullt att justera några hyperparametrar under träningen. Särskilt:
+För att göra inlärningen stabilare är det rimligt att justera några av våra hyperparametrar under träningen. I synnerhet:
 
-- **För inlärningshastigheten**, `alpha`, kan vi börja med värden nära 1 och sedan sakta minska parametern. Med tiden får vi bra sannolikhetsvärden i Q-tabellen, så vi bör justera dem försiktigt och inte skriva över helt med nya värden.
+- **För inlärningshastigheten**, `alpha`, kan vi börja med värden nära 1 och sedan fortsätta att sänka parametern. Med tiden får vi bra sannolikhetsvärden i Q-Table, och därför bör vi justera dem lite i taget i stället för att helt skriva över dem med nya värden.
 
-- **Öka epsilon**. Vi kanske vill successivt öka `epsilon` för att utforska mindre och utnyttja mer. Det är troligen meningsfullt att börja med ett lägre värde på `epsilon` och röra sig uppåt mot nästan 1.
+- **Öka epsilon**. Vi kanske vill öka `epsilon` långsamt för att utforska mindre och utnyttja mer. Det är förmodligen rimligt att börja med ett lägre värde på `epsilon`, och gå upp till nästan 1.
 
-> **Uppgift 1**: Lek med hyperparameter-värdena och se om du kan uppnå högre kumulativ belöning. Får du över 195?
+> **Uppgift 1**: Prova olika värden på hyperparametrarna och se om du kan uppnå en högre kumulativ belöning. Hur nära kan du komma `CartPole-v1` belöningströskeln på 475 (max 500)?
 
+> **Uppgift 2**: Utvärdera din tränade policy (`Qbest`) under 100 oberoende episoder (med utforskningen avstängd) och kontrollera om den genomsnittliga belöningen når `CartPole-v1` tröskeln på 475!
 
-> **Uppgift 2**: För att formellt lösa problemet behöver du få 195 i genomsnittlig belöning över 100 på varandra följande körningar. Mät det under träningen och se till att du formellt har löst problemet!
+## Se resultatet i praktiken
 
-## Se resultatet i aktion
-
-Det vore intressant att faktiskt se hur den tränade modellen beter sig. Låt oss köra simuleringen och följa samma strategi för val av åtgärd som under träningen, där vi sampelar enligt sannolikhetsfördelningen i Q-Tabellen: (kodblock 13)
+Det vore intressant att faktiskt se hur den tränade modellen beter sig. Låt oss köra simuleringen och följa samma strategi för val av åtgärder som under träningen, genom att sampla enligt sannolikhetsfördelningen i Q-Table: (kodblock 13)
 
 ```python
-obs = env.reset()
-done = False
-while not done:
-   s = discretize(obs)
-   env.render()
-   v = probs(np.array(qvalues(s)))
-   a = random.choices(actions,weights=v)[0]
-   obs,_,done,_ = env.step(a)
+env = gym.make("CartPole-v1", render_mode="human")
+obs, info = env.reset()
+terminated = False
+truncated = False
+
+while not (terminated or truncated):
+    s = discretize(obs)
+    v = probs(np.array(qvalues(s)))
+    a = random.choices(actions, weights=v)[0]
+    obs, _, terminated, truncated, info = env.step(a)
+
 env.close()
 ```
 
-Du bör se något liknande detta:
+Du bör se något i stil med detta:
 
-![en balanserande vagnstång](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![en balanserande vagn med pendel](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Utmaning
 
-> **Uppgift 3**: Här använde vi den slutgiltiga kopian av Q-Tabellen, vilket kanske inte är den bästa. Kom ihåg att vi har sparat den bästa presterande Q-Tabellen i variabeln `Qbest`! Testa samma exempel med den bästa presterande Q-Tabellen genom att kopiera `Qbest` över till `Q` och se om du märker någon skillnad.
+> **Uppgift 3**: Här använde vi den slutliga kopian av Q-Table, som kanske inte är den bästa. Kom ihåg att vi sparade den Q-Table som presterade bäst i `Qbest` variabeln! Prova samma exempel med den Q-Table som presterade bäst genom att kopiera `Qbest` över till `Q` och se om du märker någon skillnad.
 
-> **Uppgift 4**: Här valde vi inte den bästa åtgärden vid varje steg, utan samplade snarare enligt motsvarande sannolikhetsfördelning. Skulle det inte vara mer meningsfullt att alltid välja den bästa åtgärden, med högst Q-Tabellvärde? Detta kan göras med hjälp av funktionen `np.argmax` för att ta reda på åtgärdsnumret som motsvarar det högsta Q-Tabellvärdet. Implementera denna strategi och se om det förbättrar balanseringen.
+> **Uppgift 4**: Här valde vi inte den bästa åtgärden i varje steg, utan samplade i stället enligt motsvarande sannolikhetsfördelning. Skulle det vara bättre att alltid välja den bästa åtgärden, med det högsta värdet i Q-Table? Det går att göra genom att använda `np.argmax` en funktion för att hitta numret på den åtgärd som motsvarar det högsta värdet i Q-Table. Implementera den här strategin och se om den förbättrar balanseringen.
 
-## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Uppgift
 [Träna en Mountain Car](assignment.md)
 
 ## Slutsats
 
-Vi har nu lärt oss hur man tränar agenter att uppnå bra resultat enbart genom att ge dem en belöningsfunktion som definierar det önskade tillståndet i spelet, och genom att ge dem en möjlighet att intelligent utforska sökutrymmet. Vi har framgångsrikt applicerat Q-Learning-algoritmen i fall med diskreta och kontinuerliga miljöer, men med diskreta handlingar.
+Vi har nu lärt oss hur man tränar agenter så att de uppnår goda resultat genom att ge dem en belöningsfunktion som definierar spelets önskade tillstånd och låta dem utforska sökutrymmet på ett intelligent sätt. Vi har framgångsrikt tillämpat Q-Learning-algoritmen i både diskreta och kontinuerliga miljöer, men med diskreta åtgärder.
 
-Det är viktigt att även studera situationer där handlingsutrymmet också är kontinuerligt, och när observationsutrymmet är mycket mer komplext, såsom bilden från en spelskärm för Atari. I de problemen behöver vi ofta använda kraftfullare maskininlärningstekniker, såsom neurala nätverk, för att uppnå bra resultat. Dessa mer avancerade ämnen är fokus i vår kommande mer avancerade AI-kurs.
+Det är också viktigt att studera situationer där åtgärdstillståndet är kontinuerligt och observationsutrymmet är mycket mer komplext, till exempel en bild från spelskärmen i Atari. I sådana problem behöver vi ofta använda kraftfullare maskininlärningstekniker, såsom neurala nätverk, för att uppnå goda resultat. Dessa mer avancerade ämnen behandlas i vår kommande, mer avancerade AI-kurs.
 
 ---
 

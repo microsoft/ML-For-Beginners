@@ -1,32 +1,34 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.5 BLOCK -->
+
 ## Säkerhet
 
-Microsoft tar säkerheten för våra mjukvaruprodukter och tjänster på största allvar, vilket inkluderar alla källkodsförråd som hanteras via våra GitHub-organisationer, såsom [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin) och [våra GitHub-organisationer](https://opensource.microsoft.com/).
+Microsoft tar säkerheten i våra programvaruprodukter och tjänster på allvar. Det omfattar alla källkodsarkiv som hanteras via våra GitHub-organisationer, däribland [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), samt [våra GitHub-organisationer](https://opensource.microsoft.com/).
 
-Om du tror att du har hittat en säkerhetsbrist i något Microsoft-ägt förråd som uppfyller [Microsofts definition av en säkerhetsbrist](https://docs.microsoft.com/previous-versions/tn-archive/cc751383(v=technet.10)?WT.mc_id=academic-77952-leestott), vänligen rapportera det till oss enligt beskrivningen nedan.
+Om du anser att du har hittat en säkerhetsbrist i något arkiv som ägs av Microsoft och som uppfyller [Microsofts definition av en säkerhetsbrist](https://docs.microsoft.com/previous-versions/tn-archive/cc751383(v=technet.10)?WT.mc_id=academic-77952-leestott), rapporterar du den till oss enligt beskrivningen nedan.
 
-## Rapportering av säkerhetsproblem
+## Rapportera säkerhetsproblem
 
 **Rapportera inte säkerhetsbrister via offentliga GitHub-ärenden.**
 
-Rapportera dem istället till Microsoft Security Response Center (MSRC) på [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
+Rapportera dem i stället till Microsoft Security Response Center (MSRC) på [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
 
-Om du föredrar att skicka in utan att logga in, skicka ett e-postmeddelande till [secure@microsoft.com](mailto:secure@microsoft.com). Om möjligt, kryptera ditt meddelande med vår PGP-nyckel; ladda ner den från [Microsoft Security Response Center PGP Key-sidan](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
+Om du föredrar att skicka in en rapport utan att logga in kan du skicka e-post till [secure@microsoft.com](mailto:secure@microsoft.com). Kryptera gärna meddelandet med vår PGP-nyckel om möjligt. Ladda ned den från sidan för [Microsoft Security Response Centers PGP-nyckel](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
 
-Du bör få ett svar inom 24 timmar. Om du av någon anledning inte gör det, följ upp via e-post för att säkerställa att vi mottog ditt ursprungliga meddelande. Ytterligare information finns på [microsoft.com/msrc](https://www.microsoft.com/msrc).
+Du bör få svar inom 24 timmar. Om du av någon anledning inte får det, följ upp via e-post för att säkerställa att vi har tagit emot ditt ursprungliga meddelande. Mer information finns på [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-Vänligen inkludera den begärda informationen som anges nedan (så mycket du kan tillhandahålla) för att hjälpa oss att bättre förstå naturen och omfattningen av det möjliga problemet:
+Ta med den efterfrågade informationen nedan (så mycket du kan) för att hjälpa oss att bättre förstå det möjliga problemets art och omfattning:
 
-  * Typ av problem (t.ex. buffertöverflöd, SQL-injektion, cross-site scripting, etc.)
-  * Fullständiga sökvägar till källfiler relaterade till problemet
-  * Platsen för den drabbade källkoden (tag/branch/commit eller direkt URL)
+  * Typ av problem (t.ex. buffertspill, SQL-injektion, skriptangrepp mellan webbplatser osv.)
+  * Fullständiga sökvägar till källfil(er) som har samband med hur problemet yttrar sig
+  * Platsen för den berörda källkoden (tagg/gren/commit eller direkt-URL)
   * Eventuell särskild konfiguration som krävs för att återskapa problemet
-  * Steg-för-steg-instruktioner för att återskapa problemet
-  * Proof-of-concept eller exploateringskod (om möjligt)
-  * Påverkan av problemet, inklusive hur en angripare kan utnyttja det
+  * Stegvisa anvisningar för att återskapa problemet
+  * Kod för konceptbevis eller exploatering (om möjligt)
+  * Problemets påverkan, inklusive hur en angripare skulle kunna utnyttja det
 
-Denna information hjälper oss att snabbare prioritera din rapport.
+Den här informationen hjälper oss att snabbare prioritera din rapport.
 
-Om du rapporterar för en bug bounty kan mer kompletta rapporter bidra till en högre belöning. Besök vår [Microsoft Bug Bounty Program](https://microsoft.com/msrc/bounty)-sida för mer information om våra aktiva program.
+Om du rapporterar inom ramen för ett bug bounty-program kan mer fullständiga rapporter bidra till en högre belöning. Besök vår sida för [Microsofts bug bounty-program](https://microsoft.com/msrc/bounty) för mer information om våra aktiva program.
 
 ## Föredragna språk
 
@@ -34,9 +36,13 @@ Vi föredrar att all kommunikation sker på engelska.
 
 ## Policy
 
-Microsoft följer principen om [Samordnad sårbarhetsrapportering](https://www.microsoft.com/en-us/msrc/cvd).
+Microsoft följer principen om [samordnad sårbarhetsinformation](https://www.microsoft.com/en-us/msrc/cvd).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på sitt ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

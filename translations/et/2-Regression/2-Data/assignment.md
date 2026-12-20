@@ -1,13 +1,15 @@
-# Visualisatsioonide uurimine
+# Visualiseeringute uurimine
 
-Andmete visualiseerimiseks on saadaval mitmeid erinevaid teeke. Looge selle õppetunni kõrvitsate andmete põhjal mõned visualisatsioonid, kasutades matplotlibi ja seaborni näidisnotebookis. Milliste teekidega on lihtsam töötada?
+Andmete visualiseerimiseks on saadaval mitu eri teeki. Looge selles õppetükis näidismärkmikus Pumpkin-andmete põhjal matplotlibi ja seaborniga mõned visualiseeringud. Milliste teekidega on lihtsam töötada?
 ## Hindamiskriteeriumid
 
-| Kriteerium | Silmapaistev | Piisav | Vajab parandamist |
-| ---------- | ------------ | ------ | ----------------- |
-|            | Notebook on esitatud koos kahe uurimise/visualiseerimisega         | Notebook on esitatud koos ühe uurimise/visualiseerimisega       | Notebooki ei ole esitatud                 |
+| Kriteeriumid | Eeskujulik | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+|          | Esitatud märkmik sisaldab kahte uurimust/visualiseeringut         |   Esitatud märkmik sisaldab ühte uurimust/visualiseeringut       |  Märkmikku ei ole esitatud                 |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,75 +1,77 @@
 # Logistična regresija za napovedovanje kategorij
 
-![Infografika: Logistična vs. linearna regresija](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infografika o logistični in linearni regresiji](../../../../translated_images/sl/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz pred lekcijo](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Ta lekcija je na voljo tudi v R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Ta lekcija je na voljo v R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Uvod
 
-V tej zadnji lekciji o regresiji, eni izmed osnovnih _klasičnih_ tehnik strojnega učenja, si bomo ogledali logistično regresijo. To tehniko bi uporabili za odkrivanje vzorcev za napovedovanje binarnih kategorij. Ali je ta sladkarija čokolada ali ne? Ali je ta bolezen nalezljiva ali ne? Ali bo ta stranka izbrala ta izdelek ali ne?
+V tej zadnji lekciji o regresiji si bomo ogledali eno od osnovnih _klasičnih_ tehnik strojnega učenja: logistično regresijo. S to tehniko odkrivamo vzorce za napovedovanje binarnih kategorij. Je ta sladkarija čokoladna ali ne? Je ta bolezen nalezljiva ali ne? Bo ta stranka izbrala ta izdelek ali ne? 
 
-V tej lekciji boste spoznali:
+V tej lekciji se boste naučili:
 
-- Novo knjižnico za vizualizacijo podatkov
-- Tehnike logistične regresije
+- Nove knjižnice za vizualizacijo podatkov
+- Tehnik logistične regresije
 
 ✅ Poglobite svoje razumevanje dela s to vrsto regresije v tem [učnem modulu](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## Predpogoji
 
-Ker smo že delali s podatki o bučah, smo dovolj seznanjeni, da opazimo, da obstaja ena binarna kategorija, s katero lahko delamo: `Barva`.
+Po delu s podatki o bučah jih že dovolj dobro poznamo, da lahko ugotovimo, da obstaja ena binarna kategorija, s katero lahko delamo: `Color`.
 
-Zgradimo model logistične regresije, da napovemo, _kakšne barve bo določena buča_ (oranžna 🎃 ali bela 👻), glede na nekatere spremenljivke.
+Zgradimo model logistične regresije, ki bo na podlagi nekaterih spremenljivk napovedal, _kakšne barve bo verjetno posamezna buča_ (oranžna 🎃 ali bela 👻).
 
-> Zakaj govorimo o binarni klasifikaciji v lekciji o regresiji? Izključno zaradi jezikovne priročnosti, saj je logistična regresija [pravzaprav metoda klasifikacije](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), čeprav temelji na linearni osnovi. O drugih načinih klasifikacije podatkov se boste naučili v naslednji skupini lekcij.
+> Zakaj v lekciji o regresiji govorimo o binarni klasifikaciji? Zgolj zaradi jezikovne priročnosti, saj je logistična regresija [v resnici metoda klasifikacije](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), čeprav temelji na linearni metodi. V naslednjem sklopu lekcij boste spoznali še druge načine klasifikacije podatkov.
 
-## Določite vprašanje
+## Opredelite vprašanje
 
-Za naše namene bomo to izrazili kot binarno: 'Bela' ali 'Ne bela'. V našem naboru podatkov obstaja tudi kategorija 'črtasta', vendar je primerov te kategorije malo, zato je ne bomo uporabili. Ta kategorija tako ali tako izgine, ko odstranimo manjkajoče vrednosti iz nabora podatkov.
+Za naše potrebe bomo to izrazili binarno: »bela« ali »ni bela«. V našem naboru podatkov je tudi kategorija »črtasta«, vendar je primerov te kategorije malo, zato je ne bomo uporabili. Ko iz nabora podatkov odstranimo ničelne vrednosti, tako ali tako izgine.
 
-> 🎃 Zabavno dejstvo: bele buče včasih imenujemo 'duhove buče'. Niso zelo enostavne za rezljanje, zato niso tako priljubljene kot oranžne, vendar so videti kul! Tako bi lahko naše vprašanje preoblikovali tudi kot: 'Duh' ali 'Ne duh'. 👻
+> 🎃 Zanimivost: bele buče včasih imenujemo tudi »duhove buče«. Ni jih prav lahko izrezovati, zato niso tako priljubljene kot oranžne, so pa zelo prikupne! Vprašanje bi torej lahko zastavili tudi takole: »duh« ali »ni duh«. 👻
 
 ## O logistični regresiji
 
-Logistična regresija se od linearne regresije, ki ste jo spoznali prej, razlikuje v nekaj pomembnih vidikih.
+Logistična regresija se v nekaj pomembnih pogledih razlikuje od linearne regresije, ki ste se je naučili prej.
 
-[![Strojno učenje za začetnike - Razumevanje logistične regresije za klasifikacijo](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "Strojno učenje za začetnike - Razumevanje logistične regresije za klasifikacijo")
+[![Strojno učenje za začetnike – Razumevanje logistične regresije za klasifikacijo v strojnem učenju](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Kliknite zgornjo sliko za kratek video pregled logistične regresije.
+> 🎥 Kliknite zgornjo sliko za kratek videopregled logistične regresije.
 
 ### Binarna klasifikacija
 
-Logistična regresija ne ponuja enakih funkcij kot linearna regresija. Prva ponuja napoved binarne kategorije ("bela ali ne bela"), medtem ko je druga sposobna napovedovati neprekinjene vrednosti, na primer glede na izvor buče in čas žetve, _koliko se bo njena cena zvišala_.
+Logistična regresija nima enakih lastnosti kot linearna regresija. Prva napoveduje binarno kategorijo (»bela ali ni bela«) medtem ko lahko druga napoveduje zvezne vrednosti; na primer, koliko se bo zvišala cena buče glede na njen izvor in čas obiranja, _za koliko se bo zvišala njena cena_.
 
-![Model klasifikacije buč](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
-> Infografika avtorja [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Model klasifikacije buč](../../../../translated_images/sl/pumpkin-classifier.562771f104ad5436.webp)
+> Infografika: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
 ### Druge klasifikacije
 
-Obstajajo tudi druge vrste logistične regresije, vključno z multinomno in ordinalno:
+Obstajajo tudi druge vrste logistične regresije, vključno z multinomsko in ordinalno:
 
-- **Multinomna**, ki vključuje več kot eno kategorijo - "Oranžna, Bela in Črtasta".
-- **Ordinalna**, ki vključuje urejene kategorije, uporabna, če želimo logično urediti naše rezultate, kot so buče, ki so razvrščene po končnem številu velikosti (mini, sm, med, lg, xl, xxl).
+- **Multinomska**, ki vključuje več kot eno kategorijo – »oranžna, bela in črtasta«.
+- **Ordinalna**, ki vključuje urejene kategorije. Uporabna je, če želimo izide razvrstiti logično, na primer naše buče, ki so razvrščene v končno število velikosti (mini, sm, med, lg, xl, xxl).
 
-![Multinomna vs. ordinalna regresija](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Multinomska in ordinalna regresija](../../../../translated_images/sl/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Spremenljivke NI NUJNO, da so korelirane
+### Spremenljivke NE potrebujejo korelacije
 
-Se spomnite, kako je linearna regresija bolje delovala z bolj koreliranimi spremenljivkami? Logistična regresija je nasprotje - spremenljivke ni nujno, da se ujemajo. To ustreza tem podatkom, ki imajo nekoliko šibke korelacije.
+Se spomnite, da je linearna regresija delovala bolje, kadar so bile spremenljivke bolj korelirane? Pri logistični regresiji je ravno obratno – spremenljivk ni treba uskladiti. To ustreza tem podatkom, ki imajo dokaj šibke korelacije.
 
 ### Potrebujete veliko čistih podatkov
 
-Logistična regresija bo dala natančnejše rezultate, če uporabite več podatkov; naš majhen nabor podatkov ni optimalen za to nalogo, zato to upoštevajte.
+Logistična regresija daje natančnejše rezultate, če uporabite več podatkov. Naš majhen nabor podatkov za to nalogo ni optimalen, zato to upoštevajte.
 
-[![Strojno učenje za začetnike - Analiza in priprava podatkov za logistično regresijo](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "Strojno učenje za začetnike - Analiza in priprava podatkov za logistično regresijo")
+[![Strojno učenje za začetnike – Analiza in priprava podatkov za logistično regresijo](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-✅ Razmislite o vrstah podatkov, ki bi bile primerne za logistično regresijo.
+> 🎥 Kliknite zgornjo sliko za kratek videopregled priprave podatkov za linearno regresijo
 
-## Naloga - uredite podatke
+✅ Razmislite, katere vrste podatkov bi bile primerne za logistično regresijo
 
-Najprej nekoliko očistite podatke, odstranite manjkajoče vrednosti in izberite le nekatere stolpce:
+## Vaja – uredite podatke
+
+Najprej nekoliko očistimo podatke: odstranimo ničelne vrednosti in izberemo samo nekaj stolpcev:
 
 1. Dodajte naslednjo kodo:
 
@@ -78,22 +80,22 @@ Najprej nekoliko očistite podatke, odstranite manjkajoče vrednosti in izberite
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    Vedno lahko pokukate v svoj novi podatkovni okvir:
+    Vedno si lahko ogledate svoj novi podatkovni okvir:
 
     ```python
     pumpkins.info
     ```
 
-### Vizualizacija - kategorni graf
+### Vizualizacija – kategorični graf
 
-Do zdaj ste znova naložili [začetni zvezek](../../../../2-Regression/4-Logistic/notebook.ipynb) s podatki o bučah in jih očistili, da ste ohranili nabor podatkov, ki vsebuje nekaj spremenljivk, vključno z `Barvo`. Vizualizirajmo podatkovni okvir v zvezku z uporabo druge knjižnice: [Seaborn](https://seaborn.pydata.org/index.html), ki temelji na Matplotlibu, ki smo ga uporabljali prej.
+Do zdaj ste že naložili [začetni zvezek](./notebook.ipynb) s podatki o bučah in ga znova očistili, tako da smo ohranili nabor podatkov z nekaj spremenljivkami, vključno s `Color`. Podatkovni okvir si oglejmo v zvezku z uporabo druge knjižnice: [Seaborn](https://seaborn.pydata.org/index.html), ki temelji na Matplotlibu, ki smo ga uporabili prej. 
 
-Seaborn ponuja nekaj zanimivih načinov za vizualizacijo vaših podatkov. Na primer, lahko primerjate porazdelitve podatkov za vsako `Sorto` in `Barvo` v kategorni graf.
+Seaborn ponuja nekaj priročnih načinov za vizualizacijo podatkov. Lahko na primer primerjate porazdelitve podatkov za vsak `Variety` in `Color` v kategoričnem grafu.
 
-1. Ustvarite tak graf z uporabo funkcije `catplot`, uporabite naše podatke o bučah `pumpkins` in določite barvno preslikavo za vsako kategorijo buč (oranžna ali bela):
+1. Tak graf ustvarite z uporabo funkcije `catplot` in podatkov o naših bučah `pumpkins`, pri čemer določite preslikavo barv za vsako kategorijo buč (oranžno ali belo):
 
     ```python
     import seaborn as sns
@@ -109,18 +111,18 @@ Seaborn ponuja nekaj zanimivih načinov za vizualizacijo vaših podatkov. Na pri
     )
     ```
 
-    ![Mreža vizualiziranih podatkov](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Mreža vizualiziranih podatkov](../../../../translated_images/sl/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Z opazovanjem podatkov lahko vidite, kako se podatki o barvi nanašajo na sorto.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Glede na ta kategorni graf, kakšne zanimive raziskave si lahko zamislite?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Predobdelava podatkov: kodiranje značilnosti in oznak
-Naš nabor podatkov o bučah vsebuje nizovne vrednosti za vse svoje stolpce. Delo s kategorijskimi podatki je za ljudi intuitivno, za stroje pa ne. Algoritmi strojnega učenja dobro delujejo s številkami. Zato je kodiranje zelo pomemben korak v fazi predobdelave podatkov, saj nam omogoča pretvorbo kategorijskih podatkov v številčne podatke, ne da bi pri tem izgubili kakršne koli informacije. Dobro kodiranje vodi k gradnji dobrega modela.
+### Predobdelava podatkov: kodiranje značilk in oznak
+Vsi stolpci v našem naboru podatkov o bučah vsebujejo besedilne vrednosti. Delo s kategoričnimi podatki je ljudem intuitivno, strojem pa ne. Algoritmi strojnega učenja dobro delujejo s števili. Zato je kodiranje zelo pomemben korak v fazi predobdelave podatkov, saj nam omogoča pretvorbo kategoričnih podatkov v številske, ne da bi pri tem izgubili informacije. Dobro kodiranje pripomore k izdelavi dobrega modela.
 
-Za kodiranje značilnosti obstajata dve glavni vrsti kodirnikov:
+Za kodiranje značilk obstajata dve glavni vrsti kodirnikov:
 
-1. Ordinalni kodirnik: dobro se prilega ordinalnim spremenljivkam, ki so kategorijske spremenljivke, kjer njihovi podatki sledijo logičnemu vrstnemu redu, kot je stolpec `Item Size` v našem naboru podatkov. Ustvari preslikavo, tako da je vsaka kategorija predstavljena s številko, ki je vrstni red kategorije v stolpcu.
+1. Ordinalni kodirnik: primeren je za ordinalne spremenljivke, torej kategorične spremenljivke, katerih podatki sledijo logičnemu vrstnemu redu, kot je stolpec `Item Size` v našem naboru podatkov. Ustvari preslikavo, v kateri je vsaka kategorija predstavljena s številom, ki ustreza njenemu vrstnemu mestu v stolpcu.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -130,7 +132,7 @@ Za kodiranje značilnosti obstajata dve glavni vrsti kodirnikov:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Kategorni kodirnik: dobro se prilega nominalnim spremenljivkam, ki so kategorijske spremenljivke, kjer njihovi podatki ne sledijo logičnemu vrstnemu redu, kot so vse značilnosti, razen `Item Size` v našem naboru podatkov. To je kodiranje z eno vročo vrednostjo, kar pomeni, da je vsaka kategorija predstavljena z binarnim stolpcem: kodirana spremenljivka je enaka 1, če buča pripada tej sorti, in 0 sicer.
+2. Kategorični kodirnik: primeren je za nominalne spremenljivke, torej kategorične spremenljivke, katerih podatki ne sledijo logičnemu vrstnemu redu, kot vse značilke razen `Item Size` v našem naboru podatkov. Gre za enkratno kodiranje (one-hot encoding), pri katerem je vsaka kategorija predstavljena z binarnim stolpcem: kodirana spremenljivka ima vrednost 1, če buča spada v to sorto, sicer pa 0.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -138,7 +140,7 @@ Za kodiranje značilnosti obstajata dve glavni vrsti kodirnikov:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-Nato se `ColumnTransformer` uporabi za združitev več kodirnikov v en korak in njihovo uporabo na ustreznih stolpcih.
+Nato `ColumnTransformer` uporabimo za združitev več kodirnikov v en sam korak in njihovo uporabo na ustreznih stolpcih.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -151,7 +153,7 @@ Nato se `ColumnTransformer` uporabi za združitev več kodirnikov v en korak in 
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-Po drugi strani pa za kodiranje oznake uporabimo razred `LabelEncoder` knjižnice scikit-learn, ki je pripomoček za normalizacijo oznak, tako da vsebujejo le vrednosti med 0 in n_classes-1 (tukaj 0 in 1).
+Za kodiranje oznake pa uporabimo razred scikit-learn `LabelEncoder` ; ta pomožni razred pomaga normalizirati oznake, tako da vsebujejo samo vrednosti od 0 do n_classes-1 (v tem primeru 0 in 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -159,17 +161,17 @@ Po drugi strani pa za kodiranje oznake uporabimo razred `LabelEncoder` knjižnic
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-Ko smo kodirali značilnosti in oznako, jih lahko združimo v nov podatkovni okvir `encoded_pumpkins`.
+Ko kodiramo značilke in oznako, jih lahko združimo v nov podatkovni okvir `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ Kakšne so prednosti uporabe ordinalnega kodirnika za stolpec `Item Size`?
+✅ Katere so prednosti uporabe ordinalnega kodirnika za stolpec `Item Size` ?
 
 ### Analizirajte odnose med spremenljivkami
 
-Zdaj, ko smo predhodno obdelali naše podatke, lahko analiziramo odnose med značilnostmi in oznako, da dobimo idejo o tem, kako dobro bo model lahko napovedal oznako glede na značilnosti.
-Najboljši način za izvedbo te vrste analize je risanje podatkov. Ponovno bomo uporabili funkcijo `catplot` knjižnice Seaborn, da vizualiziramo odnose med `Item Size`, `Variety` in `Color` v kategorni graf. Za boljše risanje podatkov bomo uporabili kodiran stolpec `Item Size` in nekodiran stolpec `Variety`.
+Zdaj, ko smo podatke predobdelali, lahko analiziramo odnose med značilkami in oznako ter ocenimo, kako dobro bo model lahko napovedal oznako na podlagi značilk.
+To vrsto analize je najbolje izvesti z izrisom podatkov. Znova bomo uporabili Seabornovo funkcijo `catplot` za vizualizacijo odnosov med `Item Size`,  `Variety` in `Color` v kategoričnem grafu. Za boljši prikaz podatkov bomo uporabili kodirani stolpec `Item Size` in nekodirani stolpec `Variety` .
 
 ```python
     palette = {
@@ -188,15 +190,15 @@ Najboljši način za izvedbo te vrste analize je risanje podatkov. Ponovno bomo 
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![Kategorni graf vizualiziranih podatkov](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+![Kategorični graf z vizualiziranimi podatki](../../../../translated_images/sl/pumpkins_catplot_2.87a354447880b388.webp)
 
-### Uporabite graf 'swarm'
+### Uporabite rojni graf
 
-Ker je `Color` binarna kategorija (Bela ali Ne bela), potrebuje '[specializiran pristop](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) za vizualizacijo'. Obstajajo drugi načini za vizualizacijo odnosa te kategorije z drugimi spremenljivkami.
+Ker je barva binarna kategorija (bela ali ne), potrebuje » [poseben pristop](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) k vizualizaciji«. Obstajajo tudi drugi načini za prikaz odnosa te kategorije z drugimi spremenljivkami. 
 
-Spremenljivke lahko vizualizirate vzporedno z grafi knjižnice Seaborn.
+Spremenljivke lahko prikažete drugo ob drugi z grafi Seaborn.
 
-1. Poskusite graf 'swarm', da prikažete porazdelitev vrednosti:
+1. Poskusite z rojnim grafom prikazati porazdelitev vrednosti:
 
     ```python
     palette = {
@@ -206,27 +208,28 @@ Spremenljivke lahko vizualizirate vzporedno z grafi knjižnice Seaborn.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Swarm graf vizualiziranih podatkov](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Roj vizualiziranih podatkov](../../../../translated_images/sl/swarm_2.efeacfca536c2b57.webp)
 
-**Opozorilo**: zgornja koda lahko ustvari opozorilo, saj Seaborn ne uspe predstaviti takšne količine podatkovnih točk v grafu swarm. Možna rešitev je zmanjšanje velikosti označevalca z uporabo parametra 'size'. Vendar bodite pozorni, da to vpliva na berljivost grafa.
+**Pozor**: zgornja koda lahko sproži opozorilo, saj Seaborn ne more prikazati tolikšne količine podatkovnih točk na rojnem grafu. Možna rešitev je zmanjšanje velikosti oznake s parametrom »size«. Vendar upoštevajte, da to vpliva na berljivost grafa.
 
-> **🧮 Pokaži mi matematiko**
+
+> **🧮 Pokažimo matematiko**
 >
-> Logistična regresija temelji na konceptu 'maksimalne verjetnosti' z uporabo [sigmoidnih funkcij](https://wikipedia.org/wiki/Sigmoid_function). 'Sigmoidna funkcija' na grafu izgleda kot oblika črke 'S'. Vzame vrednost in jo preslika nekam med 0 in 1. Njena krivulja se imenuje tudi 'logistična krivulja'. Njena formula izgleda takole:
+> Logistična regresija temelji na konceptu »največjega verjetja« in uporablja [sigmoidne funkcije](https://wikipedia.org/wiki/Sigmoid_function). Graf sigmoidne funkcije je videti kot črka »S«. Vzame vrednost in jo preslika na vrednost med 0 in 1. Njena krivulja se imenuje tudi logistična krivulja. Njena formula je videti takole:
 >
-> ![logistična funkcija](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![logistična funkcija](../../../../translated_images/sl/sigmoid.8b7ba9d095c789cf.webp)
 >
-> kjer se sredinska točka sigmoidne funkcije nahaja na x-ovi točki 0, L je največja vrednost krivulje, k pa je strmina krivulje. Če je rezultat funkcije večji od 0,5, bo oznaka dodeljena razredu '1' binarne izbire. Če ne, bo razvrščena kot '0'.
+> Pri tem je središče sigmoidne krivulje pri vrednosti x = 0, L je največja vrednost krivulje, k pa njena strmina. Če je rezultat funkcije večji od 0,5, se obravnavani oznaki dodeli razred »1« binarne izbire. Sicer se razvrsti v razred »0«.
 
 ## Zgradite svoj model
 
-Gradnja modela za iskanje teh binarnih klasifikacij je presenetljivo enostavna v Scikit-learn.
+Izdelava modela za iskanje teh binarnih klasifikacij je v Scikit-learnu presenetljivo preprosta.
 
-[![Strojno učenje za začetnike - Logistična regresija za klasifikacijo podatkov](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "Strojno učenje za začetnike - Logistična regresija za klasifikacijo podatkov")
+[![Strojno učenje za začetnike – Logistična regresija za klasifikacijo podatkov](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Kliknite zgornjo sliko za kratek video pregled gradnje modela linearne regresije.
+> 🎥 Kliknite zgornjo sliko za kratek videopregled izdelave modela linearne regresije
 
-1. Izberite spremenljivke, ki jih želite uporabiti v svojem klasifikacijskem modelu, in razdelite učne ter testne nize z uporabo `train_test_split()`:
+1. Izberite spremenljivke, ki jih želite uporabiti v klasifikacijskem modelu, ter razdelite podatke na učni in testni nabor tako, da pokličete `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -238,7 +241,7 @@ Gradnja modela za iskanje teh binarnih klasifikacij je presenetljivo enostavna v
     
     ```
 
-2. Zdaj lahko trenirate svoj model z uporabo `fit()` z učnimi podatki in natisnete njegov rezultat:
+2. Zdaj lahko naučite model tako, da pokličete `fit()` z učnimi podatki in izpišete rezultat:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -253,7 +256,7 @@ Gradnja modela za iskanje teh binarnih klasifikacij je presenetljivo enostavna v
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Oglejte si oceno svojega modela. Ni slabo, glede na to, da imate le približno 1000 vrstic podatkov:
+    Oglejte si preglednico rezultatov svojega modela. Glede na to, da imate samo približno 1000 vrstic podatkov, rezultat ni slab:
 
     ```output
                        precision    recall  f1-score   support
@@ -274,74 +277,75 @@ Gradnja modela za iskanje teh binarnih klasifikacij je presenetljivo enostavna v
         F1-score:  0.7457627118644068
     ```
 
-## Boljše razumevanje prek matrike zmede
+## Boljše razumevanje s pomočjo matrike zamenjav
 
-Medtem ko lahko dobite poročilo o oceni modela [pogoji](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) z natisom zgornjih elementov, boste morda lažje razumeli svoj model z uporabo [matrike zmede](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix), ki nam pomaga razumeti, kako model deluje.
+Poročilo s preglednico rezultatov lahko dobite tako, da izpišete zgornje elemente [izrazi](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) vendar boste model morda lažje razumeli z uporabo [matrike zamenjav](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) ki nam pomaga razumeti, kako uspešen je model.
 
-> 🎓 '[Matrika zmede](https://wikipedia.org/wiki/Confusion_matrix)' (ali 'matrika napak') je tabela, ki izraža resnične in napačne pozitivne ter negativne rezultate vašega modela, s čimer ocenjuje natančnost napovedi.
+> 🎓 »[matrika zamenjav](https://wikipedia.org/wiki/Confusion_matrix)' (ali »matrika napak«) je tabela, ki prikazuje pravilne in napačne pozitivne ter negativne napovedi vašega modela ter tako meri natančnost napovedi.
 
-1. Za uporabo matrike zmede pokličite `confusion_matrix()`:
+1. Za uporabo metrike zamenjav pokličite `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Oglejte si matriko zmede svojega modela:
+    Oglejte si matriko zamenjav svojega modela:
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-V Scikit-learn matrike zmede vrstice (os 0) predstavljajo dejanske oznake, stolpci (os 1) pa napovedane oznake.
+V Scikit-learnu vrstice matrike zamenjav (osi 0) predstavljajo dejanske oznake, stolpci pa (os 1) predstavljajo napovedane oznake.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Kaj se dogaja tukaj? Recimo, da je naš model pozvan, da klasificira buče med dvema binarnima kategorijama, kategorijo 'bela' in kategorijo 'ne bela'.
+Kaj se tukaj dogaja? Recimo, da mora naš model buče razvrstiti v eno od dveh binarnih kategorij: »bela« in »ni bela«.
 
-- Če vaš model napove bučo kot ne belo in v resnici pripada kategoriji 'ne bela', to imenujemo resnični negativni rezultat, prikazan z zgornjo levo številko.
-- Če vaš model napove bučo kot belo in v resnici pripada kategoriji 'ne bela', to imenujemo napačni negativni rezultat, prikazan z spodnjo levo številko.
-- Če vaš model napove bučo kot ne belo in v resnici pripada kategoriji 'bela', to imenujemo napačni pozitivni rezultat, prikazan z zgornjo desno številko.
-- Če vaš model napove bučo kot belo in v resnici pripada kategoriji 'bela', to imenujemo resnični pozitivni rezultat, prikazan z spodnjo desno številko.
+- Če model bučo napove kot nebelo in ta v resnici spada v kategorijo »ni bela«, to imenujemo pravilno negativno napoved; prikazana je z zgornjo levo številko.
+- Če model bučo napove kot belo, ta pa v resnici spada v kategorijo »ni bela«, to imenujemo napačno negativno napoved; prikazana je s spodnjo levo številko. 
+- Če model bučo napove kot nebelo, ta pa v resnici spada v kategorijo »bela«, to imenujemo napačno pozitivno napoved; prikazana je z zgornjo desno številko. 
+- Če model bučo napove kot belo in ta v resnici spada v kategorijo »bela«, to imenujemo pravilno pozitivno napoved; prikazana je s spodnjo desno številko.
 
-Kot ste morda uganili, je zaželeno imeti večje število resničnih pozitivnih in resničnih negativnih rezultatov ter manjše število napačnih pozitivnih in napačnih negativnih rezultatov, kar pomeni, da model deluje bolje.
-Kako se matrika zmede povezuje s natančnostjo in priklicem? Spomnite se, da je poročilo o klasifikaciji, ki je bilo natisnjeno zgoraj, pokazalo natančnost (0,85) in priklic (0,67).
+Kot ste morda uganili, je bolje imeti več pravilno pozitivnih in pravilno negativnih napovedi ter manj napačno pozitivnih in napačno negativnih napovedi, kar pomeni, da model deluje bolje.
 
-Natančnost = tp / (tp + fp) = 22 / (22 + 4) = 0,8461538461538461
+Kako je matrika zamenjav povezana z natančnostjo in priklicem? Spomnite se, da je zgoraj izpisano poročilo o klasifikaciji prikazalo natančnost (0.85) in priklic (0.67).
 
-Priklic = tp / (tp + fn) = 22 / (22 + 11) = 0,6666666666666666
+Natančnost = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-✅ V: Glede na matriko zmede, kako se je model odrezal? O: Ni slabo; obstaja kar nekaj pravih negativnih primerov, vendar tudi nekaj lažnih negativnih primerov.
+Priklic = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-Ponovno si poglejmo izraze, ki smo jih videli prej, s pomočjo matrike zmede in njenega preslikavanja TP/TN ter FP/FN:
+✅ V: Kako se je model odrezal glede na matriko zmede? O: Kar dobro; veliko je resničnih negativnih primerov, nekaj pa tudi lažno negativnih. 
 
-🎓 Natančnost: TP/(TP + FP) Delež relevantnih primerov med pridobljenimi primeri (npr. katere oznake so bile dobro označene).
+Ponovno si oglejmo izraze, ki smo jih videli prej, s pomočjo prikaza TP/TN in FP/FN:
 
-🎓 Priklic: TP/(TP + FN) Delež relevantnih primerov, ki so bili pridobljeni, ne glede na to, ali so bili dobro označeni ali ne.
+🎓 Preciznost: TP/(TP + FP) Delež relevantnih primerov med pridobljenimi primeri (npr. kateri razredi so bili pravilno označeni)
 
-🎓 f1-ocena: (2 * natančnost * priklic)/(natančnost + priklic) Tehtano povprečje natančnosti in priklica, pri čemer je najboljša ocena 1, najslabša pa 0.
+🎓 Priklic: TP/(TP + FN) Delež relevantnih primerov, ki so bili pridobljeni, ne glede na to, ali so bili pravilno označeni ali ne
 
-🎓 Podpora: Število pojavitev vsake pridobljene oznake.
+🎓 F1-mera: (2 * preciznost * priklic)/(preciznost + priklic) Uteženo povprečje preciznosti in priklica; najboljša vrednost je 1, najslabša pa 0
 
-🎓 Točnost: (TP + TN)/(TP + TN + FP + FN) Delež oznak, ki so bile pravilno napovedane za vzorec.
+🎓 Podpora: število pojavitev posameznega pridobljenega razreda
 
-🎓 Makro povprečje: Izračun neuteženega povprečja metrik za vsako oznako, ne upoštevajoč neravnovesje oznak.
+🎓 Točnost: (TP + TN)/(TP + TN + FP + FN) Odstotek oznak, ki so bile za vzorec pravilno napovedane.
 
-🎓 Tehtano povprečje: Izračun povprečja metrik za vsako oznako, pri čemer se upošteva neravnovesje oznak z njihovo težo glede na podporo (število pravih primerov za vsako oznako).
+🎓 Makro povprečje: izračun neuteženega povprečja metrik za vsak razred, pri čemer se ne upošteva neuravnoteženost razredov.
 
-✅ Ali lahko ugotovite, katero metriko bi morali spremljati, če želite, da vaš model zmanjša število lažnih negativnih primerov?
+🎓 Uteženo povprečje: izračun povprečja metrik za vsak razred, pri čemer se upošteva neuravnoteženost razredov tako, da se metrike utežijo glede na podporo (število resničnih primerov za vsak razred).
 
-## Vizualizacija ROC krivulje tega modela
+✅ Ali lahko ugotoviš, katero metriko moraš spremljati, če želiš, da model zmanjša število lažno negativnih primerov?
 
-[![ML za začetnike - Analiza zmogljivosti logistične regresije z ROC krivuljami](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML za začetnike - Analiza zmogljivosti logistične regresije z ROC krivuljami")
+## Prikažimo krivuljo ROC tega modela
 
-> 🎥 Kliknite zgornjo sliko za kratek video pregled ROC krivulj.
+[![Strojno učenje za začetnike – analiza delovanja logistične regresije s krivuljami ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-Naredimo še eno vizualizacijo, da si ogledamo tako imenovano 'ROC' krivuljo:
+> 🎥 Klikni zgornjo sliko za kratek pregled krivulj ROC
+
+Narišimo še en graf, da si ogledamo tako imenovano krivuljo »ROC«:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -361,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-S pomočjo Matplotliba narišite [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) ali ROC krivuljo modela. ROC krivulje se pogosto uporabljajo za pregled rezultatov klasifikatorja glede na njegove prave in lažne pozitivne primere. "ROC krivulje običajno prikazujejo stopnjo pravih pozitivnih primerov na Y osi in stopnjo lažnih pozitivnih primerov na X osi." Zato sta strmina krivulje in prostor med sredinsko črto ter krivuljo pomembna: želite krivuljo, ki hitro gre navzgor in čez črto. V našem primeru so na začetku prisotni lažni pozitivni primeri, nato pa se črta pravilno dvigne in gre čez.
+Z uporabo Matplotlib narišite modelovo [karakteristiko delovanja sprejemnika](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) oziroma ROC. Krivulje ROC se pogosto uporabljajo za prikaz izhoda klasifikatorja glede na število resnično pozitivnih in lažno pozitivnih primerov. »Krivulje ROC običajno prikazujejo stopnjo resnično pozitivnih primerov na osi Y in stopnjo lažno pozitivnih primerov na osi X.« Pomembna sta torej strmina krivulje in prostor med sredinsko črto in krivuljo: želimo, da se krivulja hitro dvigne in preseže črto. V našem primeru se najprej pojavijo lažno pozitivni primeri, nato pa se črta pravilno dvigne in preseže sredinsko črto:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/sl/ROC_2.777f20cdfc4988ca.webp)
 
-Na koncu uporabite Scikit-learnov [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) za izračun dejanskega 'Področja pod krivuljo' (AUC):
+Na koncu uporabite Scikit-learnov [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) za izračun dejanske »površine pod krivuljo« (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Rezultat je `0.9749908725812341`. Ker se AUC giblje med 0 in 1, si želite visok rezultat, saj bo model, ki je 100 % pravilen v svojih napovedih, imel AUC 1; v tem primeru je model _kar dober_.
+Rezultat je `0.9749908725812341`. Ker se vrednost AUC giblje od 0 do 1, si želimo čim višje vrednosti, saj bo imel model, ki svoje napovedi poda s 100-odstotno pravilnostjo, AUC 1; v tem primeru je model _kar dober_. 
 
-V prihodnjih lekcijah o klasifikacijah se boste naučili, kako iterirati za izboljšanje rezultatov modela. Za zdaj pa čestitke! Zaključili ste te lekcije o regresiji!
+V prihodnjih lekcijah o klasifikaciji se boste naučili, kako izboljšati rezultate modela s ponavljanjem postopka. Za zdaj pa čestitke! Zaključili ste te lekcije o regresiji!
 
 ---
 ## 🚀Izziv
 
-Logistična regresija skriva še veliko več! Najboljši način za učenje pa je eksperimentiranje. Poiščite podatkovni niz, ki je primeren za tovrstno analizo, in z njim zgradite model. Kaj ste se naučili? namig: poskusite [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) za zanimive podatkovne nize.
+O logistični regresiji je mogoče povedati še veliko več! Najbolje pa se jo naučite tako, da preizkušate. Poiščite nabor podatkov, ki je primeren za tovrstno analizo, in z njim zgradite model. Kaj ugotovite? Namig: poskusite s [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) za iskanje zanimivih naborov podatkov.
 
-## [Kvizi po predavanju](https://ff-quizzes.netlify.app/en/ml/)
+## [Preverjanje znanja po predavanju](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
 ## Pregled in samostojno učenje
 
-Preberite prve strani [tega dokumenta s Stanforda](https://web.stanford.edu/~jurafsky/slp3/5.pdf) o nekaterih praktičnih uporabah logistične regresije. Razmislite o nalogah, ki so bolj primerne za eno ali drugo vrsto regresijskih nalog, ki smo jih preučevali do zdaj. Kaj bi delovalo najbolje?
+Preberite prvih nekaj strani [tega članka s Stanforda](https://web.stanford.edu/~jurafsky/slp3/5.pdf) o nekaterih praktičnih uporabah logistične regresije. Razmislite, katere naloge so primernejše za eno ali drugo vrsto regresijskih nalog, ki smo jih do zdaj obravnavali. Kaj bi delovalo najbolje?
 
 ## Naloga 
 
-[Ponovno preizkusite to regresijo](assignment.md)
+[Ponovni poskus te regresije](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas opozarjamo, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi izhajale iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,4 +1,4 @@
-Attribution-ShareAlike 4.0 Internasional
+Atribusi-BerbagiSerupa 4.0 Internasional
 
 =======================================================================
 
@@ -6,20 +6,20 @@ Creative Commons Corporation ("Creative Commons") bukan firma hukum dan
 tidak menyediakan layanan hukum atau nasihat hukum. Distribusi
 lisensi publik Creative Commons tidak menciptakan hubungan pengacara-klien atau
 hubungan lainnya. Creative Commons menyediakan lisensi dan informasi terkaitnya
-secara "apa adanya". Creative Commons tidak memberikan
-jaminan mengenai lisensinya, materi apapun yang dilisensikan di bawah
-syarat dan ketentuan tersebut, atau informasi terkait. Creative Commons
-menolak segala tanggung jawab atas kerusakan yang diakibatkan dari penggunaan
-tersebut sejauh diizinkan oleh hukum.
+berdasarkan prinsip "apa adanya". Creative Commons tidak memberikan
+jaminan terkait lisensinya, materi apa pun yang dilisensikan berdasarkan
+syarat dan ketentuannya, atau informasi terkait lainnya. Creative Commons
+menyangkal segala tanggung jawab atas kerugian yang timbul dari penggunaannya sejauh
+dimungkinkan sepenuhnya.
 
 Menggunakan Lisensi Publik Creative Commons
 
 Lisensi publik Creative Commons menyediakan seperangkat syarat dan
-ketentuan standar yang dapat digunakan oleh pencipta dan pemegang hak lain untuk membagikan
-karya asli dan materi lain yang tunduk pada hak cipta
-dan hak tertentu lainnya yang disebutkan dalam lisensi publik di bawah ini. Pertimbangan berikut
-hanya untuk tujuan informasi, tidak lengkap,
-dan bukan bagian dari lisensi kami.
+ketentuan standar yang dapat digunakan oleh pencipta dan pemegang hak lainnya untuk membagikan
+karya asli dan materi lainnya yang dilindungi hak cipta
+serta hak tertentu lainnya yang disebutkan dalam lisensi publik di bawah ini. Hal-hal
+berikut hanya untuk tujuan informasi, tidak
+lengkap, dan bukan bagian dari lisensi kami.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,93 +54,93 @@ dan bukan bagian dari lisensi kami.
 
 =======================================================================
 
-Lisensi Publik Creative Commons Attribution-ShareAlike 4.0 Internasional
+Lisensi Publik Atribusi-BerbagiSerupa 4.0 Internasional Creative Commons
+License
 
-
+Dengan menggunakan Hak Berlisensi (yang didefinisikan di bawah ini), Anda menerima dan menyetujui
 untuk terikat oleh syarat dan ketentuan Lisensi Publik Creative Commons
-Attribution-ShareAlike 4.0 Internasional ("Lisensi Publik") ini. Sepanjang Lisensi Publik ini dapat diartikan sebagai
-kontrak, Anda diberikan Hak yang Dilisensikan sebagai pertimbangan atas penerimaan Anda
-terhadap syarat dan ketentuan ini, dan Pemberi Lisensi memberikan Anda
-hak tersebut sebagai pertimbangan atas manfaat yang diperoleh Pemberi Lisensi dari
-membuat Materi yang Dilisensikan tersedia di bawah syarat dan
+Atribusi-BerbagiSerupa 4.0 Internasional ("Lisensi
+Publik"). Sejauh Lisensi Publik ini dapat ditafsirkan sebagai
+kontrak, Hak Berlisensi diberikan kepada Anda sebagai imbalan atas
+penerimaan Anda atas syarat dan ketentuan ini, dan Pemberi Lisensi memberikan kepada Anda
+hak tersebut sebagai imbalan atas manfaat yang diterima Pemberi Lisensi dari
+penyediaan Materi Berlisensi berdasarkan syarat dan
 ketentuan ini.
 
 
+Bagian 1 -- Definisi.
 
-
-  a. Materi yang Diadaptasi berarti materi yang tunduk pada Hak Cipta dan Hak Serupa
-
-     dan di mana Materi yang Dilisensikan diterjemahkan, diubah,
-     diatur, diubah bentuk, atau dimodifikasi dengan cara yang memerlukan
+  a. Materi Adaptasi berarti materi yang tunduk pada Hak Cipta dan Hak Serupa
+     yang berasal dari atau didasarkan pada Materi Berlisensi
+     dan di dalamnya Materi Berlisensi diterjemahkan, diubah,
+     ditata, ditransformasikan, atau dimodifikasi dengan cara lain yang memerlukan
      izin berdasarkan Hak Cipta dan Hak Serupa yang dimiliki oleh
-     Pemberi Lisensi. Untuk tujuan Lisensi Publik ini, ketika Materi yang Dilisensikan adalah karya musik, pertunjukan, atau rekaman suara,
-     Materi yang Diadaptasi selalu dihasilkan ketika Materi yang Dilisensikan
-     disinkronkan dalam hubungan waktu dengan gambar bergerak.
+     Pemberi Lisensi. Untuk tujuan Lisensi Publik ini, jika Materi
+     Ber lisensi adalah karya musik, pertunjukan, atau rekaman suara,
+     Materi Adaptasi selalu dihasilkan ketika Materi Berlisensi
+     diselaraskan waktunya dengan gambar bergerak.
 
   b. Lisensi Pengadaptasi berarti lisensi yang Anda terapkan pada Hak Cipta
-     dan Hak Serupa Anda dalam kontribusi Anda ke Materi yang Diadaptasi
+     dan Hak Serupa atas kontribusi Anda terhadap Materi Adaptasi sesuai
+     dengan syarat dan ketentuan Lisensi Publik ini.
 
+  c. Lisensi yang Kompatibel dengan BY-SA berarti lisensi yang tercantum di
+     creativecommons.org/compatiblelicenses, yang disetujui oleh Creative
+     Commons karena pada dasarnya setara dengan Lisensi Publik ini.
 
-  c. Lisensi Kompatibel BY-SA berarti lisensi yang tercantum di
-     creativecommons.org/compatiblelicenses, disetujui oleh Creative
+  d. Hak Cipta dan Hak Serupa berarti hak cipta dan/atau hak-hak serupa
+     yang berkaitan erat dengan hak cipta, termasuk, tanpa batasan,
+     hak pertunjukan, penyiaran, rekaman suara, dan Hak Basis Data Sui Generis,
+     tanpa memandang bagaimana hak-hak tersebut diberi label atau
+     dikategorikan. Untuk tujuan Lisensi Publik ini, hak-hak yang
+     disebutkan dalam Bagian 2(b)(1)-(2) bukan merupakan Hak Cipta dan Hak
+     Serupa.
 
+  e. Tindakan Teknologis Efektif berarti tindakan yang, jika tidak
+     ada kewenangan yang semestinya, tidak boleh dielakkan berdasarkan undang-undang
+     yang memenuhi kewajiban menurut Pasal 11 Perjanjian Hak Cipta WIPO
+     yang diadopsi pada 20 Desember 1996, dan/atau perjanjian internasional serupa.
+     perjanjian.
 
-  d. Hak Cipta dan Hak Serupa berarti hak cipta dan/atau hak serupa
-     yang terkait erat dengan hak cipta termasuk, tanpa batasan,
+  f. Pengecualian dan Pembatasan berarti penggunaan wajar, perlakuan wajar, dan/atau
+     pengecualian atau pembatasan lain apa pun atas Hak Cipta dan Hak Serupa
+     yang berlaku terhadap penggunaan Materi Berlisensi oleh Anda.
 
-     tanpa memandang bagaimana hak tersebut diberi label atau
-     dikategorikan. Untuk tujuan Lisensi Publik ini, hak-hak
-     yang disebutkan dalam Bagian 2(b)(1)-(2) bukan merupakan Hak Cipta dan Hak Serupa.
+  g. Unsur Lisensi berarti atribut lisensi yang tercantum dalam nama
+     Lisensi Publik Creative Commons. Unsur Lisensi dalam
+     Lisensi Publik ini adalah Atribusi dan BerbagiSerupa.
 
-  e. Langkah Teknologi Efektif berarti langkah-langkah yang,
-     tanpa otoritas yang tepat, tidak boleh dihindari berdasarkan undang-undang
-     yang memenuhi kewajiban berdasarkan Pasal 11 Perjanjian Hak Cipta WIPO
+  h. Materi Berlisensi berarti karya seni atau sastra, basis data,
+     atau materi lain yang diberi Lisensi Publik ini oleh Pemberi Lisensi
+     .
 
-
-  f. Pengecualian dan Pembatasan berarti penggunaan wajar, kesepakatan wajar, dan/atau
-     pengecualian atau pembatasan lain terhadap Hak Cipta dan Hak Serupa
-     yang berlaku untuk penggunaan Anda atas Materi yang Dilisensikan.
-
-
-     Lisensi Publik Creative Commons. Elemen Lisensi dari
-     Lisensi Publik ini adalah Atribusi dan ShareAlike.
-
-
-     atau materi lain yang diberikan lisensi oleh Pemberi Lisensi
-     dengan Lisensi Publik ini.
-
-
+  i. Hak Berlisensi berarti hak yang diberikan kepada Anda dengan tunduk pada
      syarat dan ketentuan Lisensi Publik ini, yang terbatas pada
-     semua Hak Cipta dan Hak Serupa yang berlaku untuk penggunaan Anda atas
-     Materi yang Dilisensikan dan yang Pemberi Lisensi memiliki kewenangan untuk melisensikan.
+     semua Hak Cipta dan Hak Serupa yang berlaku terhadap penggunaan
+     Materi Berlisensi oleh Anda dan yang berwenang untuk dilisensikan oleh Pemberi Lisensi.
 
-  j. Pemberi Lisensi berarti individu atau entitas yang memberikan hak
+  j. Pemberi Lisensi berarti individu(atau) badan(badan) yang memberikan hak
      berdasarkan Lisensi Publik ini.
 
-  k. Bagikan berarti menyediakan materi kepada publik dengan cara apa pun atau
-
-     reproduksi, tampilan publik, pertunjukan publik, distribusi,
-     penyebaran, komunikasi, atau impor, dan membuat materi
-
-     mengakses materi tersebut dari tempat dan waktu
-     yang dipilih secara individual oleh mereka.
+  k. Membagikan berarti menyediakan materi kepada publik melalui cara atau
+     proses apa pun yang memerlukan izin berdasarkan Hak Berlisensi, seperti
+     reproduksi, penayangan di muka umum, pertunjukan di muka umum, distribusi,
+     penyebarluasan, komunikasi, atau impor, serta menyediakan materi
+     kepada publik, termasuk dengan cara yang memungkinkan anggota
+     publik mengakses materi dari tempat dan pada waktu
+     yang mereka pilih secara individual.
 
   l. Hak Basis Data Sui Generis berarti hak selain hak cipta
-     yang berasal dari Direktif 96/9/EC Parlemen Eropa dan Dewan
-     tanggal 11 Maret 1996 tentang perlindungan hukum basis data,
-     sebagaimana diubah dan/atau digantikan, serta hak setara
+     yang timbul dari Arahan 96/9/EC Parlemen Eropa dan
+     Dewan tanggal 11 Maret 1996 tentang perlindungan hukum basis data,
+     sebagaimana diubah dan/atau digantikan, serta hak lain yang pada dasarnya
+     setara di mana pun di dunia.
+
+  m. Anda berarti individu atau badan yang menggunakan Hak Berlisensi
+     berdasarkan Lisensi Publik ini. Kata Milik Anda memiliki arti yang sesuai.
 
 
-     yang dihasilkan dari Direktif 96/9/EC Parlemen Eropa dan Dewan tanggal 11 Maret 1996 tentang perlindungan hukum basis data,
-     yang telah diubah dan/atau digantikan, serta hak-hak lain yang
-     secara esensial setara di mana pun di dunia.
-     
-
-  m. Anda berarti individu atau entitas yang menggunakan Hak Berlisensi
-     berdasarkan Lisensi Publik ini. Your memiliki arti yang sesuai.
-
-
-Bagian 2 -- Ruang Lingkup.
+Bagian 2 -- Cakupan.
 
   a. Pemberian lisensi.
 
@@ -225,7 +225,7 @@ Bagian 2 -- Ruang Lingkup.
 
 Bagian 3 -- Ketentuan Lisensi.
 
-Penggunaan Hak Berlisensi oleh Anda secara tegas tunduk pada
+Pelaksanaan Hak Berlisensi oleh Anda secara tegas tunduk pada
 ketentuan berikut.
 
   a. Atribusi.
@@ -270,7 +270,7 @@ ketentuan berikut.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. ShareAlike.
+  b. BerbagiSerupa.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -293,64 +293,64 @@ ketentuan berikut.
 Bagian 4 -- Hak Basis Data Sui Generis.
 
 Jika Hak Berlisensi mencakup Hak Basis Data Sui Generis yang
-berlaku untuk penggunaan Anda atas Materi Berlisensi:
+berlaku terhadap penggunaan Materi Berlisensi oleh Anda:
 
-  a. untuk menghindari keraguan, Bagian 2(a)(1) memberikan Anda hak
-     untuk mengekstrak, menggunakan kembali, memperbanyak, dan Membagikan seluruh atau sebagian besar
-     isi dari basis data tersebut;
+  a. untuk menghindari keraguan, Bagian 2(a)(1) memberikan kepada Anda hak
+     untuk mengekstrak, menggunakan kembali, mereproduksi, dan Membagikan seluruh atau sebagian besar
+     isi basis data;
 
   b. jika Anda menyertakan seluruh atau sebagian besar isi basis data
-     ke dalam basis data yang Anda miliki Hak Basis Data Sui Generis,
-     maka basis data yang Anda miliki Hak Basis Data Sui Generis (tetapi bukan isi individualnya) adalah Materi yang Diadaptasi,
-
+     ke dalam basis data yang atasnya Anda memiliki Hak Basis Data Sui Generis,
+     maka basis data yang atasnya Anda memiliki Hak Basis Data Sui Generis
+     tersebut (tetapi bukan masing-masing isinya) merupakan Materi Adaptasi,
 
      including for purposes of Section 3(b); and
-  c. Anda harus mematuhi ketentuan dalam Bagian 3(a) jika Anda Membagikan
-     seluruh atau sebagian besar isi dari basis data tersebut.
+  c. Anda wajib mematuhi ketentuan dalam Bagian 3(a) jika Anda Membagikan
+     seluruh atau sebagian besar isi basis data.
 
 Untuk menghindari keraguan, Bagian 4 ini melengkapi dan tidak
-menggantikan kewajiban Anda berdasarkan Lisensi Publik ini jika Hak Berlisensi
-mencakup Hak Cipta dan Hak Serupa lainnya.
+menggantikan kewajiban Anda berdasarkan Lisensi Publik ini jika Hak
+Ber lisensi mencakup Hak Cipta dan Hak Serupa lainnya.
 
 
-Bagian 5 -- Penafian Jaminan dan Pembatasan Tanggung Jawab.
+Bagian 5 -- Penyangkalan Jaminan dan Pembatasan Tanggung Jawab.
 
-  a. KECUALI DIATUR SECARA TERPISAH OLEH PEMBERI LISENSI, SEJAUH
-     MUNGKIN, PEMBERI LISENSI MENYEDIAKAN MATERI BERLISENSI SEBAGAIMANA ADANYA
-     DAN SEBAGAIMANA TERSEDIA, DAN TIDAK MEMBUAT PERNYATAAN ATAU JAMINAN
-     DALAM BENTUK APA PUN TENTANG MATERI BERLISENSI, BAIK YANG TERSURAT,
-     TERSIRAT, DIATUR OLEH UNDANG-UNDANG, ATAU LAINNYA. INI TERMASUK, TANPA
-     BATASAN, JAMINAN HAK MILIK, KELAYAKAN UNTUK DIPERDAGANGKAN, KELAYAKAN UNTUK TUJUAN
-     TERTENTU, TIDAK MELANGGAR HAK, KETIDAKHADIRAN CACAT TERSEMBUNYI ATAU CACAT LAINNYA,
-     KETEPATAN, ATAU KEHADIRAN ATAU KETIDAKHADIRAN KESALAHAN, BAIK YANG DIKETAHUI
-     ATAU YANG DAPAT DITEMUKAN. DI MANA PENAFIAN JAMINAN TIDAK
-     DIIZINKAN SEPENUHNYA ATAU SEBAGIAN, PENAFIAN INI MUNGKIN TIDAK BERLAKU UNTUK ANDA.
+  a. KECUALI JIKA PEMBERI LISENSI MENYATAKAN HAL LAIN SECARA TERPISAH, SEJAUH
+     DIMUNGKINKAN, PEMBERI LISENSI MENAWARKAN MATERI BERLISENSI APA ADANYA
+     DAN SEBAGAIMANA TERSEDIA, SERTA TIDAK MEMBERIKAN PERNYATAAN ATAU JAMINAN
+     APA PUN TERKAIT MATERI BERLISENSI, BAIK TERSURAT,
+     TERSIRAT, BERDASARKAN UNDANG-UNDANG, MAUPUN LAINNYA. INI MENCAKUP, TANPA BATASAN,
+     JAMINAN HAK KEPEMILIKAN, KELAYAKAN UNTUK DIPERDAGANGKAN, KESESUAIAN UNTUK
+     TUJUAN TERTENTU, TIDAK ADANYA PELANGGARAN, TIDAK ADANYA CACAT TERSEMBUNYI ATAU LAINNYA,
+     KEAKURATAN, ATAU ADA TIDAKNYA KESALAHAN, TERLEPAS DARI APAKAH KESALAHAN TERSEBUT
+     DIKETAHUI ATAU DAPAT DITEMUKAN. JIKA PENYANGKALAN JAMINAN TIDAK
+     DIIZINKAN SELURUHNYA ATAU SEBAGIAN, PENYANGKALAN INI MUNGKIN TIDAK BERLAKU BAGI ANDA.
 
-  b. SEJAUH MUNGKIN, DALAM KEADAAN APA PUN PEMBERI LISENSI TIDAK AKAN BERTANGGUNG
-     JAWAB KEPADA ANDA ATAS DASAR TEORI HUKUM APA PUN (TERMASUK, TANPA BATASAN,
-     KELALAIAN) ATAU LAINNYA UNTUK KERUGIAN LANGSUNG, KHUSUS, TIDAK LANGSUNG,
-     INSIDENTAL, KONSEKUENSIAL, PUNITIF, TELADAN, ATAU KERUGIAN LAINNYA,
-     BIAYA, PENGELUARAN, ATAU KERUSAKAN YANG TIMBUL DARI LISENSI PUBLIK INI ATAU
-     PENGGUNAAN MATERI BERLISENSI, MESKIPUN PEMBERI LISENSI TELAH
-     DIPERINGATKAN TENTANG KEMUNGKINAN KERUGIAN, BIAYA, PENGELUARAN, ATAU
-     KERUSAKAN TERSEBUT. DI MANA PEMBATASAN TANGGUNG JAWAB TIDAK DIIZINKAN SEPENUHNYA ATAU
-     SEBAGIAN, PEMBATASAN INI MUNGKIN TIDAK BERLAKU UNTUK ANDA.
+  b. SEJAUH DIMUNGKINKAN, PEMBERI LISENSI DALAM KEADAAN APA PUN TIDAK BERTANGGUNG JAWAB
+     KEPADA ANDA BERDASARKAN TEORI HUKUM APA PUN (TERMASUK, TANPA BATASAN,
+     KELALAIAN) ATAU DASAR LAINNYA, ATAS KERUGIAN LANGSUNG, KHUSUS, TIDAK LANGSUNG,
+     INSIDENTAL, KONSEKUENSIAL, BERSIFAT HUKUMAN, EKSEMPLARIS, ATAU KERUGIAN LAINNYA,
+     BIAYA, PENGELUARAN, ATAU GANTI RUGI YANG TIMBUL DARI LISENSI PUBLIK INI ATAU
+     PENGGUNAAN MATERI BERLISENSI, SEKALIPUN PEMBERI LISENSI TELAH
+     DIBERI TAHU TENTANG KEMUNGKINAN TERJADINYA KERUGIAN, BIAYA, PENGELUARAN, ATAU
+     GANTI RUGI TERSEBUT. JIKA PEMBATASAN TANGGUNG JAWAB TIDAK DIIZINKAN SELURUHNYA ATAU
+     SEBAGIAN, PEMBATASAN INI MUNGKIN TIDAK BERLAKU BAGI ANDA.
 
-  c. Penafian jaminan dan pembatasan tanggung jawab yang diberikan
-     di atas harus ditafsirkan sedemikian rupa sehingga, sejauh
-     mungkin, paling mendekati penafian mutlak dan
-     pelepasan semua tanggung jawab.
+  c. Penyangkalan jaminan dan pembatasan tanggung jawab yang diatur
+     di atas harus ditafsirkan dengan cara yang, sejauh
+     dimungkinkan, paling mendekati penyangkalan mutlak dan
+     pengesampingan seluruh tanggung jawab.
 
 
 Bagian 6 -- Jangka Waktu dan Pengakhiran.
 
-  a. Lisensi Publik ini berlaku selama masa Hak Cipta dan
-     Hak Serupa yang dilisensikan di sini. Namun, jika Anda gagal mematuhi
-     Lisensi Publik ini, maka hak Anda berdasarkan Lisensi Publik ini
-     otomatis berakhir.
+  a. Lisensi Publik ini berlaku selama jangka waktu Hak Cipta dan
+     Hak Serupa yang dilisensikan di sini. Namun, jika Anda tidak mematuhi
+     Lisensi Publik ini, hak Anda berdasarkan Lisensi Publik ini
+     berakhir secara otomatis.
 
-  b. Jika hak Anda untuk menggunakan Materi Berlisensi telah berakhir
-     berdasarkan Bagian 6(a), hak tersebut dapat dipulihkan kembali:
+  b. Jika hak Anda untuk menggunakan Materi Berlisensi telah berakhir berdasarkan
+     Bagian 6(a), hak tersebut berlaku kembali:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -363,65 +363,65 @@ Bagian 6 -- Jangka Waktu dan Pengakhiran.
      of this Public License.
 
   c. Untuk menghindari keraguan, Pemberi Lisensi juga dapat menawarkan
-     Materi Berlisensi di bawah syarat atau ketentuan terpisah atau berhenti
-     mendistribusikan Materi Berlisensi kapan saja; namun, melakukan itu
+     Materi Berlisensi berdasarkan syarat atau ketentuan terpisah atau menghentikan
+     distribusi Materi Berlisensi kapan saja; namun, tindakan tersebut
      tidak akan mengakhiri Lisensi Publik ini.
 
   d. Bagian 1, 5, 6, 7, dan 8 tetap berlaku setelah pengakhiran Lisensi Publik
      ini.
 
 
-Bagian 7 -- Ketentuan dan Syarat Lainnya.
+Bagian 7 -- Syarat dan Ketentuan Lainnya.
 
-  a. Pemberi Lisensi tidak akan terikat oleh ketentuan tambahan atau berbeda
+  a. Pemberi Lisensi tidak terikat oleh syarat atau ketentuan tambahan atau berbeda
      yang disampaikan oleh Anda kecuali disetujui secara tegas.
 
-  b. Segala pengaturan, pemahaman, atau perjanjian mengenai
-     Materi Berlisensi yang tidak tercantum di sini terpisah dari dan
-     independen dari syarat dan ketentuan Lisensi Publik ini.
+  b. Pengaturan, pemahaman, atau kesepakatan apa pun mengenai
+     Materi Berlisensi yang tidak dinyatakan di sini terpisah dan
+     tidak bergantung pada syarat dan ketentuan Lisensi Publik ini.
 
 
-Bagian 8 -- Interpretasi.
+Bagian 8 -- Penafsiran.
 
-  a. Untuk menghindari keraguan, Lisensi Publik ini tidak, dan
-     tidak boleh diartikan untuk, mengurangi, membatasi, membatasi, atau memberlakukan
-     syarat pada setiap penggunaan Materi Berlisensi yang dapat secara sah
+  a. Untuk menghindari keraguan, Lisensi Publik ini tidak mengurangi, dan
+     tidak boleh ditafsirkan sebagai mengurangi, membatasi, mempersempit, atau menetapkan
+     ketentuan atas penggunaan Materi Berlisensi yang secara hukum dapat
      dilakukan tanpa izin berdasarkan Lisensi Publik ini.
 
-  b. Sejauh mungkin, jika ada ketentuan dalam Lisensi Publik ini
-     yang dianggap tidak dapat diberlakukan, ketentuan tersebut harus secara otomatis
-     diperbaiki seminimal mungkin untuk membuatnya dapat diberlakukan. Jika ketentuan
-     tidak dapat diperbaiki, ketentuan tersebut harus dipisahkan dari Lisensi Publik ini
-     tanpa mempengaruhi keberlakuan syarat dan ketentuan yang tersisa.
+  b. Sejauh dimungkinkan, jika ada ketentuan dalam Lisensi Publik ini yang
+     dianggap tidak dapat diberlakukan, ketentuan tersebut akan secara otomatis diperbaiki hingga
+     batas minimum yang diperlukan agar dapat diberlakukan. Jika ketentuan tersebut
+     tidak dapat diperbaiki, ketentuan itu akan dipisahkan dari Lisensi Publik ini
+     tanpa memengaruhi keberlakuan syarat dan
+     ketentuan lainnya.
 
-
-  c. Tidak ada syarat atau ketentuan dalam Lisensi Publik ini yang akan diabaikan dan tidak ada
-     kegagalan untuk mematuhi yang disetujui kecuali disepakati secara tegas oleh
+  c. Tidak ada syarat atau ketentuan dalam Lisensi Publik ini yang dapat dikesampingkan dan tidak ada
+     kegagalan untuk mematuhi yang dapat dianggap telah disetujui kecuali disetujui secara tegas oleh
      Pemberi Lisensi.
 
-  d. Tidak ada yang dalam Lisensi Publik ini yang merupakan atau dapat ditafsirkan
-     sebagai pembatasan pada, atau pengabaian dari, hak istimewa dan kekebalan
+  d. Tidak ada hal dalam Lisensi Publik ini yang merupakan atau dapat ditafsirkan
+     sebagai pembatasan atau pengesampingan hak istimewa dan kekebalan apa pun
      yang berlaku bagi Pemberi Lisensi atau Anda, termasuk dari proses hukum
-     dari yurisdiksi atau otoritas mana pun.
+     di yurisdiksi atau otoritas mana pun.
 
 
 =======================================================================
 
-Creative Commons bukan pihak dalam lisensi publiknya.
-Meskipun demikian, Creative Commons dapat memilih untuk menerapkan salah
-satu lisensi publiknya pada materi yang diterbitkannya dan dalam
-kasus-kasus tersebut akan dianggap sebagai “Pemberi Lisensi.” Teks lisensi publik Creative Commons
-didedikasikan ke domain publik di bawah Dedikasi Domain Publik CC0.
-Kecuali untuk tujuan terbatas untuk menunjukkan bahwa
-materi dibagikan di bawah lisensi publik Creative Commons atau sebagaimana
+Creative Commons bukan merupakan pihak dalam lisensi publiknya.
+Meskipun demikian, Creative Commons dapat memilih untuk menerapkan salah satu
+lisensi publiknya pada materi yang diterbitkannya dan dalam keadaan tersebut
+akan dianggap sebagai “Pemberi Lisensi.” Teks lisensi publik Creative Commons
+didedikasikan kepada domain publik berdasarkan Dedikasi Domain Publik CC0.
+Kecuali untuk tujuan terbatas dalam menyatakan bahwa
+materi dibagikan berdasarkan lisensi publik Creative Commons atau sebagaimana
 diizinkan oleh kebijakan Creative Commons yang diterbitkan di
 creativecommons.org/policies, Creative Commons tidak mengizinkan
-penggunaan merek dagang "Creative Commons" atau merek dagang atau logo lainnya
-dari Creative Commons tanpa persetujuan tertulis sebelumnya termasuk,
-tanpa batasan, dalam kaitannya dengan modifikasi yang tidak sah
-pada salah satu lisensi publiknya atau pengaturan lainnya,
-pemahaman, atau perjanjian yang berkaitan dengan penggunaan materi berlisensi. Untuk
-menghindari keraguan, paragraf ini tidak merupakan bagian dari
+penggunaan merek dagang "Creative Commons" atau merek dagang maupun logo Creative Commons lainnya
+tanpa persetujuan tertulis sebelumnya, termasuk,
+tanpa batasan, sehubungan dengan modifikasi tanpa izin
+atas lisensi publiknya atau pengaturan lainnya,
+pemahaman, atau kesepakatan mengenai penggunaan materi berlisensi. Untuk
+menghindari keraguan, paragraf ini bukan bagian dari
 lisensi publik.
 
 Creative Commons dapat dihubungi di creativecommons.org.

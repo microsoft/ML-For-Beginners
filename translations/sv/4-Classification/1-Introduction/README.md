@@ -1,59 +1,59 @@
 # Introduktion till klassificering
 
-I dessa fyra lektioner kommer du att utforska ett grundläggande fokus inom klassisk maskininlärning - _klassificering_. Vi kommer att gå igenom användningen av olika klassificeringsalgoritmer med en dataset om alla fantastiska kök från Asien och Indien. Hoppas du är hungrig!
+I de här fyra lektionerna utforskar du ett grundläggande fokusområde inom klassisk maskininlärning – _klassificering_. Vi går igenom hur du använder olika klassificeringsalgoritmer med en datamängd om alla de fantastiska köken i Asien och Indien. Hoppas att du är hungrig!
 
-![bara en nypa!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![bara en nypa!](../../../../translated_images/sv/pinch.1b035ec9ba7e0d40.webp)
 
-> Fira pan-asiatiska kök i dessa lektioner! Bild av [Jen Looper](https://twitter.com/jenlooper)
+> Fira de panasiatiska köken i de här lektionerna! Bild av [Jen Looper](https://twitter.com/jenlooper)
 
-Klassificering är en form av [övervakad inlärning](https://wikipedia.org/wiki/Supervised_learning) som har mycket gemensamt med regressionstekniker. Om maskininlärning handlar om att förutsäga värden eller namn på saker med hjälp av dataset, så faller klassificering generellt sett in i två grupper: _binär klassificering_ och _multiklassklassificering_.
+Klassificering är en form av [övervakad inlärning](https://wikipedia.org/wiki/Supervised_learning) som har mycket gemensamt med regressionstekniker. Om maskininlärning handlar om att förutsäga värden eller namn på saker med hjälp av datamängder, delas klassificering i allmänhet in i två grupper: _binär klassificering_ och _multiklassklassificering_.
 
-[![Introduktion till klassificering](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduktion till klassificering")
+[![Introduktion till klassificering](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Klicka på bilden ovan för en video: MIT:s John Guttag introducerar klassificering
+> 🎥 Klicka på bilden ovan för en video: John Guttag från MIT introducerar klassificering
 
 Kom ihåg:
 
-- **Linjär regression** hjälpte dig att förutsäga relationer mellan variabler och göra exakta förutsägelser om var en ny datapunkt skulle hamna i förhållande till den linjen. Så, du kunde förutsäga _vad priset på en pumpa skulle vara i september jämfört med december_, till exempel.
-- **Logistisk regression** hjälpte dig att upptäcka "binära kategorier": vid denna prisnivå, _är denna pumpa orange eller inte-orange_?
+- **Linjär regression** hjälpte dig att förutsäga samband mellan variabler och göra träffsäkra förutsägelser om var en ny datapunkt skulle hamna i förhållande till den linjen. Du kunde till exempel förutsäga _vad en pumpa skulle kosta i september jämfört med i december_, till exempel.
+- **Logistisk regression** hjälpte dig att upptäcka ”binära kategorier”: vid det här priset, _är den här pumpan orange eller inte orange_?
 
-Klassificering använder olika algoritmer för att bestämma andra sätt att avgöra en datapunkts etikett eller klass. Låt oss arbeta med denna dataset om kök för att se om vi, genom att observera en grupp ingredienser, kan avgöra dess ursprungskök.
+Klassificering använder olika algoritmer för att avgöra en datapunkts etikett eller klass på andra sätt. Låt oss arbeta med dessa köksdata och se om vi genom att undersöka en grupp ingredienser kan avgöra vilket kök de kommer från.
 
-## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [Denna lektion finns tillgänglig i R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [Den här lektionen finns tillgänglig i R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Introduktion
 
-Klassificering är en av de grundläggande aktiviteterna för forskare inom maskininlärning och dataanalytiker. Från grundläggande klassificering av ett binärt värde ("är detta e-postmeddelande skräppost eller inte?") till komplex bildklassificering och segmentering med hjälp av datorseende, är det alltid användbart att kunna sortera data i klasser och ställa frågor om den.
+Klassificering är en av de grundläggande aktiviteterna för forskare inom maskininlärning och datavetare. Från grundläggande klassificering av ett binärt värde (”är det här mejlet skräppost eller inte?”)till komplex bildklassificering och segmentering med datorseende är det alltid användbart att kunna sortera data i klasser och ställa frågor om dem.
 
-För att uttrycka processen på ett mer vetenskapligt sätt skapar din klassificeringsmetod en prediktiv modell som gör det möjligt att kartlägga relationen mellan indata och utdata.
+Uttryckt mer vetenskapligt skapar din klassificeringsmetod en prediktiv modell som gör det möjligt att kartlägga sambandet mellan indatavariabler och utdatavariabler.
 
-![binär vs. multiklassklassificering](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![binär klassificering kontra multiklassklassificering](../../../../translated_images/sv/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Binära vs. multiklassproblem för klassificeringsalgoritmer att hantera. Infografik av [Jen Looper](https://twitter.com/jenlooper)
+> Binära problem och multiklassproblem för klassificeringsalgoritmer att hantera. Infografik av [Jen Looper](https://twitter.com/jenlooper)
 
-Innan vi börjar processen med att rensa vår data, visualisera den och förbereda den för våra ML-uppgifter, låt oss lära oss lite om de olika sätten maskininlärning kan användas för att klassificera data.
+Innan vi börjar rensa data, visualisera den och förbereda den för våra ML-uppgifter ska vi lära oss lite om de olika sätt som maskininlärning kan användas för att klassificera data.
 
-Härledd från [statistik](https://wikipedia.org/wiki/Statistical_classification), klassificering med klassisk maskininlärning använder egenskaper, såsom `smoker`, `weight` och `age` för att avgöra _sannolikheten att utveckla X sjukdom_. Som en övervakad inlärningsteknik liknande de regressionövningar du utförde tidigare, är din data märkt och ML-algoritmerna använder dessa etiketter för att klassificera och förutsäga klasser (eller 'egenskaper') i en dataset och tilldela dem till en grupp eller ett resultat.
+Klassificering med klassisk maskininlärning har sina rötter i [statistik](https://wikipedia.org/wiki/Statistical_classification)och använder egenskaper, såsom `smoker`, `weight`och `age` för att avgöra _sannolikheten för att utveckla sjukdom X_. Som en övervakad inlärningsteknik, liknande de regressionsövningar du gjorde tidigare, är dina data etiketterade och ML-algoritmerna använder etiketterna för att klassificera och förutsäga klasser (eller ”egenskaper”) i en datamängd och tilldela dem till en grupp eller ett utfall.
 
-✅ Ta en stund och föreställ dig en dataset om kök. Vad skulle en multiklassmodell kunna svara på? Vad skulle en binär modell kunna svara på? Vad händer om du ville avgöra om ett visst kök sannolikt använder bockhornsklöver? Vad händer om du ville se om du, med en present av en matkasse full av stjärnanis, kronärtskockor, blomkål och pepparrot, kunde skapa en typisk indisk rätt?
+✅ Föreställ dig en datamängd om olika kök. Vilka frågor skulle en multiklassmodell kunna besvara? Och en binär modell? Tänk om du ville avgöra om ett visst kök sannolikt använder bockhornsklöver? Eller om du ville se om du, med en matkasse full av stjärnanis, kronärtskockor, blomkål och pepparrot, skulle kunna laga en typisk indisk rätt?
 
-[![Galna mysteriekorgar](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Galna mysteriekorgar")
+[![Galna mystiska matkorgar](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Klicka på bilden ovan för en video. Hela premissen för programmet 'Chopped' är 'mysteriekorgen' där kockar måste göra en rätt av ett slumpmässigt val av ingredienser. Visst skulle en ML-modell ha hjälpt!
+> 🎥 Klicka på bilden ovan för en video. Hela upplägget i programmet ”Chopped” går ut på en ”mystisk matkorg” där kockar ska laga en maträtt av en slumpmässig samling ingredienser. En ML-modell hade säkert varit till hjälp!
 
-## Hej 'klassificerare'
+## Hej, klassificerare
 
-Frågan vi vill ställa om denna dataset om kök är faktiskt en **multiklassfråga**, eftersom vi har flera potentiella nationella kök att arbeta med. Givet en mängd ingredienser, vilken av dessa många klasser passar datan in i?
+Frågan vi vill ställa om den här datamängden med kök är faktiskt en **multiklassfråga**, eftersom vi har flera nationella kök att arbeta med. Vilken av dessa många klasser passar data in i, givet en samling ingredienser?
 
-Scikit-learn erbjuder flera olika algoritmer att använda för att klassificera data, beroende på vilken typ av problem du vill lösa. I de kommande två lektionerna kommer du att lära dig om flera av dessa algoritmer.
+Scikit-learn erbjuder flera olika algoritmer för att klassificera data, beroende på vilken typ av problem du vill lösa. I de två följande lektionerna får du lära dig om några av dessa algoritmer.
 
-## Övning - rensa och balansera din data
+## Övning – rensa och balansera dina data
 
-Den första uppgiften, innan vi börjar detta projekt, är att rensa och **balansera** din data för att få bättre resultat. Börja med den tomma filen _notebook.ipynb_ i roten av denna mapp.
+Den första uppgiften innan vi börjar med det här projektet är att rensa dina data och undersöka hur du kan **balansera** dem. Börja med den tomma filen _notebook.ipynb_ i roten av den här mappen.
 
-Det första du behöver installera är [imblearn](https://imbalanced-learn.org/stable/). Detta är ett Scikit-learn-paket som gör det möjligt att bättre balansera datan (du kommer att lära dig mer om denna uppgift om en stund).
+Det första du ska installera är [imblearn](https://imbalanced-learn.org/stable/). Det här är ett Scikit-learn-paket som hjälper dig att balansera data bättre (du får veta mer om den här uppgiften om en stund).
 
 1. För att installera `imblearn`, kör `pip install`, så här:
 
@@ -61,7 +61,7 @@ Det första du behöver installera är [imblearn](https://imbalanced-learn.org/s
     pip install imblearn
     ```
 
-1. Importera de paket du behöver för att importera din data och visualisera den, importera också `SMOTE` från `imblearn`.
+1. Importera paketen du behöver för att importera och visualisera dina data. Importera också `SMOTE` från `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,15 +71,15 @@ Det första du behöver installera är [imblearn](https://imbalanced-learn.org/s
     from imblearn.over_sampling import SMOTE
     ```
 
-    Nu är du redo att importera datan nästa gång.
+    Nu är allt klart för att läsa in data härnäst.
 
-1. Nästa uppgift är att importera datan:
+1. Nästa uppgift är att importera data:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   Genom att använda `read_csv()` kommer innehållet i csv-filen _cusines.csv_ att läsas och placeras i variabeln `df`.
+   Med `read_csv()` läser du in innehållet i csv-filen _cusines.csv_ och placerar det i variabeln `df`.
 
 1. Kontrollera datans form:
 
@@ -99,13 +99,13 @@ Det första du behöver installera är [imblearn](https://imbalanced-learn.org/s
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Få information om denna data genom att kalla på `info()`:
+1. Hämta information om dessa data genom att anropa `info()`:
 
     ```python
     df.info()
     ```
 
-    Din utdata liknar:
+    Resultatet ser ut så här:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ Det första du behöver installera är [imblearn](https://imbalanced-learn.org/s
     memory usage: 7.2+ MB
     ```
 
-## Övning - lära sig om kök
+## Övning – lär dig mer om köken
 
-Nu börjar arbetet bli mer intressant. Låt oss upptäcka fördelningen av data, per kök.
+Nu börjar arbetet bli mer intressant. Låt oss undersöka hur data är fördelade per kök 
 
-1. Plotta datan som staplar genom att kalla på `barh()`:
+1. Rita upp data som staplar genom att anropa `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![fördelning av köksdata](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![fördelning av data per kök](../../../../translated_images/sv/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Det finns ett begränsat antal kök, men fördelningen av data är ojämn. Du kan fixa det! Innan du gör det, utforska lite mer.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Ta reda på hur mycket data som finns tillgängligt per kök och skriv ut det:
+1. Ta reda på hur mycket data som finns för varje kök och skriv ut resultatet:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Nu börjar arbetet bli mer intressant. Låt oss upptäcka fördelningen av data,
     print(f'korean df: {korean_df.shape}')
     ```
 
-    Utdata ser ut så här:
+    resultatet ser ut så här:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Nu börjar arbetet bli mer intressant. Låt oss upptäcka fördelningen av data,
     korean df: (799, 385)
     ```
 
-## Upptäcka ingredienser
+## Upptäck ingredienser
 
-Nu kan du gräva djupare i datan och lära dig vilka som är de typiska ingredienserna per kök. Du bör rensa bort återkommande data som skapar förvirring mellan kök, så låt oss lära oss om detta problem.
+Nu kan du gräva djupare i data och ta reda på vilka ingredienser som är typiska för olika kök. Du bör rensa bort återkommande data som skapar förvirring mellan köken. Låt oss därför lära oss mer om det här problemet.
 
-1. Skapa en funktion `create_ingredient()` i Python för att skapa en ingrediens-dataset. Denna funktion börjar med att ta bort en oanvändbar kolumn och sortera ingredienser efter deras antal:
+1. Skapa en funktion `create_ingredient()` i Python för att skapa en ingrediensdataram. Funktionen börjar med att ta bort en kolumn som inte är till hjälp och sorterar sedan ingredienserna efter antal:
 
     ```python
     def create_ingredient_df(df):
@@ -170,54 +170,54 @@ Nu kan du gräva djupare i datan och lära dig vilka som är de typiska ingredie
         return ingredient_df
     ```
 
-   Nu kan du använda den funktionen för att få en idé om de tio mest populära ingredienserna per kök.
+   Nu kan du använda den funktionen för att få en uppfattning om de tio populäraste ingredienserna i varje kök.
 
-1. Kalla på `create_ingredient()` och plotta det genom att kalla på `barh()`:
+1. Anropa `create_ingredient()` och rita upp resultatet genom att anropa `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![thai](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![thailändsk](../../../../translated_images/sv/thai.0269dbab2e78bd38.webp)
 
-1. Gör samma sak för den japanska datan:
+1. Gör samma sak för de japanska data:
 
     ```python
     japanese_ingredient_df = create_ingredient_df(japanese_df)
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japanska](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![japansk](../../../../translated_images/sv/japanese.30260486f2a05c46.webp)
 
-1. Nu för de kinesiska ingredienserna:
+1. Nu de kinesiska ingredienserna:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![kinesiska](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![kinesisk](../../../../translated_images/sv/chinese.e62cafa5309f111a.webp)
 
-1. Plotta de indiska ingredienserna:
+1. Rita upp de indiska ingredienserna:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![indiska](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![indisk](../../../../translated_images/sv/indian.2c4292002af1a1f9.webp)
 
-1. Slutligen, plotta de koreanska ingredienserna:
+1. Till sist ritar du upp de koreanska ingredienserna:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![koreanska](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![koreansk](../../../../translated_images/sv/korean.4a4f0274f3d9805a.webp)
 
-1. Nu, ta bort de vanligaste ingredienserna som skapar förvirring mellan olika kök, genom att kalla på `drop()`:
+1. Ta nu bort de vanligaste ingredienserna som skapar förvirring mellan olika kök genom att anropa `drop()`: 
 
    Alla älskar ris, vitlök och ingefära!
 
@@ -227,18 +227,20 @@ Nu kan du gräva djupare i datan och lära dig vilka som är de typiska ingredie
     feature_df.head()
     ```
 
-## Balansera datasetet
+## Balansera datamängden
 
-Nu när du har rensat datan, använd [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Synthetic Minority Over-sampling Technique" - för att balansera den.
+Nu när du har rensat data använder du [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) – ”Synthetic Minority Over-sampling Technique” – för att balansera dem.
 
-1. Kalla på `fit_resample()`, denna strategi genererar nya prover genom interpolation.
+Det här är bara en demonstration: vi sparar de rensade originaldata, inte de syntetiska exemplen. I de kommande lektionerna delar du först upp data och tillämpar SMOTE endast på träningsuppsättningen. Omsampling innan uppdelningen läcker information mellan tränings- och testexemplen och kan ge uppblåsta utvärderingspoäng. Testuppsättningen ska endast innehålla originalexempel med sin naturliga klassfördelning. Använd en `imblearn` pipeline så att SMOTE körs endast inom varje träningsfold.
+
+1. Anropa `fit_resample()`, den här strategin skapar nya exempel genom interpolation.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Genom att balansera din data får du bättre resultat när du klassificerar den. Tänk på en binär klassificering. Om det mesta av din data är en klass, kommer en ML-modell att förutsäga den klassen oftare, bara för att det finns mer data för den. Att balansera datan tar bort eventuella snedvridningar och hjälper till att eliminera denna obalans.
+    Genom att balansera dina data får du bättre resultat vid klassificering. Tänk dig binär klassificering. Om de flesta av dina data tillhör en klass kommer en ML-modell att förutsäga den klassen oftare, helt enkelt för att det finns mer data för den. Balansering av data hanterar skevfördelade data och hjälper till att minska obalansen. 
 
 1. Nu kan du kontrollera antalet etiketter per ingrediens:
 
@@ -247,7 +249,7 @@ Nu när du har rensat datan, använd [SMOTE](https://imbalanced-learn.org/dev/re
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Din utdata ser ut så här:
+    Resultatet ser ut så här:
 
     ```output
     new label count: korean      799
@@ -264,35 +266,35 @@ Nu när du har rensat datan, använd [SMOTE](https://imbalanced-learn.org/dev/re
     Name: cuisine, dtype: int64
     ```
 
-    Datan är fin och ren, balanserad och mycket läcker!
+    Data är rena och välbalanserade – och mycket aptitretande! 
 
-1. Det sista steget är att spara din balanserade data, inklusive etiketter och egenskaper, i en ny dataset som kan exporteras till en fil:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Du kan ta en sista titt på datan med `transformed_df.head()` och `transformed_df.info()`. Spara en kopia av denna data för användning i framtida lektioner:
+1. Det sista steget är att kombinera originaletiketterna och de rensade egenskaperna och bevara de obalanserade data för kommande lektioner:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Denna nya CSV-fil kan nu hittas i rotens datamapp.
+1. Du kan ta en sista titt på data med hjälp av `cleaned_df.head()` och `cleaned_df.info()`. Spara en kopia av dessa data till kommande lektioner:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Den här färska CSV-filen finns nu i datamappen i roten.
 
 ---
 
 ## 🚀Utmaning
 
-Detta läroplan innehåller flera intressanta dataset. Gräv igenom `data`-mapparna och se om någon innehåller dataset som skulle vara lämpliga för binär eller multiklassklassificering? Vilka frågor skulle du ställa till denna dataset?
+Den här läroplanen innehåller flera intressanta datamängder. Gå igenom `data` mapparna och se om någon innehåller datamängder som passar för binär klassificering eller multiklassklassificering. Vilka frågor skulle du ställa om den här datamängden?
 
-## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Utforska SMOTEs API. Vilka användningsområden är det bäst lämpat för? Vilka problem löser det?
+Utforska SMOTE:s API. Vilka användningsområden passar det bäst för? Vilka problem löser det?
 
 ## Uppgift 
 
@@ -300,5 +302,7 @@ Utforska SMOTEs API. Vilka användningsområden är det bäst lämpat för? Vilk
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

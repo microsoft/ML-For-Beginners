@@ -1,16 +1,18 @@
 # Bir veri bilimciyle röportaj yapın
 
-## Talimatlar
+## Yönergeler
 
-Şirketinizde, bir kullanıcı grubunda ya da arkadaşlarınız veya sınıf arkadaşlarınız arasında, profesyonel olarak veri bilimci olarak çalışan biriyle konuşun. Günlük işlerini anlatan kısa bir makale (500 kelime) yazın. Uzman mı yoksa 'tam yığın' mı çalışıyorlar?
+Şirketinizde, bir kullanıcı grubunda ya da arkadaşlarınız veya sınıf arkadaşlarınız arasında profesyonel olarak veri bilimcisi olarak çalışan biriyle konuşun. Kısa bir makale yazın (500 kelime) günlük işleri hakkında. Uzman mı, yoksa «full stack» mi çalışıyor?
 
-## Değerlendirme Ölçütleri
+## Değerlendirme ölçütleri
 
-| Kriterler | Örnek Niteliğinde                                                                  | Yeterli                                                          | Geliştirme Gerekiyor  |
-| --------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------- |
-|           | Doğru uzunlukta, kaynakları belirtilmiş ve .doc dosyası olarak sunulmuş bir makale | Makale yetersiz kaynak belirtilmiş veya istenen uzunluktan kısa  | Makale sunulmamış     |
+| Ölçütler | Mükemmel                                                                            | Yeterli                                                           | Geliştirilmeli     |
+| -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
+|          | Uygun uzunlukta ve kaynakları belirtilmiş bir makale .doc dosyası olarak sunulmuştur | Makalede kaynaklar yeterince belirtilmemiştir veya makale istenen uzunluktan kısadır | Makale sunulmamıştır |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

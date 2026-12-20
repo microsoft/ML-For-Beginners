@@ -1,23 +1,25 @@
-# Pós-escrito: Aplicações reais de aprendizagem automática clássica
+# Pós-escrito: aplicações reais da aprendizagem automática clássica
 
-Nesta secção do currículo, será apresentado a algumas aplicações reais de aprendizagem automática clássica. Pesquisámos na internet para encontrar artigos e documentos técnicos sobre aplicações que utilizaram estas estratégias, evitando redes neuronais, aprendizagem profunda e IA tanto quanto possível. Descubra como a aprendizagem automática é utilizada em sistemas empresariais, aplicações ecológicas, finanças, artes e cultura, entre outros.
+Nesta secção do currículo, ficará a conhecer algumas aplicações reais da aprendizagem automática clássica. Pesquisámos na Internet artigos e documentos técnicos sobre aplicações que utilizaram estas estratégias, evitando tanto quanto possível as redes neuronais, a aprendizagem profunda e a IA. Saiba como a aprendizagem automática é utilizada em sistemas empresariais, aplicações ecológicas, finanças, artes e cultura, entre outras áreas.
 
-![chess](../../../translated_images/pt-PT/chess.e704a268781bdad8.webp)
+![xadrez](../../../translated_images/pt-PT/chess.e704a268781bdad8.webp)
 
-> Foto por <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> em <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Fotografia de <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> no <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-## Aula
+## Lição
 
-1. [Aplicações Reais de Aprendizagem Automática](1-Applications/README.md)
-2. [Depuração de Modelos de Aprendizagem Automática usando componentes do painel de IA Responsável](2-Debugging-ML-Models/README.md)
+1. [Aplicações reais da aprendizagem automática](1-Applications/README.md)
+2. [Depuração de modelos em aprendizagem automática com componentes do painel de IA Responsável](2-Debugging-ML-Models/README.md)
 
 ## Créditos
 
-"Aplicações Reais" foi escrito por uma equipa de pessoas, incluindo [Jen Looper](https://twitter.com/jenlooper) e [Ornella Altunyan](https://twitter.com/ornelladotcom).
+«Aplicações reais» foi escrito por uma equipa de pessoas, incluindo [Jen Looper](https://twitter.com/jenlooper) e [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-"Depuração de Modelos de Aprendizagem Automática usando componentes do painel de IA Responsável" foi escrito por [Ruth Yakubu](https://twitter.com/ruthieyakubu)
+«Depuração de modelos em aprendizagem automática com componentes do painel de IA Responsável» foi escrito por [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

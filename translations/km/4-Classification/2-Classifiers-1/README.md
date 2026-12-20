@@ -1,17 +1,17 @@
-# ក្រុមចំរៀងម្ហូប ១
+# ឧបករណ៍ចាត់ថ្នាក់ម្ហូបជាតិ ១
 
-នៅក្នុងមេរៀននេះ អ្នកនឹងប្រើទិន្នន័យដែលបានរក្សាទុកពីមេរៀនមុន ដែលស្អាត និង មានតុល្យភាព ស្តីពីម្ហូបជាតិ។
+ក្នុងមេរៀននេះ អ្នកនឹងប្រើសំណុំទិន្នន័យដែលអ្នកបានរក្សាទុកពីមេរៀនមុន ដែលមានទិន្នន័យស្អាត និងមិនមានតុល្យភាពអំពីមុខម្ហូបជាតិផ្សេងៗ។
 
-អ្នកនឹងប្រើទិន្នន័យនេះជាមួយនឹងក្រុមចំរៀងដើម្បី _ទស្សន៍ទាយអំពីម្ហូបជាតិតាមគោលលទ្ធផលអំពីគ្រឿងផ្សំណាមួយ។_ ពេលធ្វើបែបនេះ អ្នកនឹងរៀនបន្ថែមអំពីវិធីផ្សេងៗដែលអាល់ហ្គូរីធម៍អាចប្រើសម្រាប់ភារកិច្ចចំរៀង។
+អ្នកនឹងប្រើសំណុំទិន្នន័យនេះជាមួយឧបករណ៍ចាត់ថ្នាក់ជាច្រើនប្រភេទ ដើម្បី _ទាយថាម្ហូបនោះជាម្ហូបជាតិណា ដោយផ្អែកលើក្រុមគ្រឿងផ្សំមួយ_. ក្នុងដំណើរការនេះ អ្នកនឹងស្វែងយល់បន្ថែមអំពីវិធីមួយចំនួនដែលអាចប្រើក្បួនដោះស្រាយសម្រាប់កិច្ចការចាត់ថ្នាក់។
 
-## [តេស្តមុនវគ្គ](https://ff-quizzes.netlify.app/en/ml/)
-# ការត្រៀមខ្លួន
+## [កម្រងសំណួរមុនមេរៀន](https://ff-quizzes.netlify.app/en/ml/quiz/21)
+# ការរៀបចំ
 
-សន្មត់ថាអ្នកបានបញ្ចប់ [មេរៀន ១](../1-Introduction/README.md) រួច សូមប្រាកដថា​មាន​ឯកសារ _cleaned_cuisines.csv_ នៅក្នុងថតមួយ​ដើម `/data` សម្រាប់មេរៀនទាំងបួននេះ។
+ដោយសន្មតថាអ្នកបានបញ្ចប់ [មេរៀនទី 1](../1-Introduction/README.md)សូមប្រាកដថា _ដែលបានសម្អាត_cuisines.csv_ មាននៅក្នុងថត root `/data` សម្រាប់មេរៀនទាំងបួននេះ។
 
-## ធ្វើហាត់ - ទស្សន៍ទាយម្ហូបជាតិ
+## លំហាត់ - ទាយថាម្ហូបនោះជាម្ហូបជាតិណា
 
-1. នៅក្នុងថត _notebook.ipynb_ នៃមេរៀននេះ នាំចូលឯកសារនោះ ព្រមជាមួយបណ្ណាល័យ Pandas៖
+1. ដោយធ្វើការនៅក្នុង _notebook.ipynb_ របស់មេរៀននេះ សូមនាំចូលឯកសារនោះ រួមជាមួយបណ្ណាល័យ Pandas៖
 
     ```python
     import pandas as pd
@@ -19,7 +19,7 @@
     cuisines_df.head()
     ```
 
-    ទិន្នន័យបង្ហាញដូចជា៖
+    ទិន្នន័យមានរូបរាងដូចនេះ៖
 
 |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
 | --- | ---------- | ------- | ------ | -------- | ----- | ---------- | ----- | ------------ | ------- | -------- | --- | ------- | ----------- | ---------- | ----------------------- | ---- | ---- | --- | ----- | ------ | -------- |
@@ -30,24 +30,25 @@
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. ឥឡូវនេះ នាំចូលបណ្ណាល័យបន្ថែមទៀត៖
+1. ឥឡូវនេះ សូមនាំចូលបណ្ណាល័យបន្ថែមមួយចំនួនទៀត៖
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. ចែក X និង y ជាទម្រង់ជា dataframe ពីរ សម្រាប់ការបណ្តុះបណ្តាល។ `cuisine` អាចជាទម្រង់ស្លាក៖
+1. បែងចែកកូអរដោនេ X និង y ទៅជាស៊ុមទិន្នន័យពីរ សម្រាប់ការបង្វឹក។ `cuisine` អាចជាស៊ុមទិន្នន័យស្លាក៖
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    វានឹងហាក់ដូចជា៖
+    វានឹងមានរូបរាងដូចនេះ៖
 
     ```output
     0    indian
@@ -58,14 +59,14 @@
     Name: cuisine, dtype: object
     ```
 
-1. លុបកូឡុំណ `Unnamed: 0` និង `cuisine` ដោយប្រើ `drop()` និងរក្សាទុកសំណុំទិន្នន័យសម្រាប់បណ្តុះបណ្តាលជាលក្ខណៈ features៖
+1. ទម្លាក់ `Unnamed: 0` ជួរឈរនោះ និង `cuisine` ជួរឈរ ហើយហៅវាថា `drop()`. រក្សាទុកទិន្នន័យដែលនៅសល់ជាលក្ខណៈពិសេសសម្រាប់ការបង្វឹក៖
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    លក្ខណៈ features របស់អ្នកដូចជា៖
+    លក្ខណៈពិសេសរបស់អ្នកមានរូបរាងដូចនេះ៖
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,115 +76,127 @@
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-ឥឡូវនេះអ្នកសម្រាកណាស់ក្នុងការបណ្តុះបណ្តាលម៉ូដែលរបស់អ្នក!
+ឥឡូវនេះ អ្នករួចរាល់ក្នុងការបង្វឹកម៉ូដែលរបស់អ្នកហើយ!
 
-## ជ្រើសរើសក្រុមចំរៀងរបស់អ្នក
+## ការជ្រើសរើសឧបករណ៍ចាត់ថ្នាក់
 
-ឥឡូវនេះទិន្នន័យរបស់អ្នកបានស្អាត និងរួចរាល់សម្រាប់បណ្តុះបណ្តាល អ្នកត្រូវសំរេចថាតើអាល់ហ្គូរីធម៍ណាមួយត្រូវបានប្រើសម្រាប់ការងារ។
+ឥឡូវនេះ ទិន្នន័យរបស់អ្នកស្អាត និងរួចរាល់សម្រាប់ការបង្វឹកហើយ អ្នកត្រូវសម្រេចចិត្តថាតើត្រូវប្រើក្បួនដោះស្រាយណាសម្រាប់កិច្ចការនេះ។ 
 
-Scikit-learn ចែកចាយចំរៀងក្រោម ការរៀនដោយគ្រប់គ្រង (Supervised Learning) ហើយក្នុងប្រភេទនេះ អ្នកនឹងឃើញវិធីច្រើនសម្រាប់ចំរៀង។ [ភាពចម្រូងចម្រាស](https://scikit-learn.org/stable/supervised_learning.html) គឺគ្រាន់តែស្មុគស្មាញនៅលើភ្នែកដំបូង។ វិធីដូចខាងក្រោមទាំងអស់រួមបញ្ចូលបច្ចេកទេសចំរៀង៖
+Scikit-learn ដាក់ការចាត់ថ្នាក់នៅក្រោមការរៀនមានការត្រួតពិនិត្យ ហើយក្នុងប្រភេទនេះ អ្នកនឹងឃើញវិធីចាត់ថ្នាក់ជាច្រើន។ [ភាពចម្រុះ](https://scikit-learn.org/stable/supervised_learning.html) គឺធ្វើឱ្យងឿងឆ្ងល់ខ្លាំងនៅពេលមើលដំបូង។ វិធីសាស្ត្រខាងក្រោមសុទ្ធតែរួមបញ្ចូលបច្ចេកទេសចាត់ថ្នាក់៖
 
-- ម៉ូដែលរាងបន្ទាត់ (Linear Models)
-- ម៉ាស៊ីនពេញលេញគាំទ្រ (Support Vector Machines)
-- Stochastic Gradient Descent
-- អ្នកជិតខាងជិតបំផុត (Nearest Neighbors)
-- Gaussian Processes
-- សេចក្តីសម្រេចចិត្តដើមឈើ (Decision Trees)
-- វិធីសាស្រ្តក្រុមប្រឹក្សា (ensemble methods - voting Classifier)
-- អាល់ហ្គូរីធម៍មួយថ្នាក់ច្រើន និងចេញច្រើន (multiclass និង multilabel classification, multiclass-multioutput classification)
+- ម៉ូដែលលីនេអ៊ែរ
+- ម៉ាស៊ីនវ៉ិចទ័រគាំទ្រ
+- ការចុះជម្រាលស្តូកាស្ទិក
+- អ្នកជិតខាងជិតបំផុត
+- ដំណើរការហ្គូស៊ីន
+- ដើមឈើសម្រេចចិត្ត
+- វិធីសាស្ត្រសមូហភាព (ឧបករណ៍ចាត់ថ្នាក់ដោយការបោះឆ្នោត)
+- ក្បួនដោះស្រាយពហុថ្នាក់ និងពហុលទ្ធផល (ការចាត់ថ្នាក់ពហុថ្នាក់ និងពហុស្លាក ការចាត់ថ្នាក់ពហុថ្នាក់-ពហុលទ្ធផល)
 
-> អ្នកក៏អាចប្រើ [បណ្ដាញប្រសាទ (neural networks) សម្រាប់ចំរៀងទិន្នន័យ](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification) ប៉ុន្តែវាខាងក្រៅវិសាលភាពមេរៀននេះ។
+> អ្នកក៏អាចប្រើ [បណ្ដាញសរសៃប្រសាទដើម្បីចាត់ថ្នាក់ទិន្នន័យ](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification)បានដែរ ប៉ុន្តែវាលើសពីវិសាលភាពនៃមេរៀននេះ។
 
-### តើនឹងប្រើក្រុមចំរៀងណា?
+### តើគួរជ្រើសរើសឧបករណ៍ចាត់ថ្នាក់មួយណា?
 
-ហេតុអ្វីបានជា អ្នកគួរជ្រើសរើសក្រុមចំរៀង? ជាញឹកញាប់ ការរត់តាមរយៈអ្នកជាច្រើន ហើយដើម្បីរកលទ្ធផលល្អគឺជាវិធីសាកល្បងមួយ។ Scikit-learn ផ្ដល់ [ការប្រៀបធៀបមុខមាត់](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) នៅលើទិន្នន័យដែលបានបង្កើត ប្រើប្រាស់ KNeighbors, SVC ២ ប្រភេទ, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB និង QuadraticDiscrinationAnalysis នៅក្នុងពិពណ៌នារាងតាងគ្នា៖ 
+ដូច្នេះ តើអ្នកគួរជ្រើសរើសឧបករណ៍ចាត់ថ្នាក់មួយណា? ជាញឹកញាប់ ការសាកល្បងឧបករណ៍ជាច្រើន ហើយស្វែងរកលទ្ធផលល្អ គឺជាវិធីសាកល្បងមួយ។ Scikit-learn ផ្ដល់ [ការប្រៀបធៀបដោយដាក់នៅក្បែរគ្នា](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) លើសំណុំទិន្នន័យដែលបានបង្កើត ដោយប្រៀបធៀប KNeighbors, SVC តាមពីរវិធី, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB និង QuadraticDiscrinationAnalysis ព្រមទាំងបង្ហាញលទ្ធផលជារូបភាព៖ 
 
-![ការប្រៀបធៀបនៃក្រុមចំរៀង](../../../../translated_images/km/comparison.edfab56193a85e7f.webp)
-> គំនូសតាងបង្កើតឡើងក្នុងឯកសាររបៀបប្រើរបស់ Scikit-learn
+![ការប្រៀបធៀបឧបករណ៍ចាត់ថ្នាក់](../../../../translated_images/km/comparison.edfab56193a85e7f.webp)
+> ក្រាហ្វដែលបង្កើតឡើងក្នុងឯកសាររបស់ Scikit-learn
 
-> AutoML ដោះស្រាយបញ្ហានេះដោយរត់ការប្រៀបធៀបទាំងនេះនៅក្នុងពពក ជួយឱ្យអ្នកជ្រើសរើសអាល់ហ្គូរីធម៍ល្អបំផុតសម្រាប់ទិន្នន័យរបស់អ្នក។ សាកល្បងបាន [ទីនេះ](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML ដោះស្រាយបញ្ហានេះយ៉ាងរលូន ដោយដំណើរការការប្រៀបធៀបទាំងនេះនៅលើ cloud និងអនុញ្ញាតឱ្យអ្នកជ្រើសរើសក្បួនដោះស្រាយដែលល្អបំផុតសម្រាប់ទិន្នន័យរបស់អ្នក។ សាកល្បងវា [នៅទីនេះ](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### មុខងារល្អជាងនេះ
+### វិធីសាស្ត្រល្អជាង
 
-វិធីល្អជាងការព្យាយាមមូល ដោយគ្មានផ្ទៃ អាចជាមើលទៅតាមគំនិតនៅលើ [សន្លឹក​ជំនួយ ML Cheat sheet នេះ](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott) ដែលអ្នកអាចទាញយកបាន។ នៅទីនេះ អ្នករកឃើញថា សម្រាប់បញ្ហាប្រភេទ multiclass មានជម្រើសខ្លះៗ៖
+ទោះយ៉ាងណា វិធីល្អជាងការស្មានដោយគ្មានទិសដៅ គឺអនុវត្តតាមគំនិតក្នុងឯកសារ [សន្លឹកជំនួយ ML](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)ដែលអាចទាញយកបាននេះ។ នៅទីនេះ យើងឃើញថា សម្រាប់បញ្ហាពហុថ្នាក់របស់យើង មានជម្រើសមួយចំនួន៖
 
-![សន្លឹកជំនួយសម្រាប់បញ្ហា multiclass](../../../../translated_images/km/cheatsheet.07a475ea444d2223.webp)
-> ផ្នែកមួយនៃសន្លឹកបច្ចេកទេសម៉ាស៊ីនរៀនរបស់ Microsoft ពិពណ៌នាជម្រើសចំរៀង multiclass
+![សន្លឹកជំនួយសម្រាប់បញ្ហាពហុថ្នាក់](../../../../translated_images/km/cheatsheet.07a475ea444d2223.webp)
+> ផ្នែកមួយនៃសន្លឹកជំនួយអំពីក្បួនដោះស្រាយរបស់ Microsoft ដែលរៀបរាប់ពីជម្រើសនៃការចាត់ថ្នាក់ពហុថ្នាក់
 
-✅ ទាញយកសន្លឹកនេះ ម្រី.Print និងតាមដានវាលើជញ្ជាំងរបស់អ្នក!
+✅ ទាញយកសន្លឹកជំនួយនេះ បោះពុម្ពវា ហើយព្យួរវានៅលើជញ្ជាំងរបស់អ្នក!
 
-### ហេតុផល
+### ការពិចារណាហេតុផល
 
-មកមើលថាតើយើងអាចប្រើហេតុផលលើវិធីផ្សេងៗដោយផ្អែកលើកម្រិតដូចខាងក្រោម៖
+តោះមើលថា តើយើងអាចពិចារណាវិធីសាស្ត្រផ្សេងៗបានដែរឬទេ ដោយផ្អែកលើកម្រិតកំណត់ដែលយើងមាន៖
 
-- **បណ្ដាញប្រសាទធ្ងន់ពេក**។ ពីព្រោះទិន្នន័យរបស់យើងស្អាត បូមតិច ហើយការបណ្តុះបណ្តាលធ្វើនៅកន្លែងនីមួយៗ តាមរយៈកំណត់ត្រា notebook បណ្ដាញប្រសាទធ្ងន់ពេកសម្រាប់ភារកិច្ចនេះ។
-- **មិនប្រើក្រុមចំរៀងពីរថ្នាក់**។ យើងមិនប្រើក្រុមចំរៀងពីរថ្នាក់ ដូច្នេះមិនអាចប្រើ one-vs-all ទេ។
-- **ដើមឈើសម្រេចចិត្ត ឬ logistic regression អាចដំណើរការ**។ ដើមឈើសម្រេចចិត្តអាចដំណើរការ ឬ logistic regression សម្រាប់ទិន្នន័យ multiclass។
-- **Multiclass Boosted Decision Trees ដំណោះស្រាយបញ្ហាផ្សេង**។ Multiclass boosted decision tree សាកសមសម្រាប់ភារកិច្ចគ្មានប៉ារ៉ាម៉ែត្រ ឧ. ភារកិច្ចបង្កើតតារាងជាដើម ដូច្នេះវាមិនប្រើបានសម្រាប់យើងទេ។
+- **បណ្ដាញសរសៃប្រសាទមានទម្ងន់ធ្ងន់ពេក**. ដោយសារសំណុំទិន្នន័យរបស់យើងស្អាត ប៉ុន្តែមានទំហំតិចតួច ហើយយើងកំពុងដំណើរការការបង្វឹកក្នុងម៉ាស៊ីនផ្ទាល់តាមរយៈ notebooks នោះបណ្ដាញសរសៃប្រសាទធ្ងន់ធ្ងរពេកសម្រាប់កិច្ចការនេះ។
+- **ឧបករណ៍ចាត់ថ្នាក់ពីរថ្នាក់ត្រូវការយុទ្ធសាស្ត្រពហុថ្នាក់**. យើងអាចប្រើវិធីមួយទល់នឹងអ្វីៗដែលនៅសល់ ដើម្បីបង្វឹកឧបករណ៍ចាត់ថ្នាក់គោលពីរសម្រាប់ម្ហូបជាតិនីមួយៗ ដោយប្រៀបធៀបនឹងម្ហូបជាតិផ្សេងទៀតទាំងអស់។
+- **ដើមឈើសម្រេចចិត្ត ឬតំរែតំរង់ឡូជីស្ទីកអាចដំណើរការបាន**. ដើមឈើសម្រេចចិត្តអាចដំណើរការបាន ឬក៏តំរែតំរង់ឡូជីស្ទីកសម្រាប់ទិន្នន័យពហុថ្នាក់។ 
+- **ដើមឈើសម្រេចចិត្តដែលបានជំរុញពហុថ្នាក់ដោះស្រាយបញ្ហាផ្សេង**. ដើមឈើសម្រេចចិត្តដែលបានជំរុញពហុថ្នាក់សមស្របបំផុតសម្រាប់កិច្ចការមិនមែនប៉ារ៉ាម៉ែត្រ ឧទាហរណ៍ កិច្ចការដែលបង្កើតចំណាត់ថ្នាក់ ដូច្នេះវាមិនមានប្រយោជន៍សម្រាប់យើងទេ។
 
-### ការប្រើប្រាស់ Scikit-learn
+### ការប្រើ Scikit-learn 
 
-យើងនឹងប្រើ Scikit-learn សម្រាប់វិភាគទិន្នន័យ។ ទោះយ៉ាងណា មានវិធីច្រើនក្នុងការប្រើ logistic regression ក្នុង Scikit-learn។ សូមមើល [ប៉ារ៉ាម៉ែត្រ](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression) ដែលត្រូវផ្ដល់។
+យើងនឹងប្រើ Scikit-learn ដើម្បីវិភាគទិន្នន័យរបស់យើង។ ទោះយ៉ាងណា មានវិធីជាច្រើនក្នុងការប្រើតំរែតំរង់ឡូជីស្ទីកក្នុង Scikit-learn។ សូមមើល [ប៉ារ៉ាម៉ែត្រដែលត្រូវផ្ដល់](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-សំខាន់គឺមានប៉ារ៉ាម៉ែត្រ ២ - `multi_class` និង `solver` - ដែលយើងត្រូវកំណត់នៅពេលសុំឱ្យ Scikit-learn ប្រតិបត្តិ logistic regression។ តម្លៃ `multi_class` បញ្ជាក់អំពីតម្រូវការមួយ។ តម្លៃ `solver` ជាអាល់ហ្គូរីធម៍ដែលត្រូវប្រើ។ មិនមែនគ្រប់ solver អាចប្រើជាមួយតម្លៃ `multi_class` ទាំងអស់បានទេ។
+យើងត្រូវជ្រើសរើសយុទ្ធសាស្ត្រពហុថ្នាក់ និង `solver` នៅពេលយើងស្នើឱ្យ Scikit-learn ធ្វើតំរែតំរង់ឡូជីស្ទីក។ Solver កំណត់ថាតើក្បួនដោះស្រាយណាត្រូវប្រើដើម្បីផ្គូផ្គងម៉ូដែល។ `multi_class` ប៉ារ៉ាម៉ែត្រ ត្រូវបានលែងប្រើក្នុង Scikit-learn 1.5 ហើយត្រូវបានដកចេញតាំងពីពេលនោះមក ដូច្នេះយើងប្រើ `OneVsRestClassifier` ដើម្បីជ្រើសរើសយុទ្ធសាស្ត្រមួយទល់នឹងអ្វីៗដែលនៅសល់ដោយផ្ទាល់។
 
-យោងតាមឯកសារ ក្នុងករណី multiclass អាល់ហ្គូរីធម៍បណ្តុះបណ្តាល៖
+យោងតាមឯកសារបច្ចេកទេស ក្នុងករណីពហុថ្នាក់ ក្បួនដោះស្រាយសម្រាប់ការបង្វឹក៖
 
-- **ប្រើវិធី one-vs-rest (OvR)** ប្រសិនបើ `multi_class` ត្រូវបានកំណត់ជាសោភាគ `ovr`
-- **ប្រើបាត់បង់ cross-entropy** ប្រសិនបើ `multi_class` ត្រូវបានកំណត់ជាសោភាគ `multinomial`។ (បច្ចុប្បន្ន, ជម្រើស `multinomial` គាំទ្រដោយ solvers `lbfgs`, `sag`, `saga` និង `newton-cg` តែម្តង។)"
+- **ប្រើវិធីមួយទល់នឹងអ្វីៗដែលនៅសល់ (OvR) នៅពេល** នៅពេលដែល `LogisticRegression` ត្រូវបានរុំក្នុង [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). វិធីនេះបង្វឹកឧបករណ៍ចាត់ថ្នាក់គោលពីរមួយសម្រាប់ថ្នាក់នីមួយៗ ហើយអនុញ្ញាតឱ្យយើងប្រើ `liblinear` solver ដែលគាំទ្រតែការចាត់ថ្នាក់គោលពីរប៉ុណ្ណោះ។
+- **ប្រើការបាត់បង់ឆ្លងកម្រិតពហុនាម** នៅពេល `LogisticRegression` ត្រូវបានប្រើដោយផ្ទាល់ជាមួយ solver ដែលគាំទ្រការចាត់ថ្នាក់ពហុថ្នាក់ ដូចជា `lbfgs`, `sag`, `saga`ឬ `newton-cg`.
 
-> 🎓 វិធីសាស្រ្ត 'scheme' នៅទីនេះអាចជា 'ovr' (one-vs-rest) ឬ 'multinomial'។ ពីព្រោះ logistic regression គិតគឺរចនាឡើងសម្រាប់ចំរៀងពីរជំរើស ប៉ុន្តែលំហែ ផែនការនេះអាចជួយដល់ការចំរៀង multiclass។ [ប្រភព](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 ‘scheme’ នៅទីនេះអាចជា ‘ovr’ (មួយទល់នឹងអ្វីៗដែលនៅសល់) ឬ ‘multinomial’។ ដោយសារតំរែតំរង់ឡូជីស្ទីកត្រូវបានរចនាឡើងជាចម្បងដើម្បីគាំទ្រការចាត់ថ្នាក់គោលពីរ យុទ្ធសាស្ត្រទាំងនេះជួយឱ្យវាដោះស្រាយកិច្ចការចាត់ថ្នាក់ពហុថ្នាក់បានប្រសើរជាងមុន។ [ប្រភព](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'solver' ត្រូវបានកំណត់ថា "អាល់ហ្គូរីធម៍ដែលប្រើសម្រាប់បញ្ហាកំណត់អត្តសញ្ញាណ"។ [ប្រភព](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 ‘solver’ ត្រូវបានកំណត់ថាជា «ក្បួនដោះស្រាយដែលត្រូវប្រើក្នុងបញ្ហាបង្កើនប្រសិទ្ធភាព»។ [ប្រភព](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn ផ្ដល់តារាងនេះដើម្បីពន្យល់ពីរបៀបដែល solvers ដោះស្រាយបញ្ហាតាមរយៈរចនាសម្ព័ន្ធទិន្នន័យផ្សេងៗ៖
+Scikit-learn ផ្ដល់តារាងនេះដើម្បីពន្យល់ពីរបៀបដែល solvers ដោះស្រាយបញ្ហាប្រឈមផ្សេងៗដែលកើតមានជាមួយរចនាសម្ព័ន្ធទិន្នន័យប្រភេទផ្សេងៗ៖
 
 ![solvers](../../../../translated_images/km/solvers.5fc648618529e627.webp)
 
-## ធ្វើហាត់ - ផែក្នុងទិន្នន័យ
+## លំហាត់ - បែងចែកទិន្នន័យ
 
-យើងអាចផ្នែកទិន្នន័យទៅក្រុមបណ្តុះបណ្តាល និងក្រុមសាកល្បង ដោយហៅ `train_test_split()`៖
+យើងអាចផ្ដោតលើតំរែតំរង់ឡូជីស្ទីកសម្រាប់ការសាកល្បងបង្វឹកលើកដំបូង ព្រោះអ្នកទើបបានរៀនអំពីវានៅក្នុងមេរៀនមុន។
+បែងចែកទិន្នន័យរបស់អ្នកជាក្រុមបង្វឹក និងក្រុមសាកល្បង ដោយហៅ `train_test_split()`ដោយរក្សាសមាមាត្រនៃថ្នាក់នីមួយៗឱ្យដដែលតាមរយៈ `stratify`. បន្ទាប់មកអនុវត្ត SMOTE តែលើទិន្នន័យបង្វឹកប៉ុណ្ណោះ៖
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## ធ្វើហាត់ - ប្រើ logistic regression
+កុំធ្វើការយកគំរូឡើងវិញលើសំណុំសាកល្បង៖ វាគួរតែមានតែរូបមន្តដើម ដែលមានការចែកចាយថ្នាក់តាមធម្មជាតិរបស់វាប៉ុណ្ណោះ។ ការអនុវត្ត SMOTE មុនពេលបែងចែកនឹងធ្វើឱ្យព័ត៌មានលេចធ្លាយរវាងសំណុំបង្វឹក និងសំណុំសាកល្បង ហើយអាចធ្វើឱ្យពិន្ទុវាយតម្លៃខ្ពស់ជាងការពិត។
 
-ដោយសារតែអ្នកប្រើกรณี multiclass អ្នកត្រូវជ្រើសរើស _scheme_ មួយ និង _solver_ មួយ។ ប្រើ LogisticRegression ជាមួយការ​កំណត់ multiclass និង solver ជា **liblinear** ដើម្បីបណ្តុះបណ្តាល។
+## លំហាត់ - អនុវត្តតំរែតំរង់ឡូជីស្ទីក
 
-1. បង្កើត logistic regression ជាមួយ `multi_class` កំណត់ជា `ovr` និង `solver` កំណត់ជា `liblinear`៖
+ដោយសារអ្នកកំពុងប្រើករណីពហុថ្នាក់ អ្នកត្រូវជ្រើសរើសថាតើ _គ្រោងការណ៍_ ណាដែលត្រូវប្រើ និង _solver_ ណាដែលត្រូវកំណត់។ រុំ LogisticRegression ក្នុង OneVsRestClassifier ហើយប្រើ **liblinear** solver ដើម្បីបង្វឹក។
+
+1. បង្កើតតំរែតំរង់ឡូជីស្ទីកមួយទល់នឹងអ្វីៗដែលនៅសល់ ដោយកំណត់ solver ទៅជា `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ សាកល្បង solver ផ្សេងទៀតដូចជា `lbfgs` ដែលជាការកំណត់លំនាំដើមជាញឹកញាប់។
+    ✅ សាកល្បង solver ផ្សេង ដូចជា `lbfgs`ដែលជាញឹកញាប់ត្រូវបានកំណត់ជាតម្លៃលំនាំដើម
 
-    > កំណត់សម្គាល់ ប្រើមុខងារ Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) ដើម្បីបង្រួមទិន្នន័យរបស់អ្នកពេលត្រូវការ។
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    ភាពត្រឹមត្រូវល្អជាង **៨០%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. អ្នកអាចមើលម៉ូដែលនេះដំណើរការដោយសាកល្បងមួយជំរើស (#50):
+1. អ្នកអាចមើលម៉ូដែលនេះកំពុងដំណើរការ ដោយសាកល្បងទិន្នន័យមួយជួរ (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    លទ្ធផលបង្ហាញ៖
+    លទ្ធផលត្រូវបានបង្ហាញ៖
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ សាកល្បងជួរលេខផ្សេងទៀត ហើយពិនិត្យលទ្ធផល។
-1. ការចាក់ចូលជ្រៅ, អ្នកអាចពិនិត្យមើលភាពត្រឹមត្រូវនៃការព្យាករណ៍នេះ៖
+   ✅ សាកល្បងលេខជួរផ្សេង ហើយពិនិត្យមើលលទ្ធផល
+
+1. ដើម្បីស្វែងយល់ឱ្យស៊ីជម្រៅ អ្នកអាចពិនិត្យមើលភាពត្រឹមត្រូវនៃការទស្សន៍ទាយនេះ៖
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -195,52 +208,52 @@ X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisine
     topPrediction.head()
     ```
 
-    លទ្ធផលត្រូវបានបោះពុម្ព - មុខម្ហូបឥណ្ឌា គឺការព្យាករណ៍ល្អបំផុតរបស់វា មានលទ្ធភាពល្អ៖
+    លទ្ធផលត្រូវបានបង្ហាញ — ម្ហូបកូរ៉េគឺជាការទស្សន៍ទាយដែលមានប្រូបាប៊ីលីតេល្អបំផុតរបស់វា៖
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ តើអ្នកអាចពន្យល់ថា ហេតុអ្វីបានជា ម៉ូដែលប្រាកដជាមានចិត្តថាផលិតផលនេះគឺម្ហូបឥណ្ឌា?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. ទទួលបានព័ត៌មានលម្អិតបន្ថែមដោយបោះពុម្ពរបាយការណ៍ចំណាត់ថ្នាក់ ដូចដែលអ្នកបានធ្វើនៅមេរៀនស្តីពីការ​បង្រួម​សមាមាត្រ៖
+1. បង្ហាញរបាយការណ៍ចាត់ថ្នាក់ ដើម្បីទទួលបានព័ត៌មានលម្អិតបន្ថែម ដូចដែលអ្នកបានធ្វើក្នុងមេរៀនអំពីការតំរែតំរង់៖
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | ភាពជាក់លាក់ | អត្រារកឃើញ | ពិន្ទុ f1 | ចំនួនគំរូ |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | ចិន      | 0.72      | 0.71   | 0.72     | 133     |
+    | ឥណ្ឌា       | 0.92      | 0.95   | 0.94     | 179     |
+    | ជប៉ុន     | 0.62      | 0.68   | 0.65     | 96      |
+    | កូរ៉េ       | 0.85      | 0.77   | 0.81     | 240     |
+    | ថៃ         | 0.70      | 0.77   | 0.73     | 87      |
+    | ភាពត្រឹមត្រូវ     |           |        | 0.79     | 735     |
+    | មធ្យមភាគម៉ាក្រូ    | 0.76      | 0.78   | 0.77     | 735     |
+    | មធ្យមភាគមានទម្ងន់ | 0.80      | 0.79   | 0.79     | 735     |
 
-## 🚀ការប្រកួតប្រជែង
+## 🚀 បញ្ហាប្រឈម
 
-នៅក្នុងមេរៀននេះ អ្នកបានប្រើទិន្នន័យដែលបានសម្អាតរួច ដើម្បីបង្កើតម៉ូដែលរៀនដោយម៉ាស៊ីនមួយ ដែលអាចព្យាករណ៍មុខម្ហូបជាតិតាមបច្ចេកទេសជាជួរដោយផ្អែកលើគ្រឿងផ្សំជាច្រើន។ ចំណាយពេលអានតាមជម្រើសជាច្រើនដែល Scikit-learn ផ្ដល់ជូនសម្រាប់ចំណាត់ថ្នាក់ទិន្នន័យ។ ចាក់បញ្ចូលជ្រៅក្នុងគំនិត 'solver' ដើម្បីយល់ពីអ្វីដែលកើតឡើងនៅខាងក្រោយឆាក។
+ក្នុងមេរៀននេះ អ្នកបានប្រើទិន្នន័យដែលបានសម្អាតរួច ដើម្បីបង្កើតម៉ូដែលរៀនដោយម៉ាស៊ីន ដែលអាចទស្សន៍ទាយម្ហូបប្រចាំប្រទេសដោយផ្អែកលើគ្រឿងផ្សំជាបន្តបន្ទាប់។ សូមចំណាយពេលអានអំពីជម្រើសជាច្រើនដែល Scikit-learn ផ្ដល់ជូនសម្រាប់ចាត់ថ្នាក់ទិន្នន័យ។ ស្វែងយល់ឱ្យស៊ីជម្រៅអំពីគោលគំនិត «solver» ដើម្បីយល់ពីអ្វីដែលកើតឡើងនៅពីក្រោយឆាក។
 
-## [សំនួរបន្ទាប់មេរៀន](https://ff-quizzes.netlify.app/en/ml/)
+## [សំណួរសាកល្បងក្រោយមេរៀន](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## សរុប & សិក្សាឯក្យ
+## ពិនិត្យឡើងវិញ និងសិក្សាដោយខ្លួនឯង
 
-ចាក់បញ្ចូលជ្រៅជាងនេះទៀតចំពោះគណិតវិទ្យាខាងក្រោយនៃការបង្រួមសមាមាត្រ នៅក្នុង [មេរៀននេះ](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
-## ភារកិច្ច 
+ស្វែងយល់បន្ថែមបន្តិចអំពីគណិតវិទ្យានៅពីក្រោយ logistic regression ក្នុង [មេរៀននេះ](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## កិច្ចការ 
 
-[សិក្សាអំពី solvers](assignment.md)
+[សិក្សាអំពី solver](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលយើងព្យាយាមឲ្យបានច្បាស់លាស់ សូមយល់ថាការបកប្រែដោយស្វ័យប្រវត្តិនេះអាចមានកំហុស ឬការមិនត្រឹមត្រូវ។ ឯកសារដើមក្នុងភាសាដើមគេគួរត្រូវបានចាត់ទុកថាជាធនធានមានអំណាច។ សម្រាប់ព័ត៌មានសំខាន់ៗ ការបកប្រែដោយមនុស្សជំនាញត្រូវបានណែនាំ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំនូវអ្វីៗណាមួយ ឬការបកប្រែខុសដែលកើតមានពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

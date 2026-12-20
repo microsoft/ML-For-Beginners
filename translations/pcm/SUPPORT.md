@@ -1,22 +1,24 @@
 # Support
-## How you go fit report wahala and get help  
+## How to report issues and get help  
 
-Before you report any wahala, abeg check our [Troubleshooting Guide](TROUBLESHOOTING.md) to see solution for common wahala wey fit happen for installation, setup, and how to run di lessons.
+Before you report an issue, abeg check our [Troubleshooting Guide](TROUBLESHOOTING.md) to find solution to common problems with installation, setup, and running lessons.
 
-Dis project dey use GitHub Issues to track bugs and feature requests. Abeg search di issues wey don dey already before you report new one so you no go repeat am. If you wan report new wahala, file your bug or feature request as new Issue.
+Dis project dey use GitHub Issues to track bugs and requests for new features. Abeg search the existing 
+issues before you report new ones, so we no go get duplicates. For new issues, report your bug or 
+request for new feature as a new Issue.
 
-If you need help or you get question about how to use dis project, you fit:
-- Check di [Troubleshooting Guide](TROUBLESHOOTING.md)
+For help and questions about how to use dis project, you fit also:
+- Check the [Troubleshooting Guide](TROUBLESHOOTING.md)
 - Visit our [Discord Discussions #ml-for-beginners channel](https://aka.ms/foundry/discord)
-- File an issue
+- Report an issue
 
 ## Microsoft Support Policy  
 
-Di support wey dey for dis repository na only di resources wey we list above.
+Support for dis repository dey limited to the resources wey we list above.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say automatic translation fit get mistake or no too accurate. Di original docu for di language wey dem write am first na di main correct one. For important information, e better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

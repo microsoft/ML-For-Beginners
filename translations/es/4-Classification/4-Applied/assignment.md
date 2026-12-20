@@ -1,16 +1,18 @@
-# Construir un recomendador
+# Crea un recomendador
 
 ## Instrucciones
 
-Con los ejercicios de esta lección, ahora sabes cómo construir una aplicación web basada en JavaScript utilizando Onnx Runtime y un modelo convertido a Onnx. Experimenta creando un nuevo recomendador usando datos de estas lecciones o obtenidos de otras fuentes (por favor, da crédito). Podrías crear un recomendador de mascotas basado en varios atributos de personalidad, o un recomendador de géneros musicales según el estado de ánimo de una persona. ¡Sé creativo!
+Con los ejercicios de esta lección, ahora sabes cómo crear una aplicación web basada en JavaScript con Onnx Runtime y un modelo Onnx convertido. Experimenta creando un nuevo recomendador con datos de estas lecciones o de otras fuentes (por favor, da crédito). Podrías crear un recomendador de mascotas a partir de distintos rasgos de personalidad, o un recomendador de géneros musicales según el estado de ánimo de una persona. Sé creativo!
 
 ## Rúbrica
 
-| Criterios | Ejemplar                                                              | Adecuado                              | Necesita Mejora                   |
-| --------- | --------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|           | Se presenta una aplicación web y un cuaderno, ambos bien documentados y funcionando | Uno de los dos falta o tiene fallos   | Ambos faltan o tienen fallos      |
+| Criterios | Sobresaliente                                                              | Adecuado                              | Necesita mejorar                 |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
+|          | Se presentan una aplicación web y un cuaderno, ambos bien documentados y en funcionamiento | Falta uno de los dos o presenta deficiencias | Faltan ambos o presentan deficiencias |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

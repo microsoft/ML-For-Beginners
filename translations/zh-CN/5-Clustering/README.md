@@ -1,31 +1,31 @@
-# 机器学习中的聚类模型
+# 用于机器学习的聚类模型
 
-聚类是一项机器学习任务，它旨在寻找相似的对象并将它们归为称为簇的组。聚类与机器学习中其他方法的不同之处在于，过程是自动进行的，事实上，可以说它与监督学习正好相反。
+聚类是一项机器学习任务，旨在寻找彼此相似的对象，并将它们分组成称为“簇”的群组。聚类与其他机器学习方法的不同之处在于，它是自动进行的；事实上，可以说它与监督学习恰恰相反。
 
-## 区域主题：面向尼日利亚听众音乐口味的聚类模型 🎧
+## 地区专题：面向尼日利亚听众音乐品味的聚类模型 🎧
 
-尼日利亚多样化的听众拥有多样的音乐口味。利用从 Spotify 抓取的数据（灵感来自[this article](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)），我们来看一下尼日利亚流行的一些音乐。该数据集包含有关各种歌曲的“舞曲感”评分、“原声度”、响度、“语音性”、流行度和能量等数据。发现这些数据中的模式将很有趣！
+尼日利亚的听众群体多元，音乐品味也各不相同。使用从 Spotify 抓取的数据 (灵感来自 [这篇文章](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421))，让我们来看看尼日利亚流行的一些音乐。此数据集包含各种歌曲的数据，例如“舞蹈性”评分、“原声度”、响度、“语音性”、流行度和能量。探索这些数据中的模式将会很有意思!
 
-![一个唱盘](../../../translated_images/zh-CN/turntable.f2b86b13c53302dc.webp)
+![一台唱机](../../../translated_images/zh-CN/turntable.f2b86b13c53302dc.webp)
 
-> 照片由 <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> 于 <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> 提供
+> 照片由 <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> 发布于 <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-在这一系列课程中，你将发现使用聚类技术分析数据的新方法。当你的数据集缺少标签时，聚类尤其有用。如果数据集有标签，那么像你在之前课程中学到的分类技术可能更有用。但在你希望对无标签数据进行分组的情况下，聚类是一种发现模式的绝佳方法。
+在本系列课程中，你将了解如何使用聚类技术分析数据的新方法。当数据集缺少标签时，聚类尤其有用。如果数据集确实带有标签，那么上一课中学到的分类技术可能更有用。但如果你想要对未标记的数据进行分组，聚类便是发现模式的绝佳方法。
 
-> 有许多有用的低代码工具可以帮助你学习如何使用聚类模型。试试[用于此任务的 Azure ML](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> 有一些实用的低代码工具可以帮助你学习如何使用聚类模型。不妨尝试使用 [Azure ML 来完成这项任务](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## 课程
 
 1. [聚类简介](1-Visualize/README.md)
-2. [K-均值聚类](2-K-Means/README.md)
+2. [K-Means 聚类](2-K-Means/README.md)
 
-## 致谢
+## 鸣谢
 
-这些课程由🎶[Jen Looper](https://www.twitter.com/jenlooper) 编写，[Rishit Dagli](https://rishit_dagli/) 和 [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) 提供有益的审阅。
+这些课程由🎶撰写， [Jen Looper](https://www.twitter.com/jenlooper) 并由以下人员提供了有益的审阅： [Rishit Dagli](https://twitter.com/rishit_dagli) 和 [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[尼日利亚歌曲](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) 数据集来源于 Kaggle，数据抓取自 Spotify。
+该 [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) 数据集来自 Kaggle，数据由 Spotify 抓取而来。
 
-帮助编写本课程的有用 K-均值示例包括这份[鸢尾花探索](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)、这份[入门笔记本](https://www.kaggle.com/prashant111/k-means-clustering-with-python)和这份[假设非政府组织示例](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering)。
+有助于编写本课的实用 K-Means 示例包括这个 [鸢尾花数据探索](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)、这个 [入门笔记本](https://www.kaggle.com/prashant111/k-means-clustering-with-python)，以及 Kaggle 用户 ankandash 编写的一个假想 NGO 示例（现已无法获取）。
 
 ---
 

@@ -1,336 +1,148 @@
 # AGENTS.md
 
+Navodila za kodirne agente, ki delajo pri **Machine Learning for Beginners**. Za uvod za ljudi preberite [README.md](README.md). Pravila za ljudi so v datotekah [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+## Prevodi so nedotakljivi
+
+`translations/`, `translated_images/` in vseh ugnezdenih mapah z imenom `translations` ali `translated_images` samodejno ustvari Co-op Translator.
+
+- Nikoli ne urejajte, preverjajte sloga, izvajajte, potrjujte, preverjajte povezav, preimenujte, premikajte ali brišite datotek na teh poteh.
+- Vsebine nikoli ne prevajajte ročno. Urejajte samo angleško izvorno vsebino; prevajalski cevovod jo bo obdelal.
+- Te poti izključite iz vseh skript, iskanj, filtrov poti v potekih dela in poročil, ki jih dodate.
+- Avtorja zahteve za združitev, ki ročno ureja prevedene datoteke, prosite, naj jih odstrani.
+- To pravilo velja tudi za ugnezdene mape, ki jih uporabljajo aplikacije, vključno z mapo `quiz-app/src/assets/translations/`. Ne pregledujte datotek v teh mapah in ne izvajajte ukazov, ki jih berejo; obravnavajte jih kot nedostopne in sporočite, če to preprečuje zahtevano preverjanje.
+
 ## Pregled projekta
 
-To je **Strojno učenje za začetnike**, obsežen 12-tedenski, 26-lekcijski učni načrt, ki pokriva klasične koncepte strojnega učenja z uporabo Pythona (predvsem s Scikit-learn) in R. Repozitorij je zasnovan kot vir za samostojno učenje s praktičnimi projekti, kvizi in nalogami. Vsaka lekcija raziskuje koncepte strojnega učenja skozi podatke iz resničnega sveta, ki izvirajo iz različnih kultur in regij po svetu.
+Brezplačen 12-tedenski tečaj klasičnega strojnega učenja za začetnike z 26 lekcijami. Vsaka lekcija uporablja resnične podatke iz kultur po vsem svetu, zato ohranite temo »potovanja okoli sveta«, vrstni red lekcij in prijazen ton.
 
-Ključne komponente:
-- **Izobraževalna vsebina**: 26 lekcij, ki pokrivajo uvod v strojno učenje, regresijo, klasifikacijo, gručenje, obdelavo naravnega jezika (NLP), časovne vrste in okrepljeno učenje
-- **Aplikacija za kvize**: Aplikacija, zasnovana v Vue.js, z ocenjevanji pred in po lekcijah
-- **Podpora za več jezikov**: Samodejni prevodi v več kot 40 jezikov prek GitHub Actions
-- **Dvojna jezikovna podpora**: Lekcije so na voljo tako v Pythonu (Jupyter beležnice) kot v R (R Markdown datoteke)
-- **Učenje na osnovi projektov**: Vsaka tema vključuje praktične projekte in naloge
+| Mapa | Tema |
+| --- | --- |
+| `1-Introduction/` | Osnove strojnega učenja, zgodovina, pravičnost, tehnike |
+| `2-Regression/` | Regresija s Pythonom in R |
+| `3-Web-App/` | Aplikacija Flask, ki streže serializiran model |
+| `4-Classification/` | Klasifikatorji in aplikacija ONNX v mapi `4-Applied/` |
+| `5-Clustering/` | Gručenje |
+| `6-NLP/` | Obdelava naravnega jezika |
+| `7-TimeSeries/` | Napovedovanje z ARIMA in SVR |
+| `8-Reinforcement/` | Q-učenje in Gymnasium |
+| `9-Real-World/` | Aplikacije in odgovorna umetna inteligenca |
+| `quiz-app/` | Kvizna aplikacija Vue 3 in Vite (52 kvizov) |
+| `index.html` | Spletno mesto Docsify (brez koraka gradnje) |
 
-## Struktura repozitorija
-
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
-
-Vsaka mapa lekcije običajno vsebuje:
-- `README.md` - Glavna vsebina lekcije
-- `notebook.ipynb` - Python Jupyter beležnica
-- `solution/` - Rešitve kode (Python in R različice)
-- `assignment.md` - Vaje za prakso
-- `images/` - Vizualni viri
+Mapa lekcije običajno vsebuje `README.md`, `notebook.ipynb`, `solution/` (beležnico Python in `solution/R/*.rmd`), `assignment.md` ter `images/`. Osrednja knjižnica naj ostane scikit-learn. Globoko učenje sodi v AI-for-Beginners, ne sem.
 
 ## Ukazi za nastavitev
 
-### Za Python lekcije
-
-Večina lekcij uporablja Jupyter beležnice. Namestite potrebne odvisnosti:
+Pridobite samo angleško izvorno kodo (delni prevzem, zaženite enkrat po kloniranju):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### Za R lekcije
-
-R lekcije se nahajajo v mapah `solution/R/` kot `.rmd` ali `.ipynb` datoteke:
+Okolje Python (Python 3.11 ali novejši):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### Za aplikacijo za kvize
+Okolje R (odprite datoteke `.rmd` v RStudio ali VS Code):
 
-Aplikacija za kvize je Vue.js aplikacija, ki se nahaja v mapi `quiz-app/`:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+Kvizna aplikacija (Node.js 22.12 ali novejši). Zaradi izključitve prevodov aplikacije ne zaženite in ne izvajajte preizkusov kvizov/gradnje: naložijo ugnezdeno mapo `quiz-app/src/assets/translations/` . CI namesti odvisnosti in preveri slog samo za izvorne datoteke, ki niso prevodi.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### Za spletno mesto dokumentacije
-
-Za zagon dokumentacije lokalno:
+Spletno mesto Docsify:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Potek razvoja
-
-### Delo z beležnicami lekcij
-
-1. Pojdite v mapo lekcije (npr. `2-Regression/1-Tools/`)
-2. Odprite Jupyter beležnico:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. Preučite vsebino lekcije in vaje
-4. Po potrebi preverite rešitve v mapi `solution/`
-
-### Razvoj v Pythonu
-
-- Lekcije uporabljajo standardne knjižnice za podatkovno znanost v Pythonu
-- Jupyter beležnice za interaktivno učenje
-- Rešitve kode so na voljo v mapi `solution/` vsake lekcije
-
-### Razvoj v R
-
-- R lekcije so v formatu `.rmd` (R Markdown)
-- Rešitve se nahajajo v podmapah `solution/R/`
-- Za zagon R beležnic uporabite RStudio ali Jupyter z R jedrom
-
-### Razvoj aplikacije za kvize
+Izvoz v PDF (Node.js 22 ali novejši ter Google Chrome ali Microsoft Edge). `export-pdf.mjs` pretvori lekcije, navedene v datoteki `docs/_sidebar.md` v `pdf/readme.pdf`. Nikoli ne bere, povezuje ali zahteva map s prevodi, brskalnik pa lahko naloži samo lokalne angleške slike. HTML lekcij se razčleni in očisti skript ter druge aktivne vsebine, stran pa se prikaže z onemogočenim JavaScriptom. Nastavite `PDF_BROWSER_PATH` za uporabo drugega brskalnika, ki temelji na Chromiumu. `pdf/readme.pdf` je objavljena kopija, zato ne vključite na novo ustvarjenega PDF-ja z nepovezanimi spremembami.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## Navodila za testiranje
-
-### Testiranje aplikacije za kvize
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**Opomba**: To je predvsem izobraževalni repozitorij. Za vsebino lekcij ni avtomatiziranih testov. Preverjanje poteka prek:
-- Reševanja vaj v lekcijah
-- Uspešnega zagona celic v beležnicah
-- Preverjanja rezultatov glede na pričakovane rešitve
-
-## Smernice za slog kode
-
-### Python koda
-- Upoštevajte smernice sloga PEP 8
-- Uporabljajte jasna in opisna imena spremenljivk
-- Dodajte komentarje za kompleksne operacije
-- Jupyter beležnice naj vsebujejo markdown celice za razlago konceptov
-
-### JavaScript/Vue.js (aplikacija za kvize)
-- Upoštevajte smernice sloga Vue.js
-- ESLint konfiguracija v `quiz-app/package.json`
-- Za preverjanje in samodejno odpravljanje težav zaženite `npm run lint`
-
-### Dokumentacija
-- Markdown datoteke naj bodo jasne in dobro strukturirane
-- Vključite primere kode v označenih blokih kode
-- Za notranje reference uporabite relativne povezave
-- Upoštevajte obstoječe konvencije oblikovanja
-
-## Gradnja in uvajanje
-
-### Uvajanje aplikacije za kvize
-
-Aplikacijo za kvize lahko uvedete na Azure Static Web Apps:
-
-1. **Predpogoji**:
-   - Azure račun
-   - GitHub repozitorij (že forkano)
-
-2. **Uvedba na Azure**:
-   - Ustvarite vir Azure Static Web App
-   - Povežite se z GitHub repozitorijem
-   - Nastavite lokacijo aplikacije: `/quiz-app`
-   - Nastavite lokacijo izhoda: `dist`
-   - Azure samodejno ustvari GitHub Actions potek dela
-
-3. **GitHub Actions potek dela**:
-   - Datoteka poteka dela ustvarjena v `.github/workflows/azure-static-web-apps-*.yml`
-   - Samodejno gradi in uvaja ob potisku v glavno vejo
-
-### PDF dokumentacija
-
-Ustvarite PDF iz dokumentacije:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Potek prevajanja
+Codespaces in razvojna vsebniška okolja: odprite repozitorij v okolju Codespace. `.devcontainer/` zagotavlja Python in Node. Ko se zažene, enkrat izvedite zgornje ukaze Python.
 
-**Pomembno**: Prevajanja so avtomatizirana prek GitHub Actions z uporabo Co-op Translator.
+## Ukazi za gradnjo in preizkušanje
 
-- Prevajanja se samodejno ustvarijo, ko so spremembe potisnjene v vejo `main`
-- **NE prevajajte vsebine ročno** - sistem to opravi samodejno
-- Potek dela je definiran v `.github/workflows/co-op-translator.yml`
-- Uporablja Azure AI/OpenAI storitve za prevajanje
-- Podpira več kot 40 jezikov
-
-## Smernice za prispevanje
-
-### Za vsebinske prispevke
-
-1. **Forkajte repozitorij** in ustvarite vejo za funkcijo
-2. **Spremenite vsebino lekcije**, če dodajate/posodabljate lekcije
-3. **Ne spreminjajte prevedenih datotek** - te so samodejno ustvarjene
-4. **Preizkusite svojo kodo** - zagotovite, da vse celice v beležnicah uspešno tečejo
-5. **Preverite povezave in slike**, da delujejo pravilno
-6. **Oddajte pull request** z jasnim opisom
-
-### Smernice za pull request
-
-- **Format naslova**: `[Odsek] Kratek opis sprememb`
-  - Primer: `[Regresija] Popravek tipkarske napake v lekciji 5`
-  - Primer: `[Quiz-App] Posodobitev odvisnosti`
-- **Pred oddajo**:
-  - Zagotovite, da vse celice v beležnicah tečejo brez napak
-  - Zaženite `npm run lint`, če spreminjate aplikacijo za kvize
-  - Preverite oblikovanje markdowna
-  - Preizkusite nove primere kode
-- **PR mora vključevati**:
-  - Opis sprememb
-  - Razlog za spremembe
-  - Posnetke zaslona, če gre za spremembe vmesnika
-- **Kodeks ravnanja**: Upoštevajte [Microsoftov kodeks ravnanja za odprtokodno programsko opremo](CODE_OF_CONDUCT.md)
-- **CLA**: Podpisati boste morali pogodbo o licenciranju prispevkov
-
-## Struktura lekcije
-
-Vsaka lekcija sledi doslednemu vzorcu:
-
-1. **Kvizi pred predavanjem** - Preverjanje osnovnega znanja
-2. **Vsebina lekcije** - Pisna navodila in razlage
-3. **Demonstracije kode** - Praktični primeri v beležnicah
-4. **Preverjanje znanja** - Preverjanje razumevanja skozi lekcijo
-5. **Izziv** - Samostojna uporaba konceptov
-6. **Naloga** - Razširjena praksa
-7. **Kvizi po predavanju** - Ocena učnih rezultatov
-
-## Referenca pogostih ukazov
+Pred zaključkom izvedite ukaze, ki ustrezajo vašim spremembam. CI uporablja iste ukaze.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## Dodatni viri
+- **Lekcije R:** namestite pakete iz `r-packages.txt` z uporabo `pak`, nato pa eno upodobite z ukazom `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **Povezave:** `lychee` preveri angleške datoteke Markdown. Potek dela v datoteki `.github/workflows/validate-content.yml` prikazuje natančne argumente in izključitve. Popravite ali zamenjajte nedelujoče povezave. Točen URL dodajte v `.lycheeignore` šele po potrditvi, da je stran dosegljiva, vendar blokira samodejne preverjevalnike. Izjemo zasidrajte, da se druge strani na istem gostitelju še vedno preverjajo.
+- **Izpuščene beležnice:** `.github/scripts/run_notebooks.py` navaja vzorce, ki jih ni mogoče izvesti brez nadzora, ker gre za začetne primere ali zahtevajo zunanje nabore podatkov oziroma pakete. Napake v katerem koli izvedenem bloku beležnice pomenijo neuspešno preverjanje; izpust odstranite, ko je predpogoj izpolnjen. Njegova `LONG_RUNNING` tabela Gymnasium rešitvi, ki se uči približno 5 do 7 minut, dodeli daljšo časovno omejitev za posamezno celico.
 
-- **Microsoft Learn zbirka**: [Moduli za začetnike v strojnem učenju](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Aplikacija za kvize**: [Spletni kvizi](https://ff-quizzes.netlify.app/en/ml/)
-- **Plošča za razprave**: [GitHub razprave](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **Video vodiči**: [YouTube seznam predvajanja](https://aka.ms/ml-beginners-videos)
+## Slog kode in vsebinska pravila
 
-## Ključne tehnologije
+- Pišite kodo Python v skladu s PEP 8, uporabljajte jasna imena in dodajte kratke komentarje za zapletene korake.
+- Uporabljajte aktualne API-je: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` namesto `append`prirejanje namesto `inplace=True`, `gymnasium` namesto `gym`, in ne uporabljajte odstranjenih vzdevkov NumPy, kot sta `np.float` ali `np.int`.
+- Beležnice: počistite izhode ali jih znova izvedite, da ne vsebujejo sledov napak ali opozoril o zastarelosti. Nastavite `random_state` za vse naključne vrednosti, da bodo rezultati ponovljivi. Nikoli ne shranjujte skrivnosti, žetonov ali osebnih poti.
+- Pisanje: naj bo prijazno začetnikom, dobrodošlo in spodbudno. Vsak izraz pojasnite ob prvi omembi, kodo pa razvijajte od preproste do zapletene.
+- Ohranite strukturo lekcij: README, beležnica, rešitev, naloga in kvizi. Številke lekcij, ID-je kvizov, imena naborov podatkov in povezave ohranite nespremenjene. Če morate kaj preimenovati, posodobite vse angleške navedbe.
+- Dostopnost: smiselno nadomestno besedilo, opisno besedilo povezav (nikoli »tukaj«)in ravni naslovov v pravilnem zaporedju.
+- Izseki kode v README naj bodo enaki kodi v beležnici ali rešitvi, ki jo opisujejo.
 
-- **Python**: Glavni jezik za lekcije strojnega učenja (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: Alternativna izvedba z uporabo tidyverse, tidymodels, caret
-- **Jupyter**: Interaktivne beležnice za Python lekcije
-- **R Markdown**: Dokumenti za R lekcije
-- **Vue.js 3**: Okvir za aplikacijo za kvize
-- **Flask**: Okvir za spletne aplikacije za uvajanje ML modelov
-- **Docsify**: Generator spletne dokumentacije
-- **GitHub Actions**: CI/CD in avtomatizirani prevodi
+## Odvisnosti in varnost
 
-## Varnostni vidiki
+- Paketi Python so navedeni v `requirements.txt` (za udeležence tečaja), `requirements-dev.txt` (za vzdrževalce), in `requirements-onnx.txt` (neobvezna odvisnost za preizkus delovanja ONNX Runtime). Lekcija Flask uporablja tudi `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Paketi Node so navedeni v `package.json` (v korenski mapi za izvoz v PDF: `marked`, `parse5`, ki razčleni HTML lekcije, da je mogoče odstraniti aktivno vsebino, in `playwright-core`, ki upravlja nameščeni brskalnik in ne prenaša ničesar) ter `quiz-app/package.json`, vsak z različico `package-lock.json`. Datoteke zaklepanja morajo uporabljati URL-je javnih registrov.
+- Ob izvajanju preverite najnovejše različice na PyPI, npm in v opombah ob izdajah projekta. Ne zanašajte se na različice, ki se jih spomnite; ob spremembi najnižje različice ali fiksne različice zabeležite vir.
+- Posodabljajte po eno skupino odvisnosti naenkrat, izvedite ustrezne zgornje ukaze in poskrbite, da bo `npm audit` brez najdb z visoko ali kritično stopnjo resnosti.
+- Nikoli ne objavite skrivnosti, ključev API, žetonov ali zasebnih URL-jev.
+- Poteki dela uporabljajo `permissions: contents: read` razen če opravilo potrebuje več, dejanja pa pripnite na celoten SHA objave in v komentarju navedite različico.
+- Dependabot vsak teden odpre združene posodobitve za pip, npm, devcontainers, Docker in GitHub Actions (`.github/dependabot.yml`). Zahtevo za združitev Dependabota združite samo, če so preverjanja uspešna in gre za manjšo posodobitev ali popravek. Večje posodobitve označite za vzdrževalca.
+- Pickle ni varen za nezaupanja vredne datoteke. Naložite samo modele, ki ste jih sami naučili, spletne aplikacije pa naj ostanejo lokalni učni prikazi.
 
-- **Brez skrivnosti v kodi**: Nikoli ne vključujte API ključev ali poverilnic
-- **Odvisnosti**: Posodabljajte npm in pip pakete
-- **Uporabniški vnosi**: Primeri spletnih aplikacij Flask vključujejo osnovno preverjanje vnosa
-- **Občutljivi podatki**: Primeri podatkovnih nizov so javni in neobčutljivi
+## Navodila za zahteve za združitev
 
-## Odpravljanje težav
-
-### Jupyter beležnice
-
-- **Težave z jedrom**: Znova zaženite jedro, če se celice zataknejo: Kernel → Restart
-- **Napake pri uvozu**: Prepričajte se, da so vse potrebne knjižnice nameščene s pip
-- **Težave s potjo**: Beležnice zaženite iz njihove vsebovane mape
-
-### Aplikacija za kvize
-
-- **npm install ne uspe**: Počistite npm predpomnilnik: `npm cache clean --force`
-- **Konflikti vrat**: Spremenite vrata z: `npm run serve -- --port 8081`
-- **Napake pri gradnji**: Izbrišite `node_modules` in znova namestite: `rm -rf node_modules && npm install`
-
-### R lekcije
-
-- **Paket ni najden**: Namestite z: `install.packages("ime-paketa")`
-- **Upodabljanje RMarkdown**: Prepričajte se, da je nameščen paket rmarkdown
-- **Težave z jedrom**: Morda boste morali namestiti IRkernel za Jupyter
-
-## Posebne opombe o projektu
-
-- To je predvsem **učni načrt**, ne produkcijska koda
-- Poudarek je na **razumevanju konceptov strojnega učenja** skozi praktično delo
-- Primeri kode dajejo prednost **jasnosti pred optimizacijo**
-- Večina lekcij je **samostojnih** in jih je mogoče dokončati neodvisno
-- **Rešitve so na voljo**, vendar naj se učenci najprej poskusijo sami
-- Repozitorij uporablja **Docsify** za spletno dokumentacijo brez koraka gradnje
-- **Sketchnotes** zagotavljajo vizualne povzetke konceptov
-- **Podpora za več jezikov** omogoča globalno dostopnost vsebine
+- Ustvarite vejo iz `main` in jo poimenujte na kratko, na primer `fix/regression-lesson-3-typo`. Nikoli ne izvedite prisilnega potiska v `main` in ne zaobidite zaščite vej.
+- Oblika naslova: `[Section] Brief description`, na primer `[Regression] Fix typo in lesson 5`.
+- Vsaka zahteva za združitev naj bo majhna in osredotočena na eno temo.
+- V opisu navedite, kaj se je spremenilo in zakaj. Težave povežite z uporabo `Fixes #123`. Zasluge pripišite sodelujočim, na katerih delu temelji vaše.
+- Preden jo odprete: izvedite ustrezne zgornje ukaze, preverite delovanje povezav in slik ter potrdite, da se ni spremenila nobena pot do prevodov.
+- Podpišite Microsoftovo pogodbo o licenci za sodelavce in upoštevajte [kodeks ravnanja](CODE_OF_CONDUCT.md).
+- Za spremembe v datotekah `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` in `CONTRIBUTING.md` je potreben pregled človeškega vzdrževalca.
 
 ---
 
-**Izjava o omejitvi odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

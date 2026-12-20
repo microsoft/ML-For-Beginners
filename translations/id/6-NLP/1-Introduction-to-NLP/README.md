@@ -1,105 +1,105 @@
-# Pengantar Pemrosesan Bahasa Alami
+# Pengantar pemrosesan bahasa alami
 
-Pelajaran ini mencakup sejarah singkat dan konsep penting dari *pemrosesan bahasa alami*, sebuah cabang dari *linguistik komputasional*.
+Pelajaran ini membahas sejarah singkat dan konsep penting tentang *pemrosesan bahasa alami*, subbidang dari *linguistik komputasional*.
 
-## [Kuis Pra-Pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Pengantar
 
-NLP, sebagaimana biasa disebut, adalah salah satu bidang yang paling dikenal di mana pembelajaran mesin telah diterapkan dan digunakan dalam perangkat lunak produksi.
+NLP, sebutan yang umum digunakan, merupakan salah satu bidang paling dikenal yang menerapkan pembelajaran mesin dan menggunakannya dalam perangkat lunak produksi.
 
-✅ Bisakah Anda memikirkan perangkat lunak yang Anda gunakan setiap hari yang mungkin memiliki beberapa NLP di dalamnya? Bagaimana dengan program pengolah kata atau aplikasi seluler yang Anda gunakan secara teratur?
+✅ Dapatkah Anda memikirkan perangkat lunak yang Anda gunakan setiap hari dan mungkin menyertakan NLP? Bagaimana dengan program pengolah kata atau aplikasi seluler yang rutin Anda gunakan?
 
-Anda akan belajar tentang:
+Anda akan mempelajari:
 
-- **Ide tentang bahasa**. Bagaimana bahasa berkembang dan apa saja area studi utama.
-- **Definisi dan konsep**. Anda juga akan mempelajari definisi dan konsep tentang bagaimana komputer memproses teks, termasuk parsing, tata bahasa, dan mengidentifikasi kata benda dan kata kerja. Ada beberapa tugas pemrograman dalam pelajaran ini, dan beberapa konsep penting diperkenalkan yang akan Anda pelajari untuk diprogram di pelajaran berikutnya.
+- **Gagasan tentang bahasa**. Bagaimana bahasa berkembang dan apa saja bidang studi utamanya.
+- **Definisi dan konsep**. Anda juga akan mempelajari definisi dan konsep tentang cara komputer memproses teks, termasuk penguraian, tata bahasa, serta pengidentifikasian kata benda dan kata kerja. Ada beberapa tugas pemrograman dalam pelajaran ini, dan sejumlah konsep penting diperkenalkan untuk dipelajari pemrogramannya dalam pelajaran-pelajaran selanjutnya.
 
-## Linguistik Komputasional
+## Linguistik komputasional
 
-Linguistik komputasional adalah bidang penelitian dan pengembangan selama beberapa dekade yang mempelajari bagaimana komputer dapat bekerja dengan, bahkan memahami, menerjemahkan, dan berkomunikasi dengan bahasa. Pemrosesan bahasa alami (NLP) adalah bidang terkait yang berfokus pada bagaimana komputer dapat memproses bahasa 'alami', atau bahasa manusia.
+Linguistik komputasional adalah bidang penelitian dan pengembangan yang telah berlangsung selama beberapa dekade. Bidang ini mempelajari cara komputer dapat bekerja dengan bahasa, bahkan memahami, menerjemahkan, dan berkomunikasi menggunakan bahasa. Pemrosesan bahasa alami (NLP) adalah bidang terkait yang berfokus pada cara komputer memproses bahasa "alami", atau bahasa manusia.
 
-### Contoh - dikte telepon
+### Contoh - dikte di ponsel
 
-Jika Anda pernah mendikte ke telepon Anda daripada mengetik atau bertanya kepada asisten virtual sebuah pertanyaan, ucapan Anda diubah menjadi bentuk teks dan kemudian diproses atau *diurai* dari bahasa yang Anda ucapkan. Kata kunci yang terdeteksi kemudian diproses ke dalam format yang dapat dipahami dan digunakan oleh telepon atau asisten.
+Jika Anda pernah mendiktekan sesuatu ke ponsel alih-alih mengetik, atau mengajukan pertanyaan kepada asisten virtual, ucapan Anda diubah menjadi bentuk teks lalu diproses atau *diuraikan* berdasarkan bahasa yang Anda ucapkan. Kata kunci yang terdeteksi kemudian diproses ke dalam format yang dapat dipahami dan ditindaklanjuti oleh ponsel atau asisten.
 
-![pemahaman](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
-> Pemahaman linguistik yang sebenarnya itu sulit! Gambar oleh [Jen Looper](https://twitter.com/jenlooper)
+![pemahaman](../../../../translated_images/id/comprehension.619708fc5959b0f6.webp)
+> Pemahaman linguistik yang sesungguhnya sulit dicapai! Gambar oleh [Jen Looper](https://twitter.com/jenlooper)
 
-### Bagaimana teknologi ini bisa terjadi?
+### Bagaimana teknologi ini dapat diwujudkan?
 
-Hal ini dimungkinkan karena seseorang menulis program komputer untuk melakukannya. Beberapa dekade yang lalu, beberapa penulis fiksi ilmiah memprediksi bahwa orang akan lebih sering berbicara dengan komputer mereka, dan komputer akan selalu memahami apa yang mereka maksud. Sayangnya, ternyata masalah ini lebih sulit daripada yang dibayangkan banyak orang, dan meskipun masalah ini jauh lebih dipahami saat ini, ada tantangan signifikan dalam mencapai pemrosesan bahasa alami yang 'sempurna' dalam hal memahami makna sebuah kalimat. Ini adalah masalah yang sangat sulit terutama dalam memahami humor atau mendeteksi emosi seperti sarkasme dalam sebuah kalimat.
+Hal ini dimungkinkan karena seseorang menulis program komputer untuk melakukannya. Beberapa dekade lalu, sejumlah penulis fiksi ilmiah memperkirakan bahwa orang-orang akan lebih sering berbicara dengan komputer mereka, dan komputer akan selalu memahami dengan tepat maksud mereka. Sayangnya, ternyata masalah ini lebih sulit daripada yang dibayangkan banyak orang. Meski kini jauh lebih dipahami, masih ada tantangan besar untuk mencapai pemrosesan bahasa alami yang "sempurna" dalam memahami makna kalimat. Masalah ini sangat sulit terutama dalam memahami humor atau mendeteksi emosi seperti sarkasme dalam sebuah kalimat.
 
-Pada titik ini, Anda mungkin mengingat pelajaran sekolah di mana guru membahas bagian-bagian tata bahasa dalam sebuah kalimat. Di beberapa negara, siswa diajarkan tata bahasa dan linguistik sebagai mata pelajaran khusus, tetapi di banyak negara, topik-topik ini dimasukkan sebagai bagian dari pembelajaran bahasa: baik bahasa pertama Anda di sekolah dasar (belajar membaca dan menulis) dan mungkin bahasa kedua di sekolah menengah. Jangan khawatir jika Anda bukan ahli dalam membedakan kata benda dari kata kerja atau kata keterangan dari kata sifat!
+Pada titik ini, Anda mungkin teringat pelajaran sekolah ketika guru membahas bagian-bagian tata bahasa dalam kalimat. Di beberapa negara, siswa diajarkan tata bahasa dan linguistik sebagai mata pelajaran khusus, tetapi di banyak negara, topik-topik ini disertakan sebagai bagian dari pembelajaran bahasa: baik bahasa pertama Anda di sekolah dasar (belajar membaca dan menulis) dan mungkin bahasa kedua di jenjang menengah atau sekolah menengah. Jangan khawatir jika Anda bukan ahli dalam membedakan kata benda dari kata kerja atau kata keterangan dari kata sifat!
 
-Jika Anda kesulitan dengan perbedaan antara *present simple* dan *present progressive*, Anda tidak sendirian. Ini adalah hal yang menantang bagi banyak orang, bahkan penutur asli suatu bahasa. Kabar baiknya adalah bahwa komputer sangat baik dalam menerapkan aturan formal, dan Anda akan belajar menulis kode yang dapat *mengurai* sebuah kalimat sebaik manusia. Tantangan yang lebih besar yang akan Anda pelajari nanti adalah memahami *makna* dan *sentimen* dari sebuah kalimat.
+Jika Anda kesulitan membedakan antara *bentuk kini sederhana* dan *bentuk kini progresif*, Anda tidak sendirian. Ini merupakan hal yang sulit bagi banyak orang, bahkan penutur asli suatu bahasa. Kabar baiknya, komputer sangat mahir menerapkan aturan formal, dan Anda akan belajar menulis kode yang dapat *menguraikan* kalimat seperti manusia. Tantangan yang lebih besar, yang akan Anda pelajari nanti, adalah memahami *makna*, dan *sentimen*, sebuah kalimat.
 
 ## Prasyarat
 
-Untuk pelajaran ini, prasyarat utama adalah kemampuan membaca dan memahami bahasa pelajaran ini. Tidak ada masalah matematika atau persamaan yang harus diselesaikan. Meskipun penulis asli menulis pelajaran ini dalam bahasa Inggris, pelajaran ini juga diterjemahkan ke dalam bahasa lain, sehingga Anda mungkin sedang membaca terjemahan. Ada contoh di mana sejumlah bahasa berbeda digunakan (untuk membandingkan aturan tata bahasa yang berbeda dari berbagai bahasa). Bahasa-bahasa ini *tidak* diterjemahkan, tetapi teks penjelasannya diterjemahkan, sehingga maknanya harus jelas.
+Prasyarat utama untuk pelajaran ini adalah kemampuan membaca dan memahami bahasa yang digunakan dalam pelajaran ini. Tidak ada soal matematika atau persamaan yang perlu diselesaikan. Meskipun penulis asli menulis pelajaran ini dalam bahasa Inggris, pelajaran ini juga diterjemahkan ke bahasa lain, jadi Anda mungkin sedang membaca terjemahan. Ada contoh yang menggunakan sejumlah bahasa berbeda (untuk membandingkan aturan tata bahasa yang berbeda dari berbagai bahasa). Aturan-aturan ini *tidak* diterjemahkan, tetapi teks penjelasannya diterjemahkan, sehingga maknanya seharusnya tetap jelas.
 
 Untuk tugas pemrograman, Anda akan menggunakan Python dan contoh-contohnya menggunakan Python 3.8.
 
-Dalam bagian ini, Anda akan membutuhkan, dan menggunakan:
+Di bagian ini, Anda akan memerlukan dan menggunakan:
 
-- **Pemahaman Python 3**. Pemahaman bahasa pemrograman dalam Python 3, pelajaran ini menggunakan input, loop, pembacaan file, array.
-- **Visual Studio Code + ekstensi**. Kami akan menggunakan Visual Studio Code dan ekstensi Python-nya. Anda juga dapat menggunakan IDE Python pilihan Anda.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) adalah pustaka pemrosesan teks yang disederhanakan untuk Python. Ikuti instruksi di situs TextBlob untuk menginstalnya di sistem Anda (instal juga korpora, seperti yang ditunjukkan di bawah):
+- **Pemahaman Python 3**.  Pemahaman pemrograman dengan Python 3; pelajaran ini menggunakan masukan, perulangan, pembacaan file, dan larik.
+- **Visual Studio Code + ekstensi**. Kita akan menggunakan Visual Studio Code dan ekstensi Python-nya. Anda juga dapat menggunakan IDE Python pilihan Anda.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) adalah pustaka pemrosesan teks sederhana untuk Python. Ikuti petunjuk di situs TextBlob untuk memasangnya di sistem Anda (pasang juga korpusnya, seperti yang ditunjukkan di bawah ini):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Tip: Anda dapat menjalankan Python langsung di lingkungan VS Code. Periksa [dokumen](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) untuk informasi lebih lanjut.
+> 💡 Tips: Anda dapat menjalankan Python langsung di lingkungan VS Code. Lihat [dokumentasi](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) untuk informasi lebih lanjut.
 
-## Berbicara dengan Mesin
+## Berbicara dengan mesin
 
-Sejarah mencoba membuat komputer memahami bahasa manusia sudah berlangsung selama beberapa dekade, dan salah satu ilmuwan pertama yang mempertimbangkan pemrosesan bahasa alami adalah *Alan Turing*.
+Sejarah upaya untuk membuat komputer memahami bahasa manusia telah berlangsung selama beberapa dekade, dan salah satu ilmuwan paling awal yang mempertimbangkan pemrosesan bahasa alami adalah *Alan Turing*.
 
-### Tes 'Turing'
+### 'Tes Turing'
 
-Ketika Turing meneliti *kecerdasan buatan* pada tahun 1950-an, ia mempertimbangkan apakah tes percakapan dapat diberikan kepada manusia dan komputer (melalui korespondensi tertulis) di mana manusia dalam percakapan tersebut tidak yakin apakah mereka sedang berbicara dengan manusia lain atau komputer.
+Saat Turing meneliti *kecerdasan buatan* pada tahun 1950-an, ia mempertimbangkan apakah suatu tes percakapan dapat dilakukan antara manusia dan komputer (melalui korespondensi tertulis) dengan manusia dalam percakapan tersebut tidak yakin apakah ia sedang berbicara dengan manusia lain atau komputer.
 
-Jika, setelah percakapan berlangsung cukup lama, manusia tidak dapat menentukan apakah jawaban berasal dari komputer atau tidak, maka dapatkah komputer dikatakan *berpikir*?
+Jika, setelah percakapan berlangsung selama jangka waktu tertentu, manusia tersebut tidak dapat mengetahui apakah jawaban-jawaban itu berasal dari komputer, dapatkah komputer dianggap sedang *berpikir*?
 
 ### Inspirasi - 'permainan imitasi'
 
-Ide ini berasal dari permainan pesta yang disebut *Permainan Imitasi* di mana seorang interogator berada sendirian di sebuah ruangan dan ditugaskan untuk menentukan siapa dari dua orang (di ruangan lain) yang masing-masing adalah laki-laki dan perempuan. Interogator dapat mengirim catatan, dan harus mencoba memikirkan pertanyaan di mana jawaban tertulis mengungkapkan jenis kelamin orang misterius tersebut. Tentu saja, para pemain di ruangan lain mencoba menipu interogator dengan menjawab pertanyaan sedemikian rupa sehingga menyesatkan atau membingungkan interogator, sambil tetap memberikan kesan menjawab dengan jujur.
+Gagasan ini berasal dari permainan pesta yang disebut *The Imitation Game* yang menempatkan seorang penanya sendirian di sebuah ruangan dan memberinya tugas untuk menentukan mana dari dua orang (di ruangan lain) yang masing-masing laki-laki dan perempuan. Penanya dapat mengirimkan catatan dan harus mencoba memikirkan pertanyaan yang jawabannya secara tertulis mengungkap jenis kelamin orang misterius tersebut. Tentu saja, para pemain di ruangan lain berusaha mengelabui penanya dengan menjawab pertanyaan sedemikian rupa agar menyesatkan atau membingungkannya, sembari tetap tampak menjawab dengan jujur.
 
 ### Mengembangkan Eliza
 
-Pada tahun 1960-an, seorang ilmuwan MIT bernama *Joseph Weizenbaum* mengembangkan [*Eliza*](https://wikipedia.org/wiki/ELIZA), seorang 'terapis' komputer yang akan mengajukan pertanyaan kepada manusia dan memberikan kesan memahami jawaban mereka. Namun, meskipun Eliza dapat mengurai sebuah kalimat dan mengidentifikasi konstruksi tata bahasa tertentu dan kata kunci untuk memberikan jawaban yang masuk akal, Eliza tidak dapat dikatakan *memahami* kalimat tersebut. Jika Eliza diberikan sebuah kalimat dengan format "**Saya merasa** <u>sedih</u>", ia mungkin akan menyusun ulang dan mengganti kata-kata dalam kalimat tersebut untuk membentuk respons "Sudah berapa lama **Anda merasa** <u>sedih</u>".
+Pada tahun 1960-an, seorang ilmuwan MIT bernama *Joseph Weizenbaum* mengembangkan [*Eliza*](https://wikipedia.org/wiki/ELIZA), seorang "terapis" komputer yang akan mengajukan pertanyaan kepada manusia dan memberi kesan seolah-olah memahami jawabannya. Namun, meskipun Eliza dapat menguraikan kalimat dan mengenali konstruksi tata bahasa serta kata kunci tertentu untuk memberikan jawaban yang masuk akal, Eliza tidak dapat dikatakan *memahami* kalimat tersebut. Jika Eliza diberi kalimat dengan format "**Saya merasa** <u>sedih</u>" kalimat itu mungkin akan disusun ulang dan kata-katanya diganti untuk membentuk jawaban "Sudah berapa lama **Anda merasa** <u>sedih</u>". 
 
-Ini memberikan kesan bahwa Eliza memahami pernyataan tersebut dan mengajukan pertanyaan lanjutan, padahal sebenarnya ia hanya mengubah bentuk kata kerja dan menambahkan beberapa kata. Jika Eliza tidak dapat mengidentifikasi kata kunci yang memiliki respons, ia akan memberikan respons acak yang dapat berlaku untuk banyak pernyataan berbeda. Eliza dapat dengan mudah ditipu, misalnya jika pengguna menulis "**Anda adalah** sebuah <u>sepeda</u>", ia mungkin akan merespons dengan "Sudah berapa lama **saya menjadi** sebuah <u>sepeda</u>?", alih-alih respons yang lebih masuk akal.
+Hal ini memberi kesan bahwa Eliza memahami pernyataan tersebut dan mengajukan pertanyaan lanjutan, padahal sebenarnya Eliza mengubah bentuk waktu dan menambahkan beberapa kata. Jika Eliza tidak dapat mengenali kata kunci yang memiliki jawaban, Eliza akan memberikan jawaban acak yang mungkin cocok untuk banyak pernyataan berbeda. Eliza dapat dengan mudah dikelabui. Misalnya, jika pengguna menulis "**Anda adalah** sebuah <u>sepeda</u>" Eliza mungkin menjawab "Sudah berapa lama **saya menjadi** sebuah <u>sepeda</u>?", alih-alih memberikan jawaban yang lebih masuk akal.
 
-[![Berbicara dengan Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Berbicara dengan Eliza")
+[![Mengobrol dengan Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Klik gambar di atas untuk video tentang program ELIZA asli
+> 🎥 Klik gambar di atas untuk menonton video tentang program ELIZA yang asli
 
-> Catatan: Anda dapat membaca deskripsi asli tentang [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) yang diterbitkan pada tahun 1966 jika Anda memiliki akun ACM. Alternatifnya, baca tentang Eliza di [wikipedia](https://wikipedia.org/wiki/ELIZA)
+> Catatan: Anda dapat membaca deskripsi asli tentang [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) yang diterbitkan pada tahun 1966 jika memiliki akun ACM. Sebagai alternatif, baca tentang Eliza di [Wikipedia](https://wikipedia.org/wiki/ELIZA)
 
-## Latihan - membuat bot percakapan dasar
+## Latihan - membuat bot percakapan sederhana
 
-Bot percakapan, seperti Eliza, adalah program yang meminta input pengguna dan tampaknya memahami serta merespons dengan cerdas. Tidak seperti Eliza, bot kita tidak akan memiliki beberapa aturan yang memberikan kesan percakapan yang cerdas. Sebaliknya, bot kita hanya akan memiliki satu kemampuan, yaitu melanjutkan percakapan dengan respons acak yang mungkin cocok dalam percakapan sepele.
+Bot percakapan, seperti Eliza, adalah program yang meminta masukan dari pengguna dan tampak memahami serta menanggapinya dengan cerdas. Tidak seperti Eliza, bot kita tidak akan memiliki beberapa aturan yang membuatnya tampak mampu melakukan percakapan cerdas. Sebaliknya, bot kita hanya memiliki satu kemampuan: melanjutkan percakapan dengan jawaban acak yang mungkin cocok untuk hampir semua percakapan sederhana.
 
 ### Rencana
 
-Langkah-langkah Anda saat membuat bot percakapan:
+Langkah-langkah untuk membuat bot percakapan:
 
-1. Cetak instruksi yang memberi tahu pengguna cara berinteraksi dengan bot
-2. Mulai loop
-   1. Terima input pengguna
-   2. Jika pengguna meminta keluar, maka keluar
-   3. Proses input pengguna dan tentukan respons (dalam hal ini, respons adalah pilihan acak dari daftar kemungkinan respons generik)
-   4. Cetak respons
-3. Kembali ke langkah 2
+1. Cetak petunjuk yang menjelaskan cara pengguna berinteraksi dengan bot
+2. Mulai perulangan
+   1. Terima masukan dari pengguna
+   2. Jika pengguna meminta untuk keluar, akhiri perulangan
+   3. Proses masukan pengguna dan tentukan jawaban (dalam hal ini, jawaban dipilih secara acak dari daftar kemungkinan jawaban umum)
+   4. Cetak jawaban
+3. kembali ke langkah 2
 
 ### Membuat bot
 
-Mari kita buat bot berikutnya. Kita akan mulai dengan mendefinisikan beberapa frasa.
+Sekarang, mari kita buat botnya. Kita akan mulai dengan menentukan beberapa frasa.
 
-1. Buat bot ini sendiri dalam Python dengan respons acak berikut:
+1. Buat bot ini sendiri dengan Python menggunakan jawaban acak berikut:
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Mari kita buat bot berikutnya. Kita akan mulai dengan mendefinisikan beberapa fr
                         "Did you catch the game last night?"]
     ```
 
-    Berikut adalah beberapa output contoh untuk panduan Anda (input pengguna ada di baris yang dimulai dengan `>`):
+    Berikut contoh keluaran sebagai panduan (masukan pengguna terdapat pada baris yang diawali dengan `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,32 +133,32 @@ Mari kita buat bot berikutnya. Kita akan mulai dengan mendefinisikan beberapa fr
     It was nice talking to you, goodbye!
     ```
 
-    Salah satu solusi yang mungkin untuk tugas ini ada [di sini](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    Salah satu kemungkinan solusi untuk tugas ini adalah [di sini](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Berhenti dan pertimbangkan
+    ✅ Stop and consider
 
-    1. Apakah menurut Anda respons acak akan 'menipu' seseorang untuk berpikir bahwa bot benar-benar memahami mereka?
-    2. Fitur apa yang dibutuhkan bot agar lebih efektif?
-    3. Jika bot benar-benar dapat 'memahami' makna sebuah kalimat, apakah ia juga perlu 'mengingat' makna kalimat sebelumnya dalam percakapan?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
 ## 🚀Tantangan
 
-Pilih salah satu elemen "berhenti dan pertimbangkan" di atas dan coba terapkan dalam kode atau tulis solusi di atas kertas menggunakan pseudocode.
+Pilih salah satu bagian "berhenti sejenak dan renungkan" di atas, lalu coba terapkan dalam kode atau tuliskan solusinya di atas kertas menggunakan pseudokode.
 
-Dalam pelajaran berikutnya, Anda akan belajar tentang sejumlah pendekatan lain untuk mengurai bahasa alami dan pembelajaran mesin.
+Dalam pelajaran berikutnya, Anda akan mempelajari sejumlah pendekatan lain untuk menguraikan bahasa alami dan menggunakan pembelajaran mesin.
 
-## [Kuis Pasca-Pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Lihat referensi di bawah ini sebagai peluang bacaan lebih lanjut.
+Cermati referensi di bawah ini untuk bacaan lebih lanjut.
 
 ### Referensi
 
-1. Schubert, Lenhart, "Linguistik Komputasional", *The Stanford Encyclopedia of Philosophy* (Edisi Musim Semi 2020), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "Tentang WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
+1. Schubert, Lenhart, "Linguistik Komputasional", *Ensiklopedia Filsafat Stanford* (Edisi Musim Semi 2020), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Universitas Princeton, "Tentang WordNet." [WordNet](https://wordnet.princeton.edu/). Universitas Princeton. 2010. 
 
 ## Tugas 
 
@@ -166,5 +166,7 @@ Lihat referensi di bawah ini sebagai peluang bacaan lebih lanjut.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

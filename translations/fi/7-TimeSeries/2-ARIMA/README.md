@@ -1,46 +1,46 @@
-# Aikasarjojen ennustaminen ARIMA-mallilla
+# Aikasarjojen ennustaminen ARIMA-menetelmällä
 
-Edellisessä oppitunnissa opit hieman aikasarjojen ennustamisesta ja latasit tietoaineiston, joka näyttää sähkönkulutuksen vaihtelut tietyn ajanjakson aikana.
+Edellisessä oppitunnissa tutustuit hieman aikasarjojen ennustamiseen ja latasit aineiston, joka näyttää sähkökuorman vaihtelut tietyn ajanjakson aikana.
 
-[![Johdatus ARIMA-malliin](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Johdatus ARIMA-malliin")
+[![Johdanto ARIMA-menetelmään](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi videon: Lyhyt johdatus ARIMA-malleihin. Esimerkki on tehty R-kielellä, mutta käsitteet ovat yleispäteviä.
+> 🎥 Katso yllä olevaa kuvaa klikkaamalla video: lyhyt johdanto ARIMA-malleihin. Esimerkki tehdään R:llä, mutta käsitteet ovat yleispäteviä.
 
-## [Esiluennon kysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Johdanto
 
-Tässä oppitunnissa tutustut erityiseen tapaan rakentaa malleja [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average) avulla. ARIMA-mallit soveltuvat erityisesti datan analysointiin, joka osoittaa [ei-stationaarisuutta](https://wikipedia.org/wiki/Stationary_process).
+Tässä oppitunnissa tutustut tiettyyn tapaan rakentaa malleja käyttämällä menetelmää [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA-mallit soveltuvat erityisen hyvin aineistoon, jossa esiintyy [epästationaarisuutta](https://wikipedia.org/wiki/Stationary_process).
 
-## Yleiset käsitteet
+## Yleisiä käsitteitä
 
-Jotta voit työskennellä ARIMA-mallien kanssa, sinun täytyy tuntea muutamia käsitteitä:
+Jotta voit käyttää ARIMA-menetelmää, sinun on tunnettava muutamia käsitteitä:
 
-- 🎓 **Stationaarisuus**. Tilastollisessa kontekstissa stationaarisuus viittaa dataan, jonka jakauma ei muutu ajan siirtyessä. Ei-stationaarinen data puolestaan osoittaa vaihteluita trendien vuoksi, jotka täytyy muuntaa analysoitavaksi. Esimerkiksi kausiluonteisuus voi aiheuttaa vaihteluita datassa, ja se voidaan poistaa 'kausittaisen differoinnin' avulla.
+- 🎓 **Stationaarisuus**. Tilastotieteessä stationaarisuus tarkoittaa aineistoa, jonka jakauma ei muutu, kun sitä siirretään ajassa. Epästationaarisessa aineistossa puolestaan esiintyy trendeistä johtuvia vaihteluita, jotka on muunnettava ennen analysointia. Esimerkiksi kausivaihtelu voi aiheuttaa aineistoon vaihteluita, jotka voidaan poistaa kausittaisen differoinnin avulla.
 
-- 🎓 **[Differointi](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Differointi tarkoittaa ei-stationaarisen datan muuntamista stationaariseksi poistamalla sen ei-vakioinen trendi. "Differointi poistaa aikasarjan tason muutokset, eliminoi trendin ja kausiluonteisuuden ja vakauttaa siten aikasarjan keskiarvon." [Shixiong et al -tutkimus](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Differointi](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Tilastotieteessä aineiston differointi tarkoittaa epästationaarisen aineiston muuntamista stationaariseksi poistamalla siitä muuttumaton trendi. ”Differointi poistaa aikasarjan tason muutokset, jolloin trendi ja kausivaihtelu häviävät ja aikasarjan keskiarvo vakiintuu.” [Shixiongin ym. artikkeli](https://arxiv.org/abs/1904.07632)
 
-## ARIMA aikasarjojen kontekstissa
+## ARIMA aikasarjojen yhteydessä
 
-Puretaan ARIMA:n osat, jotta ymmärrämme paremmin, miten se auttaa mallintamaan aikasarjoja ja tekemään ennusteita niiden perusteella.
+Käydään ARIMA-menetelmän osat läpi, jotta ymmärrät paremmin, miten se auttaa mallintamaan aikasarjoja ja tekemään niistä ennusteita.
 
-- **AR - AutoRegressiivinen**. Autoregressiiviset mallit, kuten nimi viittaa, katsovat 'taaksepäin' ajassa analysoidakseen datan aiempia arvoja ja tehdäkseen oletuksia niiden perusteella. Näitä aiempia arvoja kutsutaan 'viiveiksi'. Esimerkkinä voisi olla data, joka näyttää kuukausittaiset lyijykynien myyntiluvut. Jokaisen kuukauden myyntilukuja pidettäisiin datasetin 'muuttuvana muuttujana'. Tämä malli rakennetaan siten, että "kiinnostava muuttuva muuttuja regressoidaan omiin viivästettyihin (eli aiempiin) arvoihinsa." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR – autoregressiivinen**. Autoregressiiviset mallit tarkastelevat nimensä mukaisesti ajassa taaksepäin analysoidakseen aineiston aiempia arvoja ja tehdäkseen niistä oletuksia. Näitä aiempia arvoja kutsutaan viiveiksi. Esimerkkinä voisi olla aineisto, joka kuvaa lyijykynien kuukausittaista myyntiä. Kunkin kuukauden myynnin kokonaismäärää pidettäisiin aineiston ”kehittyvänä muuttujana”. Tämä malli muodostetaan niin, että ”kiinnostuksen kohteena oleva kehittyvä muuttuja regressioidaan omien viivästettyjen (eli aiempien) arvojensa suhteen”. [Wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - Integroitu**. Toisin kuin samankaltaiset 'ARMA'-mallit, ARIMA:n 'I' viittaa sen *[integroituun](https://wikipedia.org/wiki/Order_of_integration)* osaan. Data integroidaan, kun differointivaiheita sovelletaan ei-stationaarisuuden poistamiseksi.
+- **I – integroitu**. Samankaltaisista ARMA-malleista poiketen ARIMA-mallin I viittaa sen *[integroituun](https://wikipedia.org/wiki/Order_of_integration)* ominaisuuteen. Aineisto on integroitu, kun siihen sovelletaan differointivaiheita epästationaarisuuden poistamiseksi.
 
-- **MA - Liukuva keskiarvo**. Mallin [liukuva keskiarvo](https://wikipedia.org/wiki/Moving-average_model) viittaa ulostulomuuttujaan, joka määritetään tarkkailemalla nykyisiä ja aiempia viiveiden arvoja.
+- **MA – liukuva keskiarvo**. Tämän mallin [liukuvan keskiarvon](https://wikipedia.org/wiki/Moving-average_model) osassa tulosmuuttuja määräytyy nykyisten ja aiempien viivearvojen perusteella.
 
-Yhteenveto: ARIMA:a käytetään mallin sovittamiseen erityiseen aikasarjadatan muotoon mahdollisimman tarkasti.
+Yhteenvetona: ARIMA-menetelmällä malli sovitetaan mahdollisimman tarkasti aikasarja-aineiston erityiseen muotoon.
 
-## Harjoitus - rakenna ARIMA-malli
+## Harjoitus – ARIMA-mallin rakentaminen
 
-Avaa tämän oppitunnin [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) -kansio ja etsi [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) -tiedosto.
+Avaa tämän oppitunnin [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) kansio ja etsi [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) tiedosto.
 
-1. Suorita notebook ladataksesi `statsmodels`-kirjaston Pythonissa; tarvitset tätä ARIMA-malleja varten.
+1. Suorita muistikirja ladataksesi `statsmodels` Python-kirjaston; tarvitset sitä ARIMA-malleihin.
 
-1. Lataa tarvittavat kirjastot.
+1. Lataa tarvittavat kirjastot
 
-1. Lataa nyt lisää kirjastoja, jotka ovat hyödyllisiä datan visualisointiin:
+1. Lataa seuraavaksi vielä muutamia kirjastoja, joista on hyötyä aineiston piirtämisessä:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Avaa tämän oppitunnin [_/working_](https://github.com/microsoft/ML-For-Beginne
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Lataa data `/data/energy.csv` -tiedostosta Pandas-dataframeen ja tarkastele sitä:
+1. Lataa aineisto `/data/energy.csv` tiedostosta Pandas-dataframeen ja tarkastele sitä:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Piirrä kaikki saatavilla oleva energiadata tammikuusta 2012 joulukuuhun 2014. Ei pitäisi olla yllätyksiä, sillä näimme tämän datan viime oppitunnissa:
+1. Piirrä kaikki saatavilla olevat energiatiedot tammikuusta 2012 joulukuuhun 2014. Yllätyksiä ei pitäisi olla, sillä näimme nämä tiedot jo edellisessä oppitunnissa:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,22 +79,20 @@ Avaa tämän oppitunnin [_/working_](https://github.com/microsoft/ML-For-Beginne
     plt.show()
     ```
 
-    Nyt rakennetaan malli!
+    Rakennetaan nyt malli!
 
-### Luo harjoitus- ja testidatasetit
+### Luo opetus- ja testiaineistot
 
-Kun datasi on ladattu, voit jakaa sen harjoitus- ja testidatasetiksi. Harjoitat mallisi harjoitusdatalla. Kuten tavallista, kun malli on valmis, arvioit sen tarkkuutta testidatan avulla. Sinun täytyy varmistaa, että testidata kattaa myöhemmän ajanjakson kuin harjoitusdata, jotta malli ei saa tietoa tulevista ajanjaksoista.
+Jaa tuntikohtaiset lukemat ajan perusteella sekoittamatta niitä. Käytä ensin varhaisempia lukemia opettamiseen ja tarkista sitten ennusteet myöhemmillä lukemilla, jotka eivät olleet vielä käytettävissä ennustetta tehtäessä.
 
-1. Määritä kahden kuukauden ajanjakso syyskuun 1. päivästä lokakuun 31. päivään 2014 harjoitusdataksi. Testidata sisältää kahden kuukauden ajanjakson marraskuun 1. päivästä joulukuun 31. päivään 2014:
+1. Käytä opettamiseen aikaväliä 1. marraskuuta – 29. joulukuuta 2014. Jätä viimeiset 48 tuntia, 30. ja 31. joulukuuta, testaukseen:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Koska tämä data heijastaa päivittäistä energiankulutusta, siinä on vahva kausiluonteinen kuvio, mutta kulutus on eniten samankaltaista lähimpien päivien kulutuksen kanssa.
-
-1. Visualisoi erot:
+1. Havainnollista eroja:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Kun datasi on ladattu, voit jakaa sen harjoitus- ja testidatasetiksi. Harjoitat 
     plt.show()
     ```
 
-    ![harjoitus- ja testidata](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![opetus- ja testiaineisto](../../../../translated_images/fi/train-test.8928d14e5b91fc94.webp)
 
-    Siksi suhteellisen pienen ajanjakson käyttäminen datan harjoittamiseen pitäisi olla riittävä.
+### Valmistele aineisto opettamista varten
 
-    > Huom: Koska käyttämämme funktio ARIMA-mallin sovittamiseen käyttää sisäistä validointia sovituksen aikana, jätämme validointidatan pois.
+Seuraavaksi sinun on valmisteltava aineisto opettamista varten suodattamalla ja skaalaamalla se. Suodata aineistosta mukaan vain tarvitsemasi ajanjaksot ja sarakkeet ja skaalaa arvot, jotta ne asettuvat välille 0–1.
 
-### Valmistele data harjoitusta varten
-
-Nyt sinun täytyy valmistella data harjoitusta varten suodattamalla ja skaalaamalla dataasi. Suodata datasetti sisältämään vain tarvittavat ajanjaksot ja sarakkeet, ja skaalaa data varmistaaksesi, että se on välillä 0,1.
-
-1. Suodata alkuperäinen datasetti sisältämään vain edellä mainitut ajanjaksot per setti ja vain tarvittava sarake 'load' sekä päivämäärä:
+1. Suodata alkuperäisestä aineistosta mukaan vain edellä mainitut ajanjaksot kullekin joukolle sekä tarvittava sarake ”load” ja päivämäärä:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -125,14 +119,14 @@ Nyt sinun täytyy valmistella data harjoitusta varten suodattamalla ja skaalaama
     print('Test data shape: ', test.shape)
     ```
 
-    Voit tarkastella datan muotoa:
+    Näet aineiston muodon:
 
     ```output
     Training data shape:  (1416, 1)
     Test data shape:  (48, 1)
     ```
 
-1. Skaalaa data välille (0, 1).
+1. Skaalaa aineisto välille (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Nyt sinun täytyy valmistella data harjoitusta varten suodattamalla ja skaalaama
     train.head(10)
     ```
 
-1. Visualisoi alkuperäinen vs. skaalattu data:
+1. Havainnollista alkuperäistä ja skaalattua aineistoa:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,15 +142,15 @@ Nyt sinun täytyy valmistella data harjoitusta varten suodattamalla ja skaalaama
     plt.show()
     ```
 
-    ![alkuperäinen](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![alkuperäinen](../../../../translated_images/fi/original.b2b15efe0ce92b87.webp)
 
-    > Alkuperäinen data
+    > The original data
 
-    ![skaalattu](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/fi/scaled.e35258ca5cd3d43f.webp)
 
-    > Skaalattu data
+    > The scaled data
 
-1. Nyt kun olet kalibroinut skaalatun datan, voit skaalata testidatan:
+1. Nyt kun olet skaalannut opetusdatan, voit skaalata testidatan:
 
     ```python
     test['load'] = scaler.transform(test)
@@ -165,23 +159,23 @@ Nyt sinun täytyy valmistella data harjoitusta varten suodattamalla ja skaalaama
 
 ### Toteuta ARIMA
 
-On aika toteuttaa ARIMA! Käytät nyt aiemmin asennettua `statsmodels`-kirjastoa.
+On aika toteuttaa ARIMA-menetelmä! Käytät nyt `statsmodels` kirjastoa, jonka asensit aiemmin.
 
-Seuraa nyt useita vaiheita:
+Seuraavaksi sinun on tehtävä useita vaiheita
 
-   1. Määritä malli kutsumalla `SARIMAX()` ja välittämällä mallin parametrit: p-, d- ja q-parametrit sekä P-, D- ja Q-parametrit.
-   2. Valmistele malli harjoitusdataa varten kutsumalla fit()-funktio.
-   3. Tee ennusteita kutsumalla `forecast()`-funktio ja määrittämällä ennustettavien askelten määrä (ennustehorisontti).
+   1. Määritä malli kutsumalla `SARIMAX()` ja antamalla mallin parametrit: p, d ja q sekä P, D ja Q.
+   2. Valmistele malli opetusdataa varten kutsumalla fit() funktiota.
+   3. Tee ennusteita kutsumalla `forecast()` funktiota ja määrittämällä ennustettavien vaiheiden määrä (jonka `horizon`) ennustat.
 
-> 🎓 Mitä nämä parametrit tarkoittavat? ARIMA-mallissa on kolme parametria, joita käytetään mallintamaan aikasarjan keskeisiä piirteitä: kausiluonteisuus, trendi ja kohina. Nämä parametrit ovat:
+> 🎓 Mitä nämä kaikki parametrit tarkoittavat? ARIMA-mallissa käytetään kolmea parametria aikasarjan tärkeimpien piirteiden mallintamiseen: kausivaihtelun, trendin ja kohinan. Nämä parametrit ovat:
 
-`p`: parametri, joka liittyy mallin autoregressiiviseen osaan ja sisältää *menneet* arvot.
-`d`: parametri, joka liittyy mallin integroituun osaan ja vaikuttaa siihen, kuinka paljon *differointia* (🎓 muista differointi 👆?) sovelletaan aikasarjaan.
-`q`: parametri, joka liittyy mallin liukuvaan keskiarvoon.
+`p`: mallin autoregressiiviseen osaan liittyvä parametri, joka ottaa huomioon *aiemmat* arvot.
+`d`: mallin integroituun osaan liittyvä parametri, joka vaikuttaa käytettävän *differoinnin* (🎓 muistatko differoinnin 👆?) määrään aikasarjassa.
+`q`: mallin liukuvan keskiarvon osaan liittyvä parametri.
 
-> Huom: Jos datassasi on kausiluonteinen piirre - kuten tässä datassa on -, käytämme kausiluonteista ARIMA-mallia (SARIMA). Tässä tapauksessa sinun täytyy käyttää toista joukkoa parametreja: `P`, `D` ja `Q`, jotka kuvaavat samoja yhteyksiä kuin `p`, `d` ja `q`, mutta vastaavat mallin kausiluonteisia komponentteja.
+> Huomaa: jos aineistossasi esiintyy kausivaihtelua – kuten tässä aineistossa – käytämme kausittaista ARIMA-mallia (SARIMA). Tällöin tarvitaan toinen parametrisarja: `P`, `D`, ja `Q` jotka kuvaavat samoja yhteyksiä kuin `p`, `d`, ja `q`, mutta vastaavat mallin kausittaisia osia.
 
-1. Aloita asettamalla haluamasi horisonttiarvo. Kokeillaan 3 tuntia:
+1. Aloita valitsemalla haluamasi ennustehorisontti. Kokeillaan kolmea tuntia:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Seuraa nyt useita vaiheita:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    ARIMA-mallin parametrien parhaiden arvojen valitseminen voi olla haastavaa, sillä se on osittain subjektiivista ja aikaa vievää. Voit harkita `auto_arima()`-funktion käyttöä [`pyramid`-kirjastosta](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    ARIMA-mallin parametrien parhaiden arvojen valitseminen voi olla haastavaa, sillä se on jossain määrin subjektiivista ja aikaa vievää. Voit harkita `auto_arima()` funktion käyttämistä [`pyramid` kirjastosta](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Kokeile nyt joitakin manuaalisia valintoja löytääksesi hyvän mallin.
+1. Kokeile toistaiseksi valita arvoja manuaalisesti hyvän mallin löytämiseksi.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Seuraa nyt useita vaiheita:
     print(results.summary())
     ```
 
-    Tulostetaan tulostaulukko.
+    Tulostaulukko näytetään.
 
-Olet rakentanut ensimmäisen mallisi! Nyt meidän täytyy löytää tapa arvioida sitä.
+Olet rakentanut ensimmäisen mallisi! Nyt meidän on löydettävä tapa arvioida sitä.
 
-### Arvioi mallisi
+### Arvioi malliasi
 
-Mallin arvioimiseksi voit käyttää niin sanottua `walk forward` -validointia. Käytännössä aikasarjamallit koulutetaan uudelleen aina, kun uutta dataa tulee saataville. Tämä mahdollistaa parhaan ennusteen tekemisen jokaisessa ajankohdassa.
+Yllä oleva yhteenveto kuvaa sovitusta opetusdataan. Voit tarkistaa, kuinka hyvin malli ennustaa myöhempiä tunteja, käyttämällä **liukuvaa ennustearviointia**. Alla oleva silmukka sovittaa mallin viimeisimpiin 720 tuntikohtaiseen lukemaan ja ennustaa seuraavat kolme tuntia ennen kuin niiden kuormitustiedot ovat tiedossa.
 
-Aloittaen aikasarjan alusta tällä tekniikalla, kouluta malli harjoitusdatalla. Tee sitten ennuste seuraavasta ajankohdasta. Ennustetta verrataan tunnettuun arvoon. Harjoitusdataa laajennetaan sisältämään tunnettu arvo, ja prosessi toistetaan.
+Lisää kunkin ennusteen jälkeen mukaan vain ensimmäinen uusi havaittu kuormitusarvo ja poista vanhin lukema. Seuraava ennuste alkaa tuntia myöhemmin, ei kolmea tuntia myöhemmin. Näin opetusikkunan koko pysyy samana, vaikka mallin sovittaminen uudelleen kullakin askeleella vie aikaa.
 
-> Huom: Pidä harjoitusdatan ikkuna kiinteänä tehokkaamman koulutuksen vuoksi, jotta joka kerta kun lisäät uuden havainnon harjoitusdataan, poistat havainnon datan alusta.
-
-Tämä prosessi tarjoaa vankemman arvion siitä, miten malli toimii käytännössä. Se kuitenkin lisää laskentakustannuksia, koska niin monta mallia täytyy luoda. Tämä on hyväksyttävää, jos data on pieni tai malli on yksinkertainen, mutta voi olla ongelmallista suuremmassa mittakaavassa.
-
-Walk-forward-validointi on aikasarjamallien arvioinnin kultainen standardi ja suositeltavaa omissa projekteissasi.
-
-1. Luo ensin testidatapiste jokaiselle HORIZON-askeleelle.
+1. Luo ensin testidatapiste kullekin HORIZON-askeleelle.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | kuorma | kuorma+1 | kuorma+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Walk-forward-validointi on aikasarjamallien arvioinnin kultainen standardi ja su
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Data siirtyy horisontaalisesti horisonttipisteensä mukaan.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Tee ennusteita testidatallasi käyttämällä tätä liukuvaa ikkunamenetelmää silmukassa, joka on testidatan pituuden kokoinen:
+1. Tee testidatasta ennusteita silmukassa, joka käyttää liukuvaa ikkunaa ja jonka pituus vastaa testidatan pituutta:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Walk-forward-validointi on aikasarjamallien arvioinnin kultainen standardi ja su
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Voit seurata koulutuksen etenemistä:
+    Voit seurata opettamisen etenemistä:
 
     ```output
     2014-12-30 00:00:00
@@ -296,7 +284,7 @@ Walk-forward-validointi on aikasarjamallien arvioinnin kultainen standardi ja su
     ```
 
     Tuloste
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | aikaleima | h   | ennuste | todellinen   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,19 +292,20 @@ Walk-forward-validointi on aikasarjamallien arvioinnin kultainen standardi ja su
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Tarkastele tuntikohtaisen datan ennustetta verrattuna todelliseen kuormitukseen. Kuinka tarkka tämä on?
+
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
 ### Tarkista mallin tarkkuus
 
-Tarkista mallisi tarkkuus testaamalla sen keskimääräinen absoluuttinen prosenttivirhe (MAPE) kaikissa ennusteissa.
+Tarkista mallisi tarkkuus laskemalla sen keskimääräinen absoluuttinen prosenttivirhe (MAPE) kaikista ennusteista.
+
 > **🧮 Näytä matematiikka**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/fi/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) käytetään ennustetarkkuuden osoittamiseen suhteena, joka määritellään yllä olevan kaavan mukaan. Todellisen ja ennustetun ero jaetaan todellisella.
->
-> "Tämän laskelman absoluuttinen arvo summataan jokaiselle ennustetulle ajankohdalle ja jaetaan sovitettujen pisteiden lukumäärällä n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Ilmaise yhtälö koodissa:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) kuvaa ennusteen tarkkuutta suhteena, joka määritellään yllä olevalla kaavalla. Todellisen arvon<sub>t</sub> ja ennustetun arvon<sub>t</sub> erotus jaetaan todellisella arvolla<sub>t</sub>. ”Tässä laskutoimituksessa itseisarvot lasketaan yhteen jokaiselta ennustetulta ajankohdalta ja jaetaan sovitettujen pisteiden lukumäärällä n.” [Wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Kirjoita yhtälö koodiksi:
 
     ```python
     if(HORIZON > 1):
@@ -330,9 +319,9 @@ Tarkista mallisi tarkkuus testaamalla sen keskimääräinen absoluuttinen prosen
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    Yhden askeleen ennusteen MAPE:  0.5570581332313952 %
+    Yhden askeleen ennusteen MAPE: 0.5570581332313952 %
 
-1. Tulosta moniaskeleen ennusteen MAPE:
+1. Tulosta usean askeleen ennusteen MAPE:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -342,12 +331,12 @@ Tarkista mallisi tarkkuus testaamalla sen keskimääräinen absoluuttinen prosen
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Pieni luku on paras: huomaa, että ennuste, jonka MAPE on 10, poikkeaa 10 %.
+    Pienempi MAPE on parempi. Vertailutasona voit ennustaa kunkin ennusteen kaikille kolmelle tunnille viimeksi havaittua kuormitusarvoa. Vertaa sen virhettä mallin virheeseen samoilla testitunneilla, yksi ennustehorisontti kerrallaan.
 
-1. Mutta kuten aina, tämänkaltaisen tarkkuuden mittaaminen on helpompaa visuaalisesti, joten piirretään se:
+1. Tällaista tarkkuusmittaria on kuitenkin aina helpompi tarkastella visuaalisesti, joten piirretään se:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -358,8 +347,8 @@ Tarkista mallisi tarkkuus testaamalla sen keskimääräinen absoluuttinen prosen
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -372,21 +361,21 @@ Tarkista mallisi tarkkuus testaamalla sen keskimääräinen absoluuttinen prosen
     plt.show()
     ```
 
-    ![aikajaksomalli](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![aikasarjamalli](../../../../translated_images/fi/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Erittäin hieno kuvaaja, joka näyttää mallin hyvällä tarkkuudella. Hyvää työtä!
+Missä ennuste seuraa kuormitusta tarkasti, ja missä se ei osu huippuun?
 
 ---
 
-## 🚀Haaste
+## 🚀 Haaste
 
-Tutki tapoja testata aikajaksomallin tarkkuutta. Tässä oppitunnissa käsitellään MAPE:a, mutta onko olemassa muita menetelmiä, joita voisit käyttää? Tutki niitä ja tee muistiinpanoja. Hyödyllinen dokumentti löytyy [täältä](https://otexts.com/fpp2/accuracy.html).
+Tutustu tapoihin testata aikasarjamallin tarkkuutta. Tässä oppitunnissa käsitellään MAPE-arvoa, mutta voisiko käyttää myös muita menetelmiä? Tutki niitä ja tee niistä muistiinpanoja. Hyödyllinen dokumentti löytyy [täältä](https://otexts.com/fpp2/accuracy.html)
 
-## [Oppitunnin jälkeinen kysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Loppukysely](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Kertaus & Itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tämä oppitunti käsittelee vain aikajaksomallinnuksen perusteita ARIMA:lla. Käytä aikaa syventääksesi tietämystäsi tutkimalla [tätä arkistoa](https://microsoft.github.io/forecasting/) ja sen erilaisia mallityyppejä oppiaksesi muita tapoja rakentaa aikajaksomalleja.
+Tämä oppitunti käsittelee vain aikasarjojen ennustamisen perusteita ARIMA-menetelmällä. Syvennä osaamistasi tutustumalla [tähän repositorioon](https://microsoft.github.io/forecasting/) ja sen erilaisiin mallityyppeihin oppiaksesi muita tapoja rakentaa aikasarjamalleja.
 
 ## Tehtävä
 
@@ -394,5 +383,7 @@ Tämä oppitunti käsittelee vain aikajaksomallinnuksen perusteita ARIMA:lla. K�
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

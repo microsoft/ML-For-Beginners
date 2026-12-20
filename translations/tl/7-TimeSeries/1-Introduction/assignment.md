@@ -1,16 +1,18 @@
-# Mag-visualize ng Iba Pang Time Series
+# I-visualize pa ang ilang time series
 
-## Mga Instruksyon
+## Mga Tagubilin
 
-Nagsimula ka nang matuto tungkol sa Time Series Forecasting sa pamamagitan ng pagtingin sa uri ng datos na nangangailangan ng espesyal na pagmomodelo. Na-visualize mo na ang ilang datos tungkol sa enerhiya. Ngayon, maghanap ng iba pang datos na maaaring makinabang mula sa Time Series Forecasting. Maghanap ng tatlong halimbawa (subukan ang [Kaggle](https://kaggle.com) at [Azure Open Datasets](https://azure.microsoft.com/en-us/services/open-datasets/catalog/?WT.mc_id=academic-77952-leestott)) at gumawa ng notebook upang i-visualize ang mga ito. Ilagay sa notebook ang anumang espesyal na katangian ng mga ito (seasonality, biglaang pagbabago, o iba pang mga trend).
+Nagsimula ka nang matuto tungkol sa pagtataya ng time series sa pamamagitan ng pagtingin sa uri ng datos na nangangailangan ng espesyal na pagmomodelong ito. Nai-visualize mo na ang ilang datos tungkol sa enerhiya. Ngayon, maghanap ng iba pang datos na makikinabang sa pagtataya ng time series. Maghanap ng tatlong halimbawa (subukan ang [Kaggle](https://kaggle.com) at [Azure Open Datasets](https://azure.microsoft.com/en-us/services/open-datasets/catalog/?WT.mc_id=academic-77952-leestott)) at gumawa ng notebook upang mailarawan ang mga ito. Itala ang anumang natatanging katangiang taglay ng mga ito (pana-panahong mga pattern, biglaang pagbabago, o iba pang trend) sa notebook.
 
-## Rubric
+## Pamantayan sa Pagmamarka
 
-| Pamantayan | Natatangi                                              | Katanggap-tanggap                                    | Kailangan ng Pagpapabuti                                                                  |
-| ---------- | ------------------------------------------------------ | --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-|            | Tatlong dataset ang na-plot at naipaliwanag sa notebook | Dalawang dataset ang na-plot at naipaliwanag sa notebook | Kaunti lamang ang na-plot o naipaliwanag sa notebook o hindi sapat ang ipinakitang datos   |
+| Pamantayan | Napakahusay                                              | Sapat                                             | Nangangailangan ng Pagpapahusay                                                                         |
+| -------- | ------------------------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+|          | Tatlong dataset ang ini-plot at ipinapaliwanag sa isang notebook | Dalawang dataset ang ini-plot at ipinapaliwanag sa isang notebook | Iilang dataset lamang ang ini-plot o ipinapaliwanag sa isang notebook, o hindi sapat ang ipinakitang datos |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,62 +1,62 @@
-# Sukurkite regresijos modelį naudodami Scikit-learn: paruoškite ir vizualizuokite duomenis
+# Regresijos modelio kūrimas naudojant Scikit-learn: duomenų paruošimas ir vizualizavimas
 
-![Duomenų vizualizacijos infografika](../../../../translated_images/lt/data-visualization.54e56dded7c1a804.webp)
+![Duomenų vizualizavimo infografika](../../../../translated_images/lt/data-visualization.54e56dded7c1a804.webp)
 
-Infografika parengė [Dasani Madipalli](https://twitter.com/dasani_decoded)
+Infografiką sukūrė [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Priešpaskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Pasiruošimo pamokai testas](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [Šios pamokos versija yra R kalba!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [Ši pamoka pasiekiama naudojant R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Įvadas
 
-Dabar, kai turite įrankius, reikalingus pradėti kurti mašininio mokymosi modelius su Scikit-learn, esate pasirengę pradėti kelti klausimus savo duomenims. Dirbant su duomenimis ir taikant ML sprendimus, labai svarbu suprasti, kaip užduoti tinkamą klausimą, kad tinkamai atskleistumėte savo duomenų rinkinio potencialą.
+Dabar, kai turite visas priemones, kurių reikia norint pradėti kurti mašininio mokymosi modelius naudojant Scikit-learn, galite pradėti kelti klausimus apie savo duomenis. Dirbant su duomenimis ir taikant ML sprendimus labai svarbu suprasti, kaip užduoti tinkamą klausimą, kad galėtumėte tinkamai atskleisti savo duomenų rinkinio galimybes.
 
 Šioje pamokoje sužinosite:
 
-- Kaip paruošti duomenis modeliui kurti.
-- Kaip naudoti Matplotlib duomenų vizualizacijai.
-- Kaip naudoti Seaborn išraiškingesnei duomenų vizualizacijai.
+- Kaip paruošti duomenis modeliams kurti.
+- Kaip naudoti Matplotlib duomenims vizualizuoti.
+- Kaip naudoti Seaborn išraiškingesniam duomenų vizualizavimui.
 
-## Kaip tinkamai užduoti klausimą savo duomenims
+## Tinkamų klausimų apie duomenis uždavimas
 
-Klausimas, į kurį norite gauti atsakymą, nulems, kokias ML algoritmų rūšis naudosite. O atsakymo kokybė labai priklausys nuo jūsų duomenų pobūdžio.
+Atsakymas į jūsų klausimą lems, kokio tipo ML algoritmus taikysite. O atsakymo, kurį gausite, kokybė labai priklausys nuo jūsų duomenų pobūdžio.
 
-Peržiūrėkite [duomenis](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv), pateiktus šiai pamokai. Galite atidaryti šį .csv failą VS Code. Greitas įvertinimas iškart rodo, kad yra tuščių reikšmių ir mišinių tarp tekstinių ir skaitinių duomenų. Taip pat yra keistas stulpelis „Package“, kuriame duomenys yra mišrūs: 'sacks', 'bins' ir kitos reikšmės. Iš tiesų šie duomenys yra šiek tiek chaotiški.
+Peržiūrėkite [duomenis](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) pateiktus šiai pamokai. Šį .csv failą galite atidaryti programoje VS Code. Greitai peržvelgus iškart matyti, kad duomenyse yra tuščių laukų ir įvairių eilučių bei skaitinių duomenų. Taip pat yra keistas stulpelis „Package“, kuriame pateikiamos tokios reikšmės kaip „sacks“, „bins“ ir kitos. Tiesą sakant, duomenys yra šiek tiek netvarkingi.
 
-[![ML pradedantiesiems – kaip analizuoti ir valyti duomenų rinkinį](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML pradedantiesiems – kaip analizuoti ir valyti duomenų rinkinį")
+[![ML pradedantiesiems – kaip analizuoti ir valyti duomenų rinkinį](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte trumpą vaizdo įrašą apie šios pamokos duomenų paruošimą.
+> 🎥 Spustelėkite aukščiau esantį paveikslėlį ir peržiūrėkite trumpą vaizdo įrašą apie šios pamokos duomenų paruošimą.
 
-Iš tiesų, nėra dažna, kad gautumėte duomenų rinkinį, kuris būtų visiškai paruoštas naudojimui ir mašininio mokymosi modeliui sukurti. Šioje pamokoje išmoksite, kaip paruošti žalius duomenis naudojant standartines Python bibliotekas. Taip pat išmoksite įvairias duomenų vizualizavimo technikas.
+Tiesą sakant, retai gaunamas visiškai paruoštas naudoti duomenų rinkinys, kurį galima iškart panaudoti ML modeliui kurti. Šioje pamokoje išmoksite paruošti neapdorotą duomenų rinkinį naudojant standartines Python bibliotekas. Taip pat išmoksite įvairių duomenų vizualizavimo būdų.
 
 ## Atvejo analizė: „moliūgų rinka“
 
-Šiame aplanke rasite .csv failą pagrindiniame `data` aplanke, vadinamą [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv), kuriame yra 1757 duomenų eilutės apie moliūgų rinką, suskirstytos pagal miestus. Tai žali duomenys, išgauti iš [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice), kuriuos platina Jungtinių Valstijų Žemės ūkio departamentas.
+Šiame aplanke šaknyje rasite .csv failą, `data` pavadintą [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) kuriame yra 1757 eilutės duomenų apie moliūgų rinką, suskirstytų pagal miestus. Tai neapdoroti duomenys, gauti iš [Specialty Crops Terminal Markets Standard Reports](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) ataskaitų, kurias skelbia Jungtinių Valstijų Žemės ūkio departamentas.
 
 ### Duomenų paruošimas
 
-Šie duomenys yra viešojo naudojimo. Juos galima atsisiųsti daugybėje atskirų failų, po vieną už miestą, iš USDA svetainės. Kad nesusidarytų per daug atskirų failų, mes sujungėme visų miestų duomenis į vieną lentelę, taigi šiek tiek jau _paruošėme_ duomenis. Dabar pažvelkime į duomenis iš arčiau.
+Šie duomenys yra viešojo naudojimo. Juos galima atsisiųsti iš USDA svetainės daugybe atskirų failų, po vieną kiekvienam miestui. Kad nereikėtų daugybės atskirų failų, visų miestų duomenis sujungėme į vieną skaičiuoklę, taigi jau šiek tiek _paruošėme_ duomenis. Dabar pažvelkime į juos atidžiau.
 
 ### Moliūgų duomenys – pirminės išvados
 
-Ką pastebite apie šiuos duomenis? Jau matėte, kad yra mišinių – tekstų, skaičių, trūkstamų reikšmių ir keistų duomenų, kuriuos reikia suprasti.
+Ką pastebite šiuose duomenyse? Jau matėte, kad juose yra eilučių, skaičių, tuščių laukų ir keistų reikšmių, kurias reikia suprasti.
 
-Kokį klausimą galite užduoti šiems duomenims, naudodami regresijos techniką? Galbūt „Numatykite moliūgo kainą pardavimo mėnesį“. Vėl peržiūrint duomenis, reikia atlikti tam tikrus pakeitimus, kad sukurtumėte tinkamą duomenų struktūrą šiai užduočiai.
-## Pratimai – analizuokite moliūgų duomenis
+Kokį klausimą apie šiuos duomenis galite užduoti taikydami regresijos metodą? Pavyzdžiui: „Numatyti parduodamo moliūgo kainą tam tikrą mėnesį.“ Dar kartą peržiūrėjus duomenis matyti, kad reikia atlikti tam tikrus pakeitimus, kad būtų sukurta užduočiai reikalinga duomenų struktūra.
+## Praktinė užduotis – analizuokite moliūgų duomenis
 
-Naudosime [Pandas](https://pandas.pydata.org/), (pavadinimas reiškia `Python Data Analysis`) – labai naudingą įrankį duomenų formavimui, kad analizuosime ir paruoštume šiuos moliūgų duomenis.
+Naudokime [Pandas](https://pandas.pydata.org/), (šis pavadinimas reiškia `Python Data Analysis`) labai naudingą įrankį duomenims pertvarkyti, analizuoti ir šiems moliūgų duomenims paruošti.
 
-### Pirmiausia – patikrinkite, ar nėra trūkstamų datų
+### Pirmiausia patikrinkite, ar netrūksta datų
 
-Pirma reikės patikrinti, ar nėra trūkstamų datų:
+Pirmiausia reikės atlikti kelis veiksmus ir patikrinti, ar netrūksta datų:
 
-1. Konvertuokite datas į mėnesio formatą (tai yra JAV datos, todėl formatas yra `MM/DD/YYYY`).
+1. Konvertuokite datas į mėnesio formatą (tai JAV datos, todėl jų formatas yra `MM/DD/YYYY`).
 2. Ištraukite mėnesį į naują stulpelį.
 
-Atidarykite _notebook.ipynb_ failą Visual Studio Code ir importuokite lentelę į naują Pandas dataframe objektą.
+Atidarykite _notebook.ipynb_ failą programoje Visual Studio Code ir importuokite skaičiuoklę į naują Pandas duomenų rėmelį.
 
-1. Naudokite funkciją `head()`, kad peržiūrėtumėte pirmas penkias eilutes.
+1. Naudokite `head()` funkciją, kad peržiūrėtumėte pirmąsias penkias eilutes.
 
     ```python
     import pandas as pd
@@ -64,28 +64,28 @@ Atidarykite _notebook.ipynb_ failą Visual Studio Code ir importuokite lentelę 
     pumpkins.head()
     ```
 
-    ✅ Kurią funkciją naudotumėte, norėdami peržiūrėti paskutines penkias eilutes?
+    ✅ Kokią funkciją naudotumėte norėdami peržiūrėti paskutines penkias eilutes?
 
-1. Patikrinkite, ar dabartiniame dataframe nėra trūkstamų duomenų:
+1. Patikrinkite, ar dabartiniame duomenų rėmelyje netrūksta duomenų:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Yra trūkstamų duomenų, bet galbūt tai neturės didelės reikšmės atliekant užduotį.
+    Kai kurių duomenų trūksta, bet galbūt tai neturės įtakos šiai užduočiai.
 
-1. Kad būtų patogiau dirbti su dataframe, pasirinkite tik reikalingus stulpelius naudodami `loc` funkciją, kuri iš originalaus dataframe išrenka grupę eilučių (pirmasis parametras) ir stulpelių (antrasis parametras). Žymėjimas `:` žemiau reiškia „visas eilutes“.
+1. Kad su duomenų rėmeliu būtų lengviau dirbti, pasirinkite tik jums reikalingus stulpelius, naudodami `loc` funkciją, kuri iš pradinio duomenų rėmelio atrenka eilučių grupę, (perduodamą kaip pirmąjį parametrą,) ir stulpelius, (perduodamus kaip antrąjį parametrą). Toliau pateiktame pavyzdyje išraiška `:` reiškia „visos eilutės“.
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### Antra – nustatykite vidutinę moliūgo kainą
+### Antra, nustatykite vidutinę moliūgų kainą
 
-Pagalvokite, kaip nustatyti vidutinę moliūgo kainą tam tikram mėnesiui. Kokius stulpelius pasirinktumėte šiai užduočiai? Patarimas: reikės 3 stulpelių.
+Pagalvokite, kaip nustatyti vidutinę moliūgo kainą tam tikrą mėnesį. Kuriuos stulpelius pasirinktumėte šiai užduočiai? Užuomina: reikės 3 stulpelių.
 
-Sprendimas: imkite vidurkį iš `Low Price` ir `High Price` stulpelių, kad užpildytumėte naują stulpelį Price, o Date stulpelį konvertuokite taip, kad jis rodytų tik mėnesį. Laimei, pagal aukščiau atliktą patikrą, trūkstamų duomenų apie datas ir kainas nėra.
+Sprendimas: apskaičiuokite stulpelių `Low Price` ir `High Price` vidurkį, kad užpildytumėte naują stulpelį Price, o stulpelį Date konvertuokite taip, kad jame būtų rodomas tik mėnuo. Laimei, kaip parodė anksčiau atlikta patikra, datų ir kainų duomenų netrūksta.
 
 1. Norėdami apskaičiuoti vidurkį, pridėkite šį kodą:
 
@@ -96,37 +96,37 @@ Sprendimas: imkite vidurkį iš `Low Price` ir `High Price` stulpelių, kad užp
 
     ```
 
-   ✅ Drąsiai spausdinkite bet kokius duomenis su `print(month)`, jei norite patikrinti.
+   ✅ Jei norite, naudodami `print(month)`.
 
-2. Dabar nukopijuokite konvertuotus duomenis į naują Pandas dataframe:
+2. nukopijuokite konvertuotus duomenis į naują Pandas duomenų rėmelį:
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Spausdinant dataframe pamatysite švarų, tvarkingą duomenų rinkinį, ant kurio galėsite kurti naują regresijos modelį.
+    Išvedę duomenų rėmelį pamatysite švarų ir tvarkingą duomenų rinkinį, kuriuo galėsite remtis kurdami naują regresijos modelį.
 
-### Bet palaukite! Čia yra keletas keistenybių
+### Bet palaukite! Čia kažkas ne taip
 
-Pažvelgus į `Package` stulpelį matyti, kad moliūgai parduodami įvairiomis formomis. Kai kurie parduodami '1 1/9 bushel' matmenimis, kai kurie – '1/2 bushel', kai kurie – už vienetą, kai kurie – už svarą, o kai kurie – didelėse dėžėse, kurių plotis skirtingas.
+Jei pažvelgsite į `Package` stulpelį, moliūgai parduodami įvairiais pavidalais. Kai kurie parduodami po „1 1/9 bušelio“ matą, kiti – po „1/2 bušelio“ matą, kai kurie – vienetais, kai kurie – svarais, o kai kurie – didelėse, įvairaus pločio dėžėse.
 
-> Moliūgų svoris atrodo sunkiai nuosekliai matuojamas
+> Atrodo, kad moliūgus labai sunku nuosekliai pasverti
 
-Iš pradinių duomenų matyti, kad viskas, kur `Unit of Sale` lygu 'EACH' arba 'PER BIN', taip pat turi `Package` tipą per colį, per dėžę arba „kiekvieną“. Moliūgus sunku nuosekliai pasverti, tad filtruokime juos pasirinkdami tik tuos moliūgus, kurių `Package` stulpelyje yra žodis 'bushel'.
+Peržiūrėjus pradinius duomenis įdomu pastebėti, kad visų įrašų, kurių `Unit of Sale` reikšmė yra „EACH“ arba „PER BIN“, tipas taip pat nurodytas kaip colis, dėžė arba „each“. Moliūgus, regis, labai sunku nuosekliai pasverti, todėl atrinkime juos palikdami tik tuos, kurių `Package` stulpelyje yra eilutė „bushel“. `Package` stulpelyje.
 
-1. Pridėkite filtrą failo viršuje, po pradiniu .csv importu:
+1. Pridėkite filtrą failo pradžioje, po pradinio .csv importavimo:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Jei dabar spausdinsite duomenis, matysite, kad gaunate tik apie 415 eilučių, kurių duomenys apie moliūgus pagal bushelį.
+    Jei dabar išvesite duomenis, pamatysite, kad liko tik maždaug 415 eilučių, kuriose moliūgų kiekis nurodytas bušeliais.
 
-### Bet palaukite! Dar reikia vieno žingsnio
+### Bet palaukite! Liko dar vienas dalykas
 
-Pastebėjote, kad kiekvienos eilutės bushelio kiekis skiriasi? Reikia normalizuoti kainas, kad jos būtų nurodytos už vieną bushelį, tad atlikite matematinius veiksmus, kad standartizuotumėte kainas.
+Ar pastebėjote, kad bušelio kiekis skirtingose eilutėse skiriasi? Reikia normalizuoti kainas ir pateikti kainą už bušelį, todėl atlikite skaičiavimus, kad jas suvienodintumėte.
 
-1. Pridėkite šias eilutes po bloko, kuris kuria new_pumpkins dataframe:
+1. Pridėkite šias eilutes po bloko, kuriame sukuriamas new_pumpkins duomenų rėmelis:
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ Pastebėjote, kad kiekvienos eilutės bushelio kiekis skiriasi? Reikia normalizu
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ Pasak [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), bushelio svoris priklauso nuo produkto tipo, nes tai tūrio matas. „Pavyzdžiui, vienas bushelis pomidorų turėtų sverti 56 svarus... Lapai ir žalumynai užima daugiau vietos, bet sveria mažiau, todėl vienas špinatų bushelis sveria tik 20 svarų.“ Viskas gana sudėtinga! Neskaičiuokime konversijos iš bushelio į svarą, o vertinkime kainas pagal bushelį. Visa ši moliūgų bushelių analizė parodo, kaip svarbu suprasti savo duomenų prigimtį!
+✅ Pasak [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), bušelio svoris priklauso nuo produkcijos rūšies, nes tai yra tūrio matavimo vienetas. „Pavyzdžiui, bušelis pomidorų turėtų sverti 56 svarus... Lapai ir žalumynai užima daugiau vietos ir sveria mažiau, todėl bušelis špinatų sveria tik 20 svarų.“ Viskas gana sudėtinga! Nesivarginkime konvertuoti bušelių į svarus, o kainą skaičiuokime už bušelį. Tačiau visas šis moliūgų bušelių nagrinėjimas parodo, kaip svarbu suprasti savo duomenų pobūdį!
 
-Dabar galite analizuoti vieneto kainą pagal jų bushelio matavimą. Jei dar kartą atspausdinsite duomenis, matysite, kaip jie yra standartizuoti.
+Dabar galite analizuoti vieneto kainas pagal bušelio matą. Dar kartą išvedę duomenis pamatysite, kaip jie suvienodinti.
 
-✅ Ar pastebėjote, kad moliūgai, parduodami per pusę bushelio, yra labai brangūs? Ar galite suprasti, kodėl? Patarimas: mažieji moliūgai kainuoja gerokai daugiau nei didieji, tikriausiai todėl, kad jų bushelyje yra daug daugiau, atsižvelgiant į neišnaudotą vietą, kurią užima didelis didelis moliūgas.
+✅ Ar pastebėjote, kad pusė bušelio moliūgų parduodama labai brangiai? Ar galite suprasti kodėl? Užuomina: maži moliūgai tikriausiai kainuoja gerokai daugiau nei dideli, nes viename bušelyje jų telpa daug daugiau, atsižvelgiant į didelio, tuščiavidurio pyragui skirto moliūgo užimamą tuščią erdvę.
 
 ## Vizualizavimo strategijos
 
-Duomenų mokslininko vaidmuo yra parodyti, kokie duomenys yra ir kokios jų savybės. Tam dažnai kuriami įdomūs vaizdai, diagramos ir grafikai, kurie atskleidžia santykius ir spragas, kurias kitaip sunku pastebėti.
+Viena iš duomenų mokslininko užduočių – parodyti dirbamų duomenų kokybę ir pobūdį. Tam dažnai kuriamos įdomios vizualizacijos: diagramos, grafikai ir lentelės, parodančios įvairius duomenų aspektus. Taip vizualiai galima atskleisti sąryšius ir spragas, kurias kitaip būtų sunku pastebėti.
 
-[![ML pradedantiesiems – kaip vizualizuoti duomenis su Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML pradedantiesiems – kaip vizualizuoti duomenis su Matplotlib")
+[![ML pradedantiesiems – kaip vizualizuoti duomenis naudojant Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Spustelėkite paveikslėlį aukščiau, norėdami peržiūrėti trumpą vaizdo įrašą apie šios pamokos duomenų vizualizaciją.
+> 🎥 Spustelėkite aukščiau esantį paveikslėlį ir peržiūrėkite trumpą vaizdo įrašą apie šios pamokos duomenų vizualizavimą.
 
-Vizualizacijos taip pat padeda nustatyti, kokia mašininio mokymosi technika yra tinkamiausia duomenims. Pavyzdžiui, taškinė diagrama, kuri atrodo kaip sekanti liniją, rodo, kad duomenys gali būti tinkami linijinei regresijai.
+Vizualizacijos taip pat gali padėti nustatyti, kuri mašininio mokymosi technika tinkamiausia duomenims. Pavyzdžiui, jei taškinė diagrama atrodo panaši į tiesę, tai rodo, kad duomenys tinka tiesinės regresijos užduočiai.
 
-Viena iš bibliotekų duomenų vizualizacijai, kuri gerai veikia Jupyter užrašų knygelėse, yra [Matplotlib](https://matplotlib.org/) (kurią jau matėte ankstesnėje pamokoje).
+Viena iš duomenų vizualizavimo bibliotekų, puikiai veikiančių Jupyter bloknotuose, yra [Matplotlib](https://matplotlib.org/) (kurią taip pat matėte ankstesnėje pamokoje).
 
-> Gaukite daugiau patirties su duomenų vizualizacija šiuose [mokymuose](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
+> Daugiau apie duomenų vizualizavimą sužinosite [šiose pamokose](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Pratimai – eksperimentuokite su Matplotlib
+## Praktinė užduotis – išbandykite Matplotlib
 
-Pabandykite sukurti pagrindines diagramas, kad parodytumėte ką tik sukurtą dataframe. Ką rodo paprasta linijinė diagrama?
+Pabandykite sukurti keletą paprastų grafikų ką tik sukurtam duomenų rėmeliui atvaizduoti. Ką parodytų paprastas linijinis grafikas?
 
-1. Importuokite Matplotlib failo viršuje, po Pandas importo:
+1. Importuokite Matplotlib failo pradžioje, po Pandas importavimo:
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. Perpaleiskite visą užrašų knygelę.
-1. Apačioje pridėkite langelį, kad nupieštumėte duomenis kaip dėžutės diagramą:
+1. Paleiskite visą bloknotą iš naujo, kad duomenys būtų atnaujinti.
+1. Bloknoto apačioje pridėkite langelį, kuriame duomenys būtų pavaizduoti dėžutės diagrama:
 
     ```python
     price = new_pumpkins.Price
@@ -174,117 +174,116 @@ Pabandykite sukurti pagrindines diagramas, kad parodytumėte ką tik sukurtą da
     plt.show()
     ```
 
-    ![Taškinė diagrama, rodanti kainos ir mėnesio ryšį](../../../../translated_images/lt/scatterplot.b6868f44cbd2051c.webp)
+    ![Taškinė diagrama, rodanti kainos ir mėnesio sąryšį](../../../../translated_images/lt/scatterplot.b6868f44cbd2051c.webp)
 
-    Ar ši diagrama naudinga? Ar kažkas jus nustebino?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Ji nėra ypač naudinga, nes tik rodo jūsų duomenis kaip pasklidusius taškus tam tikrame mėnesyje.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
-### Padarykite ją naudingą
+### Padarykite jį naudingą
 
-Kad diagramos rodytų naudingus duomenis, dažnai reikia duomenis kažkaip sugrupuoti. Pabandykime sukurti diagramą, kur y ašis rodo mėnesius, o duomenys rodo jų pasiskirstymą.
+Kad diagramose būtų pateikiami naudingi duomenys, paprastai reikia juos kaip nors sugrupuoti. Pabandykime sukurti grafiką, kurio y ašyje būtų rodomi mėnesiai, o duomenys atspindėtų duomenų pasiskirstymą.
 
-1. Pridėkite langelį, kuris sukurs grupinę stulpelinę diagramą:
+1. Pridėkite langelį sugrupuotai stulpelinei diagramai sukurti:
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Stulpelinė diagrama, rodanti kainos ir mėnesio ryšį](../../../../translated_images/lt/barchart.a833ea9194346d76.webp)
+    ![Stulpelinė diagrama, rodanti kainos ir mėnesio sąryšį](../../../../translated_images/lt/barchart.a833ea9194346d76.webp)
 
-    Tai naudingesnė duomenų vizualizacija! Ji rodo, kad aukščiausia moliūgų kaina yra rugsėjį ir spalį. Ar tai atitinka jūsų lūkesčius? Kodėl ar kodėl ne?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Pratimai – eksperimentuokite su Seaborn
+## Praktinė užduotis – išbandykite Seaborn
 
-Matplotlib yra galinga, bet sukurti paruoštą diagramą gali prireikti daug kodo. [Seaborn](https://seaborn.pydata.org/) yra biblioteka, sukurta _virš_ Matplotlib, skirta statistinei duomenų vizualizacijai. Ji tiesiogiai dirba su Pandas dataframe objektais, taiko patrauklius numatytuosius stilius ir leidžia kurti informatyvias diagramas su daug mažiau kodo. Kadangi Seaborn grąžina Matplotlib objektus, vis dar galite naudoti viską, ką jau žinote apie Matplotlib, rezultatui tikslinti.
+Matplotlib yra galinga biblioteka, tačiau norint sukurti išbaigtą diagramą gali prireikti daug kodo. [Seaborn](https://seaborn.pydata.org/) yra biblioteka, sukurta _ant_ Matplotlib pagrindo ir skirta statistiniams duomenims vizualizuoti. Ji veikia tiesiogiai su Pandas duomenų rėmeliais, taiko patrauklius numatytuosius stilius ir leidžia kurti informatyvias diagramas naudojant gerokai mažiau kodo. Kadangi Seaborn grąžina Matplotlib objektus, galite ir toliau naudoti viską, ką jau žinote apie Matplotlib, kad patikslintumėte rezultatą.
 
-> Jei dar neturite įdiegę Seaborn, įdiekite jį su `pip install seaborn`.
+> Jei dar nesate įdiegę Seaborn, įdiekite ją naudodami `pip install seaborn`.
 
-1. Importuokite Seaborn užrašų knygelės viršuje, po kitų importų. Paprastai jis importuojamas kaip `sns`:
+1. Importuokite Seaborn bloknoto pradžioje, po kitų importavimo komandų. Įprasta ją importuoti kaip `sns`:
 
     ```python
     import seaborn as sns
     ```
 
-### Taškinės diagramos santykiams atskleisti
+### Taškinės diagramos sąryšiams parodyti
 
-Svarbi duomenų tyrimo dalis prieš kuriant modelį – ieškoti _santykių_ tarp kintamųjų. [Taškinė diagrama](https://en.wikipedia.org/wiki/Scatter_plot) yra vienas geriausių įrankių tokiam tikslui: jei taškai atrodo kertantys liniją, gali būti, kad du kintamieji yra susiję, o tai rodo, kad linijinės regresijos modelis gali veikti.
+Didelė duomenų tyrinėjimo prieš kuriant modelį dalis – ieškoti _sąryšių_ tarp kintamųjų. Viena iš [taškinė diagrama](https://en.wikipedia.org/wiki/Scatter_plot) yra vienas geriausių įrankių šiam tikslui: jei taškai atrodo išsidėstę tiesės forma, šie du kintamieji gali būti susiję, o tai geras ženklas, kad galėtų tikti tiesinės regresijos modelis.
 
-1. Atkurkite ankstesnę kainos ir mėnesio taškinę diagramą, šį kartą naudodami Seaborn funkciją [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (santykinė diagrama), kuri tiesiogiai dirba su jūsų dataframe stulpeliais:
+1. Atkurkite ankstesnę kainos ir mėnesio taškinę diagramą, šįkart naudodami Seaborn [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (sąryšių diagramą), kuri tiesiogiai veikia su jūsų duomenų rėmelio stulpeliais:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Seaborn taškinė diagrama, rodanti kainos ir mėnesio ryšį](../../../../translated_images/lt/relplot.a03837d8f0329cec.webp)
+    ![Seaborn taškinė diagrama, rodanti kainos ir mėnesio sąryšį](../../../../translated_images/lt/relplot.a03837d8f0329cec.webp)
 
-    Atkreipkite dėmesį, kaip jūs perduodate _stulpelių pavadinimus_ ir dataframe, o Seaborn pats sukuria ašių etiketes.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. Galite pakeisti į linijinę diagramą, perduodami `kind="line"`. Seaborn net piešia šešėlinę juostą, rodančią pasitikėjimo intervalą aplink liniją:
+2. Linijinę diagramą galite pasirinkti perduodami `kind="line"`. Seaborn netgi nubraižo šešėliuotą juostą, rodančią linijos pasikliautinąjį intervalą:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Seaborn linijinė diagrama, rodanti kainos ir mėnesio ryšį](../../../../translated_images/lt/lineplot.f9034ba47b1e30ee.webp)
+    ![Seaborn linijinė diagrama, rodanti kainos ir mėnesio sąryšį](../../../../translated_images/lt/lineplot.f9034ba47b1e30ee.webp)
 
-    Šie duomenys yra gana triukšmingi, todėl linijinė diagrama nėra aiškiausias pasirinkimas čia – bet tai rodo, kaip lengvai galite keisti diagramų tipus Seaborn.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
-### Stulpelinės diagramos rodant pasiskirstymus
+### Stulpelinės diagramos pasiskirstymams parodyti
 
+Anksčiau duomenis grupavote rankiniu būdu, kad sukurtumėte stulpelinę diagramą naudodami Matplotlib. Seaborn [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorijų diagrama) gali grupuoti ir agreguoti duomenis už jus. Pagal numatytuosius nustatymus `kind="bar"` rodomas kiekvienos kategorijos vidurkis ir juoda linija, žyminti pasikliautinąjį intervalą.
 
-Anksčiau jūs rankiniu būdu grupavote duomenis, kad sukurtumėte juostinę diagramą su Matplotlib. Seaborn funkcija [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorinė diagrama) gali atlikti grupavimą ir agregavimą už jus. Pagal numatytuosius nustatymus `kind="bar"` rodo kiekvienos kategorijos vidurkį su juoda linija, nurodančia pasitikėjimo intervalą.
-
-1. Sukurkite juostinę diagramą, rodančią vidutinę kainą per mėnesį:
+1. Sukurkite vidutinės mėnesio kainos stulpelinę diagramą:
 
     ```python
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Seaborn juostinė diagrama, rodanti kainų pasiskirstymą pagal mėnesius](../../../../translated_images/lt/catplot.e73fc35fdf96242b.webp)
+    ![Seaborn stulpelinė diagrama, rodanti kainų pasiskirstymą pagal mėnesį](../../../../translated_images/lt/catplot.e73fc35fdf96242b.webp)
 
-    Tai patvirtina, ką matėte su Matplotlib – kainos pasiekia piką apie rugsėjį ir spalių – tačiau Seaborn taip pat vizualizuoja, kiek kaina _svyruoja_ kiekvieno mėnesio viduje.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### Karštųjų taškų žemėlapiai rodantys koreliacijas
+### Šilumos žemėlapiai koreliacijoms parodyti
 
-Sklaidos diagramos lygina po du kintamuosius. Turint kelias skaitines stulpelius, [karštųjų taškų žemėlapis](https://en.wikipedia.org/wiki/Heat_map) leidžia iš karto matyti ryšio stiprumą tarp _kiekvienos_ poros stulpelių. Tai įprastas būdas pastebėti, kurie bruožai yra labiausiai koreliuoti prieš pasirenkant, ką naudoti modeliui (ir vėliau tokio tipo diagrama naudojama rodyti painiavos matricas klasifikacijoje).
+Sklaidos diagramos palygina du kintamuosius vienu metu. Kai turite kelis skaitinius stulpelius, [šilumos žemėlapis](https://en.wikipedia.org/wiki/Heat_map) leidžia peržiūrėti ryšio stiprumą tarp _kiekvienos_ stulpelių poros vienu metu. Tai įprastas būdas nustatyti, kurios charakteristikos yra labiausiai koreliuojančios, prieš pasirenkant, ką pateikti modeliui (; tokio paties tipo diagrama vėliau naudojama klasifikavimo painiavos matricoms atvaizduoti).
 
-1. Sukurkite koreliacijos matricą su Pandas, tada nupieškite ją naudodami Seaborn funkciją [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Parinktis `annot=True` išspausdina koreliacijos reikšmes kiekviename langelyje:
+1. Sukurkite koreliacijų matricą naudodami Pandas, o tada nubraižykite ją su Seaborn [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Parinktis `annot=True` kiekviename langelyje pateikia koreliacijos reikšmes:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
     sns.heatmap(correlations, annot=True, cmap="coolwarm")
     ```
 
-    ![Seaborn karštųjų taškų žemėlapis, rodantis koreliacijas tarp skaitinių stulpelių](../../../../translated_images/lt/heatmap.bd98dce43b404c57.webp)
+    ![Seaborn šilumos žemėlapis, rodantis skaitinių stulpelių koreliacijas](../../../../translated_images/lt/heatmap.bd98dce43b404c57.webp)
 
-    Reikšmės, artimos `1` (arba `-1`), reiškia, kad stulpeliai yra stipriai _linijiškai_ koreliuoti. Pastebėkite, kaip `Low Price` ir `High Price` beveik idealiai koreliuojasi. O štai `Month` rodo tik silpną tiesinę koreliaciją su kaina – nors juostinė diagrama aukščiau atskleidė aiškų sezonišką piko laikotarpį rugsėjį ir spaly. Tai svarbi pamoka: koreliacijos koeficientas matuoja tik _tiesines_ priklausomybes, todėl gali nepastebėti sezoninių ar kitaip nelinijinių modelių. ✅ Kodėl naudinga pažvelgti tiek į karštųjų taškų žemėlapį, tiek į diagramas, kaip juostinė diagrama, prieš nusprendžiant, kuriuos stulpelius naudoti?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
 ### Matplotlib ar Seaborn?
 
-Abu bibliotekos verta žinoti:
+Verta išmanyti abi bibliotekas:
 
-- **Matplotlib** suteikia smulkią kontrolę kiekvienam diagramos elementui ir yra pagrindas, ant kurio statomos beveik visos kitos Python braižymo bibliotekos.
-- **Seaborn** siūlo aukštesnio lygio funkcijas ir patrauklius numatytus nustatymus statistinėms diagramoms, tiesiogiai dirba su duomenų rėmeliais ir dažnai yra greitesnis atliekant tyrinėjamuosius duomenų analizės darbus.
+- **Matplotlib** suteikia galimybę tiksliai valdyti kiekvieną diagramos elementą ir yra pagrindas, kuriuo remiasi beveik visos kitos Python braižymo bibliotekos.
+- **Seaborn** siūlo aukštesnio lygio funkcijas ir patrauklius statistinių diagramų numatytuosius nustatymus, veikia tiesiogiai su duomenų rėmeliais ir dažnai leidžia greičiau atlikti tiriamąją duomenų analizę.
 
-Dažniausias darbo eiga – naudoti Seaborn greitam duomenų tyrinėjimui, o tada pereiti prie Matplotlib, kai reikia pritaikyti detales.
+Įprasta darbo eiga – greitai išnagrinėti duomenis naudojant Seaborn, o kai reikia pritaikyti detales, pereiti prie Matplotlib.
 
 ---
 
 ## 🚀Iššūkis
 
-Tyrinėkite skirtingus Matplotlib ir Seaborn siūlomus vizualizacijos tipus. Kokie tipai labiausiai tinka regresijos uždaviniams?
+Išnagrinėkite įvairius Matplotlib ir Seaborn siūlomus vizualizavimo būdus. Kurie iš jų tinkamiausi regresijos uždaviniams?
 
-## [Paskaitos pabaigos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Paskaitos testas](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Pažiūrėkite į daugybę būdų vizualizuoti duomenis. Sudarykite įvairių turimų bibliotekų sąrašą ir pažymėkite, kurios geriausiai tinka tam tikroms užduotims, pavyzdžiui, 2D vizualizacijoms prieš 3D vizualizacijas. Ką atrandate?
+Peržvelkite daugybę duomenų vizualizavimo būdų. Sudarykite įvairių prieinamų bibliotekų sąrašą ir pasižymėkite, kurios geriausiai tinka konkrečioms užduotims, pavyzdžiui, 2D ar 3D vizualizacijoms. Ką pastebite?
 
-## Namų darbai
+## Užduotis
 
-[Vizualizacijos tyrinėjimas](assignment.md)
+[Vizualizavimo tyrinėjimas](assignment.md)
 
 ---
 

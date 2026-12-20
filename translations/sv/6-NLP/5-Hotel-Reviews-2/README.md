@@ -1,24 +1,24 @@
-# Sentimentanalys med hotellrecensioner
+# Sentimentanalys av hotellrecensioner
 
-Nu när du har utforskat datasetet i detalj är det dags att filtrera kolumnerna och använda NLP-tekniker på datasetet för att få nya insikter om hotellen.
+Nu när du har utforskat datasetet i detalj är det dags att filtrera kolumnerna och sedan använda NLP-tekniker på datasetet för att få nya insikter om hotellen.
 
-## [Quiz före föreläsning](https://ff-quizzes.netlify.app/en/ml/)
+## [Förberedande quiz](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Filtrering och sentimentanalysoperationer
+### Filtrering och sentimentanalys
 
-Som du förmodligen har märkt har datasetet några problem. Vissa kolumner är fyllda med värdelös information, andra verkar felaktiga. Om de är korrekta är det oklart hur de beräknades, och svaren kan inte verifieras självständigt med dina egna beräkningar.
+Som du säkert har märkt har datasetet några problem. Vissa kolumner är fyllda med oanvändbar information, medan andra verkar felaktiga. Om de stämmer är det oklart hur de har beräknats, och svaren kan inte verifieras oberoende genom egna beräkningar.
 
-## Övning: lite mer databehandling
+## Övning: lite mer databearbetning
 
-Rensa data lite mer. Lägg till kolumner som kommer att vara användbara senare, ändra värden i andra kolumner och ta bort vissa kolumner helt.
+Rensa data lite till. Lägg till kolumner som kommer att vara användbara senare, ändra värdena i andra kolumner och ta bort vissa kolumner helt.
 
 1. Inledande kolumnbearbetning
 
    1. Ta bort `lat` och `lng`
 
-   2. Ersätt värdena i `Hotel_Address` med följande värden (om adressen innehåller stadens och landets namn, ändra det till endast stad och land).
+   2. Ersätt `Hotel_Address` värdena med följande värden (om adressen innehåller både stadens namn och landets namn ändrar du den till endast staden och landet).
 
-      Dessa är de enda städerna och länderna i datasetet:
+      Det här är de enda städerna och länderna i datasetet:
 
       Amsterdam, Nederländerna
 
@@ -53,7 +53,7 @@ Rensa data lite mer. Lägg till kolumner som kommer att vara användbara senare,
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Nu kan du göra förfrågningar på landsnivå:
+      Nu kan du söka efter data på landsnivå:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -63,22 +63,22 @@ Rensa data lite mer. Lägg till kolumner som kommer att vara användbara senare,
       | :--------------------- | :--------: |
       | Amsterdam, Nederländerna |    105     |
       | Barcelona, Spanien       |    211     |
-      | London, Storbritannien   |    400     |
-      | Milano, Italien          |    162     |
-      | Paris, Frankrike         |    458     |
-      | Wien, Österrike          |    158     |
+      | London, Storbritannien |    400     |
+      | Milano, Italien           |    162     |
+      | Paris, Frankrike          |    458     |
+      | Wien, Österrike        |    158     |
 
-2. Bearbeta kolumner för hotellens metarecensioner
+2. Bearbeta kolumner med hotellets metarecensioner
 
-   1. Ta bort `Additional_Number_of_Scoring`
+  1. Ta bort `Additional_Number_of_Scoring`
 
-   2. Ersätt `Total_Number_of_Reviews` med det totala antalet recensioner för det hotellet som faktiskt finns i datasetet 
+  1. Ersätt `Total_Number_of_Reviews` med det totala antalet recensioner för hotellet som faktiskt finns i datasetet 
 
-   3. Ersätt `Average_Score` med vår egen beräknade poäng
+  1. Ersätt `Average_Score` med vårt eget beräknade betyg
 
-   ```python
+  ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
@@ -88,37 +88,37 @@ Rensa data lite mer. Lägg till kolumner som kommer att vara användbara senare,
 
    1. Ta bort `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` och `days_since_review`
 
-   2. Behåll `Reviewer_Score`, `Negative_Review` och `Positive_Review` som de är
+   2. Behåll `Reviewer_Score`, `Negative_Review`, och `Positive_Review` som de är,
      
-   3. Behåll `Tags` för tillfället
+   3. Behåll `Tags` tills vidare
 
-     - Vi kommer att göra ytterligare filtreringsoperationer på taggarna i nästa avsnitt och sedan kommer taggarna att tas bort
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Bearbeta recensionsskrivarkolumner
+4. Bearbeta recensentkolumner
 
-   1. Ta bort `Total_Number_of_Reviews_Reviewer_Has_Given`
+  1. Ta bort `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-   2. Behåll `Reviewer_Nationality`
+  2. Behåll `Reviewer_Nationality`
 
 ### Taggkolumner
 
-Kolumnen `Tag` är problematisk eftersom den är en lista (i textform) som lagras i kolumnen. Tyvärr är ordningen och antalet underavsnitt i denna kolumn inte alltid densamma. Det är svårt för en människa att identifiera de korrekta fraserna att fokusera på, eftersom det finns 515 000 rader och 1427 hotell, och varje hotell har något olika alternativ som en recensent kan välja. Här är där NLP är användbart. Du kan skanna texten och hitta de vanligaste fraserna och räkna dem.
+Kolumnen `Tag` är problematisk eftersom den är en lista (i textform) som lagras i kolumnen. Tyvärr är ordningen och antalet underavsnitt i den här kolumnen inte alltid desamma. Det är svårt för en människa att identifiera vilka fraser som är intressanta, eftersom det finns 515 000 rader och 1 427 hotell, och varje hotell har lite olika alternativ som recensenten kan välja. Det är här NLP kommer till sin rätt. Du kan genomsöka texten, hitta de vanligaste fraserna och räkna dem.
 
-Tyvärr är vi inte intresserade av enskilda ord, utan flerordsfraser (t.ex. *Affärsresa*). Att köra en algoritm för flerordsfrekvensfördelning på så mycket data (6 762 646 ord) kan ta extremt lång tid, men utan att titta på data verkar det vara en nödvändig kostnad. Här är där utforskande dataanalys är användbart, eftersom du har sett ett urval av taggar som `[' Affärsresa  ', ' Ensamresenär ', ' Enkelrum ', ' Stannade 5 nätter ', ' Skickad från en mobil enhet ']`, kan du börja fråga dig om det är möjligt att kraftigt minska den bearbetning du måste göra. Lyckligtvis är det möjligt - men först måste du följa några steg för att fastställa vilka taggar som är av intresse.
+Tyvärr är vi inte intresserade av enstaka ord, utan av fraser med flera ord (t.ex. *Business trip*). Att köra en algoritm för frekvensfördelning av fraser med flera ord på så mycket data (6 762 646 ord) skulle kunna ta oerhört lång tid, men utan att titta på data verkar det vara en nödvändig kostnad. Det är här explorativ dataanalys kommer till nytta, eftersom du har sett ett urval av taggar, till exempel `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , kan du börja fundera på om det går att minska mängden bearbetning avsevärt. Lyckligtvis går det – men först behöver du följa några steg för att fastställa vilka taggar som är intressanta.
 
-### Filtrering av taggar
+### Filtrera taggar
 
-Kom ihåg att målet med datasetet är att lägga till sentiment och kolumner som hjälper dig att välja det bästa hotellet (för dig själv eller kanske en klient som ber dig skapa en hotellrekommendationsbot). Du måste fråga dig själv om taggarna är användbara eller inte i det slutliga datasetet. Här är en tolkning (om du behövde datasetet för andra ändamål kan olika taggar inkluderas/uteslutas):
+Kom ihåg att målet med datasetet är att lägga till sentiment och kolumner som hjälper dig att välja det bästa hotellet (för dig själv eller kanske för en kund som har bett dig ta fram en hotellrekommendationsbot). Du behöver fråga dig själv om taggarna är användbara i det slutliga datasetet. Här är en tolkning (om du behövde datasetet av andra skäl skulle andra taggar kanske kunna ingå i/urvalet):
 
-1. Typen av resa är relevant och bör behållas
-2. Typen av gästgrupp är viktig och bör behållas
+1. Resans typ är relevant och bör behållas
+2. Typen av resesällskap är viktig och bör behållas
 3. Typen av rum, svit eller studio som gästen bodde i är irrelevant (alla hotell har i princip samma rum)
 4. Enheten som recensionen skickades från är irrelevant
-5. Antalet nätter som recensenten stannade *kan* vara relevant om du kopplar längre vistelser till att de gillade hotellet mer, men det är tveksamt och förmodligen irrelevant
+5. Antalet nätter som recensenten bodde på hotellet *kan* vara relevant om du antar att gäster som stannar längre tycker bättre om hotellet, men det är långsökt och förmodligen irrelevant
 
-Sammanfattningsvis, **behåll 2 typer av taggar och ta bort de andra**.
+Sammanfattningsvis **behåll två typer av taggar och ta bort de övriga**.
 
-Först vill du inte räkna taggarna förrän de är i ett bättre format, vilket innebär att ta bort hakparenteser och citattecken. Du kan göra detta på flera sätt, men du vill ha det snabbaste eftersom det kan ta lång tid att bearbeta mycket data. Lyckligtvis har pandas ett enkelt sätt att utföra varje steg.
+Först vill du inte räkna taggarna förrän de har ett bättre format, vilket innebär att hakparenteser och citattecken måste tas bort. Det finns flera sätt att göra detta på, men du vill använda det snabbaste eftersom det kan ta lång tid att bearbeta mycket data. Lyckligtvis har pandas ett enkelt sätt att utföra vart och ett av de här stegen.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Varje tagg blir något som: `Affärsresa, Ensamresenär, Enkelrum, Stannade 5 nätter, Skickad från en mobil enhet`. 
+Varje tagg blir något i stil med: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Nästa problem är att vissa recensioner, eller rader, har 5 kolumner, vissa 3, vissa 6. Detta är ett resultat av hur datasetet skapades och svårt att åtgärda. Du vill få en frekvensräkning av varje fras, men de är i olika ordning i varje recension, så räkningen kan bli felaktig och ett hotell kanske inte får en tagg tilldelad som det förtjänade.
+Sedan upptäcker vi ett problem. Vissa recensioner, eller rader, har fem kolumner, vissa tre och vissa sex. Det beror på hur datasetet skapades och är svårt att åtgärda. Du vill räkna förekomsten av varje fras, men fraserna står i olika ordning i varje recension. Därför kan räkningen bli fel, och ett hotell kanske inte får en tagg som det borde ha fått.
 
-Istället kommer du att använda den olika ordningen till vår fördel, eftersom varje tagg är flerordig men också separerad med ett komma! Det enklaste sättet att göra detta är att skapa 6 temporära kolumner med varje tagg insatt i kolumnen som motsvarar dess ordning i taggen. Du kan sedan slå samman de 6 kolumnerna till en stor kolumn och köra metoden `value_counts()` på den resulterande kolumnen. När du skriver ut det ser du att det fanns 2428 unika taggar. Här är ett litet urval:
+I stället använder du den varierande ordningen till din fördel, eftersom varje tagg består av flera ord men också avgränsas med ett kommatecken! Det enklaste sättet att göra detta är att skapa sex tillfälliga kolumner och infoga varje tagg i den kolumn som motsvarar dess ordning bland taggarna. Sedan kan du slå samman de sex kolumnerna till en stor kolumn och köra `value_counts()` metoden på den resulterande kolumnen. Om du skriver ut resultatet ser du att det finns 2 428 unika taggar. Här är ett litet urval:
 
-| Tagg                           | Antal  |
+| Tagg                            | Antal  |
 | ------------------------------ | ------ |
-| Fritidsresa                   | 417778 |
-| Skickad från en mobil enhet   | 307640 |
-| Par                           | 252294 |
-| Stannade 1 natt               | 193645 |
-| Stannade 2 nätter             | 133937 |
-| Ensamresenär                  | 108545 |
-| Stannade 3 nätter             | 95821  |
-| Affärsresa                    | 82939  |
-| Grupp                         | 65392  |
-| Familj med små barn           | 61015  |
-| Stannade 4 nätter             | 47817  |
-| Dubbelrum                     | 35207  |
-| Standard dubbelrum            | 32248  |
-| Superior dubbelrum            | 31393  |
-| Familj med äldre barn         | 26349  |
-| Deluxe dubbelrum              | 24823  |
-| Dubbel- eller tvåbäddsrum     | 22393  |
-| Stannade 5 nätter             | 20845  |
-| Standard dubbel- eller tvåbäddsrum | 17483  |
-| Klassiskt dubbelrum           | 16989  |
-| Superior dubbel- eller tvåbäddsrum | 13570 |
-| 2 rum                         | 12393  |
+| Leisure trip                   | 417778 |
+| Submitted from a mobile device | 307640 |
+| Couple                         | 252294 |
+| Stayed 1 night                 | 193645 |
+| Stayed 2 nights                | 133937 |
+| Solo traveler                  | 108545 |
+| Stayed 3 nights                | 95821  |
+| Business trip                  | 82939  |
+| Group                          | 65392  |
+| Family with young children     | 61015  |
+| Stayed 4 nights                | 47817  |
+| Double Room                    | 35207  |
+| Standard Double Room           | 32248  |
+| Superior Double Room           | 31393  |
+| Family with older children     | 26349  |
+| Deluxe Double Room             | 24823  |
+| Double or Twin Room            | 22393  |
+| Stayed 5 nights                | 20845  |
+| Standard Double or Twin Room   | 17483  |
+| Classic Double Room            | 16989  |
+| Superior Double or Twin Room   | 13570  |
+| 2 rooms                        | 12393  |
 
-Vissa av de vanliga taggarna som `Skickad från en mobil enhet` är inte användbara för oss, så det kan vara smart att ta bort dem innan man räknar frasförekomster, men det är en så snabb operation att du kan lämna dem kvar och ignorera dem.
+Vissa vanliga taggar, som `Submitted from a mobile device` är oanvändbara för oss, så det kan vara smart att ta bort dem innan du räknar förekomsten av fraser. Men det går så snabbt att du kan låta dem vara kvar och ignorera dem.
 
-### Ta bort taggar för vistelselängd
+### Ta bort taggar för vistelsens längd
 
-Att ta bort dessa taggar är steg 1, det minskar det totala antalet taggar som ska beaktas något. Observera att du inte tar bort dem från datasetet, utan bara väljer att inte beakta dem som värden att räkna/behålla i recensionsdatasetet.
+Att ta bort dessa taggar är steg 1 och minskar antalet taggar som behöver beaktas en aning. Observera att du inte tar bort dem från datasetet, utan bara väljer att inte räkna dem som värden som ska/behållas i recensionsdatasetet.
 
-| Vistelselängd | Antal  |
-| -------------- | ------ |
-| Stannade 1 natt | 193645 |
-| Stannade 2 nätter | 133937 |
-| Stannade 3 nätter | 95821  |
-| Stannade 4 nätter | 47817  |
-| Stannade 5 nätter | 20845  |
-| Stannade 6 nätter | 9776   |
-| Stannade 7 nätter | 7399   |
-| Stannade 8 nätter | 2502   |
-| Stannade 9 nätter | 1293   |
+| Vistelsens längd   | Antal  |
+| ---------------- | ------ |
+| Stayed 1 night   | 193645 |
+| Stayed  2 nights | 133937 |
+| Stayed 3 nights  | 95821  |
+| Stayed  4 nights | 47817  |
+| Stayed 5 nights  | 20845  |
+| Stayed  6 nights | 9776   |
+| Stayed 7 nights  | 7399   |
+| Stayed  8 nights | 2502   |
+| Stayed 9 nights  | 1293   |
 | ...              | ...    |
 
-Det finns en stor variation av rum, sviter, studios, lägenheter och så vidare. De betyder alla ungefär samma sak och är inte relevanta för dig, så ta bort dem från övervägande.
+Det finns mängder av olika rum, sviter, studior, lägenheter och så vidare. De betyder ungefär samma sak och är inte relevanta för dig, så ta bort dem från det som ska beaktas.
 
-| Rumstyp                     | Antal |
-| --------------------------- | ----- |
-| Dubbelrum                   | 35207 |
-| Standard dubbelrum          | 32248 |
-| Superior dubbelrum          | 31393 |
-| Deluxe dubbelrum            | 24823 |
-| Dubbel- eller tvåbäddsrum   | 22393 |
-| Standard dubbel- eller tvåbäddsrum | 17483 |
-| Klassiskt dubbelrum         | 16989 |
-| Superior dubbel- eller tvåbäddsrum | 13570 |
+| Rumstyp                  | Antal |
+| ----------------------------- | ----- |
+| Double Room                   | 35207 |
+| Standard  Double Room         | 32248 |
+| Superior Double Room          | 31393 |
+| Deluxe  Double Room           | 24823 |
+| Double or Twin Room           | 22393 |
+| Standard  Double or Twin Room | 17483 |
+| Classic Double Room           | 16989 |
+| Superior  Double or Twin Room | 13570 |
 
-Slutligen, och detta är glädjande (eftersom det inte krävde mycket bearbetning alls), kommer du att ha kvar följande *användbara* taggar:
+Till sist, och glädjande nog (eftersom det inte krävdes särskilt mycket bearbetning), återstår följande *användbara* taggar:
 
-| Tagg                                         | Antal  |
-| ------------------------------------------- | ------ |
-| Fritidsresa                                 | 417778 |
-| Par                                         | 252294 |
-| Ensamresenär                                | 108545 |
-| Affärsresa                                  | 82939  |
-| Grupp (kombinerad med Resenärer med vänner) | 67535  |
-| Familj med små barn                         | 61015  |
-| Familj med äldre barn                       | 26349  |
-| Med ett husdjur                             | 1405   |
+| Tagg                                           | Antal  |
+| --------------------------------------------- | ------ |
+| Leisure trip                                  | 417778 |
+| Couple                                        | 252294 |
+| Solo  traveler                                | 108545 |
+| Business trip                                 | 82939  |
+| Group (i kombination med Travellers with friends) | 67535  |
+| Family with young children                    | 61015  |
+| Family  with older children                   | 26349  |
+| With a  pet                                   | 1405   |
 
-Man skulle kunna argumentera att `Resenärer med vänner` är samma sak som `Grupp` mer eller mindre, och det skulle vara rimligt att kombinera de två som ovan. Koden för att identifiera de korrekta taggarna finns i [Tags-notebooken](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Man kan hävda att `Travellers with friends` är samma sak som `Group` mer eller mindre, och det vore rimligt att slå ihop de två som ovan. Koden för att identifiera rätt taggar finns i [anteckningsboken Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Det sista steget är att skapa nya kolumner för var och en av dessa taggar. Sedan, för varje recensionsrad, om kolumnen `Tag` matchar en av de nya kolumnerna, lägg till en 1, om inte, lägg till en 0. Slutresultatet blir en räkning av hur många recensenter som valde detta hotell (i aggregat) för exempelvis affärer kontra fritid, eller för att ta med ett husdjur, och detta är användbar information när man rekommenderar ett hotell.
+Det sista steget är att skapa nya kolumner för var och en av dessa taggar. Sedan lägger du till en etta för varje recensionsrad om `Tag` kolumnen matchar någon av de nya kolumnerna, annars lägger du till en nolla. Resultatet blir en räkning av hur många recensenter som valde det här hotellet (sammanlagt) till exempel för affärs- respektive nöjesresor eller för att ta med ett husdjur. Det här är användbar information när du rekommenderar ett hotell.
 
 ```python
 # Process the Tags into new columns
@@ -223,25 +223,25 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Spara din fil
+### Spara filen
 
-Slutligen, spara datasetet som det är nu med ett nytt namn.
+Spara till sist datasetet i dess nuvarande skick under ett nytt namn.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
 df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 ```
 
-## Sentimentanalysoperationer
+## Sentimentanalys
 
-I detta sista avsnitt kommer du att tillämpa sentimentanalys på recensionskolumnerna och spara resultaten i ett dataset.
+I det här sista avsnittet tillämpar du sentimentanalys på recensionskolumnerna och sparar resultaten i ett dataset.
 
-## Övning: ladda och spara den filtrerade datan
+## Övning: läs in och spara filtrerade data
 
-Observera att du nu laddar det filtrerade datasetet som sparades i föregående avsnitt, **inte** det ursprungliga datasetet.
+Observera att du nu läser in det filtrerade datasetet som sparades i föregående avsnitt, **inte** det ursprungliga datasetet.
 
 ```python
 import time
@@ -264,13 +264,13 @@ df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 
 ### Ta bort stoppord
 
-Om du skulle köra sentimentanalys på kolumnerna för negativa och positiva recensioner kan det ta lång tid. Testat på en kraftfull testdator med snabb CPU tog det 12–14 minuter beroende på vilken sentimentbibliotek som användes. Det är en (relativt) lång tid, så det är värt att undersöka om det kan snabbas upp. 
+Om du kör sentimentanalys på kolumnerna för negativa och positiva recensioner kan det ta lång tid. I ett test på en kraftfull bärbar dator med snabb processor tog det 12–14 minuter, beroende på vilket sentimentbibliotek som användes. Det är en (relativt) lång tid, så det är värt att undersöka om det går att snabba upp processen. 
 
-Att ta bort stoppord, eller vanliga engelska ord som inte förändrar sentimentet i en mening, är det första steget. Genom att ta bort dem bör sentimentanalysen gå snabbare, men inte bli mindre exakt (eftersom stopporden inte påverkar sentimentet, men de saktar ner analysen). 
+Att ta bort stoppord, det vill säga vanliga engelska ord som inte förändrar en menings sentiment, är det första steget. Om du tar bort dem bör sentimentanalysen gå snabbare, utan att bli mindre träffsäker (eftersom stopporden inte påverkar sentimentet, men de gör analysen långsammare). 
 
-Den längsta negativa recensionen var 395 ord, men efter att ha tagit bort stopporden är den 195 ord.
+Den längsta negativa recensionen innehöll 395 ord, men efter att stopporden tagits bort innehåller den 195 ord.
 
-Att ta bort stopporden är också en snabb operation, att ta bort stopporden från 2 recensionskolumner över 515 000 rader tog 3,3 sekunder på testdatorn. Det kan ta något mer eller mindre tid för dig beroende på din dators CPU-hastighet, RAM, om du har en SSD eller inte, och några andra faktorer. Den relativt korta operationen innebär att om den förbättrar sentimentanalystiden, så är det värt att göra.
+Att ta bort stopporden går också snabbt. Det tog 3,3 sekunder att ta bort stopporden från två recensionskolumner med över 515 000 rader på testdatorn. Det kan ta lite kortare eller längre tid för dig beroende på processorns hastighet, mängden RAM, om du har en SSD och några andra faktorer. Eftersom åtgärden tar så pass kort tid är det värt att göra om den förbättrar tiden för sentimentanalysen.
 
 ```python
 from nltk.corpus import stopwords
@@ -294,10 +294,11 @@ df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 
 ### Utföra sentimentanalys
 
-Nu ska du beräkna sentimentanalysen för både negativa och positiva recensionskolumner och lagra resultatet i 2 nya kolumner. Testet av sentimentet kommer att vara att jämföra det med recensentens poäng för samma recension. Till exempel, om sentimentet anser att den negativa recensionen hade ett sentiment på 1 (extremt positivt sentiment) och ett positivt recensionssentiment på 1, men recensenten gav hotellet den lägsta möjliga poängen, då matchar antingen recensionsinnehållet inte poängen, eller så kunde sentimentanalysverktyget inte känna igen sentimentet korrekt. Du bör förvänta dig att vissa sentimentpoäng är helt felaktiga, och ofta kommer det att vara förklarligt, t.ex. recensionen kan vara extremt sarkastisk "Självklart ÄLSKADE jag att sova i ett rum utan värme" och sentimentanalysverktyget tror att det är positivt sentiment, även om en människa som läser det skulle förstå att det var sarkasm.
-NLTK tillhandahåller olika sentimentanalysverktyg att lära sig med, och du kan byta ut dem och se om sentimentanalysen blir mer eller mindre exakt. Här används VADER för sentimentanalys.
+Nu bör du beräkna sentimentanalysen för både kolumnen med negativa recensioner och kolumnen med positiva recensioner och lagra resultaten i två nya kolumner. Sentimentet ska testas genom att jämföra det med recensentens betyg för samma recension. Om sentimentanalysen till exempel bedömer att den negativa recensionen har ett sentimentvärde på 1 (extremt positivt sentiment) och den positiva recensionen har ett sentimentvärde på 1, men recensenten gav hotellet lägsta möjliga betyg, stämmer antingen inte recensionstexten med betyget eller så kunde sentimentanalysverktyget inte identifiera sentimentet korrekt. Du bör räkna med att vissa sentimentvärden blir helt fel, och ofta går det att förklara. Recensionen kan till exempel vara extremt sarkastisk: "Självklart ÄLSKADE jag att sova i ett rum utan värme", och sentimentanalysverktyget tolkar det som positivt sentiment, trots att en människa som läser texten skulle förstå att det är sarkasm. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, juni 2014.
+NLTK innehåller olika sentimentanalysverktyg att lära sig använda. Du kan byta ut dem och se om sentimentet blir mer eller mindre träffsäkert. Här används VADER för sentimentanalysen.
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER: En sparsam regelbaserad modell för sentimentanalys av text i sociala medier. Åttonde internationella konferensen om webbloggar och sociala medier (ICWSM-14). Ann Arbor, MI, juni 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Senare i ditt program, när du är redo att beräkna sentiment, kan du tillämpa det på varje recension enligt följande:
+Senare i programmet, när du är redo att beräkna sentiment, kan du tillämpa det på varje recension så här:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Detta tar ungefär 120 sekunder på min dator, men det kan variera beroende på dator. Om du vill skriva ut resultaten och se om sentimentet stämmer överens med recensionen:
+Det här tar ungefär 120 sekunder på min dator, men tiden varierar från dator till dator. Om du vill skriva ut resultaten och se om sentimentet stämmer överens med recensionen:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Det allra sista du behöver göra med filen innan du använder den i utmaningen är att spara den! Du bör också överväga att omorganisera alla dina nya kolumner så att de blir enkla att arbeta med (för en människa, det är en kosmetisk förändring).
+Det allra sista du behöver göra med filen innan du använder den i utmaningen är att spara den! Du bör också överväga att ordna om alla dina nya kolumner så att de blir enkla att arbeta med (för en människa är det en kosmetisk ändring).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Du bör köra hela koden för [analysnotebooken](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (efter att du har kört [din filtreringsnotebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) för att generera filen Hotel_Reviews_Filtered.csv).
+Du bör köra all kod för [analysanteckningsboken](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (när du har kört [filtreringsanteckningsboken](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) för att skapa Hotel_Reviews_Filtered.csv-filen).
 
-För att sammanfatta, stegen är:
+Sammanfattningsvis är stegen följande:
 
-1. Den ursprungliga datasetfilen **Hotel_Reviews.csv** utforskas i den föregående lektionen med [utforskningsnotebooken](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv filtreras med hjälp av [filtreringsnotebooken](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) och resulterar i **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv bearbetas med [sentimentanalysnotebooken](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) och resulterar i **Hotel_Reviews_NLP.csv**
+1. Den ursprungliga datauppsättningsfilen **Hotel_Reviews.csv** utforskas i föregående lektion med [utforskaranteckningsboken](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv filtreras med [filtreringsanteckningsboken](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) vilket resulterar i **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv bearbetas av [anteckningsboken för sentimentanalys](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) vilket resulterar i **Hotel_Reviews_NLP.csv**
 4. Använd Hotel_Reviews_NLP.csv i NLP-utmaningen nedan
 
 ### Slutsats
 
-När du började hade du ett dataset med kolumner och data, men inte allt kunde verifieras eller användas. Du har utforskat datan, filtrerat bort det du inte behöver, konverterat taggar till något användbart, beräknat dina egna medelvärden, lagt till några sentimentkolumner och förhoppningsvis lärt dig några intressanta saker om bearbetning av naturlig text.
+När du började hade du en datauppsättning med kolumner och data, men allt kunde inte verifieras eller användas. Du har utforskat data, filtrerat bort det du inte behöver, omvandlat taggar till något användbart, beräknat egna medelvärden, lagt till några sentimentkolumner och förhoppningsvis lärt dig intressanta saker om att bearbeta naturlig text.
 
-## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Utmaning
 
-Nu när du har analyserat ditt dataset för sentiment, se om du kan använda strategier du lärt dig i denna kurs (klustring, kanske?) för att identifiera mönster kring sentiment.
+Nu när du har analyserat sentimentet i din datauppsättning kan du se om du kan använda strategierna du har lärt dig i den här kursplanen (kanske klustring?) för att hitta mönster i sentimentet. 
 
-## Granskning och självstudier
+## Repetition och självstudier
 
-Ta [denna Learn-modul](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) för att lära dig mer och använda olika verktyg för att utforska sentiment i text.
+Gå igenom [den här Learn-modulen](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) för att lära dig mer och använda olika verktyg för att utforska sentiment i text.
+## Uppgift 
 
-## Uppgift
-
-[Prova ett annat dataset](assignment.md)
+[Prova en annan datauppsättning](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på sitt originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

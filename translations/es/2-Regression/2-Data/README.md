@@ -32,7 +32,7 @@ De hecho, no es muy común que te den un conjunto de datos completamente listo p
 
 ## Estudio de caso: «el mercado de calabazas»
 
-En esta carpeta encontrarás un archivo .csv en la carpeta raíz `data` llamada [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) que incluye 1757 filas de datos sobre el mercado de las calabazas, organizados por ciudad. Son datos sin procesar extraídos de los [Informes estándar de mercados terminales de cultivos especializados](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) distribuidos por el Departamento de Agricultura de los Estados Unidos.
+En esta carpeta encontrarás un archivo .csv en la carpeta raíz `data` carpeta llamada [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) que contiene 1757 líneas de datos sobre el mercado de calabazas, organizadas por ciudad. Estos datos sin procesar se extrajeron de los [Informes estándar de mercados terminales de cultivos especializados](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) distribuidos por el Departamento de Agricultura de los Estados Unidos.
 
 ### Preparar los datos
 
@@ -275,7 +275,7 @@ Un flujo de trabajo habitual consiste en recurrir a Seaborn para explorar los da
 
 Explora los distintos tipos de visualización que ofrecen Matplotlib y Seaborn. ¿Qué tipos son más apropiados para problemas de regresión?
 
-## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ml/quiz/12)
+## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
 ## Repaso y estudio autónomo
 

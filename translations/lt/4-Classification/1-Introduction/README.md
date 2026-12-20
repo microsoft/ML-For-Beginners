@@ -1,67 +1,67 @@
 # Įvadas į klasifikaciją
 
-Šiose keturiose pamokose jūs susipažinsite su pagrindiniu klasikinių mašininio mokymosi aspektu - _klasifikacija_. Mes išnagrinėsime įvairius klasifikacijos algoritmus naudodami duomenų rinkinį apie visus nuostabius Azijos ir Indijos virtuvių patiekalus. Tikimės, kad esate alkani!
+Šiose keturiose pamokose susipažinsite su viena iš pagrindinių klasikinio mašininio mokymosi sričių – _klasifikacija_. Aptarsime, kaip naudoti įvairius klasifikavimo algoritmus su duomenų rinkiniu apie nuostabias Azijos ir Indijos virtuves. Tikimės, kad išalkote!
 
-![tik žiupsnelis!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![tik žiupsnelis!](../../../../translated_images/lt/pinch.1b035ec9ba7e0d40.webp)
 
-> Švęskite pan-Azijos virtuves šiose pamokose! Vaizdas sukurtas [Jen Looper](https://twitter.com/jenlooper)
+> Šiose pamokose švęskite visos Azijos virtuvių įvairovę! Iliustracija: [Jen Looper](https://twitter.com/jenlooper)
 
-Klasifikacija yra [prižiūrimo mokymosi](https://wikipedia.org/wiki/Supervised_learning) forma, kuri turi daug bendro su regresijos metodais. Jei mašininis mokymasis yra susijęs su vertybių ar pavadinimų prognozavimu naudojant duomenų rinkinius, tuomet klasifikacija paprastai skirstoma į dvi grupes: _dvejetainė klasifikacija_ ir _daugiaklasė klasifikacija_.
+Klasifikacija yra [prižiūrimojo mokymosi](https://wikipedia.org/wiki/Supervised_learning) forma, turinti daug bendro su regresijos metodais. Jei mašininis mokymasis yra vertybių ar pavadinimų prognozavimas naudojant duomenų rinkinius, klasifikavimas paprastai skirstomas į dvi grupes: _dvejetainę klasifikaciją_ ir _daugiaklasę klasifikaciją_.
 
-[![Įvadas į klasifikaciją](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Įvadas į klasifikaciją")
+[![Įvadas į klasifikaciją](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą: MIT profesorius John Guttag pristato klasifikaciją
+> 🎥 Spustelėkite aukščiau esantį paveikslėlį ir žiūrėkite vaizdo įrašą: MIT profesorius Johnas Guttagas pristato klasifikaciją
 
 Prisiminkite:
 
-- **Linijinė regresija** padėjo jums numatyti ryšius tarp kintamųjų ir tiksliai prognozuoti, kur naujas duomenų taškas atsidurs santykyje su ta linija. Pavyzdžiui, galėjote numatyti _kokia bus moliūgo kaina rugsėjį ir gruodį_.
-- **Logistinė regresija** padėjo jums atrasti „dvejetaines kategorijas“: esant tam tikrai kainai, _ar šis moliūgas yra oranžinis, ar neoranžinis_?
+- **Tiesinė regresija** padėjo jums numatyti ryšius tarp kintamųjų ir tiksliai nuspėti, kur tiesės atžvilgiu atsidurs naujas duomenų taškas. Taigi galėjote nuspėti, _kiek kainuos moliūgas rugsėjį, palyginti su gruodžiu_, pavyzdžiui.
+- **Logistinė regresija** padėjo jums nustatyti „dvejetaines kategorijas“: esant šiai kainai, _ar šis moliūgas yra oranžinis, ar ne_?
 
-Klasifikacija naudoja įvairius algoritmus, kad nustatytų kitus būdus, kaip priskirti duomenų tašką tam tikrai etiketei ar klasei. Dirbkime su šiais virtuvės duomenimis, kad pamatytume, ar stebėdami ingredientų grupę galime nustatyti jos kilmės virtuvę.
+Klasifikavimui naudojami įvairūs algoritmai, padedantys nustatyti duomenų taško žymą ar klasę. Panagrinėkime šiuos virtuvių duomenis ir patikrinkime, ar pagal ingredientų grupę galime nustatyti, iš kurios virtuvės ji kilusi.
 
-## [Prieš pamokos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas prieš pamoką](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [Ši pamoka pasiekiama R kalba!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [Ši pamoka parengta R kalba!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Įvadas
 
-Klasifikacija yra viena iš pagrindinių mašininio mokymosi tyrėjo ir duomenų mokslininko veiklų. Nuo paprastos dvejetainės vertės klasifikacijos („ar šis el. laiškas yra šlamštas, ar ne?“) iki sudėtingos vaizdų klasifikacijos ir segmentavimo naudojant kompiuterinį matymą, visada naudinga sugebėti suskirstyti duomenis į klases ir užduoti jiems klausimus.
+Klasifikavimas yra viena pagrindinių mašininio mokymosi tyrėjų ir duomenų mokslininkų užduočių. Nuo paprasto dvejetainės reikšmės klasifikavimo („Ar šis el. laiškas yra brukalas, ar ne?“), iki sudėtingo vaizdų klasifikavimo ir segmentavimo naudojant kompiuterinę regą – visada naudinga suskirstyti duomenis į klases ir užduoti jiems klausimų.
 
-Moksliniu požiūriu, jūsų klasifikacijos metodas sukuria prognozavimo modelį, kuris leidžia jums susieti įvesties kintamuosius su išvesties kintamaisiais.
+Moksliškiau tariant, klasifikavimo metodas sukuria nuspėjamąjį modelį, leidžiantį susieti įvesties kintamuosius su išvesties kintamaisiais.
 
-![dvejetainė vs. daugiaklasė klasifikacija](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![dvejetainė ir daugiaklasė klasifikacija](../../../../translated_images/lt/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Dvejetainės ir daugiaklasės problemos, kurias sprendžia klasifikacijos algoritmai. Infografika sukūrė [Jen Looper](https://twitter.com/jenlooper)
+> Dvejetainės ir daugiaklasės užduotys, kurias sprendžia klasifikavimo algoritmai. Infografika: [Jen Looper](https://twitter.com/jenlooper)
 
-Prieš pradėdami duomenų valymo, vizualizavimo ir paruošimo ML užduotims procesą, sužinokime šiek tiek daugiau apie įvairius būdus, kaip mašininis mokymasis gali būti naudojamas duomenims klasifikuoti.
+Prieš pradėdami valyti ir vizualizuoti duomenis bei ruošti juos mašininio mokymosi užduotims, susipažinkime su įvairiais būdais, kaip mašininis mokymasis gali būti pasitelktas duomenims klasifikuoti.
 
-Klasifikacija, kilusi iš [statistikos](https://wikipedia.org/wiki/Statistical_classification), naudojant klasikinius mašininio mokymosi metodus, naudoja tokias savybes kaip `smoker`, `weight` ir `age`, kad nustatytų _tikimybę susirgti X liga_. Kaip prižiūrimo mokymosi technika, panaši į anksčiau atliktus regresijos pratimus, jūsų duomenys yra pažymėti, o ML algoritmai naudoja tuos žymenis, kad klasifikuotų ir prognozuotų duomenų rinkinio klases (arba „savybes“) ir priskirtų jas grupei ar rezultatui.
+Klasikinis mašininis mokymasis, kilęs iš [statistikos](https://wikipedia.org/wiki/Statistical_classification), klasifikavimui naudoja požymius, pavyzdžiui, `smoker`, `weight`, ir `age` nustatyti _tikimybę susirgti X liga_. Kaip ir anksčiau atliktose regresijos užduotyse, tai prižiūrimojo mokymosi metodas: jūsų duomenys yra pažymėti, o mašininio mokymosi algoritmai naudoja tas žymas, kad klasifikuotų duomenis ir numatytų klases (arba duomenų rinkinio „požymius“) ir priskirtų juos grupei ar rezultatui.
 
-✅ Skirkite akimirką įsivaizduoti duomenų rinkinį apie virtuves. Ką galėtų atsakyti daugiaklasis modelis? Ką galėtų atsakyti dvejetainis modelis? O jei norėtumėte nustatyti, ar tam tikra virtuvė greičiausiai naudoja ožragę? O jei norėtumėte sužinoti, ar, gavę maišą su žvaigždiniu anyžiumi, artišokais, žiediniais kopūstais ir krienais, galėtumėte sukurti tipišką indišką patiekalą?
+✅ Akimirką įsivaizduokite virtuvių duomenų rinkinį. Į kokius klausimus galėtų atsakyti daugiaklasis modelis? O į kokius – dvejetainis? O jei norėtumėte nustatyti, ar tikėtina, kad tam tikroje virtuvėje naudojamos ožragės? Kaip patikrintumėte, ar iš dovanoto maišelio, pilno žvaigždanyžių, artišokų, žiedinių kopūstų ir krienų, būtų galima pagaminti tipišką indišką patiekalą?
 
-[![Keisti paslaptingi krepšiai](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Keisti paslaptingi krepšiai")
+[![Pašėlę paslaptingi krepšeliai](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą. Visas šou „Chopped“ pagrindas yra „paslaptingas krepšys“, kuriame virėjai turi pagaminti patiekalą iš atsitiktinai parinktų ingredientų. Tikrai ML modelis būtų padėjęs!
+> 🎥 Spustelėkite aukščiau esantį paveikslėlį ir žiūrėkite vaizdo įrašą. Visa laidos „Chopped“ esmė – „paslaptingas krepšelis“, iš kurio virėjai turi pagaminti patiekalą iš atsitiktinai parinktų ingredientų. Tikrai mašininio mokymosi modelis būtų padėjęs!
 
 ## Sveiki, „klasifikatoriau“
 
-Klausimas, kurį norime užduoti šiam virtuvės duomenų rinkiniui, iš tikrųjų yra **daugiaklasis klausimas**, nes turime keletą galimų nacionalinių virtuvių, su kuriomis galime dirbti. Atsižvelgiant į ingredientų rinkinį, kuriai iš šių daugelio klasių duomenys tiks?
+Šiame virtuvių duomenų rinkinyje norime atsakyti į **daugiaklasį klausimą**, nes turime kelias galimas nacionalines virtuves. Kuriai iš daugelio klasių priklausys duomenys, atsižvelgiant į turimą ingredientų rinkinį?
 
-Scikit-learn siūlo keletą skirtingų algoritmų, kuriuos galima naudoti duomenims klasifikuoti, priklausomai nuo problemos, kurią norite išspręsti. Kitose dviejose pamokose sužinosite apie keletą šių algoritmų.
+Scikit-learn siūlo kelis skirtingus duomenų klasifikavimo algoritmus, kuriuos galite pasirinkti pagal sprendžiamą uždavinį. Kitose dviejose pamokose susipažinsite su keliais iš šių algoritmų.
 
-## Pratimas - išvalykite ir subalansuokite savo duomenis
+## Praktinė užduotis – išvalykite ir subalansuokite duomenis
 
-Pirmoji užduotis prieš pradedant šį projektą yra išvalyti ir **subalansuoti** savo duomenis, kad gautumėte geresnius rezultatus. Pradėkite nuo tuščio _notebook.ipynb_ failo, esančio šio aplanko šaknyje.
+Pirmiausia, prieš pradedant šį projektą, reikia išvalyti duomenis ir išsiaiškinti, kaip juos **subalansuoti** Pradėkite nuo tuščio _notebook.ipynb_ failo, esančio šio aplanko šakniniame kataloge.
 
-Pirmas dalykas, kurį reikia įdiegti, yra [imblearn](https://imbalanced-learn.org/stable/). Tai yra Scikit-learn paketas, kuris leis jums geriau subalansuoti duomenis (apie šią užduotį sužinosite netrukus).
+Pirmiausia reikia įdiegti [imblearn](https://imbalanced-learn.org/stable/). Tai Scikit-learn paketas, kuris padės geriau subalansuoti duomenis (apie šią užduotį netrukus sužinosite daugiau).
 
-1. Norėdami įdiegti `imblearn`, paleiskite `pip install`, kaip parodyta:
+1. Norėdami įdiegti `imblearn`paleiskite `pip install`, štai taip:
 
     ```python
     pip install imblearn
     ```
 
-1. Importuokite paketus, kurių jums reikia norint importuoti duomenis ir juos vizualizuoti, taip pat importuokite `SMOTE` iš `imblearn`.
+1. Importuokite paketus, kurių reikia duomenims importuoti ir vizualizuoti, taip pat importuokite `SMOTE` iš `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,15 +71,15 @@ Pirmas dalykas, kurį reikia įdiegti, yra [imblearn](https://imbalanced-learn.o
     from imblearn.over_sampling import SMOTE
     ```
 
-    Dabar esate pasiruošę importuoti duomenis.
+    Dabar esate pasirengę importuoti duomenis.
 
-1. Kitas žingsnis - importuoti duomenis:
+1. Kita užduotis – importuoti duomenis:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   Naudojant `read_csv()` bus perskaitytas csv failo _cusines.csv_ turinys ir patalpintas į kintamąjį `df`.
+   Naudojant `read_csv()` bus perskaitytas csv failo turinys _cusines.csv_ ir jis bus įrašytas į kintamąjį `df`.
 
 1. Patikrinkite duomenų formą:
 
@@ -87,7 +87,7 @@ Pirmas dalykas, kurį reikia įdiegti, yra [imblearn](https://imbalanced-learn.o
     df.head()
     ```
 
-   Pirmos penkios eilutės atrodo taip:
+   Štai pirmosios penkios eilutės:
 
     ```output
     |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
@@ -99,13 +99,13 @@ Pirmas dalykas, kurį reikia įdiegti, yra [imblearn](https://imbalanced-learn.o
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Gaukite informaciją apie šiuos duomenis, iškviesdami `info()`:
+1. Gaukite informacijos apie šiuos duomenis iškviesdami `info()`:
 
     ```python
     df.info()
     ```
 
-    Jūsų rezultatas atrodo taip:
+    Jūsų rezultatas atrodys taip:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ Pirmas dalykas, kurį reikia įdiegti, yra [imblearn](https://imbalanced-learn.o
     memory usage: 7.2+ MB
     ```
 
-## Pratimas - sužinokite apie virtuves
+## Praktinė užduotis – susipažinkite su virtuvėmis
 
-Dabar darbas tampa įdomesnis. Atraskime duomenų pasiskirstymą pagal virtuvę.
+Dabar prasideda įdomesnis darbas. Išsiaiškinkime, kaip pasiskirstę duomenys pagal virtuves 
 
-1. Nubraižykite duomenis kaip stulpelius, iškviesdami `barh()`:
+1. Pavaizduokite duomenis stulpeline diagrama iškviesdami `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![virtuvės duomenų pasiskirstymas](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![virtuvių duomenų pasiskirstymas](../../../../translated_images/lt/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Yra ribotas virtuvių skaičius, tačiau duomenų pasiskirstymas yra netolygus. Galite tai ištaisyti! Prieš tai darydami, šiek tiek daugiau ištirkite.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Sužinokite, kiek duomenų yra kiekvienai virtuvei, ir atspausdinkite:
+1. Sužinokite, kiek duomenų turima apie kiekvieną virtuvę, ir juos išveskite:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Dabar darbas tampa įdomesnis. Atraskime duomenų pasiskirstymą pagal virtuvę.
     print(f'korean df: {korean_df.shape}')
     ```
 
-    Rezultatas atrodo taip:
+    rezultatas atrodys taip:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Dabar darbas tampa įdomesnis. Atraskime duomenų pasiskirstymą pagal virtuvę.
     korean df: (799, 385)
     ```
 
-## Ingredientų atradimas
+## Atraskite ingredientus
 
-Dabar galite giliau pasinerti į duomenis ir sužinoti, kokie yra tipiški ingredientai kiekvienai virtuvei. Turėtumėte pašalinti pasikartojančius duomenis, kurie sukelia painiavą tarp virtuvių, todėl sužinokime apie šią problemą.
+Dabar galite nuodugniau išanalizuoti duomenis ir sužinoti, kokie ingredientai būdingi kiekvienai virtuvei. Reikėtų pašalinti pasikartojančius duomenis, kurie kelia painiavą tarp virtuvių, todėl panagrinėkime šią problemą.
 
-1. Sukurkite funkciją `create_ingredient()` Python kalba, kad sukurtumėte ingredientų duomenų rėmelį. Ši funkcija pradės pašalindama nereikalingą stulpelį ir rūšiuos ingredientus pagal jų skaičių:
+1. Sukurkite funkciją `create_ingredient()` Python kalba, kuri sukurtų ingredientų duomenų rėmelį. Ši funkcija pirmiausia pašalins nenaudingą stulpelį, o tada surikiuos ingredientus pagal jų skaičių:
 
     ```python
     def create_ingredient_df(df):
@@ -170,56 +170,56 @@ Dabar galite giliau pasinerti į duomenis ir sužinoti, kokie yra tipiški ingre
         return ingredient_df
     ```
 
-   Dabar galite naudoti šią funkciją, kad gautumėte idėją apie dešimt populiariausių ingredientų pagal virtuvę.
+   Dabar šią funkciją galite naudoti norėdami sužinoti dešimt populiariausių kiekvienos virtuvės ingredientų.
 
-1. Iškvieskite `create_ingredient()` ir nubraižykite, iškviesdami `barh()`:
+1. Iškvieskite `create_ingredient()` ir nubraižykite grafiką iškviesdami `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![tailandietiška](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![tajų virtuvė](../../../../translated_images/lt/thai.0269dbab2e78bd38.webp)
 
-1. Padarykite tą patį su japoniškais duomenimis:
+1. Tą patį atlikite su Japonijos duomenimis:
 
     ```python
     japanese_ingredient_df = create_ingredient_df(japanese_df)
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japoniška](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![japonų virtuvė](../../../../translated_images/lt/japanese.30260486f2a05c46.webp)
 
-1. Dabar su kiniškais ingredientais:
+1. Dabar panagrinėkite Kinijos ingredientus:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![kiniška](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![kinų virtuvė](../../../../translated_images/lt/chinese.e62cafa5309f111a.webp)
 
-1. Nubraižykite indiškus ingredientus:
+1. Pavaizduokite Indijos ingredientus:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![indiška](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![indų virtuvė](../../../../translated_images/lt/indian.2c4292002af1a1f9.webp)
 
-1. Galiausiai nubraižykite korėjietiškus ingredientus:
+1. Galiausiai nubraižykite Korėjos ingredientų grafiką:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![korėjietiška](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![korėjiečių virtuvė](../../../../translated_images/lt/korean.4a4f0274f3d9805a.webp)
 
-1. Dabar pašalinkite dažniausiai pasitaikančius ingredientus, kurie sukelia painiavą tarp skirtingų virtuvių, iškviesdami `drop()`:
+1. Dabar pašalinkite dažniausiai naudojamus ingredientus, kurie kelia painiavą tarp skirtingų virtuvių, iškviesdami `drop()`: 
 
-   Visi mėgsta ryžius, česnaką ir imbierą!
+   Visi mėgsta ryžius, česnakus ir imbierą!
 
     ```python
     feature_df= df.drop(['cuisine','Unnamed: 0','rice','garlic','ginger'], axis=1)
@@ -229,25 +229,27 @@ Dabar galite giliau pasinerti į duomenis ir sužinoti, kokie yra tipiški ingre
 
 ## Subalansuokite duomenų rinkinį
 
-Dabar, kai išvalėte duomenis, naudokite [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - „Sintetinis mažumos perėmimo metodas“ - kad juos subalansuotumėte.
+Dabar, kai išvalėte duomenis, naudokite [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) – „Synthetic Minority Over-sampling Technique“ – kad juos subalansuotumėte.
 
-1. Iškvieskite `fit_resample()`, ši strategija generuoja naujus pavyzdžius interpoliuojant.
+Tai tik demonstracija: išsaugosime išvalytus pradinius duomenis, o ne šiuos sintetinius pavyzdžius. Kitose pamokose pirmiausia padalykite duomenis ir taikykite SMOTE tik mokymo rinkiniui. Perėmus duomenis prieš juos padalijant, informacija iš mokymo pavyzdžių nuteka į testavimo pavyzdžius ir gali dirbtinai padidinti vertinimo rezultatus. Testavimo rinkinyje turėtų būti tik pradiniai pavyzdžiai su natūraliu klasių pasiskirstymu. Kryžminiam patikrinimui naudokite `imblearn` konvejerį, kad SMOTE būtų vykdomas tik kiekvienoje mokymo dalyje.
+
+1. Iškvieskite `fit_resample()`, ši strategija sukuria naujus pavyzdžius interpoliuodama.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Subalansavę duomenis, gausite geresnius rezultatus klasifikuodami juos. Pagalvokite apie dvejetainę klasifikaciją. Jei dauguma jūsų duomenų yra viena klasė, ML modelis dažniau prognozuos tą klasę, tiesiog todėl, kad yra daugiau duomenų apie ją. Duomenų subalansavimas pašalina šį disbalansą.
+    Subalansavę duomenis, klasifikuodami gausite geresnius rezultatus. Pagalvokite apie dvejetainę klasifikaciją. Jei dauguma duomenų priklauso vienai klasei, mašininio mokymosi modelis dažniau prognozuos tą klasę vien dėl to, kad jai priklauso daugiau duomenų. Duomenų balansavimas padeda pašalinti šį iškreiptą pasiskirstymą ir disbalansą. 
 
-1. Dabar galite patikrinti etikečių skaičių pagal ingredientą:
+1. Dabar galite patikrinti kiekvieno ingrediento žymų skaičių:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Jūsų rezultatas atrodo taip:
+    Jūsų rezultatas atrodys taip:
 
     ```output
     new label count: korean      799
@@ -264,41 +266,43 @@ Dabar, kai išvalėte duomenis, naudokite [SMOTE](https://imbalanced-learn.org/d
     Name: cuisine, dtype: int64
     ```
 
-    Duomenys yra švarūs, subalansuoti ir labai skanūs!
+    Duomenys gražūs, švarūs, subalansuoti ir labai gardūs! 
 
-1. Paskutinis žingsnis - išsaugoti subalansuotus duomenis, įskaitant etiketes ir savybes, naujame duomenų rėmelyje, kurį galima eksportuoti į failą:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Galite dar kartą pažvelgti į duomenis naudodami `transformed_df.head()` ir `transformed_df.info()`. Išsaugokite šių duomenų kopiją, kad galėtumėte naudoti būsimose pamokose:
+1. Paskutinis žingsnis – sujungti pradines žymas ir išvalytus požymius, išsaugant nesubalansuotus duomenis būsimoms pamokoms:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Šviežias CSV failas dabar yra šakniniame duomenų aplanke.
+1. Dar kartą peržiūrėti duomenis galite naudodami `cleaned_df.head()` ir `cleaned_df.info()`. Išsaugokite šių duomenų kopiją, kad galėtumėte naudoti būsimose pamokose:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Šį naują CSV failą dabar rasite pagrindiniame duomenų aplanke.
 
 ---
 
 ## 🚀Iššūkis
 
-Ši mokymo programa turi keletą įdomių duomenų rinkinių. Peržiūrėkite `data` aplankus ir pažiūrėkite, ar kuriuose nors yra duomenų rinkiniai, tinkami dvejetainiai arba daugiaklasei klasifikacijai? Kokius klausimus galėtumėte užduoti šiam duomenų rinkiniui?
+Šioje mokymo programoje yra keli įdomūs duomenų rinkiniai. Peržiūrėkite `data` aplankus ir patikrinkite, ar kuriuose nors iš jų yra duomenų rinkinių, tinkamų dvejetainei arba daugiaklasei klasifikacijai. Kokius klausimus užduotumėte apie šį duomenų rinkinį?
 
-## [Po pamokos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas po pamokos](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Ištirkite SMOTE API. Kokiais atvejais jis geriausiai naudojamas? Kokias problemas jis sprendžia?
+Panagrinėkite SMOTE API. Kokiems atvejams ji tinkamiausia? Kokias problemas ji sprendžia?
 
 ## Užduotis 
 
-[Susipažinkite su klasifikacijos metodais](assignment.md)
+[Susipažinkite su klasifikavimo metodais](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

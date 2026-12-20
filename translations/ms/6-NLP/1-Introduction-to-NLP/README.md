@@ -1,105 +1,105 @@
 # Pengenalan kepada pemprosesan bahasa semula jadi
 
-Pelajaran ini merangkumi sejarah ringkas dan konsep penting tentang *pemprosesan bahasa semula jadi*, satu cabang daripada *linguistik komputer*.
+Pelajaran ini merangkumi sejarah ringkas dan konsep penting *pemprosesan bahasa semula jadi*, subbidang *linguistik pengkomputeran*.
 
-## [Kuiz pra-kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Pengenalan
 
-NLP, seperti yang biasa dikenali, adalah salah satu bidang yang paling terkenal di mana pembelajaran mesin telah diterapkan dan digunakan dalam perisian pengeluaran.
+NLP, seperti yang lazim dikenali, ialah antara bidang paling terkenal yang menggunakan pembelajaran mesin dan telah diterapkan dalam perisian produksi.
 
-✅ Bolehkah anda memikirkan perisian yang anda gunakan setiap hari yang mungkin mempunyai elemen NLP? Bagaimana pula dengan program pemprosesan kata atau aplikasi mudah alih yang anda gunakan secara berkala?
+✅ Bolehkah anda fikirkan perisian yang anda gunakan setiap hari yang mungkin mempunyai NLP terbina di dalamnya? Bagaimana pula dengan program pemprosesan perkataan atau aplikasi mudah alih yang kerap anda gunakan?
 
-Anda akan belajar tentang:
+Anda akan mempelajari:
 
-- **Idea tentang bahasa**. Bagaimana bahasa berkembang dan apakah bidang utama kajian.
-- **Definisi dan konsep**. Anda juga akan mempelajari definisi dan konsep tentang bagaimana komputer memproses teks, termasuk penguraian, tatabahasa, dan mengenal pasti kata nama dan kata kerja. Terdapat beberapa tugas pengekodan dalam pelajaran ini, dan beberapa konsep penting diperkenalkan yang akan anda pelajari untuk kod dalam pelajaran seterusnya.
+- **Idea tentang bahasa**. Cara bahasa berkembang dan bidang kajian utama yang wujud.
+- **Takrifan dan konsep**. Anda juga akan mempelajari takrifan dan konsep tentang cara komputer memproses teks, termasuk penghurai, tatabahasa serta pengecaman kata nama dan kata kerja. Terdapat beberapa tugasan pengekodan dalam pelajaran ini, dan beberapa konsep penting diperkenalkan yang akan anda pelajari cara mengekodkannya dalam pelajaran seterusnya.
 
-## Linguistik komputer
+## Linguistik pengkomputeran
 
-Linguistik komputer adalah bidang penyelidikan dan pembangunan selama beberapa dekad yang mengkaji bagaimana komputer boleh bekerja dengan, dan bahkan memahami, menterjemah, serta berkomunikasi dengan bahasa. Pemprosesan bahasa semula jadi (NLP) adalah bidang berkaitan yang memberi tumpuan kepada bagaimana komputer boleh memproses bahasa 'semula jadi', atau bahasa manusia.
+Linguistik pengkomputeran ialah bidang penyelidikan dan pembangunan yang telah dikaji selama berdekad-dekad, tentang cara komputer boleh bekerja dengan bahasa, malah memahami, menterjemah dan berkomunikasi menggunakan bahasa. Pemprosesan bahasa semula jadi (NLP) ialah bidang berkaitan yang menumpukan pada cara komputer boleh memproses bahasa “semula jadi”, atau bahasa manusia.
 
-### Contoh - pendikte telefon
+### Contoh - imlak telefon
 
-Jika anda pernah mendikte kepada telefon anda daripada menaip atau bertanya kepada pembantu maya soalan, ucapan anda telah ditukar kepada bentuk teks dan kemudian diproses atau *diuraikan* daripada bahasa yang anda gunakan. Kata kunci yang dikesan kemudian diproses ke dalam format yang telefon atau pembantu boleh fahami dan bertindak balas.
+Jika anda pernah mengimlak pada telefon dan bukannya menaip, atau bertanya soalan kepada pembantu maya, pertuturan anda telah ditukarkan kepada bentuk teks lalu diproses atau *diuraikan* daripada bahasa yang anda tuturkan. Kata kunci yang dikesan kemudiannya diproses kepada format yang boleh difahami dan ditindaklanjuti oleh telefon atau pembantu itu.
 
-![pemahaman](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
-> Pemahaman linguistik sebenar adalah sukar! Imej oleh [Jen Looper](https://twitter.com/jenlooper)
+![pemahaman](../../../../translated_images/ms/comprehension.619708fc5959b0f6.webp)
+> Pemahaman linguistik sebenar memang sukar! Imej oleh [Jen Looper](https://twitter.com/jenlooper)
 
-### Bagaimana teknologi ini menjadi mungkin?
+### Bagaimanakah teknologi ini dapat diwujudkan?
 
-Ini menjadi mungkin kerana seseorang telah menulis program komputer untuk melakukannya. Beberapa dekad yang lalu, beberapa penulis fiksyen sains meramalkan bahawa manusia akan lebih banyak bercakap dengan komputer mereka, dan komputer akan sentiasa memahami dengan tepat apa yang dimaksudkan. Malangnya, ia ternyata menjadi masalah yang lebih sukar daripada yang dibayangkan oleh ramai orang, dan walaupun ia adalah masalah yang lebih difahami hari ini, terdapat cabaran besar dalam mencapai pemprosesan bahasa semula jadi yang 'sempurna' apabila ia berkaitan dengan memahami maksud ayat. Ini adalah masalah yang sangat sukar apabila ia berkaitan dengan memahami humor atau mengesan emosi seperti sindiran dalam ayat.
+Hal ini dapat dilakukan kerana seseorang telah menulis program komputer untuk melaksanakannya. Beberapa dekad lalu, sesetengah penulis fiksyen sains meramalkan bahawa orang ramai kebanyakannya akan bercakap dengan komputer mereka, dan komputer akan sentiasa memahami dengan tepat maksud mereka. Malangnya, masalah ini ternyata lebih sukar daripada yang dibayangkan ramai. Walaupun kini masalah ini jauh lebih difahami, masih terdapat cabaran besar untuk mencapai pemprosesan bahasa semula jadi yang “sempurna” dalam memahami maksud sesuatu ayat. Masalah ini amat sukar khususnya apabila perlu memahami humor atau mengesan emosi seperti sindiran dalam ayat.
 
-Pada ketika ini, anda mungkin teringat kelas sekolah di mana guru mengajar bahagian tatabahasa dalam ayat. Di beberapa negara, pelajar diajar tatabahasa dan linguistik sebagai subjek khusus, tetapi di banyak negara, topik ini termasuk sebagai sebahagian daripada pembelajaran bahasa: sama ada bahasa pertama anda di sekolah rendah (belajar membaca dan menulis) dan mungkin bahasa kedua di sekolah menengah. Jangan risau jika anda bukan pakar dalam membezakan kata nama daripada kata kerja atau kata keterangan daripada kata sifat!
+Pada tahap ini, anda mungkin teringat akan kelas di sekolah apabila guru mengajar bahagian-bahagian tatabahasa dalam ayat. Di sesetengah negara, pelajar diajar tatabahasa dan linguistik sebagai mata pelajaran khusus, tetapi di banyak negara, topik ini disertakan sebagai sebahagian daripada pembelajaran bahasa: sama ada bahasa pertama anda di sekolah rendah (belajar membaca dan menulis) dan mungkin bahasa kedua di peringkat menengah, atau sekolah tinggi. Jangan bimbang jika anda bukan pakar dalam membezakan kata nama daripada kata kerja, atau kata keterangan daripada kata sifat!
 
-Jika anda bergelut dengan perbezaan antara *present simple* dan *present progressive*, anda tidak keseorangan. Ini adalah perkara yang mencabar bagi ramai orang, termasuk penutur asli sesuatu bahasa. Berita baiknya ialah komputer sangat baik dalam menerapkan peraturan formal, dan anda akan belajar menulis kod yang boleh *menguraikan* ayat sebaik manusia. Cabaran yang lebih besar yang akan anda kaji kemudian ialah memahami *maksud* dan *sentimen* sesuatu ayat.
+Jika anda sukar memahami perbezaan antara *masa kini ringkas* dengan *masa kini berterusan*, anda tidak keseorangan. Perkara ini mencabar bagi ramai orang, termasuk penutur asli sesuatu bahasa. Berita baiknya, komputer sangat mahir menggunakan peraturan formal, dan anda akan belajar menulis kod yang boleh *menghurai* ayat seperti manusia. Cabaran lebih besar yang akan anda kaji kemudian ialah memahami *maksud*, dan *sentimen*, sesuatu ayat.
 
 ## Prasyarat
 
-Untuk pelajaran ini, prasyarat utama adalah dapat membaca dan memahami bahasa pelajaran ini. Tiada masalah matematik atau persamaan untuk diselesaikan. Walaupun penulis asal menulis pelajaran ini dalam bahasa Inggeris, ia juga diterjemahkan ke dalam bahasa lain, jadi anda mungkin sedang membaca terjemahan. Terdapat contoh di mana beberapa bahasa yang berbeza digunakan (untuk membandingkan peraturan tatabahasa yang berbeza bagi bahasa yang berbeza). Ini *tidak* diterjemahkan, tetapi teks penjelasan diterjemahkan, jadi maksudnya seharusnya jelas.
+Prasyarat utama untuk pelajaran ini ialah kebolehan membaca dan memahami bahasa yang digunakan dalam pelajaran ini. Tiada masalah matematik atau persamaan yang perlu diselesaikan. Walaupun penulis asal menulis pelajaran ini dalam bahasa Inggeris, pelajaran ini juga telah diterjemahkan ke bahasa lain, jadi anda mungkin sedang membaca terjemahan. Terdapat contoh yang menggunakan beberapa bahasa berbeza (untuk membandingkan peraturan tatabahasa yang berbeza bagi bahasa-bahasa tersebut). Contoh ini *tidak* diterjemahkan, tetapi teks penerangannya diterjemahkan, jadi maksudnya sepatutnya jelas.
 
-Untuk tugas pengekodan, anda akan menggunakan Python dan contoh-contohnya menggunakan Python 3.8.
+Untuk tugasan pengekodan, anda akan menggunakan Python dan contoh-contohnya menggunakan Python 3.8.
 
-Dalam bahagian ini, anda akan memerlukan, dan menggunakan:
+Dalam bahagian ini, anda memerlukan dan akan menggunakan:
 
-- **Pemahaman Python 3**. Pemahaman bahasa pengaturcaraan dalam Python 3, pelajaran ini menggunakan input, gelung, pembacaan fail, dan array.
-- **Visual Studio Code + sambungan**. Kami akan menggunakan Visual Studio Code dan sambungan Pythonnya. Anda juga boleh menggunakan IDE Python pilihan anda.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) adalah pustaka pemprosesan teks yang dipermudahkan untuk Python. Ikuti arahan di laman TextBlob untuk memasangnya pada sistem anda (pasang korpora juga, seperti yang ditunjukkan di bawah):
+- **Kefahaman Python 3**.  Kefahaman bahasa pengaturcaraan Python 3; pelajaran ini menggunakan input, gelung, pembacaan fail dan tatasusunan.
+- **Visual Studio Code + sambungan**. Kami akan menggunakan Visual Studio Code dan sambungan Python-nya. Anda juga boleh menggunakan IDE Python pilihan anda.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) ialah pustaka pemprosesan teks ringkas untuk Python. Ikut arahan di laman TextBlob untuk memasangnya pada sistem anda (pasang juga korpus seperti yang ditunjukkan di bawah):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Petua: Anda boleh menjalankan Python secara langsung dalam persekitaran VS Code. Semak [dokumen](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) untuk maklumat lanjut.
+> 💡 Petua: Anda boleh menjalankan Python secara terus dalam persekitaran VS Code. Rujuk [dokumentasi](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) untuk maklumat lanjut.
 
-## Berbicara dengan mesin
+## Berkomunikasi dengan mesin
 
-Sejarah usaha untuk membuat komputer memahami bahasa manusia telah berlangsung selama beberapa dekad, dan salah seorang saintis terawal yang mempertimbangkan pemprosesan bahasa semula jadi ialah *Alan Turing*.
+Sejarah usaha untuk membuat komputer memahami bahasa manusia bermula sejak beberapa dekad lalu, dan salah seorang saintis terawal yang mengkaji pemprosesan bahasa semula jadi ialah *Alan Turing*.
 
-### Ujian 'Turing'
+### “Ujian Turing”
 
-Apabila Turing sedang menyelidik *kecerdasan buatan* pada tahun 1950-an, beliau mempertimbangkan sama ada ujian perbualan boleh diberikan kepada manusia dan komputer (melalui korespondensi bertulis) di mana manusia dalam perbualan itu tidak pasti sama ada mereka sedang berbual dengan manusia lain atau komputer.
+Semasa Turing mengkaji *kecerdasan buatan* pada tahun 1950-an, beliau mempertimbangkan sama ada ujian perbualan boleh diberikan kepada manusia dan komputer (melalui surat-menyurat bertulis) yang menyebabkan manusia dalam perbualan itu tidak pasti sama ada mereka sedang berbual dengan manusia lain atau komputer.
 
-Jika, selepas tempoh perbualan tertentu, manusia tidak dapat menentukan sama ada jawapan itu daripada komputer atau tidak, maka bolehkah komputer itu dikatakan *berfikir*?
+Jika, selepas tempoh perbualan tertentu, manusia itu tidak dapat menentukan sama ada jawapan tersebut datang daripada komputer, bolehkah komputer itu dikatakan sedang *berfikir*?
 
-### Inspirasi - 'permainan tiruan'
+### Inspirasi - “permainan penyamaran”
 
-Idea ini datang daripada permainan parti yang dipanggil *The Imitation Game* di mana seorang penyiasat berada sendirian di dalam bilik dan ditugaskan untuk menentukan siapa di antara dua orang (di bilik lain) adalah lelaki dan perempuan masing-masing. Penyiasat boleh menghantar nota, dan mesti cuba memikirkan soalan di mana jawapan bertulis mendedahkan jantina orang misteri. Sudah tentu, pemain di bilik lain cuba mengelirukan penyiasat dengan menjawab soalan sedemikian rupa untuk mengelirukan atau mengelirukan penyiasat, sambil juga memberikan penampilan menjawab dengan jujur.
+Idea ini tercetus daripada permainan parti yang dipanggil *The Imitation Game* yang menempatkan seorang penyoal bersendirian di dalam bilik dan menugaskannya untuk menentukan yang mana satu daripada dua orang (di bilik lain) masing-masing lelaki dan perempuan. Penyoal boleh menghantar nota dan perlu cuba memikirkan soalan yang jawapan bertulisnya dapat mendedahkan jantina orang yang tidak dikenalinya itu. Sudah tentu, pemain di bilik lain cuba memperdaya penyoal dengan menjawab soalan sedemikian rupa sehingga mengelirukan atau membingungkannya, sambil memberikan gambaran bahawa mereka menjawab dengan jujur.
 
 ### Membangunkan Eliza
 
-Pada tahun 1960-an, seorang saintis MIT bernama *Joseph Weizenbaum* membangunkan [*Eliza*](https://wikipedia.org/wiki/ELIZA), seorang 'terapis' komputer yang akan bertanya soalan kepada manusia dan memberikan penampilan memahami jawapan mereka. Walau bagaimanapun, walaupun Eliza boleh menguraikan ayat dan mengenal pasti struktur tatabahasa tertentu dan kata kunci untuk memberikan jawapan yang munasabah, ia tidak boleh dikatakan *memahami* ayat tersebut. Jika Eliza diberikan ayat dengan format "**Saya** <u>sedih</u>", ia mungkin menyusun semula dan menggantikan kata-kata dalam ayat untuk membentuk jawapan "Berapa lama **anda telah** <u>sedih</u>". 
+Pada tahun 1960-an, seorang saintis MIT bernama *Joseph Weizenbaum* membangunkan [*Eliza*](https://wikipedia.org/wiki/ELIZA), iaitu “ahli terapi” komputer yang akan bertanya soalan kepada manusia dan memberikan gambaran seolah-olah memahami jawapan mereka. Walau bagaimanapun, walaupun Eliza boleh menghurai ayat serta mengenal pasti binaan tatabahasa dan kata kunci tertentu untuk memberikan jawapan yang munasabah, ia tidak boleh dikatakan *memahami* ayat itu. Jika Eliza diberikan ayat mengikut format "**Saya** <u>sedih</u>” ia mungkin menyusun semula dan menggantikan perkataan dalam ayat untuk membentuk jawapan “Sudah berapa lama **anda berasa** <u>sedih</u>". 
 
-Ini memberikan gambaran bahawa Eliza memahami kenyataan itu dan sedang bertanya soalan susulan, sedangkan sebenarnya, ia hanya menukar masa dan menambah beberapa perkataan. Jika Eliza tidak dapat mengenal pasti kata kunci yang mempunyai jawapan, ia sebaliknya akan memberikan jawapan rawak yang boleh digunakan untuk banyak kenyataan yang berbeza. Eliza boleh dengan mudah dikelirukan, contohnya jika pengguna menulis "**Anda adalah** sebuah <u>basikal</u>", ia mungkin menjawab "Berapa lama **saya telah** sebuah <u>basikal</u>?", bukannya jawapan yang lebih munasabah.
+Hal ini memberikan gambaran bahawa Eliza memahami kenyataan itu dan bertanya soalan susulan, sedangkan sebenarnya ia mengubah kala dan menambahkan beberapa perkataan. Jika Eliza tidak dapat mengenal pasti kata kunci yang mempunyai jawapan, ia sebaliknya akan memberikan jawapan rawak yang mungkin sesuai untuk pelbagai kenyataan. Eliza mudah diperdaya; contohnya, jika pengguna menulis "**Anda ialah** sebuah <u>basikal</u>” ia mungkin menjawab “Sudah berapa lama **saya menjadi** sebuah <u>basikal</u>?”, dan bukannya memberikan jawapan yang lebih bernas.
 
-[![Berbual dengan Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Berbual dengan Eliza")
+[![Berbual dengan Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Klik imej di atas untuk video tentang program ELIZA asal
+> 🎥 Klik imej di atas untuk menonton video tentang program ELIZA yang asal
 
-> Nota: Anda boleh membaca penerangan asal tentang [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) yang diterbitkan pada tahun 1966 jika anda mempunyai akaun ACM. Sebagai alternatif, baca tentang Eliza di [wikipedia](https://wikipedia.org/wiki/ELIZA)
+> Nota: Anda boleh membaca huraian asal tentang [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) yang diterbitkan pada tahun 1966 jika anda mempunyai akaun ACM. Sebagai pilihan, baca tentang Eliza di [Wikipedia](https://wikipedia.org/wiki/ELIZA)
 
-## Latihan - pengekodan bot perbualan asas
+## Latihan - mengekod bot perbualan asas
 
-Bot perbualan, seperti Eliza, adalah program yang mendapatkan input pengguna dan kelihatan memahami serta bertindak balas dengan bijak. Tidak seperti Eliza, bot kita tidak akan mempunyai beberapa peraturan yang memberikan penampilan perbualan yang bijak. Sebaliknya, bot kita hanya akan mempunyai satu keupayaan, iaitu meneruskan perbualan dengan jawapan rawak yang mungkin berfungsi dalam hampir mana-mana perbualan remeh.
+Bot perbualan seperti Eliza ialah program yang mendapatkan input pengguna dan kelihatan seolah-olah memahami serta memberikan respons dengan bijak. Tidak seperti Eliza, bot kita tidak akan mempunyai beberapa peraturan yang membuatnya kelihatan seolah-olah mampu berbual dengan bijak. Sebaliknya, bot kita hanya mempunyai satu kebolehan, iaitu meneruskan perbualan dengan respons rawak yang mungkin sesuai dalam hampir semua perbualan ringkas.
 
 ### Rancangan
 
-Langkah-langkah anda semasa membina bot perbualan:
+Langkah-langkah untuk membina bot perbualan:
 
-1. Cetak arahan yang menasihati pengguna cara berinteraksi dengan bot
+1. Paparkan arahan yang menerangkan cara pengguna berinteraksi dengan bot
 2. Mulakan gelung
    1. Terima input pengguna
-   2. Jika pengguna meminta keluar, maka keluar
-   3. Proses input pengguna dan tentukan jawapan (dalam kes ini, jawapan adalah pilihan rawak daripada senarai kemungkinan jawapan generik)
-   4. Cetak jawapan
+   2. Jika pengguna meminta untuk keluar, tamatkan program
+   3. Proses input pengguna dan tentukan respons (dalam kes ini, respons ialah pilihan rawak daripada senarai respons umum yang mungkin)
+   4. Paparkan respons
 3. Kembali ke langkah 2
 
 ### Membina bot
 
-Mari kita bina bot seterusnya. Kita akan mulakan dengan mendefinisikan beberapa frasa.
+Mari kita bina bot ini sekarang. Kita akan bermula dengan mentakrifkan beberapa frasa.
 
-1. Cipta bot ini sendiri dalam Python dengan jawapan rawak berikut:
+1. Cipta bot ini sendiri dalam Python dengan respons rawak berikut:
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Mari kita bina bot seterusnya. Kita akan mulakan dengan mendefinisikan beberapa 
                         "Did you catch the game last night?"]
     ```
 
-    Berikut adalah beberapa output contoh untuk panduan anda (input pengguna adalah pada baris yang bermula dengan `>`):
+    Berikut ialah contoh output sebagai panduan (input pengguna berada pada baris yang bermula dengan `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,38 +133,40 @@ Mari kita bina bot seterusnya. Kita akan mulakan dengan mendefinisikan beberapa 
     It was nice talking to you, goodbye!
     ```
 
-    Satu penyelesaian yang mungkin untuk tugas ini adalah [di sini](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    Satu penyelesaian yang mungkin untuk tugasan ini ialah [di sini](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Berhenti dan pertimbangkan
+    ✅ Stop and consider
 
-    1. Adakah anda fikir jawapan rawak akan 'mengelirukan' seseorang untuk berfikir bahawa bot sebenarnya memahami mereka?
-    2. Apakah ciri yang diperlukan oleh bot untuk menjadi lebih berkesan?
-    3. Jika bot benar-benar boleh 'memahami' maksud ayat, adakah ia perlu 'mengingati' maksud ayat sebelumnya dalam perbualan juga?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
 ## 🚀Cabaran
 
-Pilih salah satu elemen "berhenti dan pertimbangkan" di atas dan cuba melaksanakannya dalam kod atau tulis penyelesaian di atas kertas menggunakan pseudokod.
+Pilih salah satu unsur “berhenti dan pertimbangkan” di atas, kemudian cuba melaksanakannya dalam kod atau tulis penyelesaian di atas kertas menggunakan pseudokod.
 
-Dalam pelajaran seterusnya, anda akan belajar tentang beberapa pendekatan lain untuk menguraikan bahasa semula jadi dan pembelajaran mesin.
+Dalam pelajaran seterusnya, anda akan mempelajari beberapa pendekatan lain untuk menghurai bahasa semula jadi dan menggunakan pembelajaran mesin.
 
-## [Kuiz pasca-kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Ulasan & Kajian Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Lihat rujukan di bawah sebagai peluang pembacaan lanjut.
+Lihat rujukan di bawah untuk bahan bacaan lanjut.
 
 ### Rujukan
 
-1. Schubert, Lenhart, "Computational Linguistics", *The Stanford Encyclopedia of Philosophy* (Spring 2020 Edition), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "About WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
+1. Schubert, Lenhart, “Linguistik Pengkomputeran”, *The Stanford Encyclopedia of Philosophy* (Edisi Musim Bunga 2020), Edward N. Zalta (penyunting), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Princeton University, “Perihal WordNet.” [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
 
 ## Tugasan 
 
-[Carian bot](assignment.md)
+[Cari bot](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

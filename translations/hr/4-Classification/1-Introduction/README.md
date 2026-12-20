@@ -1,59 +1,59 @@
 # Uvod u klasifikaciju
 
-U ovih četiri lekcije istražit ćete temeljni fokus klasičnog strojnog učenja - _klasifikaciju_. Proći ćemo kroz korištenje različitih algoritama klasifikacije s datasetom o svim briljantnim kuhinjama Azije i Indije. Nadamo se da ste gladni!
+U ovim četirima lekcijama istražit ćete temeljno područje klasičnog strojnog učenja – _klasifikaciju_. Proći ćemo kroz upotrebu različitih algoritama klasifikacije na skupu podataka o svim sjajnim kuhinjama Azije i Indije. Nadamo se da ste gladni!
 
-![samo prstohvat!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![samo prstohvat!](../../../../translated_images/hr/pinch.1b035ec9ba7e0d40.webp)
 
-> Proslavite pan-azijske kuhinje u ovim lekcijama! Slika: [Jen Looper](https://twitter.com/jenlooper)
+> Proslavite panazijske kuhinje u ovim lekcijama! Slika autora [Jen Looper](https://twitter.com/jenlooper)
 
-Klasifikacija je oblik [nadziranog učenja](https://wikipedia.org/wiki/Supervised_learning) koji ima mnogo zajedničkog s tehnikama regresije. Ako je strojno učenje usmjereno na predviđanje vrijednosti ili naziva stvari pomoću podataka, tada se klasifikacija općenito dijeli u dvije skupine: _binarna klasifikacija_ i _višeklasna klasifikacija_.
+Klasifikacija je oblik [nadziranog učenja](https://wikipedia.org/wiki/Supervised_learning) koji ima mnogo toga zajedničkog s regresijskim tehnikama. Ako se strojno učenje bavi predviđanjem vrijednosti ili naziva za stvari pomoću skupova podataka, klasifikacija općenito pripada jednoj od dviju skupina: _binarna klasifikacija_ i _višeklasna klasifikacija_.
 
-[![Uvod u klasifikaciju](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Uvod u klasifikaciju")
+[![Uvod u klasifikaciju](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Kliknite na sliku iznad za video: John Guttag s MIT-a predstavlja klasifikaciju
+> 🎥 Kliknite gornju sliku za videozapis: John Guttag s MIT-a predstavlja klasifikaciju
 
 Zapamtite:
 
-- **Linearna regresija** pomogla vam je predvidjeti odnose između varijabli i napraviti točna predviđanja o tome gdje će novi podatak pasti u odnosu na tu liniju. Na primjer, mogli ste predvidjeti _koja će cijena bundeve biti u rujnu u usporedbi s prosincem_.
-- **Logistička regresija** pomogla vam je otkriti "binarne kategorije": na ovoj cjenovnoj razini, _je li bundeva narančasta ili nije narančasta_?
+- **Linearna regresija** pomogla vam je predvidjeti odnose između varijabli i točno predvidjeti gdje bi se nova podatkovna točka nalazila u odnosu na taj pravac. Tako ste mogli predvidjeti _kolika bi bila cijena bundeve u rujnu u odnosu na prosinac_, na primjer.
+- **Logistička regresija** pomogla vam je otkriti „binarne kategorije”: pri ovoj cijeni, _je li ova bundeva narančasta ili nije_?
 
-Klasifikacija koristi različite algoritme za određivanje drugih načina dodjeljivanja oznake ili klase podatkovnoj točki. Radit ćemo s ovim podacima o kuhinjama kako bismo vidjeli možemo li, promatrajući skup sastojaka, odrediti iz koje kuhinje potječu.
+Klasifikacija koristi različite algoritme za određivanje drugih načina utvrđivanja oznake ili klase podatkovne točke. Radimo s ovim podacima o kuhinjama da vidimo možemo li, promatrajući skupinu sastojaka, odrediti kuhinju njihova podrijetla.
 
-## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [Ova lekcija dostupna je i na R jeziku!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [Ova je lekcija dostupna u jeziku R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Uvod
 
-Klasifikacija je jedna od temeljnih aktivnosti istraživača strojnog učenja i podatkovnih znanstvenika. Od osnovne klasifikacije binarne vrijednosti ("je li ovaj email spam ili nije?"), do složene klasifikacije i segmentacije slika pomoću računalnog vida, uvijek je korisno moći razvrstati podatke u klase i postavljati pitanja o njima.
+Klasifikacija je jedna od temeljnih aktivnosti istraživača strojnog učenja i podatkovnog znanstvenika. Od osnovne klasifikacije binarne vrijednosti („je li ova e-pošta neželjena pošta ili nije?”), do složene klasifikacije i segmentacije slika pomoću računalnog vida, uvijek je korisno moći razvrstati podatke u klase i postavljati im pitanja.
 
-Da bismo proces izrazili na znanstveniji način, vaša metoda klasifikacije stvara prediktivni model koji vam omogućuje mapiranje odnosa između ulaznih varijabli i izlaznih varijabli.
+Znanstvenije rečeno, vaša metoda klasifikacije stvara prediktivni model koji vam omogućuje preslikavanje odnosa između ulaznih i izlaznih varijabli.
 
-![binarna vs. višeklasna klasifikacija](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![binarna nasuprot višeklasnoj klasifikaciji](../../../../translated_images/hr/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Binarni i višeklasni problemi za algoritme klasifikacije. Infografika: [Jen Looper](https://twitter.com/jenlooper)
+> Binarni i višeklasni problemi koje algoritmi klasifikacije trebaju riješiti. Infografika autora [Jen Looper](https://twitter.com/jenlooper)
 
-Prije nego što započnemo proces čišćenja podataka, njihove vizualizacije i pripreme za zadatke strojnog učenja, naučimo malo više o različitim načinima na koje se strojno učenje može koristiti za klasifikaciju podataka.
+Prije nego što počnemo čistiti podatke, vizualizirati ih i pripremati za zadatke strojnog učenja, naučimo nešto o različitim načinima na koje se strojno učenje može koristiti za klasifikaciju podataka.
 
-Izvedena iz [statistike](https://wikipedia.org/wiki/Statistical_classification), klasifikacija pomoću klasičnog strojnog učenja koristi značajke, poput `smoker`, `weight` i `age`, kako bi odredila _vjerojatnost razvoja određene bolesti_. Kao tehnika nadziranog učenja slična regresijskim vježbama koje ste ranije izvodili, vaši podaci su označeni, a algoritmi strojnog učenja koriste te oznake za klasifikaciju i predviđanje klasa (ili 'značajki') skupa podataka te njihovo dodjeljivanje grupi ili ishodu.
+Izvedena iz [statistike](https://wikipedia.org/wiki/Statistical_classification), klasifikacija koja se koristi u klasičnom strojnom učenju upotrebljava značajke, kao što su `smoker`, `weight`, i `age` za određivanje _vjerojatnosti razvoja bolesti X_. Kao tehnika nadziranog učenja, slična regresijskim vježbama koje ste ranije izvodili, vaši podaci imaju oznake, a algoritmi strojnog učenja koriste te oznake za klasifikaciju i predviđanje klasa (ili „značajki”) skupa podataka te njihovo razvrstavanje u skupinu ili ishod.
 
-✅ Zastanite na trenutak i zamislite skup podataka o kuhinjama. Na što bi višeklasni model mogao odgovoriti? Na što bi binarni model mogao odgovoriti? Što ako želite odrediti koristi li određena kuhinja vjerojatno piskavicu? Što ako želite vidjeti možete li, s obzirom na vrećicu namirnica punu zvjezdastog anisa, artičoka, cvjetače i hrena, pripremiti tipično indijsko jelo?
+✅ Zastanite na trenutak i zamislite skup podataka o kuhinjama. Na koje bi pitanje mogao odgovoriti višeklasni model? A na koje binarni model? Što ako želite utvrditi je li vjerojatno da se u određenoj kuhinji upotrebljava piskavica? Što ako želite provjeriti možete li, uz vrećicu namirnica punu zvjezdastog anisa, artičoka, cvjetače i hrena, pripremiti tipično indijsko jelo?
 
-[![Lude misteriozne košare](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Lude misteriozne košare")
+[![Lude čudne košarice](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Kliknite na sliku iznad za video. Cijela premisa emisije 'Chopped' je 'misteriozna košara' u kojoj kuhari moraju pripremiti jelo od nasumično odabranih sastojaka. Sigurno bi ML model pomogao!
+> 🎥 Kliknite gornju sliku za videozapis. Cijela je premisa emisije „Chopped” „misteriozna košarica” u kojoj kuhari moraju pripremiti neko jelo od nasumično odabranih sastojaka. Sigurno bi im model strojnog učenja pomogao!
 
-## Pozdrav 'klasifikatoru'
+## Pozdrav, „klasifikatore”
 
-Pitanje koje želimo postaviti ovom skupu podataka o kuhinjama zapravo je **višeklasno pitanje**, jer imamo nekoliko potencijalnih nacionalnih kuhinja s kojima radimo. S obzirom na skup sastojaka, kojoj od ovih mnogih klasa će podaci pripadati?
+Pitanje koje želimo postaviti o ovom skupu podataka o kuhinjama zapravo je **višeklasno pitanje**, jer imamo nekoliko mogućih nacionalnih kuhinja. U koju će se od ovih brojnih klasa svrstati podaci s obzirom na skupinu sastojaka?
 
-Scikit-learn nudi nekoliko različitih algoritama za klasifikaciju podataka, ovisno o vrsti problema koji želite riješiti. U sljedeće dvije lekcije naučit ćete o nekoliko tih algoritama.
+Scikit-learn nudi nekoliko različitih algoritama za klasifikaciju podataka, ovisno o vrsti problema koji želite riješiti. U sljedeće dvije lekcije upoznat ćete neke od tih algoritama.
 
-## Vježba - očistite i uravnotežite svoje podatke
+## Vježba – očistite i uravnotežite podatke
 
-Prvi zadatak prije početka ovog projekta je očistiti i **uravnotežiti** svoje podatke kako biste dobili bolje rezultate. Počnite s praznom datotekom _notebook.ipynb_ u korijenu ove mape.
+Prvi zadatak prije početka ovog projekta jest očistiti podatke i istražiti kako **uravnotežiti** ih. Započnite s praznom datotekom _notebook.ipynb_ u korijenu ove mape.
 
-Prvo što trebate instalirati je [imblearn](https://imbalanced-learn.org/stable/). Ovo je Scikit-learn paket koji će vam omogućiti bolje uravnoteženje podataka (o ovom zadatku ćete naučiti više za trenutak).
+Prvo što treba instalirati jest [imblearn](https://imbalanced-learn.org/stable/). Ovo je paket Scikit-learn koji će vam omogućiti bolje uravnoteženje podataka (o ovom ćete zadatku uskoro saznati više).
 
 1. Za instalaciju `imblearn`, pokrenite `pip install`, ovako:
 
@@ -61,7 +61,7 @@ Prvo što trebate instalirati je [imblearn](https://imbalanced-learn.org/stable/
     pip install imblearn
     ```
 
-1. Uvezite pakete potrebne za uvoz i vizualizaciju podataka, također uvezite `SMOTE` iz `imblearn`.
+1. Uvezite pakete potrebne za uvoz i vizualizaciju podataka, a uvezite i `SMOTE` iz `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,15 +71,15 @@ Prvo što trebate instalirati je [imblearn](https://imbalanced-learn.org/stable/
     from imblearn.over_sampling import SMOTE
     ```
 
-    Sada ste spremni za uvoz podataka.
+    Sada ste spremni za čitanje i uvoz podataka.
 
-1. Sljedeći zadatak je uvoz podataka:
+1. Sljedeći je zadatak uvesti podatke:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   Korištenje `read_csv()` učitat će sadržaj csv datoteke _cusines.csv_ i smjestiti ga u varijablu `df`.
+   Pomoću `read_csv()` pročitat ćete sadržaj csv datoteke _cusines.csv_ i smjestiti ga u varijablu `df`.
 
 1. Provjerite oblik podataka:
 
@@ -99,7 +99,7 @@ Prvo što trebate instalirati je [imblearn](https://imbalanced-learn.org/stable/
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Dobijte informacije o ovim podacima pozivom `info()`:
+1. Dohvatite informacije o tim podacima pozivom `info()`:
 
     ```python
     df.info()
@@ -115,21 +115,21 @@ Prvo što trebate instalirati je [imblearn](https://imbalanced-learn.org/stable/
     memory usage: 7.2+ MB
     ```
 
-## Vježba - učenje o kuhinjama
+## Vježba – upoznavanje kuhinja
 
-Sada rad postaje zanimljiviji. Otkrijmo distribuciju podataka po kuhinji.
+Sada posao postaje zanimljiviji. Otkrijmo raspodjelu podataka za svaku kuhinju 
 
-1. Prikaz podataka kao stupaca pozivom `barh()`:
+1. Prikažite podatke kao stupce pozivom `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![distribucija podataka o kuhinjama](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![raspodjela podataka o kuhinjama](../../../../translated_images/hr/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Postoji ograničen broj kuhinja, ali distribucija podataka je neujednačena. To možete popraviti! Prije toga, istražite malo više.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Saznajte koliko je podataka dostupno po kuhinji i ispišite ih:
+1. Saznajte koliko je podataka dostupno za svaku kuhinju i ispišite ih:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -155,11 +155,11 @@ Sada rad postaje zanimljiviji. Otkrijmo distribuciju podataka po kuhinji.
     korean df: (799, 385)
     ```
 
-## Otkrijte sastojke
+## Otkrivanje sastojaka
 
-Sada možete dublje istražiti podatke i saznati koji su tipični sastojci po kuhinji. Trebali biste očistiti ponavljajuće podatke koji stvaraju konfuziju između kuhinja, pa naučimo o ovom problemu.
+Sada možete dublje istražiti podatke i saznati koji su tipični sastojci za svaku kuhinju. Trebali biste ukloniti ponavljajuće podatke koji stvaraju zabunu među kuhinjama, pa ćemo istražiti taj problem.
 
-1. Napravite funkciju `create_ingredient()` u Pythonu za stvaranje dataframea sastojaka. Ova funkcija će započeti uklanjanjem nevažnog stupca i sortirati sastojke prema njihovom broju:
+1. Stvorite funkciju `create_ingredient()` u Pythonu za izradu podatkovnog okvira sa sastojcima. Ta će funkcija najprije izbaciti nekorisni stupac, a zatim razvrstati sastojke prema broju pojavljivanja:
 
     ```python
     def create_ingredient_df(df):
@@ -170,16 +170,16 @@ Sada možete dublje istražiti podatke i saznati koji su tipični sastojci po ku
         return ingredient_df
     ```
 
-   Sada možete koristiti tu funkciju kako biste dobili ideju o deset najpopularnijih sastojaka po kuhinji.
+   Sada tu funkciju možete upotrijebiti da biste saznali deset najpopularnijih sastojaka za svaku kuhinju.
 
-1. Pozovite `create_ingredient()` i prikažite rezultate pozivom `barh()`:
+1. Pozovite `create_ingredient()` i iscrtajte graf pozivom `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![tajlandska](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![tajlandska](../../../../translated_images/hr/thai.0269dbab2e78bd38.webp)
 
 1. Učinite isto za japanske podatke:
 
@@ -188,36 +188,36 @@ Sada možete dublje istražiti podatke i saznati koji su tipični sastojci po ku
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japanska](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![japanska](../../../../translated_images/hr/japanese.30260486f2a05c46.webp)
 
-1. Sada za kineske sastojke:
+1. A sada kineski sastojci:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![kineska](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![kineska](../../../../translated_images/hr/chinese.e62cafa5309f111a.webp)
 
-1. Prikažite indijske sastojke:
+1. Iscrtajte graf indijskih sastojaka:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![indijska](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![indijska](../../../../translated_images/hr/indian.2c4292002af1a1f9.webp)
 
-1. Na kraju, prikažite korejske sastojke:
+1. Na kraju iscrtajte graf korejskih sastojaka:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![korejska](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![korejska](../../../../translated_images/hr/korean.4a4f0274f3d9805a.webp)
 
-1. Sada uklonite najčešće sastojke koji stvaraju konfuziju između različitih kuhinja, pozivom `drop()`:
+1. Sada uklonite najčešće sastojke koji stvaraju zabunu među različitim kuhinjama pozivom `drop()`: 
 
    Svi vole rižu, češnjak i đumbir!
 
@@ -229,7 +229,9 @@ Sada možete dublje istražiti podatke i saznati koji su tipični sastojci po ku
 
 ## Uravnotežite skup podataka
 
-Sada kada ste očistili podatke, koristite [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Tehnika sintetičkog manjinskog uzorkovanja" - za uravnoteženje podataka.
+Sada kada ste očistili podatke, upotrijebite [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) – „tehniku sintetičkog naduzorkovanja manjinske klase” – da biste ih uravnotežili.
+
+Ovo je samo demonstracija: spremit ćemo očišćene izvorne podatke, a ne ove sintetičke uzorke. U sljedećim lekcijama najprije podijelite podatke, a SMOTE primijenite samo na skupu za treniranje. Ponovno uzorkovanje prije podjele uzrokuje curenje informacija između uzoraka za treniranje i testiranje te može umjetno povećati rezultate evaluacije. Skup za testiranje trebao bi sadržavati samo izvorne uzorke s njihovom prirodnom raspodjelom klasa. Za unakrsnu validaciju upotrijebite `imblearn` cjevovod kako bi se SMOTE pokretao samo unutar svakog skupa za treniranje.
 
 1. Pozovite `fit_resample()`, ova strategija generira nove uzorke interpolacijom.
 
@@ -238,7 +240,7 @@ Sada kada ste očistili podatke, koristite [SMOTE](https://imbalanced-learn.org/
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Uravnoteženjem podataka, postići ćete bolje rezultate pri klasifikaciji. Razmislite o binarnoj klasifikaciji. Ako većina vaših podataka pripada jednoj klasi, ML model će češće predviđati tu klasu, samo zato što za nju ima više podataka. Uravnoteženje podataka uklanja ovu neravnotežu.
+    Uravnoteženjem podataka dobit ćete bolje rezultate pri njihovoj klasifikaciji. Razmislite o binarnoj klasifikaciji. Ako većina podataka pripada jednoj klasi, model strojnog učenja češće će predviđati tu klasu samo zato što za nju ima više podataka. Uravnoteženje podataka pomaže ukloniti ovu neravnotežu. 
 
 1. Sada možete provjeriti broj oznaka po sastojku:
 
@@ -264,41 +266,43 @@ Sada kada ste očistili podatke, koristite [SMOTE](https://imbalanced-learn.org/
     Name: cuisine, dtype: int64
     ```
 
-    Podaci su sada čisti, uravnoteženi i vrlo ukusni!
+    Podaci su lijepo očišćeni, uravnoteženi i vrlo ukusni! 
 
-1. Posljednji korak je spremanje uravnoteženih podataka, uključujući oznake i značajke, u novi dataframe koji se može izvesti u datoteku:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Možete još jednom pogledati podatke koristeći `transformed_df.head()` i `transformed_df.info()`. Spremite kopiju ovih podataka za korištenje u budućim lekcijama:
+1. Posljednji je korak spojiti izvorne oznake i očišćene značajke, čuvajući neuravnotežene podatke za buduće lekcije:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Ovaj svježi CSV sada se nalazi u korijenskoj mapi podataka.
+1. Podatke možete još jednom pregledati pomoću `cleaned_df.head()` i `cleaned_df.info()`. Spremite kopiju tih podataka za buduće lekcije:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Ova nova CSV datoteka sada se nalazi u korijenskoj mapi podataka.
 
 ---
 
 ## 🚀Izazov
 
-Ovaj kurikulum sadrži nekoliko zanimljivih skupova podataka. Pregledajte mape `data` i provjerite sadrže li neki skupovi podataka koji bi bili prikladni za binarnu ili višeklasnu klasifikaciju? Koja biste pitanja postavili ovom skupu podataka?
+Ovaj nastavni program sadrži nekoliko zanimljivih skupova podataka. Istražite `data` mape i provjerite sadrže li skupove podataka prikladne za binarnu ili višeklasnu klasifikaciju. Koja biste pitanja postavili o tom skupu podataka?
 
-## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Istražite SMOTE-ov API. Za koje slučajeve upotrebe je najprikladniji? Koje probleme rješava?
+Istražite API za SMOTE. Za koje je slučajeve upotrebe najprikladniji? Koje probleme rješava?
 
 ## Zadatak 
 
-[Istrazite metode klasifikacije](assignment.md)
+[Istražite metode klasifikacije](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,31 +1,31 @@
-# မက်ရှင်လေ့လာမှုအတွက် ကလပ်စတာအမျိုးအစား မော်ဒယ်များ
+# စက်သင်ယူမှုအတွက် အစုဖွဲ့ခြင်း မော်ဒယ်များ
 
-ကလပ်စတာက မက်ရှင်လေ့လာမှုလုပ်ငန်းတစ်ခုဖြစ်ပြီး ပစ္စည်းများသည် တူညီသောပစ္စည်းများကို ရှာဖွေကာ ကလပ်စတာဟုခေါ်သောအုပ်စုများသို့ စုစည်းပေးသည်။ ကလပ်စတာသည် မက်ရှင်လေ့လာမှုတွင် အခြားနည်းလမ်းများနှင့် ကွဲပြားသည့်အချက်မှာ ပရိုဆက်များသည် အလိုအလျောက်ဖြစ်ပွားခြင်း ဖြစ်ပြီး၊ ၎င်းသည် supervised learning (ထိန်းကြပ်သင်ကြားမှု) နှင့် ဆန့်ကျင်နေသောအရာဟု ဆိုနိုင်သည်။
+အစုဖွဲ့ခြင်းဆိုသည်မှာ အချင်းချင်း ဆင်တူသော အရာဝတ္ထုများကို ရှာဖွေပြီး အစုများဟုခေါ်သော အုပ်စုများအဖြစ် စုဖွဲ့သည့် စက်သင်ယူမှုလုပ်ငန်းတစ်ခုဖြစ်သည်။ အစုဖွဲ့ခြင်းနှင့် စက်သင်ယူမှု၏ အခြားနည်းလမ်းများ ကွာခြားသည်မှာ ဤလုပ်ငန်းစဉ်သည် အလိုအလျောက် ဖြစ်ပေါ်ခြင်းဖြစ်သည်။ အမှန်မှာ ကြီးကြပ်သင်ယူမှု၏ ဆန့်ကျင်ဘက်ဟုပင် ဆိုနိုင်သည်။
 
-## ဒေသဆိုင်ရာ အကြောင်းအရာ။ ညီဂျီးရီးယား ပြည်သူ့ ရောနှောဂီတအရသာအတွက် ကလပ်စတာ မော်ဒယ်များ 🎧
+## ဒေသဆိုင်ရာခေါင်းစဉ်- နိုင်ဂျီးရီးယားပရိသတ်များ၏ ဂီတအကြိုက်အတွက် အစုဖွဲ့ခြင်း မော်ဒယ်များ 🎧
 
-ညီဂျီးရီးယား၏ အမျိုးမျိုးသော ပြည်သူ့အုပ်စုများသည် အမျိုးမျိုးသောဂီတအရသာများရှိသည်။ Spotify မှ ရယူထားသည့် ဒေတာကို အသုံးပြုကာ ([ဒီဆောင်းပါး](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421) မှ စိတ်ဓာတ်ယူ၍) ညီဂျီးရီးယားတွင် လူနှစ်သက်သောဂီတများကို ကြည့်မည်။ ဒီ dataset တွင် သီချင်းအမျိုးမျိုး၏ 'danceability' အမှတ်၊ 'acousticness'၊ အသံကြိမ်နှုန်း၊ 'speechiness'၊ လူကြိုက်နှုန်းနှင့် စွမ်းအင်တို့အကြောင်း ပါဝင်သည်။ ဒီဒေတာတွင် ပုံစံများကို ရှာဖွေတွေ့ရှိရမည်ဖြစ်၍ စိတ်ဝင်စားဖွယ်ကောင်းပါသည်။
+နိုင်ဂျီးရီးယားပရိသတ်များတွင် မတူညီသော ဂီတအကြိုက်များ ရှိကြသည်။ Spotify မှ စုဆောင်းရယူထားသော ဒေတာကို အသုံးပြုပြီး (ကို အခြေခံထားသည့် [ဤဆောင်းပါး](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421))ကို ကြည့်ကာ နိုင်ဂျီးရီးယားတွင် လူကြိုက်များသော တေးဂီတအချို့ကို လေ့လာကြည့်ကြစို့။ ဤဒေတာအစုတွင် သီချင်းအမျိုးမျိုး၏ 'ကခုန်နိုင်မှု' ရမှတ်၊ 'အသံပိုင်းဆိုင်ရာ'၊ အသံကျယ်မှု၊ 'စကားပြောသံပါဝင်မှု'၊ လူကြိုက်များမှုနှင့် စွမ်းအင်တို့အကြောင်း ဒေတာများ ပါဝင်သည်။ ဤဒေတာထဲမှ ပုံစံများကို ရှာဖွေတွေ့ရှိရခြင်းမှာ စိတ်ဝင်စားဖွယ်ဖြစ်မည်။!
 
-![A turntable](../../../translated_images/my/turntable.f2b86b13c53302dc.webp)
+![ဓာတ်စက်ပြားဖွင့်စက်](../../../translated_images/my/turntable.f2b86b13c53302dc.webp)
 
-> ဓာတ်ပုံကို <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> မှ <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> တွင်
+> ဓာတ်ပုံရိုက်ကူးသူ <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> ဖြစ်ပြီး <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-ဒီသင်ခန်းစာတွဲတွင် သင်သည် ကလပ်စတာနည်းစနစ်များဖြင့် ဒေတာအသစ်များကို ခွဲခြားစိစစ်နိုင်သည့် နည်းလမ်းများကို ရှာဖွေတွေ့ရှိမည်။ ကလပ်စတာသည် သင့်ဒေတာတွင် label မပါသောအခါ အထူးအသုံးဝင်သည်။ label ပါက၊ ယခင်သင်ခန်းစာများတွင် သင်ယူခဲ့သည့် classification နည်းစနစ်များကို အသုံးပြုသင့်သည်။ သို့သော် label မပါသော ဒေတာများကို အုပ်စုခွဲချင်သည့်အခါ ကလပ်စတာသည် ပုံစံများကို ရှာဖွေရန် ကောင်းသောနည်းဖြစ်သည်။
+ဤသင်ခန်းစာစီးရီးတွင် အစုဖွဲ့ခြင်းနည်းစနစ်များကို အသုံးပြု၍ ဒေတာကို ခွဲခြမ်းစိတ်ဖြာရန် နည်းလမ်းသစ်များကို သင်ယူရမည်။ သင့်ဒေတာအစုတွင် အညွှန်းများ မပါဝင်သည့်အခါ အစုဖွဲ့ခြင်းသည် အထူးအသုံးဝင်သည်။ အညွှန်းများ ပါဝင်ပါက ယခင်သင်ခန်းစာများတွင် သင်ယူခဲ့သည့် အမျိုးအစားခွဲခြားခြင်းနည်းစနစ်များက ပိုမိုအသုံးဝင်နိုင်သည်။ သို့သော် အညွှန်းမပါသော ဒေတာများကို အုပ်စုဖွဲ့လိုသည့်အခါ အစုဖွဲ့ခြင်းသည် ပုံစံများကို ရှာဖွေတွေ့ရှိရန် အလွန်ကောင်းမွန်သော နည်းလမ်းတစ်ခုဖြစ်သည်။
 
-> ကလပ်စတာ မော်ဒယ်များရှေ့ပြေးလေ့လာရာတွင် အထောက်အကူ ဖြစ်စေသည့် low-code tools များ ရှိသည်။ ဒီအလုပ်အတွက် [Azure ML](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott) ကို စမ်းကြည့်ပါ။
+> အစုဖွဲ့ခြင်း မော်ဒယ်များနှင့် အလုပ်လုပ်ပုံကို လေ့လာရာတွင် အထောက်အကူဖြစ်စေမည့် ကုဒ်အနည်းငယ်သာ လိုအပ်သော အသုံးဝင်သည့် ကိရိယာများ ရှိပါသည်။ ဤလုပ်ငန်းအတွက် [Azure ML ကို စမ်းသုံးကြည့်ပါ](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## သင်ခန်းစာများ
 
-1. [ကလပ်စတာနည်းစနစ်များ၏ နိဒါန်း](1-Visualize/README.md)
-2. [K-Means ကလပ်စတာ](2-K-Means/README.md)
+1. [အစုဖွဲ့ခြင်းအကြောင်း မိတ်ဆက်](1-Visualize/README.md)
+2. [K-Means အစုဖွဲ့ခြင်း](2-K-Means/README.md)
 
-## အခွင့်အရေးများ
+## ကျေးဇူးတင်လွှာ
 
-ဒီသင်ခန်းစာများကို 🎶 [Jen Looper](https://www.twitter.com/jenlooper) မှ ရေးသားပြီး [Rishit Dagli](https://rishit_dagli/) နှင့် [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) တို့ မှ ပြန်လည်သုံးသပ်မှုကူညီမှုများပါဝင်သည်။
+ဤသင်ခန်းစာများကို 🎶 ဖြင့် ရေးသားပေးခဲ့သူမှာ [Jen Looper](https://www.twitter.com/jenlooper) အထောက်အကူပြု သုံးသပ်ချက်များ ပေးခဲ့သူမှာ [Rishit Dagli](https://twitter.com/rishit_dagli) နှင့် [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) dataset သည် Spotify မှ ကတ်ပြီး Kaggle မှ ရယူထားပါသည်။
+ဤ [နိုင်ဂျီးရီးယား သီချင်းများ](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) ဒေတာအစုကို Spotify မှ စုဆောင်းရယူထားသည့် ဒေတာအဖြစ် Kaggle မှ ရယူထားသည်။
 
-ဒီသင်ခန်းစာဖန်တီးရာတွင် အထောက်အကူဖြစ်လာသည့် အသုံးဝင်သော K-Means နမူနာများမှာ [iris exploration](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), [introductory notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python), နှင့် [hypothetical NGO example](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering) တို့ဖြစ်ပါသည်။
+ဤသင်ခန်းစာကို ဖန်တီးရာတွင် အထောက်အကူပြုခဲ့သော အသုံးဝင်သည့် K-Means ဥပမာများမှာ ဤ [iris လေ့လာစမ်းသပ်မှု](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)၊ ဤ [မိတ်ဆက်မှတ်စုစာအုပ်](https://www.kaggle.com/prashant111/k-means-clustering-with-python)နှင့် Kaggle အသုံးပြုသူ ankandash ၏ စိတ်ကူးယဉ် NGO ဥပမာတို့ဖြစ်ပြီး၊ ယခုအခါ ၎င်းကို ရယူ၍မရတော့ပါ။
 
 ---
 

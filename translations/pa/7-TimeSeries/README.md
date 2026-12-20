@@ -1,26 +1,26 @@
-# ਸਮੇਂ ਦੀ ਸਿਰਿਜ਼ ਅਨੁਮਾਨ ਲਗਾਉਣ ਦਾ ਪਰਿਚਯ
+# ਸਮਾਂ-ਲੜੀ ਪੂਰਵ-ਅਨੁਮਾਨ ਦੀ ਜਾਣ-ਪਛਾਣ
 
-ਸਮੇਂ ਦੀ ਸਿਰਿਜ਼ ਅਨੁਮਾਨ ਕੀ ਹੈ? ਇਹ ਭੂਤਕਾਲ ਦੇ ਰੁਝਾਨਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਦੇ ਹੋਏ ਭਵਿੱਖੀ ਘਟਨਾਵਾਂ ਦੀ ਪੇਸ਼ਗੋਈ ਕਰਨ ਬਾਰੇ ਹੈ।
+ਸਮਾਂ-ਲੜੀ ਪੂਰਵ-ਅਨੁਮਾਨ ਕੀ ਹੈ? ਇਹ ਅਤੀਤ ਦੇ ਰੁਝਾਨਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਕੇ ਭਵਿੱਖ ਦੀਆਂ ਘਟਨਾਵਾਂ ਦਾ ਅਨੁਮਾਨ ਲਗਾਉਣ ਬਾਰੇ ਹੈ।
 
-## ਖੇਤਰੀ ਵਿਸ਼ਾ: ਦੁਨੀਆ ਭਰ ਵਿੱਚ ਵਿਦਿਊਤ ਉਪਯੋਗ ✨
+## ਖੇਤਰੀ ਵਿਸ਼ਾ: ਦੁਨੀਆ ਭਰ ਵਿੱਚ ਬਿਜਲੀ ਦੀ ਵਰਤੋਂ ✨
 
-ਇਨ੍ਹਾਂ ਦੋ ਪਾਠਾਂ ਵਿੱਚ, ਤੁਹਾਨੂੰ ਸਮੇਂ ਦੀ ਸਿਰਿਜ਼ ਅਨੁਮਾਨ ਨਾਲ ਜਾਣੂ ਕਰਵਾਇਆ ਜਾਵੇਗਾ, ਜੋ ਕਿ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਦਾ ਥੋੜ੍ਹਾ ਘੱਟ ਜਾਣਿਆ ਹੋਇਆ ਖੇਤਰ ਹੈ ਪਰ ਉਦਯੋਗ ਅਤੇ ਵਪਾਰਕ ਅਰਜ਼ੀਆਂ ਸਹਿਤ ਹੋਰ ਖੇਤਰਾਂ ਲਈ ਬਹੁਤ ਕੀਮਤੀ ਹੈ। ਜਦੋਂ ਕਿ ਨਿਊਰਲ ਨੈਟਵਰਕ ਨੂੰ ਇਹਨਾਂ ਮਾਡਲਾਂ ਦੀ ਵਰਤੋਂ ਨੂੰ ਬਿਹਤਰ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਅਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਪੁਰਾਣੀ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਪੜ੍ਹਾਂਗੇ ਕਿਉਂਕਿ ਮਾਡਲ ਭੂਤਕਾਲ ਦੇ ਆਧਾਰ 'ਤੇ ਭਵਿੱਖੀ ਪ੍ਰਦਰਸ਼ਨ ਦੀ ਪੇਸ਼ਗੋਈ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।
+ਇਨ੍ਹਾਂ ਦੋ ਪਾਠਾਂ ਵਿੱਚ, ਤੁਹਾਨੂੰ ਸਮਾਂ-ਲੜੀ ਪੂਰਵ-ਅਨੁਮਾਨ ਨਾਲ ਜਾਣੂ ਕਰਵਾਇਆ ਜਾਵੇਗਾ। ਇਹ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਦਾ ਇੱਕ ਕੁਝ ਘੱਟ ਜਾਣਿਆ-ਪਛਾਣਿਆ ਖੇਤਰ ਹੈ, ਪਰ ਉਦਯੋਗ ਅਤੇ ਕਾਰੋਬਾਰੀ ਐਪਲੀਕੇਸ਼ਨਾਂ ਸਮੇਤ ਹੋਰ ਖੇਤਰਾਂ ਲਈ ਬੇਹੱਦ ਲਾਭਦਾਇਕ ਹੈ। ਹਾਲਾਂਕਿ ਨਿਊਰਲ ਨੈੱਟਵਰਕਾਂ ਦੀ ਵਰਤੋਂ ਇਨ੍ਹਾਂ ਮਾਡਲਾਂ ਦੀ ਉਪਯੋਗਤਾ ਵਧਾਉਣ ਲਈ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਅਸੀਂ ਇਨ੍ਹਾਂ ਦਾ ਅਧਿਐਨ ਕਲਾਸੀਕਲ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਕਰਾਂਗੇ, ਜਿੱਥੇ ਮਾਡਲ ਅਤੀਤ ਦੇ ਆਧਾਰ 'ਤੇ ਭਵਿੱਖੀ ਕਾਰਗੁਜ਼ਾਰੀ ਦਾ ਅਨੁਮਾਨ ਲਗਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।
 
-ਸਾਡਾ ਖੇਤਰੀ ਧਿਆਨ ਦੁਨੀਆ ਵਿੱਚ ਵਿਦਿਊਤ ਉਪਯੋਗ 'ਤੇ ਹੈ, ਜੋ ਕਿ ਭੂਤਕਾਲ ਦੇ ਲੋਡ ਦੇ ਪੈਟਰਨ ਦੇ ਆਧਾਰ 'ਤੇ ਭਵਿੱਖੀ ਬਿਜਲੀ ਦੀ ਵਰਤੋਂ ਦੀ ਪੇਸ਼ਗੋਈ ਸਿੱਖਣ ਲਈ ਇੱਕ ਦਿਲਚਸਪ ਡੇਟਾਸੈੱਟ ਹੈ। ਤੁਸੀਂ ਵੇਖ ਸਕਦੇ ਹੋ ਕਿ ਵਪਾਰਕ ਮਾਹੌਲ ਵਿੱਚ ਇਸ ਤਰ੍ਹਾਂ ਦੀ ਪੇਸ਼ਗੋਈ ਕਿੰਨੀ ਮਦਦਗਾਰ ਹੋ ਸਕਦੀ ਹੈ।
+ਸਾਡਾ ਖੇਤਰੀ ਧਿਆਨ ਦੁਨੀਆ ਵਿੱਚ ਬਿਜਲੀ ਦੀ ਵਰਤੋਂ ਉੱਤੇ ਹੈ। ਇਹ ਪਿਛਲੇ ਲੋਡ ਦੇ ਪੈਟਰਨਾਂ ਦੇ ਆਧਾਰ 'ਤੇ ਭਵਿੱਖ ਦੀ ਬਿਜਲੀ ਦੀ ਵਰਤੋਂ ਦਾ ਅਨੁਮਾਨ ਲਗਾਉਣਾ ਸਿੱਖਣ ਲਈ ਇੱਕ ਦਿਲਚਸਪ ਡੇਟਾਸੈੱਟ ਹੈ। ਤੁਸੀਂ ਵੇਖ ਸਕਦੇ ਹੋ ਕਿ ਇਸ ਕਿਸਮ ਦਾ ਪੂਰਵ-ਅਨੁਮਾਨ ਕਾਰੋਬਾਰੀ ਮਾਹੌਲ ਵਿੱਚ ਕਿੰਨਾ ਮਦਦਗਾਰ ਹੋ ਸਕਦਾ ਹੈ।
 
-![electric grid](../../../translated_images/pa/electric-grid.0c21d5214db09ffa.webp)
+![ਬਿਜਲੀ ਗਰਿੱਡ](../../../translated_images/pa/electric-grid.0c21d5214db09ffa.webp)
 
-ਫੋਟੋ [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) ਵੱਲੋਂ ਰਾਜਸਥਾਨ ਵਿੱਚ ਸੜਕ 'ਤੇ ਵਿਦਿਊਤ ਟਾਵਰਾਂ ਦੀ ਹੈ [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+ਤਸਵੀਰ: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) ਰਾਜਸਥਾਨ ਦੀ ਇੱਕ ਸੜਕ ਉੱਤੇ ਬਿਜਲੀ ਦੇ ਟਾਵਰਾਂ ਦੀ ਤਸਵੀਰ, [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## ਪਾਠ
 
-1. [ਸਮੇਂ ਦੀ ਸਿਰਿਜ਼ ਅਨੁਮਾਨ ਦਾ ਪਰਿਚਯ](1-Introduction/README.md)
-2. [ARIMA ਸਮੇਂ ਦੀ ਸਿਰਿਜ਼ ਮਾਡਲ ਬਣਾਉਣਾ](2-ARIMA/README.md)
-3. [ਸਮੇਂ ਦੀ ਸਿਰਿਜ਼ ਅਨੁਮਾਨ ਲਈ ਸਪੋਰਟ ਵੈਕਟਰ ਰਿਗ੍ਰੈੱਸਰ ਬਣਾਉਣਾ](3-SVR/README.md)
+1. [ਸਮਾਂ-ਲੜੀ ਪੂਰਵ-ਅਨੁਮਾਨ ਦੀ ਜਾਣ-ਪਛਾਣ](1-Introduction/README.md)
+2. [ARIMA ਸਮਾਂ-ਲੜੀ ਮਾਡਲ ਬਣਾਉਣਾ](2-ARIMA/README.md)
+3. [ਸਮਾਂ-ਲੜੀ ਪੂਰਵ-ਅਨੁਮਾਨ ਲਈ Support Vector Regressor ਬਣਾਉਣਾ](3-SVR/README.md)
 
-## ਕ੍ਰੈਡਿਟਸ
+## ਸ਼ੁਕਰਾਨੇ
 
-"ਸਮੇਂ ਦੀ ਸਿਰਿਜ਼ ਅਨੁਮਾਨ ਦਾ ਪਰਿਚਯ" ਨੂੰ ⚡️ ਨਾਲ [Francesca Lazzeri](https://twitter.com/frlazzeri) ਅਤੇ [Jen Looper](https://twitter.com/jenlooper) ਵੱਲੋਂ ਲਿਖਿਆ ਗਿਆ ਸੀ। ਇਹ ਨੋਟਬੁਕਸ ਪਹਿਲਾਂ ਆਨਲਾਈਨ [Azure "Deep Learning For Time Series" ਰਿਪੋ](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) ਵਿੱਚ ਦਿਖਾਈ ਦਿੱਤੇ, ਜੋ ਮੁਢਲੀ ਵਾਰ Francesca Lazzeri ਵੱਲੋਂ ਲਿਖਿਆ ਗਿਆ ਸੀ। SVR ਪਾਠ [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD) ਵੱਲੋਂ ਲਿਖਿਆ ਗਿਆ ਸੀ।
+"ਸਮਾਂ-ਲੜੀ ਪੂਰਵ-ਅਨੁਮਾਨ ਦੀ ਜਾਣ-ਪਛਾਣ" ⚡️ ਸਮੇਤ ਲਿਖਿਆ ਗਿਆ [Francesca Lazzeri](https://twitter.com/frlazzeri) ਅਤੇ [Jen Looper](https://twitter.com/jenlooper). ਨੋਟਬੁੱਕਾਂ ਪਹਿਲੀ ਵਾਰ ਆਨਲਾਈਨ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਹੋਈਆਂ [Azure "Deep Learning For Time Series" ਰਿਪੋਜ਼ਟਰੀ](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) ਜੋ ਮੂਲ ਰੂਪ ਵਿੱਚ Francesca Lazzeri ਵੱਲੋਂ ਲਿਖੀਆਂ ਗਈਆਂ ਸਨ। SVR ਪਾਠ ਲਿਖਿਆ ਗਿਆ ਸੀ [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

@@ -1,116 +1,115 @@
 # Įvadas į klasterizavimą
 
-Klasterizavimas yra [nesupervizinio mokymosi](https://wikipedia.org/wiki/Unsupervised_learning) tipas, kuris daro prielaidą, kad duomenų rinkinys nėra pažymėtas arba jo įvestys nėra susietos su iš anksto apibrėžtais išvestimis. Jis naudoja įvairius algoritmus nesuprastiems duomenims rūšiuoti ir pateikti grupes pagal duomenyse pastebėtas tendencijas.
+Klasterizavimas yra tam tikra [neprižiūrimo mokymosi](https://wikipedia.org/wiki/Unsupervised_learning) forma, kai daroma prielaida, kad duomenų rinkinys yra nepažymėtas arba jo įvesties duomenys nesusieti su iš anksto apibrėžtais rezultatais. Įvairiais algoritmais analizuojami nepažymėti duomenys ir, remiantis juose pastebėtais dėsningumais, duomenys suskirstomi į grupes. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![„No One Like You“, PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Spustelėkite aukščiau esančią nuotrauką, norėdami peržiūrėti vaizdo įrašą. Mokydamiesi mašininio mokymosi su klasterizavimu, mėgaukitės Nigerijos Dance Hall dainomis – tai labai vertinamas 2014 metų PSquare kūrinys.
+> 🎥 Spustelėkite vaizdą, kad peržiūrėtumėte vaizdo įrašą. Mokydamiesi mašininio mokymosi ir klasterizavimo, pasiklausykite Nigerijos dancehall muzikos – tai 2014 m. labai populiari PSquare daina.
 
-## [Priešpaskaitinis testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Pasirengimo paskaitai testas](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Įvadas
 
-[Klasterizavimas](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) labai naudingas duomenų tyrimui. Pažiūrėkime, ar jis gali padėti atrasti tendencijas ir modelius, kaip Nigerijos auditorija vartotoja muziką.
+[Klasterizavimas](https://doi.org/10.1007/978-0-387-30164-8_124) labai naudingas tyrinėjant duomenis. Pažiūrėkime, ar jis gali padėti aptikti tendencijas ir dėsningumus, kaip Nigerijos klausytojai vartoja muziką.
 
-✅ Skirkite minutę pagalvoti apie klasterizavimo panaudojimą. Tikrame gyvenime klasterizavimas vyksta, kai turite krūvą skalbinių ir reikia išrūšiuoti šeimos narių drabužius 🧦👕👖🩲. Duomenų moksle klasterizavimas vyksta tada, kai analizuojamos vartotojo nuostatos arba nustatomos bet kokio nepažymėto duomenų rinkinio savybės. Klasterizavimas tam tikra prasme padeda tvarkytis su chaoso supratimu, kaip kojinių stalčius.
+✅ Skirkite minutę pamąstyti apie klasterizavimo paskirtį. Kasdieniame gyvenime klasterizavimas vyksta, kai prieš jus guli skalbinių krūva ir reikia surūšiuoti šeimos narių drabužius 🧦👕👖🩲. Duomenų moksle klasterizavimas taikomas analizuojant naudotojų pomėgius arba nustatant bet kurio nepažymėto duomenų rinkinio ypatybes. Klasterizavimas tam tikra prasme padeda įvesti tvarką chaose – tarsi kojinių stalčiuje.
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![Įvadas į mašininį mokymąsi](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Spustelėkite aukščiau esančią nuotrauką, norėdami peržiūrėti vaizdo įrašą: MIT John Guttag pristato klasterizavimą  
+> 🎥 Spustelėkite vaizdą, kad peržiūrėtumėte vaizdo įrašą: MIT dėstytojas Johnas Guttagas pristato klasterizavimą
 
-Profesionalioje aplinkoje klasterizavimas gali būti naudojamas nustatyti rinkos segmentacijai, pavyzdžiui, kokios amžiaus grupės perka tam tikrus produktus. Kita paskirtis gali būti anomalijų aptikimas, pavyzdžiui, aptikti sukčiavimą kreditinių kortelių operacijų duomenų rinkinyje. Taip pat galite naudoti klasterizavimą navikų nustatymui medicininių nuskaitymų partijoje.
+Profesinėje aplinkoje klasterizavimas gali būti naudojamas, pavyzdžiui, rinkos segmentams nustatyti ir amžiaus grupėms, perkančioms tam tikras prekes, išsiaiškinti. Kitas panaudojimo būdas – anomalijų aptikimas, pavyzdžiui, sukčiavimui aptikti kredito kortelių operacijų duomenų rinkinyje. Klasterizavimą taip pat galima naudoti navikams medicininių vaizdų rinkinyje nustatyti. 
 
-✅ Pagalvokite minutę, kaip galbūt susidūrėte su klasterizavimu „gyvenime“, bankininkystės, elektroninės prekybos ar verslo kontekste.
+✅ Minutėlę pagalvokite, kur galėjote susidurti su klasterizavimu realiame gyvenime – bankininkystės, elektroninės prekybos ar verslo srityje.
 
-> 🎓 Įdomu, kad klasterių analizė kilo antropologijos ir psichologijos srityse 1930-aisiais. Ar galite įsivaizduoti, kaip ji galėjo būti naudojama?
+> 🎓 Įdomu tai, kad klasterių analizė atsirado antropologijos ir psichologijos srityse XX a. ketvirtajame dešimtmetyje. Ar galite įsivaizduoti, kaip ji galėjo būti naudojama?
 
-Kitaip tariant, klasterizavimą galima naudoti paieškos rezultatų grupavimui – pagal pavyzdžiui, pirkinių nuorodas, vaizdus ar atsiliepimus. Klasterizavimas naudingas, kai turite didelį duomenų rinkinį, kurį norite sumažinti ir atlikti išsamesnę analizę, taigi ši technika gali būti panaudota norint pažinti duomenis prieš kuriant kitus modelius.
+Taip pat klasterizavimą galima naudoti paieškos rezultatams grupuoti, pavyzdžiui, pagal apsipirkimo nuorodas, vaizdus ar atsiliepimus. Klasterizavimas naudingas turint didelį duomenų rinkinį, kurį norite sumažinti ir išsamiau išanalizuoti. Todėl šis metodas gali padėti sužinoti apie duomenis prieš kuriant kitus modelius.
 
-✅ Kai jūsų duomenys bus suskirstyti į klasterius, priskiriate jiems klasterio Id, o ši technika naudinga išsaugoti duomenų privatumą; vietoje atskirų duomenų taškų galite nurodyti tik klasterio Id. Ar galite pagalvoti apie kitų priežasčių, dėl kurių būtų geriau naudoti klasterio Id, o ne kitus klasterio elementus identifikuoti?
+✅ Suskirsčius duomenis į klasterius, jiems priskiriamas klasterio ID. Šis metodas gali padėti išsaugoti duomenų rinkinio privatumą: duomenų tašką galima nurodyti pagal jo klasterio ID, o ne pagal labiau atskleidžiančius identifikavimo duomenis. Ar galite sugalvoti kitų priežasčių, kodėl klasteriui identifikuoti rinktumėtės klasterio ID, o ne kitus klasterio elementus?
 
-Pagilinkite žinias apie klasterizavimo metodus šiame [mokymosi modulyje](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+Išsamiau susipažinkite su klasterizavimo metodais šiame [mokymosi modulyje](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Darbo su klasterizavimu pradžia
 
-## Pradžia su klasterizavimu
+[„Scikit-learn“ siūlo daugybę](https://scikit-learn.org/stable/modules/clustering.html) klasterizavimo metodų. Pasirinkimas priklauso nuo jūsų naudojimo atvejo. Remiantis dokumentacija, kiekvienas metodas turi savų privalumų. Toliau pateikiama supaprastinta „Scikit-learn“ palaikomų metodų lentelė ir tinkami jų naudojimo atvejai:
 
-[Scikit-learn siūlo platų](https://scikit-learn.org/stable/modules/clustering.html) klasterizavimo metodų spektrą. Pasirinkimas priklausys nuo naudojimo atvejo. Pagal dokumentaciją, kiekvienas metodas turi įvairių privalumų. Štai supaprastinta lentelė su Scikit-learn palaikomais metodais ir jų tinkamais panaudojimo atvejais:
+| Metodo pavadinimas                  | Naudojimo atvejis                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K vidurkių                      | bendrosios paskirties, indukcinis                                             |
+| Afiniteto sklidimo         | daug nevienodų klasterių, indukcinis                                       |
+| Vidurkio poslinkio                   | daug nevienodų klasterių, indukcinis                                       |
+| Spektrinis klasterizavimas          | nedaug vienodų klasterių, transdukcinis                                       |
+| Ward hierarchinis klasterizavimas | daug apribotų klasterių, transdukcinis                               |
+| Agregacinis klasterizavimas     | daug apribotų klasterių, neeuklidiniai atstumai, transdukcinis               |
+| DBSCAN                       | neplokščia geometrija, nevienodi klasteriai, transdukcinis                       |
+| OPTICS                       | neplokščia geometrija, nevienodo tankio klasteriai, transdukcinis |
+| Gauso mišinių modeliai            | plokščia geometrija, indukcinis                                               |
+| BIRCH                        | didelis duomenų rinkinys su išskirtimis, indukcinis                                 |
 
-| Metodas                       | Panaudojimo atvejis                                                  |
-| :--------------------------- | :------------------------------------------------------------------- |
-| K-Means                      | bendras tikslas, indukcinis                                           |
-| Afiniteto propagacija        | daug, nelyginiai klasteriai, indukcinis                              |
-| Mean-shift                   | daug, nelyginiai klasteriai, indukcinis                              |
-| Spektrinis klasterizavimas  | keli, lygūs klasteriai, transdukcinis                               |
-| Ward hierarchinis klasterizavimas | daug, riboti klasteriai, transdukcinis                             |
-| Agregacinis klasterizavimas | daug, riboti, ne Euklido atstumai, transdukcinis                    |
-| DBSCAN                       | nelygi plokštuma, nelyginiai klasteriai, transdukcinis               |
-| OPTICS                       | nelygi plokštuma, įvairaus tankio nelyginiai klasteriai, transdukcinis |
-| Gauso mišiniai               | plokšti, indukciniai                                                |
-| BIRCH                        | didelis duomenų rinkinys su iškritusiais, indukcinis               |
-
-> 🎓 Kaip kuriame klasterius, labai priklauso nuo to, kaip surenkame duomenų taškus į grupes. Išskleiskime keletą terminų:
+> 🎓 Klasterių sudarymo būdas labai priklauso nuo to, kaip grupuojame duomenų taškus. Aptarkime keletą sąvokų:
 >
-> 🎓 ['Transdukcinis' vs. 'indukcinis'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [„Transdukcinis“ ir „indukcinis“](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Transdukcinė išvada gaunama iš stebimų mokymo atvejų, atitinkančių konkrečius testavimo atvejus. Indukcinė išvada gaunama iš mokymo atvejų, kurie apibrėžia bendras taisykles, kurias vėliau taiko testavimo atvejams.
+> Transdukcinė išvada daroma remiantis stebėtais mokymo pavyzdžiais, kurie susiejami su konkrečiais testavimo atvejais. Indukcinė išvada daroma remiantis mokymo pavyzdžiais, iš kurių išvedamos bendrosios taisyklės, o jos tik tada taikomos testavimo atvejams. 
 > 
-> Pavyzdys: Tarkime, turite duomenų rinkinį, kuris iš dalies pažymėtas. Kai kurie duomenys yra „įrašai“, kiti „CD“, o kai kurie tušti. Jūsų užduotis – pridėti žymas tuštiems. Pasirinkę indukcinį būdą, apmokytumėte modelį ieškoti „įrašų“ ir „CD“ ir priskirti tokius ženklus nepažymėtiems duomenims. Tokiu būdu sunku būtų klasifikuoti „kasetes“. Transdukcinis būdas veiksmingiau tvarkosi su nežinomu duomenų rinkiniu, nes bando grupuoti panašius elementus ir priskiria žymę grupei. Tokiu atveju klasteriai gali atspindėti „apvalius muzikinus daiktus“ ir „kampuotus muzikinus daiktus“.
+> Pavyzdys: įsivaizduokite, kad turite tik iš dalies pažymėtą duomenų rinkinį. Kai kurie elementai yra „plokštelės“, kai kurie – „kompaktiniai diskai“, o kai kurie nepažymėti. Jūsų užduotis – priskirti žymas nepažymėtiems elementams. Pasirinkę indukcinį metodą, išmokytumėte modelį atpažinti „plokšteles“ ir „kompaktinius diskus“, o tada priskirtumėte šias žymas nepažymėtiems duomenims. Taikant šį metodą būtų sunku klasifikuoti elementus, kurie iš tikrųjų yra „kasetės“. Kita vertus, transdukcinis metodas veiksmingiau apdoroja nežinomus duomenis: jis grupuoja panašius elementus, o tada priskiria žymą visai grupei. Šiuo atveju klasteriai galėtų atspindėti „apvalius muzikos objektus“ ir „kvadratinius muzikos objektus“. 
 > 
-> 🎓 ['Nelygi plokštuma' vs. 'plokščia' geometrija](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [„Neplokščia“ ir „plokščia“ geometrija](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Remiantis matematiniais terminais, „nelygi plokštuma“ ir „plokščia“ geometrija reiškia atstumų tarp taškų matavimą pasitelkiant atitinkamai „plokščią“ ([Euklido](https://wikipedia.org/wiki/Euclidean_geometry)) arba „nelygią“ (ne Euklido) geometriją.
+> Matematinėje terminijoje „neplokščia“ ir „plokščia“ geometrija nusako atstumų tarp taškų matavimą „plokščiaisiais“ ([Euklido](https://wikipedia.org/wiki/Euclidean_geometry)) arba „neplokščiaisiais“ (ne Euklido) geometrijos metodais. 
 >
-> Čia „plokščia“ reiškia Euklido geometriją (jos dalis mokoma kaip „plokštumos“ geometrija), o „nelygi“ – ne Euklido geometriją. Kuo geometrija susijusi su mašininiu mokymusi? Kadangi abi sritys remiasi matematika, turi būti bendras būdas matuoti atstumus tarp taškų klasteriuose, ir tai gali būti daroma „plokščiu“ arba „nelygiu“ būdu, priklausomai nuo duomenų pobūdžio. [Euklido atstumai](https://wikipedia.org/wiki/Euclidean_distance) matuojami kaip atkarpos ilgis tarp dviejų taškų. [Ne Euklido atstumai](https://wikipedia.org/wiki/Non-Euclidean_geometry) matuojami palei kreivę. Jei jūsų duomenys, vizualizuojant, atrodo neegzistuojantys plokštumoje, gali prireikti naudoti specializuotą algoritmą.
+>„Plokščia“ geometrija čia reiškia Euklido geometriją (kurios dalis mokoma kaip „plokštumos“ geometrija), o neplokščia – ne Euklido geometriją. Kuo geometrija susijusi su mašininiu mokymusi? Abi sritys pagrįstos matematika, todėl turi būti bendras būdas matuoti atstumus tarp klasterių taškų. Tai galima daryti „plokščiuoju“ arba „neplokščiuoju“ būdu, atsižvelgiant į duomenų pobūdį. [Euklidiniai atstumai](https://wikipedia.org/wiki/Euclidean_distance) matuojami kaip atkarpos tarp dviejų taškų ilgis. [Neeuklidiniai atstumai](https://wikipedia.org/wiki/Non-Euclidean_geometry) matuojami išilgai kreivės. Jei vizualizuoti duomenys, regis, neguli plokštumoje, jiems apdoroti gali prireikti specializuoto algoritmo.
 >
->![Plokščios vs Nelygios geometrijos infografika](../../../../translated_images/lt/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infografika: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Plokščios ir neplokščios geometrijos infografikas](../../../../translated_images/lt/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infografiką sukūrė [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Atstumai'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [„Atstumai“](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Klasteriai apibrėžiami savo atstumo matrica, t. y. atstumais tarp taškų. Šie atstumai gali būti matuojami keliais būdais. Euklido klasteriai apibrėžiami taškų reikšmių vidurkiu ir turi 'centroidą' arba centro tašką. Atstumai matuojami iki to centro taško. Ne Euklido atstumai reiškia 'klustroidus' – tašką, esančią arčiausiai kitų taškų. Klustroidai gali būti apibrėžti skirtingais būdais.
+> Klasteriai apibrėžiami pagal atstumų matricą, pavyzdžiui, atstumus tarp taškų. Šį atstumą galima matuoti keliais būdais. Euklidiniai klasteriai apibrėžiami pagal taškų reikšmių vidurkį ir turi „centroidą“, arba centrinį tašką. Taigi atstumai matuojami iki šio centroido. Neeuklidinių atstumų atveju naudojami „klustroidai“ – taškai, esantys arčiausiai kitų taškų. Klustroidus taip pat galima apibrėžti įvairiais būdais.
 > 
-> 🎓 ['Ribota'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [„Apriboti“](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Ribotas klasterizavimas](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) įterpia 'pusiau prižiūrimą' mokymąsi į šią nesupervizinę metodiką. Taškų ryšiai žymimi kaip 'negali būti susieti' arba 'turi būti susieti', todėl duomenims taikomi tam tikri apribojimai.
+> [Apribotasis klasterizavimas](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) į šį neprižiūrimo mokymosi metodą įtraukia „pusiau prižiūrimą“ mokymąsi. Ryšiai tarp taškų pažymimi kaip „negalima susieti“ arba „būtina susieti“, taip duomenų rinkiniui pritaikant tam tikras taisykles.
 >
-> Pavyzdys: Jei algoritmas darbo laisvėje ant nesutvarkytų arba pusiau pažymėtų duomenų, sugeneruoti klasteriai gali būti prastos kokybės. Aukščiau pavyzdyje klasteriai gali sugrupuoti „apvalius muzikos daiktus“, „kampuotus muzikos daiktus“, „trikampius daiktus“ ir „sausainius“. Jei suteiktume apribojimus arba taisykles („daiktas turi būti pagamintas iš plastiko“, „daiktas turi galėti groti muziką“), tai padėtų algoritmui pasirinkti geriau.
+>Pavyzdys: jei algoritmui leidžiama laisvai analizuoti nepažymėtų arba iš dalies pažymėtų duomenų rinkinį, jo sudaryti klasteriai gali būti nekokybiški. Ankstesniame pavyzdyje klasteriai galėtų grupuoti „apvalius muzikos objektus“, „kvadratinius muzikos objektus“, „trikampius objektus“ ir „sausainius“. Nustačius tam tikrus apribojimus ar taisykles, kurių reikia laikytis („daiktas turi būti pagamintas iš plastiko“, „daiktas turi gebėti skleisti muziką“) algoritmo veiksmus galima „apriboti“, kad jis priimtų geresnius sprendimus.
 > 
-> 🎓 Tankis
+> 🎓 „Tankis“
 > 
-> Duomenys, laikomi „triukšmingais“, priskiriami prie „tankaus“. Atstumai tarp taškų kiekviename klasteryje gali būti mažiau arba labiau tankūs, ar „suspausti“, todėl duomenis reikia analizuoti su tinkamu klasterizavimo metodu. [Šiame straipsnyje](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) parodytas skirtumas tarp K-Means ir HDBSCAN algoritmų, analizuojant triukšmingą duomenų rinkinį su nevienodu klasterių tankiu.
+> „Triukšmingi“ duomenys laikomi „tankiais“. Išnagrinėjus, atstumai tarp taškų kiekviename klasteryje gali pasirodyti esą didesnio arba mažesnio tankio, arba „susigrūdę“, todėl šiuos duomenis reikia analizuoti tinkamu klasterizavimo metodu. [Šiame straipsnyje](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) parodomas skirtumas tarp K vidurkių klasterizavimo ir HDBSCAN algoritmų taikymo tiriant triukšmingą duomenų rinkinį, kuriame klasterių tankis nevienodas.
 
 ## Klasterizavimo algoritmai
 
-Yra daugiau nei 100 klasterizavimo algoritmų, o jų naudojimas priklauso nuo turimų duomenų pobūdžio. Aptarkime kai kuriuos svarbiausius:
+Yra daugiau nei 100 klasterizavimo algoritmų, o jų naudojimas priklauso nuo turimų duomenų pobūdžio. Aptarkime keletą pagrindinių:
 
-- **Hierarchinis klasterizavimas**. Jei objektas klasifikuojamas pagal artimumą prie kito artimo objekto, o ne prie tolimesnio, klasteriai formuojami remiantis narių atstumais iki kitų objektų. Scikit-learn aglomeracinis klasterizavimas yra hierarchinis.
+- **Hierarchinis klasterizavimas**. Jei objektas priskiriamas pagal artumą greta esančiam objektui, o ne tolimesniam, klasteriai sudaromi atsižvelgiant į atstumus tarp jų narių ir kitų objektų. „Scikit-learn“ agregacinis klasterizavimas yra hierarchinis.
 
-   ![Hierarchinio klasterizavimo infografika](../../../../translated_images/lt/hierarchical.bf59403aa43c8c47.webp)
-   > Infografika: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Hierarchinio klasterizavimo infografikas](../../../../translated_images/lt/hierarchical.bf59403aa43c8c47.webp)
+   > Infografiką sukūrė [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Centroidinis klasterizavimas**. Šis populiarus algoritmas reikalauja pasirinkti „k“ – suformuojamų klasterių skaičių, po ko algoritmas nustato klasterio centro tašką ir renkasi duomenis aplink šį tašką. [K-means klasterizavimas](https://wikipedia.org/wiki/K-means_clustering) yra populiari centroidinio klasterizavimo versija. Centras nustatomas pagal artimiausią vidurkį, iš čia ir pavadinimas. Kvadratinis atstumas iki klasterio sumažinamas iki minimumo.
+- **Centroidų klasterizavimas**. Taikant šį populiarų algoritmą reikia pasirinkti „k“, arba sudaromų klasterių skaičių. Tada algoritmas nustato klasterio centrinį tašką ir aplink jį surenka duomenis. [K vidurkių klasterizavimas](https://wikipedia.org/wiki/K-means_clustering) yra populiarus centroidų klasterizavimo variantas. Centras nustatomas pagal artimiausią vidurkį, todėl metodas taip ir vadinamas. Minimizuojamas kvadratinis atstumas nuo klasterio.
 
-   ![Centroidinio klasterizavimo infografika](../../../../translated_images/lt/centroid.097fde836cf6c918.webp)
-   > Infografika: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Centroidų klasterizavimo infografikas](../../../../translated_images/lt/centroid.097fde836cf6c918.webp)
+   > Infografiką sukūrė [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Pasiskirstymo pagrindu klasterizavimas**. Remiasi statistiniu modeliavimu, pagrindinis dėmesys skiriamas nustatyti tikimybę, kad duomenų taškas priklauso klasteriui, ir atitinkamai priskiria jam klasterį. Priklauso Gauso mišinių metodai.
+- **Pasiskirstymu pagrįstas klasterizavimas**. Pasiskirstymu pagrįstas klasterizavimas remiasi statistiniu modeliavimu: nustatoma tikimybė, kad duomenų taškas priklauso klasteriui, ir atitinkamai jam priskiriamas klasteris. Šiam tipui priskiriami Gauso mišinių metodai.
 
-- **Tankio pagrindu klasterizavimas**. Duomenų taškai priskiriami klasteriams pagal jų tankį arba grupavimąsi vienas prie kito. Atstumai tarp tolimų taškų laikomi iškritusiais arba triukšmu. DBSCAN, Mean-shift ir OPTICS algoritmai priklauso šiai klasterizavimo rūšiai.
+- **Tankiu pagrįstas klasterizavimas**. Duomenų taškai priskiriami klasteriams pagal jų tankį, arba susitelkimą vieniems aplink kitus. Toliau nuo grupės esantys taškai laikomi išskirtimis arba triukšmu. DBSCAN, „Mean-shift“ ir OPTICS yra šio tipo klasterizavimo metodai.
 
-- **Tinklelio pagrindu klasterizavimas**. Multimatiniai duomenys paskirstomi į tinklelio langelius, kurie sukuria klasterius.
+- **Tinkleliu pagrįstas klasterizavimas**. Daugiamačiams duomenų rinkiniams sudaromas tinklelis, o duomenys paskirstomi jo langeliuose – taip sukuriami klasteriai.
 
-## Užduotis – klasterizuokite savo duomenis
+## Pratimas – klasterizuokite savo duomenis
 
-Klasterizavimas kaip technika labai palengvinamas geru vizualizavimu, tad pradėkime nuo mūsų muzikos duomenų vizualizavimo. Ši užduotis padės nuspręsti, kurią klasterizavimo metodą efektyviausiai naudoti su šių duomenų pobūdžiu.
+Klasterizavimo metodui labai padeda tinkama vizualizacija, tad pradėkime nuo savo muzikos duomenų vizualizavimo. Šis pratimas padės nuspręsti, kurį klasterizavimo metodą geriausia pasirinkti atsižvelgiant į šių duomenų pobūdį.
 
-1. Atidarykite šį aplanke esantį [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) failą.
+1. Atidarykite [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) failą šiame aplanke.
 
-1. Importuokite `Seaborn` paketą, skirtą geram duomenų vaizdavimui.
+1. Importuokite `Seaborn` paketą, skirtą kokybiškai duomenų vizualizacijai.
 
     ```python
     !pip install seaborn
     ```
 
-1. Užpildykite dainų duomenis iš [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Įkelkite duomenų rėmelį su informacija apie dainas. Pasiruoškite tirti šiuos duomenis importuodami bibliotekas ir išvedami duomenis:
+1. Pridėkite dainų duomenis iš failo [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Įkelkite duomenų rėmelį su informacija apie dainas. Pasiruoškite tyrinėti šiuos duomenis – importuokite bibliotekas ir išveskite duomenis:
 
     ```python
     import matplotlib.pyplot as plt
@@ -120,7 +119,7 @@ Klasterizavimas kaip technika labai palengvinamas geru vizualizavimu, tad pradė
     df.head()
     ```
 
-    Patikrinkite pirmas kelias duomenų eilutes:
+    Peržiūrėkite kelias pirmąsias duomenų eilutes:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -130,13 +129,13 @@ Klasterizavimas kaip technika labai palengvinamas geru vizualizavimu, tad pradė
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Gaukite šiek tiek informacijos apie duomenų rėmelį, iškviesdami `info()`:
+1. Gaukite informacijos apie duomenų kadrą, iškviesdami `info()`:
 
     ```python
     df.info()
     ```
 
-   Išvestis atrodys maždaug taip:
+   Išvestis atrodo taip:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -164,13 +163,13 @@ Klasterizavimas kaip technika labai palengvinamas geru vizualizavimu, tad pradė
     memory usage: 66.4+ KB
     ```
 
-1. Patikrinkite, ar nėra tuščių reikšmių, iškviesdami `isnull()` ir patikrindami, ar suma lygina 0:
+1. Dar kartą patikrinkite, ar nėra nulinių reikšmių, iškviesdami `isnull()` ir įsitikindami, kad suma lygi 0:
 
     ```python
     df.isnull().sum()
     ```
 
-    Atrodo gerai:
+    Viskas gerai:
 
     ```output
     name                0
@@ -209,11 +208,11 @@ Klasterizavimas kaip technika labai palengvinamas geru vizualizavimu, tad pradė
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Jei dirbame su klasterizacija, nekontroliuojama metodu, kuriam nereikia žymėtų duomenų, kodėl šiuos duomenis rodome su žymomis? Duomenų tyrimo etape tai yra naudinga, bet klasterizacijos algoritmams ženklai nėra būtini. Galite tiesiog pašalinti stulpelių antraštes ir nurodyti duomenis pagal stulpelių numerį.
+> 🤔 Jei dirbame su klasterizavimu – neprižiūrimu metodu, kuriam nereikia pažymėtų duomenų, – kodėl rodome šiuos duomenis su žymomis? Duomenų tyrinėjimo etape jos praverčia, tačiau klasterizavimo algoritmams veikti nėra būtinos. Taip pat galėtumėte pašalinti stulpelių antraštes ir duomenis nurodyti pagal stulpelių numerius. 
 
-Pažiūrėkite į bendrą duomenų reikšmių vaizdą. Atkreipkite dėmesį, kad populiarumas gali būti '0', rodantis dainas, neturinčias reitingo. Pašalinkime jas netrukus.
+Peržiūrėkite bendrąsias duomenų reikšmes. Atkreipkite dėmesį, kad populiarumas gali būti „0“ – tai reiškia, kad dainos neturi reitingo. Netrukus tokias reikšmes pašalinsime.
 
-1. Naudokite stulpelinę diagramą, kad sužinotumėte pačias populiariausias žanrus:
+1. Naudokite stulpelinę diagramą, kad sužinotumėte populiariausius žanrus:
 
     ```python
     import seaborn as sns
@@ -225,13 +224,13 @@ Pažiūrėkite į bendrą duomenų reikšmių vaizdą. Atkreipkite dėmesį, kad
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/lt/popular.9c48d84b3386705f.webp)
+    ![populiariausi](../../../../translated_images/lt/popular.9c48d84b3386705f.webp)
 
-✅ Jei norite pamatyti daugiau didžiausių reikšmių, pakeiskite `[:5]` į didesnę reikšmę arba pašalinkite ją, kad matytumėte visas.
+✅ Jei norite pamatyti daugiau didžiausių reikšmių, pakeiskite `[:5]` į didesnę reikšmę arba pašalinkite, kad pamatytumėte visus duomenis.
 
-Atkreipkite dėmesį, kai aukščiausias žanras apibūdinamas kaip 'Missing', tai reiškia, kad Spotify jo neklasifikavo, tad pašalinkime jį.
+Atkreipkite dėmesį: jei populiariausias žanras nurodytas kaip „Missing“, tai reiškia, kad Spotify jo nepriskyrė, todėl pašalinkime tokias reikšmes.
 
-1. Pašalinkite trūkstamus duomenis filtruodami juos
+1. Pašalinkite trūkstamus duomenis juos išfiltruodami
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -242,15 +241,17 @@ Atkreipkite dėmesį, kai aukščiausias žanras apibūdinamas kaip 'Missing', t
     plt.title('Top genres',color = 'blue')
     ```
 
-    Dabar patikrinkite žanrus dar kartą:
+    Dabar dar kartą patikrinkite žanrus:
 
     ![most popular](../../../../translated_images/lt/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Tolimųjų trys žanrai dominuoja šiame duomenų rinkinyje. Susikoncentruokime į `afro dancehall`, `afropop` ir `nigerian pop`, papildomai filtruodami duomenų rinkinį, kad pašalintume viską, kur populiarumas yra 0 (tai reiškia, kad duomenų rinkinyje nebuvo priskirtas populiarumas ir tai gali būti triukšmas mums):
+1. Šiame duomenų rinkinyje aiškiai dominuoja trys populiariausi žanrai. Susitelkime į `afro dancehall`, `afropop`, ir `nigerian pop`, be to, išfiltruokime duomenų rinkinį, kad pašalintume viską, kurio populiarumo reikšmė lygi 0 (tai reiškia, kad duomenų rinkinyje šiems įrašams nebuvo priskirtas populiarumo įvertinimas, todėl mūsų tikslams juos galima laikyti triukšmu):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -258,7 +259,7 @@ Atkreipkite dėmesį, kai aukščiausias žanras apibūdinamas kaip 'Missing', t
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Atlikite greitą testą, ar duomenys rimtai koreliuoja:
+1. Greitai patikrinkite, ar duomenys kaip nors ypač stipriai koreliuoja:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -266,21 +267,21 @@ Atkreipkite dėmesį, kai aukščiausias žanras apibūdinamas kaip 'Missing', t
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/lt/correlation.a9356bb798f5eea5.webp)
+    ![koreliacijos](../../../../translated_images/lt/correlation.a9356bb798f5eea5.webp)
 
-    Vienintelė stipri koreliacija yra tarp `energy` ir `loudness`, kas nėra labai stebinanti, kadangi garsioji muzika dažnai yra gana energinga. Kitais atvejais koreliacijos yra gana silpnos. Įdomu bus pamatyti, ką klasterizacijos algoritmas su šiais duomenimis gali sukurti.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Atkreipkite dėmesį, kad koreliacija nereiškia priežastingumo! Turime koreliacijos įrodymą, bet ne priežastingumo įrodymą. [Juokingas tinklalapis](https://tylervigen.com/spurious-correlations) turi vizualizacijų, kurios pabrėžia šį faktą.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Ar šie duomenys sutampa apie dainos suvokiamą populiarumą ir šokamumą? FacetGrid rodo, kad egzistuoja koncentrinės žiedinės linijos, nepriklausomai nuo žanro. Ar gali būti, kad Nigerijos muzikiniai skoniai sutampa tam tikru šokamumo lygiu šiam žanrui?  
+Ar šiame duomenų rinkinyje matyti dainų suvokiamo populiarumo ir šokamumo konvergencija? FacetGrid rodo koncentrinius apskritimus, kurie išsidėsto vienodai, nepaisant žanro. Galbūt šio žanro Nigerijos klausytojų skonis susitelkia ties tam tikru šokamumo lygiu?  
 
-✅ Išbandykite skirtingus duomenų taškus (energija, garsumas, kalbėjimo intensyvumas) ir daugiau ar skirtingų muzikos žanrų. Ką galite atrasti? Peržiūrėkite `df.describe()` lentelę, kad pamatytumėte bendrą duomenų taškų pasiskirstymą.
+✅ Išbandykite skirtingus duomenų taškus (energy, loudness, speechiness) ir daugiau arba kitokių muzikos žanrų. Ką galite atrasti? Peržiūrėkite `df.describe()` lentelę, kad pamatytumėte bendrą duomenų taškų pasiskirstymą.
 
-### Pratimai – duomenų pasiskirstymas
+### Praktinė užduotis – duomenų pasiskirstymas
 
-Ar šie trys žanrai žymiai skiriasi jų šokamumo suvokimu, remiantis jų populiarumu?
+Ar šie trys žanrai reikšmingai skiriasi tuo, kaip suvokiamas jų šokamumas, atsižvelgiant į populiarumą?
 
-1. Išnagrinėkite mūsų trijų geriausių žanrų duomenų pasiskirstymą populiarumui ir šokamumui duotose x ir y ašyse.
+1. Išnagrinėkite trijų populiariausių žanrų populiarumo ir šokamumo duomenų pasiskirstymą pagal nurodytas x ir y ašis.
 
     ```python
     sns.set_theme(style="ticks")
@@ -292,15 +293,15 @@ Ar šie trys žanrai žymiai skiriasi jų šokamumo suvokimu, remiantis jų popu
     )
     ```
 
-    Galite aptikti koncentrines žiedines linijas aplink bendrą sankirtos tašką, rodantį taškų pasiskirstymą.
+    Galite pastebėti koncentrinius apskritimus aplink bendrą konvergencijos tašką, rodančius taškų pasiskirstymą.
 
-    > 🎓 Atkreipkite dėmesį, kad šis pavyzdys naudoja KDE (Branduolio tankio įvertį) grafiką, kuris reprezentuoja duomenis naudojant tęstinį tikimybės tankio kreivę. Tai leidžia interpretuoti duomenis dirbant su keliais pasiskirstymais.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Apskritai, trys žanrai silpnai sutampa pagal jų populiarumą ir šokamumą. Nustatyti klasterius šiame silpnai sutampančiame duomenyje bus iššūkis:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/lt/distribution.9be11df42356ca95.webp)
 
-1. Sukurkite išsklaidytos diagramos grafiką:
+1. Sukurkite sklaidos diagramą:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -308,29 +309,29 @@ Ar šie trys žanrai žymiai skiriasi jų šokamumo suvokimu, remiantis jų popu
        .add_legend()
     ```
 
-    Tokia pat ašių išsklaidytos diagramos grafika rodo panašią sankirtos struktūrą
+    Sklaidos diagrama su tomis pačiomis ašimis rodo panašų konvergencijos modelį
 
     ![Facetgrid](../../../../translated_images/lt/facetgrid.9b2e65ce707eba1f.webp)
 
-Apskritai, klasterizacijai galite naudoti išsklaidytos diagramas, kad parodytumėte duomenų klasterius, todėl šio vizualizavimo tipo įvaldymas yra labai naudingas. Kitame pamokoje naudosime šiuos filtruotus duomenis ir atliksime k-means klasterizaciją, kad atrastume grupes duomenyse, kurios, atrodo, įdomiai sutampa.
+Paprastai klasterizavimui galima naudoti sklaidos diagramas duomenų klasteriams vaizduoti, todėl labai naudinga išmokti tokio tipo vizualizaciją. Kitoje pamokoje paimsime šiuos išfiltruotus duomenis ir pritaikysime k-means klasterizavimą, kad aptiktume duomenų grupes, kurios įdomiai persidengia.
 
 ---
 
 ## 🚀Iššūkis
 
-Pasiruošiant kitam pamokui, sukurkite diagramą apie įvairius klasterizacijos algoritmus, kuriuos galėtumėte atrasti ir naudoti gamybos aplinkoje. Kokias problemas klasterizacija bando spręsti?
+Ruošdamiesi kitai pamokai, sudarykite diagramą apie įvairius klasterizavimo algoritmus, kuriuos galėtumėte atrasti ir naudoti gamybinėje aplinkoje. Kokias problemas siekiama spręsti klasterizuojant?
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-Prieš taikant klasterizacijos algoritmus, kaip mes išmokome, verta suprasti savo duomenų rinkinio pobūdį. Apie tai skaitykite daugiau [čia](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html).
+Kaip sužinojome, prieš taikant klasterizavimo algoritmus verta suprasti savo duomenų rinkinio pobūdį. Daugiau apie tai skaitykite [čia](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Šis naudingas straipsnis](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) paaiškina skirtingų klasterizacijos algoritmų elgesį, atsižvelgiant į skirtingas duomenų formas.
+[Šiame naudingame straipsnyje](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) paaiškinama, kaip įvairūs klasterizavimo algoritmai veikia esant skirtingų formų duomenims.
 
-## Namų darbai
+## Užduotis
 
-[Tirti kitas vizualizacijas klasterizacijai](assignment.md)
+[Išnagrinėkite kitas klasterizavimo vizualizacijas](assignment.md)
 
 ---
 

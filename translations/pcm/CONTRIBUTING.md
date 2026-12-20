@@ -1,18 +1,28 @@
-# Contribut
+# How to Contribute
 
-Dis project dey welcome contribut and suggestion. Most contribut go need make you gree to Contributor License Agreement (CLA) wey go show say you get di right to, and you dey really give us di right to use wetin you contribute. For more info, go check https://cla.microsoft.com.
+This project dey welcome contributions and suggestions. Most contributions go require make you
+gree to one Contributor License Agreement (CLA) wey declare say you get the right to,
+and actually grant us the rights to use wetin you contribute. For details, visit
+https://cla.microsoft.com.
 
-> Important: wen you dey translate text for dis repo, abeg no use machine translation. We go check di translation wit di community, so abeg only volunteer for translation for language wey you sabi well well.
+> Important: when you dey translate text for this repo, abeg no use machine translation. We go verify translations through the community, so volunteer only for languages wey you sabi well.
 
-Wen you submit pull request, CLA-bot go automatically check if you need to provide CLA and e go decorate di PR well (like label, comment). Just follow di instruction wey di bot go give you. You go only need to do dis one time for all di repositories wey dey use our CLA.
+When you submit pull request, one CLA-bot go automatically determine whether you need
+to provide one CLA and label the PR properly (for example, label or comment). Just follow the
+instructions wey the bot provide. You go only need to do this once for all repositories wey dey use our CLA.
 
-Dis project don adopt di [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-For more info, check di [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-or send email to [opencode@microsoft.com](mailto:opencode@microsoft.com) if you get any extra question or comment.
+This project don adopt the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
+For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
+or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) if you get any other questions or comments.
+
+## Generate R lesson HTML Again
+
+After you render an R Markdown lesson, follow the [R HTML hardening steps](docs/r-html-hardening.md)
+before you submit the regenerated HTML.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg sabi say automated translations fit get mistake or no dey 100% correct. Di original document for di native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take responsibility for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

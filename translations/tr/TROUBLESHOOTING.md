@@ -1,18 +1,18 @@
 # Sorun Giderme Kılavuzu
 
-Bu kılavuz, Machine Learning for Beginners müfredatıyla çalışırken karşılaşabileceğiniz yaygın sorunları çözmenize yardımcı olur. Burada bir çözüm bulamazsanız, [Discord Tartışmaları](https://aka.ms/foundry/discord) bölümüne göz atabilir veya [bir sorun bildirebilirsiniz](https://github.com/microsoft/ML-For-Beginners/issues).
+Bu kılavuz, Başlangıç Seviyesine Yönelik Makine Öğrenimi müfredatıyla çalışırken karşılaşabileceğiniz yaygın sorunları çözmenize yardımcı olur. Burada bir çözüm bulamazsanız lütfen [Discord Tartışmaları](https://aka.ms/foundry/discord) veya [bir sorun bildirin](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## İçindekiler
 
-- [Kurulum Sorunları](../..)
-- [Jupyter Notebook Sorunları](../..)
-- [Python Paket Sorunları](../..)
-- [R Ortamı Sorunları](../..)
-- [Quiz Uygulaması Sorunları](../..)
-- [Veri ve Dosya Yolu Sorunları](../..)
-- [Yaygın Hata Mesajları](../..)
-- [Performans Sorunları](../..)
-- [Ortam ve Yapılandırma](../..)
+- [Kurulum Sorunları](#installation-issues)
+- [Jupyter Notebook Sorunları](#jupyter-notebook-issues)
+- [Python Paket Sorunları](#python-package-issues)
+- [R Ortamı Sorunları](#r-environment-issues)
+- [Sınav Uygulaması Sorunları](#quiz-application-issues)
+- [Veri ve Dosya Yolu Sorunları](#data-and-file-path-issues)
+- [Yaygın Hata Mesajları](#common-error-messages)
+- [Performans Sorunları](#performance-issues)
+- [Ortam ve Yapılandırma](#environment-and-configuration)
 
 ---
 
@@ -20,12 +20,12 @@ Bu kılavuz, Machine Learning for Beginners müfredatıyla çalışırken karş�
 
 ### Python Kurulumu
 
-**Sorun**: `python: komut bulunamadı`
+**Sorun**: `python: command not found`
 
 **Çözüm**:
-1. [python.org](https://www.python.org/downloads/) adresinden Python 3.8 veya daha yüksek bir sürümü yükleyin.
+1. Python 3.11 veya üzeri bir sürümü şuradan yükleyin: [python.org](https://www.python.org/downloads/)
 2. Kurulumu doğrulayın: `python --version` veya `python3 --version`
-3. macOS/Linux'ta `python` yerine `python3` kullanmanız gerekebilir.
+3. macOS'te/Linux'ta, şunu kullanmanız gerekebilir: `python3` yerine `python`
 
 **Sorun**: Birden fazla Python sürümü çakışmalara neden oluyor
 
@@ -43,15 +43,15 @@ source ml-env/bin/activate
 
 ### Jupyter Kurulumu
 
-**Sorun**: `jupyter: komut bulunamadı`
+**Sorun**: `jupyter: command not found`
 
 **Çözüm**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -74,15 +74,16 @@ jupyter notebook --browser=chrome
 
 **Çözüm**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**Sorun**: IRkernel Jupyter'de mevcut değil
+**Sorun**: IRkernel Jupyter'de kullanılamıyor
 
 **Çözüm**:
 ```r
@@ -95,54 +96,54 @@ IRkernel::installspec(user = TRUE)
 
 ## Jupyter Notebook Sorunları
 
-### Kernel Sorunları
+### Çekirdek Sorunları
 
-**Sorun**: Kernel sürekli çöküyor veya yeniden başlıyor
+**Sorun**: Çekirdek sürekli kapanıyor veya yeniden başlıyor
 
 **Çözüm**:
-1. Kernel'i yeniden başlatın: `Kernel → Restart`
+1. Çekirdeği yeniden başlatın: `Kernel → Restart`
 2. Çıktıyı temizleyip yeniden başlatın: `Kernel → Restart & Clear Output`
-3. Bellek sorunlarını kontrol edin (bkz. [Performans Sorunları](../..))
-4. Sorunlu kodu belirlemek için hücreleri tek tek çalıştırmayı deneyin.
+3. Bellek sorunlarını kontrol edin (bkz. [Performans Sorunları](#performance-issues))
+4. Sorunlu kodu belirlemek için hücreleri tek tek çalıştırmayı deneyin
 
-**Sorun**: Yanlış Python kernel'i seçilmiş
+**Sorun**: Yanlış Python çekirdeği seçilmiş
 
 **Çözüm**:
-1. Mevcut kernel'i kontrol edin: `Kernel → Change Kernel`
-2. Doğru Python sürümünü seçin.
-3. Kernel eksikse, oluşturun:
+1. Geçerli çekirdeği kontrol edin: `Kernel → Change Kernel`
+2. Doğru Python sürümünü seçin
+3. Çekirdek listede yoksa oluşturun:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Sorun**: Kernel başlamıyor
+**Sorun**: Çekirdek başlatılamıyor
 
 **Çözüm**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook Hücre Sorunları
+### Notebook Hücresi Sorunları
 
-**Sorun**: Hücreler çalışıyor ama çıktı göstermiyor
-
-**Çözüm**:
-1. Hücrenin hala çalışıp çalışmadığını kontrol edin (`[*]` göstergesine bakın).
-2. Kernel'i yeniden başlatın ve tüm hücreleri çalıştırın: `Kernel → Restart & Run All`
-3. Tarayıcı konsolunda JavaScript hatalarını kontrol edin (F12).
-
-**Sorun**: Hücreler çalıştırılamıyor - "Çalıştır" düğmesine tıklayınca tepki yok
+**Sorun**: Hücreler çalışıyor ancak çıktı görünmüyor
 
 **Çözüm**:
-1. Jupyter sunucusunun terminalde hala çalışıp çalışmadığını kontrol edin.
-2. Tarayıcı sayfasını yenileyin.
-3. Notebook'u kapatıp yeniden açın.
-4. Jupyter sunucusunu yeniden başlatın.
+1. Hücrenin hâlâ çalışıp çalışmadığını kontrol edin (şuna bakın: `[*]` göstergesi)
+2. Çekirdeği yeniden başlatıp tüm hücreleri çalıştırın: `Kernel → Restart & Run All`
+3. JavaScript hataları için tarayıcı konsolunu kontrol edin (F12)
+
+**Sorun**: Hücreler çalıştırılamıyor - "Çalıştır" düğmesine tıklandığında yanıt alınmıyor
+
+**Çözüm**:
+1. Jupyter sunucusunun terminalde hâlâ çalışıp çalışmadığını kontrol edin
+2. Tarayıcı sayfasını yenileyin
+3. Notebook'u kapatıp yeniden açın
+4. Jupyter sunucusunu yeniden başlatın
 
 ---
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **Çözüm**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Sorun**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Çözüm**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### Sürüm Çakışmaları
 
-**Sorun**: Paket sürümü uyumsuzluk hataları
+**Sorun**: Paket sürümü uyumsuzluğu hataları
 
 **Çözüm**:
 ```bash
@@ -181,29 +182,31 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
 **Sorun**: `pip install` izin hatalarıyla başarısız oluyor
 
 **Çözüm**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### Veri Yükleme Sorunları
 
-**Sorun**: CSV dosyalarını yüklerken `FileNotFoundError`
+**Sorun**: `FileNotFoundError` CSV dosyaları yüklenirken
 
 **Çözüm**:
 ```python
@@ -244,36 +247,32 @@ R.version.string
 
 **Çözüm**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### RMarkdown Sorunları
 
-**Sorun**: RMarkdown render edilmiyor
+**Sorun**: RMarkdown oluşturulamıyor
 
 **Çözüm**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Quiz Uygulaması Sorunları
+## Sınav Uygulaması Sorunları
 
 ### Derleme ve Kurulum
 
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**Sorun**: 8080 portu zaten kullanılıyor
+**Sorun**: 8080 numaralı bağlantı noktası zaten kullanımda
 
 **Çözüm**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Sorun**: Linting hataları derlemeyi engelliyor
+**Sorun**: Lint hataları derlemeyi engelliyor
 
 **Çözüm**:
 ```bash
@@ -341,9 +340,9 @@ npm run lint -- --fix
 
 ## Veri ve Dosya Yolu Sorunları
 
-### Yol Problemleri
+### Yol Sorunları
 
-**Sorun**: Notebook çalıştırılırken veri dosyaları bulunamıyor
+**Sorun**: Notebook'lar çalıştırılırken veri dosyaları bulunamıyor
 
 **Çözüm**:
 1. **Notebook'ları her zaman bulundukları dizinden çalıştırın**
@@ -352,7 +351,7 @@ npm run lint -- --fix
    jupyter notebook
    ```
 
-2. **Kodda göreceli yolları kontrol edin**
+2. **Kodunuzdaki göreli yolları kontrol edin**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -369,11 +368,11 @@ npm run lint -- --fix
 
 ### Eksik Veri Dosyaları
 
-**Sorun**: Veri seti dosyaları eksik
+**Sorun**: Veri kümesi dosyaları eksik
 
 **Çözüm**:
-1. Verilerin depo içinde olması gerektiğini kontrol edin - çoğu veri seti dahil edilmiştir.
-2. Bazı dersler veri indirmeyi gerektirebilir - ders README dosyasını kontrol edin.
+1. Verilerin depoda bulunup bulunmadığını kontrol edin - veri kümelerinin çoğu dahildir
+2. Bazı derslerde verileri indirmeniz gerekebilir - dersin README dosyasını kontrol edin
 3. En son değişiklikleri çektiğinizden emin olun:
    ```bash
    git pull origin main
@@ -385,7 +384,7 @@ npm run lint -- --fix
 
 ### Bellek Hataları
 
-**Hata**: `MemoryError` veya kernel veri işlerken çöküyor
+**Hata**: `MemoryError` veya veriler işlenirken çekirdek kapanıyor
 
 **Çözüm**:
 ```python
@@ -421,7 +420,7 @@ X_scaled = scaler.fit_transform(X)
 
 ### Grafik Sorunları
 
-**Sorun**: Grafikler Jupyter'de görünmüyor
+**Sorun**: Jupyter'de grafikler görünmüyor
 
 **Çözüm**:
 ```python
@@ -436,20 +435,20 @@ plt.plot(data)
 plt.show()
 ```
 
-**Sorun**: Seaborn grafikler farklı görünüyor veya hata veriyor
+**Sorun**: Seaborn grafikleri farklı görünüyor veya hata veriyor
 
 **Çözüm**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
 ### Unicode/Kodlama Hataları
 
-**Sorun**: Dosyaları okurken `UnicodeDecodeError`
+**Sorun**: `UnicodeDecodeError` dosyalar okunurken
 
 **Çözüm**:
 ```python
@@ -467,19 +466,19 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Performans Sorunları
 
-### Yavaş Notebook Çalıştırma
+### Notebook'ların Yavaş Çalışması
 
 **Sorun**: Notebook'lar çok yavaş çalışıyor
 
 **Çözüm**:
-1. **Belleği boşaltmak için kernel'i yeniden başlatın**: `Kernel → Restart`
-2. **Kullanılmayan notebook'ları kapatın**: Kaynakları boşaltmak için.
+1. **Belleği boşaltmak için çekirdeği yeniden başlatın**: `Kernel → Restart`
+2. **Kullanılmayan notebook'ları kapatın** kaynakları boşaltmak için
 3. **Test için daha küçük veri örnekleri kullanın**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Kodunuzu profil oluşturun**: Darboğazları bulmak için.
+4. **Kodunuzun profilini çıkarın** darboğazları bulmak için:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
@@ -487,7 +486,7 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ### Yüksek Bellek Kullanımı
 
-**Sorun**: Sistem belleği tükeniyor
+**Sorun**: Sistemin belleği tükeniyor
 
 **Çözüm**:
 ```python
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Sorun**: Paketler yüklü ama notebook'ta bulunamıyor
+**Sorun**: Paketler yüklü ancak notebook'ta bulunamıyor
 
 **Çözüm**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Git Sorunları
 
-**Sorun**: En son değişiklikler çekilemiyor - birleştirme çakışmaları
+**Sorun**: En son değişiklikler alınamıyor - birleştirme çakışmaları
 
 **Çözüm**:
 ```bash
@@ -564,38 +563,40 @@ git checkout --ours path/to/file    # Keep your version
 **Sorun**: Jupyter notebook'ları VS Code'da açılmıyor
 
 **Çözüm**:
-1. VS Code'da Python uzantısını yükleyin.
-2. VS Code'da Jupyter uzantısını yükleyin.
-3. Doğru Python yorumlayıcısını seçin: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. VS Code'u yeniden başlatın.
+1. VS Code'da Python uzantısını yükleyin
+2. VS Code'da Jupyter uzantısını yükleyin
+3. Doğru Python yorumlayıcısını seçin: `Ctrl+Shift+P` → "Python: Yorumlayıcı Seç"
+4. VS Code'u yeniden başlatın
 
 ---
 
 ## Ek Kaynaklar
 
-- **Discord Tartışmaları**: [#ml-for-beginners kanalında sorular sorun ve çözümleri paylaşın](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML for Beginners modülleri](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Discord Tartışmaları**: [Şu kanalda soru sorun ve çözümleri paylaşın: #ml-for-beginners kanalı](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Başlangıç Seviyesine Yönelik Makine Öğrenimi modülleri](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
 - **Video Eğitimleri**: [YouTube Oynatma Listesi](https://aka.ms/ml-beginners-videos)
-- **Sorun Takipçisi**: [Hataları bildirin](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Sorun Takip Sistemi**: [Hataları bildirin](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## Hala Sorun Yaşıyor musunuz?
+## Sorunlar Devam Ediyor mu?
 
-Yukarıdaki çözümleri denediyseniz ve hala sorun yaşıyorsanız:
+Yukarıdaki çözümleri denediyseniz ancak hâlâ sorun yaşıyorsanız:
 
-1. **Mevcut sorunları arayın**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
+1. **Mevcut sorunları arayın**: [GitHub Sorunları](https://github.com/microsoft/ML-For-Beginners/issues)
 2. **Discord'daki tartışmaları kontrol edin**: [Discord Tartışmaları](https://aka.ms/foundry/discord)
-3. **Yeni bir sorun açın**: Şunları ekleyin:
-   - İşletim sistemi ve sürümü
+3. **Yeni bir sorun bildirin**: Şunları ekleyin:
+   - İşletim sisteminiz ve sürümü
    - Python/R sürümü
-   - Hata mesajı (tam traceback)
-   - Sorunu yeniden oluşturmak için adımlar
-   - Daha önce denedikleriniz
+   - Hata mesajı (tam yığın izi)
+   - Sorunu yeniden oluşturma adımları
+   - Şimdiye kadar denedikleriniz
 
-Yardımcı olmak için buradayız! 🚀
+Size yardımcı olmak için buradayız! 🚀
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

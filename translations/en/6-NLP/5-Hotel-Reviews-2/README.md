@@ -6,17 +6,17 @@ Now that you have explored the dataset in detail, it's time to filter the column
 
 ### Filtering & Sentiment Analysis Operations
 
-As you've probably noticed, the dataset has a few issues. Some columns are filled with useless information, others seem incorrect. If they are correct, it's unclear how they were calculated, and answers cannot be independently verified by your own calculations.
+As you've probably noticed, the dataset has a few issues. Some columns are filled with useless information, while others seem incorrect. If they are correct, it's unclear how they were calculated, and the answers cannot be independently verified through your own calculations.
 
 ## Exercise: a bit more data processing
 
-Clean the data just a bit more. Add columns that will be useful later, change the values in other columns, and drop certain columns completely.
+Clean the data a bit more. Add columns that will be useful later, change the values in other columns, and drop certain columns completely.
 
 1. Initial column processing
 
    1. Drop `lat` and `lng`
 
-   2. Replace `Hotel_Address` values with the following values (if the address contains the same of the city and the country, change it to just the city and the country).
+   2. Replace `Hotel_Address` values with the following values (if the address contains the same name as the city and country, change it to just the city and country).
 
       These are the only cities and countries in the dataset:
 
@@ -53,7 +53,7 @@ Clean the data just a bit more. Add columns that will be useful later, change th
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Now you can query country level data:
+      Now you can query country-level data:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -78,7 +78,7 @@ Clean the data just a bit more. Add columns that will be useful later, change th
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
@@ -102,23 +102,23 @@ Clean the data just a bit more. Add columns that will be useful later, change th
 
 ### Tag columns
 
-The `Tag` column is problematic as it is a list (in text form) stored in the column. Unfortunately the order and number of sub sections in this column are not always the same. It's hard for a human to identify the correct phrases to be interested in, because there are 515,000 rows, and 1427 hotels, and each has slightly different options a reviewer could choose. This is where NLP shines. You can scan the text and find the most common phrases, and count them.
+The `Tag` column is problematic because it is a list (in text form) stored in the column. Unfortunately, the order and number of subsections in this column are not always the same. It's hard for a person to identify the correct phrases to focus on, because there are 515,000 rows and 1,427 hotels, and each has slightly different options a reviewer could choose. This is where NLP shines. You can scan the text to find the most common phrases and count them.
 
-Unfortunately, we are not interested in single words, but multi-word phrases (e.g. *Business trip*). Running a multi-word frequency distribution algorithm on that much data (6762646 words) could take an extraordinary amount of time, but without looking at the data, it would seem that is a necessary expense. This is where exploratory data analysis comes in useful, because you've seen a sample of the tags such as `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , you can begin to ask if it's possible to greatly reduce the processing you have to do. Luckily, it is - but first you need to follow a few steps to ascertain the tags of interest.
+Unfortunately, we are not interested in single words, but in multi-word phrases (e.g. *Business trip*). Running a multi-word frequency distribution algorithm on that much data (6,762,646 words) could take an extraordinary amount of time, but without looking at the data, it might seem like a necessary expense. This is where exploratory data analysis comes in handy: after seeing a sample of the tags, such as `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , you can begin to ask whether it's possible to greatly reduce the amount of processing you need to do. Luckily, it is—but first you need to follow a few steps to determine which tags are of interest.
 
 ### Filtering tags
 
-Remember that the goal of the dataset is to add sentiment and columns that will help you choose the best hotel (for yourself or maybe a client tasking you to make a hotel recommendation bot). You need to ask yourself if the tags are useful or not in the final dataset. Here is one interpretation (if you needed the dataset for other reasons different tags might stay in/out of the selection):
+Remember that the goal of the dataset is to add sentiment and columns that will help you choose the best hotel (for yourself, or perhaps for a client who has tasked you with making a hotel recommendation bot). You need to ask yourself whether the tags are useful in the final dataset. Here is one interpretation (if you needed the dataset for other reasons, different tags might be kept in/or left out of the selection):
 
-1. The type of trip is relevant, and that should stay
-2. The type of guest group is important, and that should stay
+1. The type of trip is relevant, and should be kept
+2. The type of guest group is important, and should be kept
 3. The type of room, suite, or studio that the guest stayed in is irrelevant (all hotels have basically the same rooms)
-4. The device the review was submitted on is irrelevant
-5. The number of nights reviewer stayed for *could* be relevant if you attributed longer stays with them liking the hotel more, but it's a stretch, and probably irrelevant
+4. The device used to submit the review is irrelevant
+5. The number of nights the reviewer stayed *could* be relevant if you assumed that longer stays meant guests liked the hotel more, but that's a stretch, and it's probably irrelevant
 
 In summary, **keep 2 kinds of tags and remove the others**.
 
-First, you don't want to count the tags until they are in a better format, so that means removing the square brackets and quotes. You can do this several ways, but you want the fastest as it could take a long time to process a lot of data. Luckily, pandas has an easy way to do each of these steps.
+First, you don't want to count the tags until they are in a better format, which means removing the square brackets and quotes. There are several ways to do this, but you want the fastest option, as processing a lot of data could take a long time. Luckily, pandas has an easy way to perform each of these steps.
 
 ```Python
 # Remove opening and closing brackets
@@ -129,9 +129,9 @@ df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 
 Each tag becomes something like: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Next we find a problem. Some reviews, or rows, have 5 columns, some 3, some 6. This is a result of how the dataset was created, and hard to fix. You want to get a frequency count of each phrase, but they are in different order in each review, so the count might be off, and a hotel might not get a tag assigned to it that it deserved.
+Next, we find a problem. Some reviews, or rows, have 5 columns, some 3, and some 6. This is a result of how the dataset was created, and it's hard to fix. You want to count the frequency of each phrase, but they appear in a different order in each review, so the count might be inaccurate, and a hotel might not be assigned a tag it deserves.
 
-Instead you will use the different order to our advantage, because each tag is multi-word but also separated by a comma! The simplest way to do this is to create 6 temporary columns with each tag inserted in to the column corresponding to its order in the tag. You can then merge the 6 columns into one big column and run the `value_counts()` method on the resulting column. Printing that out, you'll see there was 2428 unique tags. Here is a small sample:
+Instead, you will use the different order to your advantage, because each tag contains multiple words and is separated by a comma! The simplest way to do this is to create 6 temporary columns, inserting each tag into the column corresponding to its order in the tag. You can then merge the 6 columns into one large column and run the `value_counts()` method on the resulting column. When you print it out, you'll see there were 2,428 unique tags. Here is a small sample:
 
 | Tag                            | Count  |
 | ------------------------------ | ------ |
@@ -158,11 +158,11 @@ Instead you will use the different order to our advantage, because each tag is m
 | Superior Double or Twin Room   | 13570  |
 | 2 rooms                        | 12393  |
 
-Some of the common tags like `Submitted from a mobile device` are of no use to us, so it might be a smart thing to remove them before counting phrase occurrence, but it is such a fast operation you can leave them in and ignore them.
+Some of the common tags, such as `Submitted from a mobile device` are of no use to us, so it might be smart to remove them before counting phrase occurrences. However, this is such a fast operation that you can leave them in and ignore them.
 
-### Removing the length of stay tags
+### Removing length-of-stay tags
 
-Removing these tags is step 1, it reduces the total number of tags to be considered slightly. Note you do not remove them from the dataset, just choose to remove them from consideration as values to  count/keep in the reviews dataset.
+Removing these tags is step 1; it slightly reduces the total number of tags to consider. Note that you do not remove them from the dataset, just exclude them from consideration as values to count/and keep them in the reviews dataset.
 
 | Length of stay   | Count  |
 | ---------------- | ------ |
@@ -177,7 +177,7 @@ Removing these tags is step 1, it reduces the total number of tags to be conside
 | Stayed 9 nights  | 1293   |
 | ...              | ...    |
 
-There are a huge variety of rooms, suites, studios, apartments and so on. They all mean roughly the same thing and not relevant to you, so remove them from consideration.
+There is a huge variety of rooms, suites, studios, apartments, and so on. They all mean roughly the same thing and are not relevant to you, so remove them from consideration.
 
 | Type of room                  | Count |
 | ----------------------------- | ----- |
@@ -190,7 +190,7 @@ There are a huge variety of rooms, suites, studios, apartments and so on. They a
 | Classic Double Room           | 16989 |
 | Superior  Double or Twin Room | 13570 |
 
-Finally, and this is delightful (because it didn't take much processing at all), you will be left with the following *useful* tags:
+Finally, and this is delightful (because it didn't require much processing at all), you will be left with the following *useful* tags:
 
 | Tag                                           | Count  |
 | --------------------------------------------- | ------ |
@@ -203,9 +203,9 @@ Finally, and this is delightful (because it didn't take much processing at all),
 | Family  with older children                   | 26349  |
 | With a  pet                                   | 1405   |
 
-You could argue that `Travellers with friends` is the same as `Group` more or less, and that would be fair to combine the two as above. The code for identifying the correct tags is [the Tags notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+You could argue that `Travellers with friends` is more or less the same as `Group` , and it would be reasonable to combine the two as shown above. The code for identifying the correct tags is in [the Tags notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-The final step is to create new columns for each of these tags. Then, for every review row, if the `Tag` column matches one of the new columns, add a 1, if not, add a 0. The end result will be a count of how many reviewers chose this hotel (in aggregate) for, say, business vs leisure, or to bring a pet to, and this is useful information when recommending a hotel.
+The final step is to create new columns for each of these tags. Then, for every review row, if the `Tag` column matches one of the new columns, add a 1; otherwise, add a 0. The end result will be a count of how many reviewers chose this hotel (in total) for, say, business versus leisure, or for bringing a pet, and this is useful information when recommending a hotel.
 
 ```python
 # Process the Tags into new columns
@@ -225,10 +225,10 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ### Save your file
 
-Finally, save the dataset as it is now with a new name.
+Finally, save the dataset in its current state under a new name.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
@@ -241,7 +241,7 @@ In this final section, you will apply sentiment analysis to the review columns a
 
 ## Exercise: load and save the filtered data
 
-Note that now you are loading the filtered dataset that was saved in the previous section, **not** the original dataset.
+Note that you are now loading the filtered dataset saved in the previous section, **not** the original dataset.
 
 ```python
 import time
@@ -264,13 +264,13 @@ df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 
 ### Removing stop words
 
-If you were to run Sentiment Analysis on the Negative and Positive review columns, it could take a long time. Tested on a powerful test laptop with fast CPU,it took 12 - 14 minutes depending on which sentiment library was used. That's a (relatively) long time, so worth investigating if that can be speeded up. 
+Running sentiment analysis on the Negative and Positive review columns could take a long time. On a powerful test laptop with a fast CPU, testing took 12–14 minutes, depending on which sentiment library was used. That's a (relatively) long time, so it's worth investigating whether this can be sped up. 
 
-Removing stop words, or common English words that do not change the sentiment of a sentence, is the first step. By removing them, the sentiment analysis should run faster, but not be less accurate (as the stop words do not affect sentiment, but they do slow down the analysis). 
+Removing stop words, or common English words that do not change the sentiment of a sentence, is the first step. Removing them should make sentiment analysis run faster without reducing its accuracy (because stop words do not affect sentiment, but they do slow down the analysis). 
 
-The longest negative review was 395 words, but after removing the stop words, it is 195 words.
+The longest negative review was 395 words, but after removing the stop words, it was 195 words.
 
-Removing the stop words is also a fast operation, removing the stop words from 2 review columns over 515,000 rows took 3.3 seconds on the test device. It could take slightly more or less time for you depending on your device CPU speed, RAM, whether you have an SSD or not, and some other factors. The relative shortness of the operation means that if it improves the sentiment analysis time, then it is worth doing.
+Removing stop words is also a fast operation: removing them from 2 review columns over 515,000 rows took 3.3 seconds on the test device. It could take slightly more or less time for you, depending on your device's CPU speed, RAM, whether you have an SSD, and other factors. Because the operation is relatively short, it's worth doing if it improves sentiment analysis time.
 
 ```python
 from nltk.corpus import stopwords
@@ -294,9 +294,9 @@ df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 
 ### Performing sentiment analysis
 
-Now you should calculate the sentiment analysis for both negative and positive review columns, and store the result in 2 new columns. The test of the sentiment will be to compare it to the reviewer's score for the same review. For instance, if the sentiment thinks the negative review had a sentiment of 1 (extremely positive sentiment) and a positive review sentiment of 1, but the reviewer gave the hotel the lowest score possible, then either the review text doesn't match the score, or the sentiment analyser could not recognize the sentiment correctly. You should expect some sentiment scores to be completely wrong, and often that will be explainable, e.g. the review could be extremely sarcastic "Of course I LOVED sleeping in a room with no heating" and the sentiment analyser thinks that's positive sentiment, even though a human reading it would know it was sarcasm. 
+Now you should calculate sentiment for both the negative and positive review columns and store the results in 2 new columns. You can test the sentiment by comparing it with the reviewer's score for the same review. For instance, if the sentiment analysis indicates that the negative review has a sentiment score of 1 (extremely positive sentiment) and the positive review has a sentiment score of 1, but the reviewer gave the hotel the lowest score possible, then either the review text doesn't match the score, or the sentiment analyzer could not recognize the sentiment correctly. You should expect some sentiment scores to be completely wrong, and this will often be explainable. For example, the review could be extremely sarcastic: "Of course I LOVED sleeping in a room with no heating," and the sentiment analyzer might interpret it as positive sentiment, even though a human reader would recognize the sarcasm. 
 
-NLTK supplies different sentiment analyzers to learn with, and you can substitute them and see if the sentiment is more or less accurate. The VADER sentiment analysis is used here.
+NLTK provides different sentiment analyzers to learn with. You can substitute them and see whether sentiment analysis is more or less accurate. VADER sentiment analysis is used here.
 
 > Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, June 2014.
 

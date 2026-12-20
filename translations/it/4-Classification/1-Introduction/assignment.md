@@ -2,15 +2,17 @@
 
 ## Istruzioni
 
-Nella [documentazione di Scikit-learn](https://scikit-learn.org/stable/supervised_learning.html) troverai un'ampia lista di modi per classificare i dati. Fai una piccola caccia al tesoro in questi documenti: il tuo obiettivo è cercare metodi di classificazione e abbinarli a un dataset presente in questo curriculum, una domanda che puoi porre su di esso e una tecnica di classificazione. Crea un foglio di calcolo o una tabella in un file .doc e spiega come il dataset funzionerebbe con l'algoritmo di classificazione.
+Nella [documentazione di Scikit-learn](https://scikit-learn.org/stable/supervised_learning.html) troverai un ampio elenco di modi per classificare i dati. Fai una breve ricerca in questi documenti: il tuo obiettivo è individuare metodi di classificazione e abbinarli a un set di dati di questo programma didattico, a una domanda che puoi porre sui dati e a una tecnica di classificazione. Crea un foglio di calcolo o una tabella in un file .doc e spiega come funzionerebbe il set di dati con l'algoritmo di classificazione.
 
-## Griglia di valutazione
+## Criteri di valutazione
 
-| Criteri  | Esemplare                                                                                                                           | Adeguato                                                                                                                            | Da migliorare                                                                                                                                                  |
+| Criteri | Eccellente                                                                                                                           | Adeguato                                                                                                                            | Da migliorare                                                                                                                                             |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|          | viene presentato un documento che descrive 5 algoritmi insieme a una tecnica di classificazione. La descrizione è ben spiegata e dettagliata. | viene presentato un documento che descrive 3 algoritmi insieme a una tecnica di classificazione. La descrizione è ben spiegata e dettagliata. | viene presentato un documento che descrive meno di tre algoritmi insieme a una tecnica di classificazione e la descrizione non è né ben spiegata né dettagliata. |
+|          | viene presentato un documento con una panoramica di 5 algoritmi e una tecnica di classificazione. La panoramica è ben spiegata e dettagliata. | viene presentato un documento con una panoramica di 3 algoritmi e una tecnica di classificazione. La panoramica è ben spiegata e dettagliata. | viene presentato un documento con una panoramica di meno di tre algoritmi e una tecnica di classificazione; la panoramica non è né ben spiegata né dettagliata. |
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

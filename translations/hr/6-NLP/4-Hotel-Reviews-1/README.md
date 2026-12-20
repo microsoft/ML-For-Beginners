@@ -1,118 +1,118 @@
-# Analiza sentimenta s recenzijama hotela - obrada podataka
+# Analiza sentimenta recenzija hotela – obrada podataka
 
-U ovom dijelu koristit ćete tehnike iz prethodnih lekcija za provođenje istraživačke analize velikog skupa podataka. Kada steknete dobar uvid u korisnost različitih stupaca, naučit ćete:
+U ovom ćete odjeljku primijeniti tehnike iz prethodnih lekcija kako biste proveli eksplorativnu analizu velikog skupa podataka. Nakon što dobro upoznate korisnost različitih stupaca, naučit ćete: 
 
 - kako ukloniti nepotrebne stupce
 - kako izračunati nove podatke na temelju postojećih stupaca
-- kako spremiti dobiveni skup podataka za korištenje u završnom izazovu
+- kako spremiti dobiveni skup podataka za upotrebu u završnom izazovu
 
-## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Uvod
 
-Do sada ste naučili kako se tekstualni podaci značajno razlikuju od numeričkih podataka. Ako je tekst napisan ili izgovoren od strane čovjeka, može se analizirati kako bi se pronašli obrasci, učestalosti, sentiment i značenje. Ova lekcija vas uvodi u stvarni skup podataka sa stvarnim izazovom: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** koji uključuje [CC0: Public Domain licencu](https://creativecommons.org/publicdomain/zero/1.0/). Podaci su prikupljeni s Booking.com-a iz javnih izvora. Autor skupa podataka je Jiashen Liu.
+Dosad ste naučili da se tekstualni podaci prilično razlikuju od numeričkih. Ako je tekst napisao ili izgovorio čovjek, može se analizirati kako bi se pronašli obrasci i učestalosti, sentiment i značenje. U ovoj ćete lekciji raditi na stvarnom skupu podataka sa stvarnim izazovom: **[515 tisuća recenzija hotela u Europi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** i obuhvaća licencu [CC0: javna domena](https://creativecommons.org/publicdomain/zero/1.0/). Podaci su prikupljeni s javno dostupnih izvora na Booking.comu. Autor skupa podataka je Jiashen Liu.
 
 ### Priprema
 
 Trebat će vam:
 
-* Mogućnost pokretanja .ipynb bilježnica koristeći Python 3
+* mogućnost pokretanja bilježnica .ipynb s Pythonom 3
 * pandas
 * NLTK, [koji biste trebali instalirati lokalno](https://www.nltk.org/install.html)
-* Skup podataka dostupan na Kaggleu [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Skup podataka ima oko 230 MB kada se raspakira. Preuzmite ga u korijensku mapu `/data` povezanu s ovim NLP lekcijama.
+* skup podataka dostupan na Kaggleu [515 tisuća recenzija hotela u Europi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Nakon raspakiravanja zauzima oko 230 MB. Preuzmite ga u korijensku `/data` mapu povezanu s ovim lekcijama o NLP-u.
 
-## Istraživačka analiza podataka
+## Eksplorativna analiza podataka
 
-Ovaj izazov pretpostavlja da gradite bot za preporuku hotela koristeći analizu sentimenta i ocjene gostiju. Skup podataka koji ćete koristiti uključuje recenzije 1493 različita hotela u 6 gradova.
+U ovom se izazovu pretpostavlja da izrađujete bota za preporuku hotela koji upotrebljava analizu sentimenta i ocjene recenzija gostiju. Skup podataka koji ćete koristiti sadrži recenzije 1493 različita hotela u 6 gradova. 
 
-Koristeći Python, skup podataka recenzija hotela i NLTK-ovu analizu sentimenta, mogli biste otkriti:
+Pomoću Pythona, skupa podataka s recenzijama hotela i NLTK-ove analize sentimenta možete doznati:
 
-* Koje su najčešće korištene riječi i fraze u recenzijama?
-* Jesu li službeni *tagovi* koji opisuju hotel povezani s ocjenama recenzija (npr. postoje li negativnije recenzije za određeni hotel od strane *Obitelji s malom djecom* nego od *Solo putnika*, što možda ukazuje da je hotel bolji za *Solo putnike*)?
-* Slažu li se NLTK ocjene sentimenta s numeričkom ocjenom recenzenta?
+* Koje se riječi i izrazi najčešće upotrebljavaju u recenzijama?
+* Jesu li službene *oznake* koje opisuju hotel povezane s ocjenama recenzija (npr. jesu li negativnije recenzije određenog hotela napisali  *obitelji s malom djecom* nego *samostalni putnici*, što bi možda značilo da je hotel prikladniji za *samostalne putnike*?)
+* Slažu li se NLTK-ove ocjene sentimenta s brojčanim ocjenama recenzenata hotela?
 
 #### Skup podataka
 
-Istražimo skup podataka koji ste preuzeli i spremili lokalno. Otvorite datoteku u uređivaču poput VS Codea ili čak Excela.
+Istražimo skup podataka koji ste preuzeli i spremili lokalno. Otvorite datoteku u uređivaču kao što je VS Code ili čak u Excelu.
 
-Naslovi u skupu podataka su sljedeći:
+Zaglavlja u skupu podataka su sljedeća:
 
-*Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
+*Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Oznake, days_since_review, geografska širina, geografska dužina*
 
-Ovdje su grupirani na način koji bi mogao biti lakši za pregled: 
-##### Stupci hotela
+Ovdje su grupirana na način koji bi mogao olakšati pregled: 
+##### Stupci o hotelu
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (geografska širina), `lng` (geografska dužina)
-  * Koristeći *lat* i *lng* mogli biste nacrtati kartu u Pythonu koja prikazuje lokacije hotela (možda obojene prema negativnim i pozitivnim recenzijama)
-  * Hotel_Address nije očito koristan za nas, i vjerojatno ćemo ga zamijeniti državom radi lakšeg sortiranja i pretraživanja
+  * Pomoću *lat* i *lng* mogli biste u Pythonu izraditi kartu s lokacijama hotela (možda označenima različitim bojama prema negativnim i pozitivnim recenzijama)
+  * Hotel_Address nam očito nije od velike koristi pa ćemo ga vjerojatno zamijeniti nazivom države radi lakšeg sortiranja i pretraživanja
 
-**Meta-recenzijski stupci hotela**
+**Stupci s metapodacima o hotelu**
 
 * `Average_Score`
-  * Prema autoru skupa podataka, ovaj stupac predstavlja *Prosječnu ocjenu hotela, izračunatu na temelju najnovijeg komentara u posljednjih godinu dana*. Ovo se čini neobičnim načinom izračuna ocjene, ali to su podaci prikupljeni pa ih za sada možemo uzeti zdravo za gotovo.
+  * Prema autoru skupa podataka, ovaj stupac prikazuje *prosječnu ocjenu hotela izračunatu na temelju najnovijeg komentara u posljednjih godinu dana*. Ovo se čini neobičnim načinom izračunavanja ocjene, ali riječ je o podacima prikupljenima s weba pa ih zasad možemo prihvatiti takvima kakvi jesu. 
   
-  ✅ Na temelju drugih stupaca u ovom skupu podataka, možete li smisliti drugi način za izračun prosječne ocjene?
+  ✅ Možete li na temelju ostalih stupaca u ovim podacima smisliti drugi način izračunavanja prosječne ocjene?
 
 * `Total_Number_of_Reviews`
-  * Ukupan broj recenzija koje je hotel primio - nije jasno (bez pisanja koda) odnosi li se to na recenzije u skupu podataka.
+  * Ukupan broj recenzija koje je ovaj hotel primio – nije jasno (bez pisanja koda) odnosi li se to na recenzije u skupu podataka.
 * `Additional_Number_of_Scoring`
-  * Ovo znači da je ocjena dana, ali nije napisana pozitivna ili negativna recenzija od strane recenzenta.
+  * To znači da je dodijeljena ocjena recenzije, ali recenzent nije napisao pozitivnu ni negativnu recenziju
 
-**Stupci recenzija**
+**Stupci s recenzijama**
 
 - `Reviewer_Score`
-  - Ovo je numerička vrijednost s najviše jednom decimalom između minimalne i maksimalne vrijednosti 2.5 i 10
+  - Brojčana vrijednost s najviše jednom decimalom, između najmanje i najveće vrijednosti 2.5 i 10
   - Nije objašnjeno zašto je 2.5 najniža moguća ocjena
 - `Negative_Review`
-  - Ako recenzent nije ništa napisao, ovo polje će sadržavati "**No Negative**"
-  - Imajte na umu da recenzent može napisati pozitivnu recenziju u stupcu Negative review (npr. "nema ništa loše u ovom hotelu")
+  - Ako recenzent nije ništa napisao, ovo polje sadržavat će vrijednost "**Nema negativnog**"
+  - Imajte na umu da recenzent u stupac negativnih recenzija može upisati pozitivnu recenziju (npr. „u ovom hotelu nema ničeg lošeg”)
 - `Review_Total_Negative_Word_Counts`
-  - Veći broj negativnih riječi ukazuje na nižu ocjenu (bez provjere sentimentalnosti)
+  - Veći broj negativnih riječi upućuje na nižu ocjenu (ako ne provjerimo sentiment)
 - `Positive_Review`
-  - Ako recenzent nije ništa napisao, ovo polje će sadržavati "**No Positive**"
-  - Imajte na umu da recenzent može napisati negativnu recenziju u stupcu Positive review (npr. "u ovom hotelu nema ništa dobro")
+  - Ako recenzent nije ništa napisao, ovo polje sadržavat će vrijednost "**Nema pozitivnog**"
+  - Imajte na umu da recenzent u stupac pozitivnih recenzija može upisati negativnu recenziju (npr. „u ovom hotelu uopće nema ničeg dobrog”)
 - `Review_Total_Positive_Word_Counts`
-  - Veći broj pozitivnih riječi ukazuje na višu ocjenu (bez provjere sentimentalnosti)
+  - Veći broj pozitivnih riječi upućuje na višu ocjenu (ako ne provjerimo sentiment)
 - `Review_Date` i `days_since_review`
-  - Može se primijeniti mjera svježine ili zastarjelosti recenzije (starije recenzije možda nisu toliko točne kao novije jer se uprava hotela promijenila, izvršene su renovacije, dodan je bazen itd.)
+  - Recenziji se može dodijeliti mjera svježine ili zastarjelosti (starije recenzije možda nisu toliko točne kao novije jer se promijenila uprava hotela, provedene su renovacije ili je dodan bazen itd.)
 - `Tags`
-  - Ovo su kratki opisi koje recenzent može odabrati kako bi opisao vrstu gosta (npr. solo ili obitelj), vrstu sobe koju su imali, duljinu boravka i način na koji je recenzija poslana.
-  - Nažalost, korištenje ovih tagova je problematično, pogledajte odjeljak u nastavku koji raspravlja o njihovoj korisnosti.
+  - To su kratki opisi koje recenzent može odabrati kako bi opisao vrstu gosta kojoj pripada (npr. samostalni putnik ili obitelj), vrstu sobe u kojoj je boravio, trajanje boravka i način slanja recenzije. 
+  - Nažalost, upotreba ovih oznaka problematična je; u nastavku pogledajte odjeljak u kojem se raspravlja o njihovoj korisnosti
 
-**Stupci recenzenta**
+**Stupci o recenzentu**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Ovo bi moglo biti faktor u modelu preporuke, na primjer, ako možete utvrditi da su plodniji recenzenti s desecima recenzija skloniji negativnim nego pozitivnim ocjenama. Međutim, recenzent bilo koje pojedine recenzije nije identificiran jedinstvenim kodom, i stoga se ne može povezati s nizom recenzija. Postoji 30 recenzenata s 100 ili više recenzija, ali teško je vidjeti kako to može pomoći modelu preporuke.
+  - To bi mogao biti čimbenik u modelu za preporuke, primjerice ako biste mogli utvrditi da je vjerojatnije da će plodniji recenzenti s više stotina recenzija napisati negativnu, a ne pozitivnu recenziju. Međutim, recenzent pojedine recenzije nije označen jedinstvenom šifrom pa se ne može povezati sa skupom recenzija. Postoji 30 recenzenata koji imaju 100 ili više recenzija, ali teško je vidjeti kako bi to moglo pomoći modelu za preporuke.
 - `Reviewer_Nationality`
-  - Neki bi mogli pomisliti da su određene nacionalnosti sklonije davanju pozitivnih ili negativnih recenzija zbog nacionalne sklonosti. Budite oprezni pri uključivanju takvih anegdotalnih pogleda u svoje modele. Ovo su nacionalni (a ponekad i rasni) stereotipi, a svaki recenzent je bio pojedinac koji je napisao recenziju na temelju svog iskustva. To iskustvo moglo je biti filtrirano kroz mnoge leće poput njihovih prethodnih boravaka u hotelima, udaljenosti koju su putovali i njihove osobne naravi. Teško je opravdati mišljenje da je njihova nacionalnost bila razlog za ocjenu recenzije.
+  - Neki bi mogli pomisliti da su određene nacionalnosti sklonije pozitivnim ili negativnim recenzijama zbog nacionalnih sklonosti. Budite oprezni kad u svoje modele uključujete takva anegdotalna gledišta. To su nacionalni (a ponekad i rasni) stereotipi; svaki je recenzent pojedinac koji je napisao recenziju na temelju vlastitog iskustva. Na to iskustvo moglo je utjecati mnogo čimbenika, primjerice prethodni boravci u hotelima, prijeđena udaljenost i osobni temperament. Teško je opravdati pretpostavku da je nacionalnost razlog za ocjenu recenzije.
 
 ##### Primjeri
 
-| Prosječna ocjena | Ukupan broj recenzija | Ocjena recenzenta | Negativna <br />recenzija                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Pozitivna recenzija               | Tagovi                                                                                      |
-| ----------------- | --------------------- | ----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8              | 1945                 | 2.5              | Ovo trenutno nije hotel već gradilište. Teroriziran sam od ranog jutra i cijeli dan neprihvatljivom bukom građevinskih radova dok sam se odmarao nakon dugog puta i radio u sobi. Ljudi su radili cijeli dan, npr. s bušilicama u susjednim sobama. Zatražio sam promjenu sobe, ali nije bilo tihe sobe. Da stvar bude gora, naplaćeno mi je više nego što je trebalo. Odjavio sam se navečer jer sam morao rano na let i dobio odgovarajući račun. Dan kasnije hotel je napravio dodatnu naplatu bez mog pristanka, iznad dogovorene cijene. Strašno mjesto. Nemojte se kažnjavati rezervacijom ovdje. | Ništa. Strašno mjesto. Klonite se. | Poslovno putovanje, Par, Standardna dvokrevetna soba, Boravak 2 noći |
+| Prosječna ocjena | Ukupan broj recenzija | Ocjena recenzenta | Negativna <br />recenzija                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Pozitivna recenzija                 | Oznake                                                                                      |
+| -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| 7.8            | 1945                   | 2.5              | Ovo trenutačno nije hotel, već gradilište. Od ranog jutra i cijeli dan bio sam izložen neprihvatljivoj buci od građevinskih radova, dok sam se odmarao nakon dugog putovanja i radio u sobi. Ljudi su cijeli dan radili, primjerice pneumatskim čekićima u susjednim sobama. Zatražio sam promjenu sobe, ali nije bilo dostupne tihe sobe. Da stvar bude gora, previše su mi naplatili. Odjavio sam se navečer jer sam morao krenuti vrlo rano zbog leta i dobio sam odgovarajući račun. Dan kasnije hotel mi je bez pristanka naplatio dodatni iznos, veći od rezervirane cijene. Ovo je užasno mjesto. Nemojte si zagorčavati život rezervacijom ovdje | Ništa. Užasno mjesto. Klonite ga se | Poslovno putovanje                                Par Standardna dvokrevetna soba  Boravak od 2 noći |
 
-Kao što možete vidjeti, ovaj gost nije imao sretan boravak u ovom hotelu. Hotel ima dobru prosječnu ocjenu od 7.8 i 1945 recenzija, ali ovaj recenzent dao je ocjenu 2.5 i napisao 115 riječi o tome koliko je njihov boravak bio negativan. Ako nisu ništa napisali u stupcu Positive_Review, mogli biste zaključiti da nije bilo ništa pozitivno, ali ipak su napisali 7 riječi upozorenja. Ako bismo samo brojali riječi umjesto značenja ili sentimenta riječi, mogli bismo imati iskrivljen pogled na namjeru recenzenta. Zanimljivo, njihova ocjena od 2.5 je zbunjujuća, jer ako je boravak u hotelu bio tako loš, zašto uopće dati bodove? Istražujući skup podataka pažljivo, vidjet ćete da je najniža moguća ocjena 2.5, a ne 0. Najviša moguća ocjena je 10.
+Kao što vidite, ovaj gost nije imao ugodan boravak u ovom hotelu. Hotel ima dobru prosječnu ocjenu 7.8 i 1945 recenzija, no ovaj mu je recenzent dao 2.5 i napisao 115 riječi o tome koliko je boravak bio negativan. Da nije napisao ništa u stupac Positive_Review pozitivnih recenzija, mogli biste zaključiti da nije bilo ničeg pozitivnog, no ipak je napisao 7 riječi upozorenja. Kad bismo samo brojali riječi, a ne uzimali u obzir njihovo značenje ili sentiment, mogli bismo steći iskrivljenu sliku namjere recenzenta. Zanimljivo je da je njegova ocjena 2.5 zbunjujuća jer, ako je boravak u tom hotelu bio toliko loš, zašto mu je uopće dodijelio bodove? Pažljivijim pregledom skupa podataka vidjet ćete da je najniža moguća ocjena 2.5, a ne 0. Najviša moguća ocjena je 10.
 
-##### Tagovi
+##### Oznake
 
-Kao što je gore spomenuto, na prvi pogled ideja korištenja `Tags` za kategorizaciju podataka ima smisla. Nažalost, ovi tagovi nisu standardizirani, što znači da u određenom hotelu opcije mogu biti *Single room*, *Twin room* i *Double room*, ali u sljedećem hotelu, one su *Deluxe Single Room*, *Classic Queen Room* i *Executive King Room*. Ovo bi moglo biti isto, ali postoji toliko varijacija da izbor postaje:
+Kao što je već spomenuto, na prvi pogled ideja o upotrebi `Tags` za kategorizaciju podataka ima smisla. Nažalost, te oznake nisu standardizirane, što znači da jedan hotel može imati mogućnosti kao što su *Jednokrevetna soba*, *Dvokrevetna soba s odvojenim krevetima*, i *Dvokrevetna soba*, dok se u sljedećem hotelu pojavljuju *Deluxe jednokrevetna soba*, *Klasična soba s velikim bračnim krevetom*, i *Executive soba s king size krevetom*. Moguće je da je riječ o istim stvarima, ali postoji toliko različitih varijanti da se nameće izbor:
 
-1. Pokušati promijeniti sve izraze u jedan standard, što je vrlo teško, jer nije jasno koji bi put konverzije bio u svakom slučaju (npr. *Classic single room* mapira se na *Single room*, ali *Superior Queen Room with Courtyard Garden or City View* je mnogo teže mapirati)
+1. Pokušati promijeniti sve izraze u jedinstveni standard, što je vrlo teško jer nije jasno kako bi pretvorba izgledala u svakom pojedinom slučaju (npr. *Klasična jednokrevetna soba* odgovara *jednokrevetnoj sobi* ali *Superior soba s velikim bračnim krevetom i pogledom na dvorišni vrt ili grad* mnogo je teže povezati)
 
-1. Možemo pristupiti NLP-u i mjeriti učestalost određenih izraza poput *Solo*, *Business Traveller* ili *Family with young kids* kako se primjenjuju na svaki hotel, i to uključiti u preporuku  
+1. Možemo primijeniti pristup NLP-a i mjeriti učestalost određenih izraza, kao što su *Samostalni putnik*, *Poslovni putnik*, ili *Obitelj s malom djecom* u opisu svakog hotela te to uzeti u obzir pri preporučivanju  
 
-Tagovi su obično (ali ne uvijek) jedno polje koje sadrži popis od 5 do 6 vrijednosti odvojenih zarezima koje se odnose na *Vrstu putovanja*, *Vrstu gostiju*, *Vrstu sobe*, *Broj noćenja* i *Vrstu uređaja na kojem je recenzija poslana*. Međutim, budući da neki recenzenti ne popunjavaju svako polje (mogu ostaviti jedno prazno), vrijednosti nisu uvijek u istom redoslijedu.
+Oznake su obično (ali ne uvijek) jedno polje koje sadrži popis od 5 do 6 vrijednosti odvojenih zarezima, a odnose se na *vrstu putovanja*, *vrstu gostiju*, *vrstu sobe*, *broj noćenja*, i *vrstu uređaja s kojeg je poslana recenzija*. Međutim, budući da neki recenzenti ne popunjavaju svako polje (mogu ostaviti neko polje praznim), vrijednosti nisu uvijek istim redoslijedom.
 
-Na primjer, uzmite *Vrstu grupe*. Postoji 1025 jedinstvenih mogućnosti u ovom polju u stupcu `Tags`, i nažalost samo neki od njih odnose se na grupu (neki su vrsta sobe itd.). Ako filtrirate samo one koji spominju obitelj, rezultati sadrže mnoge rezultate tipa *Family room*. Ako uključite izraz *with*, tj. brojite vrijednosti *Family with*, rezultati su bolji, s preko 80,000 od 515,000 rezultata koji sadrže frazu "Family with young children" ili "Family with older children".
+Uzmimo za primjer *vrstu grupe*. U ovom polju postoji 1025 jedinstvenih mogućnosti u stupcu `Tags` , a nažalost samo se neke od njih odnose na grupu (neke se odnose na vrstu sobe itd.). Ako izdvojite samo one koje spominju obitelj, rezultati sadrže mnogo stavki tipa *obiteljska soba* . Ako uključite izraz *s*, tj. pretražujete vrijednosti koje sadrže *obitelj s* , rezultati su bolji: više od 80 000 od 515 000 rezultata sadrži izraz „obitelj s malom djecom” ili „obitelj sa starijom djecom”.
 
-To znači da stupac tagova nije potpuno beskoristan za nas, ali će zahtijevati određeni rad kako bi bio koristan.
+To znači da nam stupac s oznakama nije posve beskoristan, no trebat će nešto rada da bi postao koristan.
 
 ##### Prosječna ocjena hotela
 
-Postoji niz neobičnosti ili neslaganja u skupu podataka koje ne mogu objasniti, ali su ovdje ilustrirane kako biste bili svjesni njih prilikom izrade svojih modela. Ako ih uspijete razjasniti, javite nam u odjeljku za raspravu!
+U skupu podataka postoji nekoliko neobičnosti ili nepodudarnosti koje ne mogu objasniti, ali ovdje su prikazane kako biste bili svjesni njih dok izrađujete svoje modele. Ako otkrijete objašnjenje, javite nam u odjeljku za raspravu!
 
-Skup podataka ima sljedeće stupce koji se odnose na prosječnu ocjenu i broj recenzija:
+Skup podataka sadrži sljedeće stupce povezane s prosječnom ocjenom i brojem recenzija: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,24 +120,26 @@ Skup podataka ima sljedeće stupce koji se odnose na prosječnu ocjenu i broj re
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Hotel s najviše recenzija u ovom skupu podataka je *Britannia International Hotel Canary Wharf* s 4789 recenzija od ukupno 515,000. Ali ako pogledamo vrijednost `Total_Number_of_Reviews` za ovaj hotel, ona iznosi 9086. Mogli biste zaključiti da postoji mnogo više ocjena bez recenzija, pa možda trebamo dodati vrijednost stupca `Additional_Number_of_Scoring`. Ta vrijednost iznosi 2682, a dodavanjem na 4789 dobivamo 7471, što je još uvijek 1615 manje od `Total_Number_of_Reviews`.
+Hotel s najviše recenzija u ovom skupu podataka je *Britannia International Hotel Canary Wharf* s 4789 od ukupno 515 000 recenzija. No ako pogledamo vrijednost `Total_Number_of_Reviews` za ovaj hotel, ona iznosi 9086. Mogli biste zaključiti da postoji mnogo više ocjena bez recenzija, pa bismo možda trebali dodati vrijednost stupca `Additional_Number_of_Scoring` . Ta je vrijednost 2682, a kad je dodamo broju 4789, dobivamo 7471, što je i dalje za 1615 manje od `Total_Number_of_Reviews`. 
 
-Ako uzmete stupac `Average_Score`, mogli biste zaključiti da je to prosjek recenzija u skupu podataka, ali opis s Kagglea je "*Prosječna ocjena hotela, izračunata na temelju najnovijeg komentara u posljednjih godinu dana*". To se ne čini korisnim, ali možemo izračunati vlastiti prosjek na temelju ocjena recenzenata u skupu podataka. Koristeći isti hotel kao primjer, prosječna ocjena hotela je navedena kao 7.1, ali izračunata ocjena (prosječna ocjena recenzenata *u* skupu podataka) je 6.8. Ovo je blizu, ali nije ista vrijednost, i možemo samo pretpostaviti da su ocjene dane u recenzijama `Additional_Number_of_Scoring` povećale prosjek na 7.1. Nažalost, bez načina da testiramo ili dokažemo tu tvrdnju, teško je koristiti ili vjerovati `Average_Score`, `Additional_Number_of_Scoring` i `Total_Number_of_Reviews` kada se temelje na podacima koje nemamo.
+Ako pogledate stupce `Average_Score` , mogli biste zaključiti da je riječ o prosjeku recenzija u skupu podataka, ali opis na Kaggleu glasi "*Prosječna ocjena hotela izračunata na temelju najnovijeg komentara u posljednjih godinu dana*". To ne djeluje osobito korisno, no možemo izračunati vlastiti prosjek na temelju ocjena recenzija u skupu podataka. Ako kao primjer uzmemo isti hotel, navedena prosječna ocjena hotela iznosi 7.1, dok je izračunata ocjena (prosječna ocjena recenzenata *u* skupu podataka) 6.8. To je blizu, ali nije ista vrijednost, pa možemo samo nagađati da su recenzije s ocjenama `Additional_Number_of_Scoring` povećale prosjek na 7.1. Nažalost, bez mogućnosti provjere ili dokazivanja te tvrdnje teško je koristiti se tim vrijednostima ili im vjerovati `Average_Score`, `Additional_Number_of_Scoring` i `Total_Number_of_Reviews` kad se temelje na podacima koje nemamo ili se na njih odnose.
 
-Da dodatno zakompliciramo stvari, hotel s drugim najvećim brojem recenzija ima izračunatu prosječnu ocjenu od 8.12, dok je `Average_Score` u skupu podataka 8.1. Je li ova točna ocjena slučajnost ili je prvi hotel neslaganje?
+Stvari dodatno komplicira to što hotel s drugim najvećim brojem recenzija ima izračunatu prosječnu ocjenu 8.12, a vrijednost u skupu podataka `Average_Score` iznosi 8.1. Je li ta podudarnost točne ocjene slučajna ili se prvi hotel razlikuje? 
 
-S obzirom na mogućnost da bi ovi hoteli mogli biti iznimke, i da možda većina vrijednosti odgovara (ali neke ne iz nekog razloga), sljedeće ćemo napisati kratki program za istraživanje vrijednosti u skupu podataka i određivanje ispravne upotrebe (ili neupotrebe) vrijednosti.
-> 🚨 Napomena upozorenja
+Budući da je moguće da su ti hoteli iznimke i da se možda većina vrijednosti podudara (ali se neke iz nekog razloga ne podudaraju) u sljedećem ćemo koraku napisati kratak program kako bismo istražili vrijednosti u skupu podataka i utvrdili kako ih ispravno upotrebljavati (ili ne upotrebljavati) .
+
+> 🚨 Napomena za oprez
 >
-> Kada radite s ovim skupom podataka, pisat ćete kod koji izračunava nešto iz teksta bez potrebe da sami čitate ili analizirate tekst. Ovo je suština NLP-a, interpretiranje značenja ili sentimenta bez potrebe da to radi čovjek. Međutim, moguće je da ćete pročitati neke od negativnih recenzija. Preporučujem da to ne radite, jer nije potrebno. Neke od njih su glupe ili nebitne negativne recenzije hotela, poput "Vrijeme nije bilo dobro", što je izvan kontrole hotela, ili bilo koga drugog. No, postoji i mračna strana nekih recenzija. Ponekad su negativne recenzije rasističke, seksističke ili diskriminiraju na temelju dobi. To je nesretno, ali očekivano u skupu podataka prikupljenom s javne web stranice. Neki recenzenti ostavljaju recenzije koje biste mogli smatrati neukusnima, neugodnima ili uznemirujućima. Bolje je pustiti kod da izmjeri sentiment nego da ih sami čitate i uzrujate se. Ipak, manjina je onih koji pišu takve stvari, ali oni ipak postoje.
-## Vježba - Istraživanje podataka
+> Pri radu s ovim skupom podataka pisat ćete kod koji izračunava nešto iz teksta, a da ga pritom ne morate sami čitati ni analizirati. To je bit obrade prirodnog jezika (NLP): tumačenje značenja ili sentimenta bez potrebe da to učini čovjek. Međutim, moguće je da ćete pročitati neke negativne recenzije. Preporučujem vam da to ne činite jer ne morate. Neke su besmislene ili se odnose na nevažne negativne recenzije hotela, primjerice „Vrijeme nije bilo sjajno” — na nešto na što hotel, kao ni bilo tko drugi, ne može utjecati. No, neke recenzije imaju i mračnu stranu. Ponekad su negativne recenzije rasističke, seksističke ili diskriminirajuće prema starijim osobama. To je žalosno, ali može se očekivati u skupu podataka prikupljenom s javnog mrežnog mjesta. Neki recenzenti pišu recenzije koje bi vam mogle biti neukusne, neugodne ili uznemirujuće. Bolje je prepustiti kodu da izmjeri sentiment nego ih sami čitati i uzrujati se. Ipak, takve stvari piše manjina recenzenata, ali postoje. 
+
+## Vježba – istraživanje podataka
 ### Učitajte podatke
 
-Dosta je bilo vizualnog pregleda podataka, sada ćete napisati malo koda i dobiti odgovore! Ovaj dio koristi biblioteku pandas. Vaš prvi zadatak je osigurati da možete učitati i pročitati CSV podatke. Biblioteka pandas ima brz učitavač za CSV, a rezultat se smješta u dataframe, kao u prethodnim lekcijama. CSV koji učitavamo ima više od pola milijuna redaka, ali samo 17 stupaca. Pandas vam pruža mnogo moćnih načina za rad s dataframeovima, uključujući mogućnost izvođenja operacija na svakom retku.
+Dosta je vizualnog pregledavanja podataka; sada ćete napisati kod i dobiti neke odgovore! U ovom se odjeljku upotrebljava biblioteka pandas. Vaš je prvi zadatak pobrinuti se da možete učitati i čitati CSV podatke. Biblioteka pandas ima brz učitavač CSV datoteka, a rezultat se smješta u podatkovni okvir, kao u prethodnim lekcijama. CSV datoteka koju učitavamo ima više od pola milijuna redaka, ali samo 17 stupaca. Pandas nudi mnogo moćnih načina rada s podatkovnim okvirom, uključujući mogućnost izvođenja operacija nad svakim retkom. 
 
-Od sada nadalje u ovoj lekciji, bit će isječaka koda, objašnjenja koda i rasprava o tome što rezultati znače. Koristite priloženi _notebook.ipynb_ za svoj kod.
+Od ovog će dijela lekcije nadalje biti prikazani isječci koda, neka objašnjenja koda i rasprava o značenju rezultata. Upotrijebite priloženu datoteku _notebook.ipynb_ za svoj kod.
 
-Počnimo s učitavanjem datoteke s podacima koju ćete koristiti:
+Započnimo učitavanjem podatkovne datoteke koju ćete upotrebljavati:
 
 ```python
 # Load the hotel reviews from CSV
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Sada kada su podaci učitani, možemo izvoditi neke operacije na njima. Držite ovaj kod na vrhu svog programa za sljedeći dio.
+Sada kada su podaci učitani, možemo nad njima izvesti neke operacije. Ostavite ovaj kod na vrhu programa za sljedeći dio.
 
 ## Istražite podatke
 
-U ovom slučaju, podaci su već *čisti*, što znači da su spremni za rad i ne sadrže znakove na drugim jezicima koji bi mogli zbuniti algoritme koji očekuju samo engleske znakove.
+U ovom su slučaju podaci već *očišćeni*, što znači da su spremni za rad i da ne sadrže znakove na drugim jezicima koji bi mogli zbuniti algoritme koji očekuju samo engleske znakove. 
 
-✅ Možda ćete morati raditi s podacima koji zahtijevaju početnu obradu kako bi se formatirali prije primjene NLP tehnika, ali ne ovaj put. Da morate, kako biste se nosili s ne-engleskim znakovima?
+✅ Možda ćete morati raditi s podacima koje je potrebno početno obraditi i oblikovati prije primjene tehnika NLP-a, no ovaj put to nije potrebno. Ako biste to morali učiniti, kako biste obradili znakove koji nisu na engleskom?
 
-Odvojite trenutak da osigurate da, nakon što su podaci učitani, možete ih istražiti pomoću koda. Vrlo je lako poželjeti se usredotočiti na stupce `Negative_Review` i `Positive_Review`. Oni su ispunjeni prirodnim tekstom za vaše NLP algoritme. Ali pričekajte! Prije nego što se upustite u NLP i analizu sentimenta, trebali biste slijediti kod u nastavku kako biste utvrdili odgovaraju li vrijednosti u skupu podataka vrijednostima koje izračunate pomoću pandas.
+Odvojite trenutak da provjerite možete li nakon učitavanja podataka istražiti ih pomoću koda. Vrlo je lako poželjeti usredotočiti se na stupce `Negative_Review` i `Positive_Review` . Oni sadrže prirodni tekst koji će obraditi vaši algoritmi za NLP. No, pričekajte!! Prije nego što prijeđete na NLP i sentiment, slijedite kod u nastavku da biste provjerili podudaraju li se vrijednosti navedene u skupu podataka s vrijednostima koje izračunate pomoću pandasa.
 
-## Operacije s dataframeovima
+## Operacije nad podatkovnim okvirom
 
-Prvi zadatak u ovoj lekciji je provjeriti jesu li sljedeće tvrdnje točne pisanjem koda koji ispituje dataframe (bez mijenjanja istog).
+Prvi je zadatak u ovoj lekciji provjeriti jesu li sljedeće tvrdnje točne tako da napišete kod koji pregledava podatkovni okvir (bez njegove izmjene).
 
-> Kao i kod mnogih programerskih zadataka, postoji nekoliko načina za njihovo rješavanje, ali dobar savjet je učiniti to na najjednostavniji i najlakši način, posebno ako će biti lakše razumjeti kada se vratite ovom kodu u budućnosti. Kod dataframeova postoji sveobuhvatan API koji često ima način da učinkovito postignete ono što želite.
+> Kao i kod mnogih programerskih zadataka, postoji nekoliko načina da to učinite, ali dobar je savjet odabrati najjednostavniji i najlakši način, osobito ako će vam tako biti lakše razumjeti kod kad mu se vratite u budućnosti. Za podatkovne okvire postoji sveobuhvatan API koji često nudi učinkovit način za ono što želite učiniti.
 
-Tretirajte sljedeća pitanja kao zadatke kodiranja i pokušajte ih riješiti bez gledanja rješenja.
+Sljedeća pitanja smatrajte programerskim zadacima i pokušajte na njih odgovoriti bez gledanja rješenja. 
 
-1. Ispišite *oblik* dataframea koji ste upravo učitali (oblik je broj redaka i stupaca).
-2. Izračunajte učestalost pojavljivanja nacionalnosti recenzenata:
-   1. Koliko različitih vrijednosti postoji za stupac `Reviewer_Nationality` i koje su to vrijednosti?
-   2. Koja je nacionalnost recenzenata najčešća u skupu podataka (ispisati državu i broj recenzija)?
-   3. Koje su sljedećih 10 najčešće pronađenih nacionalnosti i njihova učestalost?
-3. Koji je hotel najčešće recenziran za svaku od 10 najčešćih nacionalnosti recenzenata?
-4. Koliko recenzija ima po hotelu (učestalost recenzija po hotelu) u skupu podataka?
-5. Iako postoji stupac `Average_Score` za svaki hotel u skupu podataka, možete također izračunati prosječnu ocjenu (dobivanjem prosjeka svih ocjena recenzenata u skupu podataka za svaki hotel). Dodajte novi stupac u svoj dataframe s naslovom stupca `Calc_Average_Score` koji sadrži taj izračunati prosjek.
-6. Imaju li neki hoteli iste (zaokružene na jednu decimalu) vrijednosti `Average_Score` i `Calc_Average_Score`?
-   1. Pokušajte napisati Python funkciju koja uzima Series (redak) kao argument i uspoređuje vrijednosti, ispisujući poruku kada vrijednosti nisu jednake. Zatim koristite metodu `.apply()` za obradu svakog retka pomoću funkcije.
-7. Izračunajte i ispišite koliko redaka ima vrijednosti stupca `Negative_Review` kao "No Negative".
-8. Izračunajte i ispišite koliko redaka ima vrijednosti stupca `Positive_Review` kao "No Positive".
-9. Izračunajte i ispišite koliko redaka ima vrijednosti stupca `Positive_Review` kao "No Positive" **i** `Negative_Review` kao "No Negative".
+1. Ispišite *shape* podatkovnog okvira koji ste upravo učitali (shape označava broj redaka i stupaca)
+2. Izračunajte broj pojavljivanja nacionalnosti recenzenata:
+   1. Koliko različitih vrijednosti ima stupac `Reviewer_Nationality` i koje su to vrijednosti?
+   2. Koja je nacionalnost recenzenata najčešća u skupu podataka (ispišite zemlju i broj recenzija)?
+   3. Kojih je sljedećih 10 najčešćih nacionalnosti i koliko se puta pojavljuju?
+3. Koji je hotel imao najviše recenzija za svaku od 10 najčešćih nacionalnosti recenzenata?
+4. Koliko recenzija ima svaki hotel (broj pojavljivanja hotela) u skupu podataka?
+5. Iako postoji stupac `Average_Score` za svaki hotel u skupu podataka, možete izračunati i prosječnu ocjenu (tako da izračunate prosjek svih ocjena recenzenata u skupu podataka za svaki hotel). Dodajte novi stupac u podatkovni okvir sa zaglavljem stupca `Calc_Average_Score` koji sadrži izračunani prosjek. 
+6. Imaju li neki hoteli istu vrijednost (zaokruženu na jedno decimalno mjesto) `Average_Score` i `Calc_Average_Score`?
+   1. Pokušajte napisati funkciju u Pythonu koja kao argument prima Series (redak) te uspoređuje vrijednosti i ispisuje poruku kad se ne podudaraju. Zatim upotrijebite metodu `.apply()` za obradu svakog retka pomoću te funkcije.
+7. Izračunajte i ispišite koliko redaka ima stupac `Negative_Review` s vrijednošću „No Negative” 
+8. Izračunajte i ispišite koliko redaka ima stupac `Positive_Review` s vrijednošću „No Positive”
+9. Izračunajte i ispišite koliko redaka ima stupac `Positive_Review` s vrijednošću „No Positive” **i** `Negative_Review` s vrijednošću „No Negative”
+### Rješenja koda
 
-### Odgovori u kodu
-
-1. Ispišite *oblik* dataframea koji ste upravo učitali (oblik je broj redaka i stupaca).
+1. Ispišite *shape* podatkovnog okvira koji ste upravo učitali (shape označava broj redaka i stupaca)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Izračunajte učestalost pojavljivanja nacionalnosti recenzenata:
+2. Izračunajte broj pojavljivanja nacionalnosti recenzenata:
 
-   1. Koliko različitih vrijednosti postoji za stupac `Reviewer_Nationality` i koje su to vrijednosti?
-   2. Koja je nacionalnost recenzenata najčešća u skupu podataka (ispisati državu i broj recenzija)?
+   1. Koliko različitih vrijednosti ima stupac `Reviewer_Nationality` i koje su to vrijednosti?
+   2. Koja je nacionalnost recenzenata najčešća u skupu podataka (ispišite zemlju i broj recenzija)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Tretirajte sljedeća pitanja kao zadatke kodiranja i pokušajte ih riješiti bez
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Koje su sljedećih 10 najčešće pronađenih nacionalnosti i njihova učestalost?
+   3. Kojih je sljedećih 10 najčešćih nacionalnosti i koliko se puta pojavljuju?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Tretirajte sljedeća pitanja kao zadatke kodiranja i pokušajte ih riješiti bez
        France                        7296
       ```
 
-3. Koji je hotel najčešće recenziran za svaku od 10 najčešćih nacionalnosti recenzenata?
+3. Koji je hotel imao najviše recenzija za svaku od 10 najčešćih nacionalnosti recenzenata?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Tretirajte sljedeća pitanja kao zadatke kodiranja i pokušajte ih riješiti bez
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Koliko recenzija ima po hotelu (učestalost recenzija po hotelu) u skupu podataka?
+4. Koliko recenzija ima svaki hotel (broj pojavljivanja hotela) u skupu podataka?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -289,10 +290,10 @@ Tretirajte sljedeća pitanja kao zadatke kodiranja i pokušajte ih riješiti bez
    |       Mercure Paris Porte d Orleans        |           110           |         10          |
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
+   
+   Možda ćete primijetiti da se broj *izbrojen u skupu podataka* ne podudara s vrijednošću u `Total_Number_of_Reviews`. Nije jasno označava li ta vrijednost u skupu podataka ukupan broj recenzija hotela, od kojih nisu sve prikupljene, ili neku drugu vrstu izračuna. `Total_Number_of_Reviews` Zbog te nejasnoće ne upotrebljava se u modelu.
 
-   Možda ćete primijetiti da se *broj recenzija u skupu podataka* ne podudara s vrijednošću u `Total_Number_of_Reviews`. Nije jasno predstavlja li ova vrijednost ukupan broj recenzija koje je hotel imao, ali nisu sve prikupljene, ili neki drugi izračun. `Total_Number_of_Reviews` se ne koristi u modelu zbog ove nejasnoće.
-
-5. Iako postoji stupac `Average_Score` za svaki hotel u skupu podataka, možete također izračunati prosječnu ocjenu (dobivanjem prosjeka svih ocjena recenzenata u skupu podataka za svaki hotel). Dodajte novi stupac u svoj dataframe s naslovom stupca `Calc_Average_Score` koji sadrži taj izračunati prosjek. Ispišite stupce `Hotel_Name`, `Average_Score` i `Calc_Average_Score`.
+5. Iako postoji stupac `Average_Score` za svaki hotel u skupu podataka, možete izračunati i prosječnu ocjenu (tako da izračunate prosjek svih ocjena recenzenata u skupu podataka za svaki hotel). Dodajte novi stupac u podatkovni okvir sa zaglavljem stupca `Calc_Average_Score` koji sadrži izračunani prosjek. Ispišite stupce `Hotel_Name`, `Average_Score`i `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Tretirajte sljedeća pitanja kao zadatke kodiranja i pokušajte ih riješiti bez
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Možda ćete se zapitati o vrijednosti `Average_Score` i zašto je ponekad različita od izračunate prosječne ocjene. Kako ne možemo znati zašto se neke vrijednosti podudaraju, a druge imaju razliku, najsigurnije je u ovom slučaju koristiti ocjene recenzenata koje imamo za izračun prosjeka. Ipak, razlike su obično vrlo male, evo hotela s najvećim odstupanjem između prosječne ocjene iz skupa podataka i izračunate prosječne ocjene:
+   Možda se pitate i za vrijednost `Average_Score` te zašto se ponekad razlikuje od izračunane prosječne ocjene. Budući da ne možemo znati zašto se neke vrijednosti podudaraju, a druge se razlikuju, najsigurnije je u ovom slučaju upotrijebiti ocjene recenzija koje imamo i sami izračunati prosjek. Ipak, razlike su obično vrlo male. U nastavku su hoteli s najvećim odstupanjem između prosjeka iz skupa podataka i izračunanog prosjeka:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Tretirajte sljedeća pitanja kao zadatke kodiranja i pokušajte ih riješiti bez
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   S obzirom na to da samo 1 hotel ima razliku u ocjeni veću od 1, to znači da vjerojatno možemo zanemariti razliku i koristiti izračunatu prosječnu ocjenu.
+   Budući da samo jedan hotel ima razliku u ocjeni veću od 1, vjerojatno možemo zanemariti razliku i upotrijebiti izračunanu prosječnu ocjenu.
 
-6. Izračunajte i ispišite koliko redaka ima vrijednosti stupca `Negative_Review` kao "No Negative".
+6. Izračunajte i ispišite koliko redaka ima stupac `Negative_Review` s vrijednošću „No Negative” 
 
-7. Izračunajte i ispišite koliko redaka ima vrijednosti stupca `Positive_Review` kao "No Positive".
+7. Izračunajte i ispišite koliko redaka ima stupac `Positive_Review` s vrijednošću „No Positive”
 
-8. Izračunajte i ispišite koliko redaka ima vrijednosti stupca `Positive_Review` kao "No Positive" **i** `Negative_Review` kao "No Negative".
+8. Izračunajte i ispišite koliko redaka ima stupac `Positive_Review` s vrijednošću „No Positive” **i** `Negative_Review` s vrijednošću „No Negative”
 
    ```python
    # with lambdas:
@@ -360,7 +361,7 @@ Tretirajte sljedeća pitanja kao zadatke kodiranja i pokušajte ih riješiti bez
 
 ## Drugi način
 
-Drugi način brojanja stavki bez Lambdi, koristeći sum za brojanje redaka:
+Drugi način jest prebrojiti stavke bez lambdi i upotrijebiti sum za prebrojavanje redaka:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,20 +384,20 @@ Drugi način brojanja stavki bez Lambdi, koristeći sum za brojanje redaka:
    Sum took 0.19 seconds
    ```
 
-   Možda ste primijetili da postoji 127 redaka koji imaju i "No Negative" i "No Positive" vrijednosti za stupce `Negative_Review` i `Positive_Review`. To znači da je recenzent dao hotelu numeričku ocjenu, ali je odbio napisati pozitivnu ili negativnu recenziju. Srećom, ovo je mali broj redaka (127 od 515738, ili 0,02%), tako da vjerojatno neće utjecati na naš model ili rezultate u bilo kojem smjeru, ali možda niste očekivali da skup podataka sadrži retke bez recenzija, pa vrijedi istražiti podatke kako biste otkrili takve retke.
+   Možda ste primijetili da 127 redaka ima vrijednosti „No Negative” i „No Positive” u stupcima `Negative_Review` i `Positive_Review` redom. To znači da je recenzent dodijelio hotelu brojčanu ocjenu, ali nije napisao ni pozitivnu ni negativnu recenziju. Srećom, riječ je o malom broju redaka (127 od ukupno 515738, odnosno 0,02 %), pa vjerojatno neće iskriviti naš model ni rezultate ni u kojem određenom smjeru. Ipak, možda niste očekivali da će skup podataka s recenzijama sadržavati retke bez recenzija, stoga vrijedi istražiti podatke i pronaći takve retke.
 
-Sada kada ste istražili skup podataka, u sljedećoj lekciji filtrirat ćete podatke i dodati analizu sentimenta.
+Sada kada ste istražili skup podataka, u sljedećoj ćete lekciji filtrirati podatke i dodati analizu sentimenta.
 
 ---
-## 🚀Izazov
+## 🚀 Izazov
 
-Ova lekcija pokazuje, kao što smo vidjeli u prethodnim lekcijama, koliko je kritično važno razumjeti svoje podatke i njihove specifičnosti prije izvođenja operacija na njima. Tekstualni podaci, posebno, zahtijevaju pažljivo ispitivanje. Pregledajte različite skupove podataka bogate tekstom i provjerite možete li otkriti područja koja bi mogla unijeti pristranost ili iskrivljeni sentiment u model.
+Ova lekcija pokazuje, kao i prethodne lekcije, koliko je važno kritički razumjeti svoje podatke i njihove posebnosti prije nego što nad njima provedete operacije. Podaci temeljeni na tekstu zahtijevaju osobito pažljivo ispitivanje. Istražite razne skupove podataka s mnogo teksta i pokušajte otkriti što bi moglo unijeti pristranost ili iskriviti sentiment u modelu. 
 
-## [Post-lecture kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Prođite [ovaj put učenja o NLP-u](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) kako biste otkrili alate koje možete isprobati prilikom izrade modela temeljenih na govoru i tekstu.
+Prođite [ovaj plan učenja o NLP-u](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) kako biste otkrili alate koje možete isprobati pri izradi modela za govor i tekst.
 
 ## Zadatak 
 
@@ -404,5 +405,7 @@ Prođite [ovaj put učenja o NLP-u](https://docs.microsoft.com/learn/paths/explo
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

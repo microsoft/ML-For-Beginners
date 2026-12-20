@@ -2,15 +2,17 @@
 
 ## Istruzioni
 
-Ora che hai creato un'app web utilizzando un modello di Regressione addestrato, utilizza uno dei modelli di una lezione precedente sulla Regressione per rifare questa app web. Puoi mantenere lo stile o progettarlo in modo diverso per riflettere i dati delle zucche. Fai attenzione a modificare gli input per riflettere il metodo di addestramento del tuo modello.
+Ora che hai creato un'applicazione web usando un modello di regressione addestrato, usa uno dei modelli di una lezione precedente sulla regressione per rifare questa applicazione web. Puoi mantenere lo stesso stile oppure progettare qualcosa di diverso che rispecchi i dati sulle zucche. Assicurati di modificare gli input in modo che corrispondano al metodo di addestramento del tuo modello.
 
-## Rubrica
+## Rubrica di valutazione
 
-| Criteri                   | Esemplare                                                 | Adeguato                                                  | Da Migliorare                          |
-| -------------------------- | -------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
-| | L'app web funziona come previsto ed è distribuita nel cloud | L'app web presenta difetti o risultati inaspettati        | L'app web non funziona correttamente   |
+| Criteri                   | Eccellente                                                 | Adeguato                                                  | Da migliorare                      |
+| -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
+| | L'applicazione web funziona come previsto ed è distribuita sul cloud | L'applicazione web presenta difetti o produce risultati imprevisti | L'applicazione web non funziona correttamente |
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

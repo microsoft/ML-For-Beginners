@@ -1,31 +1,31 @@
-# Klustringsmodeller for maskinlæring
+# Klyngemodeller for maskinlæring
 
-Klynging er en oppgave innen maskinlæring hvor målet er å finne objekter som ligner på hverandre og gruppere disse i grupper kalt klynger. Det som skiller klynging fra andre tilnærminger innen maskinlæring, er at ting skjer automatisk; faktisk kan man si det er motsatsen til veiledet læring.
+Klynging er en maskinlæringsoppgave der man prøver å finne objekter som ligner på hverandre, og gruppere dem i grupper kalt klynger. Det som skiller klynging fra andre tilnærminger innen maskinlæring, er at ting skjer automatisk. Faktisk er det rimelig å si at det er det motsatte av veiledet læring.
 
-## Regionalt tema: klustringsmodeller for en nigeriansk publikums musikksmak 🎧
+## Regionalt tema: klyngemodeller for en nigeriansk målgruppes musikksmak 🎧
 
-Nigerias mangfoldige publikum har mangfoldige musikksmaker. Ved å bruke data hentet fra Spotify (inspirert av [denne artikkelen](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), la oss se på noe musikk som er populær i Nigeria. Dette datasettet inkluderer data om forskjellige sangers 'danceability'-score, 'acousticness', volum, 'speechiness', popularitet og energi. Det blir interessant å oppdage mønstre i disse dataene!
+Nigerias mangfoldige publikum har mangfoldig musikksmak. Ved hjelp av data hentet fra Spotify (inspirert av [denne artikkelen](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), la oss se på noe av musikken som er populær i Nigeria. Dette datasettet inneholder data om ulike låters poengsum for «dansbarhet», «akustiskhet», lydstyrke, «talelikhet», popularitet og energi. Det blir interessant å oppdage mønstre i disse dataene!
 
 ![En platespiller](../../../translated_images/no/turntable.f2b86b13c53302dc.webp)
 
 > Foto av <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> på <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-I denne serien av leksjoner vil du oppdage nye måter å analysere data på ved hjelp av klustringsteknikker. Klustring er spesielt nyttig når datasettet ditt mangler etiketter. Hvis datasettet har etiketter, kan klassifiseringsteknikker som du lærte i tidligere leksjoner, være mer nyttige. Men i tilfeller hvor du ønsker å gruppere umerkede data, er klustring en utmerket måte å oppdage mønstre på.
+I denne leksjonsserien vil du oppdage nye måter å analysere data på ved hjelp av klyngeteknikker. Klynging er spesielt nyttig når datasettet ditt mangler etiketter. Hvis det har etiketter, kan klassifiseringsteknikker som dem du lærte om i tidligere leksjoner, være mer nyttige. Men når du ønsker å gruppere data uten etiketter, er klynging en flott måte å oppdage mønstre på.
 
-> Det finnes nyttige lavkodeverktøy som kan hjelpe deg å lære om arbeid med klustringsmodeller. Prøv [Azure ML for denne oppgaven](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Det finnes nyttige verktøy med lite kode som kan hjelpe deg med å lære om bruk av klyngemodeller. Prøv [Azure ML til denne oppgaven](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Leksjoner
 
-1. [Introduksjon til klustring](1-Visualize/README.md)
-2. [K-Means-klustring](2-K-Means/README.md)
+1. [Introduksjon til klynging](1-Visualize/README.md)
+2. [Klynging med K-Means](2-K-Means/README.md)
 
-## Krediteringer
+## Bidragsytere
 
-Disse leksjonene ble skrevet med 🎶 av [Jen Looper](https://www.twitter.com/jenlooper) med hjelpsomme gjennomganger av [Rishit Dagli](https://rishit_dagli/) og [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Disse leksjonene ble skrevet med 🎶 av [Jen Looper](https://www.twitter.com/jenlooper) med nyttige gjennomlesninger av [Rishit Dagli](https://twitter.com/rishit_dagli) og [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-Datasettet [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) ble hentet fra Kaggle som skrapet fra Spotify.
+Datasettet [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) ble hentet fra Kaggle og består av data skrapet fra Spotify.
 
-Nyttige K-Means-eksempler som hjalp i å lage denne leksjonen inkluderer denne [iris-explorasjonen](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), denne [introduksjonsnotatboken](https://www.kaggle.com/prashant111/k-means-clustering-with-python), og dette [hypotetiske NGO-eksemplet](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Nyttige K-Means-eksempler som bidro til å lage denne leksjonen, omfatter denne [utforskningen av irisdata](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), denne [innledende notatboken](https://www.kaggle.com/prashant111/k-means-clustering-with-python), og et hypotetisk eksempel på en NGO laget av Kaggle-brukeren ankandash, som ikke lenger er tilgjengelig.
 
 ---
 

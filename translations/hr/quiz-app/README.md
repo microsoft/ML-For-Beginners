@@ -1,83 +1,98 @@
 # Kvizovi
 
-Ovi kvizovi su uvodni i završni kvizovi za ML kurikulum na https://aka.ms/ml-beginners
+Ovi kvizovi su kvizovi prije i poslije predavanja za ML kurikulum na https://aka.ms/ml-beginners
 
 ## Postavljanje projekta
 
 ```
-npm install
+npm ci
 ```
 
-### Kompajlira i automatski učitava za razvoj
+Upotrijebite Node.js 22.12 ili noviju verziju. Aplikacija upotrebljava Vue 3, Vue Router 4, Vue I18n 11,
+i Vite. Produkcijska verzija aplikacije i dalje se nalazi u `dist`.
+
+### Kompajlira i ponovno učitava promjene tijekom razvoja
 
 ```
 npm run serve
 ```
 
-### Kompajlira i minimizira za produkciju
+### Kompajlira i minificira za produkciju
 
 ```
 npm run build
 ```
 
-### Provjerava i popravlja datoteke
+### Provjerava datoteke pomoću linta
 
 ```
 npm run lint
 ```
 
+Upotrijebite `npm run lint -- --fix` za primjenu automatskih ispravaka.
+
+### Provjerava podatke kvizova i rezervni jezik
+
+```
+npm test
+```
+
+Tijek rada GitHub Actions upotrebljava Node 26.
+
 ### Prilagodba konfiguracije
 
-Pogledajte [Referencu za konfiguraciju](https://cli.vuejs.org/config/).
+Pogledajte [referencu za konfiguraciju Vitea](https://vite.dev/config/). Za implementaciju
+u poddirektoriju, izgradite aplikaciju pomoću `npm run build -- --base=/your-path/` i konfigurirajte
+svoj poslužitelj da poslužuje `index.html` za klijentske rute kao što je `/quiz/1`.
 
-Zasluge: Zahvala originalnoj verziji ove aplikacije za kviz: https://github.com/arpan45/simple-quiz-vue
+Zahvale: Hvala autorima izvorne verzije ove aplikacije za kvizove: https://github.com/arpan45/simple-quiz-vue
 
-## Postavljanje na Azure
+## Implementacija na Azureu
 
-Evo korak-po-korak vodiča koji će vam pomoći da započnete:
+Evo vodiča korak po korak koji će vam pomoći da započnete:
 
-1. Forkajte GitHub repozitorij
-Osigurajte da je kod vaše statične web aplikacije u vašem GitHub repozitoriju. Forkajte ovaj repozitorij.
+1. Izradite fork GitHub repozitorija
+Provjerite je li kod statičke web-aplikacije u vašem GitHub repozitoriju. Izradite fork ovog repozitorija.
 
-2. Kreirajte Azure Static Web App
-- Kreirajte [Azure račun](http://azure.microsoft.com)
-- Idite na [Azure portal](https://portal.azure.com) 
-- Kliknite na “Create a resource” i potražite “Static Web App”.
-- Kliknite “Create”.
+2. Izradite Azure Static Web App
+- Izradite [Azure račun](https://azure.microsoft.com/)
+- Otvorite [portal Azure](https://portal.azure.com) 
+- Kliknite „Create a resource” i potražite „Static Web App”.
+- Kliknite „Create”.
 
 3. Konfigurirajte Static Web App
-- Osnovno: Pretplata: Odaberite svoju Azure pretplatu.
-- Resource Group: Kreirajte novu grupu resursa ili koristite postojeću.
-- Naziv: Dodijelite naziv svojoj statičnoj web aplikaciji.
-- Regija: Odaberite regiju najbližu vašim korisnicima.
+- Osnovno: Pretplata: odaberite svoju pretplatu na Azure.
+- Grupa resursa: izradite novu grupu resursa ili upotrijebite postojeću.
+- Naziv: unesite naziv svoje statičke web-aplikacije.
+- Regija: odaberite regiju najbližu svojim korisnicima.
 
-- #### Detalji o implementaciji:
-- Izvor: Odaberite “GitHub”.
-- GitHub račun: Autorizirajte Azure za pristup vašem GitHub računu.
-- Organizacija: Odaberite svoju GitHub organizaciju.
-- Repozitorij: Odaberite repozitorij koji sadrži vašu statičnu web aplikaciju.
-- Grana: Odaberite granu iz koje želite implementirati.
+- #### Pojedinosti implementacije:
+- Izvor: odaberite „GitHub”.
+- GitHub račun: ovlastite Azure za pristup svojem GitHub računu.
+- Organizacija: odaberite svoju GitHub organizaciju.
+- Repozitorij: odaberite repozitorij koji sadrži vašu statičku web-aplikaciju.
+- Grana: odaberite granu iz koje želite izvršiti implementaciju.
 
-- #### Detalji o izgradnji:
-- Predlošci za izgradnju: Odaberite okvir na kojem je vaša aplikacija izgrađena (npr. React, Angular, Vue, itd.).
-- Lokacija aplikacije: Navedite mapu koja sadrži kod vaše aplikacije (npr. / ako je u korijenu).
-- Lokacija API-ja: Ako imate API, navedite njegovu lokaciju (opcionalno).
-- Lokacija izlaza: Navedite mapu u kojoj se generira izlaz izgradnje (npr. build ili dist).
+- #### Pojedinosti o izgradnji:
+- Unaprijed postavljene konfiguracije izgradnje: odaberite okvir koji upotrebljava vaša aplikacija (npr. React, Angular, Vue itd.).
+- Lokacija aplikacije: navedite mapu koja sadrži kod aplikacije (npr., / ako se nalazi u korijenskoj mapi).
+- Lokacija API-ja: ako imate API, navedite njegovu lokaciju (neobavezno).
+- Lokacija izlazne datoteke: navedite mapu u koju se generira izlaz izgradnje (npr. build ili dist).
 
-4. Pregled i kreiranje
-Pregledajte svoje postavke i kliknite “Create”. Azure će postaviti potrebne resurse i kreirati GitHub Actions workflow u vašem repozitoriju.
+4. Pregled i izrada
+Pregledajte postavke i kliknite „Create”. Azure će postaviti potrebne resurse i izraditi tijek rada GitHub Actions u vašem repozitoriju.
 
-5. GitHub Actions Workflow
-Azure će automatski kreirati GitHub Actions workflow datoteku u vašem repozitoriju (.github/workflows/azure-static-web-apps-<name>.yml). Ovaj workflow će upravljati procesom izgradnje i implementacije.
+5. Tijek rada GitHub Actions
+Azure će automatski izraditi datoteku tijeka rada GitHub Actions u vašem repozitoriju (.github/workflows/azure-static-web-apps-<name>.yml). Taj će tijek rada upravljati postupkom izgradnje i implementacije.
 
 6. Praćenje implementacije
-Idite na karticu “Actions” u vašem GitHub repozitoriju.
-Trebali biste vidjeti workflow koji se pokreće. Ovaj workflow će izgraditi i implementirati vašu statičnu web aplikaciju na Azure.
-Nakon što workflow završi, vaša aplikacija će biti dostupna na dodijeljenom Azure URL-u.
+Otvorite karticu „Actions” u svojem GitHub repozitoriju.
+Trebali biste vidjeti tijek rada koji se izvršava. Taj će tijek rada izgraditi i implementirati vašu statičku web-aplikaciju na Azure.
+Kada se tijek rada dovrši, vaša će aplikacija biti dostupna na navedenom Azure URL-u.
 
-### Primjer datoteke workflowa
+### Primjer datoteke tijeka rada
 
-Evo primjera kako bi GitHub Actions workflow datoteka mogla izgledati:
+Evo primjera kako bi mogla izgledati datoteka tijeka rada GitHub Actions:
 name: Azure Static Web Apps CI/CD
 ```
 on:
@@ -113,5 +128,7 @@ jobs:
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

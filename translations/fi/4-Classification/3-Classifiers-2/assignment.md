@@ -1,16 +1,18 @@
-# Parametrien säätö
+# Parametrien kokeilu
 
 ## Ohjeet
 
-Kun työskentelet näiden luokittelijoiden kanssa, monet parametrit ovat oletusarvoisesti asetettu. VS Code -editorin Intellisense voi auttaa sinua tutkimaan niitä tarkemmin. Valitse yksi tämän oppitunnin koneoppimisen luokittelutekniikoista ja kouluta mallit uudelleen säätämällä eri parametrien arvoja. Luo muistikirja, jossa selität, miksi jotkut muutokset parantavat mallin laatua, kun taas toiset heikentävät sitä. Ole yksityiskohtainen vastauksessasi.
+Näiden luokittimien kanssa työskenneltäessä monet parametrit on asetettu oletusarvoisesti. VS Coden IntelliSense voi auttaa tutustumaan niihin tarkemmin. Valitse tässä oppitunnissa esitellyistä koneoppimisen luokittelumenetelmistä yksi ja kouluta mallit uudelleen kokeilemalla erilaisia parametrien arvoja. Laadi muistikirja, jossa selität, miksi jotkin muutokset parantavat mallin laatua ja toiset heikentävät sitä. Perustele vastauksesi yksityiskohtaisesti.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen                                                                                                           | Riittävä                                              | Parannusta tarvitaan          |
-| -------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------- |
-|          | Esitetään muistikirja, jossa luokittelija on täysin rakennettu, parametrit säädetty ja muutokset selitetty tekstilaatikoissa | Esitetään muistikirja osittain tai huonosti selitetty | Muistikirja on virheellinen tai puutteellinen |
+| Kriteerit | Erinomainen                                                                                                              | Tyydyttävä                                              | Parantamisen varaa             |
+| -------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------- |
+|          | Muistikirja sisältää valmiiksi rakennetun luokittimen, jonka parametreja on muokattu; muutokset on selitetty tekstikentissä | Muistikirja on esitetty osittain tai selitetty puutteellisesti | Muistikirja on virheellinen tai puutteellinen |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

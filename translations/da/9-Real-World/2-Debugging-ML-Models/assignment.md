@@ -1,16 +1,18 @@
-# Udforsk Responsible AI (RAI) dashboard
+# Udforsk ansvarlig AI (RAI) dashboard
 
 ## Instruktioner
 
-I denne lektion lærte du om RAI-dashboardet, en samling af komponenter bygget på "open-source"-værktøjer, der hjælper dataforskere med at udføre fejlanalyse, dataudforskning, vurdering af retfærdighed, modeltolkning, kontrafaktiske/hvad-nu-hvis vurderinger og kausalanalyse på AI-systemer. Til denne opgave skal du udforske nogle af RAI-dashboardets eksempler [notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) og rapportere dine resultater i et papir eller en præsentation.
+I denne lektion lærte du om RAI-dashboardet, en pakke komponenter bygget på værktøjer med åben kildekode, som hjælper dataloger med at udføre fejlanalyse, dataudforskning, vurdering af fairness, modelinterpretabilitet og kontrafaktiske/hvad-nu-hvis-vurderinger og kausal analyse af AI-systemer. Til denne opgave skal du udforske nogle af RAI-dashboardets eksempel- [notesbøger](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) og rapportere dine resultater i en opgave eller præsentation.
 
-## Vurderingskriterier
+## Bedømmelseskriterier
 
-| Kriterier | Fremragende | Tilstrækkelig | Kræver Forbedring |
-| --------- | ----------- | ------------- | ----------------- |
-|           | Et papir eller en PowerPoint-præsentation fremlægges, der diskuterer RAI-dashboardets komponenter, den notebook der blev kørt, og de konklusioner der blev draget fra at køre den | Et papir fremlægges uden konklusioner | Intet papir fremlægges |
+| Kriterier | Fremragende | Tilstrækkeligt | Kræver forbedring |
+| -------- | --------- | -------- | ----------------- |
+|          |  Der afleveres en opgave eller en PowerPoint-præsentation, der beskriver RAI-dashboardets komponenter, den notesbog, der blev kørt, og konklusionerne fra kørslen        |   Der afleveres en opgave uden konklusioner       |  Der afleveres ingen opgave                 |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,153 +1,153 @@
 # Masinõppe ajalugu
 
-![Masinõppe ajaloo kokkuvõte sketchnote’is](../../../../translated_images/et/ml-history.a1bdfd4ce1f464d9.webp)
-> Sketchnote autor [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Masinõppe ajaloo kokkuvõte visuaalses märkmes](../../../../translated_images/et/ml-history.a1bdfd4ce1f464d9.webp)
+> Visuaalse märkme autor&#58; [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Eelkontrolli viktoriin](https://ff-quizzes.netlify.app/en/ml/)
-
----
-
-[![ML algajatele - Masinõppe ajalugu](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML algajatele - Masinõppe ajalugu")
-
-> 🎥 Klõpsa ülaloleval pildil, et vaadata lühivideot selle õppetüki läbivaatamiseks.
-
-Selles õppetükis vaatame üle masinõppe ja tehisintellekti ajaloo olulised verstapostid.
-
-Tehisintellekti (TI) valdkonna ajalugu on põimunud masinõppe ajalooga, kuna masinõppe aluseks olevad algoritmid ja arvutuslikud edusammud aitasid kaasa TI arengule. Kasulik on meeles pidada, et kuigi need valdkonnad hakati 1950. aastatel eristuma, olid olulised [algoritmilised, statistilised, matemaatilised, arvutuslikud ja tehnilised avastused](https://wikipedia.org/wiki/Timeline_of_machine_learning) juba enne seda ja kattusid selle ajaga. Tegelikult on inimesed nende küsimustega mõelnud juba [sadu aastaid](https://wikipedia.org/wiki/History_of_artificial_intelligence): see artikkel käsitleb ajaloolisi intellektuaalseid aluseid ideele 'mõtlev masin'.
-
----
-## Märkimisväärsed avastused
-
-- 1763, 1812 [Bayesi teoreem](https://wikipedia.org/wiki/Bayes%27_theorem) ja selle eelkäijad. See teoreem ja selle rakendused on tuletamise alus, kirjeldades sündmuse toimumise tõenäosust eelnevate teadmiste põhjal.
-- 1805 [Vähimate ruutude teooria](https://wikipedia.org/wiki/Least_squares), prantsuse matemaatiku Adrien-Marie Legendre’i poolt. Selle teooria kohta õpid meie regressiooniosas, see aitab andmete sobitamisel.
-- 1913 [Markovi ahelad](https://wikipedia.org/wiki/Markov_chain), nime järgi vene matemaatik Andrey Markovi, kasutatakse võimalike sündmuste jada kirjeldamiseks varasema oleku põhjal.
-- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron), Ameerika psühholoogi Frank Rosenblatti välja mõeldud lineaarne klassifikaator, mis on süvaõppe edusammude alus.
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ml/quiz/3)
 
 ---
 
-- 1967 [Nearest Neighbor](https://wikipedia.org/wiki/Nearest_neighbor) algoritm, algselt marsruutide kaardistamiseks loodud. Masinõppe kontekstis kasutatakse mustrite tuvastamiseks.
-- 1970 [Tagasi levitamise meetod](https://wikipedia.org/wiki/Backpropagation) kasutatakse [feedforward närvivõrkude](https://wikipedia.org/wiki/Feedforward_neural_network) treenimiseks.
-- 1982 [Rekursiivsed närvivõrgud](https://wikipedia.org/wiki/Recurrent_neural_network) on kunstlikud närvivõrgud, mis on tuletatud feedforward närvivõrkudest ja loovad ajaliselt sõltuvad graafid.
+[![Masinõpe algajatele – masinõppe ajalugu](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML for beginners - History of Machine Learning")
 
-✅ Tee natuke uurimistööd. Millised teised kuupäevad paistavad masinõppe ja tehisintellekti ajaloos silma pöördepunktidena?
+> 🎥 Selle õppetunni lühivideo vaatamiseks klõpsake ülaloleval pildil&#46;
 
----
-## 1950: Mõtlevaid masinaid
+Selles õppetunnis vaatleme masinõppe ja tehisintellekti ajaloo olulisemaid verstaposte&#46;
 
-Alan Turing, tõeliselt tähelepanuväärne isik, keda [avalikkus 2019. aastal](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) valis 20. sajandi suurimaks teadlaseks, aitas kaasa kontseptsiooni 'mõtlev masin' aluste loomisele. Ta püüdis tõestada seda ideed nii kahtlejate kui ka oma vajaduse kaudu empiiriliste tõendite järele, luues osaliselt selleks [Turingi testi](https://www.bbc.com/news/technology-18475646), mida sa uurid meie NLP õppetundides.
+Tehisintellekti ajalugu (TI) on valdkonnana läbi põimunud masinõppe ajalooga, kuna masinõppe aluseks olevad algoritmid ja arvutusvõimsuse areng aitasid kaasa tehisintellekti kujunemisele&#46; Tasub meeles pidada, et kuigi need valdkonnad hakkasid eraldiseisvate uurimisaladeks kujunema 1950&#46; aastatel, olid olulised [algoritmilised, statistilised, matemaatilised, arvutuslikud ja tehnilised avastused](https://wikipedia.org/wiki/Timeline_of_machine_learning) tehtud juba enne seda ajastut ning sellega samal ajal&#46; Tegelikult on inimesed nende küsimuste üle mõelnud [sadu aastaid](https://wikipedia.org/wiki/History_of_artificial_intelligence)&#58; selles artiklis käsitletakse „mõtleva masina” idee ajaloolisi intellektuaalseid aluseid&#46;
 
 ---
-## 1956: Dartmouth'i suve-uuringuprojekt
+## Olulised avastused
 
-"Dartmouth'i suve-uuringuprojekt tehisintellektil oli oluline tähendus tehisintellekti valdkonna kujunemisel," ja just seal võeti kasutusele termin 'tehisintellekt' ([allikas](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
-
-> Iga õppe või muu intelligentsuse tunnus võib põhimõtteliselt olla nii täpselt kirjeldatud, et masin saab selle simuleerida.
+- 1763, 1812 [Bayesi teoreem](https://wikipedia.org/wiki/Bayes%27_theorem) ja selle eelkäijad&#46; See teoreem ja selle rakendused on järeldamise aluseks, kirjeldades sündmuse toimumise tõenäosust varasemate teadmiste põhjal&#46;
+- 1805 [Vähimruutude meetod](https://wikipedia.org/wiki/Least_squares) mille töötas välja prantsuse matemaatik Adrien&#45;Marie Legendre&#46; See teooria, mida õpid meie regressiooniüksuses, aitab andmeid sobitada&#46;
+- 1913 [Markovi ahelad](https://wikipedia.org/wiki/Markov_chain), mis on nimetatud vene matemaatiku Andrei Markovi järgi, kirjeldavad eelmise oleku põhjal võimalike sündmuste jada&#46;
+- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) on lineaarse klassifitseerimise algoritm, mille leiutas Ameerika psühholoog Frank Rosenblatt ja mis on aluseks süvaõppe arengule&#46;
 
 ---
 
-Peauurija, matemaatikaprofessor John McCarthy lootsid "lähtuda oletusest, et iga õppe või muu intelligentsuse aspekt võib põhimõtteliselt olla nii täpselt kirjeldatud, et masin saab selle simuleerida." Osalejate seas oli ka teine valdkonna tunnustatud teadlane, Marvin Minsky.
+- 1967 [Lähima naabri algoritm](https://wikipedia.org/wiki/Nearest_neighbor) on algoritm, mis töötati algselt välja marsruutide kaardistamiseks&#46; Masinõppes kasutatakse seda mustrite tuvastamiseks&#46;
+- 1970 [Tagasilev](https://wikipedia.org/wiki/Backpropagation) kasutatakse treenimiseks [edasitagasisidestusega närvivõrkudes](https://wikipedia.org/wiki/Feedforward_neural_network).
+- 1982 [Korduvad närvivõrgud](https://wikipedia.org/wiki/Recurrent_neural_network) on edasitagasisidestusega närvivõrkudest tuletatud tehisnärvivõrgud, mis loovad ajalisi graafe&#46;
 
-Töötuba aitas algatada ja julgustada mitmeid arutelusid, sealhulgas "sümboolsete meetodite tõusu, piiratud domeenidega süsteemide (varased ekspertsüsteemid) ja deduktiivsete süsteemide versus induktiivsete süsteemide küsimusi." ([allikas](https://wikipedia.org/wiki/Dartmouth_workshop)).
-
----
-## 1956 - 1974: "Kuldajad"
-
-Alates 1950ndatest kuni 70ndate keskpaigani valitses suur optimism, et TI suudab lahendada mitmeid probleeme. 1967. aastal ütles Marvin Minsky enesekindlalt, et "Ühe põlvkonna jooksul ... on 'tehisintellekti' loomise probleem suuresti lahendatud." (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
-
-Loomuliku keele töötlemine turgutas, otsing muutus täpsemaks ja võimsamaks ning tekkis kontseptsioon "mikromaailmadest", kus lihtsaid ülesandeid täideti tavakeele juhiste abil.
+✅ Tee veidi uurimistööd&#46; Millised muud kuupäevad on sinu arvates masinõppe ja tehisintellekti ajaloos pöördelise tähtsusega?
 
 ---
+## 1950&#58; mõtlevad masinad
 
-Uuringud olid hästi rahastatud valitsusasutuste poolt, toimusid edusammud arvutustes ja algoritmides ning ehitati intelligentsete masinate prototüüpe. Mõned neist masinatest olid:
+Alan Turing, tõeliselt erakordne inimene, kelle avalikkus valis [2019&#46; aastal](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) 20&#46; sajandi suurimaks teadlaseks, aitas panna aluse mõttele „mõtlevast masinast”&#46; Ta tuli toime nii vastaste kui ka enda vajadusega saada selle idee kohta empiirilisi tõendeid, luues muu hulgas [Turingi testi](https://www.bbc.com/news/technology-18475646), mida käsitled meie loomuliku keele töötluse õppetundides&#46;
 
-* [Shakey robot](https://wikipedia.org/wiki/Shakey_the_robot), kes suutis manööverdada ja otsustada, kuidas ülesandeid "intelligentsemalt" täita.
+---
+## 1956&#58; Dartmouthi suvine uurimisprojekt
 
-    ![Shakey, intelligentne robot](../../../../translated_images/et/shakey.4dc17819c447c05b.webp)
-    > Shakey 1972. aastal
+„Dartmouthi suvine tehisintellekti uurimisprojekt oli tehisintellekti kui valdkonna jaoks teedrajav sündmus” ning just seal võeti kasutusele termin „tehisintellekt” ([allikas](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
+
+> Põhimõtteliselt saab õppimise iga aspekti või mõnd muud intelligentsuse omadust kirjeldada nii täpselt, et masina saab panna seda jäljendama&#46;
 
 ---
 
-* Eliza, varajane 'juturobot', kes suutis vestelda inimestega ja toimida primitiivse "terapeudina". Sa õpid Elizast rohkem NLP õppetundides.
+Uurimisrühma juht, matemaatikaprofessor John McCarthy lootis „lähtuda oletusest, et õppimise iga aspekti või mõnd muud intelligentsuse omadust saab põhimõtteliselt kirjeldada nii täpselt, et masina saab panna seda jäljendama”&#46; Osalejate seas oli veel üks valdkonna suurkuju, Marvin Minsky&#46;
 
-    ![Eliza, bot](../../../../translated_images/et/eliza.84397454cda9559b.webp)
-    > Eliza, juturoboti versioon
+Töötoale omistatakse mitme arutelu algatamine ja innustamine, sealhulgas „sümbolmeetodite esiletõus, piiratud valdkondadele keskendunud süsteemid (varased ekspertsüsteemid)ning deduktiivsete ja induktiivsete süsteemide võrdlus”&#46; ([allikas](https://wikipedia.org/wiki/Dartmouth_workshop)).
+
+---
+## 1956–1974&#58; „kuldajastu”
+
+1950&#46; aastatest kuni 1970&#46; aastate keskpaigani valitses optimism ja lootus, et tehisintellekt suudab lahendada palju probleeme&#46; 1967&#46; aastal väitis Marvin Minsky enesekindlalt&#58; „Ühe põlvkonna jooksul &#46;&#46;&#46; lahendatakse „tehisintellekti” loomise probleem suures osas&#46;” (Minsky, Marvin (1967), „Arvutus&#58; lõplikud ja lõpmatud masinad”, Englewood Cliffs, New Jersey&#58; Prentice&#45;Hall)
+
+Loomuliku keele töötluse uurimine õitses, otsingut täiustati ja muudeti võimsamaks ning loodi „mikromaailmade” mõiste&#58; lihtsaid ülesandeid täideti lihtsas keeles antud juhiste järgi&#46;
 
 ---
 
-* "Blocks world" oli näide mikromaailmast, kus klotse sai laduda ja sorteerida ning masinatele otsuste tegemise katseid teha. Edusammud, mis kasutavad teeke nagu [SHRDLU](https://wikipedia.org/wiki/SHRDLU), aitasid keele töötlemist edasi viia.
+Uuringuid rahastasid heldelt valitsusasutused, arvutusvõimsus ja algoritmid arenesid ning ehitati intelligentsete masinate prototüüpe&#46; Nende masinate hulka kuuluvad näiteks&#58;
 
-    [![blocks world koos SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world koos SHRDLU")
+* [Robot Shakey](https://wikipedia.org/wiki/Shakey_the_robot), mis suutis liikuda ja otsustada, kuidas ülesandeid „arukalt” täita&#46;
 
-    > 🎥 Klõpsa ülaloleval pildil, et vaadata videot: Blocks world koos SHRDLU-ga
-
----
-## 1974 - 1980: "TI talv"
-
-1970. aastate keskpaigaks sai selgeks, et intelligentsete masinate tegemise keerukust oli alahinnatud ja lubadusi arvutusvõimsuse kontekstis liialdatud. Rahastamine kuivatas ja valdkonna usaldus aeglustus. Mõned usaldusväärsust mõjutanud probleemid olid:
----
-- **Piirangud**. Arvutusvõimsus oli liiga piiratud.
-- **Kombinatoriline plahvatus**. Treenimiseks vajalike parameetrite arv kasvas eksponentsiaalselt ning arvutusvõime ei arenenud samas tempos.
-- **Andmete vähesus**. Andmete nappus takistas algoritmide testimist, arendamist ja täpsustamist.
-- **Kas me esitame õigeid küsimusi?**. Esitatud küsimusi hakati kahtluse alla seadma. Uurijaid kritiseeriti nende lähenemisviiside pärast:
-  - Turingi testi kahtluse alla seadmine, muu hulgas 'Hiina toa teooria' abil, mis väidab, et "digitaalset arvutit programmeerides võib tunduda, et mõistetakse keelt, kuid see ei suuda tegelikku arusaamist tekitada." ([allikas](https://plato.stanford.edu/entries/chinese-room/))
-  - Tehisintellektide, nagu "terapeut" ELIZA, ühiskonda toomise eetika sai kahtluse alla.
+    ![Arukas robot Shakey](../../../../translated_images/et/shakey.4dc17819c447c05b.webp)
+    > Shakey 1972&#46; aastal
 
 ---
 
-Samal ajal hakkasid tekkinud erinevad TI mõtteviisid. Loomist ilmnes dikotoomia ["räpane" vs. "korralik TI"] (https://wikipedia.org/wiki/Neats_and_scruffies) praktikate vahel. _Räpased_ laborid kohendasid programme tundide kaupa, kuni tuli soovitud tulemus. _Korralikud_ laborid "keskendusid loogikale ja formaalsele probleemide lahendamisele". ELIZA ja SHRDLU olid tuntud _räpased_ süsteemid. 1980ndatel, kui tekkis nõudlus masinõppesüsteemide reprodutseerimise järele, tõusis esiplaanile järk-järgult _korralik_ lähenemine, kuna selle tulemused on paremini seletatavad.
+* Eliza, üks esimesi vestlusroboteid, suutis inimestega vestelda ja tegutseda algelise „terapeudina”&#46; Eliza kohta õpid rohkem loomuliku keele töötluse õppetundides&#46;
+
+    ![Eliza, vestlusrobot](../../../../translated_images/et/eliza.84397454cda9559b.webp)
+    > Eliza üks versioon, vestlusrobot
 
 ---
-## 1980ndate ekspertsüsteemid
 
-Valdkond kasvas, selgust tuli ärilisest kasust ja 1980ndatel levisid laialdaselt 'ekspertsüsteemid'. "Ekspertsüsteemid olid üks esimesi tõeliselt edukamaid tehisintellektitarkvarasid." ([allikas](https://wikipedia.org/wiki/Expert_system)).
+* „Klotsimaailm” oli näide mikromaailmast, kus sai klotse virnastada ja sortida ning katsetada, kuidas õpetada masinaid otsuseid tegema&#46; Edusammud, mis saavutati selliste teekide abil nagu [SHRDLU](https://wikipedia.org/wiki/SHRDLU) aitasid keele töötlemist edasi arendada&#46;
 
-Sellised süsteemid on tegelikult _hübriidid_, koosnedes osaliselt reeglite mootorist, mis määratleb ärinõuded, ja järeldusmootorist, mis kasutab reeglitest tuletatavaid uusi fakte.
+    [![Klotsimaailm SHRDLU abil](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
 
-Selles ajastus pöörati üha rohkem tähelepanu närvivõrkudele.
+    > 🎥 Klõpsa ülaloleval pildil, et vaadata videot klotsimaailmast SHRDLU abil
 
 ---
-## 1987 - 1993: TI 'vaikus'
+## 1974–1980&#58; „tehisintellekti talv”
 
-Spetsialiseeritud ekspertsüsteemide riistvara hulk muutus kahjuks liiga spetsiifiliseks. Isikliku arvuti tõus konkurentsis nende suurte, spetsialiseeritud tsentraliseeritud süsteemidega. Arvutite demokratiseerimine oli alanud ja see sillutas teed tänapäeva suurandmete plahvatusele.
+1970&#46; aastate keskpaigaks oli selge, et „intelligentsete masinate” loomise keerukust oli alahinnatud ning nende potentsiaali olemasoleva arvutusvõimsuse juures üle hinnatud&#46; Rahastus kuivas kokku ja usk valdkonda kahanes&#46; Usaldust mõjutasid muu hulgas järgmised probleemid&#58;
+---
+- **Piirangud**. Arvutusvõimsusest ei piisanud&#46;
+- **Kombinatoorne plahvatus**. Treenimiseks vajalike parameetrite arv kasvas eksponentsiaalselt, kui arvutitelt nõuti üha rohkem, kuid arvutusvõimsus ja suutlikkus ei arenenud samas tempos&#46;
+- **Andmete nappus**. Andmeid nappis, mis takistas algoritmide katsetamist, arendamist ja täiustamist&#46;
+- **Kas esitame õigeid küsimusi?**. Hakati kahtluse alla seadma küsimusi, mida üldse esitati&#46; Teadlased pidid oma lähenemisviiside kohta kriitikat kuulma&#58;
+  - Turingi testid seati kahtluse alla muu hulgas „Hiina toa teooria” kaudu, mille järgi „digitaalse arvuti programmeerimine võib jätta mulje, et see mõistab keelt, kuid ei saa tekitada tõelist mõistmist”&#46; ([allikas](https://plato.stanford.edu/entries/chinese-room/))
+  - Vaieldi vastu ka tehisintellektide, näiteks „terapeudi” ELIZA, ühiskonda toomise eetilisusele&#46;
+
+---
+
+Samal ajal hakkasid kujunema tehisintellekti eri mõttesuunad&#46; Välja kujunes vastandus [„räpase” ja „korraliku tehisintellekti” vahel](https://wikipedia.org/wiki/Neats_and_scruffies) &#46; _Räpase_ lähenemise laborites kohendati programme tundide kaupa, kuni saadi soovitud tulemused&#46; _Korraliku_ lähenemise laborid „keskendusid loogikale ja formaalsele probleemilahendusele”&#46; ELIZA ja SHRDLU olid tuntud _räpased_ süsteemid&#46; 1980&#46; aastatel, kui tekkis vajadus muuta masinõppesüsteemid korratavaks, tõusis _korralik_ lähenemine järk&#45;järgult esiplaanile, sest selle tulemusi on lihtsam selgitada&#46;
+
+---
+## 1980&#46; aastad&#58; ekspertsüsteemid
+
+Valdkonna kasvades muutus selgemaks selle kasu ettevõtlusele ning 1980&#46; aastatel levisid ka „ekspertsüsteemid”&#46; „Ekspertsüsteemid olid esimeste tõeliselt edukate tehisintellekti vormide seas (TI) tarkvaras&#46;” ([allikas](https://wikipedia.org/wiki/Expert_system)).
+
+Seda tüüpi süsteem on tegelikult _hübriidne_, ning koosneb osaliselt ärinõudeid määratlevast reeglimootorist ja järeldusmootorist, mis kasutab reeglisüsteemi uute faktide tuletamiseks&#46;
+
+Sel ajastul pöörati üha rohkem tähelepanu ka närvivõrkudele&#46;
+
+---
+## 1987–1993&#58; tehisintellekti „jahe periood”
+
+Spetsiaalsete ekspertsüsteemide riistvara laialdane kasutuselevõtt tõi kaasa kahetsusväärse tagajärje&#58; see oli liiga spetsiifiline&#46; Personaalarvutite levik konkureeris samuti nende suurte, spetsialiseeritud ja tsentraliseeritud süsteemidega&#46; Arvutite kasutamine muutus laiemalt kättesaadavaks ning see sillutas lõpuks teed suurandmete tänapäevasele plahvatuslikule kasvule&#46;
 
 ---
 ## 1993 - 2011
 
-See epohh tähistas uut ajastut masinõppe ja tehisintellekti jaoks, mis suutsid lahendada varasema andmete ja arvutusvõimsuse puudusest tingitud probleeme. Andmete hulk hakkas kiiresti kasvama ja muutus kättesaadavamaks, nii heas kui halvas, eriti nutitelefoni tulekuga umbes 2007. aastal. Arvutusvõimsus kasvas eksponentsiaalselt ja algoritmid arenesid sellega kaasas. Valdkond muutus küpsemaks, kui varem vabal kujul toimunud päevad hakkasid kristalliseeruma tõeliseks distsipliiniks.
+Sel ajastul algas masinõppe ja tehisintellekti uus ajajärk, mil suudeti lahendada osa varasematest andmete ja arvutusvõimsuse nappusest tingitud probleemidest&#46; Andmete hulk hakkas kiiresti kasvama ja need muutusid üha laiemalt kättesaadavaks – nii heas kui ka halvas mõttes –, eriti pärast nutitelefonide esiletõusu umbes 2007&#46; aastal&#46; Arvutusvõimsus kasvas eksponentsiaalselt ja algoritmid arenesid sellega käsikäes&#46; Valdkond hakkas küpsema, kui varasem hoogne areng hakkas kujunema tõeliseks teadusdistsipliiniks&#46;
 
 ---
-## Tänapäeval
+## Tänapäev
 
-Tänapäeval mõjutavad masinõpe ja tehisintellekt praktiliselt kõiki eluvaldkondi. See ajastu nõuab hoolikat arusaamist riskidest ja potentsiaalsetest mõjudest inimeste elule. Nagu Microsofti Brad Smith on öelnud: "Infotehnoloogia tõstatab küsimusi, mis puutuvad kokku põhiliste inimõiguste kaitsega nagu privaatsus ja sõnavabadus. Need küsimused suurendavad tehnoloogiaettevõtete vastutust, kes loovad neid tooteid. Meie seisukohast nõuavad nad ka läbimõeldud riiklikku regulatsiooni ja normide väljatöötamist aktsepteeritavate kasutusviiside kohta" ([allikas](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
+Tänapäeval puudutavad masinõpe ja tehisintellekt peaaegu kõiki meie eluvaldkondi&#46; Praegune ajajärk nõuab, et mõistaksime hoolikalt nende algoritmide riske ja võimalikku mõju inimeste elule&#46; Nagu Microsofti Brad Smith on öelnud&#58; „Infotehnoloogia tõstatab küsimusi, mis puudutavad põhiliste inimõiguste kaitse tuuma, näiteks privaatsust ja sõnavabadust&#46; Need küsimused panevad tehnoloogiaettevõtetele, kes neid tooteid loovad, suurema vastutuse&#46; Meie arvates nõuavad need ka läbimõeldud riiklikku regulatsiooni ja vastuvõetava kasutuse norme&#46;” ([allikas](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
 
 ---
 
-Tuleviku osas on veel vara öelda, kuid oluline on mõista neid arvutisüsteeme ning tarkvara ja algoritme, millega nad töötavad. Loodame, et see õppekava aitab sul paremini mõista, et saaksid ise otsustada.
+Veel pole teada, mida tulevik toob, kuid oluline on mõista neid arvutisüsteeme ning nende käitatavat tarkvara ja algoritme&#46; Loodame, et see õppekava aitab sul teemat paremini mõista, et saaksid ise otsustada&#46;
 
-[![Sügava õppimise ajalugu](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "Sügava õppimise ajalugu")
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot: Yann LeCun räägib selle loengu ajal sügava õppimise ajaloost
+[![Süvaõppe ajalugu](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "The history of deep learning")
+> 🎥 Klõpsa ülaloleval pildil, et vaadata videot&#58; Yann LeCun käsitleb selles loengus süvaõppe ajalugu
 
 ---
 ## 🚀Väljakutse
 
-Uuri mõnda neist ajaloolistest hetkedest ja saa rohkem teada inimestest nende taga. Seal on põnevaid tegelasi, ning ükski teaduslik avastus pole kunagi sündinud kultuurilisest vaakumist. Mida sa avastad?
+Uuri põhjalikumalt üht neist ajaloolistest hetkedest ja saa teada, kes olid sellega seotud inimesed&#46; Nende seas on põnevaid tegelasi ning ükski teadusavastus ei sünni kultuurilisest vaakumist&#46; Mida avastad sina?
 
-## [Järgnev viktoriin](https://ff-quizzes.netlify.app/en/ml/)
-
----
-## Kordamine ja iseseisev õpe
-
-Siin on vaatamiseks ja kuulamiseks materjale:
-
-[See podcast, kus Amy Boyd räägib tehisintellekti arengust](http://runasradio.com/Shows/Show/739)
-
-[![Tehisintellekti ajalugu Amy Boydiga](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "Tehisintellekti ajalugu Amy Boydiga")
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ml/quiz/4)
 
 ---
+## Kordamine ja iseseisev õppimine
 
-## Kodune ülesanne
+Siin on materjale, mida vaadata ja kuulata&#58;
 
-[Loo ajaskaala](assignment.md)
+[See taskuhääling, kus Amy Boyd arutleb tehisintellekti arengu üle](http://runasradio.com/Shows/Show/739)
+
+[![Amy Boydi ülevaade tehisintellekti ajaloost](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "The history of AI by Amy Boyd")
+
+---
+
+## Ülesanne
+
+[Koosta ajajoon](assignment.md)
 
 ---
 

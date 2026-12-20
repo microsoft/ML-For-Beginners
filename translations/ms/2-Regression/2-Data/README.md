@@ -1,62 +1,62 @@
-# Membina model regresi menggunakan Scikit-learn: menyediakan dan memvisualisasikan data
+# Bina model regresi menggunakan Scikit-learn: sediakan dan visualisasikan data
 
 ![Infografik visualisasi data](../../../../translated_images/ms/data-visualization.54e56dded7c1a804.webp)
 
 Infografik oleh [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Kuiz pra-ceramah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz prakuliah](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [Pengajaran ini tersedia dalam R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [Pelajaran ini tersedia dalam R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Pengenalan
 
-Sekarang bahawa anda telah menyediakan alat yang anda perlukan untuk mula menangani pembinaan model pembelajaran mesin dengan Scikit-learn, anda sudah bersedia untuk mula bertanya soalan tentang data anda. Semasa anda bekerja dengan data dan menggunakan penyelesaian ML, sangat penting untuk memahami cara bertanya soalan yang betul untuk membuka potensi dataset anda dengan betul.
+Kini, setelah anda menyediakan alatan yang diperlukan untuk mula membina model pembelajaran mesin dengan Scikit-learn, anda bersedia untuk mula mengajukan soalan kepada data anda. Semasa anda bekerja dengan data dan menggunakan penyelesaian ML, amat penting untuk memahami cara mengajukan soalan yang tepat bagi membuka potensi set data anda dengan sewajarnya.
 
-Dalam pengajaran ini, anda akan belajar:
+Dalam pelajaran ini, anda akan belajar:
 
-- Cara menyediakan data anda untuk pembinaan model.
+- Cara menyediakan data anda untuk membina model.
 - Cara menggunakan Matplotlib untuk visualisasi data.
 - Cara menggunakan Seaborn untuk visualisasi data yang lebih ekspresif.
 
-## Bertanya soalan yang betul mengenai data anda
+## Mengajukan soalan yang tepat kepada data anda
 
-Soalan yang anda perlukan untuk dijawab akan menentukan jenis algoritma ML yang akan anda gunakan. Dan kualiti jawapan yang anda terima akan sangat bergantung pada sifat data anda.
+Soalan yang perlu anda jawab akan menentukan jenis algoritma ML yang akan anda gunakan. Kualiti jawapan yang anda peroleh pula sangat bergantung pada sifat data anda.
 
-Lihat [data](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) yang disediakan untuk pengajaran ini. Anda boleh membuka fail .csv ini dalam VS Code. Sekilas pandang segera menunjukkan terdapat ruang kosong dan campuran data rentetan dan berangka. Ada juga lajur aneh yang dipanggil 'Package' di mana datanya campuran antara 'sacks', 'bins' dan nilai lain. Malah, data itu agak berantakan.
+Lihat [data](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) yang disediakan untuk pelajaran ini. Anda boleh membuka fail .csv ini dalam VS Code. Semakan pantas menunjukkan bahawa terdapat ruang kosong serta gabungan data rentetan dan angka. Terdapat juga lajur pelik bernama 'Package', yang datanya terdiri daripada gabungan nilai 'sacks', 'bins' dan nilai lain. Sebenarnya, data ini agak berselerak.
 
-[![ML untuk pemula - Cara Menganalisis dan Membersihkan Dataset](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML untuk pemula - Cara Menganalisis dan Membersihkan Dataset")
+[![ML untuk pemula - Cara Menganalisis dan Membersihkan Set Data](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Klik imej di atas untuk video pendek yang menunjukkan cara menyediakan data untuk pengajaran ini.
+> 🎥 Klik imej di atas untuk menonton video pendek yang menunjukkan cara menyediakan data untuk pelajaran ini.
 
-Hakikatnya, tidaklah biasa diberikan dataset yang sudah lengkap untuk terus digunakan membuat model ML dengan serta-merta. Dalam pengajaran ini, anda akan belajar cara menyediakan dataset mentah menggunakan perpustakaan Python standard. Anda juga akan belajar pelbagai teknik untuk memvisualisasikan data.
+Sebenarnya, agak jarang kita mendapat set data yang sedia sepenuhnya untuk digunakan terus bagi mencipta model ML. Dalam pelajaran ini, anda akan belajar cara menyediakan set data mentah menggunakan pustaka Python standard. Anda juga akan mempelajari pelbagai teknik untuk memvisualisasikan data.
 
 ## Kajian kes: 'pasaran labu'
 
-Dalam folder ini anda akan dapati fail .csv dalam folder root `data` yang dipanggil [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) yang mengandungi 1757 baris data tentang pasaran labu, diatur mengikut kumpulan mengikut bandar. Ini adalah data mentah yang diekstrak dari [Laporan Piawai Pasaran Terminal Tanaman Khas](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) yang diedarkan oleh Jabatan Pertanian Amerika Syarikat.
+Dalam folder ini, anda akan menemukan fail .csv dalam folder akar `data` yang bernama [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) yang mengandungi 1757 baris data tentang pasaran labu, dikelompokkan mengikut bandar. Data mentah ini diekstrak daripada [Laporan Standard Pasaran Terminal Tanaman Khusus](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) yang diedarkan oleh Jabatan Pertanian Amerika Syarikat.
 
 ### Menyediakan data
 
-Data ini adalah dalam domain awam. Ia boleh dimuat turun dalam banyak fail berasingan, mengikut bandar, dari laman web USDA. Untuk mengelakkan terlalu banyak fail berasingan, kami telah menggabungkan semua data bandar ke dalam satu helaian, jadi kami telah sedikit _menyediakan_ data itu. Seterusnya, mari kita lihat data dengan lebih dekat.
+Data ini berada dalam domain awam. Data ini boleh dimuat turun dalam banyak fail berasingan mengikut bandar daripada laman web USDA. Untuk mengelakkan terlalu banyak fail berasingan, kami telah menggabungkan semua data bandar ke dalam satu hamparan; oleh itu, kami telah pun _menyediakan_ sedikit data tersebut. Seterusnya, mari kita lihat data ini dengan lebih dekat.
 
 ### Data labu - kesimpulan awal
 
-Apa yang anda perhatikan tentang data ini? Anda sudah lihat bahawa terdapat campuran rentetan, nombor, ruang kosong dan nilai aneh yang perlu anda fahami.
+Apakah yang anda perhatikan tentang data ini? Anda telah melihat bahawa terdapat gabungan rentetan, nombor, ruang kosong dan nilai pelik yang perlu anda fahami.
 
-Soalan apa yang boleh anda tanya mengenai data ini, menggunakan teknik Regresi? Bagaimana dengan "Ramalkan harga labu untuk dijual dalam bulan tertentu". Melihat semula data, ada beberapa perubahan yang anda perlu buat untuk mencipta struktur data yang diperlukan untuk tugasan ini.
+Apakah soalan yang boleh anda ajukan tentang data ini dengan menggunakan teknik Regresi? Bagaimana pula dengan "Ramalkan harga labu yang dijual pada bulan tertentu"? Apabila melihat semula data, terdapat beberapa perubahan yang perlu anda lakukan untuk menghasilkan struktur data yang diperlukan bagi tugasan ini.
 ## Latihan - analisis data labu
 
-Mari gunakan [Pandas](https://pandas.pydata.org/), (nama bermaksud `Python Data Analysis`) alat yang sangat berguna untuk membentuk data, untuk menganalisis dan menyediakan data labu ini.
+Mari gunakan [Pandas](https://pandas.pydata.org/), (nama ini bermaksud `Python Data Analysis`) alat yang sangat berguna untuk membentuk data, bagi menganalisis dan menyediakan data labu ini.
 
-### Pertama, periksa tarikh yang hilang
+### Pertama, semak tarikh yang tiada
 
-Anda perlu mengambil langkah untuk memeriksa tarikh yang hilang:
+Mula-mula, anda perlu mengambil langkah untuk menyemak tarikh yang tiada:
 
-1. Tukar tarikh kepada format bulan (ini adalah tarikh AS, jadi formatnya ialah `MM/DD/YYYY`).
-2. Ekstrak bulan ke lajur baru.
+1. Tukarkan tarikh kepada format bulan (ini ialah tarikh AS, jadi formatnya ialah `MM/DD/YYYY`).
+2. Ekstrak bulan ke dalam lajur baharu.
 
-Buka fail _notebook.ipynb_ dalam Visual Studio Code dan import helaian ke dalam dataframe Pandas baru.
+Buka fail _notebook.ipynb_ dalam Visual Studio Code dan import hamparan ke dalam dataframe Pandas yang baharu.
 
-1. Gunakan fungsi `head()` untuk melihat lima baris pertama.
+1. Gunakan `head()` fungsi untuk melihat lima baris pertama.
 
     ```python
     import pandas as pd
@@ -64,17 +64,17 @@ Buka fail _notebook.ipynb_ dalam Visual Studio Code dan import helaian ke dalam 
     pumpkins.head()
     ```
 
-    ✅ Fungsi apa yang akan anda gunakan untuk melihat lima baris terakhir?
+    ✅ Apakah fungsi yang akan anda gunakan untuk melihat lima baris terakhir?
 
-1. Periksa jika ada data yang hilang dalam dataframe semasa:
+1. Semak sama ada terdapat data yang tiada dalam dataframe semasa:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Ada data yang hilang, tetapi mungkin tidak menjadi masalah untuk tugasan ini.
+    Terdapat data yang tiada, tetapi mungkin hal itu tidak penting untuk tugasan ini.
 
-1. Untuk memudahkan kerja dengan dataframe anda, pilih hanya lajur yang anda perlukan, menggunakan fungsi `loc` yang mengekstrak dari dataframe asal sekumpulan baris (parameter pertama) dan lajur (parameter kedua). Ungkapan `:` dalam kes ini bermaksud "semua baris".
+1. Untuk memudahkan penggunaan dataframe anda, pilih hanya lajur yang diperlukan menggunakan `loc` fungsi yang mengekstrak sekumpulan baris daripada dataframe asal (yang dihantar sebagai parameter pertama) dan lajur (yang dihantar sebagai parameter kedua). Ungkapan `:` dalam contoh di bawah bermaksud "semua baris".
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
@@ -83,11 +83,11 @@ Buka fail _notebook.ipynb_ dalam Visual Studio Code dan import helaian ke dalam 
 
 ### Kedua, tentukan harga purata labu
 
-Fikirkan bagaimana untuk menentukan harga purata labu dalam bulan tertentu. Lajur apa yang akan anda pilih untuk tugasan ini? Petunjuk: anda perlu 3 lajur.
+Fikirkan cara untuk menentukan harga purata labu pada bulan tertentu. Lajur manakah yang akan anda pilih untuk tugasan ini? Petunjuk: anda memerlukan 3 lajur.
 
-Penyelesaian: ambil purata lajur `Low Price` dan `High Price` untuk mengisi lajur Harga yang baru, dan tukar lajur Tarikh supaya hanya menunjukkan bulan. Mujurlah, menurut pemeriksaan di atas, tiada data yang hilang untuk tarikh atau harga.
+Penyelesaian: ambil purata lajur `Low Price` dan `High Price` untuk mengisi lajur Price yang baharu, dan tukarkan lajur Date supaya hanya memaparkan bulan. Mujurlah, berdasarkan semakan di atas, tiada data yang hilang bagi tarikh atau harga.
 
-1. Untuk mengira purata, tambah kod berikut:
+1. Untuk mengira purata, tambahkan kod berikut:
 
     ```python
     price = (pumpkins['Low Price'] + pumpkins['High Price']) / 2
@@ -96,37 +96,37 @@ Penyelesaian: ambil purata lajur `Low Price` dan `High Price` untuk mengisi laju
 
     ```
 
-   ✅ Sila cetak apa-apa data yang anda ingin semak menggunakan `print(month)`.
+   ✅ Anda boleh mencetak sebarang data yang ingin disemak menggunakan `print(month)`.
 
-2. Sekarang, salin data yang telah ditukar ke dataframe Pandas yang baru:
+2. Sekarang, salin data yang telah ditukar ke dalam dataframe Pandas yang baharu:
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Mencetak dataframe anda akan menunjukkan dataset yang bersih dan kemas yang boleh anda bina model regresi baru.
+    Jika anda mencetak dataframe, anda akan melihat set data yang bersih dan teratur untuk membina model regresi baharu anda.
 
-### Tapi tunggu! Ada sesuatu yang pelik di sini
+### Tetapi tunggu! Ada sesuatu yang pelik di sini
 
-Jika anda lihat lajur `Package`, labu dijual dalam berbagai konfigurasi. Ada yang dijual dalam ukuran '1 1/9 bushel', ada yang '1/2 bushel', ada berdasarkan labu, ada pula berdasarkan paun, dan ada dalam kotak besar dengan lebar yang berbeza.
+Jika anda melihat lajur `Package` labu dijual dalam pelbagai konfigurasi. Ada yang dijual dalam sukatan '1 1/9 bushel', dan ada yang dalam sukatan '1/2 bushel'; ada yang dijual sebiji, ada yang mengikut paun, dan ada juga yang dijual dalam kotak besar dengan lebar yang berbeza-beza.
 
-> Labu nampaknya sangat sukar untuk ditimbang secara konsisten
+> Nampaknya amat sukar untuk menimbang labu secara konsisten
 
-Menggali ke dalam data asal, menarik bahawa apa-apa dengan `Unit of Sale` sama dengan 'EACH' atau 'PER BIN' juga mempunyai jenis `Package` per inci, per bin, atau 'each'. Labu nampaknya sangat sukar ditimbang secara konsisten, jadi mari tapis mereka dengan memilih hanya labu dengan rentetan 'bushel' dalam lajur `Package`.
+Apabila meneliti data asal, menariknya, apa-apa sahaja yang `Unit of Sale` bersamaan dengan 'EACH' atau 'PER BIN' turut mempunyai jenis `Package` per inci, per tong, atau 'sebiji'. Nampaknya amat sukar untuk menimbang labu secara konsisten, jadi mari tapis data dengan memilih hanya labu yang mempunyai rentetan 'bushel' dalam lajur `Package` .
 
-1. Tambah penapis di atas fail, di bawah import .csv yang awal:
+1. Tambahkan penapis di bahagian atas fail, di bawah import .csv awal:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Jika anda cetak data sekarang, anda boleh lihat bahawa anda hanya mendapat sekitar 415 baris data yang mengandungi labu mengikut bushel.
+    Jika anda mencetak data sekarang, anda akan melihat bahawa hanya kira-kira 415 baris data yang mengandungi labu yang dijual mengikut bushel dipaparkan.
 
-### Tapi tunggu! Ada satu lagi perkara yang perlu dilakukan
+### Tetapi tunggu! Ada satu lagi perkara yang perlu dilakukan
 
-Adakah anda perasan bahawa jumlah bushel berubah mengikut baris? Anda perlu menormalkan harga supaya anda menunjukkan harga per bushel, jadi buat sedikit pengiraan untuk menyesuaikan.
+Adakah anda perasan bahawa jumlah bushel berbeza-beza bagi setiap baris? Anda perlu menormalkan harga supaya harga dipaparkan mengikut bushel, jadi lakukan pengiraan untuk menyeragamkannya.
 
-1. Tambah baris ini selepas blok yang mencipta dataframe new_pumpkins:
+1. Tambahkan baris ini selepas blok yang mencipta dataframe new_pumpkins :
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,29 +134,29 @@ Adakah anda perasan bahawa jumlah bushel berubah mengikut baris? Anda perlu meno
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ Menurut [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), berat bushel bergantung pada jenis hasil, kerana ia adalah ukuran isipadu. "Satu bushel tomato, contohnya, sepatutnya seberat 56 paun... Daun dan sayur hijau mengambil ruang lebih banyak dengan berat kurang, jadi satu bushel bayam hanya 20 paun." Ia agak rumit! Mari kita tidak fikirkan penukaran bushel ke paun, dan sebaliknya harga ikut bushel. Semua kajian tentang bushel labu ini menunjukkan betapa pentingnya faham sifat data anda!
+✅ Menurut [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), berat satu bushel bergantung pada jenis hasil tani kerana ukuran ini mengukur isi padu. "Sebagai contoh, satu bushel tomato sepatutnya seberat 56 paun... Daun dan sayur-sayuran hijau mengambil lebih banyak ruang tetapi kurang berat, jadi satu bushel bayam hanya seberat 20 paun." Semuanya agak rumit! Kita tidak perlu menukar bushel kepada paun; sebaliknya, kira harga mengikut bushel. Namun, semua kajian tentang bushel labu ini menunjukkan betapa pentingnya untuk memahami sifat data anda!
 
-Kini, anda boleh menganalisis harga per unit berdasarkan pengukuran bushel mereka. Jika anda cetak data sekali lagi, anda boleh nampak bagaimana ia dinormalisasikan.
+Kini, anda boleh menganalisis harga seunit berdasarkan ukuran bushelnya. Jika anda mencetak data sekali lagi, anda akan melihat bahawa data itu telah diseragamkan.
 
-✅ Adakah anda perhatikan bahawa labu yang dijual mengikut separuh bushel adalah sangat mahal? Bolehkah anda mengapa? Petunjuk: labu kecil jauh lebih mahal daripada yang besar, mungkin kerana ada lebih banyak bilangan labu kecil per bushel, memandangkan ruang yang tidak digunakan oleh satu labu pai berlubang yang besar.
+✅ Adakah anda perasan bahawa labu yang dijual dalam sukatan setengah bushel sangat mahal? Bolehkah anda fikirkan sebabnya? Petunjuk: labu kecil jauh lebih mahal daripada labu besar, mungkin kerana jumlahnya jauh lebih banyak bagi setiap bushel, memandangkan labu pai besar yang berongga menggunakan banyak ruang kosong.
 
 ## Strategi Visualisasi
 
-Sebahagian daripada peranan saintis data adalah untuk menunjukkan kualiti dan sifat data yang mereka gunakan. Untuk melakukan ini, mereka sering menghasilkan visualisasi yang menarik, atau plot, graf, dan carta, yang menunjukkan aspek data yang berbeza. Dengan cara ini, mereka dapat menunjukkan secara visual hubungan dan jurang yang sukar ditemui dengan cara lain.
+Sebahagian daripada peranan saintis data ialah menunjukkan kualiti dan sifat data yang sedang mereka gunakan. Untuk berbuat demikian, mereka sering menghasilkan visualisasi yang menarik, seperti plot, graf dan carta, yang menunjukkan pelbagai aspek data. Dengan cara ini, mereka dapat menunjukkan secara visual hubungan dan jurang yang sukar ditemui dengan cara lain.
 
-[![ML untuk pemula - Cara Visualisasikan Data dengan Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML untuk pemula - Cara Visualisasikan Data dengan Matplotlib")
+[![ML untuk pemula - Cara Memvisualisasikan Data dengan Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Klik imej di atas untuk video pendek yang menunjukkan cara memvisualisasikan data untuk pengajaran ini.
+> 🎥 Klik imej di atas untuk menonton video pendek yang menunjukkan cara memvisualisasikan data untuk pelajaran ini.
 
-Visualisasi juga boleh membantu menentukan teknik pembelajaran mesin yang paling sesuai untuk data. Sebuah scatterplot yang nampaknya mengikut sebuah garis, contohnya, menunjukkan bahawa data itu calon baik untuk latihan regresi linear.
+Visualisasi juga boleh membantu menentukan teknik pembelajaran mesin yang paling sesuai untuk data tersebut. Contohnya, plot serakan yang kelihatan mengikuti satu garis menunjukkan bahawa data itu sesuai untuk latihan regresi linear.
 
-Salah satu perpustakaan visualisasi data yang berfungsi baik dalam Jupyter notebooks adalah [Matplotlib](https://matplotlib.org/) (yang juga anda lihat dalam pengajaran sebelum ini).
+Salah satu pustaka visualisasi data yang berfungsi dengan baik dalam buku nota Jupyter ialah [Matplotlib](https://matplotlib.org/) (yang juga anda lihat dalam pelajaran sebelumnya).
 
-> Dapatkan lebih banyak pengalaman dengan visualisasi data dalam [tutorial ini](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
+> Dapatkan lebih banyak pengalaman dalam visualisasi data melalui [tutorial ini](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Latihan - cuba dengan Matplotlib
+## Latihan - bereksperimen dengan Matplotlib
 
-Cuba buat beberapa plot asas untuk memaparkan dataframe baru yang anda baru cipta. Apakah yang akan ditunjukkan oleh plot garis asas?
+Cuba hasilkan beberapa plot asas untuk memaparkan dataframe baharu yang baru anda cipta. Apakah yang akan ditunjukkan oleh plot garis asas?
 
 1. Import Matplotlib di bahagian atas fail, di bawah import Pandas:
 
@@ -164,8 +164,8 @@ Cuba buat beberapa plot asas untuk memaparkan dataframe baru yang anda baru cipt
     import matplotlib.pyplot as plt
     ```
 
-1. Jalankan semula keseluruhan notebook untuk memuat semula.
-1. Di bawah notebook, tambah sel untuk plot data sebagai kotak:
+1. Jalankan semula keseluruhan buku nota untuk menyegarkannya.
+1. Di bahagian bawah buku nota, tambahkan sel untuk memplot data sebagai kotak:
 
     ```python
     price = new_pumpkins.Price
@@ -174,113 +174,112 @@ Cuba buat beberapa plot asas untuk memaparkan dataframe baru yang anda baru cipt
     plt.show()
     ```
 
-    ![Scatterplot menunjukkan hubungan harga kepada bulan](../../../../translated_images/ms/scatterplot.b6868f44cbd2051c.webp)
+    ![Plot serakan yang menunjukkan hubungan antara harga dengan bulan](../../../../translated_images/ms/scatterplot.b6868f44cbd2051c.webp)
 
-    Adakah ini plot yang berguna? Ada apa-apa yang mengejutkan anda?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Ia tidak begitu berguna kerana ia hanya memaparkan data anda sebagai taburan titik dalam bulan tertentu.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
-### Jadikan ia berguna
+### Jadikannya berguna
 
-Untuk mendapatkan carta yang memaparkan data berguna, anda biasanya perlu mengkelaskan data dengan cara tertentu. Mari cuba buat plot di mana paksi y menunjukkan bulan dan data menunjukkan taburan data.
+Untuk memaparkan data yang berguna dalam carta, biasanya anda perlu mengelompokkan data dengan cara tertentu. Mari cuba hasilkan plot yang memaparkan bulan pada paksi y dan menunjukkan taburan data.
 
-1. Tambah sel untuk membuat carta bar berkumpulan:
+1. Tambahkan sel untuk menghasilkan carta bar berkumpulan:
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Carta bar menunjukkan hubungan harga kepada bulan](../../../../translated_images/ms/barchart.a833ea9194346d76.webp)
+    ![Carta bar yang menunjukkan hubungan antara harga dengan bulan](../../../../translated_images/ms/barchart.a833ea9194346d76.webp)
 
-    Ini adalah visualisasi data yang lebih berguna! Ia nampaknya menunjukkan harga tertinggi untuk labu berlaku pada bulan September dan Oktober. Adakah ini memenuhi jangkaan anda? Kenapa atau kenapa tidak?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Latihan - cuba dengan Seaborn
+## Latihan - bereksperimen dengan Seaborn
 
-Matplotlib amat berkuasa, tetapi ia boleh mengambil banyak kod untuk menghasilkan carta yang kemas. [Seaborn](https://seaborn.pydata.org/) adalah perpustakaan yang dibina _di atas_ Matplotlib dan direka untuk visualisasi data statistik. Ia berfungsi terus dengan dataframe Pandas, menggunakan gaya lalai yang menarik, dan membolehkan anda mencipta plot yang informatif dengan kod yang jauh lebih sedikit. Kerana Seaborn mengembalikan objek Matplotlib, anda masih boleh menggunakan segala yang anda sudah tahu tentang Matplotlib untuk melaras hasilnya.
+Matplotlib berkuasa, tetapi untuk menghasilkan carta yang kemas, anda mungkin perlu menulis banyak kod. [Seaborn](https://seaborn.pydata.org/) ialah pustaka yang dibina _berasaskan_ Matplotlib dan direka untuk visualisasi data statistik. Pustaka ini berfungsi secara langsung dengan dataframe Pandas, menggunakan gaya lalai yang menarik dan membolehkan anda menghasilkan plot yang bermaklumat dengan kod yang jauh lebih sedikit. Oleh sebab Seaborn memulangkan objek Matplotlib, anda masih boleh menggunakan semua yang telah anda pelajari tentang Matplotlib untuk memperhalus hasilnya.
 
-> Jika anda belum memasang Seaborn, pasang ia dengan `pip install seaborn`.
+> Jika Seaborn belum dipasang, pasangkannya dengan `pip install seaborn`.
 
-1. Import Seaborn di atas notebook, di bawah import yang lain. Ia biasanya diimport sebagai `sns`:
+1. Import Seaborn di bahagian atas buku nota, di bawah import yang lain. Lazimnya, pustaka ini diimport sebagai `sns`:
 
     ```python
     import seaborn as sns
     ```
 
-### Scatter plot untuk menunjukkan hubungan
+### Plot serakan untuk menunjukkan hubungan
 
-Sebahagian besar meneroka data sebelum membina model adalah mencari _hubungan_ antara pembolehubah. [Scatter plot](https://en.wikipedia.org/wiki/Scatter_plot) adalah salah satu alat terbaik untuk ini: jika titik nampak mengikut garis, dua pembolehubah mungkin berkorelasi, yang merupakan tanda baik bahawa model regresi linear boleh berfungsi.
+Sebahagian besar penerokaan data sebelum membina model ialah mencari _hubungan_ antara pemboleh ubah. Plot [serakan](https://en.wikipedia.org/wiki/Scatter_plot) ialah salah satu alat terbaik untuk tujuan ini: jika titik-titik kelihatan mengikuti satu garis, kedua-dua pemboleh ubah itu mungkin berkorelasi, yang merupakan petanda baik bahawa model regresi linear mungkin sesuai.
 
-1. Buat semula scatter plot harga-ke-bulan tadi, kali ini menggunakan Seaborn [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (plot hubungan), yang berfungsi terus dengan lajur dataframe anda:
+1. Hasilkan semula plot serakan harga mengikut bulan yang dibuat sebelum ini, kali ini menggunakan [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (plot hubungan)Seaborn, yang berfungsi secara langsung dengan lajur dataframe anda:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Scatterplot Seaborn menunjukkan hubungan harga kepada bulan](../../../../translated_images/ms/relplot.a03837d8f0329cec.webp)
+    ![Plot serakan Seaborn yang menunjukkan hubungan antara harga dengan bulan](../../../../translated_images/ms/relplot.a03837d8f0329cec.webp)
 
-    Perhatikan bagaimana anda serahkan _nama lajur_ dan dataframe, dan Seaborn menguruskan label paksi untuk anda.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. Anda boleh bertukar kepada plot garis dengan menghantar `kind="line"`. Seaborn malah menggambar jalur berteduh yang menunjukkan interval keyakinan di sekitar garis:
+2. Anda boleh menukarnya kepada plot garis dengan menghantar `kind="line"`. Seaborn turut melukis jalur berlorek yang menunjukkan selang keyakinan di sekitar garis:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Plot garis Seaborn menunjukkan hubungan harga kepada bulan](../../../../translated_images/ms/lineplot.f9034ba47b1e30ee.webp)
+    ![Plot garis Seaborn yang menunjukkan hubungan antara harga dengan bulan](../../../../translated_images/ms/lineplot.f9034ba47b1e30ee.webp)
 
-    Data ini agak bising, jadi plot garis bukanlah pilihan paling jelas di sini — tetapi ia menunjukkan betapa mudahnya menukar jenis carta dalam Seaborn.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
 ### Carta bar untuk menunjukkan taburan
 
+Sebelum ini, anda mengumpulkan data secara manual untuk menghasilkan carta bar dengan Matplotlib. Plot [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategori) Seaborn boleh melakukan pengumpulan dan pengagregatan untuk anda. Secara lalai, `kind="bar"` plot ini menunjukkan min bagi setiap kategori bersama garis hitam yang menandakan selang keyakinan.
 
-Sebelum ini anda mengelompokkan data secara manual untuk membuat carta bar dengan Matplotlib. Seaborn's [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (grafik kategori) boleh melakukan pengelompokan dan agregasi untuk anda. Secara lalai `kind="bar"` menunjukkan purata setiap kategori bersama garisan hitam yang menunjukkan selang keyakinan.
-
-1. Buat carta bar harga purata setiap bulan:
+1. Hasilkan carta bar bagi harga purata mengikut bulan:
 
     ```python
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Carta bar Seaborn yang menunjukkan taburan harga setiap bulan](../../../../translated_images/ms/catplot.e73fc35fdf96242b.webp)
+    ![Carta bar Seaborn yang menunjukkan taburan harga mengikut bulan](../../../../translated_images/ms/catplot.e73fc35fdf96242b.webp)
 
-    Ini mengesahkan apa yang anda lihat dengan Matplotlib — harga memuncak sekitar September dan Oktober — tetapi Seaborn juga memvisualisasikan betapa banyak harga _bervariasi_ dalam setiap bulan.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### Heatmap untuk menunjukkan korelasi
+### Peta haba untuk menunjukkan korelasi
 
-Carta sebar membandingkan dua pemboleh ubah pada satu masa. Apabila anda mempunyai beberapa lajur berangka, [heatmap](https://en.wikipedia.org/wiki/Heat_map) membolehkan anda melihat kekuatan hubungan antara _setiap_ pasangan lajur pada satu masa. Ini adalah cara biasa untuk mengenal pasti ciri mana yang paling berkorelasi sebelum memilih apa yang hendak dimasukkan dalam model (dan jenis carta yang sama kemudiannya digunakan untuk memaparkan matriks kekeliruan dalam klasifikasi).
+Plot serakan membandingkan dua pemboleh ubah pada satu-satu masa. Apabila anda mempunyai beberapa lajur angka, [peta haba](https://en.wikipedia.org/wiki/Heat_map) membolehkan anda melihat kekuatan hubungan antara _setiap_ pasangan lajur sekali gus. Ini cara yang lazim untuk mengenal pasti ciri yang paling berkorelasi sebelum memilih ciri yang akan dimasukkan ke dalam model (dan jenis carta yang sama kemudiannya digunakan untuk memaparkan matriks kekeliruan dalam pengelasan).
 
-1. Bina matriks korelasi dengan Pandas, kemudian lukis dengan [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html) Seaborn. Pilihan `annot=True` mencetak nilai korelasi pada setiap sel:
+1. Bina matriks korelasi dengan Pandas, kemudian lukiskannya menggunakan [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Pilihan `annot=True` memaparkan nilai korelasi pada setiap sel:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
     sns.heatmap(correlations, annot=True, cmap="coolwarm")
     ```
 
-    ![Heatmap Seaborn yang menunjukkan korelasi antara lajur berangka](../../../../translated_images/ms/heatmap.bd98dce43b404c57.webp)
+    ![Peta haba Seaborn yang menunjukkan korelasi antara lajur angka](../../../../translated_images/ms/heatmap.bd98dce43b404c57.webp)
 
-    Nilai yang hampir dengan `1` (atau `-1`) bermaksud lajur-lajur itu sangat berkorelasi _linear_. Perhatikan bagaimana `Low Price` dan `High Price` hampir berkorelasi sempurna. `Month`, sebaliknya, hanya menunjukkan korelasi linear lemah dengan harga — walaupun carta bar di atas menunjukkan puncak bermusim yang jelas pada bulan September dan Oktober. Itu adalah pengajaran penting: pekali korelasi hanya mengukur hubungan _garis lurus_, jadi ia boleh terlepas pola bermusim atau bukan linear. ✅ Kenapa berguna untuk melihat kedua-dua heatmap *dan* carta seperti carta bar sebelum memutuskan lajur mana yang hendak digunakan?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
 ### Matplotlib atau Seaborn?
 
-Kedua-dua perpustakaan adalah berbaloi untuk diketahui:
+Kedua-dua pustaka ini wajar diketahui:
 
-- **Matplotlib** memberi anda kawalan terperinci ke atas setiap elemen carta dan merupakan asas bagi hampir setiap perpustakaan plot Python lain.
-- **Seaborn** menyediakan fungsi tahap tinggi dan tetapan menarik untuk carta statistik, berfungsi terus dengan dataframe, dan sering lebih cepat untuk analisis data eksploratori.
+- **Matplotlib** memberikan anda kawalan terperinci terhadap setiap unsur carta dan menjadi asas yang digunakan oleh hampir semua pustaka pemplotan Python yang lain.
+- **Seaborn** menyediakan fungsi aras lebih tinggi dan tetapan lalai yang menarik untuk carta statistik, berfungsi secara langsung dengan dataframe, dan selalunya lebih pantas untuk analisis data penerokaan.
 
-Aliran kerja biasa adalah menggunakan Seaborn untuk meneroka data dengan cepat, kemudian beralih ke Matplotlib apabila anda perlu mengubah suai butiran.
+Aliran kerja yang lazim ialah menggunakan Seaborn untuk meneroka data dengan pantas, kemudian beralih kepada Matplotlib apabila anda perlu menyesuaikan butirannya.
 
 ---
 
 ## 🚀Cabaran
 
-Teroka pelbagai jenis visualisasi yang ditawarkan oleh Matplotlib dan Seaborn. Jenis manakah yang paling sesuai untuk masalah regresi?
+Terokai pelbagai jenis visualisasi yang ditawarkan oleh Matplotlib dan Seaborn. Jenis yang manakah paling sesuai untuk masalah regresi?
 
-## [Kuis pasca kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## Ulasan & Belajar Kendiri
+## Ulang kaji & Pembelajaran kendiri
 
-Lihat pelbagai cara untuk memvisualisasikan data. Buat senarai perpustakaan yang ada dan catat yang mana paling sesuai untuk jenis tugas tertentu, contohnya visualisasi 2D berbanding visualisasi 3D. Apa yang anda temui?
+Lihat pelbagai cara untuk memvisualisasikan data. Senaraikan pelbagai pustaka yang tersedia dan catat pustaka yang paling sesuai untuk jenis tugasan tertentu, contohnya visualisasi 2D berbanding visualisasi 3D. Apakah yang anda temui?
 
 ## Tugasan
 

@@ -1,118 +1,118 @@
-# Érzelemfelismerés szállodai véleményekkel - adatok feldolgozása
+# Hangulatelemzés szállodai értékelések alapján – az adatok feldolgozása
 
-Ebben a részben az előző leckékben tanult technikákat fogod használni egy nagy adatállomány feltáró elemzéséhez. Miután jól megérted az egyes oszlopok hasznosságát, megtanulod:
+Ebben a részben az előző leckékben megismert technikákat használod egy nagy adathalmaz feltáró adatelemzéséhez. Miután megismerted az egyes oszlopok hasznosságát, megtanulod: 
 
-- hogyan távolítsd el a felesleges oszlopokat
-- hogyan számíts új adatokat a meglévő oszlopok alapján
-- hogyan mentsd el az eredményül kapott adatállományt a végső kihívás során történő felhasználásra
+- hogyan távolítsd el a szükségtelen oszlopokat
+- hogyan számíts ki új adatokat a meglévő oszlopok alapján
+- hogyan mentsd el az eredményül kapott adathalmazt a záró kihíváshoz
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előzetes kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Bevezetés
 
-Eddig megtanultad, hogy a szöveges adatok jelentősen eltérnek a numerikus adatoktól. Ha az adatokat ember írta vagy mondta, elemezhetők minták, gyakoriságok, érzelmek és jelentések szempontjából. Ez a lecke egy valós adatállományt és egy valós kihívást mutat be: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, amely [CC0: Public Domain licenccel](https://creativecommons.org/publicdomain/zero/1.0/) rendelkezik. Az adatokat a Booking.com nyilvános forrásaiból gyűjtötték össze. Az adatállomány készítője Jiashen Liu.
+Eddig megtanultad, hogy a szöveges adatok egészen mások, mint a számadatok. Az ember által írt vagy kimondott szöveg elemezhető minták és gyakoriságok, hangulat és jelentés keresésére. Ebben a leckében egy valódi adathalmazzal és egy valódi kihívással ismerkedsz meg: **[515 ezer európai szállodai értékelés adatai](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** és [CC0: közkincs licenc](https://creativecommons.org/publicdomain/zero/1.0/)alatt érhető el. A Booking.com nyilvános forrásaiból gyűjtötték össze. Az adathalmaz készítője Jiashen Liu.
 
-### Felkészülés
+### Előkészületek
 
-Amire szükséged lesz:
+Szükséged lesz:
 
-* Python 3-at futtató .ipynb notebookok használata
-* pandas
-* NLTK, [amit helyben telepítened kell](https://www.nltk.org/install.html)
-* Az adatállomány, amely elérhető a Kaggle-en: [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Kibontva körülbelül 230 MB. Töltsd le az NLP leckékhez tartozó gyökér `/data` mappába.
+* a .ipynb jegyzetfüzetek Python 3-mal való futtatásának lehetőségére
+* a pandasra
+* az NLTK-ra, [amelyet helyben kell telepítened](https://www.nltk.org/install.html)
+* a Kaggle-ről elérhető adathalmazra [515 ezer európai szállodai értékelés adatai](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Kicsomagolva körülbelül 230 MB. Töltsd le a `/data` mappába, amely az NLP-leckék gyökérmappája.
 
-## Feltáró adatvizsgálat
+## Feltáró adatelemzés
 
-Ez a kihívás azt feltételezi, hogy egy szállodai ajánló botot építesz érzelemfelismerés és vendégértékelések alapján. Az adatállomány, amelyet használni fogsz, 1493 különböző szálloda véleményeit tartalmazza 6 városban.
+Ez a kihívás abból indul ki, hogy hangulatelemzést és a vendégek értékeléseit használó szállodai ajánlóbotot készítesz. A felhasználandó adathalmaz 6 város 1493 különböző szállodájáról tartalmaz értékeléseket. 
 
-Python, szállodai vélemények adatállománya és az NLTK érzelemfelismerő eszköze segítségével megtudhatod:
+A Python, a szállodai értékelések adathalmaza és az NLTK hangulatelemzése segítségével kiderítheted:
 
-* Melyek a leggyakrabban használt szavak és kifejezések a véleményekben?
-* A szállodát leíró hivatalos *címkék* összefüggésben vannak-e az értékelési pontszámokkal (pl. több negatív vélemény érkezik-e egy adott szállodára *Fiatal gyerekes család* címkével, mint *Egyedül utazó* címkével, ami esetleg azt jelezheti, hogy az egyedül utazóknak jobban megfelel)?
-* Az NLTK érzelemfelismerő pontszámai "egyeznek-e" a szállodai vélemények numerikus pontszámával?
+* Mely szavakat és kifejezéseket használják leggyakrabban az értékelésekben?
+* Vannak-e összefüggésben a hivatalos *címkék* a szállodát leíró jellemzői és az értékelések pontszámai (például egy adott szálloda esetében negatívabbak-e az értékelések a  *kisgyermekes családok* körében, mint a *egyedül utazók*, esetében, ami talán arra utal, hogy a szálloda inkább *egyedül utazóknak*?)
+* való? „Egyetértenek-e” az NLTK hangulatelemzési pontszámai a szállodai értékelők által megadott számszerű pontszámokkal?
 
-#### Adatállomány
+#### Adathalmaz
 
-Vizsgáljuk meg az adatállományt, amelyet letöltöttél és helyben elmentettél. Nyisd meg a fájlt egy szerkesztőben, például VS Code-ban vagy akár Excelben.
+Fedezzük fel a letöltött és helyben elmentett adathalmazt. Nyisd meg a fájlt egy szerkesztőben, például a VS Code-ban vagy akár az Excelben.
 
-Az adatállomány fejlécének oszlopai a következők:
+Az adathalmaz oszlopainak nevei:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-Itt csoportosítva vannak, hogy könnyebb legyen áttekinteni őket:  
+Íme, egy áttekinthetőbb csoportosításban: 
 ##### Szállodai oszlopok
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (szélességi fok), `lng` (hosszúsági fok)
-  * A *lat* és *lng* segítségével térképet készíthetsz Pythonban, amely megmutatja a szállodák helyét (esetleg színkódolva a negatív és pozitív vélemények alapján)
-  * A Hotel_Address nem tűnik különösebben hasznosnak, valószínűleg országra cseréljük, hogy könnyebb legyen rendezni és keresni
+  * A *lat* és a *lng* használatával Pythonban térképet készíthetsz a szállodák helyének megjelenítésére (akár a negatív és pozitív értékelések szerinti színkódolással)
+  * Hotel_Address nem tűnik számunkra különösebben hasznosnak, ezért valószínűleg egy országnévvel helyettesítjük, hogy könnyebb legyen rendezni és keresni
 
-**Szállodai meta-vélemény oszlopok**
+**A szállodák metaértékelési oszlopai**
 
 * `Average_Score`
-  * Az adatállomány készítője szerint ez az oszlop a *szálloda átlagos pontszáma, amelyet az elmúlt év legfrissebb véleményei alapján számítottak ki*. Ez szokatlan módja a pontszám kiszámításának, de mivel az adatokat így gyűjtötték, egyelőre elfogadhatjuk.
-
-  ✅ Az adatállomány többi oszlopa alapján tudsz más módot kitalálni az átlagos pontszám kiszámítására?
+  * Az adathalmaz készítője szerint ez az oszlop a szálloda *átlagpontszáma, amelyet az elmúlt év legutóbbi hozzászólása alapján számítottak ki*. Szokatlan módszernek tűnik a pontszám kiszámítására, de ezeket az adatokat gyűjtötték össze, így egyelőre elfogadhatjuk őket úgy, ahogy vannak. 
+  
+  ✅ Az adathalmaz többi oszlopa alapján eszedbe jut más módszer az átlagpontszám kiszámítására?
 
 * `Total_Number_of_Reviews`
-  * A szálloda által kapott vélemények teljes száma - nem egyértelmű (kód írása nélkül), hogy ez az adatállományban szereplő véleményekre vonatkozik-e.
+  * A szállodáról kapott értékelések teljes száma – nem világos (némi kód írása nélkül,) hogy ez az adathalmazban szereplő értékelésekre vonatkozik-e.
 * `Additional_Number_of_Scoring`
-  * Ez azt jelenti, hogy pontszámot adtak, de a véleményező nem írt pozitív vagy negatív véleményt.
+  * Ez azt jelenti, hogy az értékelő pontszámot adott, de nem írt pozitív vagy negatív szöveges értékelést
 
-**Vélemény oszlopok**
+**Értékelési oszlopok**
 
 - `Reviewer_Score`
-  - Ez egy numerikus érték, amely legfeljebb 1 tizedesjegyet tartalmaz, és 2.5 és 10 közötti minimum és maximum értékek között mozog.
-  - Nem magyarázzák meg, miért 2.5 a legalacsonyabb lehetséges pontszám.
+  - Ez egy számszerű érték, legfeljebb egy tizedesjeggyel, a 2,5-ös minimum és a 10-es maximum között
+  - Nincs megmagyarázva, miért 2,5 a legalacsonyabb lehetséges pontszám
 - `Negative_Review`
-  - Ha a véleményező nem írt semmit, ez a mező "**No Negative**" értéket kap.
-  - Figyelj arra, hogy a véleményező pozitív véleményt is írhat a negatív vélemény mezőbe (pl. "semmi rossz nincs ebben a szállodában").
+  - Ha az értékelő semmit sem írt, ebben a mezőben ez szerepel: "**Nincs negatív értékelés**"
+  - Vedd figyelembe, hogy az értékelő a negatív értékelés oszlopába is írhat pozitív értékelést (például: „nincs semmi rossz ebben a szállodában”)
 - `Review_Total_Negative_Word_Counts`
-  - Magasabb negatív szószám alacsonyabb pontszámot jelez (az érzelmi töltet ellenőrzése nélkül).
+  - A magasabb negatívszó-szám alacsonyabb pontszámot jelez (a szöveg hangulatának ellenőrzése nélkül)
 - `Positive_Review`
-  - Ha a véleményező nem írt semmit, ez a mező "**No Positive**" értéket kap.
-  - Figyelj arra, hogy a véleményező negatív véleményt is írhat a pozitív vélemény mezőbe (pl. "semmi jó nincs ebben a szállodában").
+  - Ha az értékelő semmit sem írt, ebben a mezőben ez szerepel: "**Nincs pozitív értékelés**"
+  - Vedd figyelembe, hogy az értékelő a pozitív értékelés oszlopába is írhat negatív értékelést (például: „egyáltalán nincs semmi jó ebben a szállodában”)
 - `Review_Total_Positive_Word_Counts`
-  - Magasabb pozitív szószám magasabb pontszámot jelez (az érzelmi töltet ellenőrzése nélkül).
+  - A magasabb pozitívszó-szám magasabb pontszámot jelez (a szöveg hangulatának ellenőrzése nélkül)
 - `Review_Date` és `days_since_review`
-  - Frissességi vagy elavultsági mérőszámot lehet alkalmazni a véleményekre (régebbi vélemények nem biztos, hogy olyan pontosak, mint az újabbak, mert a szálloda vezetése megváltozott, felújításokat végeztek, vagy például medencét építettek).
+  - Az értékelés frissességét vagy elavultságát mérő mutató is alkalmazható (a régebbi értékelések kevésbé pontosak lehetnek az újabbaknál, mert megváltozhatott a szálloda vezetése, felújítást végezhettek, vagy például medencét építhettek)
 - `Tags`
-  - Ezek rövid leírások, amelyeket a véleményező választhat, hogy leírja, milyen típusú vendég volt (pl. egyedül vagy családdal), milyen típusú szobában szállt meg, mennyi ideig tartózkodott, és hogyan nyújtotta be a véleményt.
-  - Sajnos ezeknek a címkéknek a használata problémás, lásd az alábbi szakaszt, amely a hasznosságukat tárgyalja.
+  - Ezek rövid leírások, amelyekkel az értékelő megadhatja, milyen típusú vendég volt (például egyedül utazó vagy családos), milyen szobát kapott, mennyi ideig tartózkodott ott, és hogyan küldte be az értékelést. 
+  - Sajnos problémás ezeknek a címkéknek a használata; az alábbi részben olvashatsz arról, mennyire hasznosak
 
-**Véleményező oszlopok**
+**Az értékelőkre vonatkozó oszlopok**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Ez egy tényező lehet az ajánlási modellben, például ha meg tudod állapítani, hogy a több száz véleményt író véleményezők inkább negatívak, mint pozitívak. Azonban az adott vélemény véleményezője nem azonosítható egyedi kóddal, és ezért nem kapcsolható össze egy véleményhalmazzal. 30 véleményező van, akik 100 vagy több véleményt írtak, de nehéz látni, hogyan segítheti ez az ajánlási modellt.
+  - Ez hasznos szempont lehet egy ajánlórendszerben. Például kideríthetnéd, hogy a több száz értékelést író, aktívabb értékelők nagyobb valószínűséggel adnak-e negatív, mint pozitív értékelést. Az egyes értékelések szerzői azonban nincsenek egyedi kóddal azonosítva, ezért nem kapcsolhatók össze egy adott értékelő értékelései. 30 értékelőnek van legalább 100 értékelése, de nem könnyű belátni, hogyan segíthet ez az ajánlórendszernek.
 - `Reviewer_Nationality`
-  - Egyesek azt gondolhatják, hogy bizonyos nemzetiségek hajlamosabbak pozitív vagy negatív véleményt adni nemzeti hajlamuk miatt. Légy óvatos, ha ilyen anekdotikus nézeteket építesz be a modelljeidbe. Ezek nemzeti (és néha faji) sztereotípiák, és minden véleményező egyén volt, aki a saját tapasztalatai alapján írt véleményt. Ez sok szűrőn keresztül történhetett, például korábbi szállodai tartózkodásaik, az utazott távolság, és személyes temperamentumuk alapján. Nehéz igazolni azt a feltételezést, hogy a véleménypontszám oka a nemzetiségük volt.
+  - Egyesek úgy gondolhatják, hogy bizonyos nemzetiségek a nemzeti beállítottságuk miatt nagyobb valószínűséggel írnak pozitív vagy negatív értékelést. Vigyázz, nehogy ilyen, anekdotákon alapuló nézeteket építs a modelljeidbe. Ezek nemzetiségi (és olykor faji) sztereotípiák, ráadásul minden értékelő egyénként, a saját tapasztalatai alapján írt értékelést. Ezt számos tényező befolyásolhatta, például a korábbi szállodai tartózkodásai, az utazás távolsága és a személyes vérmérséklete. Nehéz megindokolni, hogy az értékelés pontszámát a nemzetisége határozta meg.
 
 ##### Példák
 
-| Átlagos pontszám | Vélemények száma | Véleményező pontszám | Negatív <br />Vélemény                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Pozitív vélemény                 | Címkék                                                                                      |
-| ---------------- | ---------------- | -------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8              | 1945             | 2.5                  | Ez jelenleg nem szálloda, hanem építkezési terület. Korán reggel és egész nap elfogadhatatlan építési zajjal terrorizáltak, miközben egy hosszú utazás után pihentem és dolgoztam a szobában. Az emberek egész nap dolgoztak, például légkalapáccsal a szomszédos szobákban. Kértem szobacserét, de nem volt csendes szoba elérhető. Ráadásul túlszámláztak. Este kijelentkeztem, mivel korán kellett indulnom a repülőjáratomhoz, és megfelelő számlát kaptam. Egy nappal később a szálloda további díjat számolt fel a beleegyezésem nélkül, a foglalási ár felett. Ez egy szörnyű hely. Ne büntesd magad azzal, hogy itt foglalsz. | Semmi. Szörnyű hely. Kerüld el. | Üzleti út                                Pár Standard Double Room 2 éjszakát töltött |
+| Átlagpontszám | Értékelések száma összesen | Értékelő pontszáma | Negatív <br />értékelés                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Pozitív értékelés                 | Címkék                                                                                      |
+| -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| 7.8            | 1945                   | 2.5              | Jelenleg ez nem szálloda, hanem építkezés. A hosszú út után pihentem és a szobában dolgoztam, de kora reggeltől egész nap elviselhetetlen építési zajjal terrorizáltak. Egész nap dolgoztak az emberek, például légkalapáccsal a szomszédos szobákban. Kértem, hogy cseréljenek szobát, de nem volt elérhető csendes szoba. A helyzetet tovább rontotta, hogy túlszámláztak. Este kijelentkeztem, mert nagyon korán kellett indulnom a járatomhoz, és megfelelő számlát kaptam. Egy nappal később a szálloda a beleegyezésem nélkül újabb összeget vont le, a lefoglalt árnál magasabbat. Borzalmas hely. Ne büntesd magad azzal, hogy ide foglalsz. | Semmi. Borzalmas hely, kerüld el. | Üzleti út                                Pár, standard kétágyas szoba, 2 éjszakát töltöttek ott |
 
-Amint láthatod, ez a vendég nem volt elégedett a szállodai tartózkodásával. A szálloda jó átlagos pontszámmal rendelkezik (7.8) és 1945 véleménnyel, de ez a véleményező 2.5 pontot adott, és 115 szót írt arról, mennyire negatív volt az ott tartózkodása. Ha semmit sem írt volna a Pozitív vélemény oszlopba, feltételezhetnéd, hogy semmi pozitív nem volt, de mégis írt 7 figyelmeztető szót. Ha csak a szavak számát néznénk, a szavak jelentése vagy érzelmi töltete helyett, torz képet kaphatnánk a véleményező szándékáról. Furcsa módon a 2.5 pontszám zavaró, mert ha a szállodai tartózkodás ennyire rossz volt, miért adott egyáltalán pontot? Az adatállomány alapos vizsgálata során láthatod, hogy a legalacsonyabb lehetséges pontszám 2.5, nem 0. A legmagasabb lehetséges pontszám 10.
+Amint láthatod, ennek a vendégnek nem volt kellemes a szállodai tartózkodása. A szálloda átlagpontszáma jó, 7,8, és 1945 értékelése van, ez az értékelő azonban 2,5 pontot adott neki, és 115 szót írt arról, mennyire rossz volt az ott-tartózkodása. Ha egyáltalán nem írt volna semmit a Positive_Review oszlopba, arra következtethetnél, hogy semmi pozitívum nem volt, de sajnos hét figyelmeztető szót írt. Ha a szavak jelentése vagy hangulata helyett csak a szavakat számolnánk, torz képet kaphatnánk az értékelő szándékáról. Furcsa módon a 2,5-ös pontszáma zavarba ejtő, mert ha olyan rossz volt a szállodai tartózkodás, miért adott egyáltalán pontot? Az adathalmazt alaposabban megvizsgálva láthatod, hogy a legalacsonyabb lehetséges pontszám 2,5, nem pedig 0. A legmagasabb lehetséges pontszám 10.
 
 ##### Címkék
 
-Ahogy fentebb említettük, első pillantásra a `Tags` oszlop használata az adatok kategorizálására logikusnak tűnik. Sajnos ezek a címkék nem szabványosítottak, ami azt jelenti, hogy egy adott szállodában az opciók lehetnek *Single room*, *Twin room* és *Double room*, míg egy másik szállodában *Deluxe Single Room*, *Classic Queen Room* és *Executive King Room*. Ezek lehetnek ugyanazok, de annyi variáció van, hogy a választás a következő:
+Ahogy fentebb említettük, első pillantásra ésszerűnek tűnik az adatok kategorizálására használni a `Tags` címkéket. Sajnos ezek a címkék nincsenek szabványosítva, ami azt jelenti, hogy egy adott szállodánál például a következő lehetőségek szerepelhetnek: *Egyágyas szoba*, *Két külön ágyas szoba*, és *Kétágyas szoba*, egy másik szállodánál viszont ezek: *Deluxe egyágyas szoba*, *Klasszikus queen szoba*, és *Executive king szoba*. Ezek talán ugyanazt jelentik, de annyiféle változat létezik, hogy a lehetőségek a következők:
 
-1. Minden kifejezést egyetlen szabványra próbálunk átalakítani, ami nagyon nehéz, mert nem világos, hogy mi lenne az átalakítási útvonal minden esetben (pl. *Classic single room* átalakítása *Single room*-ra, de *Superior Queen Room with Courtyard Garden or City View* sokkal nehezebb).
+1. Megpróbálhatjuk az összes kifejezést egyetlen szabványhoz igazítani. Ez nagyon nehéz, mert nem világos, hogy az egyes esetekben mi lenne az átalakítás menete (például *klasszikus egyágyas szoba* megfeleltethető ennek: *egyágyas szoba* de *udvari kertre vagy városra néző superior queen szoba* megfeleltetése sokkal nehezebb)
 
-1. NLP megközelítést alkalmazunk, és mérjük bizonyos kifejezések, mint például *Solo*, *Business Traveller* vagy *Family with young kids* gyakoriságát, ahogy azok az egyes szállodákra vonatkoznak, és ezt beépítjük az ajánlásba.
+1. Alkalmazhatunk NLP-megközelítést, és megmérhetjük bizonyos kifejezések, például a következők gyakoriságát: *egyedül utazó*, *üzleti utazó*, vagy *kisgyermekes család* és figyelembe vehetjük ezek előfordulását az egyes szállodáknál az ajánlás során  
 
-A címkék általában (de nem mindig) egyetlen mezőt tartalmaznak, amely 5-6 vesszővel elválasztott értéket sorol fel, amelyek a *Utazás típusa*, *Vendégek típusa*, *Szoba típusa*, *Éjszakák száma* és *Eszköz típusa, amelyen a véleményt benyújtották* kategóriákhoz igazodnak. Azonban mivel néhány véleményező nem tölti ki az összes mezőt (egy mezőt üresen hagyhat), az értékek nem mindig ugyanabban a sorrendben vannak.
+A címkék rendszerint (de nem mindig) egyetlen mezőben szerepelnek, 5–6, vesszővel elválasztott értékként, amelyek a következőkre vonatkoznak: *az utazás típusa*, *a vendégek típusa*, *a szoba típusa*, *az éjszakák száma*, és *az értékelés beküldéséhez használt eszköz típusa*. Mivel azonban egyes értékelők nem töltenek ki minden mezőt, (előfordulhat, hogy egyet üresen hagynak), az értékek sorrendje nem mindig azonos.
 
-Például vegyük a *Csoport típusa* kategóriát. Ebben az oszlopban a `Tags` mezőben 1025 egyedi lehetőség van, és sajnos csak néhányuk utal csoportokra (néhány a szoba típusára stb.). Ha csak azokat szűröd, amelyek családot említenek, az eredmények sok *Family room* típusú eredményt tartalmaznak. Ha hozzáadod a *with* kifejezést, azaz számolod a *Family with* értékeket, az eredmények jobbak, több mint 80,000 a 515,000 eredményből tartalmazza a "Family with young children" vagy "Family with older children" kifejezést.
+Példaként vegyük ezt: *a csoport típusa*. Ebben a mezőben 1025 egyedi lehetőség szerepel a `Tags` oszlopban, és sajnos ezek közül csak néhány utal csoporttípusra (némelyik például a szoba típusát jelöli). Ha csak azokat szűröd ki, amelyekben szerepel a család szó, sok *családi szoba* típusú találatot kapsz. Ha a *-val/-vel*, kifejezést is beveszed, vagyis a *családdal* értékeket számolod, jobb eredményt kapsz: az 515 000 találatból több mint 80 000 tartalmazza a „kisgyermekes családdal” vagy a „nagyobb gyermekekkel utazó családdal” kifejezést.
 
-Ez azt jelenti, hogy a címkék oszlop nem teljesen haszontalan számunkra, de némi munkát igényel, hogy hasznossá váljon.
+Ez azt jelenti, hogy a címkék oszlopa nem teljesen használhatatlan számunkra, de némi munkára lesz szükség, hogy hasznossá tegyük.
 
-##### Szállodai átlagos pontszám
+##### A szállodák átlagpontszáma
 
-Az adatállományban számos furcsaság vagy eltérés van, amelyeket nem tudok megfejteni, de itt bemutatom őket, hogy tisztában legyél velük, amikor a modelljeidet építed. Ha megfejted, kérlek, oszd meg velünk a vitafórumon!
+Az adathalmazban van néhány furcsaság és ellentmondás, amelyeket nem tudok megmagyarázni, de bemutatom őket, hogy tudj róluk a modellek építésekor. Ha rájössz a magyarázatra, kérjük, szólj nekünk a beszélgetésben!!
 
-Az adatállomány az alábbi oszlopokat tartalmazza az átlagos pontszám és a vélemények száma kapcsán:
+Az adathalmaz a következő, átlagpontszámra és az értékelések számára vonatkozó oszlopokat tartalmazza: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,20 +120,26 @@ Az adatállomány az alábbi oszlopokat tartalmazza az átlagos pontszám és a 
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Az adatállományban a legtöbb véleménnyel rendelkező szálloda a *Britannia International Hotel Canary Wharf*, amely 4789 véleményt tartalmaz az 515,000-ből. De ha megnézzük a `Total_Number_of_Reviews` értéket ennél a szállodánál, az 9086. Feltételezheted, hogy sokkal több pontszám van vélemények nélkül, így talán hozzá kellene adni az `Additional_Number_of_Scoring` oszlop értékét. Az érték 2682, és ha hozzáadjuk a 4789-hez, 7471-et kapunk, ami még mindig 1615-tel kevesebb, mint a `Total_Number_of_Reviews`.
+Ebben az adathalmazban a legtöbb értékeléssel rendelkező egyetlen szálloda a *Britannia International Hotel Canary Wharf* 4789 értékeléssel az 515 000-ből. Ha azonban megnézzük ennek a szállodának az `Total_Number_of_Reviews` értékét, az 9086. Arra következtethetnél, hogy sokkal több pontszám van értékelések nélkül, ezért talán hozzá kellene adnunk a `Additional_Number_of_Scoring` oszlop értékét is. Ez az érték 2682, és ha hozzáadjuk a 4789-hez, 7471-et kapunk, ami még mindig 1615-tel kevesebb, mint az `Total_Number_of_Reviews`. 
 
-Ha az `Average_Score` oszlopot nézed, feltételezheted, hogy az az adatállományban szereplő vélemények átlaga, de a Kaggle leírása szerint "*A szálloda átlagos pontszáma, amelyet az elmúlt év legfrissebb véleményei alapján számítottak ki*". Ez nem tűnik túl hasznosnak, de kiszámíthatjuk a saját átlagunkat az adatállományban szereplő véleménypontszámok alapján. Ugyanazt a szállodát példaként használva, az átlagos szállodai pontszám 7.1, de az adatállományban szereplő véleményező pontszámok átlaga 6.8. Ez közel van, de nem ugyanaz az érték,
-> 🚨 Egy figyelmeztetés
+Ha megnézed az `Average_Score` oszlopokat, arra következtethetsz, hogy ez az adathalmazban szereplő értékelések átlaga, de a Kaggle leírása szerint: "*A szálloda átlagpontszáma, amelyet az elmúlt év legutóbbi hozzászólása alapján számítottak ki*". Ez nem tűnik túl hasznosnak, de kiszámíthatjuk a saját átlagunkat az adathalmazban szereplő értékelési pontszámok alapján. Ugyanezt a szállodát példaként véve a megadott átlagpontszám 7,1, a kiszámított (értékelői átlagpontszám *az* adathalmazban) pedig 6,8. Ez közel van, de nem egyezik meg az értékkel, és csak találgatni tudunk, hogy a `Additional_Number_of_Scoring` értékelések az átlagot 7,1-re emelték. Sajnos ezt az állítást nem tudjuk ellenőrizni vagy bizonyítani, ezért nehéz felhasználni vagy megbízni benne `Average_Score`, `Additional_Number_of_Scoring` és `Total_Number_of_Reviews` azokban az esetekben, amikor olyan adatokon alapulnak vagy azokra utalnak, amelyek nem állnak rendelkezésünkre.
 
-> Amikor ezzel az adathalmazzal dolgozol, olyan kódot fogsz írni, amely kiszámít valamit a szövegből anélkül, hogy magát a szöveget el kellene olvasnod vagy elemezned. Ez az NLP lényege: jelentés vagy érzelem értelmezése anélkül, hogy emberi beavatkozásra lenne szükség. Azonban előfordulhat, hogy elolvasol néhány negatív értékelést. Arra biztatlak, hogy ne tedd, mert nincs rá szükség. Néhányuk nevetséges vagy irreleváns negatív hotelértékelés, például: "Nem volt jó az időjárás", ami a hotel, vagy bárki más számára nem befolyásolható tényező. De van egy sötét oldala is néhány értékelésnek. Néha a negatív értékelések rasszista, szexista vagy életkorral kapcsolatos előítéleteket tartalmaznak. Ez sajnálatos, de várható egy nyilvános weboldalról lekapart adathalmaz esetében. Néhány értékelő olyan véleményeket hagy, amelyeket ízléstelennek, kényelmetlennek vagy felkavarónak találhatsz. Jobb, ha a kód méri az érzelmeket, mintha magad olvasnád el őket és felzaklatnád magad. Ennek ellenére csak kisebbség ír ilyen dolgokat, de mégis léteznek.
-## Feladat - Adatfeltárás
-### Adatok betöltése
+Tovább bonyolítja a helyzetet, hogy a második legtöbb értékeléssel rendelkező szálloda számított átlagpontszáma 8,12, az adathalmazban szereplő `Average_Score` pedig 8,1. Vajon helyes az érték, és ez csupán véletlen egybeesés, vagy az első szállodánál van eltérés? 
 
-Elég volt az adatok vizuális vizsgálatából, most írj néhány kódot, hogy válaszokat kapj! Ebben a részben a pandas könyvtárat fogjuk használni. Az első feladatod az, hogy megbizonyosodj arról, hogy be tudod tölteni és olvasni a CSV adatokat. A pandas könyvtár gyors CSV betöltőt kínál, és az eredményt egy dataframe-be helyezi, ahogy azt korábbi leckékben láttuk. A betöltendő CSV több mint félmillió sort tartalmaz, de csak 17 oszlopot. A pandas számos hatékony módot kínál a dataframe-ekkel való interakcióra, beleértve a műveletek végrehajtását minden soron.
+Ha feltételezzük, hogy ezek a szállodák kiugró értéknek számítanak, és az értékek többsége talán egyezik (de valamilyen okból néhány nem) a következő részben írunk egy rövid programot, amellyel feltárhatjuk az adathalmaz értékeit, és meghatározhatjuk azok helyes használatát (vagy mellőzését) .
 
-Ettől a ponttól kezdve a leckében kódrészletek és magyarázatok lesznek a kódról, valamint némi vita arról, hogy mit jelentenek az eredmények. Használd a mellékelt _notebook.ipynb_-t a kódodhoz.
+> 🚨 Figyelmeztetés
+>
+> Amikor ezzel az adathalmazzal dolgozol, olyan kódot fogsz írni, amely kiszámít valamit a szövegből anélkül, hogy magadnak el kellene olvasnod vagy elemezned kellene azt. Ez az NLP lényege: a jelentés vagy az érzelmi töltet értelmezése anélkül, hogy ezt egy embernek kellene elvégeznie. Előfordulhat azonban, hogy elolvasol néhány negatív értékelést. Arra kérlek, ne tedd, mert nincs rá szükséged. Némelyik ostoba vagy irreleváns, a szállodáról szóló negatív értékelés, például: „Nem volt túl jó az időjárás” — ez olyasmi, amire a szállodának, sőt senki másnak sincs ráhatása. Néhány értékelésnek azonban van sötét oldala is. A negatív értékelések néha rasszisták, szexisták vagy életkor alapján diszkriminálók. Ez sajnálatos, de várható egy nyilvános webhelyről lekapart adathalmaz esetében. Egyes értékelők olyan véleményeket írnak, amelyeket ízléstelennek, kellemetlennek vagy felkavarónak találnál. Jobb, ha hagyod, hogy a kód mérje fel az érzelmi töltetet, mintha magad olvasnád el őket, és felzaklatnád magad. Mindezzel együtt csak kisebbség ír ilyen dolgokat, de azért léteznek ilyen értékelések. 
 
-Kezdjük azzal, hogy betöltjük az adatfájlt, amelyet használni fogsz:
+## Gyakorlat – adatok feltárása
+### Az adatok betöltése
+
+Ennyi elég volt az adatok vizuális vizsgálatából; most kódot írsz, és választ kapsz néhány kérdésre! Ez a szakasz a pandas könyvtárat használja. Első feladatod annak biztosítása, hogy be tudd tölteni és olvasni a CSV-adatokat. A pandas könyvtár gyors CSV-betöltővel rendelkezik, az eredmény pedig egy dataframe-be kerül, ahogy a korábbi leckékben is. Az általunk betöltött CSV több mint félmillió sort, de csak 17 oszlopot tartalmaz. A pandas számos hatékony lehetőséget kínál a dataframe-ek kezelésére, például minden soron műveletek végrehajtására is. 
+
+A lecke hátralévő részében kódrészleteket, a kódhoz fűzött magyarázatokat, valamint az eredmények jelentéséről szóló néhány gondolatot találsz. Használd a mellékelt _notebook.ipynb_ fájlt a kódodhoz.
+
+Kezdjük a használni kívánt adatfájl betöltésével:
 
 ```python
 # Load the hotel reviews from CSV
@@ -148,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Most, hogy az adatok betöltve vannak, végezhetünk rajtuk néhány műveletet. Tartsd ezt a kódot a programod tetején a következő részhez.
+Most, hogy betöltöttük az adatokat, elvégezhetünk rajtuk néhány műveletet. A következő részhez hagyd ezt a kódot a programod elején.
 
 ## Az adatok feltárása
 
-Ebben az esetben az adatok már *tiszták*, ami azt jelenti, hogy készen állnak a feldolgozásra, és nem tartalmaznak más nyelveken írt karaktereket, amelyek problémát okozhatnak az algoritmusoknak, amelyek csak angol karaktereket várnak.
+Ebben az esetben az adatok már *tisztítottak*, vagyis készen állnak a feldolgozásra, és nincsenek bennük olyan karakterek más nyelvekből, amelyek megzavarhatnák a kizárólag angol karaktereket elváró algoritmusokat. 
 
-✅ Lehet, hogy olyan adatokkal kell dolgoznod, amelyek kezdeti feldolgozást igényelnek, mielőtt NLP technikákat alkalmaznál, de most nem. Ha mégis, hogyan kezelnéd a nem angol karaktereket?
+✅ Előfordulhat, hogy az NLP-technikák alkalmazása előtt kezdeti feldolgozásra van szükség az adatok formázásához, de most nem ez a helyzet. Ha mégis szükség lenne rá, hogyan kezelnéd a nem angol karaktereket?
 
-Szánj egy pillanatot arra, hogy megbizonyosodj arról, hogy az adatok betöltése után kóddal tudod feltárni őket. Könnyű lenne a `Negative_Review` és `Positive_Review` oszlopokra koncentrálni. Ezek természetes szövegekkel vannak tele, amelyeket az NLP algoritmusok feldolgozhatnak. De várj! Mielőtt belevágnál az NLP-be és az érzelemfelismerésbe, kövesd az alábbi kódot, hogy megbizonyosodj arról, hogy az adatkészletben megadott értékek megfelelnek a pandas segítségével számított értékeknek.
+Szánj egy percet annak ellenőrzésére, hogy az adatok betöltése után kóddal fel tudod-e tárni őket. Könnyű csak a `Negative_Review` és `Positive_Review` oszlopokra összpontosítani. Ezek természetes szövegeket tartalmaznak, amelyeket az NLP-algoritmusaid dolgoznak fel. De várj! Mielőtt belevágnál az NLP-be és az érzelemelemzésbe, futtasd az alábbi kódot, és állapítsd meg, hogy az adathalmazban megadott értékek megegyeznek-e a pandas segítségével kiszámolt értékekkel.
 
-## Dataframe műveletek
+## Dataframe-műveletek
 
-Az első feladat ebben a leckében az, hogy ellenőrizd, helyesek-e az alábbi állítások, azáltal, hogy írsz néhány kódot, amely megvizsgálja a dataframe-et (anélkül, hogy megváltoztatnád).
+A lecke első feladata annak ellenőrzése, hogy a következő állítások igazak-e: írj kódot az adatkeret vizsgálatához (annak módosítása nélkül).
 
-> Mint sok programozási feladatnál, itt is többféle módon lehet megoldani, de jó tanács, hogy a legegyszerűbb, legkönnyebb módon csináld, különösen, ha később könnyebb lesz megérteni, amikor visszatérsz ehhez a kódhoz. A dataframe-ekkel egy átfogó API áll rendelkezésre, amely gyakran hatékony módot kínál arra, hogy elvégezd, amit szeretnél.
+> Sok programozási feladathoz hasonlóan ezt is többféleképpen meg lehet oldani, de érdemes a lehető legegyszerűbb megoldást választani, különösen akkor, ha így később könnyebben megérted a kódot. A dataframe-ekhez átfogó API áll rendelkezésre, amelyben gyakran találsz hatékony megoldást a kívánt feladatra.
 
-Tekintsd az alábbi kérdéseket kódolási feladatoknak, és próbáld meg megválaszolni őket anélkül, hogy megnéznéd a megoldást.
+A következő kérdéseket tekintsd kódolási feladatoknak, és próbálj válaszolni rájuk a megoldás megtekintése nélkül. 
 
-1. Írd ki a dataframe *alakját* (shape), amelyet éppen betöltöttél (az alak a sorok és oszlopok száma).
-2. Számítsd ki az értékek gyakoriságát a reviewer nemzetiségek esetében:
-   1. Hány különböző érték van a `Reviewer_Nationality` oszlopban, és mik ezek?
-   2. Melyik reviewer nemzetiség a leggyakoribb az adatkészletben (ország és értékelések száma)?
-   3. Melyek a következő 10 leggyakrabban előforduló nemzetiségek, és azok gyakorisága?
-3. Melyik volt a leggyakrabban értékelt hotel a 10 leggyakoribb reviewer nemzetiség esetében?
-4. Hány értékelés van hotelenként (hotel gyakoriság az adatkészletben)?
-5. Bár van egy `Average_Score` oszlop minden hotel esetében az adatkészletben, kiszámíthatod az átlagos pontszámot is (az összes reviewer pontszámának átlaga az adatkészletben hotelenként). Adj hozzá egy új oszlopot a dataframe-hez `Calc_Average_Score` oszlopfejléccel, amely tartalmazza a kiszámított átlagot.
-6. Van-e olyan hotel, amelynek ugyanaz az (1 tizedesjegyre kerekített) `Average_Score` és `Calc_Average_Score` értéke?
-   1. Próbálj meg írni egy Python függvényt, amely egy Series-t (sor) vesz argumentumként, és összehasonlítja az értékeket, üzenetet nyomtatva, ha az értékek nem egyenlőek. Ezután használd a `.apply()` metódust, hogy minden sort feldolgozz a függvénnyel.
-7. Számítsd ki és írd ki, hány sorban van a `Negative_Review` oszlop értéke "No Negative".
-8. Számítsd ki és írd ki, hány sorban van a `Positive_Review` oszlop értéke "No Positive".
-9. Számítsd ki és írd ki, hány sorban van a `Positive_Review` oszlop értéke "No Positive" **és** a `Negative_Review` oszlop értéke "No Negative".
+1. Írasd ki a *alakját* az imént betöltött adatkeretnek (az alak a sorok és oszlopok számát jelenti)
+2. Számítsd ki az értékelők nemzetiségeinek gyakoriságát:
+   1. Hány különböző érték található az oszlopban `Reviewer_Nationality` és mik ezek?
+   2. Melyik értékelői nemzetiség a leggyakoribb az adathalmazban (írasd ki az országot és az értékelések számát)?
+   3. Melyik a következő 10 leggyakrabban előforduló nemzetiség, és milyen gyakorisággal szerepelnek?
+3. Melyik volt a legtöbbször értékelt szálloda a 10 leggyakoribb értékelői nemzetiség mindegyikénél?
+4. Hány értékelés jut egy szállodára (a szállodák értékeléseinek gyakorisága) az adathalmazban?
+5. Bár létezik egy `Average_Score` oszlop az adathalmaz minden szállodájához, kiszámíthatod az átlagpontszámot is (az adott szállodához tartozó összes értékelői pontszám átlagának kiszámításával). Adj hozzá az adatkerethez egy új oszlopot, amelynek fejléce `Calc_Average_Score` legyen, és amely a kiszámított átlagot tartalmazza. 
+6. Van olyan szálloda, amelynek azonos (egy tizedesjegyre kerekítve) `Average_Score` és `Calc_Average_Score`?
+   1. Próbálj meg írni egy Python-függvényt, amely egy Series objektumot fogad (sor) argumentumként, összehasonlítja az értékeket, és üzenetet ír ki, ha nem egyenlők. Ezután használd a `.apply()` metódust, hogy a függvényt minden soron lefuttasd.
+7. Számítsd ki és írasd ki, hány sorban szerepel az oszlopban `Negative_Review` a „No Negative” érték 
+8. Számítsd ki és írasd ki, hány sorban szerepel az oszlopban `Positive_Review` a „No Positive” érték
+9. Számítsd ki és írasd ki, hány sorban szerepel az oszlopban `Positive_Review` a „No Positive” érték **és** `Negative_Review` a „No Negative” érték
+### Megoldások kóddal
 
-### Kódválaszok
-
-1. Írd ki a dataframe *alakját* (shape), amelyet éppen betöltöttél (az alak a sorok és oszlopok száma).
+1. Írasd ki a *alakját* az imént betöltött adatkeretnek (az alak a sorok és oszlopok számát jelenti)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Számítsd ki az értékek gyakoriságát a reviewer nemzetiségek esetében:
+2. Számítsd ki az értékelők nemzetiségeinek gyakoriságát:
 
-   1. Hány különböző érték van a `Reviewer_Nationality` oszlopban, és mik ezek?
-   2. Melyik reviewer nemzetiség a leggyakoribb az adatkészletben (ország és értékelések száma)?
+   1. Hány különböző érték található az oszlopban `Reviewer_Nationality` és mik ezek?
+   2. Melyik értékelői nemzetiség a leggyakoribb az adathalmazban (írasd ki az országot és az értékelések számát)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -216,7 +221,7 @@ Tekintsd az alábbi kérdéseket kódolási feladatoknak, és próbáld meg megv
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Melyek a következő 10 leggyakrabban előforduló nemzetiségek, és azok gyakorisága?
+   3. Melyik a következő 10 leggyakrabban előforduló nemzetiség, és milyen gyakorisággal szerepelnek?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -239,7 +244,7 @@ Tekintsd az alábbi kérdéseket kódolási feladatoknak, és próbáld meg megv
        France                        7296
       ```
 
-3. Melyik volt a leggyakrabban értékelt hotel a 10 leggyakoribb reviewer nemzetiség esetében?
+3. Melyik volt a legtöbbször értékelt szálloda a 10 leggyakoribb értékelői nemzetiség mindegyikénél?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -263,7 +268,7 @@ Tekintsd az alábbi kérdéseket kódolási feladatoknak, és próbáld meg megv
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Hány értékelés van hotelenként (hotel gyakoriság az adatkészletben)?
+4. Hány értékelés jut egy szállodára (a szállodák értékeléseinek gyakorisága) az adathalmazban?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -276,19 +281,19 @@ Tekintsd az alábbi kérdéseket kódolási feladatoknak, és próbáld meg megv
    hotel_freq_df = hotel_freq_df.drop_duplicates(subset = ["Hotel_Name"])
    display(hotel_freq_df) 
    ```
-   |                 Hotel_Név                  | Összes_Értékelés_Száma | Talált_Értékelések_Száma |
-   | :----------------------------------------: | :---------------------: | :----------------------: |
-   | Britannia International Hotel Canary Wharf |          9086           |        4789             |
-   |    Park Plaza Westminster Bridge London    |          12158          |        4169             |
-   |   Copthorne Tara Hotel London Kensington   |          7105           |        3578             |
-   |                    ...                     |           ...           |         ...             |
-   |       Mercure Paris Porte d Orleans        |           110           |         10              |
-   |                Hotel Wagner                |           135           |         10              |
-   |            Hotel Gallitzinberg             |           173           |          8              |
+   |                 Hotel_Name                 | Total_Number_of_Reviews | Total_Reviews_Found |
+   | :----------------------------------------: | :---------------------: | :-----------------: |
+   | Britannia International Hotel Canary Wharf |          9086           |        4789         |
+   |    Park Plaza Westminster Bridge London    |          12158          |        4169         |
+   |   Copthorne Tara Hotel London Kensington   |          7105           |        3578         |
+   |                    ...                     |           ...           |         ...         |
+   |       Mercure Paris Porte d Orleans        |           110           |         10          |
+   |                Hotel Wagner                |           135           |         10          |
+   |            Hotel Gallitzinberg             |           173           |          8          |
+   
+   Talán észrevetted, hogy az adathalmazban szereplő *összesített* eredmények nem egyeznek meg a `Total_Number_of_Reviews`értékével. Nem világos, hogy az adathalmazban szereplő érték a szálloda összes értékelését jelöli-e, amelyek közül nem mindegyiket gyűjtötték be, vagy valamilyen más számítás eredménye. `Total_Number_of_Reviews` a bizonytalanság miatt nem használjuk a modellben.
 
-   Észreveheted, hogy az *adathalmazban számolt* eredmények nem egyeznek a `Total_Number_of_Reviews` értékével. Nem világos, hogy ez az érték az adathalmazban a hotel összes értékelését képviselte-e, de nem mindet kaparták le, vagy valamilyen más számítást. A `Total_Number_of_Reviews` nem kerül felhasználásra a modellben, mivel nem egyértelmű.
-
-5. Bár van egy `Average_Score` oszlop minden hotel esetében az adatkészletben, kiszámíthatod az átlagos pontszámot is (az összes reviewer pontszámának átlaga az adatkészletben hotelenként). Adj hozzá egy új oszlopot a dataframe-hez `Calc_Average_Score` oszlopfejléccel, amely tartalmazza a kiszámított átlagot. Írd ki a `Hotel_Név`, `Average_Score` és `Calc_Average_Score` oszlopokat.
+5. Bár létezik egy `Average_Score` oszlop az adathalmaz minden szállodájához, kiszámíthatod az átlagpontszámot is (az adott szállodához tartozó összes értékelői pontszám átlagának kiszámításával). Adj hozzá az adatkerethez egy új oszlopot, amelynek fejléce `Calc_Average_Score` legyen, és amely a kiszámított átlagot tartalmazza. Írasd ki az oszlopokat `Hotel_Name`, `Average_Score`, valamint `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -310,29 +315,29 @@ Tekintsd az alábbi kérdéseket kódolási feladatoknak, és próbáld meg megv
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Érdekelhet, hogy miért különbözik néha az `Average_Score` érték a kiszámított átlagos pontszámtól. Mivel nem tudhatjuk, miért egyeznek néhány értékek, de mások eltérnek, ebben az esetben a legbiztonságosabb, ha a rendelkezésre álló értékelési pontszámokat használjuk az átlag kiszámításához. Az eltérések általában nagyon kicsik, itt vannak a legnagyobb eltéréssel rendelkező hotelek:
+   Az is felmerülhet benned, hogy miért tér el néha a `Average_Score` érték a kiszámított átlagpontszámtól. Mivel nem tudhatjuk, miért egyezik meg egyes értékeknél a két szám, másoknál pedig miért tér el, ebben az esetben a legbiztonságosabb, ha a rendelkezésünkre álló értékelési pontszámok alapján magunk számítjuk ki az átlagot. Az eltérések általában nagyon kicsik; itt láthatók azok a szállodák, amelyeknél a legnagyobb az eltérés az adathalmazban szereplő átlag és a kiszámított átlag között:
 
-   | Átlagos_Pontszám_Eltérés | Átlagos_Pontszám | Számított_Átlagos_Pontszám |                                  Hotel_Név |
-   | :----------------------: | :--------------: | :------------------------: | ------------------------------------------: |
-   |           -0.8           |      7.7         |        8.5                |                  Best Western Hotel Astoria |
-   |           -0.7           |      8.8         |        9.5                | Hotel Stendhal Place Vend me Paris MGallery |
-   |           -0.7           |      7.5         |        8.2                |               Mercure Paris Porte d Orleans |
-   |           -0.7           |      7.9         |        8.6                |             Renaissance Paris Vendome Hotel |
-   |           -0.5           |      7.0         |        7.5                |                         Hotel Royal Elys es |
-   |           ...            |      ...         |        ...                |                                         ... |
-   |           0.7            |      7.5         |        6.8                |     Mercure Paris Op ra Faubourg Montmartre |
-   |           0.8            |      7.1         |        6.3                |      Holiday Inn Paris Montparnasse Pasteur |
-   |           0.9            |      6.8         |        5.9                |                               Villa Eugenie |
-   |           0.9            |      8.6         |        7.7                |   MARQUIS Faubourg St Honor Relais Ch teaux |
-   |           1.3            |      7.2         |        5.9                |                          Kube Hotel Ice Bar |
+   | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
+   | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
+   |           -0.8           |      7.7      |        8.5         |                  Best Western Hotel Astoria |
+   |           -0.7           |      8.8      |        9.5         | Hotel Stendhal Place Vend me Paris MGallery |
+   |           -0.7           |      7.5      |        8.2         |               Mercure Paris Porte d Orleans |
+   |           -0.7           |      7.9      |        8.6         |             Renaissance Paris Vendome Hotel |
+   |           -0.5           |      7.0      |        7.5         |                         Hotel Royal Elys es |
+   |           ...            |      ...      |        ...         |                                         ... |
+   |           0.7            |      7.5      |        6.8         |     Mercure Paris Op ra Faubourg Montmartre |
+   |           0.8            |      7.1      |        6.3         |      Holiday Inn Paris Montparnasse Pasteur |
+   |           0.9            |      6.8      |        5.9         |                               Villa Eugenie |
+   |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
+   |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Mivel csak 1 hotel esetében van 1-nél nagyobb eltérés, valószínűleg figyelmen kívül hagyhatjuk az eltérést, és használhatjuk a számított átlagos pontszámot.
+   Mivel csak egy szállodánál van 1-nél nagyobb pontszámkülönbség, valószínűleg figyelmen kívül hagyhatjuk az eltérést, és használhatjuk a kiszámított átlagpontszámot.
 
-6. Számítsd ki és írd ki, hány sorban van a `Negative_Review` oszlop értéke "No Negative".
+6. Számítsd ki és írasd ki, hány sorban szerepel az oszlopban `Negative_Review` a „No Negative” érték 
 
-7. Számítsd ki és írd ki, hány sorban van a `Positive_Review` oszlop értéke "No Positive".
+7. Számítsd ki és írasd ki, hány sorban szerepel az oszlopban `Positive_Review` a „No Positive” érték
 
-8. Számítsd ki és írd ki, hány sorban van a `Positive_Review` oszlop értéke "No Positive" **és** a `Negative_Review` oszlop értéke "No Negative".
+8. Számítsd ki és írasd ki, hány sorban szerepel az oszlopban `Positive_Review` a „No Positive” érték **és** `Negative_Review` a „No Negative” érték
 
    ```python
    # with lambdas:
@@ -356,7 +361,7 @@ Tekintsd az alábbi kérdéseket kódolási feladatoknak, és próbáld meg megv
 
 ## Egy másik módszer
 
-Egy másik mód az elemek számolására lambdák nélkül, és a sorok számolására a sum használatával:
+Az elemek megszámolásának másik módja a Lambda-függvények elhagyása és a sum használata a sorok megszámolására:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -379,20 +384,20 @@ Egy másik mód az elemek számolására lambdák nélkül, és a sorok számol�
    Sum took 0.19 seconds
    ```
 
-   Észrevehetted, hogy 127 sor van, amelyben mind a `Negative_Review` oszlop értéke "No Negative", mind a `Positive_Review` oszlop értéke "No Positive". Ez azt jelenti, hogy az értékelő adott egy numerikus pontszámot a hotelnek, de nem írt sem pozitív, sem negatív értékelést. Szerencsére ez csak kis mennyiségű sor (127 a 515738-ból, vagyis 0,02%), így valószínűleg nem torzítja a modellünket vagy az eredményeinket semmilyen irányba, de lehet, hogy nem számítottál arra, hogy egy értékeléseket tartalmazó adathalmazban lesznek sorok értékelések nélkül, ezért érdemes feltárni az adatokat, hogy felfedezzük az ilyen sorokat.
+   Talán észrevetted, hogy 127 sorban az oszlopok értéke egyszerre „No Negative” és „No Positive” `Negative_Review` és `Positive_Review` oszlopában. Ez azt jelenti, hogy az értékelő számszerű pontszámot adott a szállodának, de nem írt sem pozitív, sem negatív értékelést. Szerencsére ez kevés sort jelent (az 515738-ból 127-et, azaz 0,02%-ot), így valószínűleg nem torzítja el sem a modellünket, sem az eredményeinket egyik irányba sem. Arra azonban talán nem számítottál, hogy egy értékeléseket tartalmazó adathalmazban olyan sorok is vannak, amelyekhez nem tartozik értékelés, ezért érdemes feltárni az adatokat, és megkeresni az ilyen sorokat.
 
-Most, hogy feltártad az adatkészletet, a következő leckében szűrni fogod az adatokat, és hozzáadsz némi érzelemfelismerést.
+Most, hogy feltártad az adathalmazt, a következő leckében szűrni fogod az adatokat, és hozzáadsz némi érzelemelemzést.
 
 ---
 ## 🚀Kihívás
 
-Ez a lecke bemutatja, ahogy azt korábbi leckékben láttuk, hogy mennyire kritikus fontosságú az adatok és azok sajátosságainak megértése, mielőtt műveleteket végeznénk rajtuk. Különösen a szövegalapú adatok alapos vizsgálatot igényelnek. Ásd bele magad különböző szövegközpontú adathalmazokba, és nézd meg, felfedezhetsz-e olyan területeket, amelyek torzítást vagy ferde érzelmeket vihetnek be egy modellbe.
+Ez a lecke – a korábbi leckékhez hasonlóan – bemutatja, mennyire fontos alaposan megismerni az adatokat és azok sajátosságait, mielőtt műveleteket végzünk rajtuk. Különösen fontos a szöveges adatok gondos vizsgálata. Nézz át különféle, sok szöveget tartalmazó adathalmazokat, és próbáld meg felfedezni, mi vezethet torzításhoz vagy torzított érzelmi értékeléshez egy modellben. 
 
-## [Utó-leckekvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
 ## Áttekintés és önálló tanulás
 
-Vedd fel [ezt az NLP tanulási útvonalat](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott), hogy felfedezd azokat az eszközöket, amelyeket beszéd- és szövegközpontú modellek építésekor kipróbálhatsz.
+Végezd el [ezt az NLP-tanulási útvonalat](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) hogy megismerd a beszédet és a sok szöveget tartalmazó modellek készítésekor kipróbálható eszközöket.
 
 ## Feladat 
 
@@ -400,5 +405,7 @@ Vedd fel [ezt az NLP tanulási útvonalat](https://docs.microsoft.com/learn/path
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

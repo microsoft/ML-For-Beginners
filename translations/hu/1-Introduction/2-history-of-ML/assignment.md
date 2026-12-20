@@ -1,16 +1,18 @@
-# Készíts egy idővonalat
+# Idővonal létrehozása
 
-## Útmutató
+## Utasítások
 
-Használva [ezt a repót](https://github.com/Digital-Humanities-Toolkit/timeline-builder), hozz létre egy idővonalat az algoritmusok, matematika, statisztika, mesterséges intelligencia (AI) vagy gépi tanulás (ML) történetének valamely aspektusáról, vagy ezek kombinációjáról. Koncentrálhatsz egy személyre, egy ötletre, vagy egy hosszabb gondolkodási időszakra. Ügyelj arra, hogy multimédiás elemeket is hozzáadj.
+E [repo](https://github.com/Digital-Humanities-Toolkit/timeline-builder)felhasználásával hozz létre egy idővonalat az algoritmusok, a matematika, a statisztika, a mesterséges intelligencia vagy a gépi tanulás történetének valamely aspektusáról, vagy ezek kombinációjáról. Összpontosíthatsz egy személyre, egy ötletre vagy a gondolkodás hosszú időszakára. Ügyelj arra, hogy multimédiás elemeket is hozzáadj.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiemelkedő                                      | Megfelelő                              | Fejlesztésre szoruló                                           |
-| --------- | ----------------------------------------------- | -------------------------------------- | ------------------------------------------------------------- |
-|           | Egy közzétett idővonal GitHub oldalként van bemutatva | A kód hiányos és nincs közzétéve       | Az idővonal hiányos, nem jól kutatott és nincs közzétéve      |
+| Szempontok | Kiváló                                         | Megfelelő                                | Fejlesztendő                                                |
+| -------- | ------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+|          | Az idővonal közzétett GitHub-oldalként jelenik meg | A kód hiányos, és nincs közzétéve | Az idővonal hiányos, nincs kellően kutatva, és nincs közzétéve |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

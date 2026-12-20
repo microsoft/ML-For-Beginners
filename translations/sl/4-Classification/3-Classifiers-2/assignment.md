@@ -1,16 +1,18 @@
-# Igra s parametri
+# Eksperimentiranje s parametri
 
 ## Navodila
 
-Pri delu s temi klasifikatorji je veliko parametrov, ki so privzeto nastavljeni. Intellisense v VS Code vam lahko pomaga raziskati te parametre. Uporabite eno od tehnik strojnega učenja za klasifikacijo, ki so predstavljene v tej lekciji, in ponovno trenirajte modele, pri čemer prilagodite različne vrednosti parametrov. Ustvarite beležko, v kateri pojasnite, zakaj nekatere spremembe izboljšajo kakovost modela, medtem ko druge poslabšajo. Bodite podrobni v svojem odgovoru.
+Pri delu s temi klasifikatorji je veliko parametrov privzeto nastavljenih. Intellisense v VS Code vam lahko pomaga, da jih podrobneje raziščete. V tej lekciji uporabite eno od tehnik strojnega učenja za klasifikacijo in znova naučite modele s spreminjanjem različnih vrednosti parametrov. Izdelajte zvezek, v katerem pojasnite, zakaj nekatere spremembe izboljšajo kakovost modela, druge pa jo poslabšajo. Odgovor podrobno utemeljite.
 
 ## Merila ocenjevanja
 
-| Merilo  | Odlično                                                                                                                | Zadostno                                              | Potrebne izboljšave          |
+| Merila | Odlično                                                                                                              | Ustrezno                                              | Potrebne so izboljšave             |
 | -------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------- |
-|          | Predstavljena je beležka z v celoti izdelanim klasifikatorjem, prilagojenimi parametri in pojasnili v besedilnih poljih | Beležka je delno predstavljena ali slabo pojasnjena   | Beležka je hroščata ali pomanjkljiva |
+|          | Predstavljen je zvezek, v katerem je klasifikator v celoti izdelan, njegovi parametri prilagojeni, spremembe pa pojasnjene v besedilnih poljih | Zvezek je predstavljen le delno ali pa so pojasnila pomanjkljiva | Zvezek vsebuje napake ali je pomanjkljiv |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

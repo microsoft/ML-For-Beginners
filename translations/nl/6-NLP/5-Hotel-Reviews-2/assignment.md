@@ -1,16 +1,18 @@
-# Probeer een andere dataset
+# Probeer een andere gegevensset
 
 ## Instructies
 
-Nu je hebt geleerd hoe je met NLTK sentiment aan tekst kunt toekennen, probeer een andere dataset. Waarschijnlijk moet je wat gegevens verwerken, dus maak een notebook en documenteer je denkproces. Wat ontdek je?
+Nu je hebt geleerd hoe je NLTK kunt gebruiken om sentiment aan tekst toe te kennen, probeer je een andere gegevensset. Je zult waarschijnlijk wat gegevens moeten verwerken, dus maak een notebook en documenteer je denkproces. Wat ontdek je?
 
-## Rubric
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend                                                                                                       | Voldoende                                 | Verbetering nodig      |
-| -------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
-|          | Een compleet notebook en dataset worden gepresenteerd met goed gedocumenteerde cellen die uitleggen hoe het sentiment wordt toegewezen | Het notebook mist goede uitleg            | Het notebook is gebrekkig |
+| Criteria | Uitstekend                                                                                                         | Voldoende                                  | Verbetering nodig      |
+| -------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
+|          | Er wordt een volledig notebook en een gegevensset gepresenteerd, met goed gedocumenteerde cellen die uitleggen hoe het sentiment wordt toegekend | Het notebook bevat onvoldoende uitleg | Het notebook bevat fouten |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

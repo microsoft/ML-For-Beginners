@@ -1,33 +1,33 @@
-# מדריך לפתרון תקלות
+# מדריך לפתרון בעיות
 
-מדריך זה יעזור לכם לפתור בעיות נפוצות בעת עבודה עם תכנית הלימודים של "למידת מכונה למתחילים". אם לא מצאתם פתרון כאן, אנא בדקו את [דיוני הדיסקורד](https://aka.ms/foundry/discord) או [פתחו בעיה](https://github.com/microsoft/ML-For-Beginners/issues).
+המדריך הזה יעזור לכם לפתור בעיות נפוצות בעבודה עם תוכנית הלימודים למתחילים בלמידת מכונה. אם לא מצאתם כאן פתרון, עיינו ב [דיונים ב-Discord](https://aka.ms/foundry/discord) או [פתחו דיווח על בעיה](https://github.com/microsoft/ML-For-Beginners/issues).
 
-## תוכן עניינים
+## תוכן העניינים
 
-- [בעיות התקנה](../..)
-- [בעיות במחברת Jupyter](../..)
-- [בעיות בחבילות Python](../..)
-- [בעיות בסביבת R](../..)
-- [בעיות באפליקציית השאלונים](../..)
-- [בעיות נתונים ונתיבי קבצים](../..)
-- [הודעות שגיאה נפוצות](../..)
-- [בעיות ביצועים](../..)
-- [סביבה וקונפיגורציה](../..)
+- [בעיות בהתקנה](#installation-issues)
+- [בעיות במחברות Jupyter](#jupyter-notebook-issues)
+- [בעיות בחבילות Python](#python-package-issues)
+- [בעיות בסביבת R](#r-environment-issues)
+- [בעיות ביישום החידונים](#quiz-application-issues)
+- [בעיות בנתונים ובנתיבי קבצים](#data-and-file-path-issues)
+- [הודעות שגיאה נפוצות](#common-error-messages)
+- [בעיות ביצועים](#performance-issues)
+- [סביבה ותצורה](#environment-and-configuration)
 
 ---
 
-## בעיות התקנה
+## בעיות בהתקנה
 
 ### התקנת Python
 
 **בעיה**: `python: command not found`
 
 **פתרון**:
-1. התקינו Python 3.8 או גרסה גבוהה יותר מ-[python.org](https://www.python.org/downloads/)
-2. בדקו את ההתקנה: `python --version` או `python3 --version`
-3. ב-macOS/Linux ייתכן שתצטרכו להשתמש ב-`python3` במקום `python`
+1. התקינו את Python 3.11 ומעלה מ- [python.org](https://www.python.org/downloads/)
+2. ודאו שההתקנה הושלמה: `python --version` או `python3 --version`
+3. ב-macOS/ב-Linux ייתכן שתצטרכו להשתמש ב- `python3` במקום ב- `python`
 
-**בעיה**: גרסאות מרובות של Python גורמות להתנגשויות
+**בעיה**: מספר גרסאות של Python גורמות להתנגשויות
 
 **פתרון**:
 ```bash
@@ -47,11 +47,11 @@ source ml-env/bin/activate
 
 **פתרון**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -74,15 +74,16 @@ jupyter notebook --browser=chrome
 
 **פתרון**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**בעיה**: IRkernel לא זמין ב-Jupyter
+**בעיה**: IRkernel אינו זמין ב-Jupyter
 
 **פתרון**:
 ```r
@@ -93,56 +94,56 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## בעיות במחברת Jupyter
+## בעיות במחברות Jupyter
 
-### בעיות בקרנל
+### בעיות בליבה
 
-**בעיה**: הקרנל מת או מופעל מחדש באופן קבוע
+**בעיה**: הליבה מפסיקה לפעול או מופעלת מחדש שוב ושוב
 
 **פתרון**:
-1. הפעל מחדש את הקרנל: `Kernel → Restart`
-2. נקה פלט והפעל מחדש: `Kernel → Restart & Clear Output`
-3. בדקו בעיות זיכרון (ראו [בעיות ביצועים](../..))
+1. הפעילו מחדש את הליבה: `Kernel → Restart`
+2. נקו את הפלט והפעילו מחדש: `Kernel → Restart & Clear Output`
+3. בדקו אם יש בעיות זיכרון (ראו [בעיות ביצועים](#performance-issues))
 4. נסו להריץ תאים בנפרד כדי לזהות קוד בעייתי
 
-**בעיה**: נבחר קרנל Python שגוי
+**בעיה**: נבחרה ליבת Python שגויה
 
 **פתרון**:
-1. בדקו את הקרנל הנוכחי: `Kernel → Change Kernel`
+1. בדקו את הליבה הנוכחית: `Kernel → Change Kernel`
 2. בחרו את גרסת Python הנכונה
-3. אם הקרנל חסר, צרו אותו:
+3. אם הליבה חסרה, צרו אותה:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**בעיה**: הקרנל לא מופעל
+**בעיה**: הליבה לא מופעלת
 
 **פתרון**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### בעיות בתאי המחברת
+### בעיות בתאים במחברת
 
-**בעיה**: תאים רצים אך לא מציגים פלט
-
-**פתרון**:
-1. בדקו אם התא עדיין רץ (חפשו את הסימון `[*]`)
-2. הפעל מחדש את הקרנל והריצו את כל התאים: `Kernel → Restart & Run All`
-3. בדקו את קונסולת הדפדפן לשגיאות JavaScript (F12)
-
-**בעיה**: לא ניתן להריץ תאים - אין תגובה בלחיצה על "Run"
+**בעיה**: התאים פועלים, אך לא מציגים פלט
 
 **פתרון**:
-1. בדקו אם שרת Jupyter עדיין פועל בטרמינל
+1. בדקו אם התא עדיין פועל (חפשו את `[*]` הסימן)
+2. הפעילו מחדש את הליבה והריצו את כל התאים: `Kernel → Restart & Run All`
+3. בדקו אם יש שגיאות JavaScript במסוף הדפדפן (F12)
+
+**בעיה**: אי אפשר להריץ תאים — לחיצה על "Run" אינה גורמת לתגובה
+
+**פתרון**:
+1. בדקו אם שרת Jupyter עדיין פועל במסוף
 2. רעננו את דף הדפדפן
-3. סגרו ופתחו מחדש את המחברת
-4. הפעל מחדש את שרת Jupyter
+3. סגרו את המחברת ופתחו אותה מחדש
+4. הפעילו מחדש את שרת Jupyter
 
 ---
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **פתרון**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **בעיה**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,15 +166,15 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **פתרון**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### התנגשויות גרסאות
+### התנגשויות בין גרסאות
 
-**בעיה**: שגיאות אי-התאמה בין גרסאות חבילות
+**בעיה**: שגיאות עקב אי-תאימות בין גרסאות של חבילות
 
 **פתרון**:
 ```bash
@@ -181,29 +182,31 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**בעיה**: `pip install` נכשל עם שגיאות הרשאה
+**בעיה**: `pip install` נכשלת עם שגיאות הרשאה
 
 **פתרון**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### בעיות טעינת נתונים
+### בעיות בטעינת נתונים
 
-**בעיה**: `FileNotFoundError` בעת טעינת קבצי CSV
+**בעיה**: `FileNotFoundError` בעת טעינת קובצי CSV
 
 **פתרון**:
 ```python
@@ -224,7 +227,7 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ### התקנת חבילות
 
-**בעיה**: התקנת חבילה נכשלת עם שגיאות קומפילציה
+**בעיה**: התקנת החבילה נכשלת עקב שגיאות הידור
 
 **פתרון**:
 ```r
@@ -244,36 +247,32 @@ R.version.string
 
 **פתרון**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### בעיות RMarkdown
+### בעיות ב-RMarkdown
 
-**בעיה**: RMarkdown לא מוצג
+**בעיה**: RMarkdown לא מרנדר
 
 **פתרון**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## בעיות באפליקציית השאלונים
+## בעיות ביישום החידונים
 
 ### בנייה והתקנה
 
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**בעיה**: פורט 8080 כבר בשימוש
+**בעיה**: יציאה 8080 כבר נמצאת בשימוש
 
 **פתרון**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**בעיה**: שגיאות Linting מונעות בנייה
+**בעיה**: שגיאות Lint מונעות את הבנייה
 
 **פתרון**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## בעיות נתונים ונתיבי קבצים
+## בעיות בנתונים ובנתיבי קבצים
 
-### בעיות נתיב
+### בעיות בנתיבים
 
-**בעיה**: קבצי נתונים לא נמצאים בעת הרצת מחברות
+**בעיה**: קובצי הנתונים לא נמצאים בעת הפעלת מחברות
 
 **פתרון**:
-1. **הריצו תמיד מחברות מתוך התיקייה שלהן**
+1. **הפעילו תמיד את המחברות מהתיקייה שבה הן נמצאות**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **בדקו נתיבים יחסיים בקוד**
+2. **בדקו את הנתיבים היחסיים בקוד**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,21 +359,21 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **השתמשו בנתיבים מוחלטים אם צריך**
+3. **השתמשו בנתיבים מוחלטים במקרה הצורך**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### קבצי נתונים חסרים
+### קובצי נתונים חסרים
 
-**בעיה**: קבצי מערכי נתונים חסרים
+**בעיה**: קובצי מערך הנתונים חסרים
 
 **פתרון**:
-1. בדקו אם הנתונים אמורים להיות במאגר - רוב מערכי הנתונים כלולים
-2. חלק מהשיעורים עשויים לדרוש הורדת נתונים - בדקו את README של השיעור
-3. ודאו שמשכתם את השינויים האחרונים:
+1. בדקו אם הנתונים אמורים להימצא במאגר — רוב מערכי הנתונים כלולים בו
+2. בחלק מהשיעורים יש להוריד נתונים — בדקו את קובץ README של השיעור
+3. ודאו שמשכתם את השינויים העדכניים ביותר:
    ```bash
    git pull origin main
    ```
@@ -385,7 +384,7 @@ npm run lint -- --fix
 
 ### שגיאות זיכרון
 
-**שגיאה**: `MemoryError` או קרנל מת בעת עיבוד נתונים
+**שגיאה**: `MemoryError` או שהליבה מפסיקה לפעול בעת עיבוד נתונים
 
 **פתרון**:
 ```python
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### בעיות גרפים
+### בעיות בתרשימים
 
-**בעיה**: גרפים לא מוצגים ב-Jupyter
+**בעיה**: תרשימים לא מוצגים ב-Jupyter
 
 **פתרון**:
 ```python
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**בעיה**: גרפים של Seaborn נראים שונה או גורמים לשגיאות
+**בעיה**: תרשימי Seaborn נראים אחרת או גורמים לשגיאות
 
 **פתרון**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### שגיאות Unicode/קידוד
+### Unicode/שגיאות קידוד
 
 **בעיה**: `UnicodeDecodeError` בעת קריאת קבצים
 
@@ -467,27 +466,27 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## בעיות ביצועים
 
-### הרצת מחברות איטית
+### הפעלה איטית של מחברות
 
-**בעיה**: מחברות רצות באיטיות רבה
+**בעיה**: המחברות פועלות באיטיות רבה
 
 **פתרון**:
-1. **הפעילו מחדש את הקרנל כדי לפנות זיכרון**: `Kernel → Restart`
-2. **סגרו מחברות לא בשימוש** כדי לפנות משאבים
-3. **השתמשו בדגימות נתונים קטנות יותר לבדיקות**:
+1. **הפעילו מחדש את הליבה כדי לפנות זיכרון**: `Kernel → Restart`
+2. **סגרו מחברות שאינן בשימוש** כדי לפנות משאבים
+3. **השתמשו במדגמי נתונים קטנים יותר לבדיקה**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **בצעו פרופיל לקוד שלכם** כדי לזהות צווארי בקבוק:
+4. **נתחו את ביצועי הקוד** כדי לאתר צווארי בקבוק:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### שימוש גבוה בזיכרון
+### שימוש רב בזיכרון
 
-**בעיה**: המערכת נגמרת מזיכרון
+**בעיה**: המערכת עומדת לאזול בזיכרון
 
 **פתרון**:
 ```python
@@ -507,7 +506,7 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## סביבה וקונפיגורציה
+## סביבה ותצורה
 
 ### בעיות בסביבה וירטואלית
 
@@ -527,21 +526,21 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**בעיה**: חבילות מותקנות אך לא נמצאות במחברת
+**בעיה**: החבילות הותקנו, אך אינן נמצאות במחברת
 
 **פתרון**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### בעיות Git
+### בעיות ב-Git
 
-**בעיה**: לא ניתן למשוך שינויים אחרונים - התנגשויות מיזוג
+**בעיה**: אי אפשר למשוך את השינויים העדכניים ביותר — התנגשויות מיזוג
 
 **פתרון**:
 ```bash
@@ -559,13 +558,13 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### אינטגרציה עם VS Code
+### שילוב עם VS Code
 
 **בעיה**: מחברות Jupyter לא נפתחות ב-VS Code
 
 **פתרון**:
-1. התקינו את תוסף Python ב-VS Code
-2. התקינו את תוסף Jupyter ב-VS Code
+1. התקינו את ההרחבה של Python ב-VS Code
+2. התקינו את ההרחבה של Jupyter ב-VS Code
 3. בחרו את מפרש Python הנכון: `Ctrl+Shift+P` → "Python: Select Interpreter"
 4. הפעילו מחדש את VS Code
 
@@ -573,29 +572,31 @@ git checkout --ours path/to/file    # Keep your version
 
 ## משאבים נוספים
 
-- **דיוני דיסקורד**: [שאלו שאלות ושתפו פתרונות בערוץ #ml-for-beginners](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [מודולים של ML למתחילים](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **מדריכי וידאו**: [רשימת השמעה ביוטיוב](https://aka.ms/ml-beginners-videos)
-- **מעקב בעיות**: [דווחו על באגים](https://github.com/microsoft/ML-For-Beginners/issues)
+- **דיונים ב-Discord**: [שאלו שאלות ושתפו פתרונות בערוץ #ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [יחידות הלימוד של ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **סרטוני הדרכה**: [רשימת השמעה ב-YouTube](https://aka.ms/ml-beginners-videos)
+- **מעקב אחר בעיות**: [דווחו על באגים](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## עדיין יש בעיות?
+## עדיין נתקלים בבעיות?
 
-אם ניסיתם את הפתרונות לעיל ועדיין חווים בעיות:
+אם ניסיתם את הפתרונות שלמעלה ועדיין נתקלתם בבעיות:
 
-1. **חפשו בעיות קיימות**: [בעיות ב-GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **בדקו דיונים בדיסקורד**: [דיוני דיסקורד](https://aka.ms/foundry/discord)
-3. **פתחו בעיה חדשה**: כללו:
-   - מערכת ההפעלה והגרסה שלכם
-   - גרסת Python/R
-   - הודעת השגיאה (כולל כל ה-traceback)
-   - שלבים לשחזור הבעיה
+1. **חפשו בדיווחים קיימים על בעיות**: [דיווחי בעיות ב-GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **בדקו את הדיונים ב-Discord**: [דיונים ב-Discord](https://aka.ms/foundry/discord)
+3. **פתחו דיווח חדש על בעיה**: כללו בו:
+   - מערכת ההפעלה שלכם והגרסה שלה
+   - גרסת Python/גרסת R
+   - הודעת השגיאה (מעקב המחסנית המלא)
+   - השלבים לשחזור הבעיה
    - מה כבר ניסיתם
 
 אנחנו כאן כדי לעזור! 🚀
 
 ---
 
-**הצהרת אחריות**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס AI [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור הסמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. אנו לא נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

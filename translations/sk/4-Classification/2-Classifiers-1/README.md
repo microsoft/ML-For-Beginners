@@ -1,17 +1,17 @@
-# Klasifikátory kuchyne 1
+# Klasifikátory kuchýň 1
 
-V tejto lekcii použijete dataset, ktorý ste si uložili z predchádzajúcej lekcie, plný vyvážených, čistých údajov o kuchyniach.
+V tejto lekcii použijete množinu údajov, ktorú ste si uložili v minulej lekcii. Obsahuje čisté, nevyvážené údaje o kuchyniach.
 
-Tento dataset použijete s rôznymi klasifikátormi na _predpoveď danej národnej kuchyne na základe skupiny ingrediencií_. Počas toho sa dozviete viac o niektorých spôsoboch, ako možno algoritmy využiť na klasifikačné úlohy.
+Túto množinu údajov použijete s rôznymi klasifikátormi na _predpovedanie národnej kuchyne na základe skupiny ingrediencií_. Pritom sa dozviete viac o niektorých spôsoboch, ako možno algoritmy využiť na klasifikačné úlohy.
 
-## [Prednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # Príprava
 
-Ak ste dokončili [Lekciu 1](../1-Introduction/README.md), uistite sa, že súbor _cleaned_cuisines.csv_ existuje v koreňovej priečinok `/data` pre tieto štyri lekcie.
+Za predpokladu, že ste dokončili [Lekciu 1](../1-Introduction/README.md), uistite sa, že _vyčistený_cuisines.csv_ súbor sa nachádza v koreňovom `/data` priečinku týchto štyroch lekcií.
 
-## Cvičenie - predpovedať národnú kuchyňu
+## Cvičenie – predpovedanie národnej kuchyne
 
-1. V priečinku _notebook.ipynb_ tejto lekcie importujte tento súbor spolu s knižnicou Pandas:
+1. Pracujte v priečinku _notebook.ipynb_ tejto lekcie a importujte tento súbor spolu s knižnicou Pandas:
 
     ```python
     import pandas as pd
@@ -34,13 +34,14 @@ Ak ste dokončili [Lekciu 1](../1-Introduction/README.md), uistite sa, že súbo
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Rozdeľte súradnice X a y do dvoch dataframeov na trénovanie. `cuisine` môže byť dataframe s návestiami:
+1. Rozdeľte súradnice X a y do dvoch dátových rámcov na trénovanie. `cuisine` môže tvoriť dátový rámec so štítkami:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
@@ -58,14 +59,14 @@ Ak ste dokončili [Lekciu 1](../1-Introduction/README.md), uistite sa, že súbo
     Name: cuisine, dtype: object
     ```
 
-1. Odstráňte stĺpec `Unnamed: 0` a stĺpec `cuisine` pomocou funkcie `drop()`. Zvyšok dát uložte ako trénovateľné vlastnosti:
+1. Odstráňte stĺpec `Unnamed: 0` a stĺpec `cuisine` a nazvite ho `drop()`. Zvyšok údajov uložte ako trénovateľné príznaky:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    Vaše vlastnosti vyzerajú takto:
+    Vaše príznaky vyzerajú takto:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -79,112 +80,123 @@ Teraz ste pripravení trénovať svoj model!
 
 ## Výber klasifikátora
 
-Keď už sú vaše dáta čisté a pripravené na trénovanie, musíte sa rozhodnúť, ktorý algoritmus použiť.
+Teraz, keď sú vaše údaje čisté a pripravené na trénovanie, musíte sa rozhodnúť, ktorý algoritmus na túto úlohu použijete. 
 
-Scikit-learn zaraďuje klasifikáciu do kategórie Supervised Learning a v tejto kategórii nájdete mnoho spôsobov klasifikácie. [Rozmanitosť](https://scikit-learn.org/stable/supervised_learning.html) je na prvý pohľad dosť ohromujúca. Nasledujúce metódy zahŕňajú klasifikačné techniky:
+Scikit-learn zaraďuje klasifikáciu pod učenie s učiteľom a v tejto kategórii nájdete mnoho spôsobov klasifikácie. [Táto rozmanitosť](https://scikit-learn.org/stable/supervised_learning.html) môže na prvý pohľad pôsobiť mätúco. Všetky nasledujúce metódy zahŕňajú klasifikačné techniky:
 
 - Lineárne modely
-- Support Vector Machines
-- Stochastic Gradient Descent
-- Najbližší susedia
+- Metódy podporných vektorov
+- Stochastický gradientný zostup
+- Metódy najbližších susedov
 - Gaussovské procesy
 - Rozhodovacie stromy
-- Metódy ansámblov (voting Classifier)
-- Multitriedne a multivýstupové algoritmy (multitriedna a multilabel klasifikácia, multitriedna multivýstupová klasifikácia)
+- Ensemble metódy (hlasovací klasifikátor)
+- Algoritmy pre viac tried a viac výstupov (klasifikácia viacerých tried a viacerých štítkov, klasifikácia viacerých tried a viacerých výstupov)
 
-> Môžete tiež použiť [neurónové siete na klasifikáciu dát](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ale to presahuje rozsah tejto lekcie.
+> Na klasifikáciu údajov môžete použiť aj [neurónové siete](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ale to presahuje rámec tejto lekcie.
 
 ### Ktorý klasifikátor zvoliť?
 
-Ktorý klasifikátor by ste si teda mali vybrať? Často je spôsob, že skúsite niekoľko a hľadáte dobrý výsledok. Scikit-learn ponúka [bezprostredné porovnanie](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) na vytvorenom datasete, ktoré porovnáva KNeighbors, SVC dvoma spôsobmi, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB a QuadraticDiscrinationAnalysis a vizualizuje výsledky:
+Ktorý klasifikátor by ste si teda mali vybrať? Často je dobrým spôsobom testovania vyskúšať ich niekoľko a hľadať dobrý výsledok. Scikit-learn ponúka [porovnanie vedľa seba](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) na vytvorenej množine údajov, v ktorom sa porovnávajú KNeighbors, SVC dvoma spôsobmi, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB a QuadraticDiscrinationAnalysis a výsledky sa zobrazujú vo vizuálnej podobe: 
 
 ![porovnanie klasifikátorov](../../../../translated_images/sk/comparison.edfab56193a85e7f.webp)
 > Grafy vytvorené v dokumentácii Scikit-learn
 
-> AutoML túto úlohu elegantne rieši tým, že vykonáva tieto porovnania v cloude, čo vám umožní vybrať najlepší algoritmus pre vaše dáta. Vyskúšajte to [tu](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML tento problém elegantne rieši spustením týchto porovnaní v cloude, vďaka čomu si môžete vybrať najlepší algoritmus pre svoje údaje. Vyskúšajte ho [tu](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
 ### Lepší prístup
 
-Lepší spôsob ako hádať naslepo, je postupovať podľa odporúčaní v tomto stiahnuteľnom [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Tu objavujeme, že pri našom multitriednom probléme máme niekoľko možností:
+Lepším prístupom než náhodné hádanie je riadiť sa odporúčaniami v tomto dokumente, ktorý si môžete stiahnuť: [ťahák k ML](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Zistíme tu, že pri našom probléme s viacerými triedami máme niekoľko možností:
 
-![cheatsheet pre multitriedne problémy](../../../../translated_images/sk/cheatsheet.07a475ea444d2223.webp)
-> Časť Microsoft Algorithm Cheat Sheet, rozoberajúca možnosti multitriednej klasifikácie
+![ťahák pre problémy s viacerými triedami](../../../../translated_images/sk/cheatsheet.07a475ea444d2223.webp)
+> Časť ťaháka k algoritmom od Microsoftu, ktorá opisuje možnosti klasifikácie viacerých tried
 
-✅ Stiahnite si tento cheat sheet, vytlačte si ho a zavesíte na stenu!
+✅ Stiahnite si tento ťahák, vytlačte ho a zaveste si ho na stenu!
 
-### Odôvodnenie
+### Úvaha
 
-Pozrime sa, či dokážeme rozumovo prejsť rôznymi prístupmi vzhľadom na dané obmedzenia:
+Skúsme zistiť, či dokážeme na základe dostupných obmedzení zvážiť rôzne prístupy:
 
-- **Neurónové siete sú príliš náročné**. Vzhľadom na náš čistý, ale minimálny dataset a fakt, že trénovanie beží lokálne cez notebooky, sú neurónové siete príliš náročné na túto úlohu.
-- **Žiadny klasifikátor pre dve triedy**. Nepoužívame klasifikátor pre dve triedy, takže možnosť "one-vs-all" vylučujeme.
-- **Decision tree alebo logická regresia môže fungovať**. Môže fungovať rozhodovací strom alebo logistická regresia pre multitriedne dáta.
-- **Multitriedne boosted rozhodovacie stromy riešia inú úlohu**. Multitriedny boosted rozhodovací strom je vhodnejší pre neparametrické úlohy, napríklad konštruovanie rebríčkov, takže pre nás nie je užitočný.
+- **Neurónové siete sú príliš náročné**. Vzhľadom na to, že naša množina údajov je čistá, ale malá, a že trénovanie spúšťame lokálne v notebookoch, sú neurónové siete na túto úlohu príliš náročné.
+- **Klasifikátor pre dve triedy potrebuje stratégiu pre viac tried**. Môžeme použiť prístup jeden proti všetkým a natrénovať binárny klasifikátor pre každú kuchyňu v porovnaní so všetkými ostatnými.
+- **Rozhodovací strom alebo logistická regresia by mohli fungovať**. Pre údaje s viacerými triedami by mohol fungovať rozhodovací strom alebo logistická regresia. 
+- **Rozhodovacie stromy s posilňovaním pre viac tried riešia iný problém**. Rozhodovací strom s posilňovaním pre viac tried sa najviac hodí na neparametrické úlohy, napríklad na vytváranie zoradení, takže pre nás nie je užitočný.
 
-### Použitie Scikit-learn
+### Používanie Scikit-learn 
 
-Použijeme Scikit-learn na analýzu našich dát. Existuje však mnoho spôsobov, ako použiť logistickú regresiu v Scikit-learn. Pozrite si [parametre](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression), ktoré je možné odovzdať.
+Na analýzu našich údajov použijeme Scikit-learn. V Scikit-learn však existuje mnoho spôsobov použitia logistickej regresie. Pozrite si [parametre, ktoré treba zadať](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-Podstatné sú dva parametre - `multi_class` a `solver` - ktoré musíme určiť, keď žiadame Scikit-learn o vykonanie logistickej regresie. Hodnota `multi_class` aplikuje určitý spôsob správania. Hodnota solveru je algoritmus, ktorý sa použije. Nie všetky solvery sú kompatibilné so všetkými hodnotami `multi_class`.
+Musíme zvoliť stratégiu pre viac tried a parameter `solver` keď požiadame Scikit-learn o vykonanie logistickej regresie. Solver určuje, ktorý algoritmus sa použije na prispôsobenie modelu. Parameter `multi_class` bol v Scikit-learn 1.5 označený ako zastaraný a odvtedy bol odstránený, preto použijeme `OneVsRestClassifier` na explicitný výber stratégie jeden proti všetkým.
 
-Podľa dokumentácie, pri multitriednom prípade, tréningový algoritmus:
+Podľa dokumentácie tréningový algoritmus v prípade viacerých tried:
 
-- **Používa schému one-vs-rest (OvR),** ak je `multi_class` nastavený na `ovr`
-- **Používa cross-entropy loss**, ak je `multi_class` nastavený na `multinomial`. (Momentálne je možnosť `multinomial` podporovaná iba solvermi ‘lbfgs’, ‘sag’, ‘saga’ a ‘newton-cg’)."
+- **Používa prístup jeden proti všetkým (OvR) schému** keď `LogisticRegression` je obalený v [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). Týmto sa natrénuje jeden binárny klasifikátor pre každú triedu a môžeme použiť solver `liblinear` , ktorý podporuje iba binárnu klasifikáciu.
+- **Používa stratu multinomickej krížovej entropie** keď `LogisticRegression` sa používa priamo so solverom, ktorý podporuje klasifikáciu viacerých tried, napríklad `lbfgs`, `sag`, `saga`, alebo `newton-cg`.
 
-> 🎓 'schéma' tu môže byť 'ovr' (one-vs-rest) alebo 'multinomial'. Keďže logistická regresia je navrhnutá na binárnu klasifikáciu, tieto schémy jej umožňujú lepšie zvládnuť multitriedne klasifikačné úlohy. [zdroj](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 „Schéma“ tu môže byť buď „ovr“ (jeden proti všetkým) alebo „multinomial“. Keďže logistická regresia je v skutočnosti navrhnutá na podporu binárnej klasifikácie, tieto schémy jej umožňujú lepšie zvládať úlohy klasifikácie viacerých tried. [zdroj](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'solver' je definovaný ako "algoritmus, ktorý sa použije v optimalizačnej úlohe". [zdroj](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 „Solver“ je definovaný ako „algoritmus, ktorý sa má použiť pri optimalizačnom probléme“. [zdroj](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn ponúka túto tabuľku, ktorá vysvetľuje, ako solvery spracovávajú rôzne výzvy, ktoré predstavujú rôzne štruktúry dát:
+Scikit-learn ponúka túto tabuľku, ktorá vysvetľuje, ako si solvery poradia s rôznymi problémami vyplývajúcimi z rôznych typov dátových štruktúr:
 
 ![solvery](../../../../translated_images/sk/solvers.5fc648618529e627.webp)
 
-## Cvičenie - rozdeliť dáta
+## Cvičenie – rozdelenie údajov
 
-Môžeme sa zamerať na logistickú regresiu pre náš prvý pokus o trénovanie, keďže ste o nej nedávno čítali v predchádzajúcej lekcii.
-Rozdeľte dáta na trénovacie a testovacie skupiny pomocou volania `train_test_split()`:
+Pri prvom pokuse o trénovanie sa môžeme zamerať na logistickú regresiu, pretože ste sa o nej nedávno učili v predchádzajúcej lekcii.
+Rozdeľte údaje na tréningovú a testovaciu skupinu pomocou `train_test_split()`, pričom zachovajte pomery tried pomocou `stratify`. Potom použite SMOTE iba na tréningových údajoch:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Cvičenie - aplikovať logistickú regresiu
+Testovaciu množinu nikdy nevzorkujte opakovane: mala by obsahovať iba pôvodné recepty s ich prirodzeným rozdelením tried. Použitie SMOTE pred rozdelením spôsobuje únik informácií medzi tréningovou a testovacou množinou a môže nadhodnotiť skóre vyhodnotenia.
 
-Keďže používate multitriedny prípad, musíte si vybrať, akú _schému_ použiť a aký _solver_ nastaviť. Použite LogisticRegression s multitriednym nastavením a **liblinear** solverom na trénovanie.
+## Cvičenie – použitie logistickej regresie
 
-1. Vytvorte logistickú regresiu s `multi_class` nastaveným na `ovr` a solverom `liblinear`:
+Keďže používate prípad s viacerými triedami, musíte si zvoliť, ktorú _schému_ použijete a ktorý _solver_ nastavíte. Obaľte LogisticRegression do OneVsRestClassifier a na trénovanie použite solver **liblinear** .
+
+1. Vytvorte logistickú regresiu typu jeden proti všetkým a nastavte solver na `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Vyskúšajte iný solver ako `lbfgs`, ktorý je často nastavený ako predvolený
+    ✅ Vyskúšajte iný solver, napríklad `lbfgs`, ktorý je často nastavený ako predvolený.
 
-    > Poznámka: Použite funkciu Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) na zploštenie dát, keď je to potrebné.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    Presnosť je dobrá, vyše **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Model si môžete vyskúšať tak, že otestujete jeden riadok dát (#50):
+1. Tento model si môžete pozrieť v akcii tak, že otestujete jeden riadok údajov (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Výsledok sa vytlačí:
+    Zobrazí sa výsledok:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Vyskúšajte iné číslo riadku a skontrolujte výsledky
-1. Hlbšie preskúmajte a overte presnosť tohto predpovede:
+   ✅ Skúste iné číslo riadka a skontrolujte výsledky
+
+1. Ak chcete ísť viac do hĺbky, môžete skontrolovať presnosť tejto predikcie:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,53 +208,52 @@ Keďže používate multitriedny prípad, musíte si vybrať, akú _schému_ pou
     topPrediction.head()
     ```
 
-    Výsledok je vytlačený – najpravdepodobnejšia je indická kuchyňa, s dobrou pravdepodobnosťou:
+    Zobrazí sa výsledok – model najviac tipuje kórejskú kuchyňu s vysokou pravdepodobnosťou:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Dokážete vysvetliť, prečo si model dosť iste myslí, že ide o indickú kuchyňu?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Získajte viac detailov vytlačením klasifikačnej správy, ako ste to robili v lekciách o regresii:
+1. Viac podrobností získate výpisom správy o klasifikácii, ako ste to urobili v lekciách o regresii:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | presnosť | úplnosť | skóre F1 | počet prípadov |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | čínska      | 0.72      | 0.71   | 0.72     | 133     |
+    | indická       | 0.92      | 0.95   | 0.94     | 179     |
+    | japonská     | 0.62      | 0.68   | 0.65     | 96      |
+    | kórejská       | 0.85      | 0.77   | 0.81     | 240     |
+    | thajská         | 0.70      | 0.77   | 0.73     | 87      |
+    | presnosť     |           |        | 0.79     | 735     |
+    | makropriemer    | 0.76      | 0.78   | 0.77     | 735     |
+    | vážený priemer | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀Výzva
 
-V tejto lekcii ste použili vyčistené dáta na vybudovanie modelu strojového učenia, ktorý dokáže predpovedať národnú kuchyňu na základe série ingrediencií. Venujte čas preštudovaniu mnohých možností, ktoré Scikit-learn poskytuje na klasifikáciu dát. Hlbšie sa oboznámte s konceptom „solver“ a pochopte, čo sa deje v pozadí.
+V tejto lekcii ste použili vyčistené údaje na zostavenie modelu strojového učenia, ktorý dokáže predpovedať národnú kuchyňu na základe zoznamu ingrediencií. Nájdite si čas a prezrite si množstvo možností, ktoré Scikit-learn ponúka na klasifikáciu údajov. Preskúmajte podrobnejšie pojem „solver“, aby ste pochopili, čo sa deje na pozadí.
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## Prehľad a samostatné štúdium
+## Zopakujte si učivo a samostatne študujte
 
-Málo sa ponorte do matematiky za logistickou regresiou v [tejto lekcii](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+Preniknite trochu hlbšie do matematiky logistickej regresie v [tejto lekcii](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## Zadanie 
 
-## Úloha
-
-[Študujte solver-y](assignment.md)
+[Preštudujte si riešiče](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrieknutie sa zodpovednosti**:
-Tento dokument bol preložený pomocou služby prekladov AI [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, majte prosím na pamäti, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne výklady vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

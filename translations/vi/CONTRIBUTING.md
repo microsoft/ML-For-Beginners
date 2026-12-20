@@ -1,16 +1,28 @@
 # Đóng góp
 
-Dự án này hoan nghênh các đóng góp và gợi ý. Hầu hết các đóng góp yêu cầu bạn đồng ý với Thỏa thuận Giấy phép Người đóng góp (CLA), xác nhận rằng bạn có quyền và thực sự cấp cho chúng tôi quyền sử dụng đóng góp của bạn. Để biết thêm chi tiết, hãy truy cập https://cla.microsoft.com.
+Hầu hết các đóng góp yêu cầu bạn
+đồng ý với Thỏa thuận cấp phép cho Người đóng góp (CLA) trong đó xác nhận rằng bạn có quyền
+và thực sự cấp cho chúng tôi quyền sử dụng đóng góp của bạn. Để biết chi tiết, hãy truy cập
+https://cla.microsoft.com.
 
-> Quan trọng: khi dịch nội dung trong kho lưu trữ này, vui lòng đảm bảo rằng bạn không sử dụng dịch máy. Chúng tôi sẽ xác minh các bản dịch thông qua cộng đồng, vì vậy chỉ tham gia dịch ngôn ngữ mà bạn thông thạo.
+> Quan trọng: khi dịch văn bản trong kho lưu trữ này, vui lòng đảm bảo không sử dụng công cụ dịch máy. Chúng tôi sẽ xác minh bản dịch thông qua cộng đồng, vì vậy vui lòng chỉ tình nguyện dịch sang những ngôn ngữ mà bạn thành thạo.
 
-Khi bạn gửi một yêu cầu kéo (pull request), CLA-bot sẽ tự động xác định liệu bạn có cần cung cấp CLA hay không và gắn nhãn PR một cách phù hợp (ví dụ: nhãn, bình luận). Chỉ cần làm theo hướng dẫn được cung cấp bởi bot. Bạn chỉ cần thực hiện điều này một lần trên tất cả các kho lưu trữ sử dụng CLA của chúng tôi.
+Khi bạn gửi yêu cầu kéo, bot CLA sẽ tự động xác định xem bạn có cần
+cung cấp CLA và gắn thông tin phù hợp cho PR (ví dụ: nhãn, bình luận).
+làm theo hướng dẫn do bot cung cấp. Bạn chỉ cần thực hiện việc này một lần cho tất cả các kho lưu trữ sử dụng CLA của chúng tôi.
 
-Dự án này đã áp dụng [Bộ Quy tắc Ứng xử Mã Nguồn Mở của Microsoft](https://opensource.microsoft.com/codeofconduct/).  
-Để biết thêm thông tin, hãy xem [Câu hỏi thường gặp về Quy tắc Ứng xử](https://opensource.microsoft.com/codeofconduct/faq/)  
-hoặc liên hệ [opencode@microsoft.com](mailto:opencode@microsoft.com) nếu bạn có bất kỳ câu hỏi hoặc ý kiến bổ sung nào.
+Dự án này đã áp dụng [Quy tắc ứng xử nguồn mở của Microsoft](https://opensource.microsoft.com/codeofconduct/).
+Để biết thêm thông tin, hãy xem [Câu hỏi thường gặp về Quy tắc ứng xử](https://opensource.microsoft.com/codeofconduct/faq/)
+hoặc liên hệ với [opencode@microsoft.com](mailto:opencode@microsoft.com) nếu bạn có thêm câu hỏi hoặc ý kiến.
+
+## Tạo lại HTML bài học R
+
+Sau khi kết xuất bài học R Markdown, hãy thực hiện [các bước tăng cường bảo mật HTML R](docs/r-html-hardening.md)
+trước khi gửi HTML đã tạo lại.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

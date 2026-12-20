@@ -1,16 +1,18 @@
-# Proovi teistsugust andmekogumit
+# Proovi teistsugust andmestikku
 
 ## Juhised
 
-Nüüd, kui oled õppinud kasutama NLTK-d teksti sentimentide määramiseks, proovi teistsugust andmekogumit. Tõenäoliselt pead selle ümber veidi andmeid töötlema, seega loo märkmik ja dokumenteeri oma mõtteprotsess. Mida sa avastad?
+Nüüd, kui oled õppinud, kuidas NLTK abil tekstile sentimenti määrata, proovi teistsugust andmestikku. Tõenäoliselt pead selle jaoks andmeid mõnevõrra töötlema, seega loo märkmik ja dokumenteeri oma mõttekäik. Mida avastad?
 
-## Hindamiskriteeriumid
+## Hindamisrubriik
 
-| Kriteerium | Näidislik                                                                                                       | Piisav                                   | Vajab parandamist     |
-| ---------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------- |
-|            | Esitatud on täielik märkmik ja andmekogum koos hästi dokumenteeritud lahtritega, mis selgitavad, kuidas sentiment määratakse | Märkmikust puuduvad head selgitused      | Märkmik on vigane     |
+| Kriteeriumid | Suurepärane                                                                                                         | Piisav                                  | Vajab parandamist      |
+| -------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
+|          | Esitatud on täielik märkmik ja andmestik, mille lahtrid selgitavad põhjalikult, kuidas sentiment määratakse | Märkmikus puuduvad head selgitused | Märkmik on puudustega |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

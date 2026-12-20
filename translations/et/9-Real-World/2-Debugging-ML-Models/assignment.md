@@ -1,16 +1,18 @@
-# Uurige vastutustundliku tehisintellekti (RAI) juhtpaneeli
+# Uuri vastutustundlikku tehisintellekti (RAI) armatuurlaud
 
 ## Juhised
 
-Selles õppetükis õppisite RAI juhtpaneeli kohta, mis on komponentide komplekt, mis põhineb "avatud lähtekoodiga" tööriistadel, et aidata andmeteadlastel teostada veaanalüüsi, andmete uurimist, õiglusanalüüsi, mudeli tõlgendatavust, vastandlike/mis-oleks-kui hinnanguid ja põhjuslikku analüüsi tehisintellekti süsteemides. Selle ülesande jaoks uurige mõnda RAI juhtpaneeli näidise [märkmikku](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) ja esitage oma järeldused kas kirjalikus töös või esitluses.
+Selles õppetunnis õppisite tundma RAI armatuurlauda – avatud lähtekoodiga tööriistadel põhinevat komponentide komplekti, mis aitab andmeteadlastel teha veaanalüüsi, uurida andmeid, hinnata õiglust ja mudeli tõlgendatavust ning analüüsida vastandfaktuaalseid/mis-siis-kui-hinnanguid ja tehisintellektisüsteemide põhjuslikke seoseid. Selle ülesande jaoks uurige mõnda RAI armatuurlaua näidis- [märkmikku](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) ning esitage oma leiud kirjalikus töös või ettekandes.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Silmapaistev | Piisav | Vajab parandamist |
-| ---------- | ------------ | ------ | ----------------- |
-|            | Esitatakse kirjalik töö või PowerPointi esitlus, mis käsitleb RAI juhtpaneeli komponente, käivitatud märkmikku ja sellest tehtud järeldusi | Esitatakse kirjalik töö ilma järeldusteta | Kirjalikku tööd ei esitata |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+|          |  Esitatud on kirjalik töö või PowerPointi esitlus, milles käsitletakse RAI armatuurlaua komponente, käivitatud märkmikku ja selle käivitamisel tehtud järeldusi        |   Esitatud on kirjalik töö, milles järeldused puuduvad       |  Kirjalikku tööd ei ole esitatud                 |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,46 +1,49 @@
 # Melatih Mountain Car
 
-[OpenAI Gym](http://gym.openai.com) dirancang sedemikian rupa sehingga semua lingkungan menyediakan API yang sama - yaitu metode yang sama `reset`, `step`, dan `render`, serta abstraksi yang sama untuk **action space** dan **observation space**. Oleh karena itu, seharusnya memungkinkan untuk mengadaptasi algoritma pembelajaran penguatan yang sama ke berbagai lingkungan dengan perubahan kode yang minimal.
+[Gymnasium](https://gymnasium.farama.org/) dirancang sedemikian rupa sehingga semua lingkungan menyediakan API yang sama—yaitu, metode yang sama `reset`, `step` dan `render`, serta abstraksi yang sama untuk **ruang aksi** dan **ruang observasi**. Secara khusus, `reset()` mengembalikan `(observation, info)`, `step(action)` mengembalikan `(observation, reward, terminated, truncated, info)`, dan rendering dikonfigurasi melalui `render_mode` saat memanggil `gym.make(...)`. Dengan demikian, algoritma pembelajaran penguatan yang sama seharusnya dapat diadaptasi ke berbagai lingkungan dengan perubahan kode minimal.
 
 ## Lingkungan Mountain Car
 
-[Lingkungan Mountain Car](https://gym.openai.com/envs/MountainCar-v0/) berisi sebuah mobil yang terjebak di lembah:
+[Lingkungan Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) berisi sebuah mobil yang terjebak di lembah:
 
-Tujuannya adalah keluar dari lembah dan menangkap bendera, dengan melakukan salah satu tindakan berikut di setiap langkah:
+<img src="../../../../translated_images/id/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
 
-| Nilai | Makna |
+Tujuannya adalah keluar dari lembah dan meraih bendera, dengan melakukan salah satu tindakan berikut pada setiap langkah:
+
+| Nilai | Arti |
 |---|---|
-| 0 | Mempercepat ke kiri |
-| 1 | Tidak mempercepat |
-| 2 | Mempercepat ke kanan |
+| 0 | Berakselerasi ke kiri |
+| 1 | Tidak berakselerasi |
+| 2 | Berakselerasi ke kanan |
 
-Namun, trik utama dari masalah ini adalah bahwa mesin mobil tidak cukup kuat untuk mendaki gunung dalam satu kali perjalanan. Oleh karena itu, satu-satunya cara untuk berhasil adalah dengan bergerak maju mundur untuk membangun momentum.
+Namun, trik utama dari masalah ini adalah mesin mobil tidak cukup kuat untuk mendaki gunung dalam sekali jalan. Oleh karena itu, satu-satunya cara untuk berhasil adalah berkendara bolak-balik untuk membangun momentum.
 
-Observation space hanya terdiri dari dua nilai:
+Ruang observasi hanya terdiri dari dua nilai:
 
-| Num | Observasi      | Min   | Max   |
-|-----|----------------|-------|-------|
-|  0  | Posisi Mobil   | -1.2  | 0.6   |
-|  1  | Kecepatan Mobil| -0.07 | 0.07  |
+| Nomor | Observasi  | Min | Maks |
+|-----|--------------|-----|-----|
+|  0  | Posisi Mobil | -1.2| 0.6 |
+|  1  | Kecepatan Mobil | -0.07 | 0.07 |
 
 Sistem reward untuk Mountain Car cukup rumit:
 
- * Reward sebesar 0 diberikan jika agen berhasil mencapai bendera (posisi = 0.5) di puncak gunung.
- * Reward sebesar -1 diberikan jika posisi agen kurang dari 0.5.
+ * Agen menerima reward sebesar `-1` pada setiap langkah waktu hingga episode berakhir, sehingga mendorongnya meraih bendera dalam langkah sesedikit mungkin (ambang reward yang ditetapkan adalah `-110`).
 
-Episode berakhir jika posisi mobil lebih dari 0.5, atau panjang episode lebih dari 200.
-## Instruksi
+Episode berakhir saat mobil mencapai bendera pada posisi `>= 0.5` (`terminated=True`), atau saat batas waktu 200 langkah tercapai (`truncated=True`).
+## Petunjuk
 
-Adaptasikan algoritma pembelajaran penguatan kami untuk menyelesaikan masalah Mountain Car. Mulailah dengan kode yang ada di [notebook.ipynb](../../../../8-Reinforcement/2-Gym/notebook.ipynb), ganti lingkungan baru, ubah fungsi diskretisasi state, dan coba buat algoritma yang ada untuk melatih dengan perubahan kode yang minimal. Optimalkan hasil dengan menyesuaikan hyperparameter.
+Adaptasikan algoritma pembelajaran penguatan kita untuk menyelesaikan masalah Mountain Car. Mulailah dengan kode yang sudah ada dari [notebook.ipynb](notebook.ipynb) , ganti lingkungannya, ubah fungsi diskretisasi state, dan coba latih algoritma yang sudah ada dengan perubahan kode seminimal mungkin. Optimalkan hasilnya dengan menyesuaikan hiperparameter.
 
-> **Note**: Penyesuaian hyperparameter kemungkinan diperlukan agar algoritma dapat konvergen.
+> **Catatan**: Penyesuaian hiperparameter mungkin diperlukan agar algoritma mencapai konvergensi. 
 ## Rubrik
 
 | Kriteria | Unggul | Memadai | Perlu Peningkatan |
-| -------- | -------| --------| ----------------- |
-|          | Algoritma Q-Learning berhasil diadaptasi dari contoh CartPole, dengan perubahan kode minimal, yang mampu menyelesaikan masalah menangkap bendera dalam kurang dari 200 langkah. | Algoritma Q-Learning baru telah diadopsi dari Internet, tetapi terdokumentasi dengan baik; atau algoritma yang ada diadopsi, tetapi tidak mencapai hasil yang diinginkan. | Mahasiswa tidak berhasil mengadopsi algoritma apa pun, tetapi telah membuat langkah substansial menuju solusi (mengimplementasikan diskretisasi state, struktur data Q-Table, dll.) |
+| -------- | --------- | -------- | ----------------- |
+|          | Algoritma Q-Learning berhasil diadaptasi dari contoh CartPole dengan perubahan kode minimal, dan mampu menyelesaikan masalah meraih bendera dalam kurang dari 200 langkah. | Algoritma Q-Learning baru diadopsi dari Internet dan didokumentasikan dengan baik; atau algoritma yang sudah ada diadaptasi, tetapi tidak mencapai hasil yang diinginkan | Siswa tidak berhasil mengadopsi algoritma apa pun, tetapi telah mengambil langkah-langkah penting menuju solusi (mengimplementasikan diskretisasi state, struktur data Q-Table, dan sebagainya.) |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

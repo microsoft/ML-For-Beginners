@@ -1,46 +1,46 @@
-# Prognoza vremenskih serija s ARIMA
+# Prognoziranje vremenskih nizova pomoću ARIMA-e
 
-U prethodnoj lekciji naučili ste nešto o prognozi vremenskih serija i učitali skup podataka koji prikazuje fluktuacije električnog opterećenja tijekom određenog vremenskog razdoblja.
+U prethodnoj ste lekciji naučili nešto o prognoziranju vremenskih nizova i učitali skup podataka koji prikazuje promjene električnog opterećenja tijekom određenog razdoblja.
 
-[![Uvod u ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Uvod u ARIMA")
+[![Uvod u ARIMA-u](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Kliknite na sliku iznad za video: Kratak uvod u ARIMA modele. Primjer je napravljen u R-u, ali koncepti su univerzalni.
+> 🎥 Kliknite gornju sliku da biste pogledali videozapis: Kratak uvod u ARIMA modele. Primjer je prikazan u R-u, no koncepti su univerzalni.
 
-## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Uvod
 
-U ovoj lekciji otkrit ćete specifičan način izrade modela pomoću [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA modeli posebno su prikladni za podatke koji pokazuju [nestacionarnost](https://wikipedia.org/wiki/Stationary_process).
+U ovoj ćete lekciji otkriti poseban način izrade modela pomoću [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA modeli osobito su prikladni za prilagodbu podacima koji pokazuju [nestacionarnost](https://wikipedia.org/wiki/Stationary_process).
 
 ## Opći koncepti
 
-Da biste mogli raditi s ARIMA modelima, potrebno je razumjeti nekoliko ključnih pojmova:
+Da biste mogli raditi s ARIMA-om, morate poznavati neke koncepte:
 
-- 🎓 **Stacionarnost**. U statističkom kontekstu, stacionarnost se odnosi na podatke čija distribucija ne mijenja kada se pomakne u vremenu. Nestacionarni podaci pokazuju fluktuacije zbog trendova koje je potrebno transformirati kako bi se analizirali. Sezonalnost, na primjer, može uzrokovati fluktuacije u podacima i može se eliminirati procesom 'sezonskog diferenciranja'.
+- 🎓 **Stacionarnost**. U statističkom kontekstu stacionarnost se odnosi na podatke čija se distribucija ne mijenja pomakom u vremenu. Nestacionarni podaci pokazuju promjene uzrokovane trendovima koje je potrebno transformirati kako bi se mogli analizirati. Primjerice, sezonalnost može uzrokovati promjene u podacima, a može se ukloniti postupkom „sezonskog diferenciranja”.
 
-- 🎓 **[Diferenciranje](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Diferenciranje podataka, opet u statističkom kontekstu, odnosi se na proces transformacije nestacionarnih podataka kako bi postali stacionarni uklanjanjem njihovog nekonstantnog trenda. "Diferenciranje uklanja promjene u razini vremenske serije, eliminirajući trend i sezonalnost te stabilizirajući srednju vrijednost vremenske serije." [Rad Shixionga i sur.](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Diferenciranje](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Diferenciranje podataka, također u statističkom kontekstu, postupak je transformacije nestacionarnih podataka u stacionarne uklanjanjem njihova promjenjivog trenda. „Diferenciranje uklanja promjene razine vremenskog niza, čime se uklanjaju trend i sezonalnost te posljedično stabilizira srednja vrijednost vremenskog niza.” [Rad autora Shixionga i sur.](https://arxiv.org/abs/1904.07632)
 
-## ARIMA u kontekstu vremenskih serija
+## ARIMA u kontekstu vremenskih nizova
 
-Razložimo dijelove ARIMA modela kako bismo bolje razumjeli kako pomaže u modeliranju vremenskih serija i omogućuje prognoze.
+Razložimo dijelove ARIMA-e kako bismo bolje razumjeli kako nam pomaže modelirati vremenske nizove i na temelju njih izrađivati prognoze.
 
-- **AR - AutoRegresivno**. Autoregresivni modeli, kako ime sugerira, gledaju 'unatrag' u vremenu kako bi analizirali prethodne vrijednosti u vašim podacima i napravili pretpostavke o njima. Te prethodne vrijednosti nazivaju se 'zaostaci'. Primjer bi bili podaci koji prikazuju mjesečnu prodaju olovaka. Ukupna prodaja svakog mjeseca smatra se 'promjenjivom varijablom' u skupu podataka. Ovaj model se gradi tako da se "promjenjiva varijabla od interesa regresira na svoje vlastite zaostale (tj. prethodne) vrijednosti." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR – za autoregresiju**. Autoregresivni modeli, kao što im ime govori, gledaju unatrag u vremenu kako bi analizirali prethodne vrijednosti u podacima i izveli pretpostavke o njima. Te prethodne vrijednosti nazivaju se „pomacima”. Primjer bi bili podaci koji prikazuju mjesečnu prodaju olovaka. Ukupna prodaja za svaki mjesec smatrala bi se „promjenjivom varijablom” u skupu podataka. Ovaj se model izrađuje tako da se „promjenjiva varijabla od interesa regresira na vlastite pomaknute ((tj. prethodne) vrijednosti.” [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - Integrirano**. Za razliku od sličnih 'ARMA' modela, 'I' u ARIMA odnosi se na njegov *[integrirani](https://wikipedia.org/wiki/Order_of_integration)* aspekt. Podaci se 'integriraju' kada se primjenjuju koraci diferenciranja kako bi se eliminirala nestacionarnost.
+- **I – za integraciju**. Za razliku od sličnih modela „ARMA”, slovo „I” u ARIMA-i odnosi se na njezin *[integrirani](https://wikipedia.org/wiki/Order_of_integration)* aspekt. Podaci su „integrirani” kada se primjenjuju koraci diferenciranja kako bi se uklonila nestacionarnost.
 
-- **MA - Pomični prosjek**. [Pomični prosjek](https://wikipedia.org/wiki/Moving-average_model) u ovom modelu odnosi se na izlaznu varijablu koja se određuje promatranjem trenutnih i prošlih vrijednosti zaostataka.
+- **MA – za pomični prosjek**. Aspekt [pomičnog prosjeka](https://wikipedia.org/wiki/Moving-average_model) ovog modela odnosi se na izlaznu varijablu koja se određuje promatranjem trenutačnih i prethodnih vrijednosti pomaka.
 
-Zaključak: ARIMA se koristi za izradu modela koji što bolje odgovara specifičnom obliku podataka vremenskih serija.
+Ukratko: ARIMA se upotrebljava za što bolju prilagodbu modela posebnom obliku podataka vremenskih nizova.
 
-## Vježba - izrada ARIMA modela
+## Vježba – izradite ARIMA model
 
-Otvorite [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) mapu u ovoj lekciji i pronađite datoteku [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb).
+Otvorite [_/radnu_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) mapu u ovoj lekciji i pronađite datoteku [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Pokrenite notebook kako biste učitali Python biblioteku `statsmodels`; trebat će vam za ARIMA modele.
+1. Pokrenite bilježnicu da biste učitali `statsmodels` Pythonovu biblioteku; trebat će vam za ARIMA modele.
 
-1. Učitajte potrebne biblioteke.
+1. Učitajte potrebne biblioteke
 
-1. Sada učitajte još nekoliko biblioteka korisnih za vizualizaciju podataka:
+1. Sada učitajte još nekoliko biblioteka korisnih za crtanje podataka:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Otvorite [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Učitajte podatke iz datoteke `/data/energy.csv` u Pandas dataframe i pogledajte ih:
+1. Učitajte podatke iz datoteke `/data/energy.csv` u Pandasov DataFrame i pogledajte ih:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Prikaz svih dostupnih podataka o energiji od siječnja 2012. do prosinca 2014. Ne bi trebalo biti iznenađenja jer smo te podatke vidjeli u prethodnoj lekciji:
+1. Prikažite sve dostupne podatke o energiji od siječnja 2012. do prosinca 2014. Ne bi trebalo biti iznenađenja jer smo te podatke vidjeli u prethodnoj lekciji:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,22 +79,20 @@ Otvorite [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-
     plt.show()
     ```
 
-    Sada, izradimo model!
+    Sada izradimo model!
 
-### Izrada skupa za treniranje i testiranje
+### Izradite skupove za treniranje i testiranje
 
-Sada kada su podaci učitani, možete ih podijeliti na skup za treniranje i skup za testiranje. Model ćete trenirati na skupu za treniranje. Kao i obično, nakon što model završi treniranje, procijenit ćete njegovu točnost pomoću skupa za testiranje. Morate osigurati da skup za testiranje pokriva kasnije vremensko razdoblje od skupa za treniranje kako biste osigurali da model ne dobije informacije iz budućih vremenskih razdoblja.
+Podijelite satna očitanja prema vremenu, bez njihova miješanja. Za treniranje najprije upotrijebite ranija očitanja, a zatim provjerite prognoze u odnosu na kasnija očitanja koja još nisu bila dostupna u trenutku izrade svake prognoze.
 
-1. Dodijelite dvomjesečno razdoblje od 1. rujna do 31. listopada 2014. skupu za treniranje. Skup za testiranje uključivat će dvomjesečno razdoblje od 1. studenog do 31. prosinca 2014.:
+1. Za treniranje upotrijebite razdoblje od 1. studenoga do 29. prosinca 2014. Posljednjih 48 sati, 30. i 31. prosinca, ostavite za testiranje:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Budući da ovi podaci odražavaju dnevnu potrošnju energije, postoji snažan sezonski obrazac, ali potrošnja je najsličnija potrošnji u nedavnim danima.
-
-1. Vizualizirajte razlike:
+1. Prikažite razlike:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Sada kada su podaci učitani, možete ih podijeliti na skup za treniranje i skup
     plt.show()
     ```
 
-    ![podaci za treniranje i testiranje](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![podaci za treniranje i testiranje](../../../../translated_images/hr/train-test.8928d14e5b91fc94.webp)
 
-    Stoga bi korištenje relativno malog vremenskog okvira za treniranje podataka trebalo biti dovoljno.
+### Pripremite podatke za treniranje
 
-    > Napomena: Budući da funkcija koju koristimo za prilagodbu ARIMA modela koristi validaciju unutar skupa tijekom prilagodbe, izostavit ćemo podatke za validaciju.
+Sada pripremite podatke za treniranje filtriranjem i skaliranjem. Filtrirajte skup podataka tako da obuhvaća samo potrebna vremenska razdoblja i stupce, a skaliranjem osigurajte da se podaci preslikaju u interval od 0 do 1.
 
-### Priprema podataka za treniranje
-
-Sada trebate pripremiti podatke za treniranje filtriranjem i skaliranjem podataka. Filtrirajte svoj skup podataka tako da uključuje samo potrebna vremenska razdoblja i stupce, te skalirajte podatke kako bi bili u intervalu 0,1.
-
-1. Filtrirajte originalni skup podataka tako da uključuje samo prethodno navedena vremenska razdoblja po skupu i samo potrebni stupac 'load' plus datum:
+1. Filtrirajte izvorni skup podataka tako da za svaki skup obuhvaća samo prethodno navedena vremenska razdoblja te samo potrebni stupac „load” i datum:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -140,7 +134,7 @@ Sada trebate pripremiti podatke za treniranje filtriranjem i skaliranjem podatak
     train.head(10)
     ```
 
-1. Vizualizirajte originalne i skalirane podatke:
+1. Prikažite izvorne i skalirane podatke:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,40 +142,40 @@ Sada trebate pripremiti podatke za treniranje filtriranjem i skaliranjem podatak
     plt.show()
     ```
 
-    ![originalni](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![izvorni](../../../../translated_images/hr/original.b2b15efe0ce92b87.webp)
 
-    > Originalni podaci
+    > The original data
 
-    ![skalirani](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/hr/scaled.e35258ca5cd3d43f.webp)
 
-    > Skalirani podaci
+    > The scaled data
 
-1. Sada kada ste kalibrirali skalirane podatke, možete skalirati podatke za testiranje:
+1. Sada kada ste skalirane podatke prilagodili, možete skalirati testne podatke:
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### Implementacija ARIMA
+### Implementirajte ARIMA
 
-Vrijeme je za implementaciju ARIMA modela! Sada ćete koristiti biblioteku `statsmodels` koju ste ranije instalirali.
+Vrijeme je za implementaciju ARIMA-e! Sada ćete upotrijebiti `statsmodels` biblioteku koju ste ranije instalirali.
 
-Sada trebate slijediti nekoliko koraka:
+Sada trebate slijediti nekoliko koraka
 
-   1. Definirajte model pozivanjem `SARIMAX()` i prosljeđivanjem parametara modela: p, d i q parametara, te P, D i Q parametara.
-   2. Pripremite model za podatke za treniranje pozivanjem funkcije `fit()`.
-   3. Napravite prognoze pozivanjem funkcije `forecast()` i određivanjem broja koraka (horizonta) za prognozu.
+   1. Definirajte model pozivom funkcije `SARIMAX()` i prosljeđivanjem parametara modela: parametara p, d i q te parametara P, D i Q.
+   2. Pripremite model za podatke za treniranje pozivom funkcije fit() funkciju.
+   3. Izradite prognoze pozivom funkcije `forecast()` i odredite broj koraka (koje `horizon`) treba prognozirati.
 
-> 🎓 Što znače svi ti parametri? U ARIMA modelu postoje 3 parametra koji se koriste za modeliranje glavnih aspekata vremenske serije: sezonalnost, trend i šum. Ti parametri su:
+> 🎓 Čemu služe svi ti parametri? U ARIMA modelu upotrebljavaju se 3 parametra za modeliranje glavnih značajki vremenskog niza: sezonalnosti, trenda i šuma. Ti su parametri:
 
-`p`: parametar povezan s autoregresivnim aspektom modela, koji uključuje *prošle* vrijednosti.
-`d`: parametar povezan s integriranim dijelom modela, koji utječe na količinu *diferenciranja* (🎓 sjetite se diferenciranja 👆?) primijenjenog na vremensku seriju.
+`p`: parametar povezan s autoregresivnim dijelom modela, koji uključuje *prošle* vrijednosti.
+`d`: parametar povezan s integriranim dijelom modela, koji utječe na količinu *diferenciranja* (🎓 Sjećate se diferenciranja 👆?) koje treba primijeniti na vremenski niz.
 `q`: parametar povezan s dijelom modela koji se odnosi na pomični prosjek.
 
-> Napomena: Ako vaši podaci imaju sezonski aspekt - što ovi podaci imaju - koristimo sezonski ARIMA model (SARIMA). U tom slučaju trebate koristiti drugi skup parametara: `P`, `D` i `Q` koji opisuju iste asocijacije kao `p`, `d` i `q`, ali odgovaraju sezonskim komponentama modela.
+> Napomena: ako vaši podaci imaju sezonsku značajku — a ovi je imaju — upotrijebite sezonski ARIMA model (SARIMA). U tom slučaju morate upotrijebiti drugi skup parametara: `P`, `D`, i `Q` koji opisuju iste odnose kao parametri `p`, `d`, i `q`, ali odgovaraju sezonskim komponentama modela.
 
-1. Započnite postavljanjem željene vrijednosti horizonta. Pokušajmo s 3 sata:
+1. Najprije postavite željenu vrijednost horizonta. Pokušajmo s 3 sata:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Sada trebate slijediti nekoliko koraka:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Odabir najboljih vrijednosti za parametre ARIMA modela može biti izazovan jer je donekle subjektivan i vremenski zahtjevan. Možete razmotriti korištenje funkcije `auto_arima()` iz biblioteke [`pyramid`](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Odabir najboljih vrijednosti parametara ARIMA modela može biti zahtjevan jer je donekle subjektivan i dugotrajan. Možete razmotriti upotrebu funkcije `auto_arima()` biblioteke [`pyramid` biblioteka](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Za sada pokušajte s ručnim odabirom kako biste pronašli dobar model.
+1. Zasad pokušajte ručno odabrati neke vrijednosti kako biste pronašli dobar model.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Sada trebate slijediti nekoliko koraka:
     print(results.summary())
     ```
 
-    Ispisuje se tablica rezultata.
+    Ispisat će se tablica rezultata.
 
-Napravili ste svoj prvi model! Sada trebamo pronaći način za njegovu evaluaciju.
+Izradili ste svoj prvi model! Sada trebamo pronaći način da ga procijenimo.
 
-### Evaluacija modela
+### Procijenite svoj model
 
-Za evaluaciju modela možete koristiti tehniku nazvanu `walk forward` validacija. U praksi se modeli vremenskih serija ponovno treniraju svaki put kada postanu dostupni novi podaci. To omogućuje modelu da napravi najbolju prognozu u svakom vremenskom koraku.
+Gornji sažetak opisuje prilagodbu podacima za treniranje. Da biste vidjeli koliko dobro model prognozira sljedeće sate, upotrijebite **evaluaciju pomicanjem unaprijed**. Petlja u nastavku prilagođava model najnovijim 720 satnim očitanjima i prognozira sljedeća tri sata prije nego što vidi njihova očitanja opterećenja.
 
-Počevši od početka vremenske serije, koristeći ovu tehniku, trenirajte model na skupu podataka za treniranje. Zatim napravite prognozu za sljedeći vremenski korak. Prognoza se procjenjuje u odnosu na poznatu vrijednost. Skup za treniranje se zatim proširuje kako bi uključio poznatu vrijednost i proces se ponavlja.
+Nakon svake prognoze dodajte samo prvo novoopaženo očitanje opterećenja i uklonite najstarije očitanje. Sljedeća prognoza počinje sat vremena kasnije, a ne tri sata kasnije. Tako se veličina prozora za treniranje ne mijenja, premda prilagodba modela u svakom koraku oduzima vrijeme.
 
-> Napomena: Trebali biste zadržati fiksni prozor skupa za treniranje radi učinkovitijeg treniranja, tako da svaki put kada dodate novu promatranje u skup za treniranje, uklonite promatranje s početka skupa.
-
-Ovaj proces pruža robusniju procjenu kako će model funkcionirati u praksi. Međutim, dolazi s računalnim troškom stvaranja toliko modela. To je prihvatljivo ako su podaci mali ili ako je model jednostavan, ali može biti problem na većim razmjerima.
-
-Walk-forward validacija je zlatni standard za evaluaciju modela vremenskih serija i preporučuje se za vaše projekte.
-
-1. Prvo, stvorite testnu točku podataka za svaki korak HORIZON-a.
+1. Najprije izradite jednu točku testnih podataka za svaki korak HORIZON.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | opterećenje | opterećenje+1 | opterećenje+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Walk-forward validacija je zlatni standard za evaluaciju modela vremenskih serij
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Podaci se horizontalno pomiču prema točki horizonta.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Napravite prognoze na testnim podacima koristeći ovaj pristup kliznog prozora u petlji veličine duljine testnih podataka:
+1. Prognozirajte testne podatke pristupom s kliznim prozorom u petlji čija je duljina jednaka duljini testnih podataka:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Walk-forward validacija je zlatni standard za evaluaciju modela vremenskih serij
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Možete pratiti proces treniranja:
+    Možete pratiti kako se odvija treniranje:
 
     ```output
     2014-12-30 00:00:00
@@ -284,7 +272,7 @@ Walk-forward validacija je zlatni standard za evaluaciju modela vremenskih serij
     3 : predicted = [0.27 0.28 0.32] expected = [0.2739480752014323, 0.26812891674127126, 0.3025962399283795]
     ```
 
-1. Usporedite prognoze s stvarnim opterećenjem:
+1. Usporedite prognoze sa stvarnim opterećenjem:
 
     ```python
     eval_df = pd.DataFrame(predictions, columns=['t+'+str(t) for t in range(1, HORIZON+1)])
@@ -296,7 +284,7 @@ Walk-forward validacija je zlatni standard za evaluaciju modela vremenskih serij
     ```
 
     Izlaz
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | vremenska oznaka | h   | prognoza | stvarno   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,17 +292,20 @@ Walk-forward validacija je zlatni standard za evaluaciju modela vremenskih serij
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Promatrajte prognozu podataka po satu u usporedbi sa stvarnim opterećenjem. Koliko je točno?
 
-### Provjera točnosti modela
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-Provjerite točnost svog modela testiranjem njegove srednje apsolutne postotne pogreške (MAPE) na svim prognozama.
-> **🧮 Pokaži mi matematiku**
+### Provjerite točnost modela
+
+Provjerite točnost modela izračunom srednje apsolutne postotne pogreške (MAPE) za sve prognoze.
+
+> **🧮 Pokažite mi matematiku**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/hr/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) koristi se za prikaz točnosti predviđanja kao omjera definiranog gornjom formulom. Razlika između stvarne i predviđene vrijednosti dijeli se sa stvarnom vrijednošću. "Apsolutna vrijednost u ovom izračunu zbraja se za svaku predviđenu točku u vremenu i dijeli s brojem prilagođenih točaka n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Izrazite jednadžbu u kodu:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) upotrebljava se za prikaz točnosti prognoze kao omjera definiranog gornjom formulom. Razlika između stvarne vrijednosti<sub>t</sub> i prognozirane vrijednosti<sub>t</sub> dijeli se stvarnom vrijednošću<sub>t</sub>. „Apsolutna vrijednost u ovom se izračunu zbraja za svaku prognoziranu vremensku točku i dijeli brojem prilagođenih točaka n.” [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Zapišite jednadžbu u kodu:
 
     ```python
     if(HORIZON > 1):
@@ -330,7 +321,7 @@ Provjerite točnost svog modela testiranjem njegove srednje apsolutne postotne p
 
     MAPE prognoze za jedan korak:  0.5570581332313952 %
 
-1. Ispišite MAPE za višekoraksku prognozu:
+1. Ispišite MAPE prognoze za više koraka:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -340,12 +331,12 @@ Provjerite točnost svog modela testiranjem njegove srednje apsolutne postotne p
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Niska vrijednost je najbolja: uzmite u obzir da prognoza s MAPE od 10 odstupa za 10%.
+    Niža vrijednost MAPE-a je bolja. Kao početnu vrijednost pokušajte prognozirati posljednje zabilježeno opterećenje za sva tri sata svake prognoze. Usporedite pogrešku te metode s pogreškom modela za iste testne sate, jedan horizont prognoze po jedan.
 
-1. No, kao i uvijek, lakše je vizualno vidjeti ovakvo mjerenje točnosti, pa hajdemo to prikazati:
+1. No, kao i uvijek, ovakvu je mjeru točnosti lakše razumjeti kad je vidimo prikazanu, pa je nacrtajmo:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -356,8 +347,8 @@ Provjerite točnost svog modela testiranjem njegove srednje apsolutne postotne p
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -370,27 +361,29 @@ Provjerite točnost svog modela testiranjem njegove srednje apsolutne postotne p
     plt.show()
     ```
 
-    ![model vremenskih serija](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![model vremenskih nizova](../../../../translated_images/hr/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Vrlo lijep graf, koji prikazuje model s dobrom točnošću. Bravo!
+U kojim dijelovima prognoza dobro prati opterećenje, a u kojima propušta vrhunac?
 
 ---
 
 ## 🚀Izazov
 
-Istražite načine testiranja točnosti modela vremenskih serija. U ovoj lekciji spominjemo MAPE, ali postoje li drugi načini koje biste mogli koristiti? Istražite ih i zabilježite. Koristan dokument možete pronaći [ovdje](https://otexts.com/fpp2/accuracy.html)
+Istražite načine za testiranje točnosti modela vremenskih nizova. U ovoj smo se lekciji dotaknuli MAPE-a, no postoje li druge metode koje biste mogli upotrijebiti? Istražite ih i napravite bilješke. Koristan dokument možete pronaći [ovdje](https://otexts.com/fpp2/accuracy.html)
 
-## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Ova lekcija pokriva samo osnove prognoziranja vremenskih serija pomoću ARIMA. Odvojite vrijeme za produbljivanje svog znanja istražujući [ovaj repozitorij](https://microsoft.github.io/forecasting/) i njegove različite vrste modela kako biste naučili druge načine izrade modela vremenskih serija.
+Ova lekcija dotiče se samo osnova predviđanja vremenskih nizova pomoću modela ARIMA. Odvojite malo vremena da produbite svoje znanje istražujući [ovaj repozitorij](https://microsoft.github.io/forecasting/) i njegove različite vrste modela da biste naučili druge načine izrade modela vremenskih nizova.
 
 ## Zadatak
 
-[Novi ARIMA model](assignment.md)
+[Novi model ARIMA](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

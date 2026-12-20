@@ -1,44 +1,44 @@
 # K-Means 分群
 
-## [課前測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-在本課程中，您將學習如何使用 Scikit-learn 和之前匯入的尼日利亞音樂數據集來建立分群。我們將介紹 K-Means 分群的基本概念。請記住，正如您在之前的課程中學到的，分群有許多不同的方法，使用哪種方法取決於您的數據。我們將嘗試 K-Means，因為它是最常見的分群技術。讓我們開始吧！
+在本課中，你將學習如何使用 Scikit-learn 和先前匯入的尼日利亞音樂資料集建立群集。我們會介紹 K-Means 分群的基本知識。請記住，正如你在上一課中學到的，處理群集的方法有很多，而你所使用的方法取決於資料。我們會嘗試使用 K-Means，因為它是最常見的分群技術。現在開始吧!
 
-您將學到的術語：
+你將會學到以下詞彙：
 
-- Silhouette 評分
-- 肘部法則
+- 輪廓係數評分
+- 肘部法
 - 慣性
 - 方差
 
-## 介紹
+## 簡介
 
-[K-Means 分群](https://wikipedia.org/wiki/K-means_clustering) 是一種源自信號處理領域的方法。它用於將數據分成 "k" 個分群，並通過一系列觀測來進行分割和劃分。每個觀測值的作用是將給定的數據點分配到距離最近的 "均值"（即分群的中心點）。
+[K-Means 分群](https://wikipedia.org/wiki/K-means_clustering) 是一種源自訊號處理領域的方法。它透過一系列觀察，將一組資料劃分為「k」個群集。每項觀察都會將指定資料點歸入最接近的「平均值」，亦即群集中心點所在的群組。
 
-這些分群可以被視為 [Voronoi 圖](https://wikipedia.org/wiki/Voronoi_diagram)，其中包括一個點（或 "種子"）及其對應的區域。
+這些群集可以用 [Voronoi 圖](https://wikipedia.org/wiki/Voronoi_diagram)呈現，其中包括一個點 (或「種子」) 及其相應的區域。 
 
-![voronoi 圖](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronoi 圖](../../../../translated_images/zh-MO/voronoi.1dc1613fb0439b95.webp)
 
-> 圖表由 [Jen Looper](https://twitter.com/jenlooper) 提供
+> 資訊圖由 [Jen Looper 製作](https://twitter.com/jenlooper)
 
-K-Means 分群過程[分為三個步驟執行](https://scikit-learn.org/stable/modules/clustering.html#k-means)：
+K-Means 分群流程 [分為三個步驟執行](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. 演算法通過從數據集中抽樣選擇 k 個中心點。接著進行迴圈：
-    1. 將每個樣本分配到最近的中心點。
-    2. 通過計算分配到之前中心點的所有樣本的平均值來創建新的中心點。
-    3. 計算新舊中心點之間的差異，並重複直到中心點穩定。
+1. 演算法會從資料集中抽樣，選出 k 個中心點。之後，它會不斷循環：
+    1. 將每個樣本指派給最近的質心。
+    2. 計算指派給上一輪質心的所有樣本的平均值，並以此建立新的質心。
+    3. 然後，計算新舊質心之間的差異，並重複此步驟，直至質心穩定為止。
 
-使用 K-Means 的一個缺點是需要確定 "k"，即中心點的數量。幸運的是，"肘部法則" 可以幫助估算一個好的起始值。您將在稍後嘗試。
+使用 K-Means 的其中一個缺點是，你需要設定「k」，也就是質心的數量。幸好，「肘部法」有助估算一個適合作為「k」起始值的數字。你稍後會試試這個方法。
 
-## 前置條件
+## 先備條件
 
-您將在本課程的 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) 文件中工作，其中包括您在上一課中完成的數據匯入和初步清理。
+在本課中，你會使用 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) 檔案，當中包含你在上一課匯入的資料，以及初步清理的內容。
 
-## 練習 - 準備工作
+## 練習 — 準備工作
 
-首先再次查看歌曲數據。
+首先，再看看歌曲資料。
 
-1. 為每一列創建一個箱型圖，調用 `boxplot()`：
+1. 為每個欄位建立箱形圖，呼叫 `boxplot()` ：
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ K-Means 分群過程[分為三個步驟執行](https://scikit-learn.org/stable/m
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    這些數據有些雜亂：通過觀察每一列的箱型圖，您可以看到異常值。
+    這些資料有點嘈雜：透過查看每個欄位的箱形圖，你會看到離群值。
 
-    ![異常值](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/zh-MO/boxplots.8228c29dabd0f292.webp)
 
-您可以逐一檢查數據集並移除這些異常值，但這樣會使數據變得非常稀少。
+你可以逐一檢查資料集並移除這些離群值，但這樣會令資料量大幅減少。
 
-1. 現在，選擇您將用於分群練習的列。挑選範圍相似的列，並將 `artist_top_genre` 列編碼為數值數據：
+1. 目前，選擇要用於分群練習的欄位。選取取值範圍相近的欄位，並將 `artist_top_genre` 欄位編碼為數值資料：
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ K-Means 分群過程[分為三個步驟執行](https://scikit-learn.org/stable/m
     y = le.transform(y)
     ```
 
-1. 接下來，您需要選擇目標分群的數量。您知道數據集中有 3 個歌曲類型，因此我們嘗試 3：
+1. 現在，你需要選擇目標群集數量。你知道我們從資料集中挑選了 3 種歌曲類型，所以試試設定為 3：
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ K-Means 分群過程[分為三個步驟執行](https://scikit-learn.org/stable/m
     y_cluster_kmeans
     ```
 
-您會看到一個陣列，列印出每行數據框的預測分群（0、1 或 2）。
+你會看到列印出一個陣列，顯示預測的群集 (0、1 或 2) ，分別對應資料框中的每一列。
 
-1. 使用此陣列計算 "Silhouette 評分"：
+1. 使用這個陣列計算「輪廓係數」：
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ K-Means 分群過程[分為三個步驟執行](https://scikit-learn.org/stable/m
     score
     ```
 
-## Silhouette 評分
+## 輪廓係數
 
-尋找接近 1 的 Silhouette 評分。此評分範圍從 -1 到 1，如果評分為 1，則分群密集且與其他分群分離良好。接近 0 的值表示分群重疊，樣本非常接近鄰近分群的決策邊界。[(來源)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+輪廓係數越接近 1 越好。此分數介乎 -1 至 1；若分數為 1，表示群集密集，並與其他群集清楚分隔。接近 0 的值表示群集互相重疊，樣本非常接近相鄰群集的決策邊界。 [(來源)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-我們的評分是 **0.53**，介於中間。這表明我們的數據並不特別適合這種分群方式，但我們繼續進行。
+我們的分數是 **.53**, ，正好處於中間。這表示我們的資料不太適合採用這種分群方式，但我們還是繼續吧。
 
-### 練習 - 建立模型
+### 練習 — 建立模型
 
-1. 匯入 `KMeans` 並開始分群過程。
+1. 匯入 `KMeans` 並開始分群流程。
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ K-Means 分群過程[分為三個步驟執行](https://scikit-learn.org/stable/m
     
     ```
 
-    這裡有幾個部分需要解釋。
+    這裡有幾個部分值得解釋。
 
-    > 🎓 range：這是分群過程的迭代次數
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state："決定用於中心點初始化的隨機數生成。" [來源](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS："分群內平方和" 測量分群內所有點到分群中心點的平均平方距離。 [來源](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce)
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 慣性：K-Means 演算法試圖選擇中心點以最小化 "慣性"，"慣性是衡量分群內部一致性的一種指標。" [來源](https://scikit-learn.org/stable/modules/clustering.html)。該值在每次迭代中附加到 wcss 變數。
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++：在 [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) 中，您可以使用 "k-means++" 優化，該方法 "初始化中心點，使其（通常）彼此距離較遠，從而可能比隨機初始化產生更好的結果。
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### 肘部法則
+### 肘部法
 
-之前，您推測因為目標是 3 個歌曲類型，應選擇 3 個分群。但真的是這樣嗎？
+之前你推斷，由於目標是將歌曲分成 3 種類型，因此應選擇 3 個群集。但真的是這樣嗎？
 
-1. 使用 "肘部法則" 來確認。
+1. 使用「肘部法」確認一下。
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ K-Means 分群過程[分為三個步驟執行](https://scikit-learn.org/stable/m
     plt.show()
     ```
 
-    使用您在前一步中建立的 `wcss` 變數，創建一個圖表，顯示肘部的 "彎曲" 處，這表明最佳分群數量。也許真的是 **3**！
+    使用你在上一步建立的 `wcss` 變數建立圖表，找出肘部的「彎折」位置，以此判斷最佳群集數量。也許它 <strong>是</strong> 3!
 
-    ![肘部法則](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/zh-MO/elbow.72676169eed744ff.webp)
 
-## 練習 - 顯示分群
+## 練習 — 顯示群集
 
-1. 再次嘗試此過程，這次設置三個分群，並以散點圖顯示分群：
+1. 再試一次這個流程，這次設定三個群集，並以散佈圖顯示群集：
 
     ```python
     from sklearn.cluster import KMeans
@@ -195,7 +195,7 @@ K-Means 分群過程[分為三個步驟執行](https://scikit-learn.org/stable/m
     plt.show()
     ```
 
-1. 檢查模型的準確性：
+1. 檢查模型的準確度：
 
     ```python
     labels = kmeans.labels_
@@ -207,46 +207,48 @@ K-Means 分群過程[分為三個步驟執行](https://scikit-learn.org/stable/m
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    此模型的準確性不太好，分群的形狀給了您一些提示原因。
+    這個模型的準確度不太理想，而群集的形狀正好提示了原因。 
 
-    ![分群](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/zh-MO/clusters.b635354640d8e4fd.webp)
 
-    這些數據過於不平衡，相關性太低，列值之間的方差太大，導致分群效果不佳。事實上，形成的分群可能受到我們之前定義的三個類型分類的影響或偏斜。這是一個學習過程！
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    在 Scikit-learn 的文檔中，您可以看到像這樣的模型，分群劃分不清晰，存在 "方差" 問題：
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![問題模型](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > 圖表來自 Scikit-learn
+    ![problem models](../../../../translated_images/zh-MO/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## 方差
 
-方差被定義為 "與平均值的平方差的平均值" [(來源)](https://www.mathsisfun.com/data/standard-deviation.html)。在此分群問題的背景下，它指的是數據集中數值偏離平均值的程度。
+方差的定義是「各數值與平均值之差的平方的平均值」 [(來源)](https://www.mathsisfun.com/data/standard-deviation.html)。在這個分群問題中，它指的是資料集中的數值與平均值相差過大。 
 
-✅ 這是一個很好的時機來思考所有可能的方式來解決這個問題。進一步調整數據？使用不同的列？使用不同的演算法？提示：嘗試[縮放您的數據](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/)以進行標準化並測試其他列。
+✅ 現在正是思考如何解決這個問題的好時機。再稍微調整資料？使用不同的欄位？改用其他演算法？提示：試試 [縮放資料](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) 以進行正規化，並測試其他欄位。
 
-> 嘗試這個 "[方差計算器](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)" 來更好地理解這個概念。
+> 試用這個「[方差計算器](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)」，進一步了解這個概念。
 
 ---
 
 ## 🚀挑戰
 
-花一些時間在這個 notebook 上，調整參數。您能否通過進一步清理數據（例如移除異常值）來提高模型的準確性？您可以使用權重來給某些數據樣本更大的權重。還有什麼方法可以創建更好的分群？
+花點時間研究這個筆記本並調整參數。你能否透過進一步清理資料來提高模型的準確度 (例如移除離群值)？你可以使用權重，讓指定的資料樣本佔更大比重。你還可以怎樣做，才能建立更好的群集？
 
-提示：嘗試縮放您的數據。notebook 中有註解的程式碼，添加了標準縮放，使數據列在範圍上更接近。您會發現，雖然 Silhouette 評分下降，但肘部圖中的 "彎曲" 更平滑。這是因為未縮放的數據允許方差較小的數據具有更大的權重。閱讀更多相關問題[此處](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226)。
+提示：試試縮放資料。筆記本中有一段已註解的程式碼，可加入標準縮放，令各資料欄位的取值範圍更接近。你會發現，雖然輪廓係數會下降，但肘部圖中的「轉折」會變得平滑。這是因為不縮放資料會令方差較小的資料佔更大比重。你可以進一步閱讀這個問題的相關資料 [此處](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## 回顧與自學
+## 複習及自學
 
-查看一個 K-Means 模擬器[例如這個](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/)。您可以使用此工具來視覺化樣本數據點並確定其中心點。您可以編輯數據的隨機性、分群數量和中心點數量。這是否幫助您更好地理解數據如何被分組？
+看看 K-Means 模擬器 [例如這個](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/)。你可以使用這個工具將樣本資料點視覺化，並找出其質心。你可以調整資料的隨機程度、群集數量及質心數量。這有助你了解如何將資料分組嗎？
 
-此外，查看 [這份來自 Stanford 的 K-Means 手冊](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html)。
+另外，也看看 [這份有關 K-Means 的講義](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) ，由 Stanford 提供。
 
 ## 作業
 
-[嘗試不同的分群方法](assignment.md)
+[試試不同的分群方法](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對於因使用此翻譯而產生的任何誤解或錯誤解讀概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

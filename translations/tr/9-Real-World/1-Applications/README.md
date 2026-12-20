@@ -1,150 +1,153 @@
-# Postscript: Gerçek Dünyada Makine Öğrenimi
+# Sonsöz: Gerçek dünyada makine öğrenimi
 
-![Gerçek dünyada makine öğreniminin özetini içeren bir sketchnote](../../../../sketchnotes/ml-realworld.png)
+
+![Gerçek dünyada makine öğreniminin sketchnote özeti](../../../../translated_images/tr/ml-realworld.26ee274671615577.webp)
 > Sketchnote: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Bu müfredatta, verileri eğitim için hazırlamanın ve makine öğrenimi modelleri oluşturmanın birçok yolunu öğrendiniz. Klasik regresyon, kümeleme, sınıflandırma, doğal dil işleme ve zaman serisi modellerinden oluşan bir dizi model oluşturdunuz. Tebrikler! Şimdi, tüm bunların ne için olduğunu merak ediyor olabilirsiniz... Bu modellerin gerçek dünyadaki uygulamaları nelerdir?
+Bu müfredatta, verileri eğitime hazırlamanın ve makine öğrenimi modelleri oluşturmanın birçok yolunu öğrendiniz. Klasik regresyon, kümeleme, sınıflandırma, doğal dil işleme ve zaman serisi modellerinden oluşan bir dizi model geliştirdiniz. Tebrikler! Şimdi, bütün bunların ne işe yaradığını merak ediyor olabilirsiniz... Bu modellerin gerçek dünyadaki uygulamaları neler?
 
-Sanayide genellikle derin öğrenimden yararlanan yapay zeka büyük ilgi görse de, klasik makine öğrenimi modellerinin hala değerli uygulamaları bulunmaktadır. Bugün bile bu uygulamalardan bazılarını kullanıyor olabilirsiniz! Bu derste, sekiz farklı sektör ve konu alanının bu tür modelleri nasıl daha performanslı, güvenilir, akıllı ve kullanıcılar için değerli hale getirdiğini keşfedeceksiniz.
+Sektörde genellikle derin öğrenimden yararlanan yapay zekâya büyük ilgi gösterilse de klasik makine öğrenimi modellerinin hâlâ değerli uygulamaları var. Hatta bu uygulamalardan bazılarını bugün kullanıyor olabilirsiniz! Bu derste, sekiz farklı sektörün ve konu alanının uygulamalarını daha yüksek performanslı, güvenilir, akıllı ve kullanıcılar için değerli hâle getirmek amacıyla bu tür modelleri nasıl kullandığını keşfedeceksiniz.
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Finans
 
-Finans sektörü, makine öğrenimi için birçok fırsat sunar. Bu alandaki birçok problem, ML kullanılarak modellenebilir ve çözülebilir.
+Finans sektörü, makine öğrenimi için pek çok fırsat sunar. Bu alandaki birçok problem, makine öğrenimi kullanılarak modellenmeye ve çözülmeye uygundur.
 
-### Kredi Kartı Dolandırıcılığı Tespiti
+### Kredi kartı dolandırıcılığını tespit etme
 
-[K-means kümeleme](../../5-Clustering/2-K-Means/README.md) hakkında daha önce kursta öğrendik, ancak kredi kartı dolandırıcılığıyla ilgili problemleri çözmek için nasıl kullanılabilir?
+Daha önce derste [k-means kümelemesini](../../5-Clustering/2-K-Means/README.md) öğrendik; peki bu yöntem kredi kartı dolandırıcılığıyla ilgili sorunları çözmek için nasıl kullanılabilir?
 
-K-means kümeleme, **aykırı değer tespiti** adı verilen bir kredi kartı dolandırıcılığı tespit tekniğinde işe yarar. Aykırı değerler veya bir veri kümesi hakkındaki gözlemlerdeki sapmalar, bir kredi kartının normal bir şekilde mi yoksa olağandışı bir şekilde mi kullanıldığını bize gösterebilir. Aşağıdaki bağlantıda yer alan makalede gösterildiği gibi, k-means kümeleme algoritması kullanılarak kredi kartı verilerini sıralayabilir ve her işlemi ne kadar aykırı göründüğüne göre bir kümeye atayabilirsiniz. Daha sonra, en riskli kümeleri dolandırıcılık ve meşru işlemler açısından değerlendirebilirsiniz.
-[Referans](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+K-means kümeleme, kredi kartı dolandırıcılığını tespit etme tekniği olan **aykırı değer tespiti**. sırasında işe yarar. Bir veri kümesindeki gözlemlerdeki aykırı değerler veya sapmalar, kredi kartının olağan biçimde mi kullanıldığını, yoksa olağandışı bir durum mu olduğunu gösterebilir. Aşağıda bağlantısı verilen makalede gösterildiği gibi, kredi kartı verilerini k-means kümeleme algoritmasıyla sıralayabilir ve her işlemi ne kadar aykırı göründüğüne göre bir kümeye atayabilirsiniz. Ardından, dolandırıcılık içeren ve meşru işlemler bakımından en riskli kümeleri değerlendirebilirsiniz.
+[Kaynak](https://ijariie.com/manuscript/4783)
 
-### Varlık Yönetimi
+### Varlık yönetimi
 
-Varlık yönetiminde, bir birey veya firma müşterileri adına yatırımları yönetir. Amaç, uzun vadede serveti korumak ve büyütmektir, bu nedenle iyi performans gösteren yatırımları seçmek çok önemlidir.
+Varlık yönetiminde bir kişi ya da şirket, müşterileri adına yatırımları yönetir. Görevleri, uzun vadede serveti korumak ve büyütmektir; bu nedenle iyi performans gösteren yatırımları seçmek çok önemlidir.
 
-Belirli bir yatırımın nasıl performans gösterdiğini değerlendirmek için istatistiksel regresyon kullanılabilir. [Doğrusal regresyon](../../2-Regression/1-Tools/README.md), bir fonun belirli bir ölçütle nasıl performans gösterdiğini anlamak için değerli bir araçtır. Ayrıca regresyon sonuçlarının istatistiksel olarak anlamlı olup olmadığını veya bir müşterinin yatırımlarını ne kadar etkileyebileceğini çıkarabiliriz. Analizinizi daha da genişletmek için ek risk faktörlerini hesaba katabileceğiniz çoklu regresyon kullanabilirsiniz. Belirli bir fon için bunun nasıl çalışacağına dair bir örnek için aşağıdaki makaleye göz atabilirsiniz.
-[Referans](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
+Belirli bir yatırımın performansını değerlendirmenin bir yolu istatistiksel regresyondur. [Doğrusal regresyon](../../2-Regression/1-Tools/README.md) bir fonun belirli bir kıyas ölçütüne göre nasıl performans gösterdiğini anlamak için değerli bir araçtır. Regresyon sonuçlarının istatistiksel olarak anlamlı olup olmadığını ya da müşterinin yatırımlarını ne ölçüde etkileyeceğini de çıkarabiliriz. Ek risk faktörlerini hesaba katabileceğiniz çoklu regresyonla analizinizi daha da genişletebilirsiniz. Bunun belirli bir fon için nasıl işlediğine dair bir örnek için, regresyon kullanarak fon performansını değerlendirme hakkındaki aşağıdaki makaleye göz atın.
+[Kaynak](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Eğitim
 
-Eğitim sektörü, ML'nin uygulanabileceği çok ilginç bir alandır. Testlerde veya makalelerde hile yapmayı tespit etmek veya düzeltme sürecindeki kasıtlı veya kasıtsız önyargıyı yönetmek gibi ilginç problemler ele alınabilir.
+Eğitim sektörü de makine öğreniminin uygulanabileceği çok ilgi çekici bir alandır. Sınavlarda veya ödevlerde kopya çekildiğini tespit etmek ya da düzeltme sürecindeki kasıtlı veya kasıtsız önyargıları yönetmek gibi ele alınabilecek ilginç sorunlar vardır.
 
-### Öğrenci Davranışını Tahmin Etme
+### Öğrenci davranışını tahmin etme
 
-[Coursera](https://coursera.com), çevrimiçi bir açık kurs sağlayıcısı, birçok mühendislik kararını tartıştığı harika bir teknoloji bloguna sahiptir. Bu vaka çalışmasında, düşük NPS (Net Promoter Score) puanı ile kurs devamlılığı veya bırakma arasında bir korelasyon olup olmadığını keşfetmek için bir regresyon çizgisi çizdiler.
-[Referans](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
+[Coursera](https://www.coursera.org/), çevrimiçi açık kurslar sunan bir platform olarak, birçok mühendislik kararını ele aldığı harika bir teknoloji bloguna sahip. Bu vaka çalışmasında, düşük bir NPS (Net Tavsiye Skoru) puanı ile kursu sürdürme veya bırakma arasında bir ilişki olup olmadığını araştırmak için bir regresyon doğrusu çizdiler.
+[Kaynak](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
-### Önyargıyı Azaltma
+### Önyargıyı azaltma
 
-[Grammarly](https://grammarly.com), yazım ve dilbilgisi hatalarını kontrol eden bir yazma asistanı, ürünlerinde sofistike [doğal dil işleme sistemleri](../../6-NLP/README.md) kullanır. Teknoloji bloglarında, makine öğreniminde cinsiyet önyargısını nasıl ele aldıklarını tartıştıkları ilginç bir vaka çalışması yayınladılar. Bu konuya [adalet dersi](../../1-Introduction/3-fairness/README.md) girişimizde değinmiştiniz.
-[Referans](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
+[Grammarly](https://grammarly.com), yazım ve dil bilgisi hatalarını denetleyen bir yazma asistanı olarak, ürünlerinde gelişmiş [doğal dil işleme sistemleri](../../6-NLP/README.md) kullanıyor. Makine öğreniminde cinsiyet önyargısıyla nasıl başa çıktıklarını ele alan ilginç bir vaka çalışmasını teknoloji bloglarında yayımladılar. Bu konuyu bizim [adalet ve tarafsızlık dersimize giriş](../../1-Introduction/3-fairness/README.md).
+[Kaynak](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
 ## 👜 Perakende
 
-Perakende sektörü, müşteri yolculuğunu iyileştirmekten envanteri optimal bir şekilde stoklamaya kadar ML'nin kullanımından kesinlikle faydalanabilir.
+Perakende sektörü, daha iyi bir müşteri yolculuğu oluşturmaktan envanteri en uygun şekilde stoklamaya kadar pek çok konuda makine öğreniminden kesinlikle yararlanabilir.
 
-### Müşteri Yolculuğunu Kişiselleştirme
+### Müşteri yolculuğunu kişiselleştirme
 
-Ev eşyaları satan bir şirket olan Wayfair'de, müşterilerin zevklerine ve ihtiyaçlarına uygun ürünleri bulmalarına yardımcı olmak çok önemlidir. Bu makalede, şirketin mühendisleri ML ve NLP'yi "müşteriler için doğru sonuçları ortaya çıkarmak" için nasıl kullandıklarını anlatıyor. Özellikle, Sorgu Niyet Motorları müşteri incelemelerinde varlık çıkarımı, sınıflandırıcı eğitimi, varlık ve görüş çıkarımı ve duygu etiketleme kullanılarak oluşturulmuştur. Bu, çevrimiçi perakendede NLP'nin nasıl çalıştığına dair klasik bir kullanım örneğidir.
-[Referans](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
+Ev eşyaları ve mobilya satan Wayfair'de müşterilerin zevklerine ve ihtiyaçlarına uygun ürünleri bulmalarına yardımcı olmak son derece önemlidir. Bu makalede şirketin mühendisleri, müşterilere "doğru sonuçları sunmak" için makine öğrenimi ve doğal dil işlemeyi nasıl kullandıklarını anlatıyor. Özellikle, Sorgu Niyeti Motorları; varlık çıkarımı, sınıflandırıcı eğitimi, nitelik ve görüş çıkarımı ve müşteri yorumlarında duygu etiketlemesi kullanacak şekilde geliştirilmiş. Bu, doğal dil işlemenin çevrimiçi perakendede nasıl kullanıldığına dair klasik bir örnektir.
+[Kaynak](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
-### Envanter Yönetimi
+### Envanter yönetimi
 
-[StitchFix](https://stitchfix.com) gibi yenilikçi ve çevik şirketler, öneriler ve envanter yönetimi için ML'ye büyük ölçüde güveniyor. Stil ekipleri, ürün ekipleriyle birlikte çalışıyor: "Bir veri bilimcimiz genetik bir algoritma üzerinde çalıştı ve bunu bugün var olmayan başarılı bir kıyafet parçasını tahmin etmek için giyim üzerine uyguladı. Bunu ürün ekibine sunduk ve şimdi bunu bir araç olarak kullanabiliyorlar."
-[Referans](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
+Şu şirketler gibi yenilikçi ve çevik şirketler [StitchFix](https://stitchfix.com), tüketicilere kıyafet gönderen bir kutu abonelik hizmeti, öneriler ve envanter yönetimi için büyük ölçüde makine öğrenimine dayanıyor. Stil ekipleri, ürün ekipleriyle birlikte çalışıyor. Hatta şöyle diyorlar: "Veri bilimcilerimizden biri genetik bir algoritmayı denedi ve bugün henüz var olmayan başarılı bir kıyafet parçasının nasıl görüneceğini tahmin etmek için bunu giysilere uyguladı. Bu fikri ürün ekibine sunduk; artık bunu bir araç olarak kullanabiliyorlar."
+[Kaynak](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
 ## 🏥 Sağlık Hizmetleri
 
-Sağlık sektörü, araştırma görevlerini ve hastaların yeniden hastaneye yatması veya hastalıkların yayılmasını durdurma gibi lojistik problemleri optimize etmek için ML'den yararlanabilir.
+Sağlık sektörü; araştırma görevlerini optimize etmek, hastaların yeniden hastaneye yatması veya hastalıkların yayılmasının durdurulması gibi lojistik sorunları çözmek için makine öğreniminden yararlanabilir.
 
-### Klinik Denemeleri Yönetme
+### Klinik deneyleri yönetme
 
-Klinik denemelerde toksisite, ilaç üreticileri için büyük bir endişe kaynağıdır. Ne kadar toksisite tolere edilebilir? Bu çalışmada, çeşitli klinik deneme yöntemlerini analiz etmek, klinik deneme sonuçlarının olasılıklarını tahmin etmek için yeni bir yaklaşımın geliştirilmesine yol açtı. Özellikle, rastgele orman kullanarak gruplar arasındaki ilaçları ayırt edebilen bir [sınıflandırıcı](../../4-Classification/README.md) üretebildiler.
-[Referans](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
+Klinik deneylerdeki toksisite, ilaç üreticileri için önemli bir kaygıdır. Ne kadar toksisite kabul edilebilir? Bu çalışmada, çeşitli klinik deney yöntemlerinin incelenmesi klinik deney sonuçlarının olasılığını tahmin etmek için yeni bir yaklaşımın geliştirilmesini sağladı. Özellikle, bir [sınıflandırıcı](../../4-Classification/README.md) oluşturmak için rastgele orman yöntemini kullanabildiler; bu sınıflandırıcı ilaç gruplarını birbirinden ayırt edebiliyor.
+[Kaynak](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
-### Hastane Yeniden Kabul Yönetimi
+### Hastaların yeniden hastaneye yatışını yönetme
 
-Hastane bakımı maliyetlidir, özellikle hastalar yeniden hastaneye yatırılmak zorunda kaldığında. Bu makale, [kümeleme](../../5-Clustering/README.md) algoritmalarını kullanarak yeniden kabul potansiyelini tahmin eden bir şirketi tartışıyor. Bu kümeler, analistlerin "ortak bir nedeni paylaşabilecek yeniden kabul gruplarını keşfetmesine" yardımcı olur.
-[Referans](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
+Hastane bakımı, özellikle hastaların yeniden yatırılması gerektiğinde, pahalıdır. Bu makalede, hastaların yeniden hastaneye yatma olasılığını [kümeleme](../../5-Clustering/README.md) algoritmalarıyla tahmin eden bir şirket ele alınıyor. Bu kümeler, analistlerin "ortak bir nedeni paylaşabilecek yeniden yatış gruplarını keşfetmesine" yardımcı oluyor.
+[Kaynak](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
-### Hastalık Yönetimi
+### Hastalık yönetimi
 
-Son pandemi, makine öğreniminin hastalık yayılmasını durdurmaya nasıl yardımcı olabileceğine dair parlak bir ışık tuttu. Bu makalede, ARIMA, lojistik eğriler, doğrusal regresyon ve SARIMA'nın kullanımını tanıyacaksınız. "Bu çalışma, bu virüsün yayılma hızını hesaplamaya ve böylece ölümleri, iyileşmeleri ve doğrulanmış vakaları tahmin etmeye çalışarak daha iyi hazırlanmamıza ve hayatta kalmamıza yardımcı olmayı amaçlamaktadır."
-[Referans](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+COVID-19 salgını sırasında araştırmacılar, vaka sayılarını tahmin etmek için SIR, doğrusal regresyon, lojistik fonksiyon ve ARIMA modellerini karşılaştırdı.
+[Kaynak](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
 ## 🌲 Ekoloji ve Yeşil Teknoloji
 
-Doğa ve ekoloji, hayvanlar ve doğa arasındaki etkileşimlerin odak noktası olduğu birçok hassas sistemden oluşur. Bu sistemleri doğru bir şekilde ölçmek ve bir şeyler olduğunda, örneğin bir orman yangını veya hayvan popülasyonunda bir düşüş, uygun şekilde hareket etmek önemlidir.
+Doğa ve ekoloji; hayvanlarla doğa arasındaki etkileşimin ön plana çıktığı pek çok hassas sistemden oluşur. Bu sistemleri doğru bir şekilde ölçmek ve orman yangını ya da hayvan popülasyonunda düşüş gibi bir durum yaşandığında uygun şekilde harekete geçmek önemlidir.
 
-### Orman Yönetimi
+### Orman yönetimi
 
-Önceki derslerde [Pekiştirmeli Öğrenme](../../8-Reinforcement/README.md) hakkında bilgi edindiniz. Doğadaki kalıpları tahmin etmeye çalışırken çok faydalı olabilir. Özellikle, orman yangınları ve istilacı türlerin yayılması gibi ekolojik problemleri izlemek için kullanılabilir. Kanada'da bir grup araştırmacı, uydu görüntülerinden orman yangını dinamik modelleri oluşturmak için Pekiştirmeli Öğrenme kullandı. Yenilikçi bir "mekansal yayılma süreci (SSP)" kullanarak, bir orman yangınını "manzaradaki herhangi bir hücredeki ajan" olarak hayal ettiler. "Yangının herhangi bir noktada bir konumdan alabileceği eylemler arasında kuzeye, güneye, doğuya veya batıya yayılma veya yayılmama yer alır."
+Daha önceki derslerde [Pekiştirmeli Öğrenmeyi](../../8-Reinforcement/README.md) öğrendiniz. Doğadaki örüntüleri tahmin etmeye çalışırken çok yararlı olabilir. Özellikle orman yangınları ve istilacı türlerin yayılması gibi ekolojik sorunları izlemek için kullanılabilir. Kanada'daki bir grup araştırmacı, uydu görüntülerinden orman yangını dinamik modelleri oluşturmak için Pekiştirmeli Öğrenmeyi kullandı. Yenilikçi bir "mekânsal yayılma süreci (SSP)" kullanarak orman yangınını "arazideki herhangi bir hücredeki etmen" olarak modellediler. "Yangının herhangi bir anda bulunduğu konumdan gerçekleştirebileceği eylemler arasında kuzeye, güneye, doğuya veya batıya yayılmak ya da yayılmamak vardır."
 
-Bu yaklaşım, ilgili Markov Karar Süreci (MDP) dinamiklerinin bilinen bir işlev olduğu için, genellikle RL kurulumunu tersine çevirir. Aşağıdaki bağlantıda bu grubun kullandığı klasik algoritmalar hakkında daha fazla bilgi edinin.
-[Referans](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
+Bu yaklaşım, alışılagelmiş pekiştirmeli öğrenme düzenini tersine çevirir; çünkü karşılık gelen Markov Karar Sürecinin dinamikleri (MDP) anlık yangın yayılımını belirleyen bilinen bir fonksiyondur." Bu grubun kullandığı klasik algoritmalar hakkında daha fazlasını aşağıdaki bağlantıdan okuyun.
+[Kaynak](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
-### Hayvanların Hareket Algılaması
+### Hayvanların hareketlerini algılama
 
-Derin öğrenme, hayvan hareketlerini görsel olarak izleme konusunda bir devrim yaratmış olsa da (kendi [kutup ayısı izleyicinizi](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) burada oluşturabilirsiniz), klasik ML bu görevde hala bir yere sahiptir.
+Derin öğrenme, hayvan hareketlerini görsel olarak izleme alanında devrim yaratsa da (kendi [kutup ayısı takip sisteminizi](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) buradan)oluşturabilirsiniz; bu görevde klasik makine öğreniminin de hâlâ bir yeri var.
 
-Çiftlik hayvanlarının hareketlerini izlemek için sensörler ve IoT bu tür görsel işlemeyi kullanır, ancak daha temel ML teknikleri veri ön işleme için faydalıdır. Örneğin, bu makalede, koyun duruşları çeşitli sınıflandırıcı algoritmalar kullanılarak izlenmiş ve analiz edilmiştir. Sayfa 335'te ROC eğrisini tanıyabilirsiniz.
-[Referans](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
+Çiftlik hayvanlarının hareketlerini izleyen sensörler ve IoT bu tür görsel işlemlerden yararlanır; ancak verileri ön işlemek için daha temel makine öğrenimi teknikleri de kullanışlıdır. Örneğin bu makalede, koyunların duruşları çeşitli sınıflandırıcı algoritmaları kullanılarak izlendi ve analiz edildi. 335. sayfadaki ROC eğrisini tanıyabilirsiniz.
+[Kaynak](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
 ### ⚡️ Enerji Yönetimi
-
-[Zaman serisi tahmini](../../7-TimeSeries/README.md) derslerimizde, bir kasaba için arz ve talebi anlamaya dayalı olarak gelir elde etmek için akıllı park sayaçları kavramını ele aldık. Bu makale, İrlanda'daki gelecekteki enerji kullanımını tahmin etmek için kümeleme, regresyon ve zaman serisi tahmininin nasıl birleştirildiğini ayrıntılı olarak tartışıyor. Tahminler, akıllı sayaçlardan elde edilen verilere dayanıyor.
-[Referans](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+  
+Derslerimizde [zaman serisi tahmini](../../7-TimeSeries/README.md)konusunu işlerken, arz ve talebi anlayarak bir kasaba için gelir elde etmek üzere akıllı park sayaçları kavramını kullandık. Bu makalede, akıllı sayaçlardan elde edilen veriler temel alınarak İrlanda'nın gelecekteki enerji kullanımını tahmin etmeye kümeleme, regresyon ve zaman serisi tahmininin birlikte nasıl yardımcı olduğu ayrıntılı olarak ele alınıyor.
+[Kaynak](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Sigorta
 
-Sigorta sektörü, ML'yi uygulanabilir finansal ve aktüeryal modeller oluşturmak ve optimize etmek için kullanan bir başka sektördür.
+Sigorta sektörü, uygulanabilir finansal ve aktüeryal modeller oluşturmak ve optimize etmek için makine öğrenimi kullanan bir başka sektördür. 
 
-### Volatilite Yönetimi
+### Volatilite yönetimi
 
-MetLife, bir hayat sigortası sağlayıcısı, finansal modellerindeki volatiliteyi analiz etme ve azaltma yöntemlerini açıkça paylaşmaktadır. Bu makalede ikili ve sıralı sınıflandırma görselleştirmelerini göreceksiniz. Ayrıca tahmin görselleştirmelerini keşfedeceksiniz.
-[Referans](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+Bir hayat sigortası sağlayıcısı olan MetLife, finansal modellerindeki volatiliteyi nasıl analiz edip azalttığını açıkça paylaşıyor. Bu makalede ikili ve sıralı sınıflandırma görselleştirmelerini fark edeceksiniz. Tahmin görselleştirmelerini de göreceksiniz.
+[Kaynak](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (arşivlenmiş kopya)
 
 ## 🎨 Sanat, Kültür ve Edebiyat
 
-Sanatta, örneğin gazetecilikte, birçok ilginç problem bulunmaktadır. Sahte haberleri tespit etmek büyük bir problemdir çünkü insanların görüşlerini etkilediği ve hatta demokrasileri devirdiği kanıtlanmıştır. Müzeler de ML'den, eserler arasındaki bağlantıları bulmaktan kaynak planlamasına kadar birçok alanda faydalanabilir.
+Örneğin gazetecilik gibi sanat alanlarında pek çok ilginç sorun vardır. Sahte haberleri tespit etmek büyük bir sorundur; çünkü bunların insanların görüşlerini etkilediği, hatta demokrasileri yıkabildiği kanıtlanmıştır. Müzeler de eserler arasındaki bağlantıları bulmaktan kaynak planlamasına kadar pek çok konuda makine öğreniminden yararlanabilir.
 
-### Sahte Haber Tespiti
+### Sahte haber tespiti
 
-Sahte haberleri tespit etmek, günümüz medyasında bir kedi-fare oyununa dönüşmüştür. Bu makalede, araştırmacılar, çalıştığımız ML tekniklerinden birkaçını birleştiren bir sistemin test edilip en iyi modelin uygulanabileceğini öneriyor: "Bu sistem, verilerden özellikler çıkarmak için doğal dil işleme temellidir ve ardından bu özellikler, Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD) ve Logistic Regression (LR) gibi makine öğrenimi sınıflandırıcılarının eğitimi için kullanılır."
-[Referans](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
+Günümüz medyasında sahte haberleri tespit etmek bir kedi-fare oyununa dönüştü. Bu makalede araştırmacılar, incelediğimiz makine öğrenimi tekniklerinden birkaçını birleştiren bir sistemin denenmesini ve en iyi modelin kullanıma alınmasını öneriyor: "Bu sistem, verilerden özellikler çıkarmak için doğal dil işlemeye dayanır; ardından bu özellikler Naive Bayes, Destek Vektör Makinesi gibi makine öğrenimi sınıflandırıcılarını eğitmek için kullanılır (SVM), Rastgele Orman (RF), Stokastik Gradyan İnişi (SGD)ve Lojistik Regresyon(LR)."
+[Kaynak](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Bu makale, farklı ML alanlarını birleştirmenin, sahte haberlerin yayılmasını durdurmaya ve gerçek zararı önlemeye yardımcı olabilecek ilginç sonuçlar üretebileceğini göstermektedir; bu durumda, COVID tedavileri hakkında yayılan söylentilerin şiddet olaylarını tetiklemesi bir motivasyondu.
+Bu makale, farklı makine öğrenimi alanlarını birleştirmenin, sahte haberlerin yayılmasını ve gerçek zararlara yol açmasını önlemeye yardımcı olabilecek ilginç sonuçlar verebileceğini gösteriyor. Bu örnekte çıkış noktası, kalabalık şiddetini kışkırtan COVID tedavileri hakkındaki söylentilerin yayılmasıydı.
 
-### Müze ML
+### Müzelerde makine öğrenimi
 
-Müzeler, koleksiyonları kataloglama ve dijitalleştirme ile eserler arasındaki bağlantıları bulmayı kolaylaştıran bir AI devriminin eşiğindedir. [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) gibi projeler, Vatikan Arşivleri gibi erişilemeyen koleksiyonların sırlarını açığa çıkarmaya yardımcı oluyor. Ancak, müzelerin iş yönü de ML modellerinden faydalanmaktadır.
+Müzeler, yapay zekâ devriminin eşiğinde. Teknoloji ilerledikçe koleksiyonları kataloglamak ve dijitalleştirmek, ayrıca eserler arasındaki bağlantıları bulmak kolaylaşıyor. Şu tür projeler [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) Vatikan Arşivleri gibi erişilemeyen koleksiyonların gizemlerini çözmeye yardımcı oluyor. Ancak müzelerin işleyişi de makine öğrenimi modellerinden yararlanıyor.
 
-Örneğin, Chicago Sanat Enstitüsü, ziyaretçilerin neyle ilgilendiğini ve sergilere ne zaman katılacaklarını tahmin etmek için modeller oluşturdu. Amaç, her ziyaretçinin müzeyi ziyaret ettiğinde bireyselleştirilmiş ve optimize edilmiş bir deneyim yaratmaktır. "2017 mali yılında, model katılım ve girişleri yüzde 1 doğrulukla tahmin etti, diyor Andrew Simnick, Chicago Sanat Enstitüsü'nde kıdemli başkan yardımcısı."
-[Referans](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
+Örneğin Chicago Sanat Enstitüsü, izleyicilerin nelerle ilgilendiğini ve sergileri ne zaman ziyaret edeceklerini tahmin etmek için modeller oluşturdu. Amaç, kullanıcı müzeyi her ziyaret ettiğinde kişiselleştirilmiş ve en iyi hâle getirilmiş bir deneyim sunmak. "Chicago Sanat Enstitüsü kıdemli başkan yardımcısı Andrew Simnick'e göre model, 2017 mali yılında katılımı ve ziyaretçi sayısını yüzde 1'lik hata payıyla tahmin etti."
+[Kaynak](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
 ## 🏷 Pazarlama
 
-### Müşteri Segmentasyonu
+### Müşteri segmentasyonu
 
-En etkili pazarlama stratejileri, müşterileri çeşitli gruplara göre farklı şekillerde hedefler. Bu makalede, farklı pazarlama stratejilerini desteklemek için Kümeleme algoritmalarının kullanımı tartışılmaktadır. Farklılaştırılmış pazarlama, şirketlerin marka bilinirliğini artırmasına, daha fazla müşteriye ulaşmasına ve daha fazla para kazanmasına yardımcı olur.
-[Referans](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+En etkili pazarlama stratejileri, çeşitli gruplandırmalara dayanarak müşterileri farklı şekillerde hedefler. Kümeleme analizi, daha hedefli pazarlama için müşteri gruplarını belirlemeye yardımcı olabilir. Pazarlamada kümeleme analizi hakkındaki bu [genel bakıştan](https://business.adobe.com/blog/basics/cluster-analysis).
 
-## 🚀 Zorluk
+## 🚀 Görev
 
-Bu müfredatta öğrendiğiniz tekniklerden faydalanan başka bir sektörü belirleyin ve bu sektörün ML'yi nasıl kullandığını keşfedin.
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ml/)
+Bu müfredatta öğrendiğiniz tekniklerden bazılarından yararlanan başka bir sektör belirleyin ve bu sektörün makine öğrenimini nasıl kullandığını keşfedin.
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/50)
 
-Wayfair veri bilimi ekibinin, şirketlerinde makine öğrenimini nasıl kullandıklarına dair birkaç ilginç videosu var. [Göz atmaya değer](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+## Gözden Geçirme ve Bireysel Çalışma
+
+Wayfair'in veri bilimi ekibinin, şirketlerinde makine öğrenimini nasıl kullandıklarını anlattığı birkaç ilginç videosu var. Bir göz [atmaya değer](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Ödev
 
-[Bir ML hazine avı](assignment.md)
+[Makine öğrenimi keşif görevi](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

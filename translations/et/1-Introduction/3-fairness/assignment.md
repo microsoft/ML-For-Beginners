@@ -1,18 +1,18 @@
-# Uuri vastutustundliku tehisintellekti tööriistakomplekti
+# Uuri Responsible AI Toolboxi
 
 ## Juhised
 
-Selles õppetükis õppisite tundma vastutustundliku tehisintellekti tööriistakomplekti, mis on „avatud lähtekoodiga, kogukonna juhitud projekt, mille eesmärk on aidata andmeteadlastel analüüsida ja parandada tehisintellekti süsteeme.“ Selle ülesande jaoks uurige üht RAI Toolboxi [märkmikku](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb) ja esitage oma leiud paberis või esitluses.
+Selles tunnis õppisid tundma Responsible AI Toolboxi, „avatud lähtekoodiga ja kogukonna juhitavat projekti, mis aitab andmeteadlastel tehisintellektisüsteeme analüüsida ja täiustada“. Selle ülesande jaoks tutvu ühe RAI Toolboxi [märkmikuga](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb) ning esita oma tähelepanekud kirjalikus töös või ettekandes.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidiskõlbulik | Piisav | Vajab paranemist |
-| -------- | -------------- | ------ | ---------------- |
-|          | Esitatakse paber või PowerPoint esitlus, mis käsitleb Fairlearni süsteeme, käivitatud märkmikku ja tehtud järeldusi | Esitatakse paber ilma järeldusteta | Paberit ei esitata |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+|          |  Esitatakse kirjalik töö või PowerPointi esitlus, milles käsitletakse Fairlearni süsteeme, kasutatud märkmikku ja selle käitamisel tehtud järeldusi        |   Esitatakse kirjalik töö, milles järeldused puuduvad       |  Kirjalikku tööd ei esitata                 |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:
-See dokument on tõlgitud kasutades tehisintellektil põhinevat tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument selle algkeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta mingite arusaamatuste või valesti mõistmiste eest, mis võivad tekkida selle tõlke kasutamisel.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

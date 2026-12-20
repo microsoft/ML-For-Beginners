@@ -1,47 +1,47 @@
-# Introduktion till förstärkningsinlärning och Q-lärande
+# Introduktion till förstärkningsinlärning och Q-inlärning
 
-![Sammanfattning av förstärkning inom maskininlärning i en sketchnote](../../../../translated_images/sv/ml-reinforcement.94024374d63348db.webp)
+![Sammanfattning av förstärkningsinlärning inom maskininlärning i en sketchnote](../../../../translated_images/sv/ml-reinforcement.94024374d63348db.webp)
 > Sketchnote av [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Förstärkningsinlärning involverar tre viktiga begrepp: agenten, vissa tillstånd och en uppsättning handlingar per tillstånd. Genom att utföra en handling i ett specificerat tillstånd får agenten en belöning. Föreställ dig igen datorspelet Super Mario. Du är Mario, du är i en spelnivå, stående bredvid en klippkant. Ovanför dig finns en mynt. Du som Mario, i en spelnivå, på en specifik position ... det är ditt tillstånd. Att flytta ett steg åt höger (en handling) skulle få dig att falla över kanten, och det skulle ge dig ett lågt numeriskt poäng. Men att trycka på hoppknappen skulle låta dig få en poäng och du skulle överleva. Det är ett positivt resultat och det borde belöna dig med ett positivt numeriskt poäng.
+Förstärkningsinlärning omfattar tre viktiga begrepp: agenten, olika tillstånd och en uppsättning handlingar för varje tillstånd. När agenten utför en handling i ett visst tillstånd får den en belöning. Föreställ dig återigen datorspelet Super Mario. Du är Mario i en spelvärld, och står bredvid kanten av ett stup. Ovanför dig finns ett mynt. Att du är Mario på en spelbana, på en viss position ... det är ditt tillstånd. Att ta ett steg åt höger (en handling) tar dig över kanten, vilket skulle ge dig ett lågt numeriskt poängtal. Men om du trycker på hoppknappen får du en poäng och överlever. Det är ett positivt resultat och bör ge dig ett positivt numeriskt poängtal.
 
-Genom att använda förstärkningsinlärning och en simulator (spelet), kan du lära dig hur du spelar spelet för att maximera belöningen som är att överleva och samla så många poäng som möjligt.
+Genom att använda förstärkningsinlärning och en simulator (spelet), kan du lära dig hur du spelar spelet för att maximera belöningen, det vill säga överleva och få så många poäng som möjligt.
 
 [![Introduktion till förstärkningsinlärning](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Klicka på bilden ovan för att höra Dmitry diskutera förstärkningsinlärning
+> 🎥 Klicka på bilden ovan för att höra Dmitry prata om förstärkningsinlärning
 
-## [För-frågesport](https://ff-quizzes.netlify.app/en/ml/)
+## [Förberedande quiz](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
 ## Förkunskaper och installation
 
-I denna lektion kommer vi att experimentera med lite kod i Python. Du bör kunna köra Jupyter Notebook-koden från denna lektion, antingen på din dator eller någonstans i molnet.
+I den här lektionen ska vi experimentera med Python-kod. Du bör kunna köra Jupyter Notebook-koden från lektionen, antingen på din dator eller någonstans i molnet.
 
-Du kan öppna [lektionen notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) och gå igenom denna lektion för att bygga.
+Du kan öppna [lektionens notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) och följa lektionen medan du bygger.
 
-> **Notera:** Om du öppnar denna kod från molnet, behöver du också hämta filen [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), som används i notebook-koden. Lägg den i samma mapp som notebookfilen.
+> **Obs:** Om du öppnar den här koden från molnet måste du också hämta [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) filen, som används i notebook-koden. Lägg den i samma katalog som notebook-filen. Se till att `numpy`, `matplotlib`och `opencv-python` är installerade (`pip install numpy matplotlib opencv-python`), eftersom `rlboard.py` använder OpenCV (`cv2`) för att återge spelplanen.
 
 ## Introduktion
 
-I denna lektion ska vi utforska världen av **[Peter och vargen](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, inspirerad av en musikalisk folksaga av en rysk kompositör, [Sergej Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Vi ska använda **förstärkningsinlärning** för att låta Peter utforska sin omgivning, samla läckra äpplen och undvika vargen.
+I den här lektionen utforskar vi världen i **[Peter och vargen](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, som bygger på en musikalisk saga av den ryske kompositören [Sergej Prokofjev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Vi använder **förstärkningsinlärning** för att låta Peter utforska sin omgivning, samla goda äpplen och undvika att möta vargen.
 
-**Förstärkningsinlärning** (RL) är en inlärningsteknik som låter oss lära oss ett optimalt beteende för en **agent** i en viss **miljö** genom att genomföra många experiment. En agent i denna miljö ska ha något slags **mål**, definierat av en **belöningsfunktion**.
+**Förstärkningsinlärning** (FI) är en inlärningsteknik som låter oss lära oss ett optimalt beteende hos en **agent** i en viss **omgivning** genom att utföra många experiment. En agent i den här omgivningen bör ha ett **mål**, som definieras av en **belöningsfunktion**.
 
-## Miljön
+## Omgivningen
 
-För enkelhetens skull, låt oss betrakta Peters värld som en kvadratisk spelplan med storleken `width` x `height`, så här:
+För enkelhetens skull kan vi betrakta Peters värld som en kvadratisk spelplan med storleken `width` x `height`, så här:
 
-![Peters miljö](../../../../translated_images/sv/environment.40ba3cb66256c93f.webp)
+![Peters omgivning](../../../../translated_images/sv/environment.40ba3cb66256c93f.webp)
 
-Varje cell i denna spelplan kan vara:
+Varje ruta på spelplanen kan innehålla något av följande:
 
 * **mark**, där Peter och andra varelser kan gå.
-* **vatten**, där du uppenbarligen inte kan gå.
-* ett **träd** eller **gräs**, en plats där du kan vila.
-* ett **äpple**, som representerar något Peter skulle bli glad att hitta för att mata sig själv.
+* **vatten**, där man naturligtvis inte kan gå.
+* ett **träd** eller **gräs**, en plats där man kan vila.
+* ett **äpple**, som föreställer något Peter gärna hittar för att få mat.
 * en **varg**, som är farlig och bör undvikas.
 
-Det finns ett separat Pythonmodul, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), som innehåller koden för att arbeta med denna miljö. Eftersom denna kod inte är viktig för att förstå våra koncept, kommer vi att importera modulen och använda den för att skapa spelplanen (kodblock 1):
+Det finns en separat Python-modul [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), som innehåller koden för att arbeta med den här omgivningen. Eftersom koden inte är viktig för att förstå våra begrepp importerar vi modulen och använder den för att skapa exempelspelplanen (kodblock 1):
 
 ```python
 from rlboard import *
@@ -52,63 +52,63 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Denna kod bör skriva ut en bild av miljön liknande den ovan.
+Den här koden bör skriva ut en bild av omgivningen som liknar den ovan.
 
 ## Handlingar och policy
 
-I vårt exempel skulle Peters mål vara att hitta ett äpple, samtidigt som han undviker vargen och andra hinder. För att göra detta kan han i princip gå runt tills han hittar ett äpple.
+I vårt exempel är Peters mål att hitta ett äpple och samtidigt undvika vargen och andra hinder. För att göra det kan han helt enkelt gå omkring tills han hittar ett äpple.
 
-Därför kan han i varje position välja mellan följande handlingar: upp, ner, vänster och höger.
+Därför kan han på varje position välja mellan följande handlingar: upp, ned, vänster och höger.
 
-Vi definierar dessa handlingar som en ordbok, och kopplar dem till par med motsvarande koordinatförändringar. Till exempel skulle att gå åt höger (`R`) motsvara paret `(1,0)`. (kodblock 2):
+Vi definierar dessa handlingar som en ordlista och kopplar dem till par av motsvarande koordinatförändringar. Att till exempel gå åt höger (`R`) motsvarar ett par `(1,0)`. (kodblock 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Sammanfattningsvis är strategin och målet i detta scenario följande:
+Sammanfattningsvis ser strategin och målet för det här scenariot ut så här:
 
-- **Strategin**, för vår agent (Peter) definieras av en så kallad **policy**. En policy är en funktion som returnerar handlingen vid varje givet tillstånd. I vårt fall representeras problemtillståndet av spelplanen, inklusive spelarens aktuella position.
+- **Strategin**, för vår agent (Peter) definieras av en så kallad **policy**. En policy är en funktion som returnerar handlingen för ett givet tillstånd. I vårt fall representeras problemets tillstånd av spelplanen, inklusive spelarens aktuella position.
 
-- **Målet** med förstärkningsinlärning är att så småningom lära sig en bra policy som gör att vi kan lösa problemet effektivt. Men som en baslinje kan vi betrakta den enklaste policyn som kallas **random walk**.
+- **Målet**, med förstärkningsinlärning är att så småningom lära sig en bra policy som gör att vi kan lösa problemet effektivt. Som utgångspunkt ska vi dock betrakta den enklaste policyn, som kallas **slumpmässig förflyttning**.
 
-## Random walk
+## Slumpmässig förflyttning
 
-Låt oss först lösa vårt problem genom att implementera en random walk-strategi. Med random walk väljer vi slumpmässigt nästa handling från tillåtna handlingar, tills vi når äpplet (kodblock 3).
+Låt oss först lösa problemet genom att implementera en strategi med slumpmässig förflyttning. Då väljer vi slumpmässigt nästa handling bland de tillåtna handlingarna tills vi når äpplet (kodblock 3).
 
-1. Implementera random walk med koden nedan:
+1. Implementera slumpmässig förflyttning med koden nedan:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # antal steg
-        # sätt startposition
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # framgång!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # uppäten av varg eller drunknad
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # genomför själva flytten
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    Anropet till `walk` bör returnera längden på motsvarande väg, vilket kan variera från körning till körning.
+    Anropet till `walk` bör returnera längden på den aktuella vägen, som kan variera från en körning till en annan. 
 
-1. Kör walk-experimentet flera gånger (t.ex. 100), och skriv ut den resulterande statistiken (kodblock 4):
+1. Kör förflyttningsexperimentet flera gånger (till exempel 100), och skriv ut den resulterande statistiken (kodblock 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Låt oss först lösa vårt problem genom att implementera en random walk-strate
     print_statistics(random_policy)
     ```
 
-    Observera att den genomsnittliga längden av en väg är runt 30-40 steg, vilket är ganska mycket med tanke på att det genomsnittliga avståndet till närmaste äpple är omkring 5-6 steg.
+    Observera att en vägs genomsnittliga längd är omkring 30–40 steg, vilket är ganska mycket med tanke på att det genomsnittliga avståndet till närmaste äpple är omkring 5–6 steg.
 
-    Du kan också se hur Peters rörelse ser ut under random walk:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Peters random walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
 ## Belöningsfunktion
 
-För att göra vår policy mer intelligent behöver vi förstå vilka rörelser som är "bättre" än andra. För att göra detta behöver vi definiera vårt mål.
+För att göra vår policy mer intelligent behöver vi förstå vilka förflyttningar som är ”bättre” än andra. För att göra det måste vi definiera vårt mål.
 
-Målet kan definieras i termer av en **belöningsfunktion**, som returnerar ett poängvärde för varje tillstånd. Ju högre nummer, desto bättre belöningsfunktion. (kodblock 5)
+Målet kan definieras med hjälp av en **belöningsfunktion**, som returnerar ett poängvärde för varje tillstånd. Ju högre tal, desto bättre är belöningsfunktionen. (kodblock 5)
 
 ```python
 move_reward = -0.1
@@ -154,70 +154,70 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-En intressant sak med belöningsfunktioner är att i de flesta fall *får vi bara en betydande belöning i slutet av spelet*. Det betyder att vår algoritm på något sätt bör komma ihåg "bra" steg som leder till en positiv belöning i slutet, och öka deras vikt. På samma sätt bör alla steg som leder till dåliga resultat motverkas.
+En intressant sak med belöningsfunktioner är att vi i de flesta fall *bara får en betydande belöning i slutet av spelet*. Det innebär att vår algoritm på något sätt bör komma ihåg ”bra” steg som leder till en positiv belöning i slutet och öka deras betydelse. På samma sätt bör alla förflyttningar som leder till dåliga resultat motverkas.
 
-## Q-lärande
+## Q-inlärning
 
-En algoritm som vi ska diskutera här kallas **Q-lärande**. I denna algoritm definieras policyn av en funktion (eller datastruktur) kallad en **Q-tabell**. Den registrerar "godheten" hos varje handling i ett givet tillstånd.
+En algoritm som vi ska gå igenom här kallas **Q-inlärning**. I den här algoritmen definieras policyn av en funktion (eller en datastruktur) som kallas en **Q-tabell**. Den registrerar hur ”bra” varje handling är i ett givet tillstånd.
 
-Den kallas Q-tabell eftersom det ofta är bekvämt att representera den som en tabell eller flerdimensionell array. Eftersom vår spelplan har dimensionerna `width` x `height`, kan vi representera Q-tabellen med en numpy-array med formen `width` x `height` x `len(actions)`: (kodblock 6)
+Den kallas en Q-tabell eftersom det ofta är praktiskt att representera den som en tabell eller flerdimensionell array. Eftersom vår spelplan har dimensionerna `width` x `height`, kan vi representera Q-tabellen med en numpy-array med formen `width` x `height` x `len(actions)`: (kodblock 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
-Observera att vi initialiserar alla värden i Q-tabellen med ett lika värde, i vårt fall - 0.25. Detta motsvarar "random walk"-policyn, eftersom alla rörelser i varje tillstånd är lika bra. Vi kan skicka Q-tabellen till `plot`-funktionen för att visualisera tabellen på spelplanen: `m.plot(Q)`.
+Lägg märke till att vi initierar alla värden i Q-tabellen med samma värde, i vårt fall 0,25. Det motsvarar policyn med ”slumpmässig förflyttning”, eftersom alla förflyttningar i varje tillstånd är lika bra. Vi kan skicka Q-tabellen till `plot` funktionen för att visualisera tabellen på spelplanen: `m.plot(Q)`.
 
-![Peters miljö](../../../../translated_images/sv/env_init.04e8f26d2d60089e.webp)
+![Peters omgivning](../../../../translated_images/sv/env_init.04e8f26d2d60089e.webp)
 
-I mitten av varje cell finns en "pil" som indikerar den föredragna rörelseriktningen. Eftersom alla riktningar är lika visas en punkt.
+I mitten av varje ruta finns en ”pil” som anger den föredragna rörelseriktningen. Eftersom alla riktningar är likvärdiga visas en punkt.
 
-Nu behöver vi köra simuleringen, utforska vår miljö och lära oss en bättre fördelning av Q-tabellvärden, vilket gör att vi kan hitta vägen till äpplet mycket snabbare.
+Nu behöver vi köra simuleringen, utforska omgivningen och lära oss en bättre fördelning av Q-tabellens värden. Då kan vi hitta vägen till äpplet mycket snabbare.
 
-## Kärnan i Q-lärande: Bellmans ekvation
+## Kärnan i Q-inlärning: Bellmanekvationen
 
-När vi börjar röra oss kommer varje handling att ha en motsvarande belöning, dvs. vi kan teoretiskt välja nästa handling baserat på högsta omedelbara belöning. Men i de flesta tillstånd kommer rörelsen inte att uppnå vårt mål att nå äpplet, och därför kan vi inte omedelbart bestämma vilken riktning som är bättre.
+När vi börjar röra oss får varje handling en motsvarande belöning. I teorin kan vi alltså välja nästa handling utifrån den högsta omedelbara belöningen. I de flesta tillstånd leder förflyttningen dock inte till målet att nå äpplet, och därför kan vi inte direkt avgöra vilken riktning som är bättre.
 
-> Kom ihåg att det inte är det omedelbara resultatet som är viktigt, utan snarare det slutgiltiga resultatet som vi får i slutet av simuleringen.
+> Kom ihåg att det inte är det omedelbara resultatet som spelar roll, utan slutresultatet som vi får i slutet av simuleringen.
 
-För att ta hänsyn till denna fördröjda belöning behöver vi använda principerna för **[dynamisk programmering](https://en.wikipedia.org/wiki/Dynamic_programming)**, som låter oss tänka på vårt problem rekursivt.
+För att ta hänsyn till den fördröjda belöningen behöver vi använda principerna för **[dynamisk programmering](https://en.wikipedia.org/wiki/Dynamic_programming)**, som låter oss tänka rekursivt kring problemet.
 
-Anta att vi nu är i tillståndet *s*, och vi vill gå till nästa tillstånd *s'*. Genom att göra detta får vi den omedelbara belöningen *r(s,a)*, definierad av belöningsfunktionen, plus någon framtida belöning. Om vi antar att vår Q-tabell korrekt speglar "attraktiviteten" av varje handling, kommer vi i tillstånd *s'* att välja en handling *a'* som motsvarar maxvärdet av *Q(s',a')*. Alltså kommer den bästa möjliga framtida belöningen vi kan få i tillstånd *s* att definieras som `max`<sub>a'</sub>*Q(s',a')* (maximum här beräknas över alla möjliga handlingar *a'* i tillstånd *s'*).
+Anta att vi nu befinner oss i tillståndet *s*, och vill gå till nästa tillstånd *s'*. Genom att göra det får vi den omedelbara belöningen *r(s,a)*, som definieras av belöningsfunktionen, samt en framtida belöning. Om vi antar att vår Q-tabell korrekt återspeglar hur ”attraktiv” varje handling är, väljer vi i tillståndet *s'* en handling *a* som motsvarar det högsta värdet på *Q(s',a')*. Den bästa möjliga framtida belöningen vi kan få i tillståndet *s* definieras då som `max`<sub>a'</sub>*Q(s',a')* (maximum beräknas här över alla möjliga handlingar *a'* i tillståndet *s'*).
 
-Detta ger **Bellmans formel** för att beräkna värdet i Q-tabellen i tillstånd *s*, givet handling *a*:
+Detta ger **Bellmanformeln** för att beräkna värdet i Q-tabellen för tillståndet *s*, givet handlingen *a*:
 
-<img src="../../../../translated_images/sv/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/sv/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
-Här är γ den så kallade **diskonteringsfaktorn** som avgör i vilken utsträckning du bör föredra nuvarande belöning framför framtida belöning och vice versa.
+Här är γ den så kallade **diskonteringsfaktorn** som avgör i vilken grad du bör föredra den aktuella belöningen framför den framtida belöningen, och tvärtom.
 
 ## Inlärningsalgoritm
 
 Med ekvationen ovan kan vi nu skriva pseudokod för vår inlärningsalgoritm:
 
-* Initiera Q-tabellen Q med lika siffror för alla tillstånd och handlingar
-* Sätt inlärningshastighet α ← 1
+* Initiera Q-tabellen Q med samma tal för alla tillstånd och handlingar
+* Sätt inlärningshastigheten α ← 1
 * Upprepa simuleringen många gånger
-   1. Starta på slumpmässig position
+   1. Börja på en slumpmässig position
    1. Upprepa
-        1. Välj en handling *a* i tillstånd *s*
-        2. Utför handlingen genom att röra dig till ett nytt tillstånd *s'*
-        3. Om vi stöter på slutet av spelet eller total belöning är för låg - avsluta simuleringen  
+        1. Välj en handling *a* i tillståndet *s*
+        2. Utför handlingen genom att gå till ett nytt tillstånd *s'*
+        3. Om vi når ett spelslutsvillkor eller den totala belöningen är för liten avslutar vi simuleringen  
         4. Beräkna belöningen *r* i det nya tillståndet
-        5. Uppdatera Q-funktionen enligt Bellmans ekvation: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        5. Uppdatera Q-funktionen enligt Bellmanekvationen: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
         7. Uppdatera den totala belöningen och minska α.
 
-## Exploatera vs. utforska
+## Utnyttja eller utforska
 
-I algoritmen ovan specificerade vi inte exakt hur vi ska välja en handling vid steg 2.1. Om vi väljer handlingen slumpmässigt kommer vi att slumpmässigt **utforska** miljön, och vi kommer sannolikt att dö ofta samt utforska områden där vi normalt inte skulle gå. Ett alternativ är att **exploatera** Q-tabellens värden som vi redan känner till, och därmed välja den bästa handlingen (med högre Q-tabellvärde) i tillstånd *s*. Detta kommer dock att hindra oss från att utforska andra tillstånd, och det är troligt att vi inte hittar den optimala lösningen.
+I algoritmen ovan angav vi inte exakt hur vi ska välja en handling i steg 2.1. Om vi väljer handlingen slumpmässigt kommer vi att utforska **omgivningen** slumpmässigt, och det är också ganska troligt att vi ofta dör och utforskar områden som vi normalt inte skulle gå till. Ett alternativ är att **utnyttja** de Q-tabellsvärden vi redan känner till och därmed välja den bästa handlingen (med ett högre Q-tabellvärde) i tillståndet *s*. Detta hindrar oss dock från att utforska andra tillstånd, och det är troligt att vi då inte hittar den optimala lösningen.
 
-Därför är det bästa tillvägagångssättet att hitta en balans mellan utforskning och exploatering. Detta kan göras genom att välja handling i tillstånd *s* med sannolikhet proportionell mot värdena i Q-tabellen. I början, när Q-tabellens värden är lika, motsvarar det ett slumpmässigt val, men när vi lär oss mer om vår miljö skulle vi sannolikt följa den optimala vägen samtidigt som agenten får välja den outforskade vägen då och då.
+Det bästa är alltså att hitta en balans mellan utforskning och utnyttjande. Det kan vi göra genom att välja handling i tillståndet *s* med sannolikheter som står i proportion till värdena i Q-tabellen. I början, när alla värden i Q-tabellen är likadana, motsvarar det ett slumpmässigt val. Men när vi lär oss mer om omgivningen blir det mer sannolikt att vi följer den optimala vägen, samtidigt som agenten då och då får välja en outforskad väg.
 
-## Python-implementation
+## Python-implementering
 
-Vi är nu redo att implementera inlärningsalgoritmen. Innan dess behöver vi en funktion som konverterar godtyckliga siffror i Q-tabellen till en vektor av sannolikheter för motsvarande handlingar.
+Nu är vi redo att implementera inlärningsalgoritmen. Innan vi gör det behöver vi också en funktion som omvandlar godtyckliga tal i Q-tabellen till en sannolikhetsvektor för motsvarande handlingar.
 
-1. Skapa funktionen `probs()`:
+1. Skapa en funktion `probs()`:
 
     ```python
     def probs(v,eps=1e-4):
@@ -226,43 +226,43 @@ Vi är nu redo att implementera inlärningsalgoritmen. Innan dess behöver vi en
         return v
     ```
 
-    Vi lägger till några `eps` till den ursprungliga vektorn för att undvika division med 0 i det initiala fallet, när alla komponenter i vektorn är identiska.
+    Vi lägger till några `eps` i den ursprungliga vektorn för att undvika division med 0 i det inledande fallet, när alla vektorns komponenter är identiska.
 
-Kör sedan inlärningsalgoritmen under 5000 experiment, även kallade **epoker**: (kodblock 8)
+Kör inlärningsalgoritmen genom 5000 experiment, som också kallas **epoker**: (kodblock 8)
 ```python
-    for epoch in range(5000):
-    
-        # Välj startpunkt
-        m.random_start()
-        
-        # Börja resa
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # vi tillåter spelaren att röra sig utanför spelbrädet, vilket avslutar episoden
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
-Efter att ha kört denna algoritm bör Q-tabellen uppdateras med värden som definierar attraktionskraften för olika handlingar vid varje steg. Vi kan försöka visualisera Q-tabellen genom att rita en vektor i varje cell som pekar i önskad rörelseriktning. För enkelhetens skull ritar vi en liten cirkel istället för ett pilhuvud.
+När algoritmen har körts bör Q-tabellen ha uppdaterats med värden som anger hur attraktiva olika handlingar är i varje steg. Vi kan försöka visualisera Q-tabellen genom att rita en vektor i varje ruta som pekar i den önskade rörelseriktningen. För enkelhetens skull ritar vi en liten cirkel i stället för en pilspets.
 
-<img src="../../../../translated_images/sv/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/sv/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
 ## Kontrollera policyn
 
-Eftersom Q-tabellen listar "attraktiviteten" för varje handling i varje tillstånd är det ganska enkelt att använda den för att definiera effektiv navigering i vår värld. I det enklaste fallet kan vi välja handlingen som motsvarar högst Q-tabellvärde: (kodblock 9)
+Eftersom Q-Table listar hur ”attraktiva” de olika handlingarna är i varje tillstånd är det ganska enkelt att använda den för att definiera en effektiv navigering i vår värld. I det enklaste fallet kan vi välja den handling som motsvarar det högsta värdet i Q-Table: (kodblock 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
-
-> Om du provar koden ovan flera gånger kan du märka att den ibland "fastnar" och att du behöver trycka på STOP-knappen i anteckningsboken för att avbryta den. Detta händer eftersom det kan finnas situationer där två tillstånd "pekar" på varandra när det gäller optimal Q-värde, vilket gör att agenten hamnar i att röra sig mellan dessa tillstånd på obestämd tid.
+> Om du kör koden ovan flera gånger kanske du märker att den ibland ”hänger sig”, och att du måste trycka på STOP-knappen i anteckningsboken för att avbryta den. Det beror på att det kan uppstå situationer där två tillstånd ”pekar” på varandra vad gäller optimalt Q-värde. Då fortsätter agenten att röra sig mellan dessa tillstånd i all oändlighet.
 
 ## 🚀Utmaning
 
-> **Uppgift 1:** Ändra `walk`-funktionen för att begränsa den maximala längden på sökvägen till ett visst antal steg (säg 100), och se hur koden ovan ibland returnerar detta värde.
+> **Uppgift 1:** Ändra `walk` funktionen så att den begränsar den maximala banlängden till ett visst antal steg (säg 100), och se hur koden ovan ibland returnerar det här värdet.
 
-> **Uppgift 2:** Ändra `walk`-funktionen så att den inte går tillbaka till platser där den redan har varit tidigare. Detta förhindrar att `walk` hamnar i en loop, men agenten kan ändå bli "fast" på en plats som den inte kan ta sig ifrån.
+> **Uppgift 2:** Ändra `walk` funktionen så att den inte går tillbaka till platser den redan har besökt. Det här hindrar `walk` från att hamna i en loop, men agenten kan fortfarande bli ”fast” på en plats som den inte kan ta sig bort från.
 
 ## Navigering
 
-En bättre navigeringspolicy skulle vara den vi använde under träningen, som kombinerar utnyttjande och utforskning. I denna policy kommer vi att välja varje handling med en viss sannolikhet, proportionell mot värdena i Q-tabellen. Denna strategi kan fortfarande leda till att agenten återvänder till en position den redan har utforskat, men som du kan se i koden nedan, resulterar det i en mycket kort genomsnittlig väg till önskad plats (kom ihåg att `print_statistics` kör simuleringen 100 gånger): (kodblock 10)
+En bättre navigeringspolicy vore den vi använde under träningen, som kombinerar exploatering och utforskning. Med den här policyn väljer vi varje handling med en viss sannolikhet, proportionell mot värdena i Q-Table. Den här strategin kan fortfarande göra att agenten återvänder till en plats den redan har utforskat, men som du kan se av koden nedan ger den en mycket kort genomsnittlig väg till den önskade platsen (kom ihåg att `print_statistics` kör simuleringen 100 gånger): (kodblock 10)
 
 ```python
 def qpolicy(m):
@@ -297,27 +296,27 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Efter att ha kört denna kod bör du få en mycket kortare genomsnittlig väglängd än tidigare, i intervallet 3-6.
+När du har kört den här koden bör du få en mycket kortare genomsnittlig banlängd än tidigare, i intervallet 3–6.
 
 ## Undersöka inlärningsprocessen
 
-Som vi har nämnt är inlärningsprocessen en balans mellan utforskning och utnyttjande av tillägnad kunskap om problemets struktur. Vi har sett att resultaten av inlärningen (förmågan att hjälpa en agent att hitta en kort väg till målet) har förbättrats, men det är också intressant att observera hur den genomsnittliga väglängden beter sig under inlärningsprocessen:
+Som vi har nämnt är inlärningsprocessen en balans mellan utforskning och utnyttjande av den kunskap man har fått om problemområdets struktur. Vi har sett att resultaten av inlärningen (förmågan att hjälpa en agent att hitta en kort väg till målet) har förbättrats, men det är också intressant att se hur den genomsnittliga banlängden förändras under inlärningsprocessen:
 
-<img src="../../../../translated_images/sv/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/sv/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
-Slutsatserna av inlärningen kan sammanfattas som:
+Inlärningen kan sammanfattas så här:
 
-- **Genomsnittlig väglängd ökar**. Det vi ser här är att väglängden först ökar. Detta beror sannolikt på att när vi inte vet något om miljön är vi sannolika att fastna i dåliga tillstånd, vatten eller varg. När vi lär oss mer och börjar använda denna kunskap kan vi utforska miljön längre, men vi vet fortfarande inte var äpplena finns så bra.
+- **Den genomsnittliga banlängden ökar**. Här ser vi att den genomsnittliga banlängden först ökar. Det beror troligen på att vi, när vi inte vet något om miljön, lätt hamnar i dåliga tillstånd, som vatten eller varg. När vi lär oss mer och börjar använda den kunskapen kan vi utforska miljön längre, men vi vet fortfarande inte särskilt väl var äpplena finns.
 
-- **Väglängd minskar när vi lär oss mer**. När vi lärt oss tillräckligt blir det lättare för agenten att nå målet, och väglängden börjar minska. Vi är dock fortfarande öppna för utforskning, så vi avviker ofta från den bästa vägen och utforskar nya alternativ, vilket gör vägen längre än optimalt.
+- **Banlängden minskar i takt med att vi lär oss mer**. När vi har lärt oss tillräckligt blir det lättare för agenten att nå målet, och banlängden börjar minska. Vi fortsätter dock att utforska, så vi avviker ofta från den bästa vägen och undersöker nya alternativ, vilket gör banan längre än den optimala.
 
-- **Längden ökar abrupt**. Vad vi också observerar i denna graf är att längden vid någon punkt ökade abrupt. Detta indikerar den stokastiska naturen i processen, och att vi vid någon punkt kan "förstöra" koefficienterna i Q-tabellen genom att skriva över dem med nya värden. Detta bör idealiskt minimeras genom att minska inlärningshastigheten (till exempel mot slutet av träningen justerar vi endast värdena i Q-tabellen med ett litet värde).
+- **Banlängden ökar plötsligt**. Vi ser också i diagrammet att banlängden vid ett tillfälle ökade plötsligt. Det visar att processen är stokastisk och att vi ibland kan ”förstöra” Q-Table-koefficienterna genom att skriva över dem med nya värden. Detta bör helst minimeras genom att sänka inlärningstakten (till exempel genom att bara justera Q-Table-värdena lite i slutet av träningen).
 
-Överlag är det viktigt att komma ihåg att framgången och kvaliteten på inlärningsprocessen i hög grad beror på parametrar, såsom inlärningshastighet, minskning av inlärningshastighet och diskonteringsfaktor. Dessa kallas ofta **hyperparametrar** för att skilja dem från **parametrar**, som vi optimerar under träningen (till exempel koefficienterna i Q-tabellen). Processen att hitta de bästa hyperparametervärdena kallas **hyperparameteroptimering** och förtjänar ett eget ämne.
+Sammantaget är det viktigt att komma ihåg att inlärningsprocessens framgång och kvalitet i hög grad beror på parametrar som inlärningstakt, avtagande inlärningstakt och diskonteringsfaktor. Dessa kallas ofta **hyperparametrar**, för att skilja dem från **parametrar**, som vi optimerar under träningen (till exempel Q-Table-koefficienter). Processen att hitta de bästa värdena för hyperparametrarna kallas **hyperparameteroptimering**, och förtjänar ett eget avsnitt.
 
-## [Quiz efter föreläsning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
-## Uppgift
+## Uppgift 
 [En mer realistisk värld](assignment.md)
 
 ---

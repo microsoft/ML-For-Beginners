@@ -1,34 +1,34 @@
-# Uchambuzi wa Hisia kwa Maoni ya Hoteli
+# Uchanganuzi wa hisia kwa kutumia maoni kuhusu hoteli
 
-Sasa kwa kuwa umechunguza seti ya data kwa undani, ni wakati wa kuchuja safu na kisha kutumia mbinu za NLP kwenye seti ya data ili kupata maarifa mapya kuhusu hoteli.
+Kwa kuwa sasa umechunguza mkusanyiko wa data kwa undani, ni wakati wa kuchuja safu wima na kisha kutumia mbinu za NLP kwenye mkusanyiko huo ili kupata maarifa mapya kuhusu hoteli.
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Uendeshaji wa Kuchuja na Uchambuzi wa Hisia
+### Uchujaji na Uchanganuzi wa Hisia
 
-Kama ulivyogundua, seti ya data ina masuala kadhaa. Baadhi ya safu zimejaa taarifa zisizo na maana, nyingine zinaonekana kuwa si sahihi. Ikiwa ni sahihi, haijulikani jinsi zilivyohesabiwa, na majibu hayawezi kuthibitishwa kwa uhuru kupitia hesabu zako mwenyewe.
+Huenda umeona kuwa mkusanyiko wa data una matatizo kadhaa. Baadhi ya safu wima zimejazwa taarifa zisizofaa, na nyingine zinaonekana kuwa si sahihi. Ikiwa ni sahihi, haijulikani zilikokotolewaje, na majibu hayawezi kuthibitishwa kwa kujitegemea kupitia hesabu zako mwenyewe.
 
-## Zoezi: Usindikaji wa data zaidi kidogo
+## Zoezi: uchakataji zaidi wa data
 
-Safisha data kidogo zaidi. Ongeza safu ambazo zitakuwa muhimu baadaye, badilisha maadili katika safu nyingine, na futa safu fulani kabisa.
+Safisha data zaidi kidogo. Ongeza safu wima zitakazofaa baadaye, badilisha thamani katika safu wima nyingine, na ufute kabisa baadhi ya safu wima.
 
-1. Usindikaji wa awali wa safu
+1. Uchakataji wa awali wa safu wima
 
-   1. Futa `lat` na `lng`
+   1. Ondoa `lat` na `lng`
 
-   2. Badilisha maadili ya `Hotel_Address` na maadili yafuatayo (ikiwa anwani ina jina la jiji na nchi, ibadilishe kuwa jiji na nchi tu).
+   2. Badilisha `Hotel_Address` thamani kwa thamani zifuatazo (ikiwa anwani ina jina la jiji na nchi, ibadilishe iwe jiji na nchi pekee).
 
-      Haya ndiyo majiji na nchi pekee katika seti ya data:
+      Haya ndiyo majiji na nchi pekee katika mkusanyiko wa data:
 
-      Amsterdam, Netherlands
+      Amsterdam, Uholanzi
 
-      Barcelona, Spain
+      Barcelona, Hispania
 
-      London, United Kingdom
+      London, Uingereza
 
-      Milan, Italy
+      Milan, Italia
 
-      Paris, France
+      Paris, Ufaransa
 
       Vienna, Austria 
 
@@ -61,64 +61,64 @@ Safisha data kidogo zaidi. Ongeza safu ambazo zitakuwa muhimu baadaye, badilisha
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Netherlands |    105     |
-      | Barcelona, Spain       |    211     |
-      | London, United Kingdom |    400     |
-      | Milan, Italy           |    162     |
-      | Paris, France          |    458     |
+      | Amsterdam, Uholanzi |    105     |
+      | Barcelona, Hispania       |    211     |
+      | London, Uingereza |    400     |
+      | Milan, Italia           |    162     |
+      | Paris, Ufaransa          |    458     |
       | Vienna, Austria        |    158     |
 
-2. Usindikaji wa safu za Meta-review za Hoteli
+2. Chakata safu wima za Ukaguzi wa Meta wa Hoteli
 
-  1. Futa `Additional_Number_of_Scoring`
+  1. Ondoa `Additional_Number_of_Scoring`
 
-  1. Badilisha `Total_Number_of_Reviews` na idadi ya jumla ya maoni ya hoteli hiyo ambayo kwa kweli yako kwenye seti ya data 
+  1. Badilisha `Total_Number_of_Reviews` kwa jumla ya idadi ya maoni ya hoteli hiyo yaliyomo kwenye mkusanyiko wa data 
 
-  1. Badilisha `Average_Score` na alama yetu iliyohesabiwa wenyewe
+  1. Badilisha `Average_Score` kwa alama tulizokokotoa wenyewe
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Usindikaji wa safu za maoni
+3. Chakata safu wima za maoni
 
-   1. Futa `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` na `days_since_review`
+   1. Ondoa `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` na `days_since_review`
 
-   2. Weka `Reviewer_Score`, `Negative_Review`, na `Positive_Review` kama zilivyo,
+   2. Hifadhi `Reviewer_Score`, `Negative_Review`, na `Positive_Review` kama zilivyo,
      
-   3. Weka `Tags` kwa sasa
+   3. Hifadhi `Tags` kwa sasa
 
-     - Tutafanya baadhi ya operesheni za kuchuja za ziada kwenye tags katika sehemu inayofuata na kisha tags zitafutwa
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Usindikaji wa safu za mtoa maoni
+4. Chakata safu wima za wakaguzi
 
-  1. Futa `Total_Number_of_Reviews_Reviewer_Has_Given`
+  1. Ondoa `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-  2. Weka `Reviewer_Nationality`
+  2. Hifadhi `Reviewer_Nationality`
 
-### Safu za Tag
+### Safu wima za lebo
 
-Safu ya `Tag` ni tatizo kwa kuwa ni orodha (katika mfumo wa maandishi) iliyohifadhiwa kwenye safu. Kwa bahati mbaya, mpangilio na idadi ya sehemu ndogo katika safu hii si sawa kila wakati. Ni vigumu kwa binadamu kutambua misemo sahihi ya kuvutiwa nayo, kwa sababu kuna safu 515,000, na hoteli 1427, na kila moja ina chaguo tofauti kidogo ambazo mtoa maoni anaweza kuchagua. Hapa ndipo NLP inang'aa. Unaweza kuchanganua maandishi na kupata misemo ya kawaida zaidi, na kuhesabu.
+Safu wima ya `Tag` ina tatizo kwa sababu ni orodha (iliyo katika mfumo wa maandishi) iliyohifadhiwa kwenye safu wima. Kwa bahati mbaya, mpangilio na idadi ya sehemu ndogo katika safu wima hii si sawa kila wakati. Ni vigumu kwa mtu kutambua vifungu sahihi vya kuzingatia, kwa sababu kuna safu 515,000 na hoteli 1427, na kila moja ina chaguo tofauti kidogo ambazo mkaguzi anaweza kuchagua. Hapa ndipo NLP hufanya vizuri. Unaweza kuchanganua maandishi na kupata vifungu vinavyojitokeza mara nyingi zaidi, kisha kuhesabu mara vinapotokea.
 
-Kwa bahati mbaya, hatuvutiwi na maneno moja, bali misemo ya maneno mengi (mfano *Safari ya Biashara*). Kuendesha algoriti ya usambazaji wa maneno mengi kwenye data nyingi (6762646 maneno) inaweza kuchukua muda mwingi sana, lakini bila kuangalia data, inaonekana kuwa ni gharama ya lazima. Hapa ndipo uchambuzi wa data wa uchunguzi unakuwa muhimu, kwa sababu umeona sampuli ya tags kama `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']`, unaweza kuanza kuuliza ikiwa inawezekana kupunguza sana usindikaji unaohitaji kufanya. Kwa bahati nzuri, inawezekana - lakini kwanza unahitaji kufuata hatua chache ili kuthibitisha tags za kuvutiwa nazo.
+Kwa bahati mbaya, hatupendezwi na maneno moja moja, bali vifungu vya maneno mengi (kwa mfano, *Safari ya kikazi*). Kuendesha kanuni ya usambazaji wa marudio ya vifungu vya maneno mengi kwenye data nyingi hivyo (maneno 6762646) kunaweza kuchukua muda mrefu sana, lakini bila kuangalia data, ingeonekana kuwa gharama hiyo ni ya lazima. Hapa ndipo uchanganuzi wa data za kiuchunguzi unapokuwa muhimu, kwa sababu umeona sampuli ya lebo kama vile `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , unaweza kuanza kuuliza ikiwa inawezekana kupunguza sana uchakataji unaohitajika. Kwa bahati nzuri, inawezekana—lakini kwanza unahitaji kufuata hatua chache ili kubaini lebo zinazokuvutia.
 
-### Kuchuja tags
+### Kuchuja lebo
 
-Kumbuka kuwa lengo la seti ya data ni kuongeza hisia na safu ambazo zitakusaidia kuchagua hoteli bora (kwa ajili yako mwenyewe au labda mteja anayekuagiza kutengeneza bot ya mapendekezo ya hoteli). Unahitaji kujiuliza ikiwa tags ni muhimu au la katika seti ya data ya mwisho. Hapa kuna tafsiri moja (ikiwa unahitaji seti ya data kwa sababu nyingine tags tofauti zinaweza kubaki/kutolewa):
+Kumbuka kuwa lengo la mkusanyiko wa data ni kuongeza hisia na safu wima zitakazokusaidia kuchagua hoteli bora (kwa ajili yako mwenyewe au labda kwa ajili ya mteja aliyekupa kazi ya kutengeneza roboti ya kupendekeza hoteli). Unahitaji kujiuliza ikiwa lebo zinafaa au hazifai katika mkusanyiko wa data wa mwisho. Hapa kuna tafsiri moja (ikiwa ulihitaji mkusanyiko wa data kwa sababu nyingine, lebo tofauti zinaweza kubaki/nje ya uteuzi):
 
-1. Aina ya safari ni muhimu, na hiyo inapaswa kubaki
-2. Aina ya kikundi cha wageni ni muhimu, na hiyo inapaswa kubaki
-3. Aina ya chumba, suite, au studio ambayo mgeni alikaa si muhimu (hoteli zote zina vyumba vya msingi sawa)
-4. Kifaa ambacho maoni yalitumwa nacho si muhimu
-5. Idadi ya usiku mtoa maoni alikaa *inaweza* kuwa muhimu ikiwa unahusisha kukaa kwa muda mrefu na wao kupenda hoteli zaidi, lakini ni jambo la kubahatisha, na labda si muhimu
+1. Aina ya safari inahusika, na inapaswa kubaki
+2. Aina ya kundi la wageni ni muhimu, na inapaswa kubaki
+3. Aina ya chumba, chumba maalumu au studio aliyokaa mgeni haina umuhimu (hoteli zote zina vyumba vinavyofanana kwa kiasi kikubwa)
+4. Kifaa kilichotumika kutuma maoni hakina umuhimu
+5. Idadi ya usiku ambao mkaguzi alikaa *inaweza* kuwa muhimu ikiwa unahusisha kukaa muda mrefu na kupenda hoteli zaidi, lakini ni hoja dhaifu na huenda haina umuhimu
 
-Kwa muhtasari, **weka aina 2 za tags na ondoa zingine**.
+Kwa muhtasari, **hifadhi aina 2 za lebo na uondoe nyingine**.
 
-Kwanza, hutaki kuhesabu tags hadi ziwe katika muundo bora, kwa hivyo hiyo inamaanisha kuondoa mabano ya mraba na nukuu. Unaweza kufanya hivi kwa njia kadhaa, lakini unataka njia ya haraka zaidi kwa kuwa inaweza kuchukua muda mrefu kusindika data nyingi. Kwa bahati nzuri, pandas ina njia rahisi ya kufanya kila moja ya hatua hizi.
+Kwanza, hutaki kuhesabu lebo kabla hazijawekwa katika muundo bora, kwa hiyo unahitaji kuondoa mabano ya mraba na alama za kunukuu. Unaweza kufanya hivi kwa njia kadhaa, lakini chagua njia ya haraka zaidi kwa sababu kuchakata data nyingi kunaweza kuchukua muda mrefu. Kwa bahati nzuri, pandas ina njia rahisi ya kufanya kila moja ya hatua hizi.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Kila tag inakuwa kitu kama: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
+Kila lebo huwa kitu kama hiki: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Kisha tunakutana na tatizo. Baadhi ya maoni, au safu, zina safu 5, nyingine 3, nyingine 6. Hii ni matokeo ya jinsi seti ya data ilivyoundwa, na ni vigumu kurekebisha. Unataka kupata hesabu ya mara kwa mara ya kila msemo, lakini ziko katika mpangilio tofauti katika kila maoni, kwa hivyo hesabu inaweza kuwa si sahihi, na hoteli inaweza kukosa tag ambayo ilistahili.
+Kisha tunapata tatizo. Baadhi ya maoni, au safu mlalo, zina safu wima 5, nyingine 3, na nyingine 6. Hii ni kutokana na jinsi mkusanyiko wa data ulivyoundwa, na ni vigumu kurekebisha. Unataka kupata hesabu ya marudio ya kila kifungu, lakini mpangilio wake unatofautiana katika kila maoni, kwa hiyo hesabu inaweza isiwe sahihi, na huenda hoteli isipewe lebo inayostahili.
 
-Badala yake utatumia mpangilio tofauti kwa faida yetu, kwa sababu kila tag ni maneno mengi lakini pia imetenganishwa na koma! Njia rahisi ya kufanya hivi ni kuunda safu 6 za muda na kila tag ikijazwa kwenye safu inayolingana na mpangilio wake katika tag. Kisha unaweza kuunganisha safu 6 kuwa safu moja kubwa na kuendesha njia ya `value_counts()` kwenye safu inayotokana. Ukiichapisha, utaona kulikuwa na tags 2428 za kipekee. Hapa kuna sampuli ndogo:
+Badala yake, utatumia tofauti ya mpangilio kwa manufaa yetu, kwa sababu kila lebo ina maneno mengi lakini pia imetenganishwa kwa koma! Njia rahisi zaidi ya kufanya hivi ni kuunda safu wima 6 za muda na kuweka kila lebo kwenye safu wima inayolingana na nafasi yake katika mpangilio. Kisha unaweza kuunganisha safu wima hizo 6 kuwa safu wima moja kubwa na kutumia `value_counts()` mbinu kwenye safu wima iliyopatikana. Ukiichapisha, utaona kuwa kulikuwa na lebo 2428 za kipekee. Hapa kuna sampuli ndogo:
 
-| Tag                            | Count  |
+| Lebo                            | Hesabu  |
 | ------------------------------ | ------ |
-| Leisure trip                   | 417778 |
-| Submitted from a mobile device | 307640 |
-| Couple                         | 252294 |
-| Stayed 1 night                 | 193645 |
-| Stayed 2 nights                | 133937 |
-| Solo traveler                  | 108545 |
-| Stayed 3 nights                | 95821  |
-| Business trip                  | 82939  |
-| Group                          | 65392  |
-| Family with young children     | 61015  |
-| Stayed 4 nights                | 47817  |
-| Double Room                    | 35207  |
-| Standard Double Room           | 32248  |
-| Superior Double Room           | 31393  |
-| Family with older children     | 26349  |
-| Deluxe Double Room             | 24823  |
-| Double or Twin Room            | 22393  |
-| Stayed 5 nights                | 20845  |
-| Standard Double or Twin Room   | 17483  |
-| Classic Double Room            | 16989  |
-| Superior Double or Twin Room   | 13570  |
-| 2 rooms                        | 12393  |
+| Safari ya starehe                   | 417778 |
+| Imetumwa kutoka kwenye kifaa cha mkononi | 307640 |
+| Wanandoa                         | 252294 |
+| Alikaa usiku 1                 | 193645 |
+| Alikaa usiku 2                | 133937 |
+| Msafiri wa pekee                  | 108545 |
+| Alikaa usiku 3                | 95821  |
+| Safari ya kikazi                  | 82939  |
+| Kundi                          | 65392  |
+| Familia yenye watoto wadogo     | 61015  |
+| Alikaa usiku 4                | 47817  |
+| Chumba cha watu wawili                    | 35207  |
+| Chumba cha kawaida cha watu wawili           | 32248  |
+| Chumba bora cha watu wawili           | 31393  |
+| Familia yenye watoto wakubwa     | 26349  |
+| Chumba cha kifahari cha watu wawili             | 24823  |
+| Chumba cha watu wawili au vitanda viwili            | 22393  |
+| Alikaa usiku 5                | 20845  |
+| Chumba cha kawaida cha watu wawili au vitanda viwili   | 17483  |
+| Chumba cha kawaida cha watu wawili            | 16989  |
+| Chumba bora cha watu wawili au vitanda viwili   | 13570  |
+| vyumba 2                        | 12393  |
 
-Baadhi ya tags za kawaida kama `Submitted from a mobile device` hazina maana kwetu, kwa hivyo inaweza kuwa jambo la busara kuziondoa kabla ya kuhesabu mara za msemo, lakini ni operesheni ya haraka sana unaweza kuziacha na kuzipuuza.
+Baadhi ya lebo zinazotumika sana kama vile `Submitted from a mobile device` hazitufai, kwa hiyo inaweza kuwa jambo zuri kuziondoa kabla ya kuhesabu marudio ya vifungu, lakini ni operesheni ya haraka sana kiasi kwamba unaweza kuziacha na kuzipuuza.
 
-### Kuondoa tags za muda wa kukaa
+### Kuondoa lebo za muda wa kukaa
 
-Kuondoa tags hizi ni hatua ya kwanza, inapunguza idadi ya tags zinazozingatiwa kidogo. Kumbuka huziondoi kutoka kwenye seti ya data, unachagua tu kuziondoa kutoka kwa kuzingatiwa kama maadili ya kuhesabu/kubaki kwenye seti ya data ya maoni.
+Kuondoa lebo hizi ni hatua ya 1, na kunapunguza kidogo jumla ya lebo zitakazozingatiwa. Kumbuka kwamba huziondoi kwenye mkusanyiko wa data; unachagua tu kutozizingatia kama thamani za kuhesabu/na kuzihifadhi katika mkusanyiko wa data wa maoni.
 
-| Length of stay   | Count  |
+| Muda wa kukaa   | Hesabu  |
 | ---------------- | ------ |
-| Stayed 1 night   | 193645 |
-| Stayed  2 nights | 133937 |
-| Stayed 3 nights  | 95821  |
-| Stayed  4 nights | 47817  |
-| Stayed 5 nights  | 20845  |
-| Stayed  6 nights | 9776   |
-| Stayed 7 nights  | 7399   |
-| Stayed  8 nights | 2502   |
-| Stayed 9 nights  | 1293   |
+| Alikaa usiku 1   | 193645 |
+| Alikaa usiku 2 | 133937 |
+| Alikaa usiku 3  | 95821  |
+| Alikaa usiku 4 | 47817  |
+| Alikaa usiku 5  | 20845  |
+| Alikaa usiku 6 | 9776   |
+| Alikaa usiku 7  | 7399   |
+| Alikaa usiku 8 | 2502   |
+| Alikaa usiku 9  | 1293   |
 | ...              | ...    |
 
-Kuna aina mbalimbali za vyumba, suites, studio, vyumba vya ghorofa na kadhalika. Vyote vinamaanisha takriban kitu kimoja na si muhimu kwako, kwa hivyo ondoa kutoka kwa kuzingatiwa.
+Kuna aina nyingi sana za vyumba, vyumba maalumu, studio, fleti na kadhalika. Vyote vina maana inayokaribiana na havikuhusu, kwa hiyo viondoe kwenye vitu vinavyozingatiwa.
 
-| Type of room                  | Count |
+| Aina ya chumba                  | Hesabu |
 | ----------------------------- | ----- |
-| Double Room                   | 35207 |
-| Standard  Double Room         | 32248 |
-| Superior Double Room          | 31393 |
-| Deluxe  Double Room           | 24823 |
-| Double or Twin Room           | 22393 |
-| Standard  Double or Twin Room | 17483 |
-| Classic Double Room           | 16989 |
-| Superior  Double or Twin Room | 13570 |
+| Chumba cha watu wawili                   | 35207 |
+| Chumba cha kawaida cha watu wawili         | 32248 |
+| Chumba bora cha watu wawili          | 31393 |
+| Chumba cha kifahari cha watu wawili           | 24823 |
+| Chumba cha watu wawili au vitanda viwili           | 22393 |
+| Chumba cha kawaida cha watu wawili au vitanda viwili | 17483 |
+| Chumba cha kawaida cha watu wawili           | 16989 |
+| Chumba bora cha watu wawili au vitanda viwili | 13570 |
 
-Hatimaye, na hili ni jambo la kufurahisha (kwa sababu halikuchukua usindikaji mwingi hata kidogo), utabaki na tags zifuatazo *muhimu*:
+Hatimaye, na jambo hili linapendeza (kwa sababu halikuhitaji uchakataji mwingi hata kidogo), utabakiwa na lebo zifuatazo *zenye manufaa* :
 
-| Tag                                           | Count  |
+| Lebo                                           | Hesabu  |
 | --------------------------------------------- | ------ |
-| Leisure trip                                  | 417778 |
-| Couple                                        | 252294 |
-| Solo  traveler                                | 108545 |
-| Business trip                                 | 82939  |
-| Group (combined with Travellers with friends) | 67535  |
-| Family with young children                    | 61015  |
-| Family  with older children                   | 26349  |
-| With a  pet                                   | 1405   |
+| Safari ya starehe                                  | 417778 |
+| Wanandoa                                        | 252294 |
+| Msafiri wa pekee                                | 108545 |
+| Safari ya kikazi                                 | 82939  |
+| Kundi (ikiunganishwa na Wasafiri walio na marafiki) | 67535  |
+| Familia yenye watoto wadogo                    | 61015  |
+| Familia yenye watoto wakubwa                   | 26349  |
+| Aliye na mnyama kipenzi                                   | 1405   |
 
-Unaweza kusema kwamba `Travellers with friends` ni sawa na `Group` kwa kiasi fulani, na hilo lingekuwa jambo la haki kuunganisha mbili kama ilivyo hapo juu. Nambari ya kutambua tags sahihi iko [katika daftari la Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Unaweza kusema kwamba `Travellers with friends` ni sawa na `Group` kwa kiasi kikubwa, na itakuwa sawa kuviunganisha viwili hivyo kama ilivyo hapo juu. Msimbo wa kutambua lebo sahihi uko kwenye [daftari la Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Hatua ya mwisho ni kuunda safu mpya kwa kila moja ya tags hizi. Kisha, kwa kila safu ya maoni, ikiwa safu ya `Tag` inalingana na moja ya safu mpya, ongeza 1, ikiwa sivyo, ongeza 0. Matokeo ya mwisho yatakuwa hesabu ya ni watoa maoni wangapi walichagua hoteli hii (kwa jumla) kwa, tuseme, biashara dhidi ya burudani, au kuleta mnyama, na hii ni taarifa muhimu wakati wa kupendekeza hoteli.
+Hatua ya mwisho ni kuunda safu wima mpya kwa kila mojawapo ya lebo hizi. Kisha, kwa kila safu mlalo ya maoni, ikiwa lebo ya `Tag` inafanana na mojawapo ya safu wima mpya, ongeza 1; la sivyo, ongeza 0. Matokeo ya mwisho yatakuwa hesabu ya wakaguzi wangapi waliochagua hoteli hii (kwa jumla) kwa mfano, kwa safari za kikazi dhidi ya za starehe, au kwa kuleta mnyama kipenzi; haya ni maelezo muhimu unapopendekeza hoteli.
 
 ```python
 # Process the Tags into new columns
@@ -225,23 +225,23 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ### Hifadhi faili yako
 
-Hatimaye, hifadhi seti ya data kama ilivyo sasa na jina jipya.
+Hatimaye, hifadhi mkusanyiko wa data kama ulivyo sasa kwa kutumia jina jipya.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
 df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 ```
 
-## Uendeshaji wa Uchambuzi wa Hisia
+## Operesheni za Uchanganuzi wa Hisia
 
-Katika sehemu hii ya mwisho, utatumia uchambuzi wa hisia kwenye safu za maoni na kuhifadhi matokeo kwenye seti ya data.
+Katika sehemu hii ya mwisho, utatumia uchanganuzi wa hisia kwenye safu wima za maoni na kuhifadhi matokeo katika mkusanyiko wa data.
 
-## Zoezi: pakia na hifadhi data iliyochujwa
+## Zoezi: pakia na uhifadhi data iliyochujwa
 
-Kumbuka kuwa sasa unapakia seti ya data iliyochujwa ambayo ilihifadhiwa katika sehemu iliyopita, **si** seti ya data ya awali.
+Kumbuka kwamba sasa unapakia mkusanyiko wa data uliochujwa uliohifadhiwa katika sehemu iliyotangulia, **si** mkusanyiko wa data asilia.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Kuondoa maneno ya kawaida
+### Kuondoa maneno ya kawaida yasiyo na maana
 
-Ikiwa ungeendesha Uchambuzi wa Hisia kwenye safu za maoni ya Negativity na Positivity, inaweza kuchukua muda mrefu. Imejaribiwa kwenye kompyuta ya majaribio yenye CPU ya haraka, ilichukua dakika 12 - 14 kulingana na ni maktaba gani ya hisia iliyotumika. Huo ni muda mrefu (kwa kiasi), kwa hivyo inafaa kuchunguza ikiwa inaweza kuharakishwa. 
+Ukiendesha Uchanganuzi wa Hisia kwenye safu wima za maoni hasi na chanya, inaweza kuchukua muda mrefu. Jaribio lililofanywa kwenye kompyuta mpakato yenye nguvu na CPU ya kasi lilichukua dakika 12–14 kutegemea maktaba ya hisia iliyotumika. Huo ni muda (mrefu kiasi) kwa hiyo inafaa kuchunguza ikiwa inawezekana kuharakisha. 
 
-Kuondoa maneno ya kawaida, au maneno ya Kiingereza ya kawaida ambayo hayabadilishi hisia za sentensi, ni hatua ya kwanza. Kwa kuyaondoa, uchambuzi wa hisia unapaswa kuendeshwa haraka, lakini usiwe na usahihi mdogo (kwa kuwa maneno ya kawaida hayabadilishi hisia, lakini yanapunguza kasi ya uchambuzi). 
+Kuondoa maneno ya kawaida yasiyo na maana, au maneno ya kawaida ya Kiingereza yasiyobadilisha hisia ya sentensi, ndilo jambo la kwanza. Kwa kuyaondoa, uchanganuzi wa hisia unapaswa kufanya kazi kwa kasi zaidi bila kupoteza usahihi (kwa sababu maneno hayo hayaathiri hisia, lakini yanapunguza kasi ya uchanganuzi). 
 
-Maoni ya Negativity yaliyo marefu zaidi yalikuwa na maneno 395, lakini baada ya kuondoa maneno ya kawaida, yanakuwa na maneno 195.
+Maoni hasi marefu zaidi yalikuwa na maneno 395, lakini baada ya kuondoa maneno ya kawaida yasiyo na maana, yana maneno 195.
 
-Kuondoa maneno ya kawaida pia ni operesheni ya haraka, kuondoa maneno ya kawaida kutoka safu 2 za maoni zaidi ya safu 515,000 ilichukua sekunde 3.3 kwenye kifaa cha majaribio. Inaweza kuchukua muda kidogo zaidi au kidogo kwako kulingana na kasi ya CPU ya kifaa chako, RAM, ikiwa una SSD au la, na baadhi ya mambo mengine. Ushorti wa operesheni unamaanisha kwamba ikiwa inaboresha muda wa uchambuzi wa hisia, basi inafaa kufanya.
+Kuondoa maneno ya kawaida yasiyo na maana pia ni operesheni ya haraka: kuyaondoa kwenye safu wima 2 za maoni katika safu mlalo 515,000 kulichukua sekunde 3.3 kwenye kifaa cha majaribio. Huenda kukachukua muda mfupi au mrefu kidogo kwako kutegemea kasi ya CPU ya kifaa chako, RAM, ikiwa una SSD au la, na mambo mengine. Kwa kuwa operesheni hii ni fupi kiasi, ikiwa itaboresha muda wa uchanganuzi wa hisia, basi inafaa kuifanya.
 
 ```python
 from nltk.corpus import stopwords
@@ -292,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Kufanya uchambuzi wa hisia
+### Kufanya uchanganuzi wa hisia
 
-Sasa unapaswa kuhesabu uchambuzi wa hisia kwa safu za maoni ya Negativity na Positivity, na kuhifadhi matokeo kwenye safu mpya 2. Jaribio la hisia litakuwa kulinganisha na alama ya mtoa maoni kwa maoni hayo hayo. Kwa mfano, ikiwa hisia zinafikiri maoni ya Negativity yalikuwa na hisia ya 1 (hisia chanya sana) na hisia ya maoni ya Positivity ya 1, lakini mtoa maoni alitoa hoteli alama ya chini kabisa, basi ama maandishi ya maoni hayalingani na alama, au mchanganuzi wa hisia haukuweza kutambua hisia kwa usahihi. Unapaswa kutarajia baadhi ya alama za hisia kuwa si sahihi kabisa, na mara nyingi hilo litakuwa linaelezeka, mfano maoni yanaweza kuwa ya kejeli sana "Bila shaka NILIPENDA kulala kwenye chumba bila joto" na mchanganuzi wa hisia anafikiri hiyo ni hisia chanya, ingawa binadamu anayesoma angejua ni kejeli.
-NLTK hutoa wachambuzi mbalimbali wa hisia za kujifunza, na unaweza kubadilisha na kuona kama hisia ni sahihi zaidi au chini. Uchambuzi wa hisia wa VADER umetumika hapa.
+Sasa unapaswa kukokotoa uchanganuzi wa hisia kwa safu wima zote mbili za maoni hasi na chanya, na kuhifadhi matokeo katika safu wima 2 mpya. Jaribio la hisia litakuwa kulinganisha matokeo na alama ya mkaguzi kwa maoni hayo hayo. Kwa mfano, ikiwa uchanganuzi wa hisia unadhani maoni hasi yana hisia ya 1 (hisia chanya sana) na maoni chanya yana hisia ya 1, lakini mkaguzi aliipa hoteli alama ya chini kabisa, basi maandishi ya maoni hayaendani na alama, au kichanganuzi cha hisia hakikuweza kutambua hisia kwa usahihi. Tarajia baadhi ya alama za hisia kuwa si sahihi kabisa, na mara nyingi hilo litaweza kuelezeka; kwa mfano, maoni yanaweza kuwa ya kejeli kali: Ningependa sana kulala kwenye chumba kisicho na mfumo wa kupasha joto, bila shaka, na kichanganuzi cha hisia kikadhani kuwa yana hisia chanya, ilhali mtu anayeyasoma atatambua kejeli hiyo. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Mfano Rahisi wa Kanuni kwa Uchambuzi wa Hisia za Maandishi ya Mitandao ya Kijamii. Mkutano wa Nane wa Kimataifa wa Weblogs na Mitandao ya Kijamii (ICWSM-14). Ann Arbor, MI, Juni 2014.
+NLTK hutoa vichanganuzi mbalimbali vya hisia vya kujifunzia, na unaweza kuvibadilisha na kuona kama hisia inatambuliwa kwa usahihi zaidi au kidogo. Uchanganuzi wa hisia wa VADER umetumika hapa.
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, Juni 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Baadaye katika programu yako, unapokuwa tayari kuhesabu hisia, unaweza kuitumia kwa kila tathmini kama ifuatavyo:
+Baadaye katika programu yako, ukiwa tayari kukokotoa hisia, unaweza kuzitumia kwa kila tathmini kama ifuatavyo:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Hii inachukua takriban sekunde 120 kwenye kompyuta yangu, lakini itatofautiana kwa kila kompyuta. Ikiwa unataka kuchapisha matokeo na kuona kama hisia zinalingana na tathmini:
+Hii huchukua takribani sekunde 120 kwenye kompyuta yangu, lakini muda utatofautiana kwa kila kompyuta. Ikiwa unataka kuchapisha matokeo na kuona kama hisia zinalingana na tathmini:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Jambo la mwisho kabisa kufanya na faili kabla ya kuitumia katika changamoto ni kuihifadhi! Unapaswa pia kuzingatia kupanga upya safu zako mpya zote ili ziwe rahisi kufanya kazi nazo (kwa binadamu, ni mabadiliko ya muonekano).
+Jambo la mwisho kabisa la kufanya kwenye faili kabla ya kulitumia kwenye changamoto ni kulihifadhi! Unapaswa pia kufikiria kupanga upya safu wima zako zote mpya ili iwe rahisi kuzitumia (kwa mtu; ni mabadiliko ya mwonekano tu).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Unapaswa kuendesha msimbo mzima wa [daftari la uchambuzi](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (baada ya kuendesha [daftari lako la kuchuja](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) ili kuzalisha faili ya Hotel_Reviews_Filtered.csv).
+Unapaswa kuendesha msimbo wote wa [daftari la uchanganuzi](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (baada ya kuendesha [daftari lako la kuchuja](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) ili kuzalisha faili ya Hotel_Reviews_Filtered.csv).
 
-Kwa muhtasari, hatua ni:
+Kwa muhtasari, hatua ni hizi:
 
-1. Faili ya dataset ya awali **Hotel_Reviews.csv** ilichunguzwa katika somo lililopita na [daftari la uchunguzi](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv ilichujwa na [daftari la kuchuja](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) na kusababisha **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv ilichakatwa na [daftari la uchambuzi wa hisia](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) na kusababisha **Hotel_Reviews_NLP.csv**
-4. Tumia Hotel_Reviews_NLP.csv katika Changamoto ya NLP hapa chini
+1. Faili ya seti ya data asili **Hotel_Reviews.csv** inachunguzwa katika somo lililotangulia kwa kutumia [daftari la uchunguzi](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv inachujwa kwa kutumia [daftari la kuchuja](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) na hivyo kupata **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv inachakatwa kwa kutumia [daftari la uchanganuzi wa hisia](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) na hivyo kupata **Hotel_Reviews_NLP.csv**
+4. Tumia Hotel_Reviews_NLP.csv katika Changamoto ya NLP iliyo hapa chini
 
 ### Hitimisho
 
-Ulipoanza, ulikuwa na dataset yenye safu na data lakini si yote iliyoweza kuthibitishwa au kutumika. Umechunguza data, ukachuja kile usichohitaji, ukabadilisha vitambulisho kuwa kitu cha maana, ukahesabu wastani wako mwenyewe, ukaongeza safu za hisia na pengine, umejifunza mambo ya kuvutia kuhusu uchakataji wa maandishi asilia.
+Ulipoanza, ulikuwa na seti ya data yenye safu wima na data, lakini si yote ambayo yangeweza kuthibitishwa au kutumiwa. Umechunguza data, umeondoa usichohitaji, umegeuza lebo kuwa kitu chenye manufaa, umekokotoa wastani wako mwenyewe, umeongeza safu wima za hisia na, tunatumaini, umejifunza mambo ya kuvutia kuhusu uchakataji wa maandishi ya kawaida.
 
-## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya mhadhara](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Changamoto
 
-Sasa kwa kuwa dataset yako imechambuliwa kwa hisia, jaribu kutumia mikakati uliyojifunza katika mtaala huu (labda clustering?) ili kubaini mifumo inayohusiana na hisia.
+Sasa kwa kuwa umechanganua hisia katika seti yako ya data, jaribu kuona kama unaweza kutumia mikakati uliyojifunza katika mtaala huu (labda kuunda makundi?) ili kutambua ruwaza zinazohusiana na hisia. 
 
 ## Mapitio na Kujisomea
 
-Chukua [moduli hii ya Kujifunza](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) ili kujifunza zaidi na kutumia zana tofauti kuchunguza hisia katika maandishi.
+Tumia [moduli hii ya Learn](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) ili kujifunza zaidi na kutumia zana tofauti kuchunguza hisia katika maandishi.
+## Kazi ya kufanya 
 
-## Kazi
-
-[Jaribu dataset tofauti](assignment.md)
+[Jaribu seti tofauti ya data](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

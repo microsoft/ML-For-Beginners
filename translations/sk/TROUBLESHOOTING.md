@@ -1,18 +1,18 @@
-# Príručka na riešenie problémov
+# Sprievodca riešením problémov
 
-Táto príručka vám pomôže vyriešiť bežné problémy pri práci s učebnými osnovami Machine Learning for Beginners. Ak tu nenájdete riešenie, pozrite si naše [Diskusie na Discorde](https://aka.ms/foundry/discord) alebo [otvorte problém](https://github.com/microsoft/ML-For-Beginners/issues).
+Táto príručka vám pomôže vyriešiť bežné problémy pri práci s učebnými materiálmi Machine Learning for Beginners. Ak tu nenájdete riešenie, pozrite si naše [Diskusie na Discorde](https://aka.ms/foundry/discord) alebo [nahláste problém](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Obsah
 
-- [Problémy s inštaláciou](../..)
-- [Problémy s Jupyter Notebookom](../..)
-- [Problémy s balíčkami Pythonu](../..)
-- [Problémy s prostredím R](../..)
-- [Problémy s aplikáciou kvízu](../..)
-- [Problémy s dátami a cestami k súborom](../..)
-- [Bežné chybové hlásenia](../..)
-- [Problémy s výkonom](../..)
-- [Prostredie a konfigurácia](../..)
+- [Problémy s inštaláciou](#installation-issues)
+- [Problémy s Jupyter Notebookom](#jupyter-notebook-issues)
+- [Problémy s balíkmi Pythonu](#python-package-issues)
+- [Problémy s prostredím R](#r-environment-issues)
+- [Problémy s kvízovou aplikáciou](#quiz-application-issues)
+- [Problémy s údajmi a cestami k súborom](#data-and-file-path-issues)
+- [Bežné chybové hlásenia](#common-error-messages)
+- [Problémy s výkonom](#performance-issues)
+- [Prostredie a konfigurácia](#environment-and-configuration)
 
 ---
 
@@ -23,9 +23,9 @@ Táto príručka vám pomôže vyriešiť bežné problémy pri práci s učebn�
 **Problém**: `python: command not found`
 
 **Riešenie**:
-1. Nainštalujte Python 3.8 alebo vyšší z [python.org](https://www.python.org/downloads/)
+1. Nainštalujte Python 3.11 alebo novší z [python.org](https://www.python.org/downloads/)
 2. Overte inštaláciu: `python --version` alebo `python3 --version`
-3. Na macOS/Linux môže byť potrebné použiť `python3` namiesto `python`
+3. V systéme macOS/Linux môže byť potrebné použiť `python3` namiesto `python`
 
 **Problém**: Konflikty spôsobené viacerými verziami Pythonu
 
@@ -47,11 +47,11 @@ source ml-env/bin/activate
 
 **Riešenie**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -70,19 +70,20 @@ jupyter notebook --browser=chrome
 
 ### Inštalácia R
 
-**Problém**: Balíčky R sa nedajú nainštalovať
+**Problém**: Balíky R sa nedajú nainštalovať
 
 **Riešenie**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**Problém**: IRkernel nie je dostupný v Jupyteri
+**Problém**: IRkernel nie je v Jupyteri dostupný
 
 **Riešenie**:
 ```r
@@ -95,58 +96,58 @@ IRkernel::installspec(user = TRUE)
 
 ## Problémy s Jupyter Notebookom
 
-### Problémy s kernelom
+### Problémy s jadrom
 
-**Problém**: Kernel sa neustále vypína alebo reštartuje
+**Problém**: Jadro neustále prestáva fungovať alebo sa reštartuje
 
 **Riešenie**:
-1. Reštartujte kernel: `Kernel → Restart`
+1. Reštartujte jadro: `Kernel → Restart`
 2. Vymažte výstup a reštartujte: `Kernel → Restart & Clear Output`
-3. Skontrolujte problémy s pamäťou (pozrite [Problémy s výkonom](../..))
-4. Skúste spustiť bunky jednotlivo, aby ste identifikovali problematický kód
+3. Skontrolujte problémy s pamäťou (pozrite si [Problémy s výkonom](#performance-issues))
+4. Skúste spúšťať bunky jednotlivo, aby ste identifikovali problematický kód
 
-**Problém**: Vybraný nesprávny kernel Pythonu
+**Problém**: Je vybraté nesprávne jadro Pythonu
 
 **Riešenie**:
-1. Skontrolujte aktuálny kernel: `Kernel → Change Kernel`
+1. Skontrolujte aktuálne jadro: `Kernel → Change Kernel`
 2. Vyberte správnu verziu Pythonu
-3. Ak kernel chýba, vytvorte ho:
+3. Ak jadro chýba, vytvorte ho:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Problém**: Kernel sa nespustí
+**Problém**: Jadro sa nespustí
 
 **Riešenie**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Problémy s bunkami notebooku
+### Problémy s bunkami poznámkového bloku
 
 **Problém**: Bunky sa spúšťajú, ale nezobrazujú výstup
 
 **Riešenie**:
-1. Skontrolujte, či bunka stále beží (hľadajte indikátor `[*]`)
-2. Reštartujte kernel a spustite všetky bunky: `Kernel → Restart & Run All`
-3. Skontrolujte konzolu prehliadača na chyby JavaScriptu (F12)
+1. Skontrolujte, či sa bunka stále spúšťa (hľadajte `[*]` indikátor)
+2. Reštartujte jadro a spustite všetky bunky: `Kernel → Restart & Run All`
+3. Skontrolujte, či konzola prehliadača nehlási chyby JavaScriptu (F12)
 
-**Problém**: Bunky sa nedajú spustiť - žiadna odozva pri kliknutí na "Run"
+**Problém**: Bunky sa nedajú spustiť – po kliknutí na „Spustiť“ sa nič nestane
 
 **Riešenie**:
 1. Skontrolujte, či server Jupyter stále beží v termináli
-2. Obnovte stránku v prehliadači
-3. Zatvorte a znova otvorte notebook
+2. Obnovte stránku prehliadača
+3. Zatvorte a znova otvorte poznámkový blok
 4. Reštartujte server Jupyter
 
 ---
 
-## Problémy s balíčkami Pythonu
+## Problémy s balíkmi Pythonu
 
 ### Chyby pri importe
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **Riešenie**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Problém**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Riešenie**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### Konflikty verzií
 
-**Problém**: Chyby nekompatibility verzií balíčkov
+**Problém**: Chyby nekompatibilných verzií balíkov
 
 **Riešenie**:
 ```bash
@@ -181,29 +182,31 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Problém**: `pip install` zlyháva s chybami povolení
+**Problém**: `pip install` zlyhá s chybami oprávnení
 
 **Riešenie**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Problémy s načítaním dát
+### Problémy s načítavaním údajov
 
-**Problém**: `FileNotFoundError` pri načítaní CSV súborov
+**Problém**: `FileNotFoundError` pri načítavaní súborov CSV
 
 **Riešenie**:
 ```python
@@ -222,9 +225,9 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ## Problémy s prostredím R
 
-### Inštalácia balíčkov
+### Inštalácia balíkov
 
-**Problém**: Inštalácia balíčkov zlyháva s chybami kompilácie
+**Problém**: Inštalácia balíkov zlyhá s chybami kompilácie
 
 **Riešenie**:
 ```r
@@ -240,44 +243,40 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**Problém**: `tidyverse` sa nedá nainštalovať
+**Problém**: `tidyverse` sa nepodarí nainštalovať
 
 **Riešenie**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### Problémy s RMarkdown
+### Problémy s RMarkdownom
 
-**Problém**: RMarkdown sa nedá vykresliť
+**Problém**: RMarkdown sa nevykreslí
 
 **Riešenie**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Problémy s aplikáciou kvízu
+## Problémy s kvízovou aplikáciou
 
-### Build a inštalácia
+### Zostavenie a inštalácia
 
-**Problém**: `npm install` zlyháva
+**Problém**: `npm install` zlyhá
 
 **Riešenie**:
 ```bash
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**Problém**: Port 8080 je už obsadený
+**Problém**: Port 8080 sa už používa
 
 **Riešenie**:
 ```bash
@@ -310,9 +309,9 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Chyby pri buildovaní
+### Chyby zostavenia
 
-**Problém**: `npm run build` zlyháva
+**Problém**: `npm run build` zlyhá
 
 **Riešenie**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Problém**: Chyby lintovania bránia buildovaniu
+**Problém**: Chyby lintovania bránia zostaveniu
 
 **Riešenie**:
 ```bash
@@ -339,14 +338,14 @@ npm run lint -- --fix
 
 ---
 
-## Problémy s dátami a cestami k súborom
+## Problémy s údajmi a cestami k súborom
 
 ### Problémy s cestami
 
-**Problém**: Dáta sa nenašli pri spúšťaní notebookov
+**Problém**: Pri spúšťaní poznámkových blokov sa nenašli dátové súbory
 
 **Riešenie**:
-1. **Vždy spúšťajte notebooky z ich obsahujúceho adresára**
+1. **Poznámkové bloky vždy spúšťajte z adresára, v ktorom sa nachádzajú**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
@@ -360,7 +359,7 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Použite absolútne cesty, ak je to potrebné**
+3. **V prípade potreby použite absolútne cesty**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
@@ -369,11 +368,11 @@ npm run lint -- --fix
 
 ### Chýbajúce dátové súbory
 
-**Problém**: Dataset súbory chýbajú
+**Problém**: Chýbajú súbory s dátovými súbormi
 
 **Riešenie**:
-1. Skontrolujte, či dáta majú byť v repozitári - väčšina datasetov je zahrnutá
-2. Niektoré lekcie môžu vyžadovať stiahnutie dát - pozrite README lekcie
+1. Skontrolujte, či majú byť dáta v repozitári – väčšina dátových súborov je súčasťou repozitára
+2. Niektoré lekcie môžu vyžadovať stiahnutie dát – pozrite si súbor README k lekcii
 3. Uistite sa, že ste stiahli najnovšie zmeny:
    ```bash
    git pull origin main
@@ -383,9 +382,9 @@ npm run lint -- --fix
 
 ## Bežné chybové hlásenia
 
-### Chyby pamäte
+### Chyby súvisiace s pamäťou
 
-**Chyba**: `MemoryError` alebo kernel sa vypne pri spracovaní dát
+**Chyba**: `MemoryError` alebo sa jadro ukončí pri spracovaní údajov
 
 **Riešenie**:
 ```python
@@ -402,9 +401,9 @@ import gc
 gc.collect()
 ```
 
-### Varovania o konvergencii
+### Upozornenia o konvergencii
 
-**Varovanie**: `ConvergenceWarning: Maximum number of iterations reached`
+**Upozornenie**: `ConvergenceWarning: Maximum number of iterations reached`
 
 **Riešenie**:
 ```python
@@ -421,7 +420,7 @@ X_scaled = scaler.fit_transform(X)
 
 ### Problémy s vykresľovaním grafov
 
-**Problém**: Grafy sa nezobrazujú v Jupyteri
+**Problém**: Grafy sa v Jupyteri nezobrazujú
 
 **Riešenie**:
 ```python
@@ -443,11 +442,11 @@ plt.show()
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Chyby Unicode/kódovania
+### Unicode/Chyby kódovania
 
 **Problém**: `UnicodeDecodeError` pri čítaní súborov
 
@@ -467,19 +466,19 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Problémy s výkonom
 
-### Pomalé spúšťanie notebookov
+### Pomalé spúšťanie poznámkových blokov
 
-**Problém**: Notebooky sa spúšťajú veľmi pomaly
+**Problém**: Poznámkové bloky sa spúšťajú veľmi pomaly
 
 **Riešenie**:
-1. **Reštartujte kernel na uvoľnenie pamäte**: `Kernel → Restart`
-2. **Zatvorte nepoužívané notebooky**, aby ste uvoľnili zdroje
-3. **Použite menšie vzorky dát na testovanie**:
+1. **Reštartujte jadro, aby ste uvoľnili pamäť**: `Kernel → Restart`
+2. **Zatvorte nepoužívané poznámkové bloky** a uvoľnite tak zdroje
+3. **Na testovanie použite menšie vzorky dát**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Profilujte svoj kód**, aby ste našli úzke miesta:
+4. **Analyzujte výkon svojho kódu** a nájdite úzke miesta:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
@@ -487,7 +486,7 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ### Vysoké využitie pamäte
 
-**Problém**: Systém má nedostatok pamäte
+**Problém**: Systému dochádza pamäť
 
 **Riešenie**:
 ```python
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Problém**: Balíčky sú nainštalované, ale nie sú dostupné v notebooku
+**Problém**: Balíky sú nainštalované, ale v poznámkovom bloku sa nenašli
 
 **Riešenie**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Problémy s Gitom
 
-**Problém**: Nedajú sa stiahnuť najnovšie zmeny - konflikty pri zlúčení
+**Problém**: Nedajú sa stiahnuť najnovšie zmeny – konflikty pri zlučovaní
 
 **Riešenie**:
 ```bash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### Integrácia s VS Code
 
-**Problém**: Jupyter notebooky sa neotvárajú vo VS Code
+**Problém**: Poznámkové bloky Jupyter sa vo VS Code neotvoria
 
 **Riešenie**:
 1. Nainštalujte rozšírenie Python vo VS Code
 2. Nainštalujte rozšírenie Jupyter vo VS Code
-3. Vyberte správny interpret Pythonu: `Ctrl+Shift+P` → "Python: Select Interpreter"
+3. Vyberte správny interpreter Pythonu: `Ctrl+Shift+P` → „Python: Vybrať interpreter“
 4. Reštartujte VS Code
 
 ---
 
 ## Ďalšie zdroje
 
-- **Diskusie na Discorde**: [Pýtajte sa otázky a zdieľajte riešenia v kanáli #ml-for-beginners](https://aka.ms/foundry/discord)
+- **Diskusie na Discorde**: [Pýtajte sa a zdieľajte riešenia v kanáli #ml-for-beginners](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Moduly ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Video tutoriály**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
+- **Videonávody**: [Zoznam videí na YouTube](https://aka.ms/ml-beginners-videos)
 - **Sledovanie problémov**: [Nahláste chyby](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
 ## Stále máte problémy?
 
-Ak ste vyskúšali vyššie uvedené riešenia a stále máte problémy:
+Ak ste vyskúšali vyššie uvedené riešenia a problémy pretrvávajú:
 
-1. **Vyhľadajte existujúce problémy**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Skontrolujte diskusie na Discorde**: [Diskusie na Discorde](https://aka.ms/foundry/discord)
+1. **Vyhľadajte existujúce problémy**: [Problémy na GitHube](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Pozrite si diskusie na Discorde**: [Diskusie na Discorde](https://aka.ms/foundry/discord)
 3. **Otvorte nový problém**: Uveďte:
    - Váš operačný systém a jeho verziu
-   - Verziu Pythonu/R
-   - Chybové hlásenie (celý traceback)
-   - Kroky na reprodukciu problému
+   - verziu Pythonu/verziu R
+   - chybové hlásenie (úplný výpis zásobníka)
+   - Postup na zopakovanie problému
    - Čo ste už vyskúšali
 
-Sme tu, aby sme vám pomohli! 🚀
+Radi vám pomôžeme! 🚀
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

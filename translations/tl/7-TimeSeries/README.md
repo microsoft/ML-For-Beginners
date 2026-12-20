@@ -1,26 +1,26 @@
-# Panimula sa pagtataya ng time series
+# Panimula sa pagtataya ng serye ng panahon
 
-Ano ang pagtataya ng time series? Ito ay tungkol sa paghulaan ng mga kaganapan sa hinaharap sa pamamagitan ng pagsusuri sa mga uso ng nakaraan.
+Ano ang pagtataya ng serye ng panahon? Tungkol ito sa paghula ng mga pangyayari sa hinaharap sa pamamagitan ng pagsusuri sa mga trend ng nakaraan.
 
-## Pambansang paksa: pandaigdigang paggamit ng kuryente ✨
+## Paksang panrehiyon: paggamit ng kuryente sa buong mundo ✨
 
-Sa dalawang araling ito, ipakikilala sa iyo ang pagtataya ng time series, isang medyo hindi gaanong kilalang larangan ng machine learning na napakahalaga naman para sa industriya at mga aplikasyon sa negosyo, kasama na sa iba pang mga larangan. Habang maaaring gamitin ang mga neural networks upang mapahusay ang paggamit ng mga modelong ito, pag-aaralan natin ang mga ito sa konteksto ng klasikal na machine learning habang tinutulungan tayo ng mga modelo na hulaan ang hinaharap na performance base sa nakaraan.
+Sa dalawang araling ito, ipakikilala sa iyo ang pagtataya ng serye ng panahon—isang hindi gaanong kilalang sangay ng machine learning na lubhang kapaki-pakinabang pa rin sa industriya at negosyo, bukod sa iba pang larangan. Bagama't maaaring gamitin ang mga neural network upang mapahusay ang pakinabang ng mga modelong ito, pag-aaralan natin ang mga ito sa konteksto ng klasikong machine learning, kung saan tumutulong ang mga modelo na hulaan ang magiging pagganap batay sa nakaraan.
 
-Ang aming pokus sa rehiyon ay ang paggamit ng kuryente sa mundo, isang kawili-wiling dataset upang matutunan ang pagtataya ng hinaharap na paggamit ng kuryente base sa mga pattern ng nakaraan. Makikita mo kung paano ang ganitong uri ng pagtataya ay lubhang kapaki-pakinabang sa isang kapaligirang pang-negosyo.
+Nakatuon ang ating pag-aaral sa rehiyon sa paggamit ng kuryente sa buong mundo—isang kawili-wiling dataset na magagamit upang matutuhan kung paano hulaan ang paggamit ng kuryente sa hinaharap batay sa mga pattern ng dating load. Makikita mo kung gaano kalaking tulong ang ganitong uri ng pagtataya sa isang kapaligiran ng negosyo.
 
-![electric grid](../../../translated_images/tl/electric-grid.0c21d5214db09ffa.webp)
+![sistemang elektrikal](../../../translated_images/tl/electric-grid.0c21d5214db09ffa.webp)
 
-Larawan mula kay [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) ng mga tore ng kuryente sa isang daan sa Rajasthan sa [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Kuha ni [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) ng mga tore ng kuryente sa isang kalsada sa Rajasthan sa [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Mga Aralin
 
-1. [Panimula sa pagtataya ng time series](1-Introduction/README.md)
-2. [Pagbuo ng mga ARIMA time series na modelo](2-ARIMA/README.md)
-3. [Pagbuo ng Support Vector Regressor para sa pagtataya ng time series](3-SVR/README.md)
+1. [Panimula sa pagtataya ng serye ng panahon](1-Introduction/README.md)
+2. [Pagbuo ng mga modelong ARIMA para sa serye ng panahon](2-ARIMA/README.md)
+3. [Pagbuo ng Support Vector Regressor para sa pagtataya ng serye ng panahon](3-SVR/README.md)
 
-## Mga Kredito
+## Mga Pasasalamat
 
-Ang "Panimula sa pagtataya ng time series" ay isinulat nang ⚡️ ni [Francesca Lazzeri](https://twitter.com/frlazzeri) at [Jen Looper](https://twitter.com/jenlooper). Ang mga notebook ay unang lumabas online sa [Azure "Deep Learning For Time Series" repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) na orihinal na isinulat ni Francesca Lazzeri. Ang aralin tungkol sa SVR ay isinulat ni [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+Isinulat ang “Panimula sa pagtataya ng serye ng panahon” nang may ⚡️ ni [Francesca Lazzeri](https://twitter.com/frlazzeri) at [Jen Looper](https://twitter.com/jenlooper). Unang inilathala online ang mga notebook sa [Azure "Deep Learning For Time Series" repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) na orihinal na isinulat ni Francesca Lazzeri. Isinulat ni [Anirban Mukherjee ang aralin tungkol sa SVR](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

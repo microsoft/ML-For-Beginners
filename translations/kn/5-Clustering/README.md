@@ -1,31 +1,31 @@
-# ಯಂತ್ರ ಅಧ್ಯಯನಕ್ಕಾಗಿ ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವ ಮಾದರಿಗಳು
+# ಯಂತ್ರ ಕಲಿಕೆಗಾಗಿ ಕ್ಲಸ್ಟರಿಂಗ್ ಮಾದರಿಗಳು
 
-ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವುದು ಒಂದು ಯಂತ್ರ ಅಧ್ಯಯನ ಕಾರ್ಯವಾಗಿದ್ದು, ಅದರಲ್ಲಿ ಪರಸ್ಪರ ಸಾದೃಶ್ಯ ಹೊಂದಿರುವ ವಸ್ತುಗಳನ್ನು ಹುಡುಕಿ ಅವುಗಳನ್ನು ಗುಂಪುಗಳಾಗಿ ಕರೆಯುವ ಗುಂಪುಗಳಲ್ಲಿ ಜೋಡಿಸಲಾಗುತ್ತದೆ. ಯಂತ್ರ ಅಧ್ಯಯನದ ಇತರ ವಿಧಾನಗಳಿಂದ ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವುದನ್ನು ವಿಭಿನ್ನ ಮಾಡುವುದು ಎಂದರೆ ಎಲ್ಲವೂ ಸ್ವಯಂಚಾಲಿತವಾಗಿರುವುದು, ವಾಸ್ತವವಾಗಿ ಇದು ಮೇಲ್ವಿಚಾರಿತ ಅಧ್ಯಯನದ ವಿರುದ್ಧವೆಂದು ಹೇಳಬಹುದು. 
+ಕ್ಲಸ್ಟರಿಂಗ್ ಎನ್ನುವುದು ಯಂತ್ರ ಕಲಿಕೆಯ ಒಂದು ಕಾರ್ಯವಾಗಿದ್ದು, ಪರಸ್ಪರ ಹೋಲುವ ವಸ್ತುಗಳನ್ನು ಹುಡುಕಿ, ಅವುಗಳನ್ನು ಕ್ಲಸ್ಟರ್‌ಗಳು ಎಂದು ಕರೆಯುವ ಗುಂಪುಗಳಾಗಿ ವಿಂಗಡಿಸುತ್ತದೆ. ಯಂತ್ರ ಕಲಿಕೆಯ ಇತರ ವಿಧಾನಗಳಿಗಿಂತ ಕ್ಲಸ್ಟರಿಂಗ್ ಅನ್ನು ವಿಭಿನ್ನಗೊಳಿಸುವುದು, ಇಲ್ಲಿ ಎಲ್ಲವೂ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಡೆಯುತ್ತದೆ; ವಾಸ್ತವವಾಗಿ, ಇದು ಮೇಲ್ವಿಚಾರಿತ ಕಲಿಕೆಯ ವಿರುದ್ಧವಾದದ್ದು ಎಂದು ಹೇಳುವುದು ನ್ಯಾಯಸಮ್ಮತ.
 
-## ಪ್ರಾದೇಶಿಕ ವಿಷಯ: ನೈಜೀರಿಯನ್ ಪ್ರೇಕ್ಷಕರ ಸಂಗೀತ ಅಭಿರುಚಿಗಳಿಗೆ ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವ ಮಾದರಿಗಳು 🎧
+## ಪ್ರಾದೇಶಿಕ ವಿಷಯ: ನೈಜೀರಿಯಾದ ಪ್ರೇಕ್ಷಕರ ಸಂಗೀತದ ಅಭಿರುಚಿಗೆ ಕ್ಲಸ್ಟರಿಂಗ್ ಮಾದರಿಗಳು 🎧
 
-ನೈಜೀಮರಿಯ ವೈವಿಧ್ಯಮಯ ಪ್ರೇಕ್ಷಕರು ವೈವಿಧ್ಯಮಯ ಸಂಗೀತ ಅಭಿರುಚಿಗಳನ್ನು ಹೊಂದಿದ್ದಾರೆ. Spotify ರಿಂದ ಸ್ಕ್ರಾಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಬಳಸಿ ([ಈ ಲೇಖನದಿಂದ ಪ್ರేరಿತ](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), ನೈಜೀರಿಯಾದಲ್ಲಿ ಜನಪ್ರಿಯವಾಗಿರುವ ಕೆಲವು ಸಂಗೀತಗಳನ್ನು ನೋಡೋಣ. ಈ ಡೇಟಾಸೆಟ್‌ನಲ್ಲಿಯೂ ವಿವಿಧ ಹಾಡೆಗಳ 'ನೃತ್ಯ ಮಾಡಬಹುದಾದ' ಸ್ಕೋರ್, 'ಆಕೂಸ್ಟಿಕ್'ತೆ, ಗರಗು, 'ಮಾತುಕತೆ', ಜನಪ್ರಿಯತೆ ಮತ್ತು 에너지 ಕುರಿತು ಮಾಹಿತಿ ಇದೆ. ಈ ಡೇಟಾದಲ್ಲಿನ ಮಾದರಿಗಳನ್ನು ಹುಡುಕುವುದು ಆಕರ್ಷಕವಾಗಿರುತ್ತದೆ!
+ನೈಜೀರಿಯಾದ ವೈವಿಧ್ಯಮಯ ಪ್ರೇಕ್ಷಕರಿಗೆ ವೈವಿಧ್ಯಮಯ ಸಂಗೀತದ ಅಭಿರುಚಿಗಳಿವೆ. Spotify ನಿಂದ ಸ್ಕ್ರೇಪ್ ಮಾಡಿದ ಡೇಟಾವನ್ನು ಬಳಸಿ (ಪ್ರೇರಿತವಾದ [ಈ ಲೇಖನದಿಂದ](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), ನೈಜೀರಿಯಾದಲ್ಲಿ ಜನಪ್ರಿಯವಾಗಿರುವ ಕೆಲವು ಸಂಗೀತವನ್ನು ನೋಡೋಣ. ಈ ಡೇಟಾಸೆಟ್‌ನಲ್ಲಿ ವಿವಿಧ ಹಾಡುಗಳ 'ನೃತ್ಯಸಾಧ್ಯತೆ' ಸ್ಕೋರ್, 'ಅಕೌಸ್ಟಿಕ್‌ನೆಸ್', ಧ್ವನಿಯ ಜೋರಿನ ಮಟ್ಟ, 'ಮಾತಿನ ಪ್ರಮಾಣ', ಜನಪ್ರಿಯತೆ ಮತ್ತು ಶಕ್ತಿಯ ಕುರಿತಾದ ಡೇಟಾ ಇದೆ. ಈ ಡೇಟಾದಲ್ಲಿ ಮಾದರಿಗಳನ್ನು ಕಂಡುಹಿಡಿಯುವುದು ಆಸಕ್ತಿಕರವಾಗಿರುತ್ತದೆ!
 
-![ಒಂದು ಟರ್ನ್‌ಟೇಬಲ್](../../../translated_images/kn/turntable.f2b86b13c53302dc.webp)
+![ರೆಕಾರ್ಡ್ ಪ್ಲೇಯರ್](../../../translated_images/kn/turntable.f2b86b13c53302dc.webp)
 
-> <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">ಮಾರ್ಸೆಲಾ ಲಾಸ್ಕೋಸ್ಕಿ</a> ಅವರ <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">ಅನ್ಸ್‌ಪ್ಲ್ಯಾಶ್</a> ನಲ್ಲಿ ತೆಗೆದ ಚಿತ್ರ
+> ಛಾಯಾಚಿತ್ರ <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> ಅವರಿಂದ <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash‌ನಲ್ಲಿ</a>
   
-ಈ ಪಾಠ ಸರಣಿಯಲ್ಲಿ, ನೀವು ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವ ವಿಧಾನಗಳನ್ನು ಬಳಸಿಕೊಂಡು ಡೇಟಾವನ್ನು ವಿಶ್ಲೇಷಿಸುವ ಹೊಸ ವಿಧಾನಗಳನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತೀರಿ. ನಿಮ್ಮ ಡೇಟಾ ಸೆಟ್ ಲೇಬಲ್‌ಗಳನ್ನು ಹೊಂದದಿದ್ದಾಗ ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವುದು ವಿಶೇಷವಾಗಿ ಉಪಯುಕ್ತವಾಗಿದೆ. ಅದರಲ್ಲಿ ಲೇಬಲ್‌ಗಳಿದ್ದರೆ, ನೀವು ಹಿಂದೆ ಕಲಿತ ವರ್ಗೀಕರಣ ತಂತ್ರಜ್ಞಾನಗಳು ಹೆಚ್ಚು ಉಪಯುಕ್ತವಾಗಬಹುದು. ಆದರೆ ಲೇಬಲ್ ಇಲ್ಲದ ಡೇಟಾವನ್ನು ಗುಂಪು ಮಾಡಲು ನೀವು ಪ್ರಯತ್ನಿಸುವ ಸಂದರ್ಭದಲ್ಲಿ, ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವುದು ಮಾದರಿಗಳನ್ನು ಕಂಡುಹಿಡಿಯಲು ಉತ್ತಮ ಮಾರ್ಗವಾಗಿದೆ.
+ಈ ಪಾಠಗಳ ಸರಣಿಯಲ್ಲಿ, ಕ್ಲಸ್ಟರಿಂಗ್ ತಂತ್ರಗಳನ್ನು ಬಳಸಿಕೊಂಡು ಡೇಟಾವನ್ನು ವಿಶ್ಲೇಷಿಸುವ ಹೊಸ ವಿಧಾನಗಳನ್ನು ನೀವು ಕಂಡುಕೊಳ್ಳುವಿರಿ. ನಿಮ್ಮ ಡೇಟಾಸೆಟ್‌ನಲ್ಲಿ ಲೇಬಲ್‌ಗಳಿಲ್ಲದಿದ್ದಾಗ ಕ್ಲಸ್ಟರಿಂಗ್ ವಿಶೇಷವಾಗಿ ಉಪಯುಕ್ತವಾಗಿದೆ. ಲೇಬಲ್‌ಗಳಿದ್ದರೆ, ಹಿಂದಿನ ಪಾಠಗಳಲ್ಲಿ ನೀವು ಕಲಿತ ವರ್ಗೀಕರಣ ತಂತ್ರಗಳು ಹೆಚ್ಚು ಉಪಯುಕ್ತವಾಗಬಹುದು. ಆದರೆ ಲೇಬಲ್ ಇಲ್ಲದ ಡೇಟಾವನ್ನು ಗುಂಪುಗಳಾಗಿ ವಿಂಗಡಿಸಲು ಬಯಸುವ ಸಂದರ್ಭಗಳಲ್ಲಿ, ಮಾದರಿಗಳನ್ನು ಕಂಡುಹಿಡಿಯಲು ಕ್ಲಸ್ಟರಿಂಗ್ ಉತ್ತಮ ಮಾರ್ಗವಾಗಿದೆ.
 
-> ನಿಮಗೆ ಉಪಯುಕ್ತ ಕಡಿಮೆ-ಕೋಡ್ ಸಾಧನಗಳು ಇದ್ದು, ಅವುಗಳ ಮೂಲಕ ನೀವು ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವ ಮಾದರಿಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುವುದನ್ನು ಕಲಿಯಬಹುದು. ಈ ಕಾರ್ಯಕ್ಕೆ [Azure ML ಅನ್ನು ಪ್ರಯತ್ನಿಸಿ](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> ಕ್ಲಸ್ಟರಿಂಗ್ ಮಾದರಿಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುವುದನ್ನು ಕಲಿಯಲು ಸಹಾಯ ಮಾಡುವ ಕಡಿಮೆ-ಕೋಡ್‌ನ ಉಪಯುಕ್ತ ಸಾಧನಗಳಿವೆ. ಪ್ರಯತ್ನಿಸಿ [ಈ ಕಾರ್ಯಕ್ಕಾಗಿ Azure ML](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## ಪಾಠಗಳು
 
-1. [ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವಿಕೆ ಪರಿಚಯ](1-Visualize/README.md)
-2. [ಕೆ-ಮೀನ್ಸ್ ಗುಂಪು ಬದ್ಧಗೊಳಿಸುವಿಕೆ](2-K-Means/README.md)
+1. [ಕ್ಲಸ್ಟರಿಂಗ್ ಪರಿಚಯ](1-Visualize/README.md)
+2. [K-Means ಕ್ಲಸ್ಟರಿಂಗ್](2-K-Means/README.md)
 
-## ಕ್ರೆಡಿಟ್‌ಗಳು
+## ಕೃತಜ್ಞತೆಗಳು
 
-ಈ ಪಾಠಗಳನ್ನು 🎶 [ಜೆನ್ ಲೂಪರ್](https://www.twitter.com/jenlooper) ರವರು ರಚಿಸಿದ್ದರು, ಸಹಾಯಕ ವಿಮರ್ಶೆಗಳನ್ನು [ರಿಷಿತ್ ಡಾಗ್ಲಿ](https://rishit_dagli/) ಮತ್ತು [ಮುಹಮ್ಮದ್ ಸಾಕಿಬ್ ಖಾನ್ ಇನಾನ್](https://twitter.com/Sakibinan) ರವರು ನೀಡಿದ್ದಾರೆ.
+ಈ ಪಾಠಗಳನ್ನು 🎶 ಸಹಿತ ರಚಿಸಿದವರು [Jen Looper](https://www.twitter.com/jenlooper) ಸಹಾಯಕ ಪರಿಶೀಲನೆ ನೀಡಿದವರು [Rishit Dagli](https://twitter.com/rishit_dagli) ಮತ್ತು [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[ನೈಜೀರಿಯನ್ ಹಾಡುಗಳು](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) ಡೇಟಾಸೆಟ್ ಸ್ಪೋಟಿಫೈ ಮೀಸಲಾಗಿಸಿಕೊಂಡ Kaggle ನಿಂದ ದೊರೆತಿದೆ.
+ಈ [ನೈಜೀರಿಯಾದ ಹಾಡುಗಳ](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) ಡೇಟಾಸೆಟ್ ಅನ್ನು Spotify ನಿಂದ ಸ್ಕ್ರೇಪ್ ಮಾಡಿ Kaggle ನಿಂದ ಪಡೆಯಲಾಗಿದೆ.
 
-ಈ ಪಾಠವನ್ನು ರಚಿಸುವಲ್ಲಿ ಸಹಾಯ ಮಾಡಿದ ಉಪಯುಕ್ತ ಕೆ-ಮೀನ್ಸ್ ಉದಾಹರಣೆಗಳು ಇವುಗಳು: [ಐರಿಸ್ ಅನ್ವೇಷಣೆ](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), [ಪರಿಚಯಾತ್ಮಕ ನೋಟ್‌ಬುಕ್](https://www.kaggle.com/prashant111/k-means-clustering-with-python), ಮತ್ತು [ಕಲ್ಪಿತ ಎನ್‌ಜಿಒ ಉದಾಹರಣೆ](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+ಈ ಪಾಠವನ್ನು ರಚಿಸಲು ಸಹಾಯವಾದ ಉಪಯುಕ್ತ K-Means ಉದಾಹರಣೆಗಳಲ್ಲಿ ಇವು ಸೇರಿವೆ: [ಐರಿಸ್ ಪರಿಶೀಲನೆ](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ಈ [ಪರಿಚಯಾತ್ಮಕ ನೋಟ್‌ಬುಕ್](https://www.kaggle.com/prashant111/k-means-clustering-with-python), ಮತ್ತು Kaggle ಬಳಕೆದಾರ ankandash ಅವರ ಈಗ ಲಭ್ಯವಿಲ್ಲದ ಒಂದು ಕಾಲ್ಪನಿಕ NGO ಉದಾಹರಣೆ.
 
 ---
 

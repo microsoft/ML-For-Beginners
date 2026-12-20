@@ -1,125 +1,125 @@
 # Mga Teknik ng Machine Learning
 
-Ang proseso ng paggawa, paggamit, at pagpapanatili ng mga modelo ng machine learning at ng data na ginagamit nila ay isang napakaibang proseso kumpara sa maraming iba pang mga daloy ng pag-unlad. Sa leksyong ito, bibigyang-katuwiran natin ang proseso, at ilalahad ang mga pangunahing teknik na kailangan mong malaman. Iyong gagawin:
+Ibang-iba ang proseso ng pagbuo, paggamit, at pagpapanatili ng mga modelo ng machine learning at ng datos na ginagamit ng mga ito kumpara sa maraming iba pang daloy ng pagbuo. Sa araling ito, lilinawin natin ang prosesong ito at ilalatag ang mga pangunahing teknik na kailangan mong malaman. Gagawin mo ang mga sumusunod:
 
-- Maunawaan ang mga prosesong nagpapailalim sa machine learning sa mataas na antas.
-- Tuklasin ang mga pangunahing konsepto tulad ng 'mga modelo', 'mga hula', at 'pagsasanay ng data'.
+- Unawain sa pangkalahatang antas ang mga prosesong pinagbabatayan ng machine learning.
+- Pag-aralan ang mga pangunahing konsepto gaya ng 'mga modelo', 'mga prediksyon', at 'datos sa pagsasanay'.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/7)
 
-[![ML for beginners - Techniques of Machine Learning](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
+[![ML para sa mga nagsisimula - Mga Teknik ng Machine Learning](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
 
-> 🎥 I-click ang larawan sa itaas para sa isang maikling video na ginagabayan ang lektyong ito.
+> 🎥 I-click ang larawan sa itaas para sa maikling bidyong nagpapaliwanag sa araling ito.
 
 ## Panimula
 
-Sa mataas na antas, ang sining ng paglikha ng mga proseso ng machine learning (ML) ay binubuo ng ilang mga hakbang:
+Sa pangkalahatang antas, ang proseso ng paglikha ng machine learning (ML) ay binubuo ng ilang hakbang:
 
-1. **Magpasya sa tanong**. Karamihan sa mga proseso ng ML ay nagsisimula sa pagtatanong ng isang tanong na hindi masasagot ng simpleng programang de-kondisyunal o ng mga patakarang batay-sa-patakarang makina. Madalas na ang mga tanong na ito ay nakatuon sa mga hula batay sa isang koleksyon ng data.
-2. **Kolektahin at ihanda ang data**. Para masagot mo ang iyong tanong, kailangan mo ng data. Ang kalidad at, minsan, dami ng iyong data ang magtatakda kung gaano kaayos mong masasagot ang iyong paunang tanong. Ang pag-visualize ng data ay isang mahalagang bahagi ng yugtong ito. Kabilang din sa yugtong ito ang paghati ng data sa isang pangkat ng pagsasanay at pagsusulit upang makabuo ng modelo.
-3. **Pumili ng paraan ng pagsasanay**. Depende sa iyong tanong at sa katangian ng iyong data, kailangan mong piliin kung paano mo nais sanayin ang modelo upang pinakamahusay na maipakita ang iyong data at makagawa ng tumpak na mga hula laban dito. Ito ang bahagi ng iyong proseso ng ML na nangangailangan ng espesipikong kadalubhasaan at, madalas, ng maraming eksperimento.
-4. **Sanayin ang modelo**. Gamit ang iyong data sa pagsasanay, gagamitin mo ang iba't ibang mga algorithm upang sanayin ang modelo na kilalanin ang mga pattern sa data. Maaaring gamitin ng modelo ang mga panloob na bigat na maaaring ayusin upang bigyang-pansin ang ilang bahagi ng data kaysa sa iba para makabuo ng mas mahusay na modelo.
-5. **Suriin ang modelo**. Gagamitin mo ang data na hindi pa nasilipan dati (ang iyong testing data) mula sa iyong koleksyon upang makita kung paano gumagana ang modelo.
-6. **Parameter tuning**. Batay sa pagganap ng modelo mo, maaari mong ulitin ang proseso gamit ang ibang mga parameter, o mga baryabol, na kumokontrol sa kilos ng mga algorithm na ginamit sa pagsasanay ng modelo.
-7. **Mangguhula**. Gamitin ang mga bagong input para subukan ang katumpakan ng iyong modelo.
+1. **Magpasya kung anong tanong ang sasagutin**. Kadalasang nagsisimula ang mga proseso ng ML sa pagtatanong ng isang bagay na hindi masasagot ng simpleng conditional program o rule-based engine. Madalas na umiikot ang mga tanong na ito sa mga prediksyong batay sa kalipunan ng datos.
+2. **Mangolekta at maghanda ng datos**. Kailangan mo ng datos upang masagot ang iyong tanong. Ang kalidad at, kung minsan, dami ng datos mo ang magtatakda kung gaano kahusay mong masasagot ang orihinal mong tanong. Mahalagang bahagi ng yugtong ito ang pagsasalarawan sa datos. Kabilang din dito ang paghahati sa datos bilang pangkat ng pagsasanay at pangkat ng pagsubok upang makabuo ng modelo.
+3. **Pumili ng paraan ng pagsasanay**. Depende sa tanong mo at sa katangian ng datos mo, kailangan mong piliin kung paano mo sasanayin ang isang modelo upang pinakamahusay nitong maipakita ang datos mo at makagawa ng mga tumpak na prediksyon batay rito. Bahagi ito ng proseso mo sa ML na nangangailangan ng natatanging kadalubhasaan at, kadalasan, malaking halaga ng pag-eeksperimento.
+4. **Sanayin ang modelo**. Gamit ang datos mo sa pagsasanay, gagamit ka ng iba't ibang algorithm upang sanayin ang isang modelo na kumilala ng mga padron sa datos. Maaaring gumamit ang modelo ng mga panloob na timbang na maaaring iakma upang bigyang-priyoridad ang ilang bahagi ng datos kaysa sa iba at makabuo ng mas mahusay na modelo.
+5. **Suriin ang modelo**. Gumamit ng datos na hindi pa nito nakita kailanman (ang datos mo sa pagsubok) mula sa nakalap mong datos upang makita kung kumusta ang paggana ng modelo.
+6. **I-tune ang mga parameter**. Batay sa pagganap ng modelo mo, maaari mong ulitin ang proseso gamit ang iba't ibang parameter o baryabol na kumokontrol sa kilos ng mga algorithm na ginamit sa pagsasanay sa modelo.
+7. **Gumawa ng prediksyon**. Gumamit ng mga bagong input upang subukan ang katumpakan ng modelo mo.
 
 ## Anong tanong ang dapat itanong
 
-Sanay ang mga computer sa pagtuklas ng mga nakatagong pattern sa data. Ang kapaki-pakinabang na ito ay napaka-kapaki-pakinabang para sa mga mananaliksik na may mga tanong tungkol sa isang tiyak na larangan na hindi madaling masagot sa pamamagitan ng paggawa ng kondisyonal na rules engine. Halimbawa, sa isang actuarial na gawain, maaaring makagawa ang isang data scientist ng mga gawang-kamay na mga patakaran tungkol sa mortalidad ng mga naninigarilyo kumpara sa hindi naninigarilyo.
+Partikular na mahusay ang mga computer sa pagtuklas ng mga nakatagong padron sa datos. Lubhang kapaki-pakinabang ito para sa mga mananaliksik na may mga tanong tungkol sa isang partikular na larangan na hindi madaling masagot sa pamamagitan ng paglikha ng rule engine na nakabatay sa mga kondisyon. Halimbawa, para sa isang gawaing pang-aktuwaryo, maaaring makabuo ang isang data scientist ng mga tuntuning sariling ginawa tungkol sa dami ng namamatay sa mga naninigarilyo kumpara sa mga hindi naninigarilyo.
 
-Gayunpaman, kapag maraming iba pang mga baryabol ang isinama sa ekwasyon, maaaring mas maging epektibo ang isang ML model upang mahulaan ang mga hinaharap na rate ng mortalidad batay sa nakaraang kasaysayan ng kalusugan. Isang mas masiglang halimbawa ay ang paggawa ng mga prediksyon sa panahon para sa buwan ng Abril sa isang tiyak na lokasyon, batay sa data na kinabibilangan ng latitude, longitude, pagbabago ng klima, kalapitan sa dagat, mga pattern ng jet stream, at iba pa.
+Gayunman, kapag isinama sa kalkulasyon ang marami pang ibang baryabol, maaaring maging mas episyente ang isang modelo ng ML sa paghula ng mga rate ng pagkamatay sa hinaharap batay sa nakaraang kasaysayan ng kalusugan. Mas magaan na halimbawa ang paghula ng lagay ng panahon sa buwan ng Abril sa isang partikular na lugar batay sa datos gaya ng latitud, longitud, pagbabago ng klima, layo sa karagatan, mga padron ng jet stream, at marami pang iba.
 
-✅ Ang [slide deck](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) tungkol sa mga modelo ng panahon ay nag-aalok ng pangkasaysayang pananaw para sa paggamit ng ML sa pagsusuri ng panahon.
+✅ Nagbibigay ang [slide deck na ito](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) tungkol sa mga modelo ng lagay ng panahon ng pananaw mula sa kasaysayan sa paggamit ng ML sa pagsusuri ng lagay ng panahon.  
 
-## Mga gawain bago magtayo
+## Mga gawaing dapat tapusin bago magsimula
 
-Bago magsimula na bumuo ng iyong modelo, may ilang mga gawain na kailangan mong tapusin. Para subukan ang iyong tanong at bumuo ng hipotesis batay sa mga hulang ginawa ng modelo, kailangan mong tukuyin at i-configure ang ilang mga elemento.
+Bago mo simulang buuin ang modelo mo, may ilang gawaing kailangan mong tapusin. Upang masubukan ang tanong mo at makabuo ng haypotesis batay sa mga prediksyon ng modelo, kailangan mong tukuyin at i-configure ang ilang elemento.
 
-### Data
+### Datos
 
-Para masagot ang iyong tanong nang may katiyakan, kailangan mo ng sapat na dami ng tamang uri ng data. May dalawang bagay na kailangan mong gawin sa puntong ito:
+Upang masagot nang may katiyakan ang tanong mo, kailangan mo ng sapat na dami ng tamang uri ng datos. May dalawang bagay kang kailangang gawin sa puntong ito:
 
-- **Kolektahin ang data**. Isinasaalang-alang ang nakaraang leksyon tungkol sa pagiging patas sa pagsusuri ng data, kolektahin ang iyong data nang maingat. Maging maingat sa mga pinagkuhanan ng data, anumang likas na pagkiling na maaaring mayroon ito, at idokumento ang pinagmulan nito.
-- **Ihanda ang data**. Mayroong ilang mga hakbang sa proseso ng paghahanda ng data. Maaaring kailanganin mong pag-isa-isaing muli ang data at i-normalize ito kung galing ito sa iba't ibang pinagmulan. Maaari mong pagandahin ang kalidad at dami ng data sa pamamagitan ng iba't ibang paraan tulad ng pag-convert ng mga string sa numero (tulad ng ginagawa natin sa [Clustering](../../5-Clustering/1-Visualize/README.md)). Maaari ka ring lumikha ng bagong data, batay sa orihinal (tulad ng ginagawa natin sa [Classification](../../4-Classification/1-Introduction/README.md)). Maaari mo ring linisin at i-edit ang data (tulad ng gagawin natin bago ang leksyon sa [Web App](../../3-Web-App/README.md)). Panghuli, maaaring kailanganin mo ring i-randomize at i-shuffle ito, depende sa iyong mga teknik sa pagsasanay.
+- **Mangolekta ng datos**. Isaisip ang nakaraang aralin tungkol sa pagiging patas sa pagsusuri ng datos at maingat na mangolekta ng datos. Alamin ang mga pinagmulan ng datos na ito, ang anumang likas na pagkiling na maaaring taglay nito, at itala ang pinagmulan nito.
+- **Ihanda ang datos**. May ilang hakbang sa proseso ng paghahanda ng datos. Maaaring kailanganin mong pagsama-samahin at i-normalize ang datos kung nagmula ito sa iba't ibang pinagmulan. Mapapahusay mo ang kalidad at dami ng datos sa pamamagitan ng iba't ibang paraan, gaya ng pag-convert ng mga string tungo sa mga numero (gaya ng ginagawa natin sa [Clustering](../../5-Clustering/1-Visualize/README.md)). Maaari ka ring bumuo ng bagong datos batay sa orihinal (gaya ng ginagawa natin sa [Classification](../../4-Classification/1-Introduction/README.md)). Maaari mong linisin at i-edit ang datos (gaya ng gagawin natin bago ang [Web App](../../3-Web-App/README.md) na aralin). Sa huli, maaaring kailanganin mo ring i-randomize at i-shuffle ito, depende sa mga teknik mo sa pagsasanay.
 
-✅ Matapos kolektahin at iproseso ang iyong data, maglaan ng sandali upang tingnan kung ang hugis nito ay magbibigay-daan upang masagot ang iyong nais na tanong. Maaaring mangyari na hindi gagana nang maayos ang data sa iyong ibinigay na gawain, tulad ng nadiskubre natin sa mga aralin sa [Clustering](../../5-Clustering/1-Visualize/README.md)!
+✅ Pagkatapos mangolekta at magproseso ng datos, maglaan ng sandali upang tingnan kung ang anyo nito ay magbibigay-daan sa pagsagot sa nilalayon mong tanong. Maaaring hindi mahusay na magamit ang datos sa gawaing itinakda mo, gaya ng matutuklasan natin sa mga aralin tungkol sa [Clustering](../../5-Clustering/1-Visualize/README.md) .!
 
-### Mga Katangian at Target
+### Mga Feature at Target
 
-Ang isang [feature](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) ay isang nasusukat na katangian ng iyong data. Sa maraming dataset, ito ay ipinapahayag bilang isang ulo ng kolum tulad ng 'date', 'size', o 'color'. Ang iyong feature variable, karaniwang kinakatawan bilang `X` sa code, ay kumakatawan sa input variable na gagamitin upang sanayin ang modelo.
+Ang isang [feature](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) ay isang nasusukat na katangian ng datos mo. Sa maraming dataset, ipinapakita ito bilang pamagat ng kolum gaya ng 'petsa', 'laki' o 'kulay'. Ang baryabol na feature mo, na karaniwang kinakatawan bilang `X` sa code, ang input na baryabol na gagamitin sa pagsasanay ng modelo.
 
-Ang target ay isang bagay na sinusubukan mong hulaan. Ang target, karaniwang kinakatawan bilang `y` sa code, ay kumakatawan sa sagot sa tanong na sinusubukan mong itanong sa iyong data: sa Disyembre, anong **kulay** ng mga kalabasa ang magiging pinakamura? Sa San Francisco, anong mga kapitbahayan ang magkakaroon ng pinakamahusay na presyo sa real estate? Minsan tinutukoy din ang target bilang isang label attribute.
+Ang target ay ang bagay na sinusubukan mong hulaan. Ang target, na karaniwang kinakatawan bilang `y` sa code, ang sagot sa tanong na sinusubukan mong itanong sa datos mo: sa Disyembre, anong **kulay** ng mga kalabasa ang pinakamura? Sa San Francisco, aling mga lugar ang may pinakamagandang real estate **presyo**? Minsan, tinatawag ding label attribute ang target.
 
-### Pagpili ng iyong feature variable
+### Pagpili ng baryabol na feature
 
-🎓 **Feature Selection and Feature Extraction** Paano mo malalaman kung aling variable ang pipiliin kapag bumubuo ng modelo? Marahil ay daraan ka sa proseso ng feature selection o feature extraction upang piliin ang tamang mga variable para sa pinakaepektibong modelo. Hindi sila pareho: "Ang Feature extraction ay lumilikha ng mga bagong feature mula sa mga function ng orihinal na feature, samantalang ang feature selection ay nagbabalik ng isang subset ng mga feature." ([pinagmulan](https://wikipedia.org/wiki/Feature_selection))
+🎓 **Pagpili at Pagkuha ng Feature** Paano mo malalaman kung aling baryabol ang pipiliin sa pagbuo ng modelo? Malamang na dadaan ka sa proseso ng pagpili o pagkuha ng feature upang piliin ang mga tamang baryabol para sa modelong may pinakamahusay na pagganap. Gayunman, hindi magkapareho ang mga ito: "Lumilikha ang pagkuha ng feature ng mga bagong feature mula sa mga function ng orihinal na feature, samantalang nagbabalik ang pagpili ng feature ng isang subset ng mga feature." ([pinagmulan](https://wikipedia.org/wiki/Feature_selection))
 
-### I-visualize ang iyong data
+### Isalarawan ang datos mo
 
-Isang mahalagang aspeto ng toolkit ng data scientist ay ang kapangyarihan na i-visualize ang data gamit ang ilang mga mahusay na library tulad ng Seaborn o MatPlotLib. Ang paglalarawan ng iyong data sa pamamagitan ng visual ay maaaring magbigay-daan sa iyong matuklasan ang mga nakatagong kaugnayan na maaari mong gamitin. Maaaring makatulong din ang iyong mga visualization upang matuklasan ang pagkiling o hindi balanseng data (tulad ng nadiskubre natin sa [Classification](../../4-Classification/2-Classifiers-1/README.md)).
+Mahalagang bahagi ng mga kagamitan ng isang data scientist ang kakayahang magsalarawan ng datos gamit ang ilang mahusay na library gaya ng Seaborn o MatPlotLib. Maaaring makatulong ang biswal na pagpapakita ng datos mo upang matuklasan ang mga nakatagong ugnayan na magagamit mo. Maaari ring makatulong ang mga pagsasalarawan mo upang matuklasan ang pagkiling o hindi balanseng datos (gaya ng matutuklasan natin sa [Classification](../../4-Classification/2-Classifiers-1/README.md)).
 
-### Hatiin ang iyong dataset
+### Hatiin ang dataset mo
 
-Bago ang pagsasanay, kailangan mong hatiin ang iyong dataset sa dalawa o higit pang mga bahagi na hindi pantay ang laki ngunit mahusay na kumakatawan sa data.
+Bago magsanay, kailangan mong hatiin ang dataset mo sa dalawa o higit pang bahaging magkakaiba ang laki ngunit mahusay pa ring kumakatawan sa datos.
 
-- **Training**. Ang bahaging ito ng dataset ang itinutugma sa iyong modelo upang sanayin ito. Ang set na ito ang bumubuo ng karamihan ng orihinal na dataset.
-- **Testing**. Ang test dataset ay isang independiyenteng pangkat ng data, madalas na kinuha mula sa orihinal na data, na ginagamit mo upang kumpirmahin ang pagganap ng nabuo na modelo.
-- **Validating**. Ang validation set ay isang mas maliit na independiyenteng pangkat ng mga halimbawa na ginagamit mo upang i-tune ang mga hyperparameter o arkitektura ng modelo upang mapabuti ito. Depende sa laki ng iyong data at ang tanong na iyong tinatanong, maaaring hindi mo kailangang bumuo ng ikatlong set na ito (tulad ng napansin natin sa [Time Series Forecasting](../../7-TimeSeries/1-Introduction/README.md)).
+- **Pagsasanay**. Ipinapasaklaw ang bahaging ito ng dataset sa modelo mo upang sanayin ito. Binubuo ng set na ito ang malaking bahagi ng orihinal na dataset.
+- **Pagsubok**. Ang test dataset ay isang hiwalay na pangkat ng datos, na kadalasang kinukuha mula sa orihinal na datos, na ginagamit mo upang kumpirmahin ang pagganap ng nabuong modelo.
+- **Pagpapatunay**. Ang validation set ay isang mas maliit at hiwalay na pangkat ng mga halimbawa na ginagamit mo upang i-tune ang mga hyperparameter o arkitektura ng modelo para mapahusay ito. Depende sa laki ng datos mo at sa tanong na itinatanong mo, maaaring hindi mo kailangang buuin ang ikatlong set na ito (gaya ng binanggit namin sa [Time Series Forecasting](../../7-TimeSeries/1-Introduction/README.md)).
 
-## Pagtatayo ng modelo
+## Pagbuo ng modelo
 
-Gamit ang iyong training data, ang layunin mo ay bumuo ng modelo, o estadistikang representasyon ng iyong data, gamit ang iba't ibang mga algorithm upang **sanayin** ito. Ang pagsasanay ng isang modelo ay nagpapakita nito sa data at pinapayagan itong gumawa ng mga palagay tungkol sa mga natukoy nitong pattern, sinusuri, at tinatanggap o tinatanggihan.
+Gamit ang datos mo sa pagsasanay, layunin mong bumuo ng modelo, o estadistikal na representasyon ng datos mo, sa pamamagitan ng iba't ibang algorithm upang **sanayin** ito. Inilalantad ng pagsasanay sa modelo ang datos dito at binibigyang-daan itong gumawa ng mga palagay tungkol sa mga nakikitang padron na natutuklasan nito, pinapatunayan, at tinatanggap o tinatanggihan.
 
 ### Magpasya sa paraan ng pagsasanay
 
-Depende sa iyong tanong at sa katangian ng iyong data, pipili ka ng paraan upang sanayin ito. Sa pagsunod sa [Scikit-learn's documentation](https://scikit-learn.org/stable/user_guide.html) - na ginagamit natin sa kursong ito - maaari mong tuklasin ang maraming paraan sa pagsasanay ng modelo. Depende sa iyong karanasan, maaaring kailanganin mong subukan ang iba't ibang mga paraan upang mabuo ang pinakamahusay na modelo. Malamang na dadaan ka sa isang proseso kung saan sinusuri ng mga data scientist ang pagganap ng modelo sa pamamagitan ng pagsuplay dito ng mga hindi pa nakikitang data, sinusuri ang katumpakan, pagkiling, at iba pang mga isyu na nagpapababa ng kalidad, at pinipili ang pinakaangkop na paraan ng pagsasanay para sa gawain.
+Depende sa tanong mo at sa katangian ng datos mo, pipili ka ng paraan ng pagsasanay dito. Sa pagdaan sa [dokumentasyon ng Scikit-learn](https://scikit-learn.org/stable/user_guide.html) —na ginagamit natin sa kursong ito—maaari mong tuklasin ang maraming paraan ng pagsasanay sa modelo. Depende sa karanasan mo, maaaring kailanganin mong sumubok ng ilang magkakaibang paraan upang makabuo ng pinakamahusay na modelo. Malamang na dadaan ka sa prosesong sinusuri ng mga data scientist ang pagganap ng modelo sa pamamagitan ng pagpapasok dito ng datos na hindi pa nito nakikita, pagsuri sa katumpakan, pagkiling, at iba pang suliraning nagpapababa sa kalidad, at pagpili ng pinakaangkop na paraan ng pagsasanay para sa gawaing kinakaharap.
 
-### Sanayin ang modelo
+### Sanayin ang isang modelo
 
-Hawakan ang iyong training data, handa ka nang 'i-fit' ito upang lumikha ng modelo. Mapapansin mo na sa maraming ML libraries ay makikita mo ang code na 'model.fit' - dito mo ipapasa ang iyong feature variable bilang array ng mga halaga (karaniwang 'X') at ang target variable (karaniwang 'y').
+Kapag hawak mo na ang datos mo sa pagsasanay, handa ka nang i-'fit' ito upang lumikha ng modelo. Mapapansin mong makikita mo sa maraming library ng ML ang code na 'model.fit'—sa puntong ito mo ipinapasok ang baryabol na feature bilang hanay ng mga value (karaniwang 'X') at isang baryabol na target (karaniwang 'y').
 
 ### Suriin ang modelo
 
-Kapag natapos na ang proseso ng pagsasanay (maaaring tumagal ito ng maraming pag-ulit, o 'epochs', upang masanay ang isang malaking modelo), magagawa mong suriin ang kalidad ng modelo gamit ang test data upang sukatin ang pagganap nito. Ang data na ito ay isang bahagi ng orihinal na data na hindi pa nasuri ng modelo. Maaari kang mag-print ng talaan ng mga sukatan tungkol sa kalidad ng iyong modelo.
+Kapag nakumpleto na ang proseso ng pagsasanay (maaaring mangailangan ito ng maraming pag-ulit, o 'epoch', upang sanayin ang isang malaking modelo), masusuri mo na ang kalidad ng modelo sa pamamagitan ng paggamit ng test data upang tantiyahin ang pagganap nito. Bahagi ito ng orihinal na datos na hindi pa nasusuri ng modelo. Maaari kang maglabas ng talahanayan ng mga sukatan tungkol sa kalidad ng modelo mo.
 
-🎓 **Model fitting**
+🎓 **Pagkakabagay ng modelo**
 
-Sa konteksto ng machine learning, ang model fitting ay tumutukoy sa katumpakan ng pundasyong function ng modelo habang sinusubukan nitong suriin ang data na hindi nito alam.
+Sa konteksto ng machine learning, tumutukoy ang pagkakabagay ng modelo sa katumpakan ng pinagbabatayang function ng modelo habang sinusubukan nitong suriin ang datos na hindi pa nito alam.
 
-🎓 Karaniwan ang mga problemang **underfitting** at **overfitting** na nagpapababa sa kalidad ng modelo, sapagkat ang modelo ay hindi sapat ang fit o sobra-sobra ang fit. Nagiging sanhi ito upang gumawa ang modelo ng mga hula nang masyadong malapit o masyadong malaya sa data ng pagsasanay. Ang overfit na modelo ay naghuhula nang napakahusay sa data ng pagsasanay dahil natutunan nito nang mabuti ang mga detalye at ingay ng data. Ang underfit na modelo ay hindi tumpak dahil hindi nito kayang suriin nang tumpak ang data ng pagsasanay o ang data na hindi pa nito 'nakikita'.
+🎓 **Hindi sapat ang pagkakabagay** at **sobra ang pagkakabagay** ay karaniwang mga suliraning nagpapababa sa kalidad ng modelo, dahil maaaring hindi sapat o sobra naman ang pagkakabagay ng modelo sa datos. Dahil dito, ang mga prediksyon ng modelo ay maaaring masyadong malapit o napakalayo sa datos nito sa pagsasanay. Masyadong mahusay ang mga prediksyon ng sobrang nabagay na modelo sa datos ng pagsasanay dahil natutuhan nito nang husto ang mga detalye at ingay sa datos. Hindi tumpak ang modelong kulang ang pagkakabagay dahil hindi nito masuri nang wasto ang datos nito sa pagsasanay o ang datos na hindi pa nito 'nakikita'.
 
-![overfitting model](../../../../translated_images/tl/overfitting.1c132d92bfd93cb6.webp)
+![modelong sobra ang pagkakabagay](../../../../translated_images/tl/overfitting.1c132d92bfd93cb6.webp)
 > Infographic ni [Jen Looper](https://twitter.com/jenlooper)
 
-## Parameter tuning
+## Pag-tune ng mga parameter
 
-Kapag natapos na ang iyong paunang pagsasanay, obserbahan ang kalidad ng modelo at isaalang-alang na pagandahin ito sa pamamagitan ng pag-aayos ng mga 'hyperparameter'. Basahin pa tungkol sa proseso [sa dokumentasyon](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
+Kapag nakumpleto na ang paunang pagsasanay, obserbahan ang kalidad ng modelo at pag-isipang pagandahin ito sa pamamagitan ng pagbabago sa mga 'hyperparameter' nito. Magbasa pa tungkol sa prosesong ito [sa dokumentasyon](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
 
-## Prediction
+## Prediksyon
 
-Ito na ang sandali kung saan maaari mong gamitin ang ganap na bagong data upang subukan ang katumpakan ng iyong modelo. Sa isang 'applied' na setting ng ML, kung saan bumubuo ka ng mga web asset upang gamitin ang modelo sa produksyon, maaaring kasama sa prosesong ito ang pangangalap ng input mula sa user (isang pagpindot ng button, halimbawa) upang itakda ang variable at ipadala ito sa modelo para sa inference o pagsusuri.
+Ito ang sandaling maaari kang gumamit ng ganap na bagong datos upang subukan ang katumpakan ng modelo mo. Sa isang 'applied' na sitwasyon ng ML, kung saan bumubuo ka ng mga web asset para magamit ang modelo sa produksyon, maaaring kabilang sa prosesong ito ang pangangalap ng input ng user (halimbawa, pagpindot sa isang button) upang magtakda ng baryabol at ipadala ito sa modelo para sa inference o pagsusuri.
 
-Sa mga araling ito, matutuklasan mo kung paano gamitin ang mga hakbang na ito upang ihanda, bumuo, subukan, suriin, at manghula — lahat ng mga galaw ng isang data scientist at higit pa, habang nagpapatuloy ka sa iyong paglalakbay upang maging isang 'full stack' ML engineer.
+Sa mga araling ito, matutuklasan mo kung paano gamitin ang mga hakbang na ito upang maghanda, bumuo, sumubok, magsuri, at gumawa ng mga prediksyon—lahat ng gawain ng isang data scientist at higit pa—habang nagpapatuloy ka sa paglalakbay mo tungo sa pagiging isang 'full stack' na inhinyero ng ML.
 
 ---
 
-## 🚀Hamunin
+## 🚀Hamunin ang sarili
 
-Gumuhit ng flow chart na nagpapakita ng mga hakbang ng isang ML practitioner. Saan mo nakikita ang iyong sarili ngayon sa proseso? Saan mo inaasahan na mahihirapan? Ano ang tila madali para sa iyo?
+Gumuhit ng flow chart na nagpapakita ng mga hakbang na ginagawa ng isang practitioner ng ML. Nasaan ka sa proseso sa ngayon? Saang bahagi mo inaasahang mahihirapan? Ano ang tila madali para sa iyo?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ml/quiz/8)
 
-## Repaso at Sariling Pag-aaral
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Maghanap online ng mga panayam sa mga data scientist na nagsasalaysay ng kanilang araw-araw na gawain. Narito ang [isa](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
+Maghanap online ng mga panayam sa mga data scientist na nagkukuwento tungkol sa kanilang pang-araw-araw na gawain. Narito ang [isa](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
 
-## Takdang Aralin
+## Takdang-Aralin
 
-[Interview a data scientist](assignment.md)
+[Interbyuhin ang isang data scientist](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Pagtanggi**:  
-Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di-katumpakan. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na nagmumula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

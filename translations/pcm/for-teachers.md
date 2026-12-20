@@ -1,26 +1,28 @@
-## For Educators  
+## For Teachers
 
-You wan use dis curriculum for your classroom? Abeg no wahala!  
+You wan use this curriculum for your classroom? Abeg feel free!
 
-For true, you fit use am inside GitHub by using GitHub Classroom.  
+In fact, you fit use am inside GitHub sef by using GitHub Classroom.
 
-To do dat, fork dis repo. You go need create one repo for each lesson, so you go need extract each folder into separate repo. Na so [GitHub Classroom](https://classroom.github.com/classrooms) fit carry each lesson one by one.  
+To do am, fork this repo. You go need create one repo for each lesson, so you go need take each folder put am for separate repo. That way, [GitHub Classroom](https://classroom.github.com/classrooms) fit pick each lesson one by one. 
 
-Dem [full instructions](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) go give you idea how to set up your classroom.  
+These [full instructions](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) go give you idea of how to set up your classroom.
 
-## Using the repo as is  
+## Using the repo as e be
 
-If you wan use dis repo as e dey now, without using GitHub Classroom, you fit do am too. You go need yarn your students which lesson una go do together.  
+If you wan use this repo as e dey now, without using GitHub Classroom, you fit do am too. You go need tell your students which lesson make una work through together.
 
-For online format (Zoom, Teams, or oda) you fit create breakout rooms for the quizzes, and help students get ready to learn. Then invite students make dem do the quizzes and submit dia answers as 'issues' at one certain time. You fit do the same for assignments if you want make students work together openly.  
+For Python notebooks, tell learners make dem use Python 3.11 or newer and install the course packages from the repository root using `python -m pip install -r requirements.txt`. For R lessons, install the packages we list inside `r-packages.txt` using `pak`; the [Getting Started guide](README.md#getting-started) get the commands for both environments. Some lessons also need one dataset or extra package we list for that lesson README.
 
-If you prefer make e private, ask your students to fork the curriculum, lesson by lesson, into their own GitHub repos as private repos, then give you access. Then dem fit do quizzes and assignments privately and submit dem to you for issues inside your classroom repo.  
+For online class (Zoom, Teams, or another app) you fit create breakout rooms for the quizzes, and mentor students make dem ready to learn. Then invite students to do the quizzes and submit their answers as 'issues' for one set time. You fit do the same with assignments, if you want students to work together openly.
 
-Plenty ways dey to make this work for online classroom format. Abeg tell us wetin work best for you!  
+If you prefer a more private way, tell your students make dem fork the curriculum, lesson by lesson, to their own GitHub repos as private repos, and give you access. Then dem fit complete quizzes and assignments privately and submit dem to you through issues on your classroom repo.
 
-## Abeg gimme your tori!  
+Plenty ways dey to make this work for an online classroom. Abeg let us know wetin work best for you!
 
-We wan make dis curriculum work well for you and your students. Abeg gimme us [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).  
+## Abeg tell us wetin you think!
+
+We wan make this curriculum work for you and your students. Abeg give us [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

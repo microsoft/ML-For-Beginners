@@ -1,115 +1,115 @@
-# Giới thiệu về phân nhóm
+# Giới thiệu về phân cụm
 
-Phân nhóm là một loại [Học không giám sát](https://wikipedia.org/wiki/Unsupervised_learning) giả định rằng một bộ dữ liệu không có nhãn hoặc đầu vào của nó không được ghép với các đầu ra định trước. Nó sử dụng các thuật toán khác nhau để sắp xếp dữ liệu chưa được gán nhãn và cung cấp các nhóm theo các mẫu mà nó phát hiện trong dữ liệu.
+Phân cụm là một dạng [Học không giám sát](https://wikipedia.org/wiki/Unsupervised_learning) giả định rằng tập dữ liệu chưa được gán nhãn hoặc dữ liệu đầu vào không được ghép với các đầu ra đã xác định trước. Phương pháp này sử dụng nhiều thuật toán để sắp xếp dữ liệu chưa gán nhãn và tạo ra các nhóm dựa trên những mẫu hình nhận diện được trong dữ liệu. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You của PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Nhấp vào hình ảnh trên để xem video. Khi bạn đang học máy học với phân nhóm, hãy thưởng thức một số bản nhạc Dance Hall Nigeria - đây là một bài hát được đánh giá cao từ năm 2014 bởi PSquare.
+> 🎥 Nhấp vào hình ảnh phía trên để xem video. Trong lúc học về học máy với phân cụm, hãy thưởng thức vài giai điệu Dance Hall Nigeria — đây là một ca khúc được đánh giá cao của PSquare phát hành năm 2014.
 
-## [Bài kiểm tra trước bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra trước bài học](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Giới thiệu
 
-[Phân nhóm](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) rất hữu ích cho việc khám phá dữ liệu. Hãy xem nó có thể giúp phát hiện các xu hướng và mẫu trong cách khán giả Nigeria tiêu thụ âm nhạc như thế nào.
+[Phân cụm](https://doi.org/10.1007/978-0-387-30164-8_124) rất hữu ích cho việc khám phá dữ liệu. Hãy xem liệu phương pháp này có thể giúp phát hiện xu hướng và mẫu hình trong cách khán giả Nigeria nghe nhạc hay không.
 
-✅ Dành một phút để suy nghĩ về các ứng dụng của phân nhóm. Trong đời thực, phân nhóm xảy ra bất cứ khi nào bạn có một đống quần áo cần phân loại quần áo của các thành viên trong gia đình bạn 🧦👕👖🩲. Trong khoa học dữ liệu, phân nhóm xảy ra khi cố gắng phân tích sở thích của người dùng, hoặc xác định các đặc điểm của bất kỳ bộ dữ liệu chưa được gán nhãn nào. Phân nhóm, theo một cách nào đó, giúp hiểu được sự hỗn độn, giống như ngăn kéo đựng tất vậy.
+✅ Hãy dành một phút suy nghĩ về những ứng dụng của phân cụm. Trong đời thực, việc phân cụm diễn ra mỗi khi bạn có một đống quần áo cần phân loại quần áo của các thành viên trong gia đình 🧦👕👖🩲. Trong khoa học dữ liệu, phân cụm được dùng khi phân tích sở thích của người dùng hoặc xác định đặc điểm của một tập dữ liệu chưa được gán nhãn. Theo một cách nào đó, phân cụm giúp sắp xếp sự hỗn độn, giống như ngăn kéo đựng tất.
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![Giới thiệu về ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Nhấp vào hình ảnh trên để xem video: John Guttag của MIT giới thiệu về phân nhóm
+> 🎥 Nhấp vào hình ảnh phía trên để xem video: John Guttag của MIT giới thiệu về phân cụm
 
-Trong một môi trường chuyên nghiệp, phân nhóm có thể được sử dụng để xác định các điều như phân đoạn thị trường, xác định nhóm tuổi nào mua các mặt hàng nào, ví dụ. Một ứng dụng khác là phát hiện bất thường, có thể để phát hiện gian lận từ một bộ dữ liệu giao dịch thẻ tín dụng. Hoặc bạn có thể dùng phân nhóm để xác định các khối u trong một loạt các bản quét y tế.
+Trong môi trường chuyên nghiệp, phân cụm có thể được dùng để xác định những yếu tố như phân khúc thị trường, chẳng hạn như nhóm tuổi nào mua mặt hàng nào. Một ứng dụng khác là phát hiện bất thường, có thể dùng để phát hiện gian lận trong tập dữ liệu giao dịch thẻ tín dụng. Hoặc bạn có thể dùng phân cụm để xác định khối u trong một loạt ảnh quét y tế. 
 
-✅ Hãy nghĩ một phút về cách bạn có thể đã gặp phân nhóm 'trong thực tế', trong lĩnh vực ngân hàng, thương mại điện tử hoặc kinh doanh.
+✅ Hãy dành một phút suy nghĩ xem bạn có thể đã bắt gặp phân cụm «trong thực tế» như thế nào, trong lĩnh vực ngân hàng, thương mại điện tử hoặc kinh doanh.
 
-> 🎓 Thú vị là, phân tích phân nhóm có nguồn gốc từ các lĩnh vực Nhân chủng học và Tâm lý học vào những năm 1930. Bạn có thể tưởng tượng nó đã được sử dụng như thế nào không?
+> 🎓 Điều thú vị là phân tích cụm bắt nguồn từ các lĩnh vực Nhân học và Tâm lý học vào những năm 1930. Bạn có thể hình dung phương pháp này đã được sử dụng như thế nào không?
 
-Ngoài ra, bạn có thể dùng nó để nhóm các kết quả tìm kiếm - theo các liên kết mua sắm, hình ảnh, hoặc đánh giá, ví dụ. Phân nhóm hữu ích khi bạn có một bộ dữ liệu lớn mà bạn muốn giảm thiểu và thực hiện phân tích chi tiết hơn, vì vậy kỹ thuật này có thể được sử dụng để tìm hiểu về dữ liệu trước khi xây dựng các mô hình khác.
+Ngoài ra, bạn có thể dùng phương pháp này để nhóm các kết quả tìm kiếm — chẳng hạn theo liên kết mua sắm, hình ảnh hoặc bài đánh giá. Phân cụm hữu ích khi bạn có một tập dữ liệu lớn muốn thu gọn và phân tích chi tiết hơn; vì vậy, kỹ thuật này có thể được dùng để tìm hiểu dữ liệu trước khi xây dựng các mô hình khác.
 
-✅ Khi dữ liệu của bạn được tổ chức thành các cụm, bạn sẽ gán nó một mã cụm, và kỹ thuật này có thể hữu ích khi bảo vệ quyền riêng tư của bộ dữ liệu; bạn có thể thay vào đó tham chiếu một điểm dữ liệu bằng mã cụm của nó, thay vì bằng dữ liệu nhận dạng rõ ràng hơn. Bạn có thể nghĩ đến những lý do khác tại sao bạn sẽ tham chiếu mã cụm thay vì các thành phần khác của cụm để nhận diện nó?
+✅ Khi dữ liệu đã được sắp xếp thành các cụm, bạn gán cho dữ liệu một ID cụm. Kỹ thuật này có thể hữu ích để bảo vệ quyền riêng tư của tập dữ liệu: thay vì dùng dữ liệu nhận dạng có thể tiết lộ nhiều thông tin hơn, bạn có thể tham chiếu đến một điểm dữ liệu bằng ID cụm của nó. Bạn có nghĩ ra lý do nào khác để dùng ID cụm thay vì các yếu tố khác trong cụm để nhận diện nó không?
 
-Hãy đào sâu hiểu biết của bạn về các kỹ thuật phân nhóm trong [chương trình học](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott) này.
-## Bắt đầu với phân nhóm
+Tìm hiểu sâu hơn về các kỹ thuật phân cụm trong [mô-đun học tập này](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Bắt đầu với phân cụm
 
-[Scikit-learn cung cấp một loạt](https://scikit-learn.org/stable/modules/clustering.html) các phương pháp để thực hiện phân nhóm. Loại mà bạn chọn sẽ phụ thuộc vào trường hợp sử dụng của bạn. Theo tài liệu, mỗi phương pháp có các lợi ích khác nhau. Dưới đây là bảng đơn giản hóa các phương pháp được Scikit-learn hỗ trợ và các trường hợp sử dụng phù hợp:
+[Scikit-learn cung cấp một loạt lớn](https://scikit-learn.org/stable/modules/clustering.html) các phương pháp để thực hiện phân cụm. Loại phương pháp bạn chọn sẽ tùy thuộc vào trường hợp sử dụng. Theo tài liệu hướng dẫn, mỗi phương pháp có những ưu điểm khác nhau. Sau đây là bảng rút gọn về các phương pháp Scikit-learn hỗ trợ cùng những trường hợp sử dụng phù hợp:
 
-| Tên phương pháp             | Trường hợp sử dụng                                                    |
-| :-------------------------- | :------------------------------------------------------------------- |
-| K-Means                     | mục đích chung, suy diễn                                              |
-| Truyền truyền độ tương tự   | nhiều cụm, không đồng đều, suy diễn                                   |
-| Mean-shift                  | nhiều cụm, không đồng đều, suy diễn                                   |
-| Phân nhóm phổ               | ít cụm, đều, truyền đề                                               |
-| Phân nhóm phân cấp Ward     | nhiều cụm, có ràng buộc, truyền đề                                  |
-| Phân nhóm kết hợp           | nhiều, có ràng buộc, khoảng cách phi Euclid, truyền đề               |
-| DBSCAN                      | hình học phi phẳng, cụm không đều, truyền đề                        |
-| OPTICS                      | hình học phi phẳng, cụm không đều với mật độ biến đổi, truyền đề    |
-| Hỗn hợp Gaussian            | hình học phẳng, suy diễn                                             |
-| BIRCH                       | bộ dữ liệu lớn có ngoại lệ, suy diễn                                 |
+| Tên phương pháp                  | Trường hợp sử dụng                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | mục đích chung, quy nạp                                             |
+| Lan truyền tương đồng         | nhiều cụm không đồng đều, quy nạp                                       |
+| Mean-shift                   | nhiều cụm không đồng đều, quy nạp                                       |
+| Phân cụm phổ          | ít cụm đồng đều, ngoại suy                                       |
+| Phân cụm phân cấp Ward | nhiều cụm có ràng buộc, ngoại suy                               |
+| Phân cụm kết tụ     | nhiều cụm có ràng buộc, khoảng cách phi Euclid, ngoại suy               |
+| DBSCAN                       | hình học không phẳng, cụm không đồng đều, ngoại suy                       |
+| OPTICS                       | hình học không phẳng, cụm không đồng đều với mật độ biến thiên, ngoại suy |
+| Hỗn hợp Gaussian            | hình học phẳng, quy nạp                                               |
+| BIRCH                        | tập dữ liệu lớn có giá trị ngoại lệ, quy nạp                                 |
 
-> 🎓 Cách chúng ta tạo các cụm có liên quan rất lớn đến cách chúng ta gom các điểm dữ liệu thành nhóm. Hãy cùng làm rõ một số thuật ngữ:
+> 🎓 Cách chúng ta tạo cụm phụ thuộc nhiều vào cách gom các điểm dữ liệu thành nhóm. Hãy cùng tìm hiểu một số thuật ngữ:
 >
-> 🎓 ['Truyền đề' vs. 'suy diễn'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [«Ngoại suy» và «quy nạp»](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Suy luận truyền đề được rút ra từ các trường hợp huấn luyện quan sát được ánh xạ đến các trường hợp kiểm tra cụ thể. Suy luận suy diễn được rút ra từ các trường hợp huấn luyện ánh xạ tới các quy tắc chung và chỉ sau đó áp dụng cho các trường hợp kiểm tra.
+> Suy luận ngoại suy được rút ra từ các trường hợp huấn luyện đã quan sát, ứng với những trường hợp kiểm tra cụ thể. Suy luận quy nạp được rút ra từ các trường hợp huấn luyện để hình thành những quy tắc tổng quát, rồi mới áp dụng các quy tắc đó cho những trường hợp kiểm tra. 
 > 
-> Ví dụ: Giả sử bạn có một bộ dữ liệu chỉ được gán nhãn một phần. Một số thứ là 'đĩa ghi âm', một số là 'đĩa CD', và một số thì trống. Nhiệm vụ của bạn là gán nhãn cho những trường trống. Nếu bạn chọn phương pháp suy diễn, bạn sẽ huấn luyện một mô hình để tìm 'đĩa ghi âm' và 'đĩa CD', rồi áp dụng nhãn đó cho dữ liệu chưa được gán nhãn. Phương pháp này sẽ gặp khó khăn khi phân loại các thứ thực sự là 'băng cassette'. Ngược lại, phương pháp truyền đề xử lý dữ liệu chưa biết hiệu quả hơn vì nó nhóm các mục giống nhau lại với nhau và sau đó áp dụng nhãn cho nhóm đó. Trong trường hợp này, các cụm có thể phản ánh 'đồ vật âm nhạc tròn' và 'đồ vật âm nhạc vuông'.
+> Ví dụ: Hãy tưởng tượng bạn có một tập dữ liệu chỉ được gán nhãn một phần. Một số mục là «đĩa than», một số là «CD», còn một số để trống. Nhiệm vụ của bạn là gán nhãn cho các mục còn trống. Nếu chọn cách tiếp cận quy nạp, bạn sẽ huấn luyện một mô hình để nhận diện «đĩa than» và «CD», rồi áp dụng các nhãn đó cho dữ liệu chưa được gán nhãn. Cách này sẽ gặp khó khăn khi phân loại những mục thực chất là «băng cassette». Ngược lại, cách tiếp cận ngoại suy xử lý dữ liệu chưa biết này hiệu quả hơn, vì nó nhóm các mục tương tự lại với nhau rồi gán nhãn cho cả nhóm. Trong trường hợp này, các cụm có thể đại diện cho «đồ vật âm nhạc hình tròn» và «đồ vật âm nhạc hình vuông». 
 > 
-> 🎓 ['Hình học phi phẳng' vs. 'hình học phẳng'](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [Hình học «không phẳng» và «phẳng»](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Bắt nguồn từ thuật ngữ toán học, hình học phi phẳng và hình học phẳng đề cập đến cách đo khoảng cách giữa các điểm bằng các phương pháp hình học 'phẳng' ([Euclid](https://wikipedia.org/wiki/Euclidean_geometry)) hoặc 'phi phẳng' (phi Euclid).
+> Bắt nguồn từ thuật ngữ toán học, hình học không phẳng và hình học phẳng đề cập đến việc đo khoảng cách giữa các điểm bằng phương pháp «phẳng» ([Euclid](https://wikipedia.org/wiki/Euclidean_geometry)) hoặc «không phẳng» (phi Euclid) . 
 >
-> 'Phẳng' trong ngữ cảnh này là hình học Euclid (một phần được dạy là hình học phẳng), và phi phẳng chỉ hình học phi Euclid. Hình học có liên quan gì đến học máy? Vì cả hai lĩnh vực đều bắt nguồn từ toán học, nên cần một cách chung để đo khoảng cách giữa các điểm trong cụm, và điều này có thể được thực hiện theo cách 'phẳng' hoặc 'phi phẳng' tùy thuộc vào tính chất của dữ liệu. [Khoảng cách Euclid](https://wikipedia.org/wiki/Euclidean_distance) được đo bằng chiều dài đoạn thẳng giữa hai điểm. [Khoảng cách phi Euclid](https://wikipedia.org/wiki/Non-Euclidean_geometry) được đo theo một đường cong. Nếu dữ liệu của bạn, khi trực quan hóa, có vẻ như không tồn tại trên một mặt phẳng, bạn có thể cần dùng thuật toán chuyên biệt để xử lý nó.
+>«Phẳng» trong ngữ cảnh này chỉ hình học Euclid (một phần của hình học này được dạy dưới tên hình học «mặt phẳng»), còn không phẳng chỉ hình học phi Euclid. Hình học có liên quan gì đến học máy? Vì cả hai lĩnh vực đều bắt nguồn từ toán học, hẳn phải có một cách chung để đo khoảng cách giữa các điểm trong cụm; việc đo đó có thể được thực hiện theo cách «phẳng» hoặc «không phẳng», tùy vào bản chất của dữ liệu. [Khoảng cách Euclid](https://wikipedia.org/wiki/Euclidean_distance) được đo bằng độ dài đoạn thẳng nối hai điểm. [Khoảng cách phi Euclid](https://wikipedia.org/wiki/Non-Euclidean_geometry) được đo dọc theo một đường cong. Nếu dữ liệu sau khi trực quan hóa có vẻ không nằm trên một mặt phẳng, bạn có thể cần dùng một thuật toán chuyên biệt để xử lý dữ liệu đó.
 >
-![Infographic hình học phẳng vs phi phẳng](../../../../translated_images/vi/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Đồ họa thông tin bởi [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Đồ họa thông tin về hình học phẳng và không phẳng](../../../../translated_images/vi/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Đồ họa thông tin của [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Khoảng cách'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [«Khoảng cách»](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Các cụm được xác định bởi ma trận khoảng cách của chúng, ví dụ khoảng cách giữa các điểm. Khoảng cách này có thể được đo theo một vài cách. Các cụm Euclid được xác định bằng trung bình giá trị các điểm, và có một 'tâm cụm' hay điểm trung tâm. Khoảng cách do đó được đo tới điểm tâm cụm đó. Khoảng cách phi Euclid đề cập đến 'clustroid', điểm gần nhất với các điểm khác. Clustroid lại có thể được xác định theo nhiều cách.
+> Các cụm được xác định bằng ma trận khoảng cách, chẳng hạn như khoảng cách giữa các điểm. Khoảng cách này có thể được đo theo một số cách. Cụm Euclid được xác định bằng giá trị trung bình của các điểm và có một «tâm» hay điểm trung tâm. Vì vậy, khoảng cách được đo từ tâm đó. Khoảng cách phi Euclid gắn với «điểm cụm», tức điểm gần các điểm khác nhất. Điểm cụm có thể được xác định theo nhiều cách.
 > 
-> 🎓 ['Có ràng buộc'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [«Có ràng buộc»](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Phân nhóm có ràng buộc](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) giới thiệu học 'bán giám sát' vào phương pháp không giám sát này. Các mối quan hệ giữa các điểm được đánh dấu là 'không thể liên kết' hoặc 'phải liên kết', do đó một số quy tắc được áp đặt lên bộ dữ liệu.
+> [Phân cụm có ràng buộc](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) đưa học «bán giám sát» vào phương pháp không giám sát này. Mối quan hệ giữa các điểm được đánh dấu là «không được liên kết» hoặc «phải liên kết», qua đó áp đặt một số quy tắc lên tập dữ liệu.
 >
-> Ví dụ: Nếu một thuật toán được thả tự do trên một lô dữ liệu chưa hoặc bán nhãn, các cụm mà nó tạo ra có thể có chất lượng kém. Như ví dụ trên, các cụm có thể nhóm 'đồ vật âm nhạc tròn', 'đồ vật âm nhạc vuông', 'đồ vật hình tam giác' và 'bánh quy'. Nếu được cung cấp một số ràng buộc, hoặc quy tắc để tuân theo ("mặt hàng phải làm bằng nhựa", "mặt hàng cần có khả năng tạo ra âm nhạc"), điều này có thể giúp 'ràng buộc' thuật toán để đưa ra lựa chọn tốt hơn.
+>Ví dụ: Nếu để một thuật toán tự do xử lý một loạt dữ liệu chưa được gán nhãn hoặc chỉ được gán nhãn một phần, các cụm mà thuật toán tạo ra có thể không đạt chất lượng tốt. Trong ví dụ trên, các cụm có thể gồm «đồ vật âm nhạc hình tròn», «đồ vật âm nhạc hình vuông», «đồ vật hình tam giác» và «bánh quy». Nếu đặt ra một số ràng buộc hoặc quy tắc cần tuân theo («món đồ phải làm bằng nhựa», «món đồ phải có khả năng phát ra âm nhạc») thì điều này có thể giúp «ràng buộc» thuật toán để đưa ra lựa chọn tốt hơn.
 > 
-> 🎓 'Mật độ'
+> 🎓 «Mật độ»
 > 
-> Dữ liệu được coi là 'nhiễu' thì được xem là 'mật độ cao'. Khoảng cách giữa các điểm trong mỗi cụm khi kiểm tra có thể chứng minh là đặc biệt hoặc ít đặc, hay 'đông đúc' và dữ liệu này cần được phân tích bằng phương pháp phân nhóm phù hợp. [Bài viết này](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) minh họa sự khác biệt giữa việc sử dụng thuật toán phân nhóm K-Means với HDBSCAN để khám phá bộ dữ liệu nhiễu có mật độ cụm không đồng đều.
+> Dữ liệu «nhiễu» được xem là «dày đặc». Khi xem xét, khoảng cách giữa các điểm trong từng cụm có thể cho thấy mật độ cao thấp khác nhau, hay «chen chúc», vì vậy cần phân tích dữ liệu bằng phương pháp phân cụm phù hợp. [Bài viết này](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) minh họa sự khác biệt giữa việc dùng phân cụm K-Means và các thuật toán HDBSCAN để khám phá tập dữ liệu nhiễu có mật độ cụm không đồng đều.
 
-## Các thuật toán phân nhóm
+## Các thuật toán phân cụm
 
-Có hơn 100 thuật toán phân nhóm, và việc sử dụng phụ thuộc vào bản chất của dữ liệu hiện có. Hãy thảo luận một số thuật toán chính:
+Có hơn 100 thuật toán phân cụm, và cách sử dụng chúng tùy thuộc vào bản chất của dữ liệu hiện có. Hãy cùng tìm hiểu một số thuật toán chính:
 
-- **Phân nhóm phân cấp**. Nếu một đối tượng được phân loại bằng khoảng cách đến một đối tượng gần đó, thay vì đối tượng xa hơn, các cụm được hình thành dựa trên khoảng cách của các thành viên đến và đi từ các đối tượng khác. Phân nhóm kết hợp của Scikit-learn là phân cấp.
+- **Phân cụm phân cấp**. Nếu một đối tượng được phân loại dựa trên mức độ gần với một đối tượng lân cận, thay vì với một đối tượng ở xa hơn, các cụm sẽ được hình thành dựa trên khoảng cách giữa các thành viên với những đối tượng khác. Phân cụm kết tụ của Scikit-learn là phương pháp phân cấp.
 
-   ![Đồ họa thông tin phân nhóm phân cấp](../../../../translated_images/vi/hierarchical.bf59403aa43c8c47.webp)
-   > Đồ họa thông tin bởi [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Đồ họa thông tin về phân cụm phân cấp](../../../../translated_images/vi/hierarchical.bf59403aa43c8c47.webp)
+   > Đồ họa thông tin của [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Phân nhóm tâm cụm**. Thuật toán phổ biến này yêu cầu lựa chọn 'k', số cụm cần tạo, sau đó thuật toán xác định điểm trung tâm của một cụm và gom dữ liệu xung quanh điểm đó. [Phân nhóm K-means](https://wikipedia.org/wiki/K-means_clustering) là một phiên bản phổ biến của phân nhóm tâm cụm. Trung tâm được xác định bằng trung bình gần nhất, do đó có tên gọi. Khoảng cách bình phương từ cụm được giảm thiểu.
+- **Phân cụm theo tâm**. Thuật toán phổ biến này yêu cầu chọn «k», tức số cụm cần tạo. Sau đó, thuật toán xác định tâm của một cụm và gom dữ liệu xung quanh tâm đó. [Phân cụm K-means](https://wikipedia.org/wiki/K-means_clustering) là một dạng phân cụm theo tâm phổ biến. Tâm được xác định bằng giá trị trung bình gần nhất, do đó có tên gọi này. Tổng bình phương khoảng cách đến cụm được tối thiểu hóa.
 
-   ![Đồ họa thông tin phân nhóm tâm cụm](../../../../translated_images/vi/centroid.097fde836cf6c918.webp)
-   > Đồ họa thông tin bởi [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Đồ họa thông tin về phân cụm theo tâm](../../../../translated_images/vi/centroid.097fde836cf6c918.webp)
+   > Đồ họa thông tin của [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Phân nhóm dựa trên phân phối**. Dựa trên mô hình thống kê, phân nhóm dựa trên phân phối tập trung vào xác định xác suất một điểm dữ liệu thuộc về một cụm nào đó, và phân bố điểm đó tương ứng. Phương pháp hợp Gaussian thuộc loại này.
+- **Phân cụm dựa trên phân phối**. Dựa trên mô hình thống kê, phân cụm dựa trên phân phối tập trung vào việc xác định xác suất một điểm dữ liệu thuộc về một cụm, rồi gán điểm đó vào cụm tương ứng. Các phương pháp hỗn hợp Gaussian thuộc loại này.
 
-- **Phân nhóm dựa trên mật độ**. Các điểm dữ liệu được gán vào cụm dựa trên mật độ của chúng, hoặc sự nhóm lại xung quanh nhau. Các điểm dữ liệu xa nhóm được coi là ngoại lệ hoặc nhiễu. DBSCAN, Mean-shift và OPTICS thuộc loại phân nhóm này.
+- **Phân cụm dựa trên mật độ**. Các điểm dữ liệu được gán vào cụm dựa trên mật độ của chúng, hay cách chúng tụ lại với nhau. Những điểm dữ liệu nằm xa nhóm được xem là giá trị ngoại lệ hoặc nhiễu. DBSCAN, Mean-shift và OPTICS thuộc loại phân cụm này.
 
-- **Phân nhóm dựa trên lưới**. Đối với bộ dữ liệu đa chiều, một lưới được tạo ra và dữ liệu được chia vào các ô của lưới, từ đó tạo thành các cụm.
+- **Phân cụm dựa trên lưới**. Đối với tập dữ liệu đa chiều, một lưới được tạo ra và dữ liệu được chia vào các ô của lưới, từ đó hình thành các cụm.
 
-## Bài tập - phân nhóm dữ liệu của bạn
+## Bài tập — phân cụm dữ liệu của bạn
 
-Phân nhóm như một kỹ thuật được hỗ trợ rất nhiều bằng cách trực quan hóa thích hợp, vì vậy hãy bắt đầu bằng cách trực quan hóa dữ liệu âm nhạc của chúng ta. Bài tập này sẽ giúp chúng ta quyết định phương pháp phân nhóm nào nên được sử dụng hiệu quả nhất cho tính chất của dữ liệu này.
+Trực quan hóa phù hợp giúp ích rất nhiều cho kỹ thuật phân cụm, vì vậy hãy bắt đầu bằng cách trực quan hóa dữ liệu âm nhạc của chúng ta. Bài tập này sẽ giúp chúng ta quyết định nên sử dụng phương pháp phân cụm nào để phù hợp nhất với bản chất của dữ liệu.
 
-1. Mở file [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) trong thư mục này.
+1. Mở tệp [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) trong thư mục này.
 
-1. Nhập gói `Seaborn` để trực quan hóa dữ liệu tốt.
+1. Nhập `Seaborn` để trực quan hóa dữ liệu thật tốt.
 
     ```python
     !pip install seaborn
     ```
 
-1. Thêm dữ liệu bài hát từ [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Tải một dataframe với một số dữ liệu về các bài hát. Hãy chuẩn bị khám phá dữ liệu này bằng cách nhập các thư viện và in ra dữ liệu:
+1. Thêm dữ liệu bài hát từ [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Tải một dataframe chứa một số dữ liệu về các bài hát. Hãy sẵn sàng khám phá dữ liệu này bằng cách nhập các thư viện và xuất dữ liệu ra:
 
     ```python
     import matplotlib.pyplot as plt
@@ -119,7 +119,7 @@ Phân nhóm như một kỹ thuật được hỗ trợ rất nhiều bằng cá
     df.head()
     ```
 
-    Kiểm tra một vài dòng dữ liệu đầu tiên:
+    Kiểm tra vài dòng dữ liệu đầu tiên:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -129,7 +129,7 @@ Phân nhóm như một kỹ thuật được hỗ trợ rất nhiều bằng cá
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Lấy một số thông tin về dataframe, gọi `info()`:
+1. Tìm hiểu một số thông tin về dataframe bằng cách gọi `info()`:
 
     ```python
     df.info()
@@ -163,13 +163,13 @@ Phân nhóm như một kỹ thuật được hỗ trợ rất nhiều bằng cá
     memory usage: 66.4+ KB
     ```
 
-1. Kiểm tra lại giá trị null, bằng cách gọi `isnull()` và xác minh tổng là 0:
+1. Kiểm tra lại xem có giá trị null nào không bằng cách gọi `isnull()` và xác minh tổng bằng 0:
 
     ```python
     df.isnull().sum()
     ```
 
-    Trông ổn:
+    Có vẻ ổn:
 
     ```output
     name                0
@@ -208,11 +208,11 @@ Phân nhóm như một kỹ thuật được hỗ trợ rất nhiều bằng cá
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Nếu chúng ta đang làm việc với phân cụm, một phương pháp không giám sát không yêu cầu dữ liệu có nhãn, tại sao chúng ta lại hiển thị dữ liệu này với các nhãn? Trong giai đoạn khám phá dữ liệu, chúng rất hữu ích, nhưng chúng không cần thiết cho các thuật toán phân cụm hoạt động. Bạn cũng có thể loại bỏ tiêu đề cột và tham khảo dữ liệu bằng số cột.
+> 🤔 Nếu chúng ta đang làm việc với phân cụm, một phương pháp không giám sát không yêu cầu dữ liệu được gắn nhãn, tại sao lại hiển thị dữ liệu này cùng với nhãn? Trong giai đoạn khám phá dữ liệu, chúng rất hữu ích, nhưng không cần thiết để các thuật toán phân cụm hoạt động. Bạn cũng có thể xóa các tiêu đề cột và tham chiếu dữ liệu theo số cột. 
 
-Hãy nhìn vào các giá trị chung của dữ liệu. Lưu ý rằng popularity có thể là '0', điều này cho thấy các bài hát không có thứ hạng. Chúng ta sẽ sớm loại bỏ những trường hợp đó.
+Hãy xem các giá trị tổng quát của dữ liệu. Lưu ý rằng popularity có thể là '0', biểu thị các bài hát không có thứ hạng. Chúng ta sẽ sớm xóa những giá trị đó.
 
-1. Sử dụng barplot để tìm ra các thể loại phổ biến nhất:
+1. Dùng biểu đồ thanh để tìm các thể loại phổ biến nhất:
 
     ```python
     import seaborn as sns
@@ -226,11 +226,11 @@ Hãy nhìn vào các giá trị chung của dữ liệu. Lưu ý rằng populari
 
     ![phổ biến nhất](../../../../translated_images/vi/popular.9c48d84b3386705f.webp)
 
-✅ Nếu bạn muốn xem nhiều giá trị hàng đầu hơn, hãy thay đổi `[:5]` thành giá trị lớn hơn, hoặc loại bỏ nó để xem tất cả.
+✅ Nếu muốn xem thêm các giá trị hàng đầu, hãy đổi giá trị top `[:5]` thành một giá trị lớn hơn hoặc bỏ nó đi để xem tất cả.
 
-Lưu ý, khi thể loại hàng đầu được mô tả là 'Missing', tức là Spotify không phân loại được, vì vậy hãy loại bỏ nó.
+Lưu ý, khi thể loại hàng đầu được ghi là 'Missing', điều đó có nghĩa là Spotify không phân loại thể loại đó, vậy hãy loại bỏ nó.
 
-1. Loại bỏ dữ liệu bị thiếu bằng cách lọc ra
+1. Loại bỏ dữ liệu bị thiếu bằng cách lọc chúng
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -241,15 +241,17 @@ Lưu ý, khi thể loại hàng đầu được mô tả là 'Missing', tức l�
     plt.title('Top genres',color = 'blue')
     ```
 
-    Bây giờ kiểm tra lại các thể loại:
+    Bây giờ hãy kiểm tra lại các thể loại:
 
-    ![phổ biến nhất](../../../../translated_images/vi/all-genres.1d56ef06cefbfcd6.webp)
+    ![most popular](../../../../translated_images/vi/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Cho đến nay, ba thể loại hàng đầu chiếm ưu thế trong bộ dữ liệu này. Hãy tập trung vào `afro dancehall`, `afropop`, và `nigerian pop`, đồng thời lọc bộ dữ liệu để loại bỏ bất kỳ giá trị popularity nào bằng 0 (có nghĩa là nó không được phân loại với mức độ phổ biến trong bộ dữ liệu và có thể được coi là nhiễu cho mục đích của chúng ta):
+1. Ba thể loại hàng đầu áp đảo bộ dữ liệu này. Hãy tập trung vào `afro dancehall`, `afropop`, và `nigerian pop`, đồng thời lọc bộ dữ liệu để loại bỏ mọi giá trị có popularity bằng 0 (nghĩa là thể loại đó không được phân loại theo popularity trong bộ dữ liệu và có thể được xem là nhiễu cho mục đích của chúng ta):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Lưu ý, khi thể loại hàng đầu được mô tả là 'Missing', tức l�
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Thực hiện một thử nghiệm nhanh để xem liệu dữ liệu có tương quan mạnh mẽ đặc biệt nào hay không:
+1. Thử nhanh để xem dữ liệu có tương quan theo cách đặc biệt mạnh nào không:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -267,19 +269,19 @@ Lưu ý, khi thể loại hàng đầu được mô tả là 'Missing', tức l�
 
     ![tương quan](../../../../translated_images/vi/correlation.a9356bb798f5eea5.webp)
 
-    Mối tương quan duy nhất mạnh mẽ là giữa `energy` và `loudness`, điều này không quá ngạc nhiên, vì nhạc to thường khá năng lượng. Ngoài ra, các mối tương quan khá yếu. Sẽ rất thú vị để xem thuật toán phân cụm có thể tạo ra gì từ dữ liệu này.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Lưu ý rằng tương quan không ngụ ý nguyên nhân! Chúng ta có bằng chứng về tương quan nhưng không có bằng chứng về nguyên nhân. Một [trang web thú vị](https://tylervigen.com/spurious-correlations) có một số hình ảnh nhấn mạnh điểm này.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Liệu có sự hội tụ trong bộ dữ liệu này quanh mức độ phổ biến và khả năng khiêu vũ của một bài hát không? Một FacetGrid cho thấy có các vòng đồng tâm xếp hàng, bất kể thể loại. Có thể là thị hiếu của người Nigeria hội tụ ở mức độ khiêu vũ nhất định cho thể loại này?
+Liệu trong bộ dữ liệu này có sự hội tụ nào giữa mức độ phổ biến được cảm nhận của bài hát và khả năng khiêu vũ không? FacetGrid cho thấy có những vòng tròn đồng tâm thẳng hàng, bất kể thể loại. Có thể nào thị hiếu ở Nigeria hội tụ ở một mức độ danceability nhất định đối với thể loại này?  
 
-✅ Thử các điểm dữ liệu khác nhau (energy, loudness, speechiness) và nhiều hoặc khác các thể loại âm nhạc. Bạn có thể khám phá được gì? Hãy xem bảng `df.describe()` để thấy sự phân bố chung của các điểm dữ liệu.
+✅ Thử các điểm dữ liệu khác nhau (energy, loudness, speechiness) cùng nhiều thể loại âm nhạc khác hoặc khác biệt hơn. Bạn có thể khám phá ra điều gì? Hãy xem `df.describe()` bảng để thấy phân bố tổng quát của các điểm dữ liệu.
 
 ### Bài tập - phân bố dữ liệu
 
-Ba thể loại này có khác biệt đáng kể trong cách nhận thức về khả năng khiêu vũ của chúng, dựa trên độ phổ biến không?
+Xét theo mức độ phổ biến, liệu ba thể loại này có khác biệt đáng kể về cảm nhận khả năng khiêu vũ không?
 
-1. Kiểm tra phân bố dữ liệu của ba thể loại hàng đầu về mức độ phổ biến và khả năng khiêu vũ theo trục x và y đã cho.
+1. Khảo sát phân bố popularity và danceability của ba thể loại hàng đầu trên các trục x và y.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,15 +293,15 @@ Ba thể loại này có khác biệt đáng kể trong cách nhận thức về
     )
     ```
 
-    Bạn có thể khám phá các vòng đồng tâm quanh một điểm hội tụ chung, cho thấy phân bố các điểm.
+    Bạn có thể phát hiện các vòng tròn đồng tâm quanh một điểm hội tụ chung, thể hiện sự phân bố của các điểm.
 
-    > 🎓 Lưu ý rằng ví dụ này sử dụng biểu đồ KDE (Ước lượng Mật độ Hạt nhân) thể hiện dữ liệu bằng một đường cong mật độ xác suất liên tục. Điều này cho phép chúng ta diễn giải dữ liệu khi làm việc với nhiều phân phối.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Nói chung, ba thể loại này căn chỉnh lỏng lẻo về mức độ phổ biến và khả năng khiêu vũ. Việc xác định các nhóm trong dữ liệu căn chỉnh lỏng lẻo này sẽ là một thách thức:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
-    ![phân bố](../../../../translated_images/vi/distribution.9be11df42356ca95.webp)
+    ![distribution](../../../../translated_images/vi/distribution.9be11df42356ca95.webp)
 
-1. Tạo một biểu đồ scatter:
+1. Tạo biểu đồ phân tán:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -307,29 +309,29 @@ Ba thể loại này có khác biệt đáng kể trong cách nhận thức về
        .add_legend()
     ```
 
-    Biểu đồ scatter cùng các trục cho thấy một mẫu hội tụ tương tự
+    Biểu đồ phân tán trên cùng các trục cho thấy mô hình hội tụ tương tự
 
     ![Facetgrid](../../../../translated_images/vi/facetgrid.9b2e65ce707eba1f.webp)
 
-Nói chung, đối với phân cụm, bạn có thể sử dụng biểu đồ scatter để hiển thị các nhóm dữ liệu, vì vậy việc thành thạo loại hình minh họa này rất hữu ích. Trong bài học tiếp theo, chúng ta sẽ lấy dữ liệu đã lọc này và sử dụng phân cụm k-means để khám phá các nhóm trong dữ liệu này có vẻ chồng chéo nhau theo những cách thú vị.
+Nhìn chung, trong phân cụm, bạn có thể dùng biểu đồ phân tán để thể hiện các cụm dữ liệu, vì vậy thành thạo kiểu trực quan hóa này rất hữu ích. Trong bài học tiếp theo, chúng ta sẽ lấy dữ liệu đã lọc này và dùng phân cụm k-means để khám phá các nhóm dữ liệu dường như chồng lấn lên nhau theo những cách thú vị.
 
 ---
 
 ## 🚀Thử thách
 
-Để chuẩn bị cho bài học tiếp theo, hãy tạo một biểu đồ về các thuật toán phân cụm khác nhau mà bạn có thể khám phá và sử dụng trong môi trường sản xuất. Các thuật toán phân cụm muốn giải quyết những loại vấn đề nào?
+Để chuẩn bị cho bài học tiếp theo, hãy lập biểu đồ về các thuật toán phân cụm khác nhau mà bạn có thể tìm hiểu và sử dụng trong môi trường sản xuất. Phân cụm đang cố gắng giải quyết những loại vấn đề nào?
 
-## [Bài kiểm tra sau bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra sau bài học](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
 ## Ôn tập & Tự học
 
-Trước khi bạn áp dụng các thuật toán phân cụm, như chúng ta đã học, tốt nhất là hiểu bản chất của bộ dữ liệu của bạn. Đọc thêm về chủ đề này [tại đây](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Như chúng ta đã tìm hiểu, trước khi áp dụng các thuật toán phân cụm, bạn nên hiểu rõ bản chất của bộ dữ liệu. Đọc thêm về chủ đề này [tại đây](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Bài viết hữu ích này](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) sẽ hướng dẫn bạn qua các cách mà các thuật toán phân cụm khác nhau hoạt động, dựa trên các hình dạng dữ liệu khác nhau.
+[Bài viết hữu ích này](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) hướng dẫn bạn tìm hiểu những cách khác nhau mà các thuật toán phân cụm khác nhau hoạt động với các hình dạng dữ liệu khác nhau.
 
 ## Bài tập
 
-[Nghiên cứu các hình thức trực quan hóa khác cho phân cụm](assignment.md)
+[Tìm hiểu các cách trực quan hóa khác dành cho phân cụm](assignment.md)
 
 ---
 

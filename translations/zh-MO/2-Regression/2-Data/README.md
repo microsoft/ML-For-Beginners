@@ -1,62 +1,62 @@
-# 使用 Scikit-learn 建立迴歸模型：準備與視覺化數據
+# 使用 Scikit-learn 建立迴歸模型：準備及視覺化資料
 
-![數據視覺化資訊圖](../../../../translated_images/zh-MO/data-visualization.54e56dded7c1a804.webp)
+![資料視覺化資訊圖](../../../../translated_images/zh-MO/data-visualization.54e56dded7c1a804.webp)
 
-資訊圖由 [Dasani Madipalli](https://twitter.com/dasani_decoded) 提供
+資訊圖由 [Dasani Madipalli 製作](https://twitter.com/dasani_decoded)
 
-## [課前小測](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [本課程也提供 R 版本！](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [本課程亦有 R 語言版本!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## 簡介
 
-現在你已經準備好了開始使用 Scikit-learn 進行機器學習模型構建所需的工具，可以開始對你的數據提出問題。在處理數據並應用機器學習解決方案時，了解如何提出正確的問題以充分發掘資料潛力是非常重要的。
+現在，你已準備好所需工具，可以開始使用 Scikit-learn 建立機器學習模型，並開始向資料提出問題。在處理資料及套用機器學習方案時，了解如何提出正確問題，以充分發揮資料集的潛力，十分重要。
 
-在本課程中，你將學習：
+在本課程中，你將學會：
 
-- 如何準備數據以用於模型建構。
-- 如何使用 Matplotlib 進行數據視覺化。
-- 如何使用 Seaborn 進行更具表現力的數據視覺化。
+- 如何準備資料以建立模型。
+- 如何使用 Matplotlib 進行資料視覺化。
+- 如何使用 Seaborn 進行更豐富的資料視覺化。
 
-## 對數據提出正確的問題
+## 向資料提出正確的問題
 
-你需要回答的問題會決定你將使用哪種類型的機器學習算法。且你得到的答案品質很大程度上取決於數據的特性。
+你需要解答的問題，會決定你採用哪類機器學習演算法。而答案的質素，很大程度取決於資料的特性。
 
-請看看本課程所提供的 [數據](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv)。你可以在 VS Code 中打開這個 .csv 檔案。快速瀏覽會發現有空白，以及字串和數字資料混合。還有一個奇怪的欄位叫做 'Package'，裡面的資料混雜了 'sacks'、'bins' 和其他值。這些資料實際上有些混亂。
+請看看這份 [資料](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) ，它是本課程提供的。你可以在 VS Code 中開啟這個 .csv 檔案。快速瀏覽一下便會發現，當中有空白欄位，也混有字串和數值資料。另外，還有一個名為「Package」的奇怪欄位，資料混雜了「sacks」、「bins」及其他值。事實上，這份資料有點混亂。
 
-[![機器學習入門-如何分析與清理數據集](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "機器學習入門-如何分析與清理數據集")
+[![機器學習初學者 - 如何分析及清理資料集](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 點擊上方圖片觀看簡短影片，講解本課程數據準備過程。
+> 🎥 按一下上方圖片，觀看短片，了解如何準備本課程的資料。
 
-事實上，直接拿到一個完全準備好用於建立機器學習模型的數據集並不常見。在本課程中，你將學習如何使用標準 Python 函式庫準備原始數據集，並學習各種視覺化數據的技巧。
+事實上，能夠直接用來建立機器學習模型的資料集並不常見。在本課程中，你將學會如何使用標準 Python 程式庫準備原始資料集，也會學習多種資料視覺化技巧。
 
-## 案例研究：“南瓜市場”
+## 個案研究：「南瓜市場」
 
-在此資料夾的根目錄 `data` 中，你會找到一個名為 [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) 的 .csv 檔，包含 1757 行關於南瓜市場的數據，依城市分組。這是從美國農業部發布的 [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) 中提取的原始資料。
+在這個資料夾的根目錄中，你會找到一個 .csv 檔案 `data` ，檔名為 [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) ，當中有 1757 行南瓜市場資料，按城市分組。這些原始資料取自美國農業部發佈的 [特色農產品批發市場標準報告](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) 。
 
-### 準備數據
+### 準備資料
 
-此數據位於公共領域。可從 USDA 網站依城市分別下載多個檔案。為避免過多分檔，我們已將所有城市數據合併成一個試算表，因此已稍微 _準備_ 過數據。接下來，讓我們更細緻地檢視數據。
+這些資料屬於公有領域。你可以從美國農業部網站按城市下載多個獨立檔案。為免檔案數量過多，我們已將所有城市的資料合併到一個試算表中，因此我們已經 _整理_ 了一部分資料。接下來，讓我們仔細看看這些資料。
 
-### 南瓜數據 - 初步結論
+### 南瓜資料：初步結論
 
-你注意到什麼？你已看到字串、數字、空白和奇怪值混雜，需要去理解它們。
+你從這些資料中注意到甚麼？你已經看到當中混有字串、數字、空白欄位和奇怪的值，需要弄清楚它們的意思。
 
-你可以用迴歸技術對這組資料提出什麼問題？例如「預測特定月份南瓜的銷售價格」？再看看資料，有些變動必須做才能建立任務所需的數據結構。
-## 練習 - 分析南瓜數據
+你可以運用迴歸技巧，從這些資料中提出甚麼問題？例如：「預測某月份出售的南瓜價格」。再次查看資料後，你會發現需要作出一些修改，才能建立符合這項任務所需的資料結構。
+## 練習：分析南瓜資料
 
-讓我們使用 [Pandas](https://pandas.pydata.org/)（意指 `Python Data Analysis`）—一個非常適合塑形數據的工具—來分析與準備這份南瓜數據。
+讓我們使用 [Pandas](https://pandas.pydata.org/), (這個名稱代表 `Python Data Analysis`) 這是一個非常實用的工具，可用來整理資料、分析和準備這些南瓜資料。
 
-### 首先，檢查缺少的日期
+### 首先，檢查日期是否缺漏
 
-你需要先進行以下步驟檢查缺少的日期：
+首先，你需要採取一些步驟，檢查是否有日期缺漏：
 
-1. 將日期轉換為月份格式（這是美國日期格式，為 `MM/DD/YYYY`）。
-2. 將月份提取到新的欄位。
+1. 將日期轉換為月份格式 (這些是美式日期，因此格式為 `MM/DD/YYYY`).
+2. 將月份擷取到新欄位。
 
-在 Visual Studio Code 中開啟 _notebook.ipynb_ 檔案，並將試算表導入新的 Pandas dataframe。
+開啟 _notebook.ipynb_ 檔案，並在 Visual Studio Code 中將試算表匯入新的 Pandas 資料框。
 
-1. 使用 `head()` 函式查看前五行。
+1. 使用 `head()` 函數查看首五行。
 
     ```python
     import pandas as pd
@@ -64,30 +64,30 @@
     pumpkins.head()
     ```
 
-    ✅ 你會用什麼函式來查看最後五行？
+    ✅ 你會使用甚麼函數查看最後五行？
 
-1. 檢查目前 dataframe 是否有缺資料：
+1. 檢查目前的資料框中是否有缺漏資料：
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    有缺資料，但可能對目前任務無大礙。
+    有一些缺漏資料，但對目前的任務來說，或許並無大礙。
 
-1. 為了讓 dataframe 更易於操作，使用 `loc` 函式選擇你需要的欄位。該函式會從原始 dataframe 中依參數抽取一組列（第一參數）和欄（第二參數）。“:” 表示「所有列」。
+1. 為了讓資料框更易處理，請使用 `loc` 函數，從原始資料框中擷取一組列 (作為第一個參數傳入) ，並將欄 (作為第二個參數傳入)。以下的運算式 `:` 表示「所有列」。
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### 其次，計算南瓜平均價格
+### 其次，計算南瓜的平均價格
 
-想想如何計算特定月份南瓜的平均價格。你會挑選哪些欄位？提示：你會需要三個欄位。
+想想怎樣計算某個月份南瓜的平均價格。你會選取哪些欄位來完成這項任務？提示：你需要 3 個欄位。
 
-解法：取 `Low Price` 和 `High Price` 欄的平均值填入新 `Price` 欄，再將 `Date` 欄只顯示月份。幸好根據先前檢查，日期與價格無缺失資料。
+解答：取 `Low Price` 和 `High Price` 欄位的平均值，以填入新的 Price 欄位，並將 Date 欄位轉換為只顯示月份。幸好，根據上述檢查，日期或價格都沒有缺漏資料。
 
-1. 計算平均值時，加入下列程式碼：
+1. 要計算平均值，請加入以下程式碼：
 
     ```python
     price = (pumpkins['Low Price'] + pumpkins['High Price']) / 2
@@ -96,37 +96,37 @@
 
     ```
 
-   ✅ 你也可以用 `print(month)` 印出來檢查想看的資料。
+   ✅ 你可以使用 `print(month)`.
 
-2. 現在，將轉換後的資料複製到新的 Pandas dataframe：
+2. 隨意列印任何想檢查的資料：
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    印出你的 dataframe，你會看到一個乾淨、整齊的數據集，可以用來建立新的迴歸模型。
+    列印資料框後，你會看到一份乾淨整齊的資料集，可用來建立新的迴歸模型。
 
-### 稍等！這兒有點奇怪
+### 等等! 這裡有些地方不太對勁
 
-看 `Package` 欄，南瓜有許多不同包裝。有些是以「1 1/9蒲式耳」計算，有些是「1/2蒲式耳」，有些是按南瓜顆數，有些是按磅計，有些裝在寬度不同的大箱子中。
+如果你查看 `Package` 欄位，會發現南瓜以多種不同的規格出售。有些以「1 1/9 蒲式耳」為計量單位，有些以「1/2 蒲式耳」為計量單位；有些按個出售，有些按磅出售，還有些裝在大小不一的大箱子裡。
 
-> 南瓜似乎很難一致地稱重
+> 南瓜似乎很難以一致的方式秤重
 
-仔細研究原始資料，`Unit of Sale` 為 'EACH' 或 'PER BIN' 的數據，`Package` 一欄也是按英寸、箱或顆計量。南瓜很難一致稱重，因此我們用篩選條件，僅選出 `Package` 欄含有 "bushel" 描述的南瓜。
+深入查看原始資料後，你會發現任何 `Unit of Sale` 等於「EACH」或「PER BIN」的項目，其 `Package` 類型亦會是每英寸、每箱或「每個」。南瓜似乎很難以一致的方式秤重，因此我們只選取其 `Package` 欄位中含有字串「bushel」的南瓜來篩選資料。
 
-1. 在檔案頂端（初次導入 .csv 之下）加入篩選：
+1. 在檔案開頭的 .csv 匯入程式碼下方加入篩選條件：
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    現在印出數據，你會看到大約只有 415 行包含蒲式耳計價的南瓜。
+    現在列印資料，你會看到只剩下約 415 行以蒲式耳計量的南瓜資料。
 
-### 稍候！還有一件事
+### 等等! 還有一件事要做
 
-你注意到蒲式耳數量是逐行變化的嗎？你需要將價格標準化，統一以蒲式耳為單位，因此要做些計算來標準化價格。
+你有留意到每列的蒲式耳數量都不同嗎？你需要將價格標準化，以蒲式耳為單位顯示價格，因此要進行一些計算來統一計量方式。
 
-1. 在建立 new_pumpkins dataframe 區塊後加入這些程式碼：
+1. 在建立 new_pumpkins 資料框的程式碼區塊後加入以下幾行：
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ 根據 [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308) 的說法，蒲式耳重量依農產類型而異，因為那是體積單位。「例如，一蒲式耳蕃茄重 56 磅……葉菜類因佔空間多而重量輕，例如一蒲式耳菠菜僅 20 磅。」這很複雜！我們不考慮蒲式耳和磅的轉換，而直接以蒲式耳定價。這樣對南瓜蒲式耳的研究，就是要提醒你理解數據本質的重要性！
+✅ 根據 [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308)的資料，蒲式耳的重量取決於農產品種類，因為蒲式耳是容量單位。「例如，一蒲式耳番茄理應重 56 磅……葉菜類佔用空間較大但重量較輕，因此一蒲式耳菠菜只有 20 磅。」情況相當複雜! 我們不必費心把蒲式耳換算成磅，改為按蒲式耳計價即可。不過，研究南瓜的蒲式耳計量方式，正好說明了了解資料特性有多重要!
 
-現在你能按照蒲式耳單位分析價格。若再印出資料，你會看到已被標準化。
+現在，你可以根據蒲式耳計量方式分析每單位價格。再次列印資料，就會看到資料已標準化。
 
-✅ 你有注意到半蒲式耳販售的南瓜非常昂貴嗎？能猜出原因嗎？提示：小南瓜比大南瓜貴很多，可能因為一蒲式耳內裝小南瓜數量多，而大中空派南瓜佔用未利用空間。
+✅ 你有留意到按半蒲式耳出售的南瓜價格很貴嗎？你能想出原因嗎？提示：小南瓜比大南瓜貴得多，可能是因為每蒲式耳能裝進更多小南瓜，而一個大而中空的派用南瓜會佔去不少空間。
 
 ## 視覺化策略
 
-數據科學家的一部分工作就是展示他們處理資料的質量與特性。為此，他們常會製作有趣的視覺化圖表，如圖形、圖表和圖形，展現數據各面向。如此能讓人視覺化呈現關聯與空白，這些通常難以發現。
+資料科學家的工作之一，是展示所處理資料的質素和特性。為此，他們經常製作各種有趣的視覺化圖像、繪圖、圖表和圖形，以呈現資料的不同面向。這樣便能以視覺方式展示各種關係和差異，揭示原本難以發現的資訊。
 
-[![機器學習入門-如何用 Matplotlib 視覺化數據](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "機器學習入門-如何用 Matplotlib 視覺化數據")
+[![機器學習初學者 - 如何使用 Matplotlib 視覺化資料](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 點擊圖片觀看簡短影片，示範本課程中數據視覺化。
+> 🎥 按一下上方圖片，觀看短片，了解如何將本課程的資料視覺化。
 
-視覺化也有助於判斷最適合資料的機器學習技術。例如若散佈圖看似線性，表示資料適合線性迴歸。
+視覺化亦有助判斷哪種機器學習技巧最適合這些資料。例如，散點圖若呈現沿直線分佈的趨勢，便表示這些資料適合用於線性迴歸。
 
-一個在 Jupyter 筆記本中適用的數據視覺化函式庫是 [Matplotlib](https://matplotlib.org/)（你在上一堂課也見過）。
+有一個很適合在 Jupyter notebook 中使用的資料視覺化程式庫，名為 [Matplotlib](https://matplotlib.org/) (你在上一課也見過它).
 
-> 在 [這些教學](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott) 中可獲得更多數據視覺化經驗。
+> 透過 [這些教學課程](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## 練習 - 嘗試使用 Matplotlib
+## 進一步學習資料視覺化
 
-嘗試建立一些基本圖表來顯示你剛建立的新 dataframe。基本折線圖顯示什麼？
+嘗試繪製一些基本圖表，展示你剛建立的新資料框。基本折線圖會顯示甚麼？
 
-1. 在檔案頂端於 Pandas 導入下方加入 Matplotlib：
+1. 在檔案頂部的 Pandas 匯入程式碼下方匯入 Matplotlib：
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. 重新執行整個筆記本來刷新。
-1. 在筆記本底部新增一個程式碼區塊，畫出箱型圖：
+1. 重新執行整個 notebook 以更新內容。
+1. 在 notebook 底部新增一個儲存格，將資料繪製成箱形圖：
 
     ```python
     price = new_pumpkins.Price
@@ -174,101 +174,100 @@
     plt.show()
     ```
 
-    ![一張散佈圖顯示價格與月份的關係](../../../../translated_images/zh-MO/scatterplot.b6868f44cbd2051c.webp)
+    ![顯示價格與月份關係的散點圖](../../../../translated_images/zh-MO/scatterplot.b6868f44cbd2051c.webp)
 
-    這是有用的圖表嗎？有什麼讓你驚訝嗎？
+    Is this a useful plot? Does anything about it surprise you?
 
-    它並不特別有用，因為它只是將你資料以點的形式散佈在月份中。
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
-### 讓它更有用
+### 讓圖表更有用
 
-要讓圖表呈現有用的數據，通常需要以某種方式對數據分組。讓我們試著建立以月份為 y 軸，顯示數據分布的圖表。
+要讓圖表顯示有用的資料，通常需要先將資料分組。試試建立一幅圖表，讓 y 軸顯示月份，並以資料呈現其分佈情況。
 
-1. 新增程式碼區建立分組條形圖：
+1. 新增一個儲存格以建立分組長條圖：
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![一張條形圖顯示價格與月份的關係](../../../../translated_images/zh-MO/barchart.a833ea9194346d76.webp)
+    ![顯示價格與月份關係的長條圖](../../../../translated_images/zh-MO/barchart.a833ea9194346d76.webp)
 
-    這是更有用的資料視覺化！它似乎表示九月和十月的南瓜價格最高。符合你的預期嗎？為什麼或為什麼不？
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## 練習 - 嘗試使用 Seaborn
+## 練習：試用 Seaborn
 
-Matplotlib 很強大，但可能要寫很多程式碼才能產出精美圖表。[Seaborn](https://seaborn.pydata.org/) 是建立在 Matplotlib 之上的專為統計數據視覺化設計的函式庫。它直接使用 Pandas dataframe，採用吸引人的預設樣式，並能用更少的程式碼創建信息豐富的圖表。因為 Seaborn 回傳 Matplotlib 物件，故你仍可用已掌握的 Matplotlib 知識調整結果。
+Matplotlib 功能強大，但要製作精美的圖表，可能需要編寫不少程式碼。 [Seaborn](https://seaborn.pydata.org/) 是一個建基於 _Matplotlib_ 之上的程式庫，專為統計資料視覺化而設。它可以直接處理 Pandas 資料框、套用美觀的預設樣式，並讓你用少得多的程式碼製作資訊豐富的圖表。由於 Seaborn 會傳回 Matplotlib 物件，你仍然可以運用已掌握的 Matplotlib 技巧，進一步調整結果。
 
-> 如果你還沒安裝 Seaborn，請用 `pip install seaborn` 安裝。
+> 如果你尚未安裝 Seaborn，請使用 `pip install seaborn`.
 
-1. 在筆記本頂端於其他導入下方加入 Seaborn，慣例名稱為 `sns`：
+1. 在 notebook 頂部、其他匯入項目下方匯入 Seaborn。慣例上會將它匯入為 `sns`:
 
     ```python
     import seaborn as sns
     ```
 
-### 散佈圖顯示關係
+### 以散點圖呈現關係
 
-在建立模型前探索資料的一大重要步驟是尋找變數之間的 _關聯_。散佈圖是最佳工具之一：若點集看似沿線排列，表示兩變數可能相關，是使用線性迴歸模型的好跡象。
+建立模型前探索資料的重要一環，是尋找變數之間的 _關係_ 。 [散點圖](https://en.wikipedia.org/wiki/Scatter_plot) 是最適合用來觀察關係的工具之一：如果各點看起來沿直線分佈，兩個變數可能互有關聯，這表示線性迴歸模型或許適用。
 
-1. 重新利用 Seaborn 的 [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html)（關係圖）重繪價格與月份的散佈圖，此函式直接操作你的 dataframe 欄位：
+1. 這次使用 Seaborn 的 [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (關係圖)，重現之前的價格與月份散點圖。這種圖可以直接使用資料框中的欄位：
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![一張用 Seaborn 繪製的價格與月份關係散佈圖](../../../../translated_images/zh-MO/relplot.a03837d8f0329cec.webp)
+    ![顯示價格與月份關係的 Seaborn 散點圖](../../../../translated_images/zh-MO/relplot.a03837d8f0329cec.webp)
 
-    注意你傳入的是 _欄位名稱_ 及 dataframe，Seaborn 幫你標示軸標籤。
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. 傳入 `kind="line"` 可改成折線圖。Seaborn 還會繪製一個顯示信賴區間的陰影帶：
+2. 傳入 `kind="line"`即可改用折線圖。Seaborn 甚至會在折線周圍繪出陰影帶，顯示信賴區間：
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![一張用 Seaborn 繪製的價格與月份關係折線圖](../../../../translated_images/zh-MO/lineplot.f9034ba47b1e30ee.webp)
+    ![顯示價格與月份關係的 Seaborn 折線圖](../../../../translated_images/zh-MO/lineplot.f9034ba47b1e30ee.webp)
 
-    這組資料雜訊較多，因此折線圖不是最清晰的選擇 — 但它展示了如何輕鬆更換 Seaborn 的圖表類型。
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
-### 條形圖顯示分布
+### 用長條圖展示分佈
 
+之前，你曾手動將資料分組，使用 Matplotlib 製作長條圖。Seaborn 的 [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (類別圖) 可以替你完成分組和彙總。預設情況下， `kind="bar"` 會顯示每個類別的平均值，並以黑線標示信賴區間。
 
-之前你用手動分組的方式，利用 Matplotlib 製作了一個長條圖。Seaborn 的 [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html)（分類圖）可以幫你處理分組和聚合。預設 `kind="bar"` 會顯示每個類別的平均值，並以黑線標示信賴區間。
-
-1. 建立一個每月平均價格的長條圖：
+1. 製作一張按月份顯示平均價格的長條圖：
 
     ```python
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![一個 Seaborn 長條圖顯示每月價格分佈](../../../../translated_images/zh-MO/catplot.e73fc35fdf96242b.webp)
+    ![Seaborn 長條圖，按月份顯示價格分佈](../../../../translated_images/zh-MO/catplot.e73fc35fdf96242b.webp)
 
-    這確認了你用 Matplotlib 時看到的結果──價格在九月和十月達到高峰──但 Seaborn 也展示了每個月價格的_變異_情況。
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### 熱力圖顯示相關性
+### 用熱圖展示相關性
 
-散點圖是比較兩個變數。但當你有多個數值欄時，[熱力圖](https://en.wikipedia.org/wiki/Heat_map)可以同時顯示_每一組_欄位間的關聯強度。這是在選擇要輸入模型的特徵前，找出最相關欄位的常見方式（之後在分類中也會用類似圖表呈現混淆矩陣）。
+散佈圖一次比較兩個變數。如果有多個數值欄位， [熱圖](https://en.wikipedia.org/wiki/Heat_map) 讓你一次查看 _每一_ 對欄位之間的關係強度。這是常見的做法，可在選擇要輸入模型的特徵前，找出哪些特徵的相關性最高 (而分類中也會用到同類圖表來顯示混淆矩陣).
 
-1. 用 Pandas 建立相關矩陣，然後用 Seaborn 的 [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html) 繪製。`annot=True` 選項會在每格中印出相關數值：
+1. 使用 Pandas 建立相關矩陣，然後用 Seaborn 的 [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html)繪製。 `annot=True` 選項會在每個儲存格中顯示相關係數：
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
     sns.heatmap(correlations, annot=True, cmap="coolwarm")
     ```
 
-    ![一個 Seaborn 熱力圖顯示數值欄間的相關性](../../../../translated_images/zh-MO/heatmap.bd98dce43b404c57.webp)
+    ![Seaborn 熱圖，顯示數值欄位之間的相關性](../../../../translated_images/zh-MO/heatmap.bd98dce43b404c57.webp)
 
-    數值接近 `1`（或 `-1`）代表欄位間是強烈的_線性_相關。注意 `Low Price` 和 `High Price` 幾乎完美相關。另一方面，`Month` 和價格呈現的線性相關性很弱──即使上述長條圖顯示了九月和十月有明顯的季節性高峰。這是個重要的教訓：相關係數只衡量_直線_關係，因此會忽略季節性或其他非線性模式。✅ 為什麼在決定使用哪些欄前，同時查看熱力圖<em>和</em>像長條圖這種圖形是有用的？
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
-### Matplotlib 或 Seaborn？
+### Matplotlib 還是 Seaborn？
 
-兩個函式庫都值得學習：
+這兩個程式庫都值得認識：
 
-- **Matplotlib** 讓你能精細控制圖表每個元素，是幾乎所有其他 Python 繪圖函式庫的基礎。
-- **Seaborn** 提供較高階的函式和吸引人的預設統計圖表，能直接操作資料框，且通常更快速用於探索性資料分析。
+- **Matplotlib** 讓你精細控制圖表的每個元素，也是幾乎所有其他 Python 繪圖程式庫所建基於的基礎。
+- **Seaborn** 提供較高層次的函數和美觀的統計圖表預設樣式，可直接配合資料框使用，而且通常能更快完成探索性資料分析。
 
-一般工作流程是先用 Seaborn 快速探索資料，當需要細部自訂時再使用 Matplotlib。
+常見的工作流程是先使用 Seaborn 快速探索資料，再在需要自訂細節時改用 Matplotlib。
 
 ---
 
@@ -276,11 +275,11 @@ Matplotlib 很強大，但可能要寫很多程式碼才能產出精美圖表。
 
 探索 Matplotlib 和 Seaborn 提供的不同視覺化類型。哪些類型最適合回歸問題？
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## 複習與自修
+## 複習及自學
 
-認識各種視覺化資料的方法，列出不同的函式庫，並註明它們各自在任務類型上的最佳用途，例如 2D 視覺化與 3D 視覺化。你有什麼發現？
+看看資料視覺化的多種方式。列出各種可用的程式庫，並記下哪些最適合不同類型的工作，例如 2D 視覺化與 3D 視覺化。你有甚麼發現？
 
 ## 作業
 

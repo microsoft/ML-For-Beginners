@@ -1,16 +1,17 @@
 # Subukan ang iba't ibang paraan ng clustering
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Sa araling ito, natutunan mo ang tungkol sa K-Means clustering. Minsan, hindi angkop ang K-Means para sa iyong data. Gumawa ng notebook gamit ang data mula sa mga araling ito o mula sa ibang pinagmulan (banggitin ang iyong source) at ipakita ang ibang paraan ng clustering na HINDI gumagamit ng K-Means. Ano ang natutunan mo?
+Sa araling ito, natutuhan mo ang tungkol sa K-Means clustering. Kung minsan, hindi angkop ang K-Means para sa iyong datos. Gumawa ng notebook gamit ang datos mula sa mga araling ito o sa ibang mapagkukunan (banggitin ang pinagmulan) at magpakita ng ibang paraan ng clustering na HINDI gumagamit ng K-Means. Ano ang natutuhan mo? 
+## Pamantayan sa pagmamarka
 
-## Rubric
-
-| Pamantayan | Natatangi                                                        | Katanggap-tanggap                                                    | Kailangan ng Pagpapabuti     |
-| ----------- | ---------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
-|             | Ang notebook ay ipinakita na may maayos na dokumentadong clustering model | Ang notebook ay ipinakita ngunit kulang sa maayos na dokumentasyon at/o hindi kumpleto | Hindi kumpletong trabaho ang isinumite |
+| Pamantayan | Napakahusay                                                       | Katamtaman                                                             | Nangangailangan ng pagpapabuti            |
+| -------- | --------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
+|          | Naglahad ng notebook na may mahusay na dokumentasyon ng modelo ng clustering | Naglahad ng notebook na walang mahusay na dokumentasyon at/o hindi kumpleto | Nagpasa ng hindi kumpletong gawain |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

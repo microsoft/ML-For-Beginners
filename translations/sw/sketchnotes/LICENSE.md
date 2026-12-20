@@ -2,24 +2,24 @@ Attribution-ShareAlike 4.0 International
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") si kampuni ya sheria na
-hatoi huduma za kisheria au ushauri wa kisheria. Usambazaji wa
-leseni za umma za Creative Commons hauundwi uhusiano wa mwanasheria-mteja au
-uhusiano mwingine wowote. Creative Commons hutoa leseni zake na habari zinazohusiana
-kwa msingi wa "kama zilivyo". Creative Commons hatoi dhamana kuhusu leseni zake, yoyote nyenzo iliyoruhusiwa chini ya
-masharti na vigezo vyake, au taarifa yoyote inayohusiana. Creative Commons
-inakataa dhamana zote kwa uharibifu unaosababishwa na matumizi yao kwa
-kiwango kikubwa iwezekanavyo.
-
+Creative Commons Corporation ("Creative Commons") si kampuni ya uwakili na
+haitoi huduma za kisheria au ushauri wa kisheria. Usambazaji wa
+leseni za umma za Creative Commons hauanzishi uhusiano wa wakili na mteja au
+uhusiano mwingine wowote. Creative Commons hutoa leseni zake na
+taarifa zinazohusiana nazo katika hali yake "kama ilivyo". Creative Commons haitoi
+dhamana zozote kuhusu leseni zake, nyenzo zozote zilizopewa leseni chini ya
+masharti na vigezo vyake, au taarifa zozote zinazohusiana. Creative Commons
+inakanusha uwajibikaji wote kwa madhara yanayotokana na matumizi yake kwa
+kiwango kamili kinachowezekana.
 
 Kutumia Leseni za Umma za Creative Commons
 
 Leseni za umma za Creative Commons hutoa seti ya kawaida ya masharti na
-vigezo ambavyo waumbaji na wamiliki wengine wa haki wanaweza kutumia kushiriki
-kazi za asili za uandishi na nyenzo nyingine zilizo chini ya hakimiliki
-na haki nyingine fulani zilizoainishwa katika leseni ya umma hapa chini. 
-Mambo yafuatayo ni kwa madhumuni ya taarifa tu, hayana ukamilifu,
-na hayajumuishi sehemu ya leseni zetu.
+vigezo ambavyo waundaji na wamiliki wengine wa haki wanaweza kutumia kushiriki
+kazi asilia za uandishi na nyenzo nyingine zinazolindwa na hakimiliki
+na haki nyingine maalumu zilizobainishwa katika leseni ya umma iliyo hapa chini. Mambo
+yafuatayo ni kwa madhumuni ya kutoa taarifa tu, si
+orodha kamili, na si sehemu ya leseni zetu.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,93 +54,93 @@ na hayajumuishi sehemu ya leseni zetu.
 
 =======================================================================
 
-Leseni ya Umma ya Creative Commons Attribution-ShareAlike 4.0 International
+Leseni ya Umma ya Creative Commons Attribution-ShareAlike 4.0
+International
 
-
-kukubali kuzuiliwa na masharti na vigezo vya leseni hii ya umma ya Creative Commons
-Attribution-ShareAlike 4.0 International ("Leseni ya Umma"). Kwa kiwango ambacho Leseni hii ya Umma inaweza kufasiriwa kama
-mkataba, Umepata Haki zilizorahisishwa kutokana na kukubali kwako kwa
-masharti haya, na Mtoaji wa Leseni anakupa haki hizo kutokana na manufaa ambayo Mtoaji wa Leseni anapata kutokana na
-kuweka Nyenzo iliyorahisishwa inapatikana chini ya masharti na
+Kwa kutumia Haki Zilizopewa Leseni (zilizofafanuliwa hapa chini), Unakubali na kuafiki
+kufungwa na masharti na vigezo vya Leseni hii ya Umma ya Creative Commons
+Attribution-ShareAlike 4.0 International ("Leseni ya
+Umma"). Kwa kadiri Leseni hii ya Umma inavyoweza kutafsiriwa kuwa
+mkataba, Unapewa Haki Zilizopewa Leseni kwa kuzingatia
+kukubali Kwako masharti na vigezo hivi, na Mtoa Leseni Anakupa
+haki hizo kwa kuzingatia manufaa ambayo Mtoa Leseni anapata kwa
+kufanya Nyenzo Zilizopewa Leseni zipatikane chini ya masharti na
 vigezo hivi.
 
 
-Sehemu ya 1 -- Maelezo.
+Sehemu ya 1 -- Ufafanuzi.
+
+  a. Nyenzo Zilizotoholewa ni nyenzo zinazolindwa na Hakimiliki na Haki
+     Zinazofanana nayo ambazo zimetokana na au zimejengwa juu ya Nyenzo Zilizopewa Leseni
+     na ambamo Nyenzo Zilizopewa Leseni zimetafsiriwa, zimebadilishwa,
+     zimepangwa, zimegeuzwa, au zimerekebishwa vinginevyo kwa namna inayohitaji
+     ruhusa chini ya Hakimiliki na Haki Zinazofanana nayo zinazomilikiwa na
+     Mtoa Leseni. Kwa madhumuni ya Leseni hii ya Umma, pale ambapo Nyenzo
+     Zilizopewa Leseni ni kazi ya muziki, utendaji, au rekodi ya sauti,
+     Nyenzo Zilizotoholewa hutolewa kila mara pale ambapo Nyenzo Zilizopewa Leseni
+     zinaposawazishwa kwa wakati na picha inayosonga.
+
+  b. Leseni ya Mtohozi ni leseni Unayotumia kwa Hakimiliki Yako
+     na Haki Zinazofanana nayo katika michango Yako kwa Nyenzo Zilizotoholewa kwa
+     mujibu wa masharti na vigezo vya Leseni hii ya Umma.
+
+  c. Leseni Inayolingana na BY-SA ni leseni iliyoorodheshwa katika
+     creativecommons.org/compatiblelicenses, iliyoidhinishwa na Creative
+     Commons kuwa kimsingi ni sawa na Leseni hii ya Umma.
+
+  d. Hakimiliki na Haki Zinazofanana nayo ni hakimiliki na/au haki zinazofanana nayo
+     zinazohusiana kwa karibu na hakimiliki ikiwemo, bila kikomo,
+     utendaji, utangazaji, kurekodi sauti, na Haki Maalumu za Hifadhidata
+     bila kujali jinsi haki hizo zinavyotajwa au
+     kuainishwa. Kwa madhumuni ya Leseni hii ya Umma, haki
+     zilizobainishwa katika Sehemu ya 2(b)(1)-(2) si Hakimiliki na Haki
+     Zinazofanana nayo.
+
+  e. Hatua Madhubuti za Kiteknolojia ni hatua ambazo, bila
+     idhini inayofaa, haziwezi kukwepwa chini ya sheria
+     zinazotekeleza wajibu chini ya Ibara ya 11 ya Mkataba wa Hakimiliki wa WIPO
+     uliopitishwa tarehe 20 Desemba 1996, na/au makubaliano mengine ya kimataifa
+     yanayofanana nao.
+
+  f. Isipokuwa na Mipaka ni matumizi ya haki, utumiaji wa haki, na/au
+     isipokuwa au mipaka mingine yoyote ya Hakimiliki na Haki Zinazofanana nayo
+     inayotumika kwa matumizi Yako ya Nyenzo Zilizopewa Leseni.
+
+  g. Vipengele vya Leseni ni sifa za leseni zilizoorodheshwa katika jina
+     la Leseni ya Umma ya Creative Commons. Vipengele vya Leseni vya
+     Leseni hii ya Umma ni Kutaja Chanzo na Kushiriki kwa Masharti Yale Yale.
+
+  h. Nyenzo Zilizopewa Leseni ni kazi ya kisanii au kifasihi, hifadhidata,
+     au nyenzo nyingine ambayo Mtoa Leseni ameipa Leseni hii ya
+     Umma.
+
+  i. Haki Zilizopewa Leseni ni haki Unazopewa chini ya
+     masharti na vigezo vya Leseni hii ya Umma, ambazo zimewekewa mipaka kwa
+     Hakimiliki na Haki zote Zinazofanana nayo zinazotumika kwa matumizi Yako ya
+     Nyenzo Zilizopewa Leseni na ambazo Mtoa Leseni ana mamlaka ya kuzipa leseni.
+
+  j. Mtoa Leseni ni mtu(watu) au taasisi(taasisi) anayetoa haki
+     chini ya Leseni hii ya Umma.
+
+  k. Kushiriki ni kutoa nyenzo kwa umma kwa njia au
+     mchakato wowote unaohitaji ruhusa chini ya Haki Zilizopewa Leseni, kama
+     vile kuzalisha nakala, kuonyesha hadharani, kutumbuiza hadharani, kusambaza,
+     kueneza, kuwasiliana, au kuingiza kutoka nje, na kufanya nyenzo
+     zipatikane kwa umma ikiwemo kwa njia zinazowezesha wanajamii
+     kupata nyenzo hizo kutoka mahali na kwa wakati
+     waliochagua kila mmoja binafsi.
+
+  l. Haki Maalumu za Hifadhidata ni haki zisizo hakimiliki
+     zinazotokana na Maelekezo 96/9/EC ya Bunge la Ulaya na
+     Baraza ya tarehe 11 Machi 1996 kuhusu ulinzi wa kisheria wa hifadhidata,
+     kama yalivyorekebishwa na/au kurithiwa, pamoja na haki nyingine
+     zinazolingana nayo kimsingi popote duniani.
+
+  m. Wewe ni mtu au taasisi inayotumia Haki Zilizopewa Leseni
+     chini ya Leseni hii ya Umma. Yako ina maana inayolingana na hiyo.
 
 
-     zilizoondokana na au msingi wa Nyenzo iliyorahisishwa na katika ambayo Nyenzo iliyorahisishwa imetafsiriwa, kubadilishwa,
-
-     ruhusa chini ya Haki za Hakimiliki na Haki Zinazofanana zinazomilikiwa na
-     Mtoaji wa Leseni. Kwa madhumuni ya leseni hii ya umma, ambapo Nyenzo
-     iliyorahisishwa ni kazi ya muziki, onesho, au rekodi ya sauti,
-     Nyenzo Iliyorekebishwa hutolewa kila wakati pale ambapo Nyenzo iliyorahisishwa
-     imesanikiwa katika muktadha wa wakati na picha zinazoelea.
-
-  b. Leseni ya Mbunifu inamaanisha leseni unayotumia kwa Haki zako za Hakimiliki
-     na Haki Zinazofanana katika michango yako kwa Nyenzo Iliyorekebishwa
-     kwa mujibu wa masharti na vigezo vya leseni hii ya umma.
-
-  c. Leseni Inayolingana na BY-SA inamaanisha leseni iliyoorodheshwa katika
-     creativecommons.org/compatiblelicenses, iliyothibitishwa na Creative
-     Commons kama sawa na Leseni hii ya Umma.
-
-  d. Hakimiliki na Haki Zinazofanana zinamaanisha hakimiliki na/au haki zinazofanana
-     zinazohusiana karibu na hakimiliki ikiwa ni pamoja na, bila kikomo,
-     onesho, utangazaji, kurekodi sauti, na Haki za Sui Generis za Hifadhidata,
-
-     kategoryeeshwa. Kwa madhumuni ya leseni hii ya umma, haki zilizotajwa katika Sehemu 2(b)(1)-(2) si Hakimiliki na Haki Zinazofanana.
-
-  e. Hatua Samahivu za Kiteknolojia zina maana hatua hizo ambazo, kwa
-     kutokuwepo kwa mamlaka sahihi, haziwezi kupitwa chini ya sheria zinazotekeleza wajibu chini ya Ibara ya 11 ya Mkataba wa Hakimiliki wa WIPO
-     ulioidhinishwa tarehe 20 Desemba 1996, na/au mikataba mingine ya kimataifa inayofanana.
-
-  f. Isipokuwa na Vizuizi zina maana matumizi ya haki za haki kwa usawa, matumizi ya haki kwa haki, na/au
-
-     zinazotumika kwa matumizi yako ya Nyenzo iliyorahisishwa.
-
-  g. Vipengele vya Leseni vina maana sifa za leseni zilizo katika jina
-     la Leseni ya Umma ya Creative Commons. Vipengele vya Leseni ya
-     leseni hii ni Attribution na ShareAlike.
-
-  h. Nyenzo Iliyorahisishwa inamaanisha kazi ya kisanii au ya fasihi, hifadhidata,
-     au nyenzo nyingine ambayo Mtoaji wa Leseni ametumia Leseni hii ya Umma.
-
-
-     masharti na vigezo vya leseni hii ya umma, ambazo ni kikomo kwa
-     Haki zote za Hakimiliki na Haki Zinazofanana zinazotumika kwa matumizi yako ya
-     Nyenzo iliyorahisishwa na ambayo Mtoaji wa Leseni ana mamlaka ya kuziruhusu.
-
-  j. Mtoaji Leseni ni mtu/mashirika yanayotoa haki
-     chini ya leseni hii ya umma.
-
-
-     mchakato unaohitaji ruhusa chini ya Haki zilizopewa leseni, kama vile
-     kuzaa, kuonyesha hadharani, onesho la hadharani, usambazaji,
-     usambazaji wa habari, mawasiliano, au uingizaji, na kufanya nyenzo
-     zipatikane kwa umma ikiwa ni pamoja na njia ambazo wanachama wa
-
-     waliyochagua binafsi.
-
-
-     zinazotokana na Mwelekeo 96/9/EC wa Bunge la Ulaya na
-     Baraza la tarehe 11 Machi 1996 juu ya ulinzi wa kisheria wa hifadhidata,
-     kama zilizorekebishwa na/au zilizoendelea, pamoja na haki nyingine sawa kabisa
-     popote duniani.
-
-  m. Wewe inamaanisha mtu au shirika linalotumia Haki zilizorahisishwa
-     chini ya leseni hii ya umma. Neno lako lina maana inayolingana.
-
-
-Sehemu ya 2 -- Eneo la maombi.
-
-  a. Utoaji wa leseni.
-
-
-  m. Wewe inamaanisha mtu binafsi au kiumbe kinachotumia Haki Zilizoruhusiwa
-     chini ya Leseni Hii ya Umma. Yako ina maana inayolingana.
-
-
-Sehemu ya 2 -- Muktadha.
+Sehemu ya 2 -- Wigo.
 
   a. Utoaji wa leseni.
 
@@ -225,10 +225,10 @@ Sehemu ya 2 -- Muktadha.
 
 Sehemu ya 3 -- Masharti ya Leseni.
 
-Matumizi yako ya Haki Zilizoruhusiwa yamefanywa wazi kuwa chini ya
+Matumizi Yako ya Haki Zilizopewa Leseni yanafungwa waziwazi na
 masharti yafuatayo.
 
-  a. Utambuzi.
+  a. Kutaja Chanzo.
 
        1. If You Share the Licensed Material (including in modified
           form), You must:
@@ -270,7 +270,7 @@ masharti yafuatayo.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. ShirikiKwaMofano.
+  b. Kushiriki kwa Masharti Yale Yale.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ masharti yafuatayo.
           rights granted under the Adapter's License You apply.
 
 
-Sehemu ya 4 -- Haki za Hifadhidata za Sui Generis.
+Sehemu ya 4 -- Haki Maalumu za Hifadhidata.
 
-Ambapo Haki Zilizoruhusiwa zinahusisha Haki za Hifadhidata za Sui Generis
-zinazotumika kwa matumizi Yako ya Nyenzo Zilizoruhusiwa:
+Pale ambapo Haki Zilizopewa Leseni zinajumuisha Haki Maalumu za Hifadhidata ambazo
+zinatumika kwa matumizi Yako ya Nyenzo Zilizopewa Leseni:
 
-  a. kwa kuepuka mashaka, Sehemu 2(a)(1) inakupa haki ya
-     kutoa, kutumia tena, kuiga, na Kuzishirikisha sehemu yote au sehemu kubwa
+  a. ili kuondoa shaka, Sehemu ya 2(a)(1) inakupa haki
+     ya kutoa, kutumia tena, kuzalisha nakala, na Kushiriki maudhui yote au sehemu kubwa
      ya maudhui ya hifadhidata;
 
-  b. ikiwa utaongeza sehemu yote au sehemu kubwa ya maudhui ya hifadhidata
-     katika hifadhidata ambayo una Haki za Hifadhidata za Sui Generis,
-     basi hifadhidata ambayo una Haki za Hifadhidata za Sui Generis
-     (lakini si maudhui yake binafsi) ni Nyenzo Iliyo Badilishwa,
+  b. Ukiingiza maudhui yote au sehemu kubwa ya
+     hifadhidata katika hifadhidata ambayo Una Haki Maalumu za
+     Hifadhidata ndani yake, basi hifadhidata ambayo Una Haki Maalumu za
+     Hifadhidata ndani yake (lakini si maudhui yake ya kibinafsi) ni Nyenzo Zilizotoholewa,
 
      including for purposes of Section 3(b); and
-  c. Lazima utimize masharti ya Sehemu 3(a) ikiwa Utaweka wazi
-     sehemu yote au sehemu kubwa ya maudhui ya hifadhidata.
+  c. Lazima uzingatie masharti katika Sehemu ya 3(a) Iwapo Utashiriki
+     maudhui yote au sehemu kubwa ya maudhui ya hifadhidata.
 
-Kwa kuepuka mashaka, Sehemu hii ya 4 inaongeza na haibadilishi
-majukumu yako chini ya Leseni hii ya Umma ambapo Haki Zilizoruhusiwa zinahusisha Haki nyingine za Hati Miliki na Haki Zinazofanana.
-
-
-
+Ili kuondoa shaka, Sehemu hii ya 4 inaongezea na haichukui
+nafasi ya wajibu Wako chini ya Leseni hii ya Umma pale ambapo Haki
+Zilizopewa Leseni zinajumuisha Hakimiliki na Haki nyingine Zinazofanana nayo.
 
 
-     KUSHAURI, NYENZO ZILIZORUHUSIWA ZINATOWEKWA KAMA ZILIVYOKUWA NA KAMA ZINAPATIKANA,
-     NA HAITENDA KIDOGO AU VUBA KURATIBU AU KUSHIRIKI HAKI ZA KIDHAMINI
-     KWA NYENZO ZILIZORUHUSIWA, IKIWA ZINA UHALALI AMA LAKINI HAZINAWAZINI,
-     KUTOKUWA NA HITILAFU, USAHIHISHO, AU HATA KUWEPO AU KUKOSEKANA KWA MAKOSA,
-     IWE NI KUTAMBULIKA AU KUGUNDULIKA. HII NI INAJUMUISHA, BILA KIKOMO,
-     DHAMANA ZA HATUA, UUZAJI, KUSTAHIKI KUTUMIKA KWA KUSUDI MAALUM,
-     KUTOKUKUVUZA, UKOSEFU WA HITILAFU ZA NDANI AU NYINGINEYO,
-     USAHIHISHO, AU KUWEPO AU KUKOSEKANA KWA MAKOSA, IWE UNAJUA AU LAKINI
-     INAWEZEKANA. AMBAO HAWARUHUSIWI KUKANA ZAIDI YA MEREDENZI KWA UKAMILIFU,
-     KANUNU HII HAITAWEZA KUKUKA KWA WEWE.
+Sehemu ya 5 -- Kanusho la Dhamana na Ukomo wa Uwajibikaji.
 
-  b. KWA KIWANGO KIZIWI, KUPITIA KISHAKA CHA KIDHAMANI, MTENGEZWA HATAKIWA
-     KUWALIPIA MASHTAKA WOWOTE (KUPITIA, KIWANDA, HATA LAKINI SI KIKOMO,
-     KUKOLOLEWA KWA DHAMANA) AU VINGINEVYO KWA HASARA WOWOTE YA MOJA KWA
-     MOJA, MAALUMU, YA KISABABU, YA KUBWA, YA KISHAKA, YA KUJITEGEMA,
-     KWA MFANO, WAKATI WOWOTE AU HOMA KUPITIA LESENI HII YA UMMA AU
-     MATUMIZI YA NYENZO ZILIZORUHUSIWA, HATA MKIWAZI MTENGEZWA AMEZINGATIWA
-     UWIANO WA HASARA, GHARAMA, MATUMIZI, AU DOSARI. AMBAO UKO SAUKA WA
-     MAREKEBISHO YA MAHARAMIA HAUUNDA KWA UKAMILI AU SEHEMU, KANUNU HII
-     HAITAWEZA KUKUHUJUMU.
+  a. ISIPOKUWA IKIWA MTOA LESENI AMEJITOLEA VINGINEVYO KWA NJIA TOFAUTI, KWA
+     KADIRI INAVYOWEZEKANA, MTOA LESENI HUTOA NYENZO ZILIZOPEWA LESENI KAMA ZILIVYO
+     NA KAMA ZINAVYOPATIKANA, NA HATOI TAMKO AU DHAMANA ZA
+     AINA YOYOTE KUHUSU NYENZO ZILIZOPEWA LESENI, IWE ZA WAZI,
+     ZA KUDOKEZWA, ZA KISHERIA, AU NYINGINEZO. HII INAJUMUISHA, BILA KIKOMO,
+     DHAMANA ZA UMILIKI, UWEZO WA KUZWA, KUFAA KWA MADHUMUNI
+     MAALUMU, KUTOKIUKA HAKI, KUTOKUWEPO KWA KASORO ZILIZOFICHIKA AU NYINGINE,
+     USAHIHI, AU KUWEPO AU KUTOKUWEPO KWA MAKOSA, YAWE
+     YANAJULIKANA AU YANAWEZA KUGUNDULIKA AU LA. PALE AMBAPO KANUSHO LA DHAMANA HALIRUHUSIWI
+     KIKAMILIFU AU KWA SEHEMU, KANUSHO HILI HUENDA LISIKUHUSU.
 
-  c. Kutokutoa dhamana na kuzuia madai ya kijalala kama ilivyoelezwa hapo
-     juu kutaeleweka kwa njia ambayo, kwa kiwango kinachoweza,
-     karibu sana na kutokutoa dhamana kabisa na kukataa dhamana zote.
+  b. KWA KADIRI INAVYOWEZEKANA, KATIKA HALI YOYOTE MTOA LESENI HATAWAJIBIKA
+     KWAKO CHINI YA MSINGI WOWOTE WA KISHERIA (IKIWA NI PAMOJA NA, BILA KIKOMO,
+     UZEMBE) AU VINGINEVYO KWA HASARA YOYOTE YA MOJA KWA MOJA, MAALUMU, ISIYO YA MOJA KWA MOJA,
+     YA BAHATI MBAYA, YA KIMATOKEO, YA KUADHIBU, YA KUTOA FUNZO, AU NYINGINE,
+     GHARAMA, MATUMIZI, AU MADHARA YANAYOTOKANA NA LESENI HII YA UMMA AU
+     MATUMIZI YA NYENZO ZILIZOPEWA LESENI, HATA KAMA MTOA LESENI AMEKUWA
+     AMEARIFIWA KUHUSU UWEZEKANO WA HASARA, GHARAMA, MATUMIZI, AU
+     MADHARA HAYO. PALE AMBAPO UKOMO WA UWAJIBIKAJI HAURUHUSIWI KIKAMILIFU AU
+     KWA SEHEMU, UKOMO HUU HUENDA USIKUHUSU.
+
+  c. Kanusho la dhamana na ukomo wa uwajibikaji uliotolewa
+     hapo juu vitatafsiriwa kwa namna ambayo, kwa kadiri
+     inavyowezekana, inakaribia zaidi kanusho kamili na
+     kuachiliwa kwa uwajibikaji wote.
 
 
+Sehemu ya 6 -- Muda na Kukomeshwa.
 
+  a. Leseni hii ya Umma inatumika kwa muda wa Hakimiliki na
+     Haki Zinazofanana nayo zilizopewa leseni hapa. Hata hivyo, Usipozingatia
+     Leseni hii ya Umma, basi haki Zako chini ya Leseni hii ya Umma
+     zitakoma moja kwa moja.
 
-
-  a. Leseni Hii ya Umma inatumika kwa kipindi cha Haki ya Nakala na
-     Haki Zifananisho zimeruhusiwa hapa. Hata hivyo, ikiwa Hutatii
-     Leseni hii ya Umma, basi haki zako chini ya Leseni hii ya Umma
-     zitamalizika moja kwa moja.
-
-  b. Ambapo haki yako ya kutumia Vifaa Vilivyohitimu imekamilika chini ya
-     Sehemu ya 6(a), inarudisha tena:
+  b. Pale ambapo haki Yako ya kutumia Nyenzo Zilizopewa Leseni imekomeshwa chini ya
+     Sehemu ya 6(a), inarejeshwa:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ majukumu yako chini ya Leseni hii ya Umma ambapo Haki Zilizoruhusiwa zinahusisha
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Kwa kuepuka shaka, Mtoaji Leseni anaweza pia kutoa
-     Vifaa Vilivyohitimu chini ya masharti au vigezo tofauti ama kuacha
-     kusambaza Vifaa Vilivyohitimu wakati wowote; hata hivyo, kufanya hivyo
-     hakutamalizisha Leseni hii ya Umma.
+  c. Ili kuondoa shaka, Mtoa Leseni anaweza pia kutoa
+     Nyenzo Zilizopewa Leseni chini ya masharti au vigezo tofauti au kuacha
+     kusambaza Nyenzo Zilizopewa Leseni wakati wowote; hata hivyo, kufanya hivyo
+     hakutakomesha Leseni hii ya Umma.
 
-  d. Sehemu za 1, 5, 6, 7, na 8 zinaendelea kuwepo baada ya kumalizika kwa
-     Leseni hii ya Umma.
-
-
-Sehemu ya 7 -- Masharti na Vigezo Mwingine.
-
-  a. Mtoaji Leseni hatatengwa na masharti au vigezo vya ziada au tofauti
-     vilivyoelezwa na Wewe isipokuwa ukikubali wazi.
-
-  b. Mipango, makubaliano, au makubaliano yanayohusu Vifaa Vilivyohitimu
-     ambayo hayatajwi hapa ni tofauti na huru kutoka kwa masharti ya Leseni hii ya Umma.
+  d. Sehemu ya 1, 5, 6, 7, na 8 zitaendelea kutumika baada ya kukomeshwa kwa Leseni hii ya
+     Umma.
 
 
+Sehemu ya 7 -- Masharti na Vigezo Vingine.
+
+  a. Mtoa Leseni hatafungwa na masharti au vigezo vyovyote vya ziada au tofauti
+     vilivyowasilishwa na Wewe isipokuwa viwe vimekubaliwa waziwazi.
+
+  b. Mipango, maelewano, au makubaliano yoyote kuhusu
+     Nyenzo Zilizopewa Leseni ambayo hayajaelezwa humu ni tofauti na
+     hayategemei masharti na vigezo vya Leseni hii ya Umma.
 
 
+Sehemu ya 8 -- Tafsiri.
 
-     haiweki vizingiti, wala kuwekea masharti matumizi yoyote ya Vifaa
-     Vilivyohitimu ambavyo vinaweza kufanywa kwa mujibu wa sheria bila ruhusa
-     chini ya Leseni hii ya Umma.
+  a. Ili kuondoa shaka, Leseni hii ya Umma haipunguzi, na
+     haitatafsiriwa kuwa inapunguza, inawekea mipaka, inazuia, au inaweka
+     masharti kwa matumizi yoyote ya Nyenzo Zilizopewa Leseni ambayo yangeweza kisheria
+     kufanywa bila ruhusa chini ya Leseni hii ya Umma.
 
+  b. Kwa kadiri inavyowezekana, ikiwa kifungu chochote cha Leseni hii ya Umma
+     kitachukuliwa kuwa hakiwezi kutekelezwa, kitarekebishwa moja kwa moja kwa
+     kiwango cha chini kinachohitajika ili kiweze kutekelezwa. Ikiwa kifungu hicho
+     hakiwezi kurekebishwa, kitatenganishwa na Leseni hii ya Umma
+     bila kuathiri utekelezekaji wa masharti na vigezo
+     vilivyobaki.
 
-     kitachukuliwa kuwa hakiwezi kutekelezwa, kitaongozwa kiotomatiki
-     kwa kiwango cha chini kinachohitajika ili kitatekelezeka. Ikiwa kifungu
-     haziwezi kurekebishwa, kitakatwa kutoka kwa Leseni hii ya Umma bila
-     kuathiri kutekelezeka kwa masharti na vigezo vinavyobaki.
+  c. Hakuna sharti au kigezo cha Leseni hii ya Umma kitakachoachiliwa na hakuna
+     kutotimiza kutakakokubaliwa isipokuwa kukubaliwe waziwazi na
+     Mtoa Leseni.
 
-  c. Hakuna kifungu chochote cha Leseni hii ya Umma kitakachokataliwa na hakuna
-
-
-  d. Hakuna kinachomo ndani ya Leseni hii ya Umma kitatenda au kuitafsiriwa
-     kama kizuizi au kukata rufaa kwa hifadhi na kinga yoyote inayohusu
-
-     mamlaka yoyote au idara.
+  d. Hakuna chochote katika Leseni hii ya Umma kinachoweka au kinachoweza kutafsiriwa
+     kuwa kinaweka ukomo kwa, au kinaachilia, mapendeleo na kinga zozote
+     zinazotumika kwa Mtoa Leseni au Wewe, ikiwemo dhidi ya taratibu za kisheria
+     za mamlaka yoyote ya kisheria au taasisi yoyote.
 
 
 =======================================================================
 
-
-Creative Commons inaweza kuchagua kutumia moja ya leseni zake za umma
-
-"Mtoaji Leseni." Nyaraka za leseni za umma za Creative Commons zimetolewa
-kwa umiliki wa umma chini ya CC0 Public Domain Dedication. Isipokuwa kwa
-madhumuni ya kuonyesha kuwa nyenzo zinashirikiwa chini ya leseni ya umma
-ya Creative Commons au kama inaruhusiwa vinginevyo na sera za Creative
-Commons zilizochapishwa kwenye creativecommons.org/policies, Creative Commons
-hairuhusu matumizi ya nembo "Creative Commons" au nembo nyingine yoyote ya
-Creative Commons bila idhini yake ya maandishi, ikiwa ni pamoja na,
-bila kikomo, kuhusiana na mabadiliko yoyote yasiyoruhusiwa ya leseni zake za
-umma au mipangilio mingine, makubaliano, au makubaliano kuhusu matumizi ya
-nyenzo zilizopewa leseni. Kwa kuepuka shaka, aya hii si sehemu ya
-leseni za umma.
+Creative Commons si upande katika leseni zake za
+umma. Hata hivyo, Creative Commons inaweza kuchagua kutumia mojawapo ya
+leseni zake za umma kwa nyenzo inazochapisha na katika hali hizo
+itachukuliwa kuwa “Mtoa Leseni.” Maandishi ya leseni za umma
+za Creative Commons yametolewa kwa matumizi ya umma chini ya CC0 Public
+Domain Dedication. Isipokuwa kwa madhumuni machache ya kuonyesha kwamba
+nyenzo zinashirikiwa chini ya leseni ya umma ya Creative Commons au kama
+inavyoruhusiwa vinginevyo na sera za Creative Commons zilizochapishwa katika
+creativecommons.org/policies, Creative Commons hairuhusu
+matumizi ya alama ya biashara "Creative Commons" au alama nyingine yoyote ya biashara au nembo
+ya Creative Commons bila idhini yake ya awali ya maandishi ikiwemo,
+bila kikomo, kuhusiana na marekebisho yoyote yasiyoidhinishwa
+ya leseni zake zozote za umma au mipango mingine yoyote,
+maelewano, au makubaliano kuhusu matumizi ya nyenzo zilizopewa leseni. Ili
+kuondoa shaka, aya hii si sehemu ya leseni za
+umma.
 
 Creative Commons inaweza kuwasiliana kupitia creativecommons.org.
-uelewaji, au makubaliano yanayohusu matumizi ya nyenzo zilizo na leseni. Kwa
-kuepuka shaka, aya hii si sehemu ya leseni za umma.
-leseni za umma.
-
-Creative Commons inaweza kuwasiliana nayo kupitia creativecommons.org.
 
 ---
 

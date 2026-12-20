@@ -1,62 +1,62 @@
-# Scikit-learnを使って回帰モデルを構築する: データの準備と可視化
+# Scikit-learnで回帰モデルを構築する：データの準備と可視化
 
 ![データ可視化のインフォグラフィック](../../../../translated_images/ja/data-visualization.54e56dded7c1a804.webp)
 
-インフォグラフィック提供者: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+インフォグラフィック： [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [事前講義クイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [講義前のクイズ](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [このレッスンはRでも利用可能です！](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [このレッスンはRでも利用できます!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## はじめに
 
-Scikit-learnを用いた機械学習モデル構築に必要なツールのセットアップが完了したので、いよいよデータに対して問いかけを始める準備ができました。データを扱いMLソリューションを適用する際には、データセットの可能性を正しく引き出すために適切な質問の仕方を理解することが非常に重要です。
+Scikit-learnを使って機械学習モデルの構築に取り組むためのツールがそろったので、データに問いかける準備ができました。データを扱い、MLソリューションを適用する際には、データセットの可能性を適切に引き出すため、正しい問いの立て方を理解することが非常に重要です。
 
-このレッスンでは、以下を学びます:
+このレッスンでは、次のことを学びます。
 
-- モデル構築のためのデータ準備方法。
-- Matplotlibを用いたデータの可視化方法。
-- より表現力のある可視化のためのSeabornの使い方。
+- モデル構築に向けたデータの準備方法。
+- データの可視化にMatplotlibを使う方法。
+- より表現力豊かなデータ可視化にSeabornを使う方法。
 
-## データに対して適切な質問をする
+## データに適切な問いを投げかける
 
-どんな質問をするかによって、使用する機械学習アルゴリズムの種類が決まります。また、返ってくる答えの質はデータの性質に大きく依存します。
+答えたい問いによって、活用するMLアルゴリズムの種類が決まります。そして、得られる答えの質は、データの性質に大きく左右されます。
 
-このレッスンで提供されている [データ](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) を見てみましょう。この.csvファイルはVS Codeで開くことができます。ざっと見ただけでも空欄があったり、文字列と数値の混在が見られます。また、「Package」という奇妙な列があり、そこには「sacks」や「bins」などの混在した値が含まれています。実際、このデータは少しばかり乱雑です。
+このレッスンで使用する [データ](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) を見てみましょう。この.csvファイルはVS Codeで開けます。ざっと目を通すだけで、空欄があり、文字列と数値データが混在していることがわかります。また、「Package」という奇妙な列には、「sacks」や「bins」など、さまざまな値が混在しています。実際のところ、このデータは少々扱いにくい状態です。
 
-[![初心者向けML - データセットの分析とクリーンアップ方法](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "初心者向けML - データセットの分析とクリーンアップ方法")
+[![初心者向けML - データセットの分析とクリーニング方法](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 画像をクリックすると、このレッスンのデータ準備の流れを解説した短い動画が見られます。
+> 🎥 上の画像をクリックすると、このレッスン用のデータを準備する手順を紹介する短い動画を視聴できます。
 
-実際には、すぐに使える状態のデータセットが丸ごと与えられることはあまりありません。このレッスンでは、標準的なPythonライブラリを使って未加工データを準備する方法を学びます。また、様々な手法によるデータの可視化も学びます。
+実際、MLモデルをすぐに作成できる状態でデータセットを受け取れることは、あまりありません。このレッスンでは、標準的なPythonライブラリを使って生のデータセットを準備する方法を学びます。また、データを可視化するさまざまな手法も学びます。
 
 ## ケーススタディ：「カボチャ市場」
 
-このフォルダには、ルートの`data`フォルダに [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) というファイルがあり、これは都市ごとに分類されたカボチャ市場に関する1757行のデータが含まれています。この生データは、米国農務省が配布している [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) から抽出されたものです。
+このフォルダーのルートにある `data` フォルダーには、.csvファイルが含まれています [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) このファイルには、都市ごとに分類されたカボチャ市場に関する1,757行のデータが含まれています。これは、米国農務省が配布する [Specialty Crops Terminal Markets Standard Reports](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) から抽出した生データです。
 
 ### データの準備
 
-このデータはパブリックドメインです。米農務省のサイトでは、多くのファイルが都市別に分かれてダウンロード可能です。多数の分割ファイルを避けるために、すべての都市データを一つのスプレッドシートに結合しており、ある程度データの「準備」は済ませています。次にデータをより詳しく見ていきましょう。
+このデータはパブリックドメインです。USDAのウェブサイトから都市ごとの個別ファイルとしてダウンロードできます。ファイルが多くなりすぎないよう、すべての都市のデータを1つのスプレッドシートにまとめてあります。そのため、データはすでにある程度 _準備_ されています。それでは、データを詳しく見ていきましょう。
 
-### カボチャデータ - 初期の結論
+### カボチャのデータからわかること - 最初の考察
 
-このデータから何が気づきますか？すでに文字列、数値、空欄、変な値の混在があることが見えていますね。
+このデータから何がわかりますか？すでに見たように、文字列、数値、空欄、そして意味を理解する必要がある奇妙な値が混在しています。
 
-回帰技術を使ってこのデータにどんな質問ができるでしょうか？「特定の月に販売されるカボチャの価格を予測する」というのはどうでしょう。再度データを見ると、その課題に必要なデータ構造にするためにいくつか変更する必要があることがわかります。
-## 演習 - カボチャデータ分析
+回帰手法を使って、このデータからどのような問いに答えられるでしょうか？たとえば、「特定の月に販売されるカボチャの価格を予測する」という問いはどうでしょう。データをもう一度見ると、この作業に必要なデータ構造を作るために変更すべき点がいくつかあります。
+## 演習 - カボチャのデータを分析する
 
-データ整形に便利なツールである [Pandas](https://pandas.pydata.org/) （名前は`Python Data Analysis`の頭文字）を使って、このカボチャデータを分析し準備しましょう。
+ここでは [Pandas](https://pandas.pydata.org/), (という名前は `Python Data Analysis`) を意味します。これは、カボチャのデータを整形、分析、準備するのにとても便利なツールです。
 
-### まずは欠損している日付をチェックする
+### まず、日付の欠損を確認する
 
-最初に以下の手順で、欠損している日付がないかどうか確認します:
+まず、日付の欠損を確認するために、次の手順を行います。
 
-1. 日付を月の形式に変換する（米国の日付形式のため、フォーマットは`MM/DD/YYYY`です）。
-2. 月を新しい列に抽出する。
+1. 日付を月の形式に変換する (日付は米国形式なので、形式は `MM/DD/YYYY`).
+2. 月を新しい列に抽出する
 
-Visual Studio Codeで_notebook.ipynb_ファイルを開き、スプレッドシートを新しいPandasデータフレームにインポートします。
+Visual Studio Codeで _notebook.ipynb_ ファイルを開き、スプレッドシートを新しいPandasデータフレームに読み込みます。
 
-1. `head()`関数を使って最初の5行を表示しましょう。
+1. 最初の5行を表示するには `head()` 関数を使います。
 
     ```python
     import pandas as pd
@@ -64,30 +64,30 @@ Visual Studio Codeで_notebook.ipynb_ファイルを開き、スプレッドシ�
     pumpkins.head()
     ```
 
-    ✅ 最後の5行を表示するにはどの関数を使いますか？
+    ✅ 最後の5行を表示するには、どの関数を使いますか？
 
-1. 現在のデータフレームに欠損データがないかチェックします:
+1. 現在のデータフレームに欠損データがあるか確認します。
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    欠損データはありますが、今回の課題には影響しないかもしれません。
+    欠損データがありますが、今回の作業には影響しないかもしれません。
 
-1. 作業を簡単にするために、`loc`関数を使って必要な列だけ選択しましょう。`loc`は元のデータフレームから特定の行（第1引数）と列（第2引数）を抽出します。下記の`:`は「すべての行」を意味します。
+1. データフレームを扱いやすくするため、必要な列だけを選択します。 `loc` 元のデータフレームから行のグループを抽出する (第1引数として渡し) 、列を (第2引数として渡す)関数を使います。式 `:` は、以下の例では「すべての行」を意味します。
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### 次に、カボチャの平均価格を算出する
+### 次に、カボチャの平均価格を求める
 
-特定月のカボチャの平均価格をどうやって求めるか考えてみてください。この課題に必要な列は何でしょう？ヒント: 3列必要です。
+特定の月におけるカボチャの平均価格を求める方法を考えてみましょう。この作業ではどの列を選べばよいでしょうか？ヒント：必要な列は3つです。
 
-解決策: `Low Price`列と`High Price`列の平均を新しいPrice列として作成し、Date列は月のみ表示に変換します。幸い上記チェックによると、日付や価格の欠損はありません。
+解決策： `Low Price` と `High Price` の各列の平均を求めて、新しいPrice列に入力し、Date列は月だけを示すように変換します。幸い、先ほどの確認によると、日付や価格に欠損データはありません。
 
-1. 平均を計算するには、次のコードを追加します:
+1. 平均を計算するには、次のコードを追加します。
 
     ```python
     price = (pumpkins['Low Price'] + pumpkins['High Price']) / 2
@@ -96,37 +96,37 @@ Visual Studio Codeで_notebook.ipynb_ファイルを開き、スプレッドシ�
 
     ```
 
-   ✅ チェックしたいデータは`print(month)`を使って自由に出力してみてください。
+   ✅ 確認したいデータは、自由に `print(month)`.
 
-2. 変換済みデータを新しいPandasデータフレームにコピーしましょう:
+2. を使って出力してください。次に、変換したデータを新しいPandasデータフレームにコピーします。
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    データフレームを印刷すると、きれいで整理されたデータセットが表示され、新しい回帰モデルの構築に使えます。
+    データフレームを出力すると、きれいに整理されたデータセットが表示されます。これを使って、新しい回帰モデルを構築できます。
 
-### しかし！ちょっと変な点があります
+### ちょっと待って! 何かおかしな点があります
 
-`Package`列を見ると、カボチャが様々な形態で販売されていることがわかります。中には「1 1/9 ブッシェル」や「1/2 ブッシェル」といった単位もあれば、1個単位、1ポンド単位、大きな箱で幅の異なるものもあります。
+列を見ると、カボチャはさまざまな形態で販売されています。1 1 `Package` 9ブッシェル単位で販売されるものもあれば、1/2ブッシェル単位のものもあります。また、カボチャ1個単位やポンド単位で販売されるもの、大きさがさまざまな大箱で販売されるものもあります。/カボチャの重さを一貫した方法で量るのは、とても難しそうです
 
-> カボチャは一貫して重さを量るのが非常に難しいようです。
+> 元データを詳しく見ると、
 
-元データを詳しく見ると、`Unit of Sale`が 'EACH' または 'PER BIN' のものには、`Package`タイプがインチ単位、ビンごと、または 'each' となっていることがわかります。カボチャは非常に重量が一定ではないようなので、`Package`列に「bushel」という文字列が含まれるカボチャだけを選択してフィルタ処理しましょう。
+が「EACH」または「PER BIN」の場合、 `Unit of Sale` もインチ単位、ビン単位、または「each」になっているのがおもしろい点です。カボチャの重さを一貫した方法で量るのは難しそうです。そこで、 `Package` 列に「bushel」という文字列を含むカボチャだけを選択して絞り込みましょう。 `Package` 最初の.csv読み込み処理の下に、ファイルの先頭でフィルターを追加します。
 
-1. 最初の.csvインポート下にフィルターを追加します:
+1. ここでデータを出力すると、ブッシェル単位のカボチャを含む約415行だけが得られていることを確認できます。
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    これで印刷すると、bushel単位のカボチャ約415行のみが抽出されているのがわかります。
+    ちょっと待って
 
-### しかし！もう一つやることがあります
+### もう1つやることがあります! 行ごとにブッシェルの量が異なることに気づきましたか？ブッシェルあたりの価格を表示するには、価格を正規化する必要があります。計算して標準化しましょう。
 
-bushelの量は行によって異なることに気づきましたか？価格をbushelあたりに正規化する必要があるので、標準化のための計算を行いましょう。
+を作成するコードブロックの後に、次の行を追加します。
 
-1. new_pumpkinsデータフレームを作成するブロックの後に、次の行を追加します:
+1. データフレーム new_pumpkins ✅
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ bushelの量は行によって異なることに気づきましたか？価格�
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308) によれば、ブッシェルの重量は品目によって異なり、容積単位です。例えば「トマトの1ブッシェルは56ポンド」、「葉物や青菜は容積が大きくても重量は軽く、ほうれん草の1ブッシェルは20ポンド」。非常に複雑です！ポンド換算はせずにbushel単位で価格を扱いましょう。これらのカボチャのbushel調査は、データの性質を理解することの重要性を示しています！
+によると [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308)、ブッシェルの重さは農産物の種類によって異なります。ブッシェルは体積の単位だからです。「たとえば、トマト1ブッシェルは56ポンドの重さとされています……葉物野菜は軽い一方でかさばるため、ほうれん草1ブッシェルの重さはわずか20ポンドです。」なかなか複雑です! ブッシェルからポンドへの換算はせず、ブッシェル単位の価格を使うことにしましょう。ただし、カボチャのブッシェルについて調べると、データの性質を理解することがいかに重要かがよくわかります!
 
-これでbushel単位の価格を分析できます。もう一度データを印刷すると、標準化された様子が見えます。
+これで、ブッシェルの測定値に基づいて単位あたりの価格を分析できます。データをもう一度出力すると、標準化されていることを確認できます。
 
-✅ 半ブッシェル単位で販売されているカボチャは非常に高価なのに気づきましたか？理由を考えられますか？ヒント: 小さなカボチャは大きいものよりもずっと高価です。おそらく大きな空洞のパイ用カボチャが一つ入るスペースに、小さなカボチャがたくさん入るためです。
+✅ 半ブッシェル単位で販売されているカボチャは、とても高価だと気づきましたか？その理由がわかりますか？ヒント：小さなカボチャは大きなカボチャよりずっと高価です。中が空洞の大きなパイ用カボチャが占める空間のため、1ブッシェルあたりの個数がずっと多いからでしょう。
 
-## 可視化の戦略
+## 可視化の方法
 
-データサイエンティストの役割の一部は、扱うデータの質や性質を示すことです。そのため、しばしば興味深い可視化（プロット、グラフ、チャート）を作成し、異なる側面を示します。こうすることで、目に見えて関係性やデータの穴を明らかにできます。
+データサイエンティストの役割の一つは、扱っているデータの質や性質を示すことです。そのために、データのさまざまな側面を示す興味深い可視化、プロット、グラフ、チャートを作成することがよくあります。こうすることで、ほかの方法では見つけにくい関係性やデータの欠落を視覚的に示せます。
 
-[![初心者向けML - Matplotlibによるデータ可視化方法](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "初心者向けML - Matplotlibによるデータ可視化方法")
+[![初心者向けML - Matplotlibでデータを可視化する方法](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 画像をクリックすると、このレッスンのデータ可視化を解説した短い動画が見られます。
+> 🎥 上の画像をクリックすると、このレッスンのデータを可視化する手順を紹介する短い動画を視聴できます。
 
-可視化は、データに最も適した機械学習手法を決めるのにも役立ちます。例えば、散布図が直線に沿っているようであれば、そのデータは線形回帰に適していることを示唆します。
+可視化は、データに最も適した機械学習手法を判断する助けにもなります。たとえば、直線に沿っているように見える散布図は、そのデータが線形回帰に適していることを示します。
 
-Jupyterノートブックでよく使われるデータ可視化ライブラリの一つに[Matplotlib](https://matplotlib.org/)（前のレッスンでも登場しました）があります。
+Jupyter Notebookで使いやすいデータ可視化ライブラリの1つが [Matplotlib](https://matplotlib.org/) (です。これは前のレッスンでも紹介しました).
 
-> [これらのチュートリアル](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott)でデータ可視化の経験をさらに積みましょう。
+> データ可視化について、さらに学ぶには [こちらのチュートリアル](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## 演習 - Matplotlibを試してみる
+## 演習 - Matplotlibを試す
 
-新しく作成したデータフレームを表示する基本的なプロットを作成してみましょう。基本的な線グラフではどんな表示になるでしょうか？
+先ほど作成した新しいデータフレームを表示する、基本的なプロットをいくつか作成してみましょう。基本的な折れ線グラフでは何がわかるでしょうか？
 
-1. ファイルの先頭、Pandasのインポートの下にMatplotlibをインポートします:
+1. ファイルの先頭にあるPandasのインポートの下に、Matplotlibをインポートします。
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. ノートブック全体を再実行して更新します。
-1. ノートブックの下部に、箱ひげ図を描くセルを追加します:
+1. ノートブック全体を再実行して、内容を更新します。
+1. ノートブックの一番下にセルを追加し、データを箱ひげ図としてプロットします。
 
     ```python
     price = new_pumpkins.Price
@@ -176,15 +176,15 @@ Jupyterノートブックでよく使われるデータ可視化ライブラリ�
 
     ![価格と月の関係を示す散布図](../../../../translated_images/ja/scatterplot.b6868f44cbd2051c.webp)
 
-    これは有用なグラフでしょうか？何か驚いた点はありますか？
+    Is this a useful plot? Does anything about it surprise you?
 
-    入力データの散布図としてポイントを散らしているだけなので、特に役に立つわけではありません。
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
-### もっと有用にするには
+### 役立つグラフにする
 
-有益なデータを示すには通常、何らかの方法でデータをグループ化する必要があります。月をy軸に取り、データの分布を示すグラフを作成してみましょう。
+グラフで役立つデータを表示するには、通常、何らかの方法でデータをグループ化する必要があります。y軸に月を表示し、データの分布を示すプロットを作ってみましょう。
 
-1. グループ化した棒グラフを作るセルを追加します:
+1. セルを追加して、グループ化した棒グラフを作成します。
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
@@ -193,50 +193,49 @@ Jupyterノートブックでよく使われるデータ可視化ライブラリ�
 
     ![価格と月の関係を示す棒グラフ](../../../../translated_images/ja/barchart.a833ea9194346d76.webp)
 
-    これの方が有用なデータ可視化です！カボチャの最高価格は9月と10月に見られるようです。これは予想通りでしょうか？なぜそう思いますか？
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## 演習 - Seabornを試してみる
+## 演習 - Seabornを試す
 
-Matplotlibは強力ですが、完成度の高いグラフを作るには多くのコードが必要になることがあります。[Seaborn](https://seaborn.pydata.org/)はMatplotlibの「上に構築された」ライブラリで、統計的データ可視化に特化しています。Pandasデータフレームと直接連携し、魅力的なデフォルトスタイルを適用し、少ないコードで分かりやすいプロットが作成できます。SeabornはMatplotlibオブジェクトを返すため、既存のMatplotlibの知識もそのまま使って細かな調整が可能です。
+Matplotlibは強力ですが、見栄えのよいグラフを作るには多くのコードが必要になることがあります。 [Seaborn](https://seaborn.pydata.org/) は、統計データの可視化を目的に設計されたライブラリで、 _Matplotlibをベースに構築されています。_ Pandasのデータフレームを直接扱い、魅力的な既定のスタイルを適用して、はるかに少ないコードでわかりやすいプロットを作成できます。SeabornはMatplotlibのオブジェクトを返すため、Matplotlibについてすでに知っていることを活用して、結果をさらに調整することもできます。
 
-> まだSeabornをインストールしていない場合は、`pip install seaborn`でインストールしてください。
+> Seabornがまだインストールされていない場合は、次のコマンドでインストールします `pip install seaborn`.
 
-1. ノートブックの先頭、他のインポートの下にSeabornをインポートします。通常`sns`の名前でインポートします:
+1. ノートブックの先頭で、ほかのライブラリのインポートの下にSeabornをインポートします。慣例として、次の名前でインポートします `sns`:
 
     ```python
     import seaborn as sns
     ```
 
-### 散布図で関係性を示す
+### 関係を示す散布図
 
-モデル構築前のデータ探索の大部分は、変数間の_関係_を探すことです。[散布図](https://en.wikipedia.org/wiki/Scatter_plot)はそのための最良のツールのひとつで、点が直線上に並ぶようなら、その2変数間に相関があり、線形回帰モデルの適用が期待できます。
+モデルを構築する前のデータ探索では、 _関係性_ を変数間で探すことが重要です。 [散布図](https://en.wikipedia.org/wiki/Scatter_plot) はそのための最適なツールの1つです。点が直線に沿っているように見える場合、2つの変数には相関がある可能性があり、線形回帰モデルがうまく機能する兆候です。
 
-1. 先ほどの価格と月の散布図を、今回はSeabornの[`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html)（関係プロット）を使って再作成します。`relplot()`はデータフレームの列を直接扱えます:
+1. 先ほどの価格と月の散布図を、今度はSeabornの [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (関係性プロット)を使って再作成します。このプロットはデータフレームの列を直接扱えます。
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Seabornで作成した価格と月の散布図](../../../../translated_images/ja/relplot.a03837d8f0329cec.webp)
+    ![価格と月の関係を示すSeabornの散布図](../../../../translated_images/ja/relplot.a03837d8f0329cec.webp)
 
-    列名とデータフレームを渡すだけで、軸ラベルはSeabornが自動で付けてくれるのがわかります。
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. `kind="line"`を渡して線グラフに切り替えることもできます。Seabornは線のまわりに信頼区間の帯も描いてくれます:
+2. を渡すと、折れ線グラフに切り替えられます。 `kind="line"`。Seabornは線の信頼区間を示す網掛けの帯も描画します。
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Seabornの線グラフで示した価格と月の関係](../../../../translated_images/ja/lineplot.f9034ba47b1e30ee.webp)
+    ![価格と月の関係を示すSeabornの折れ線グラフ](../../../../translated_images/ja/lineplot.f9034ba47b1e30ee.webp)
 
-    この特定のデータはノイズが多いため線グラフは最適ではありませんが、Seabornでチャートタイプを簡単に変更できる様子が示されています。
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
-### 棒グラフで分布を示す
+### 分布を示す棒グラフ
 
+先ほどはデータを手作業でグループ化し、Matplotlibで棒グラフを作成しました。Seabornの [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (カテゴリプロット) を使うと、グループ化と集計を自動で行えます。デフォルトでは `kind="bar"` 各カテゴリの平均値を、信頼区間を示す黒い線とともに表示します。
 
-前に手動でデータをグループ化してMatplotlibで棒グラフを作成しました。Seabornの[`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html)（カテゴリカルプロット）は、グループ化と集約を自動で行ってくれます。デフォルトで `kind="bar"` は各カテゴリの平均値を表示し、信頼区間を示す黒い線が付加されます。
-
-1. 月ごとの平均価格の棒グラフを作成します：
+1. 月ごとの平均価格を棒グラフで表示してみましょう：
 
     ```python
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
@@ -244,13 +243,13 @@ Matplotlibは強力ですが、完成度の高いグラフを作るには多く�
 
     ![月ごとの価格分布を示すSeabornの棒グラフ](../../../../translated_images/ja/catplot.e73fc35fdf96242b.webp)
 
-    これはMatplotlibで見たものを確認するものです — 価格は9月と10月にピークを迎えます — しかしSeabornは各月の価格がどれほど_変動_するかも可視化しています。
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
 ### 相関を示すヒートマップ
 
-散布図は2つの変数を比較しますが、複数の数値列がある場合は[ヒートマップ](https://en.wikipedia.org/wiki/Heat_map)を使うと、_すべての_列のペア間の関係の強さを一度に見ることができます。これは、モデルにどの特徴量を入力するかを選ぶ前に最も関連の強い特徴を見つける一般的な方法であり（また同じ種類のグラフは後に分類で混同行列を表示する際にも使われます）。
+散布図では一度に2つの変数を比較します。数値列が複数ある場合、 [ヒートマップ](https://en.wikipedia.org/wiki/Heat_map) を使うと、次の間の関係の強さを確認できます _すべての_ 列の組み合わせについて一度に確認できます。これは、モデルに入力する特徴量を選ぶ前に、最も相関の強い特徴量を見つける一般的な方法です (また、分類の混同行列を表示する際にも、後に同種のグラフが使われます).
 
-1. Pandasで相関行列を作成し、Seabornの[`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html)で描画します。`annot=True`オプションは各セルに相関値を表示します：
+1. Pandasで相関行列を作成し、Seabornの [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html)で描画します。この `annot=True` オプションを指定すると、各セルに相関係数が表示されます：
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
@@ -259,32 +258,32 @@ Matplotlibは強力ですが、完成度の高いグラフを作るには多く�
 
     ![数値列間の相関を示すSeabornのヒートマップ](../../../../translated_images/ja/heatmap.bd98dce43b404c57.webp)
 
-    `1`（または `-1`）に近い値は列同士が強く_線形_に相関していることを意味します。`Low Price`と`High Price`がほぼ完全に相関しているのに注目してください。一方で`Month`は価格との線形相関が弱いことがわかります — たとえ上記の棒グラフで9月と10月に明確な季節的ピークが示されていてもです。これは重要な教訓です：相関係数は_直線的な_関係しか測定できないため、季節的あるいはその他非線形のパターンを見逃す可能性があります。 ✅ なぜヒートマップと棒グラフのようなチャートの両方を見て使う列を決定すると有効なのでしょうか？
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
-### MatplotlibとSeaborn、どちらがよい？
+### MatplotlibとSeaborn、どちらを使う？
 
-両方のライブラリは知っておく価値があります：
+どちらのライブラリも知っておく価値があります：
 
-- **Matplotlib** はチャートのあらゆる要素を細かく制御でき、ほぼすべての他のPythonプロットライブラリが基盤にしているものです。
-- **Seaborn** は統計チャート用の高レベルな関数と魅力的なデフォルトを備え、データフレームと直接動作し、探索的データ解析により早く使えることが多いです。
+- **Matplotlib** はグラフのあらゆる要素を細かく調整でき、ほぼすべてのPythonグラフ作成ライブラリの基盤となっています。
+- **Seaborn** は統計グラフ向けの高水準な関数と魅力的なデフォルト設定を提供し、データフレームをそのまま扱えるため、探索的データ分析をより手早く行えます。
 
-一般的なワークフローは、まずSeabornで素早くデータを探査し、詳細をカスタマイズしたいときにMatplotlibに切り替えるというものです。
+一般的なワークフローでは、まずSeabornでデータをすばやく探索し、細部を調整する必要があるときにMatplotlibを使います。
 
 ---
 
 ## 🚀チャレンジ
 
-MatplotlibとSeabornが提供するさまざまな種類の可視化を調べてみましょう。どのタイプが回帰問題に最も適しているでしょうか？
+MatplotlibとSeabornが提供するさまざまな可視化の種類を調べてみましょう。回帰問題にはどの種類が最も適しているでしょうか？
 
-## [講義後クイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## 復習 & 自主学習
+## 復習と自主学習
 
-多様なデータ可視化の方法に目を通しましょう。利用可能なさまざまなライブラリをリストアップし、2D可視化と3D可視化など、特定のタスクに最適なものを記録してみてください。何を発見しますか？
+データを可視化するさまざまな方法を調べてみましょう。利用できるライブラリをリストアップし、2D可視化と3D可視化のように、どのタスクにどのライブラリが最適かを記録してください。どんなことが分かりますか？
 
 ## 課題
 
-[可視化の探求](assignment.md)
+[可視化を探る](assignment.md)
 
 ---
 

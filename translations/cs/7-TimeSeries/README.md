@@ -1,26 +1,26 @@
-# Úvod do předpovídání časových řad
+# Úvod do prognózování časových řad
 
-Co je předpovídání časových řad? Jde o predikci budoucích událostí analýzou trendů z minulosti.
+Co je prognózování časových řad? Jde o předvídání budoucích událostí na základě analýzy minulých trendů.
 
 ## Regionální téma: celosvětová spotřeba elektřiny ✨
 
-V těchto dvou lekcích se seznámíte s předpovídáním časových řad, poněkud méně známou oblastí strojového učení, která je však nesmírně cenná pro průmyslové a obchodní aplikace i další oblasti. I když lze použít neuronové sítě ke zvýšení užitečnosti těchto modelů, budeme se jim věnovat v kontextu klasického strojového učení, protože modely pomáhají předpovídat budoucí výkon na základě minulosti.
+V těchto dvou lekcích se seznámíte s prognózováním časových řad, poněkud méně známou oblastí strojového učení, která je přesto mimořádně cenná pro průmysl, podnikání i další obory. Neuronové sítě lze využít ke zvýšení užitečnosti těchto modelů, my je však budeme zkoumat v kontextu klasického strojového učení, kde modely pomáhají předpovídat budoucí výkonnost na základě minulosti.
 
-Naším regionálním zaměřením je spotřeba elektřiny ve světě, zajímavý datový soubor pro učení o předpovídání budoucí spotřeby energie na základě vzorců minulých odběrů. Můžete vidět, jak může být takové předpovídání nesmírně užitečné v obchodním prostředí.
+Naším regionálním zaměřením je spotřeba elektřiny ve světě a zajímavá datová sada, na níž se lze naučit předpovídat budoucí spotřebu energie na základě vzorců v minulém zatížení. Uvidíte, jak mohou být takové prognózy v podnikatelském prostředí velmi užitečné.
 
-![electric grid](../../../translated_images/cs/electric-grid.0c21d5214db09ffa.webp)
+![elektrická rozvodná síť](../../../translated_images/cs/electric-grid.0c21d5214db09ffa.webp)
 
-Fotografie od [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) elektrických věží na silnici v Radžastánu na [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Foto: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) elektrických věží podél silnice v Rádžasthánu na [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Lekce
 
-1. [Úvod do předpovídání časových řad](1-Introduction/README.md)
-2. [Tvorba modelů ARIMA časových řad](2-ARIMA/README.md)
-3. [Tvorba Support Vector Regressor pro předpovídání časových řad](3-SVR/README.md)
+1. [Úvod do prognózování časových řad](1-Introduction/README.md)
+2. [Tvorba modelů časových řad ARIMA](2-ARIMA/README.md)
+3. [Tvorba regresoru podpůrných vektorů pro prognózování časových řad](3-SVR/README.md)
 
-## Autoři
+## Poděkování
 
-"Úvod do předpovídání časových řad" napsaly ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) a [Jen Looper](https://twitter.com/jenlooper). Poznámkové bloky se poprvé objevily online v [Azure "Deep Learning For Time Series" repozitáři](https://github.com/Azure/DeepLearningForTimeSeriesForecasting), původně napsané Francescou Lazzeri. Lekci o SVR napsal [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+„Úvod do prognózování časových řad“ napsala s ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) a [Jen Looper](https://twitter.com/jenlooper). Sešity se poprvé objevily online v [Azure „Deep Learning For Time Series“ repozitáři](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) původně vytvořeném Francescou Lazzeri. Lekci SVR napsal [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

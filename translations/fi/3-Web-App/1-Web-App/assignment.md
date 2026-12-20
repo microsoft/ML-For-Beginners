@@ -1,16 +1,18 @@
-# Kokeile eri mallia
+# Kokeile toista mallia
 
 ## Ohjeet
 
-Kun olet rakentanut yhden verkkosovelluksen käyttäen koulutettua Regression-mallia, käytä yhtä aiemmassa Regression-opetuksessa käsitellyistä malleista uudelleen tämän verkkosovelluksen tekemiseen. Voit säilyttää tyylin tai suunnitella sen eri tavalla, jotta se heijastaa kurpitsadataa. Muista muuttaa syötteet vastaamaan mallisi koulutusmenetelmää.
+Nyt kun olet rakentanut yhden verkkosovelluksen koulutetun regressiomallin avulla, käytä jotakin aiemman regressio-opetuksen malleista ja tee tämä verkkosovellus uudelleen. Voit säilyttää tyylin tai suunnitella sen uudella tavalla kurpitsatietojen pohjalta. Muista muuttaa syötteet vastaamaan mallisi koulutusmenetelmää.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri                  | Erinomainen                                              | Riittävä                                                 | Parannusta tarvitaan                  |
-| -------------------------- | ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------- |
-| | Verkkosovellus toimii odotetusti ja on julkaistu pilveen | Verkkosovelluksessa on puutteita tai odottamattomia tuloksia | Verkkosovellus ei toimi kunnolla     |
+| Kriteerit                   | Erinomainen                                                 | Riittävä                                                  | Vaatii parantamista                      |
+| -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
+| | Verkkosovellus toimii odotetusti ja se on otettu käyttöön pilvessä | Verkkosovelluksessa on virheitä tai se tuottaa odottamattomia tuloksia | Verkkosovellus ei toimi kunnolla |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

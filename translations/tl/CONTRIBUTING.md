@@ -1,16 +1,28 @@
 # Pag-aambag
 
-Malugod na tinatanggap ng proyektong ito ang mga ambag at mungkahi. Karamihan sa mga ambag ay nangangailangan ng iyong pagsang-ayon sa isang Contributor License Agreement (CLA) na nagsasaad na may karapatan ka, at tunay mong ibinibigay, ang mga karapatan sa amin upang magamit ang iyong ambag. Para sa mga detalye, bisitahin ang https://cla.microsoft.com.
+Tinatanggap ng proyektong ito ang mga kontribusyon at mungkahi. Karamihan sa mga kontribusyon ay nangangailangan sa iyo na
+sumang-ayon sa Kasunduan sa Lisensya ng Nag-aambag (CLA) na nagpapahayag na may karapatan kang
+at talagang ipinagkakaloob mo sa amin ang mga karapatang gamitin ang iyong kontribusyon. Para sa mga detalye, bisitahin ang
+https://cla.microsoft.com.
 
-> Mahalagang Paalala: Kapag nagsasalin ng teksto sa repo na ito, tiyaking hindi ka gagamit ng awtomatikong pagsasalin. Susuriin namin ang mga salin sa pamamagitan ng komunidad, kaya mangyaring magboluntaryo lamang para sa mga salin sa mga wika kung saan ka bihasa.
+> Mahalaga: kapag nagsasalin ng teksto sa repo na ito, tiyaking hindi ka gagamit ng awtomatikong pagsasalin. Susuriin namin ang mga pagsasalin sa pamamagitan ng komunidad, kaya magboluntaryo lamang para magsalin sa mga wikang bihasa ka.
 
-Kapag nagsumite ka ng pull request, awtomatikong matutukoy ng CLA-bot kung kailangan mong magbigay ng CLA at lalagyan ng naaangkop na dekorasyon ang PR (hal., label, komento). Sundin lamang ang mga tagubilin na ibinigay ng bot. Kailangan mo lamang gawin ito nang isang beses sa lahat ng repositoryo na gumagamit ng aming CLA.
+Kapag nagsumite ka ng pull request, awtomatikong tutukuyin ng CLA-bot kung kailangan mong
+magbigay ng CLA at lalagyan ng naaangkop na detalye ang PR (hal., label, komento). Sundin lamang ang
+mga tagubiling ibinigay ng bot. Isang beses mo lang itong kailangang gawin para sa lahat ng repository na gumagamit ng aming CLA.
 
-Ang proyektong ito ay nagpatibay ng [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).  
-Para sa karagdagang impormasyon, tingnan ang [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)  
-o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) para sa anumang karagdagang tanong o komento.
+pinagtibay ng proyektong ito ang [Code of Conduct ng Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/).
+Para sa higit pang impormasyon, tingnan ang [Mga Madalas Itanong tungkol sa Code of Conduct](https://opensource.microsoft.com/codeofconduct/faq/)
+o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) kung mayroon ka pang mga tanong o komento.
+
+## Muling pagbuo ng HTML para sa aralin sa R
+
+Pagkatapos mag-render ng aralin sa R Markdown, sundin ang [mga hakbang sa pagpapatibay ng R HTML](docs/r-html-hardening.md)
+bago magsumite ng muling nabuong HTML.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

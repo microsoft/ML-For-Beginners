@@ -1,26 +1,28 @@
-## Za izobraževalce
+## Za učitelje
 
-Ali želite to učni načrt uporabiti v svoji učilnici? Kar prosim!
+Bi radi ta učni načrt uporabili v svoji učilnici? Kar pogumno!
 
-Pravzaprav ga lahko uporabljate kar znotraj GitHuba s pomočjo GitHub Classroom.
+Pravzaprav ga lahko uporabljate kar v GitHubu z orodjem GitHub Classroom.
 
-Za to naredite fork tega repozitorija. Potrebovali boste ustvariti repozitorij za vsako lekcijo, zato boste morali iz vsake mape izvleči ločen repozitorij. Tako bo [GitHub Classroom](https://classroom.github.com/classrooms) lahko ločeno obdelal vsako lekcijo.
+To naredite tako, da razcepite ta repozitorij. Za vsako lekcijo boste morali ustvariti svoj repozitorij, zato boste morali vsako mapo izločiti v ločen repozitorij. Tako bo [GitHub Classroom](https://classroom.github.com/classrooms) lahko vsak učni sklop obravnaval posebej. 
 
-Ti [polni navodili](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vam bosta dala predstavo, kako nastaviti svojo učilnico.
+Ta [podrobna navodila](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vam bodo pomagala razumeti, kako vzpostaviti učilnico.
 
-## Uporaba repozitorija takšnega, kot je
+## Uporaba repozitorija v obstoječi obliki
 
-Če bi želeli uporabljati ta repozitorij, tak kot je sedaj, brez uporabe GitHub Classroom, je to prav tako mogoče. Potrebno bo sporočiti svojim študentom, katero lekcijo boste skupaj obravnavali.
+Če želite ta repozitorij uporabljati v njegovi trenutni obliki, brez orodja GitHub Classroom, je tudi to mogoče. Učencem boste morali povedati, katero lekcijo naj skupaj predelajo.
 
-V spletnem formatu (Zoom, Teams ali drugem) lahko oblikujete manjše skupine za kvize ter mentorirate študente, da se pripravijo za učenje. Nato povabite študente, da rešijo kvize in svoje odgovore oddajo kot 'issues' ob določenem času. Enako lahko storite za naloge, če želite, da študenti sodelujejo javno.
+Za zvezke Python prosite udeležence, naj uporabijo Python 3.11 ali novejšo različico in namestijo pakete za tečaj iz korenske mape repozitorija z ukazom `python -m pip install -r requirements.txt`. Pri lekcijah za R namestite pakete, navedene v `r-packages.txt` z `pak`; [vodnik Začnimo](README.md#getting-started) vsebuje ukaze za obe okolji. Nekatere lekcije zahtevajo tudi nabor podatkov ali dodaten paket, naveden v datoteki README te lekcije.
 
-Če imate raje bolj zaseben format, prosite študente, naj za vsak pouk posebej naredijo fork učnega načrta v svoje zasebne GitHub repozitorije in vam dajo dostop. Tako lahko zasebno rešujejo kvize in naloge ter vam jih oddajo preko issues na vašem repozitoriju učilnice.
+V spletnem okolju ((Zoom, Teams ali drugo)) lahko za kvize ustvarite sobe za manjše skupine, učencem pa pomagate, da se pripravijo na učenje. Nato jih povabite, naj rešijo kvize in ob določenem času oddajo odgovore kot »issues«. Enako lahko naredite tudi z nalogami, če želite, da učenci sodelujejo javno.
 
-Obstaja veliko načinov, kako to uresničiti v spletnem učnem okolju. Prosimo, sporočite nam, kaj vam najbolj ustreza!
+Če vam bolj ustreza zasebna oblika, prosite učence, naj razcepijo učni načrt po posameznih lekcijah v svoje zasebne repozitorije GitHub in vam omogočijo dostop. Nato lahko kvize in naloge rešijo zasebno ter vam jih oddajo prek issues v vašem razrednem repozitoriju.
 
-## Prosimo, da nam sporočite svoje mnenje!
+Obstaja veliko načinov za izvedbo spletnega pouka. Sporočite nam, kaj se vam najbolj obnese!
 
-Želimo, da ta učni načrt deluje za vas in vaše študente. Prosimo, da nam daste [povratne informacije](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Povejte nam svoje mnenje!
+
+Želimo, da bo ta učni načrt ustrezal vam in vašim učencem. Posredujte nam [povratne informacije](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

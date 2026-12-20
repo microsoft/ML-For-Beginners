@@ -2,15 +2,16 @@
 
 ## Arahan
 
-Dalam pelajaran ini, anda telah mempelajari tentang pengelompokan K-Means. Kadangkala K-Means tidak sesuai untuk data anda. Buat sebuah notebook menggunakan data sama ada daripada pelajaran ini atau dari sumber lain (nyatakan sumbernya) dan tunjukkan kaedah pengelompokan yang berbeza TANPA menggunakan K-Means. Apa yang anda pelajari?
-
+Dalam pelajaran ini, anda telah mempelajari tentang pengelompokan K-Means. Kadangkala K-Means tidak sesuai untuk data anda. Bina buku nota menggunakan data sama ada daripada pelajaran ini atau daripada sumber lain (nyatakan sumber anda) dan tunjukkan kaedah pengelompokan yang berbeza yang TIDAK menggunakan K-Means. Apakah yang anda pelajari? 
 ## Rubrik
 
-| Kriteria | Cemerlang                                                       | Memadai                                                             | Perlu Penambahbaikan         |
+| Kriteria | Cemerlang                                                       | Memadai                                                             | Perlu Penambahbaikan            |
 | -------- | --------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
-|          | Sebuah notebook disediakan dengan model pengelompokan yang didokumentasikan dengan baik | Sebuah notebook disediakan tanpa dokumentasi yang baik dan/atau tidak lengkap | Kerja yang tidak lengkap diserahkan |
+|          | Buku nota dibentangkan dengan model pengelompokan yang didokumentasikan dengan baik | Buku nota dibentangkan tanpa dokumentasi yang baik dan/atau tidak lengkap | Hasil kerja yang tidak lengkap dihantar |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

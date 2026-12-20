@@ -1,16 +1,18 @@
-# Uurige teisi visualiseerimisviise klasterdamiseks
+# Uuri klasterdamise jaoks teisi visualiseerimisviise
 
 ## Juhised
 
-Selles õppetükis olete töötanud mõningate visualiseerimistehnikatega, et saada ülevaade oma andmete graafikule kandmisest enne nende klasterdamist. Hajuvusdiagrammid on eriti kasulikud objektide rühmade leidmiseks. Uurige erinevaid viise ja erinevaid teeke hajuvusdiagrammide loomiseks ning dokumenteerige oma töö märkmikus. Võite kasutada selle õppetüki andmeid, teiste õppetükkide andmeid või ise leitud andmeid (palun märkige nende allikas siiski oma märkmikus). Kujutage andmeid hajuvusdiagrammide abil ja selgitage, mida avastate.
+Selles õppetunnis tutvusid mõne visualiseerimistehnikaga, et õppida oma andmeid kujutama, enne kui hakkad neid klasterdama. Eelkõige on hajuvusdiagrammid kasulikud objektirühmade leidmiseks. Uuri erinevaid viise ja teeke hajuvusdiagrammide loomiseks ning dokumenteeri oma töö märkmikus. Võid kasutada selle õppetunni või teiste õppetundide andmeid või enda hangitud andmeid (märgi siiski märkmikus ära nende allikas). Kujuta osa andmetest hajuvusdiagrammidega ja selgita, mida avastad.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Silmapaistev                                                  | Piisav                                                                                   | Vajab parandamist                  |
-| ---------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------- |
-|            | Esitatud on märkmik viie hästi dokumenteeritud hajuvusdiagrammiga | Esitatud on märkmik vähem kui viie hajuvusdiagrammiga ja see on vähem hästi dokumenteeritud | Esitatud on puudulik märkmik       |
+| Kriteeriumid | Suurepärane                                                      | Piisav                                                                                 | Vajab parandamist                   |
+| -------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- |
+|          | Esitatud on märkmik viie põhjalikult dokumenteeritud hajuvusdiagrammiga | Esitatud on märkmik vähem kui viie hajuvusdiagrammiga ja see on vähem põhjalikult dokumenteeritud | Esitatud on mittetäielik märkmik |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

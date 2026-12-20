@@ -1,18 +1,18 @@
-# راهنمای رفع مشکلات
+# راهنمای عیب‌یابی
 
-این راهنما به شما کمک می‌کند مشکلات رایج هنگام کار با دوره آموزشی یادگیری ماشین برای مبتدیان را حل کنید. اگر راه‌حلی در اینجا پیدا نکردید، لطفاً به [بحث‌های دیسکورد](https://aka.ms/foundry/discord) مراجعه کنید یا [یک مشکل جدید باز کنید](https://github.com/microsoft/ML-For-Beginners/issues).
+این راهنما به شما کمک می‌کند مشکلات رایج هنگام کار با برنامهٔ درسی یادگیری ماشین برای مبتدیان را حل کنید. اگر راه‌حلی را اینجا پیدا نکردید، لطفاً [گفت‌وگوهای Discord](https://aka.ms/foundry/discord) یا [یک issue باز کنید](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## فهرست مطالب
 
-- [مشکلات نصب](../..)
-- [مشکلات Jupyter Notebook](../..)
-- [مشکلات بسته‌های Python](../..)
-- [مشکلات محیط R](../..)
-- [مشکلات اپلیکیشن آزمون](../..)
-- [مشکلات داده و مسیر فایل](../..)
-- [پیام‌های خطای رایج](../..)
-- [مشکلات عملکرد](../..)
-- [محیط و تنظیمات](../..)
+- [مشکلات نصب](#installation-issues)
+- [مشکلات Jupyter Notebook](#jupyter-notebook-issues)
+- [مشکلات بسته‌های Python](#python-package-issues)
+- [مشکلات محیط R](#r-environment-issues)
+- [مشکلات برنامهٔ آزمون](#quiz-application-issues)
+- [مشکلات داده‌ها و مسیر فایل‌ها](#data-and-file-path-issues)
+- [پیام‌های خطای رایج](#common-error-messages)
+- [مشکلات عملکرد](#performance-issues)
+- [محیط و پیکربندی](#environment-and-configuration)
 
 ---
 
@@ -23,11 +23,11 @@
 **مشکل**: `python: command not found`
 
 **راه‌حل**:
-1. Python نسخه 3.8 یا بالاتر را از [python.org](https://www.python.org/downloads/) نصب کنید.
-2. نصب را تأیید کنید: `python --version` یا `python3 --version`
-3. در macOS/Linux ممکن است نیاز باشد از `python3` به جای `python` استفاده کنید.
+1. Python 3.11 یا نسخهٔ بالاتر را از [python.org](https://www.python.org/downloads/)
+2. نصب را بررسی کنید: `python --version` یا `python3 --version`
+3. در macOS/در Linux، ممکن است لازم باشد از `python3` به‌جای `python`
 
-**مشکل**: نسخه‌های متعدد Python باعث ایجاد تداخل می‌شوند.
+**مشکل**: تداخل ناشی از چند نسخهٔ Python
 
 **راه‌حل**:
 ```bash
@@ -47,17 +47,17 @@ source ml-env/bin/activate
 
 **راه‌حل**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**مشکل**: Jupyter در مرورگر باز نمی‌شود.
+**مشکل**: Jupyter در مرورگر اجرا نمی‌شود
 
 **راه‌حل**:
 ```bash
@@ -70,19 +70,20 @@ jupyter notebook --browser=chrome
 
 ### نصب R
 
-**مشکل**: بسته‌های R نصب نمی‌شوند.
+**مشکل**: بسته‌های R نصب نمی‌شوند
 
 **راه‌حل**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**مشکل**: IRkernel در Jupyter موجود نیست.
+**مشکل**: IRkernel در Jupyter در دسترس نیست
 
 **راه‌حل**:
 ```r
@@ -95,33 +96,33 @@ IRkernel::installspec(user = TRUE)
 
 ## مشکلات Jupyter Notebook
 
-### مشکلات Kernel
+### مشکلات کرنل
 
-**مشکل**: Kernel مدام از کار می‌افتد یا دوباره راه‌اندازی می‌شود.
-
-**راه‌حل**:
-1. Kernel را مجدداً راه‌اندازی کنید: `Kernel → Restart`
-2. خروجی را پاک کرده و Kernel را مجدداً راه‌اندازی کنید: `Kernel → Restart & Clear Output`
-3. مشکلات حافظه را بررسی کنید (به [مشکلات عملکرد](../..) مراجعه کنید).
-4. سلول‌ها را به صورت جداگانه اجرا کنید تا کد مشکل‌دار را شناسایی کنید.
-
-**مشکل**: Kernel اشتباه انتخاب شده است.
+**مشکل**: کرنل پیوسته از کار می‌افتد یا دوباره راه‌اندازی می‌شود
 
 **راه‌حل**:
-1. Kernel فعلی را بررسی کنید: `Kernel → Change Kernel`
-2. نسخه صحیح Python را انتخاب کنید.
-3. اگر Kernel موجود نیست، آن را ایجاد کنید:
+1. کرنل را راه‌اندازی مجدد کنید: `Kernel → Restart`
+2. خروجی را پاک کنید و دوباره راه‌اندازی کنید: `Kernel → Restart & Clear Output`
+3. مشکلات حافظه را بررسی کنید (نگاه کنید به [مشکلات عملکرد](#performance-issues))
+4. سلول‌ها را یکی‌یکی اجرا کنید تا کد مشکل‌ساز را پیدا کنید
+
+**مشکل**: کرنل Python اشتباه انتخاب شده است
+
+**راه‌حل**:
+1. کرنل فعلی را بررسی کنید: `Kernel → Change Kernel`
+2. نسخهٔ درست Python را انتخاب کنید
+3. اگر کرنل وجود ندارد، آن را ایجاد کنید:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**مشکل**: Kernel شروع نمی‌شود.
+**مشکل**: کرنل شروع به کار نمی‌کند
 
 **راه‌حل**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
@@ -129,20 +130,20 @@ python -m ipykernel install --user
 
 ### مشکلات سلول‌های Notebook
 
-**مشکل**: سلول‌ها اجرا می‌شوند اما خروجی نشان داده نمی‌شود.
+**مشکل**: سلول‌ها اجرا می‌شوند اما خروجی نمایش داده نمی‌شود
 
 **راه‌حل**:
-1. بررسی کنید آیا سلول هنوز در حال اجرا است (به دنبال نشانگر `[*]` باشید).
-2. Kernel را مجدداً راه‌اندازی کرده و همه سلول‌ها را اجرا کنید: `Kernel → Restart & Run All`
-3. کنسول مرورگر را برای خطاهای JavaScript بررسی کنید (F12).
+1. بررسی کنید که آیا سلول هنوز در حال اجراست (به دنبال `[*]` نشانگر بگردید)
+2. کرنل را دوباره راه‌اندازی کنید و همهٔ سلول‌ها را اجرا کنید: `Kernel → Restart & Run All`
+3. کنسول مرورگر را برای خطاهای JavaScript بررسی کنید (F12)
 
-**مشکل**: نمی‌توان سلول‌ها را اجرا کرد - هنگام کلیک روی "Run" هیچ پاسخی دریافت نمی‌شود.
+**مشکل**: نمی‌توان سلول‌ها را اجرا کرد؛ با کلیک روی «اجرا» پاسخی دریافت نمی‌شود
 
 **راه‌حل**:
-1. بررسی کنید آیا سرور Jupyter هنوز در ترمینال در حال اجرا است.
-2. صفحه مرورگر را تازه کنید.
-3. Notebook را ببندید و دوباره باز کنید.
-4. سرور Jupyter را مجدداً راه‌اندازی کنید.
+1. بررسی کنید که سرور Jupyter هنوز در ترمینال در حال اجرا باشد
+2. صفحهٔ مرورگر را تازه‌سازی کنید
+3. Notebook را ببندید و دوباره باز کنید
+4. سرور Jupyter را دوباره راه‌اندازی کنید
 
 ---
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **راه‌حل**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **مشکل**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,15 +166,15 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **راه‌حل**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### تداخل نسخه‌ها
+### ناسازگاری نسخه‌ها
 
-**مشکل**: خطاهای ناسازگاری نسخه بسته‌ها
+**مشکل**: خطاهای ناسازگاری نسخهٔ بسته‌ها
 
 **راه‌حل**:
 ```bash
@@ -181,24 +182,26 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**مشکل**: `pip install` با خطاهای دسترسی شکست می‌خورد.
+**مشکل**: `pip install` به‌دلیل خطاهای مجوز اجرا نمی‌شود
 
 **راه‌حل**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### مشکلات بارگذاری داده‌ها
@@ -224,7 +227,7 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ### نصب بسته‌ها
 
-**مشکل**: نصب بسته‌ها با خطاهای کامپایل شکست می‌خورد.
+**مشکل**: نصب بسته به‌دلیل خطاهای کامپایل ناموفق است
 
 **راه‌حل**:
 ```r
@@ -240,44 +243,40 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**مشکل**: `tidyverse` نصب نمی‌شود.
+**مشکل**: `tidyverse` نصب نمی‌شود
 
 **راه‌حل**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### مشکلات RMarkdown
 
-**مشکل**: RMarkdown رندر نمی‌شود.
+**مشکل**: RMarkdown خروجی نمی‌سازد
 
 **راه‌حل**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## مشکلات اپلیکیشن آزمون
+## مشکلات برنامهٔ آزمون
 
 ### ساخت و نصب
 
-**مشکل**: `npm install` شکست می‌خورد.
+**مشکل**: `npm install` اجرا نمی‌شود
 
 **راه‌حل**:
 ```bash
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**مشکل**: پورت 8080 قبلاً استفاده شده است.
+**مشکل**: درگاه 8080 از قبل در حال استفاده است
 
 **راه‌حل**:
 ```bash
@@ -312,7 +311,7 @@ taskkill /PID <PID> /F
 
 ### خطاهای ساخت
 
-**مشکل**: `npm run build` شکست می‌خورد.
+**مشکل**: `npm run build` اجرا نمی‌شود
 
 **راه‌حل**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**مشکل**: خطاهای linting مانع ساخت می‌شوند.
+**مشکل**: خطاهای Lint مانع ساخت می‌شوند
 
 **راه‌حل**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## مشکلات داده و مسیر فایل
+## مشکلات داده‌ها و مسیر فایل‌ها
 
 ### مشکلات مسیر
 
-**مشکل**: فایل‌های داده هنگام اجرای Notebook‌ها پیدا نمی‌شوند.
+**مشکل**: هنگام اجرای Notebookها فایل‌های داده پیدا نمی‌شوند
 
 **راه‌حل**:
-1. **همیشه Notebook‌ها را از دایرکتوری حاوی آن‌ها اجرا کنید.**
+1. **همیشه Notebookها را از پوشه‌ای که در آن قرار دارند اجرا کنید**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **مسیرهای نسبی در کد را بررسی کنید.**
+2. **مسیرهای نسبی را در کد بررسی کنید**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,21 +359,21 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **در صورت نیاز از مسیرهای مطلق استفاده کنید.**
+3. **در صورت نیاز از مسیرهای مطلق استفاده کنید**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### فایل‌های داده گم شده
+### فایل‌های دادهٔ مفقود
 
-**مشکل**: فایل‌های مجموعه داده گم شده‌اند.
+**مشکل**: فایل‌های مجموعه‌داده وجود ندارند
 
 **راه‌حل**:
-1. بررسی کنید آیا داده‌ها باید در مخزن باشند - بیشتر مجموعه داده‌ها شامل هستند.
-2. برخی درس‌ها ممکن است نیاز به دانلود داده داشته باشند - README درس را بررسی کنید.
-3. مطمئن شوید آخرین تغییرات را کشیده‌اید:
+1. بررسی کنید که آیا داده‌ها باید در مخزن باشند؛ بیشتر مجموعه‌داده‌ها موجودند
+2. برای بعضی درس‌ها ممکن است لازم باشد داده‌ها را دانلود کنید؛ README درس را بررسی کنید
+3. مطمئن شوید آخرین تغییرات را دریافت کرده‌اید:
    ```bash
    git pull origin main
    ```
@@ -385,7 +384,7 @@ npm run lint -- --fix
 
 ### خطاهای حافظه
 
-**خطا**: `MemoryError` یا Kernel هنگام پردازش داده‌ها از کار می‌افتد.
+**خطا**: `MemoryError` یا هنگام پردازش داده‌ها کرنل از کار می‌افتد
 
 **راه‌حل**:
 ```python
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### مشکلات رسم نمودار
+### مشکلات ترسیم نمودار
 
-**مشکل**: نمودارها در Jupyter نمایش داده نمی‌شوند.
+**مشکل**: نمودارها در Jupyter نمایش داده نمی‌شوند
 
 **راه‌حل**:
 ```python
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**مشکل**: نمودارهای Seaborn متفاوت به نظر می‌رسند یا خطا می‌دهند.
+**مشکل**: نمودارهای Seaborn متفاوت به نظر می‌رسند یا خطا می‌دهند
 
 **راه‌حل**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### خطاهای Unicode/Encoding
+### Unicode/خطاهای کدگذاری
 
 **مشکل**: `UnicodeDecodeError` هنگام خواندن فایل‌ها
 
@@ -467,27 +466,27 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## مشکلات عملکرد
 
-### اجرای کند Notebook‌ها
+### اجرای کند Notebook
 
-**مشکل**: Notebook‌ها بسیار کند اجرا می‌شوند.
+**مشکل**: اجرای Notebookها بسیار کند است
 
 **راه‌حل**:
-1. **Kernel را برای آزاد کردن حافظه مجدداً راه‌اندازی کنید**: `Kernel → Restart`
-2. **Notebook‌های استفاده نشده را ببندید** تا منابع آزاد شوند.
-3. **از نمونه‌های داده کوچک‌تر برای آزمایش استفاده کنید**:
+1. **برای آزاد کردن حافظه، کرنل را دوباره راه‌اندازی کنید**: `Kernel → Restart`
+2. **Notebookهای بلااستفاده را ببندید** تا منابع آزاد شوند
+3. **برای آزمایش از نمونه‌های کوچک‌تر داده استفاده کنید**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **کد خود را پروفایل کنید** تا نقاط ضعف را پیدا کنید:
+4. **عملکرد کدتان را ارزیابی کنید** تا گلوگاه‌ها را پیدا کنید:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### استفاده زیاد از حافظه
+### استفادهٔ زیاد از حافظه
 
-**مشکل**: سیستم حافظه کم می‌آورد.
+**مشکل**: حافظهٔ سیستم رو به اتمام است
 
 **راه‌حل**:
 ```python
@@ -507,11 +506,11 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## محیط و تنظیمات
+## محیط و پیکربندی
 
 ### مشکلات محیط مجازی
 
-**مشکل**: محیط مجازی فعال نمی‌شود.
+**مشکل**: محیط مجازی فعال نمی‌شود
 
 **راه‌حل**:
 ```bash
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**مشکل**: بسته‌ها نصب شده‌اند اما در Notebook پیدا نمی‌شوند.
+**مشکل**: بسته‌ها نصب شده‌اند اما در Notebook پیدا نمی‌شوند
 
 **راه‌حل**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### مشکلات Git
 
-**مشکل**: نمی‌توان آخرین تغییرات را کشید - تداخل‌های ادغام
+**مشکل**: نمی‌توان آخرین تغییرات را دریافت کرد؛ تداخل‌های ادغام وجود دارد
 
 **راه‌حل**:
 ```bash
@@ -559,43 +558,45 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### یکپارچگی VS Code
+### یکپارچه‌سازی با VS Code
 
-**مشکل**: Notebook‌های Jupyter در VS Code باز نمی‌شوند.
+**مشکل**: Jupyter Notebookها در VS Code باز نمی‌شوند
 
 **راه‌حل**:
-1. افزونه Python را در VS Code نصب کنید.
-2. افزونه Jupyter را در VS Code نصب کنید.
-3. مفسر صحیح Python را انتخاب کنید: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. VS Code را مجدداً راه‌اندازی کنید.
+1. افزونهٔ Python را در VS Code نصب کنید
+2. افزونهٔ Jupyter را در VS Code نصب کنید
+3. مفسر درست Python را انتخاب کنید: `Ctrl+Shift+P` → «Python: Select Interpreter»
+4. VS Code را دوباره راه‌اندازی کنید
 
 ---
 
-## منابع اضافی
+## منابع تکمیلی
 
-- **بحث‌های دیسکورد**: [سوالات بپرسید و راه‌حل‌ها را در کانال #ml-for-beginners به اشتراک بگذارید](https://aka.ms/foundry/discord)
+- **گفت‌وگوهای Discord**: [در کانال #ml-for-beginners](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [ماژول‌های یادگیری ماشین برای مبتدیان](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **آموزش‌های ویدیویی**: [لیست پخش یوتیوب](https://aka.ms/ml-beginners-videos)
-- **ردیاب مشکلات**: [گزارش خطاها](https://github.com/microsoft/ML-For-Beginners/issues)
+- **آموزش‌های ویدیویی**: [فهرست پخش YouTube](https://aka.ms/ml-beginners-videos)
+- **سامانهٔ پیگیری issueها**: [گزارش اشکال](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
 ## هنوز مشکل دارید؟
 
-اگر راه‌حل‌های بالا را امتحان کرده‌اید و هنوز مشکل دارید:
+اگر راه‌حل‌های بالا را امتحان کرده‌اید و همچنان با مشکل روبه‌رو هستید:
 
-1. **مشکلات موجود را جستجو کنید**: [مشکلات GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **بحث‌ها را در دیسکورد بررسی کنید**: [بحث‌های دیسکورد](https://aka.ms/foundry/discord)
-3. **یک مشکل جدید باز کنید**: شامل موارد زیر باشد:
-   - سیستم عامل و نسخه شما
-   - نسخه Python/R
-   - پیام خطا (traceback کامل)
+1. **issueهای موجود را جست‌وجو کنید**: [Issueهای GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **گفت‌وگوهای Discord را بررسی کنید**: [گفت‌وگوهای Discord](https://aka.ms/foundry/discord)
+3. **یک issue جدید باز کنید**: این موارد را ذکر کنید:
+   - سیستم‌عامل و نسخهٔ آن
+   - نسخهٔ Python/نسخهٔ R
+   - پیام خطا (ردیابی کامل پشتهٔ خطا)
    - مراحل بازتولید مشکل
-   - آنچه قبلاً امتحان کرده‌اید
+   - کارهایی که تاکنون امتحان کرده‌اید
 
-ما اینجا هستیم تا کمک کنیم! 🚀
+ما برای کمک به شما اینجا هستیم! 🚀
 
 ---
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، توصیه می‌شود از ترجمه انسانی حرفه‌ای استفاده کنید. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

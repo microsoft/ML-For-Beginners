@@ -2,15 +2,17 @@
 
 ## Maelekezo
 
-Katika [Scikit-learn documentation](https://scikit-learn.org/stable/supervised_learning.html) utapata orodha kubwa ya njia za kuainisha data. Fanya utafiti kidogo katika nyaraka hizi: lengo lako ni kutafuta mbinu za uainishaji na kulinganisha na seti ya data katika mtaala huu, swali unaloweza kuuliza kuhusu data hiyo, na mbinu ya uainishaji. Unda lahajedwali au jedwali katika faili la .doc na eleza jinsi seti ya data ingefanya kazi na algoriti ya uainishaji.
+Katika [hati za Scikit-learn](https://scikit-learn.org/stable/supervised_learning.html) utapata orodha ndefu ya njia za kuainisha data. Fanya utafutaji mdogo katika hati hizi: lengo lako ni kutafuta mbinu za uainishaji na kuoanisha seti ya data katika mtaala huu, swali unaloweza kuiuliza, na mbinu ya uainishaji. Unda lahajedwali au jedwali katika faili la .doc na ueleze jinsi seti ya data itakavyotumika pamoja na algoriti ya uainishaji.
 
-## Rubric
+## Rubriki
 
-| Vigezo   | Bora Zaidi                                                                                                                          | Inayotosheleza                                                                                                                      | Inayohitaji Kuboresha                                                                                                                                         |
+| Vigezo | Bora kabisa                                                                                                                           | Inatosha                                                                                                                            | Inahitaji kuboreshwa                                                                                                                                             |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|          | hati inawasilishwa ikipitia algoriti 5 pamoja na mbinu ya uainishaji. Muhtasari umeelezwa vizuri na kwa kina.                        | hati inawasilishwa ikipitia algoriti 3 pamoja na mbinu ya uainishaji. Muhtasari umeelezwa vizuri na kwa kina.                        | hati inawasilishwa ikipitia algoriti chini ya tatu pamoja na mbinu ya uainishaji na muhtasari haujaelezwa vizuri wala kwa kina.                               |
+|          | Hati imewasilishwa ikitoa muhtasari wa algoriti 5 pamoja na mbinu ya uainishaji. Muhtasari umeelezwa vizuri na una maelezo ya kina. | Hati imewasilishwa ikitoa muhtasari wa algoriti 3 pamoja na mbinu ya uainishaji. Muhtasari umeelezwa vizuri na una maelezo ya kina. | Hati imewasilishwa ikitoa muhtasari wa algoriti zisizozidi tatu pamoja na mbinu ya uainishaji, na muhtasari haujaelezwa vizuri wala hauna maelezo ya kina. |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

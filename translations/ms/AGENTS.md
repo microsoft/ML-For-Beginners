@@ -1,336 +1,148 @@
 # AGENTS.md
 
-## Gambaran Projek
+Arahan untuk ejen pengekodan yang bekerja dalam **Machine Learning for Beginners**. Untuk pengenalan kepada manusia, baca [README.md](README.md). Peraturan untuk manusia terdapat dalam [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) dan [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Ini adalah **Pembelajaran Mesin untuk Pemula**, kurikulum komprehensif selama 12 minggu dengan 26 pelajaran yang merangkumi konsep pembelajaran mesin klasik menggunakan Python (terutamanya dengan Scikit-learn) dan R. Repositori ini direka sebagai sumber pembelajaran kendiri dengan projek praktikal, kuiz, dan tugasan. Setiap pelajaran meneroka konsep ML melalui data dunia nyata dari pelbagai budaya dan wilayah di seluruh dunia.
+## Fail terjemahan tidak boleh disentuh
 
-Komponen utama:
-- **Kandungan Pendidikan**: 26 pelajaran yang merangkumi pengenalan kepada ML, regresi, klasifikasi, pengelompokan, NLP, siri masa, dan pembelajaran pengukuhan
-- **Aplikasi Kuiz**: Aplikasi kuiz berasaskan Vue.js dengan penilaian sebelum dan selepas pelajaran
-- **Sokongan Pelbagai Bahasa**: Terjemahan automatik ke lebih 40 bahasa melalui GitHub Actions
-- **Sokongan Dua Bahasa**: Pelajaran tersedia dalam Python (notebook Jupyter) dan R (fail R Markdown)
-- **Pembelajaran Berasaskan Projek**: Setiap topik termasuk projek praktikal dan tugasan
+`translations/`, `translated_images/` dan mana-mana folder bersarang bernama `translations` atau `translated_images` dijana secara automatik oleh Co-op Translator.
 
-## Struktur Repositori
+- Jangan sekali-kali mengedit, melint, melaksanakan, mengesahkan, menyemak pautan, menamakan semula, memindahkan atau memadam fail dalam laluan ini.
+- Jangan terjemahkan kandungan secara manual. Edit sumber bahasa Inggeris sahaja; saluran paip terjemahan akan memprosesnya.
+- Jangan sertakan laluan ini dalam mana-mana skrip, carian, penapis laluan aliran kerja atau laporan yang anda tambah.
+- Minta agar fail terjemahan yang diedit secara manual digugurkan daripada permintaan tarik.
+- Peraturan ini juga terpakai pada folder bersarang yang digunakan oleh aplikasi, termasuk `quiz-app/src/assets/translations/`. Jangan periksa atau jalankan arahan yang membaca fail dalam folder ini; anggap folder tersebut tidak tersedia dan laporkan jika hal ini menghalang pemeriksaan yang diminta.
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## Gambaran keseluruhan projek
 
-Setiap folder pelajaran biasanya mengandungi:
-- `README.md` - Kandungan utama pelajaran
-- `notebook.ipynb` - Notebook Jupyter Python
-- `solution/` - Kod penyelesaian (versi Python dan R)
-- `assignment.md` - Latihan praktikal
-- `images/` - Sumber visual
+Kursus pembelajaran mesin klasik percuma selama 12 minggu dan 26 pelajaran untuk pemula. Setiap pelajaran menggunakan data sebenar daripada budaya di seluruh dunia, jadi kekalkan tema "mengembara ke seluruh dunia", susunan pelajaran dan nada yang mesra.
 
-## Perintah Persediaan
+| Folder | Topik |
+| --- | --- |
+| `1-Introduction/` | Asas ML, sejarah, keadilan, teknik |
+| `2-Regression/` | Regresi dengan Python dan R |
+| `3-Web-App/` | Aplikasi Flask yang menyediakan model bersiri pickled |
+| `4-Classification/` | Pengelas, serta aplikasi ONNX dalam `4-Applied/` |
+| `5-Clustering/` | Pengelompokan |
+| `6-NLP/` | Pemprosesan bahasa semula jadi |
+| `7-TimeSeries/` | Peramalan dengan ARIMA dan SVR |
+| `8-Reinforcement/` | Q-learning dan Gymnasium |
+| `9-Real-World/` | Aplikasi dan AI yang bertanggungjawab |
+| `quiz-app/` | Aplikasi kuiz Vue 3 dan Vite (52 kuiz) |
+| `index.html` | Laman Docsify (tiada langkah binaan) |
 
-### Untuk Pelajaran Python
+Folder pelajaran biasanya mengandungi `README.md`, `notebook.ipynb`, `solution/` (buku nota Python dan `solution/R/*.rmd`), `assignment.md` dan `images/`. Kekalkan scikit-learn sebagai pustaka teras. Pembelajaran mendalam tergolong dalam AI-for-Beginners, bukan di sini.
 
-Kebanyakan pelajaran menggunakan notebook Jupyter. Pasang keperluan yang diperlukan:
+## Arahan persediaan
+
+Semak keluar sumber bahasa Inggeris sahaja (semakan keluar jarang, jalankan sekali selepas mengklon):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### Untuk Pelajaran R
-
-Pelajaran R berada dalam folder `solution/R/` sebagai fail `.rmd` atau `.ipynb`:
+Persekitaran Python (Python 3.11 atau lebih baharu):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### Untuk Aplikasi Kuiz
+Persekitaran R (buka fail `.rmd` dalam RStudio atau VS Code):
 
-Aplikasi kuiz adalah aplikasi Vue.js yang terletak dalam direktori `quiz-app/`:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+Aplikasi kuiz (Node.js 22.12 atau lebih baharu). Di bawah pengecualian terjemahan, jangan mulakan aplikasi atau jalankan ujian kuiz/binaan: arahan ini memuatkan folder bersarang `quiz-app/src/assets/translations/` . CI memasang kebergantungan dan melint hanya fail sumber bukan terjemahan.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### Untuk Laman Dokumentasi
-
-Untuk menjalankan dokumentasi secara tempatan:
+Laman Docsify:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Aliran Kerja Pembangunan
-
-### Bekerja dengan Notebook Pelajaran
-
-1. Navigasi ke direktori pelajaran (contohnya, `2-Regression/1-Tools/`)
-2. Buka notebook Jupyter:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. Kerjakan kandungan pelajaran dan latihan
-4. Semak penyelesaian dalam folder `solution/` jika diperlukan
-
-### Pembangunan Python
-
-- Pelajaran menggunakan perpustakaan sains data Python standard
-- Notebook Jupyter untuk pembelajaran interaktif
-- Kod penyelesaian tersedia dalam folder `solution/` setiap pelajaran
-
-### Pembangunan R
-
-- Pelajaran R dalam format `.rmd` (R Markdown)
-- Penyelesaian terletak dalam subdirektori `solution/R/`
-- Gunakan RStudio atau Jupyter dengan kernel R untuk menjalankan notebook R
-
-### Pembangunan Aplikasi Kuiz
+Eksport PDF (Node.js 22 atau lebih baharu, serta Google Chrome atau Microsoft Edge). `export-pdf.mjs` menukarkan pelajaran yang disenaraikan dalam `docs/_sidebar.md` menjadi `pdf/readme.pdf`. Ia tidak pernah membaca, memautkan atau meminta folder terjemahan, dan pelayar hanya boleh memuatkan imej bahasa Inggeris setempat. HTML pelajaran dihuraikan dan dibersihkan daripada skrip serta kandungan aktif lain, dan halaman dipaparkan dengan JavaScript dilumpuhkan. Tetapkan `PDF_BROWSER_PATH` untuk menggunakan pelayar berasaskan Chromium yang lain. `pdf/readme.pdf` ialah salinan yang diterbitkan, jadi jangan komit PDF yang dijana semula bersama perubahan lain yang tidak berkaitan.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## Arahan Pengujian
-
-### Pengujian Aplikasi Kuiz
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**Nota**: Ini adalah repositori kurikulum pendidikan. Tiada ujian automatik untuk kandungan pelajaran. Pengesahan dilakukan melalui:
-- Menyelesaikan latihan pelajaran
-- Menjalankan sel notebook dengan berjaya
-- Memeriksa output terhadap hasil yang dijangkakan dalam penyelesaian
-
-## Garis Panduan Gaya Kod
-
-### Kod Python
-- Ikuti garis panduan gaya PEP 8
-- Gunakan nama pemboleh ubah yang jelas dan deskriptif
-- Sertakan komen untuk operasi yang kompleks
-- Notebook Jupyter harus mempunyai sel markdown yang menerangkan konsep
-
-### JavaScript/Vue.js (Aplikasi Kuiz)
-- Mengikuti panduan gaya Vue.js
-- Konfigurasi ESLint dalam `quiz-app/package.json`
-- Jalankan `npm run lint` untuk memeriksa dan membetulkan isu secara automatik
-
-### Dokumentasi
-- Fail markdown harus jelas dan berstruktur dengan baik
-- Sertakan contoh kod dalam blok kod berpagar
-- Gunakan pautan relatif untuk rujukan dalaman
-- Ikuti konvensyen format yang sedia ada
-
-## Binaan dan Penerapan
-
-### Penerapan Aplikasi Kuiz
-
-Aplikasi kuiz boleh diterapkan ke Azure Static Web Apps:
-
-1. **Prasyarat**:
-   - Akaun Azure
-   - Repositori GitHub (sudah difork)
-
-2. **Terapkan ke Azure**:
-   - Buat sumber Azure Static Web App
-   - Sambungkan ke repositori GitHub
-   - Tetapkan lokasi aplikasi: `/quiz-app`
-   - Tetapkan lokasi output: `dist`
-   - Azure secara automatik mencipta aliran kerja GitHub Actions
-
-3. **Aliran Kerja GitHub Actions**:
-   - Fail aliran kerja dicipta di `.github/workflows/azure-static-web-apps-*.yml`
-   - Secara automatik membina dan menerapkan pada push ke cabang utama
-
-### Dokumentasi PDF
-
-Hasilkan PDF daripada dokumentasi:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Aliran Kerja Terjemahan
+Codespaces dan bekas dev: buka repositori dalam Codespace. `.devcontainer/` menyediakan Python dan Node. Jalankan arahan Python di atas setelah ia bermula.
 
-**Penting**: Terjemahan dilakukan secara automatik melalui GitHub Actions menggunakan Co-op Translator.
+## Arahan binaan dan ujian
 
-- Terjemahan dihasilkan secara automatik apabila perubahan ditolak ke cabang `main`
-- **JANGAN terjemahkan kandungan secara manual** - sistem akan menguruskan ini
-- Aliran kerja ditakrifkan dalam `.github/workflows/co-op-translator.yml`
-- Menggunakan perkhidmatan Azure AI/OpenAI untuk terjemahan
-- Menyokong lebih 40 bahasa
-
-## Garis Panduan Penyumbangan
-
-### Untuk Penyumbang Kandungan
-
-1. **Fork repositori** dan buat cabang ciri
-2. **Buat perubahan pada kandungan pelajaran** jika menambah/mengemas kini pelajaran
-3. **Jangan ubah fail terjemahan** - ia dihasilkan secara automatik
-4. **Uji kod anda** - pastikan semua sel notebook berjalan dengan berjaya
-5. **Sahkan pautan dan imej** berfungsi dengan betul
-6. **Hantar permintaan tarik** dengan penerangan yang jelas
-
-### Garis Panduan Permintaan Tarik
-
-- **Format tajuk**: `[Bahagian] Penerangan ringkas tentang perubahan`
-  - Contoh: `[Regression] Betulkan kesalahan ejaan dalam pelajaran 5`
-  - Contoh: `[Quiz-App] Kemas kini kebergantungan`
-- **Sebelum menghantar**:
-  - Pastikan semua sel notebook berjalan tanpa ralat
-  - Jalankan `npm run lint` jika mengubah aplikasi kuiz
-  - Sahkan format markdown
-  - Uji sebarang contoh kod baharu
-- **PR mesti termasuk**:
-  - Penerangan tentang perubahan
-  - Sebab perubahan
-  - Tangkapan skrin jika perubahan UI
-- **Kod Etika**: Ikuti [Kod Etika Sumber Terbuka Microsoft](CODE_OF_CONDUCT.md)
-- **CLA**: Anda perlu menandatangani Perjanjian Lesen Penyumbang
-
-## Struktur Pelajaran
-
-Setiap pelajaran mengikuti pola yang konsisten:
-
-1. **Kuiz pra-kuliah** - Uji pengetahuan asas
-2. **Kandungan pelajaran** - Arahan dan penjelasan bertulis
-3. **Demonstrasi kod** - Contoh praktikal dalam notebook
-4. **Pemeriksaan pengetahuan** - Sahkan pemahaman sepanjang pelajaran
-5. **Cabaran** - Terapkan konsep secara bebas
-6. **Tugasan** - Latihan lanjutan
-7. **Kuiz pasca-kuliah** - Menilai hasil pembelajaran
-
-## Rujukan Perintah Biasa
+Jalankan arahan yang sesuai dengan perubahan anda sebelum selesai. CI menggunakan arahan yang sama.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## Sumber Tambahan
+- **Pelajaran R:** pasang pakej daripada `r-packages.txt` dengan `pak`, kemudian jana satu menggunakan `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **Pautan:** `lychee` menyemak Markdown bahasa Inggeris. Aliran kerja dalam `.github/workflows/validate-content.yml` menunjukkan argumen dan pengecualian yang tepat. Baiki atau gantikan pautan yang mati. Tambahkan URL yang tepat pada `.lycheeignore` hanya selepas mengesahkan bahawa halaman itu masih aktif tetapi menyekat penyemak automatik. Tetapkan sauh pada setiap pengecualian supaya halaman lain pada hos yang sama masih disemak.
+- **Pengecualian buku nota:** `.github/scripts/run_notebooks.py` menyenaraikan contoh yang tidak boleh dijalankan tanpa pengawasan kerana merupakan titik permulaan atau memerlukan set data atau pakej luaran. Kegagalan dalam setiap blok buku nota yang dilaksanakan akan menyebabkan pengesahan gagal; buang pengecualian apabila prasyaratnya telah dipenuhi. Jadual `LONG_RUNNING` memberikan penyelesaian Gymnasium, yang mengambil masa kira-kira 5 hingga 7 minit untuk dilatih, masa tamat yang lebih panjang bagi setiap sel.
 
-- **Koleksi Microsoft Learn**: [Modul ML untuk Pemula](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Aplikasi Kuiz**: [Kuiz dalam talian](https://ff-quizzes.netlify.app/en/ml/)
-- **Papan Perbincangan**: [Perbincangan GitHub](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **Panduan Video**: [Senarai Main YouTube](https://aka.ms/ml-beginners-videos)
+## Gaya kod dan konvensyen kandungan
 
-## Teknologi Utama
+- Tulis kod Python mengikut PEP 8 dengan nama yang jelas dan komen ringkas untuk langkah yang rumit.
+- Gunakan API semasa: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` dan bukannya `append`, tugasan dan bukannya `inplace=True`, `gymnasium` dan bukannya `gym`, dan jangan gunakan alias NumPy yang telah dibuang seperti `np.float` atau `np.int`.
+- Buku nota: kosongkan atau jalankan semula output supaya tiada satu pun mengandungi surihan tindanan atau amaran penyusutan. Tetapkan `random_state` untuk apa-apa yang bersifat rawak supaya hasilnya boleh diulang. Jangan sekali-kali menyimpan rahsia, token atau laluan peribadi.
+- Penulisan: mesra pemula, ramah dan menggalakkan. Takrifkan setiap istilah apabila mula-mula digunakan, dan kembangkan kod daripada yang mudah kepada yang kompleks.
+- Kekalkan struktur pelajaran: README, buku nota, penyelesaian, tugasan dan kuiz. Kekalkan nombor pelajaran, ID kuiz, nama set data dan pautan. Jika sesuatu perlu dinamakan semula, kemas kini setiap rujukan bahasa Inggeris.
+- Kebolehcapaian: teks alt yang bermakna, teks pautan yang deskriptif (jangan sekali-kali gunakan "di sini"), dan aras tajuk mengikut turutan.
+- Pastikan cebisan kod README sama tepat dengan kod buku nota atau penyelesaian yang diterangkannya.
 
-- **Python**: Bahasa utama untuk pelajaran ML (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: Pelaksanaan alternatif menggunakan tidyverse, tidymodels, caret
-- **Jupyter**: Notebook interaktif untuk pelajaran Python
-- **R Markdown**: Dokumen untuk pelajaran R
-- **Vue.js 3**: Kerangka aplikasi kuiz
-- **Flask**: Kerangka aplikasi web untuk penerapan model ML
-- **Docsify**: Penjana laman dokumentasi
-- **GitHub Actions**: CI/CD dan terjemahan automatik
+## Kebergantungan dan keselamatan
 
-## Pertimbangan Keselamatan
+- Pakej Python berada dalam `requirements.txt` (pelajar), `requirements-dev.txt` (penyelenggara), dan `requirements-onnx.txt` (kebergantungan ujian ringkas ONNX Runtime pilihan). Pelajaran Flask juga mempunyai `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Pakej Node berada dalam `package.json` (akar, untuk eksport PDF: `marked`, `parse5`, yang menghuraikan HTML pelajaran supaya kandungan aktif boleh dibuang, dan `playwright-core`, yang mengawal pelayar yang dipasang dan tidak memuat turun apa-apa) dan `quiz-app/package.json`, setiap satunya dengan `package-lock.json`. Fail kunci mesti menggunakan URL registri awam.
+- Semak versi semasa di PyPI, npm dan nota keluaran projek pada masa pelaksanaan. Jangan bergantung pada versi yang diingati, dan catatkan sumber apabila anda mengubah had minimum atau versi yang ditetapkan.
+- Naik taraf satu tema pada satu masa, jalankan arahan yang sepadan di atas, dan pastikan `npm audit` bebas daripada penemuan tahap tinggi dan kritikal.
+- Jangan sekali-kali komit rahsia, kunci API, token atau URL peribadi.
+- Aliran kerja menggunakan `permissions: contents: read` melainkan sesuatu tugas memerlukan lebih, dan tetapkan tindakan kepada SHA komit penuh berserta versi dalam komen.
+- Dependabot membuka kemas kini mingguan berkumpulan untuk pip, npm, devcontainers, Docker dan GitHub Actions (`.github/dependabot.yml`). Gabungkan permintaan tarik Dependabot hanya apabila pemeriksaan lulus dan perubahannya ialah kemas kini minor atau tampalan. Tandakan kemas kini major untuk perhatian penyelenggara.
+- Pickle tidak selamat untuk fail yang tidak dipercayai. Muatkan hanya model yang anda latih sendiri, dan kekalkan aplikasi web sebagai demo pembelajaran setempat.
 
-- **Tiada rahsia dalam kod**: Jangan sekali-kali komit kunci API atau kelayakan
-- **Kebergantungan**: Pastikan pakej npm dan pip dikemas kini
-- **Input pengguna**: Contoh aplikasi web Flask termasuk pengesahan input asas
-- **Data sensitif**: Set data contoh adalah awam dan tidak sensitif
+## Arahan permintaan tarik
 
-## Penyelesaian Masalah
-
-### Notebook Jupyter
-
-- **Isu kernel**: Mulakan semula kernel jika sel tergantung: Kernel → Restart
-- **Ralat import**: Pastikan semua pakej yang diperlukan dipasang dengan pip
-- **Isu laluan**: Jalankan notebook dari direktori yang mengandunginya
-
-### Aplikasi Kuiz
-
-- **npm install gagal**: Kosongkan cache npm: `npm cache clean --force`
-- **Konflik port**: Tukar port dengan: `npm run serve -- --port 8081`
-- **Ralat binaan**: Padamkan `node_modules` dan pasang semula: `rm -rf node_modules && npm install`
-
-### Pelajaran R
-
-- **Pakej tidak ditemui**: Pasang dengan: `install.packages("package-name")`
-- **Rendering RMarkdown**: Pastikan pakej rmarkdown dipasang
-- **Isu kernel**: Mungkin perlu memasang IRkernel untuk Jupyter
-
-## Nota Khusus Projek
-
-- Ini adalah **kurikulum pembelajaran**, bukan kod pengeluaran
-- Fokus adalah pada **memahami konsep ML** melalui latihan praktikal
-- Contoh kod mengutamakan **kejelasan berbanding pengoptimuman**
-- Kebanyakan pelajaran adalah **berdiri sendiri** dan boleh diselesaikan secara bebas
-- **Penyelesaian disediakan** tetapi pelajar harus mencuba latihan terlebih dahulu
-- Repositori menggunakan **Docsify** untuk dokumentasi web tanpa langkah binaan
-- **Sketchnotes** menyediakan ringkasan visual konsep
-- **Sokongan pelbagai bahasa** menjadikan kandungan boleh diakses secara global
+- Buat cabang daripada `main` dengan nama ringkas seperti `fix/regression-lesson-3-typo`. Jangan sekali-kali paksa tolak ke `main` atau memintas perlindungan cabang.
+- Format tajuk: `[Section] Brief description`, contohnya `[Regression] Fix typo in lesson 5`.
+- Pastikan setiap permintaan tarik kecil dan tertumpu pada satu tema.
+- Dalam perihalan, nyatakan perkara yang berubah dan sebabnya. Pautkan isu menggunakan `Fixes #123`. Berikan penghargaan kepada penyumbang yang hasil kerjanya anda gunakan.
+- Sebelum membukanya: jalankan arahan yang berkaitan di atas, periksa sama ada pautan dan imej berfungsi, dan pastikan tiada laluan terjemahan yang berubah.
+- Tandatangani Perjanjian Lesen Penyumbang Microsoft dan patuhi [Kod Tatakelakuan](CODE_OF_CONDUCT.md).
+- Perubahan pada `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` dan `CONTRIBUTING.md` memerlukan semakan daripada penyelenggara manusia.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

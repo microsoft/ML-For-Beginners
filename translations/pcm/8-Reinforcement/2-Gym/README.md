@@ -1,91 +1,96 @@
 # CartPole Skating
 
-Di problem we dey solve for di last lesson fit look like play-play problem wey no go fit work for real life. But e no be so, because plenty real life problem dey like dis one - like to play Chess or Go. Dem be di same, because we get board wey get rules and **discrete state**.
+Di problem wey we dey solve for di lesson before fit look like small toy problem wey no really apply for real-life situations. But e no be so, because plenty real-world problems get dis same pattern too — including playing Chess or Go. Dem dey similar because we get board wey get rules and a **state wey get fixed number of values**.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz before lesson](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Introduction
 
-For dis lesson, we go use di same Q-Learning principles for problem wey get **continuous state**, wey mean say di state dey show as one or more real numbers. Di problem wey we go look na:
+For dis lesson, we go use di same Q-Learning principles for problem wey get **state wey dey continuous**, wey mean say state na one or more real numbers. We go handle dis problem:
 
-> **Problem**: If Peter wan run comot from di wolf, e need sabi move fast. We go see how Peter go fit learn how to skate, especially to balance, using Q-Learning.
+> **Problem**: If Peter wan escape from di wolf, e need fit move faster. We go see how Peter fit learn to skate, especially how to keep balance, using Q-Learning.
 
 ![Di great escape!](../../../../translated_images/pcm/escape.18862db9930337e3.webp)
 
-> Peter and im padi dem dey creative to run comot from di wolf! Image by [Jen Looper](https://twitter.com/jenlooper)
+> Peter and im friends get creative to escape from di wolf! Image by [Jen Looper](https://twitter.com/jenlooper)
 
-We go use one simple version of balancing wey dem dey call **CartPole** problem. For di cartpole world, we get one horizontal slider wey fit move left or right, and di goal na to balance one vertical pole for di top of di slider.
+We go use one simplified way to balance wey dem dey call **CartPole** problem. For di cartpole world, we get one horizontal slider wey fit move go left or right, and di goal na to balance one upright pole on top di slider.
 
 <img alt="a cartpole" src="../../../../translated_images/pcm/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
-## Prerequisites
+## Wetin you need before you start
 
-For dis lesson, we go use one library wey dem dey call **OpenAI Gym** to simulate different **environments**. You fit run di code for dis lesson for your computer (like for Visual Studio Code), and di simulation go open for new window. If you dey run di code online, you fit need change di code small, as dem explain [here](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
+For dis lesson, we go use **Gymnasium** (wey be di maintained successor to di old OpenAI Gym) to simulate different **environments**. You fit run di code for dis lesson locally (for example, from Visual Studio Code or Jupyter Notebook), and if na so, creating environment with `render_mode="human"` go open di simulation for new window. If you dey run am for headless or cloud environment wey no get display, no use `render_mode` while training, or use `render_mode="rgb_array"` to capture frames as images.
 
-## OpenAI Gym
+## Gymnasium
 
-For di last lesson, di rules of di game and di state dey inside di `Board` class wey we create by ourselves. For here, we go use one special **simulation environment**, wey go simulate di physics wey dey behind di balancing pole. One of di popular simulation environments wey dem dey use train reinforcement learning algorithms na [Gym](https://gym.openai.com/), wey [OpenAI](https://openai.com/) dey maintain. With dis gym, we fit create different **environments** from cartpole simulation to Atari games.
+For di lesson before, di rules of di game and di state come from di `Board` class wey we define ourselves. For here, we go use special **simulation environment**, wey go simulate di physics behind di balancing pole. One of di most popular simulation libraries for training reinforcement learning algorithms na [Gymnasium](https://gymnasium.farama.org/), wey di [Farama Foundation](https://farama.org/)dey maintain. With Gymnasium, we fit create different **environments**, from classic control problems like CartPole reach Atari games.
 
-> **Note**: You fit see di other environments wey OpenAI Gym get [here](https://gym.openai.com/envs/#classic_control). 
+> **Note**: You fit explore other classic control environments for di [Gymnasium documentation](https://gymnasium.farama.org/environments/classic_control/).
 
-First, make we install di gym and import di libraries wey we need (code block 1):
+First, make we install Gymnasium (including di `classic-control` extra wey CartPole rendering need) and import di libraries we need (code block 1):
 
 ```python
 import sys
-!{sys.executable} -m pip install gym 
+!{sys.executable} -m pip install -q "gymnasium[classic-control]"
 
-import gym
+import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
 import random
 ```
 
-## Exercise - initialize a cartpole environment
+## Exercise - set up cartpole environment
 
-To work with di cartpole balancing problem, we need to initialize di environment wey dey follow am. Each environment get:
+To work with cartpole balancing problem, we need initialize di environment wey match am. Each environment get:
 
-- **Observation space** wey dey show di structure of di information wey we dey get from di environment. For di cartpole problem, we dey get di position of di pole, velocity and some other values.
+- **Observation space** wey define how di information wey we receive from di environment dey arranged. For cartpole problem, we receive di pole position, speed, and some other values.
 
-- **Action space** wey dey show di actions wey we fit take. For our case, di action space dey discrete, and e get two actions - **left** and **right**. (code block 2)
+- **Action space** wey define di actions wey we fit take. For our case, di action space dey discrete, and e get two actions - **left** and **right**. (code block 2)
 
-1. To initialize, type dis code:
+1. To initialize di environment with local display window, pass `render_mode="human"` to `gym.make`:
 
     ```python
-    env = gym.make("CartPole-v1")
+    env = gym.make("CartPole-v1", render_mode="human")
     print(env.action_space)
     print(env.observation_space)
     print(env.action_space.sample())
     ```
 
-To see how di environment dey work, make we run one short simulation for 100 steps. For each step, we go provide one action wey dem go take - for dis simulation we go just dey randomly select action from `action_space`. 
+To see how di environment dey work, make we run short simulation for 100 steps. For each step, we provide one action to take — for dis simulation, we just choose action randomly from `action_space`. 
 
-1. Run di code below and see wetin e go do.
+1. Run di code below and see wetin e lead to. Because we create di environment with `render_mode="human"`, Gymnasium go render each step by itself — you no need call `env.render()` manually. Reset di environment anytime one episode end (`terminated or truncated`).
 
-    ✅ Remember say e better make you run dis code for local Python installation! (code block 3)
+    ✅ Remember, e better make you run dis code for local Python installation! (code block 3)
 
     ```python
-    env.reset()
-    
-    for i in range(100):
-       env.render()
-       env.step(env.action_space.sample())
+    obs, info = env.reset()
+
+    for _ in range(100):
+        action = env.action_space.sample()
+        obs, rew, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            obs, info = env.reset()
+
     env.close()
     ```
 
-    You suppose dey see something wey resemble dis image:
+    You suppose see something wey resemble dis image:
 
     ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. For di simulation, we need dey collect observations to decide wetin we go do. Di step function dey return di current observations, reward function, and di done flag wey dey show whether e make sense to continue di simulation or not: (code block 4)
+1. During simulation, we need get observations so we fit decide wetin to do. For Gymnasium, `reset()` dey return `(observation, info)`, and `step()` dey return five values: current observations, reward, one `terminated` flag (wey show say di pole don fall or di cart don waka pass di boundary), one `truncated` flag (wey show say di episode don reach maximum step limit), and one `info` dictionary. Episode go end if `terminated` or `truncated` na `True`: (code block 4)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       print(f"{obs} -> {rew}")
+    env = gym.make("CartPole-v1", render_mode="human")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        print(f"{obs} -> {rew}")
+
     env.close()
     ```
 
@@ -102,93 +107,95 @@ To see how di environment dey work, make we run one short simulation for 100 ste
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-    Di observation vector wey dem dey return for each step of di simulation get di following values:
-    - Position of cart
-    - Velocity of cart
-    - Angle of pole
-    - Rotation rate of pole
+    Di observation vector wey dem return for each simulation step get dis values:
+    - Cart position
+    - Cart speed
+    - Pole angle
+    - Pole rotation speed
 
-1. Get di minimum and maximum value of di numbers: (code block 5)
+1. Get di minimum and maximum value of those numbers: (code block 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    You fit notice say di reward value for each simulation step dey always 1. Dis na because our goal na to survive as long as we fit, wey mean say make di pole dey reasonably vertical for di longest time.
+    You fit also notice say reward value for every simulation step dey always 1. Na because our goal na to survive as long as possible, meaning make di pole stay close to upright position for as long as e fit.
 
-    ✅ Di CartPole simulation dey considered solved if we fit get di average reward of 195 for 100 consecutive trials.
+    ✅ In Gymnasium's `CartPole-v1`, episodes run up to 500 steps (`truncated=True` at step 500), and the registered reward threshold is **475** (`gym.spec("CartPole-v1").reward_threshold`), typically evaluated as the average reward over 100 consecutive episodes.
 
 ## State discretization
 
-For Q-Learning, we need to build Q-Table wey go show wetin to do for each state. To fit do dis, di state need dey **discreet**, wey mean say e go get finite number of discrete values. So, we need find way to **discretize** our observations, wey go map dem to one finite set of states.
+For Q-Learning, we need build Q-Table wey define wetin to do for each state. To do dis, di state need to be **discrete**, more exactly, e suppose get limited number of discrete values. So, we need somehow to **discretize** our observations, and map dem to a limited set of states.
 
-Some ways dey to do dis:
+We fit do dis in a few ways:
 
-- **Divide into bins**. If we sabi di interval of one value, we fit divide di interval into number of **bins**, and then replace di value with di bin number wey e belong to. We fit use numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) method to do dis. For dis case, we go sabi di state size well, because e go depend on di number of bins wey we select for di digitalization.
+- **Divide am into bins**. If we know di interval of one value, we fit divide di interval into some number of **bins**, and replace di value with di bin number wey e belong to. We fit do dis with di numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) method. For dis case, we go know di exact size of di state, because e go depend on di number of bins we choose for discretization.
   
-✅ We fit use linear interpolation to bring values to one finite interval (like, from -20 to 20), and then convert di numbers to integers by rounding dem. Dis one no go give us control for di size of di state well, especially if we no sabi di exact ranges of di input values. For example, for our case 2 out of 4 values no get upper/lower bounds for their values, wey fit make di number of states infinite.
+✅ We fit use linear interpolation to bring values inside one limited interval (for example, from -20 reach 20), then convert di numbers to integers by rounding dem. Dis give us small control over di size of di state, especially if we no know di exact ranges of input values. For example, for our case, 2 out of 4 values no get upper/or lower bounds, and dis fit lead to infinite number of states.
 
-For our example, we go use di second approach. As you go notice later, even though di upper/lower bounds no dey defined, di values rarely dey go outside certain finite intervals, so di states wey get extreme values go dey very rare.
+For our example, we go use di second approach. As you fit notice later, even though upper/and lower bounds no dey defined, those values hardly ever go outside certain limited intervals, so states with extreme values go dey very rare.
 
-1. Dis na di function wey go take di observation from our model and produce one tuple of 4 integer values: (code block 6)
+1. Na dis function go take observation from our model and produce tuple of 4 integer values: (code block 6)
 
     ```python
     def discretize(x):
-        return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
+        return tuple((x / np.array([0.25, 0.25, 0.01, 0.1])).astype(int).tolist())
     ```
 
-1. Make we also try another discretization method wey dey use bins: (code block 7)
+1. Make we also explore another discretization method wey use bins: (code block 7)
 
     ```python
-    def create_bins(i,num):
-        return np.arange(num+1)*(i[1]-i[0])/num+i[0]
-    
-    print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
-    
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # intervals of values for each parameter
-    nbins = [20,20,10,10] # number of bins for each parameter
-    bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
-    
+    def create_bins(i, num):
+        return np.arange(num + 1) * (i[1] - i[0]) / num + i[0]
+
+    print("Sample bins for interval (-5,5) with 10 bins\n", create_bins((-5, 5), 10))
+
+    ints = [(-5, 5), (-2, 2), (-0.5, 0.5), (-2, 2)]  # intervals of values for each parameter
+    nbins = [20, 20, 10, 10]  # number of bins for each parameter
+    bins = [create_bins(ints[i], nbins[i]) for i in range(4)]
+
     def discretize_bins(x):
-        return tuple(np.digitize(x[i],bins[i]) for i in range(4))
+        return tuple(int(np.digitize(x[i], bins[i])) for i in range(4))
     ```
 
-1. Make we now run one short simulation and observe di discrete environment values. You fit try both `discretize` and `discretize_bins` and see if difference dey.
+1. Make we now run short simulation and observe those discrete environment values. You fit try both `discretize` and `discretize_bins` see whether dem dey different.
 
-    ✅ discretize_bins dey return di bin number, wey dey start from 0. So for values of input variable wey dey around 0 e dey return di number from di middle of di interval (10). For discretize, we no care about di range of output values, we allow dem to dey negative, so di state values no shift, and 0 dey correspond to 0. (code block 8)
+    ✅ discretize_bins dey return di bin number, wey start from 0. So, for input variable values around 0, e go return di number from di middle of di interval (10). For discretize, we no worry about di range of output values, so dem fit be negative too. Because of dis, di state values no shift, and 0 still mean 0. (code block 8)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       #env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       #print(discretize_bins(obs))
-       print(discretize(obs))
+    env = gym.make("CartPole-v1")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        # print(discretize_bins(obs))
+        print(discretize(obs))
+
     env.close()
     ```
 
-    ✅ Uncomment di line wey start with env.render if you wan see how di environment dey execute. If not, you fit execute am for background, wey go fast pass. We go use dis "invisible" execution during our Q-Learning process.
+    ✅ Because we no use `render_mode`, dis simulation go run for background without opening window, and e go run much faster. Pass `render_mode="human"` to `gym.make` if you wan watch am run. We go use dis headless mode during our Q-Learning training loop.
 
 ## Di Q-Table structure
 
-For di last lesson, di state na simple pair of numbers from 0 to 8, so e dey easy to represent Q-Table as numpy tensor wey get shape of 8x8x2. If we dey use bins discretization, di size of our state vector dey known too, so we fit use di same approach and represent state as array wey get shape 20x20x10x10x2 (here 2 na di dimension of action space, and di first dimensions dey correspond to di number of bins wey we select to use for each of di parameters for observation space).
+For our lesson before, di state na simple pair of numbers from 0 to 8, so e make sense to represent Q-Table with numpy tensor wey get shape 8x8x2. If we use bins discretization, we still know di size of our state vector, so we fit use di same approach and represent state with array wey get shape 20x20x10x10x2 (here, 2 na di size of action space, and di first dimensions match di number of bins we choose to use for each parameter for observation space).
 
-But sometimes di exact dimensions of di observation space no dey known. For di `discretize` function, we no fit sure say our state go dey inside certain limits, because some of di original values no dey bound. So, we go use one different approach and represent Q-Table as dictionary. 
+But sometimes, we no know di exact dimensions of di observation space. For `discretize` function, we fit never know for sure say our state go stay inside certain limits, because some original values no get bounds. So, we go use small different approach and represent Q-Table with dictionary. 
 
-1. Use di pair *(state,action)* as di dictionary key, and di value go correspond to Q-Table entry value. (code block 9)
+1. Use di pair *(state,action)* as di dictionary key, and di value go match di Q-Table entry value. (code block 9)
 
     ```python
     Q = {}
-    actions = (0,1)
-    
+    actions = (0, 1)
+
     def qvalues(state):
-        return [Q.get((state,a),0) for a in actions]
+        return [Q.get((state, a), 0) for a in actions]
     ```
 
-    Here we also define one function `qvalues()`, wey dey return list of Q-Table values for one given state wey dey correspond to all possible actions. If di entry no dey for di Q-Table, we go return 0 as default.
+    For here, we also define one function `qvalues()`, wey dey return list of Q-Table values for one state, covering all di possible actions. If di entry no dey inside Q-Table, we go return 0 as di default.
 
 ## Make we start Q-Learning
 
@@ -203,145 +210,168 @@ Now we don ready to teach Peter how to balance!
     epsilon = 0.90
     ```
 
-    Here, `alpha` na di **learning rate** wey dey show how we go adjust di current values of Q-Table for each step. For di last lesson we start with 1, and then reduce `alpha` to lower values during training. For dis example we go keep am constant just to make am simple, and you fit try experiment with adjusting `alpha` values later.
+    For here, `alpha` na di **learning rate** wey define how much we suppose adjust di current Q-Table values for each step. For di lesson before, we start with 1, then reduce `alpha` am to smaller values during training. For dis example, we go keep am constant just to make things simple, and you fit try adjusting `alpha` values later.
 
-    `gamma` na di **discount factor** wey dey show how we go prioritize future reward over current reward.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon` na di **exploration/exploitation factor** wey dey determine whether we go prefer exploration to exploitation or vice versa. For our algorithm, we go select di next action according to Q-Table values for `epsilon` percent of di cases, and for di remaining cases we go execute random action. Dis go allow us explore areas of di search space wey we never see before. 
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ For balancing - to choose random action (exploration) go act like random punch for wrong direction, and di pole go need learn how to recover di balance from di "mistakes."
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Improve di algorithm
+### Make di algorithm better
 
-We fit also make two improvements to our algorithm from di last lesson:
+We fit also make two improvements to di algorithm from di lesson before:
 
-- **Calculate average cumulative reward**, over number of simulations. We go print di progress every 5000 iterations, and we go average di cumulative reward over dat time. If we fit get more than 195 point - we fit consider di problem solved, with even better quality than dem require.
+- **Calculate average cumulative reward**, across some simulations. We go print di progress every 5000 episodes and calculate di average cumulative reward for each 5000-episode window. For Gymnasium `CartPole-v1`, episodes fit last up to 500 steps, and di registered reward threshold na **475**.
   
-- **Calculate maximum average cumulative result**, `Qmax`, and we go store di Q-Table wey dey correspond to dat result. When you dey run di training you go notice say sometimes di average cumulative result go start to drop, and we wan keep di values of Q-Table wey dey correspond to di best model wey we observe during training.
+- **Calculate di highest average cumulative result**, `Qmax`, then save one copy of di Q-Table wey match dat result (`Qbest`). When you run di training, you go notice say sometimes di average cumulative result start to drop. We wan keep di Q-Table values wey match di best model wey training don see.
 
-1. Collect all cumulative rewards for each simulation for `rewards` vector for plotting later. (code block 11)
+1. Collect all cumulative rewards from each simulation inside `rewards` vector so we fit plot dem later. (code block 11)
 
     ```python
-    def probs(v,eps=1e-4):
-        v = v-v.min()+eps
-        v = v/v.sum()
+    def probs(v, eps=1e-4):
+        v = v - v.min() + eps
+        v = v / v.sum()
         return v
-    
+
+    env = gym.make("CartPole-v1")
     Qmax = 0
+    Qbest = {}
     cum_rewards = []
     rewards = []
+
     for epoch in range(100000):
-        obs = env.reset()
-        done = False
-        cum_reward=0
+        obs, info = env.reset()
+        terminated = False
+        truncated = False
+        cum_reward = 0
+
         # == do the simulation ==
-        while not done:
+        while not (terminated or truncated):
             s = discretize(obs)
-            if random.random()<epsilon:
-                # exploitation - chose the action according to Q-Table probabilities
+            if random.random() < epsilon:
+                # exploitation - choose an action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
-                a = random.choices(actions,weights=v)[0]
+                a = random.choices(actions, weights=v)[0]
             else:
-                # exploration - randomly chose the action
-                a = np.random.randint(env.action_space.n)
-    
-            obs, rew, done, info = env.step(a)
-            cum_reward+=rew
+                # exploration - choose a random action
+                a = random.choice(actions)
+
+            obs, rew, terminated, truncated, info = env.step(a)
+            cum_reward += rew
             ns = discretize(obs)
-            Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
+            future_q = 0 if terminated else max(qvalues(ns))
+            Q[(s, a)] = (1 - alpha) * Q.get((s, a), 0) + alpha * (rew + gamma * future_q)
+
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
+
         # == Periodically print results and calculate average reward ==
-        if epoch%5000==0:
-            print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
-            if np.average(cum_rewards) > Qmax:
-                Qmax = np.average(cum_rewards)
-                Qbest = Q
-            cum_rewards=[]
+        if (epoch + 1) % 5000 == 0:
+            avg_reward = np.mean(cum_rewards)
+            print(f"{epoch + 1}: {avg_reward:.2f}, alpha={alpha}, epsilon={epsilon}")
+            if avg_reward > Qmax:
+                Qmax = avg_reward
+                Qbest = Q.copy()
+            cum_rewards = []
+
+    env.close()
     ```
 
-Wetin you fit notice from di results:
+Na some things you fit notice from those results:
 
-- **Close to our goal**. We dey very close to achieve di goal of getting 195 cumulative rewards over 100+ consecutive runs of di simulation, or we fit don achieve am! Even if we dey get smaller numbers, we no go know, because we dey average over 5000 runs, and only 100 runs dey required for di formal criteria.
+- **Compare training averages with di threshold**. During training, we still dey explore randomly (`1 - epsilon` of di time) and calculate average across 5000 episodes, so training averages fit lower than di result wey you get when you evaluate di learned policy by always choosing di best action. To check whether di policy reach `CartPole-v1`'s reward threshold of **475** (out of 500 maximum steps), evaluate `Qbest` across 100 separate episodes without exploration.
   
-- **Reward dey start to drop**. Sometimes di reward go start to drop, wey mean say we fit "scatter" di values wey we don learn for di Q-Table with di ones wey dey make di situation worse.
+- **Reward start to drop**. Sometimes di reward start to drop, meaning say we fit "spoil" values wey we don already learn inside Q-Table with values wey make di situation worse.
 
-Dis observation go show well if we plot di training progress.
+Dis observation dey show more clearly if we plot di training progress.
 
 ## Plotting Training Progress
 
-During training, we don collect di cumulative reward value for each of di iterations into `rewards` vector. Dis na how e go look if we plot am against di iteration number:
+During training, we don collect di cumulative reward value for each iteration inside `rewards` vector. Na so e look when we plot am against di iteration number:
 
 ```python
 plt.plot(rewards)
+plt.xlabel("Episode")
+plt.ylabel("Cumulative Reward")
+plt.title("Training Progress (Raw)")
+plt.show()
 ```
 
 ![raw progress](../../../../translated_images/pcm/train_progress_raw.2adfdf2daea09c59.webp)
 
-From dis graph, e no dey possible to talk anything, because di stochastic training process dey make di length of training sessions vary well. To make di graph make sense, we fit calculate di **running average** over series of experiments, like 100. We fit do dis well using `np.convolve`: (code block 12)
+From dis graph, e no possible to know anything, because the way stochastic training process be, the length of training sessions dey vary well-well. To make dis graph make more sense, we fit calculate the **running average** for plenty experiments, make we talk say 100. We fit do dis easily with `np.convolve`: (code block 12)
 
 ```python
-def running_average(x,window):
-    return np.convolve(x,np.ones(window)/window,mode='valid')
+def running_average(x, window):
+    return np.convolve(x, np.ones(window) / window, mode="valid")
 
-plt.plot(running_average(rewards,100))
+plt.plot(running_average(rewards, 100))
+plt.xlabel("Episode")
+plt.ylabel("Average Reward (100-episode window)")
+plt.title("Training Progress (Running Average)")
+plt.show()
 ```
 
 ![training progress](../../../../translated_images/pcm/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Varying hyperparameters
+## Changing hyperparameters
 
-To make di learning stable, e make sense to adjust some of our hyperparameters during training. Especially:
+To make learning more stable, e make sense to adjust some of our hyperparameters during training. Especially:
 
-- **For learning rate**, `alpha`, we fit start with values wey dey close to 1, and then dey reduce di parameter. With time, we go dey get good probability values for di Q-Table, and so we go dey adjust dem small-small, and no dey overwrite dem completely with new values.
+- **For learning rate**, `alpha`, we fit start with values wey near 1, then dey reduce the parameter. As time dey go, we go dey get good probability values for the Q-Table, so we suppose dey adjust dem small-small, no be to replace dem completely with new values.
 
-- **Increase epsilon**. We fit wan increase di `epsilon` small-small, so we go dey explore less and exploit more. E fit make sense to start with lower value of `epsilon`, and move am up to almost 1.
+- **Increase epsilon**. We fit wan increase the `epsilon` small-small, so we go explore less and exploit more. E probably make sense to start with lower value of `epsilon`, then increase am reach almost 1.
 
-> **Task 1**: Play with di hyperparameter values and see if you fit achieve higher cumulative reward. You dey get above 195?
-> **Task 2**: To solve di problem well-well, you go need get 195 average reward for 100 runs wey follow each other. Dey measure am during di training and make sure say you don solve di problem well!
+> **Task 1**: Try different hyperparameter values and see if you fit get higher cumulative reward. How close you fit reach the `CartPole-v1` reward threshold of 475 (maximum 500)?
 
-## See how di result dey work
+> **Task 2**: Evaluate your trained policy (`Qbest`) for 100 independent episodes (with exploration turned off) and check whether the average reward reach the `CartPole-v1` threshold of 475!
 
-E go dey interesting to see how di model wey you don train go behave. Make we run di simulation and follow di same action selection strategy wey we use during training, dey sample based on di probability distribution wey dey for Q-Table: (code block 13)
+## See the result as e dey happen
+
+E go interesting to actually see how the trained model dey behave. Make we run the simulation and follow the same action selection strategy we use during training, by sampling according to the probability distribution for Q-Table: (code block 13)
 
 ```python
-obs = env.reset()
-done = False
-while not done:
-   s = discretize(obs)
-   env.render()
-   v = probs(np.array(qvalues(s)))
-   a = random.choices(actions,weights=v)[0]
-   obs,_,done,_ = env.step(a)
+env = gym.make("CartPole-v1", render_mode="human")
+obs, info = env.reset()
+terminated = False
+truncated = False
+
+while not (terminated or truncated):
+    s = discretize(obs)
+    v = probs(np.array(qvalues(s)))
+    a = random.choices(actions, weights=v)[0]
+    obs, _, terminated, truncated, info = env.step(a)
+
 env.close()
 ```
 
 You suppose see something like dis:
 
-![a balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Challenge
 
-> **Task 3**: For here, we dey use di final copy of Q-Table, but e fit no be di best one. Remember say we don store di best-performing Q-Table for `Qbest` variable! Try di same example with di best-performing Q-Table by copying `Qbest` go `Q` and see whether you go notice any difference.
+> **Task 3**: For here, we use the final copy of Q-Table, wey fit no be the best one. Remember say we don save the Q-Table wey perform best inside `Qbest` variable! Try the same example with the Q-Table wey perform best, by copying `Qbest` go inside `Q` and see if you notice any difference.
 
-> **Task 4**: For here, we no dey select di best action for each step, but we dey sample based on di probability distribution. E no go make sense to always select di best action, wey get di highest Q-Table value? You fit use `np.argmax` function to find di action number wey get di highest Q-Table value. Try implement dis strategy and see whether e go improve di balancing.
+> **Task 4**: For here, we no dey choose the best action for every step; instead, we dey sample based on the matching probability distribution. E go make more sense to always choose the best action, wey get the highest Q-Table value? We fit do dis by using `np.argmax` function to find the action number wey match the highest Q-Table value. Use dis strategy and see if e improve the balancing.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz after the lecture](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Assignment
-[Train a Mountain Car](assignment.md)
+[Train one Mountain Car](assignment.md)
 
 ## Conclusion
 
-We don learn how to train agents to get better results just by giving dem reward function wey define di kind state wey we want for di game, and by giving dem chance to explore di search space with sense. We don use di Q-Learning algorithm for cases wey get discrete and continuous environments, but with discrete actions.
+We don learn now how to train agents to get good results just by giving dem a reward function wey define the game state we want, and by giving dem chance to intelligently explore the search space. We don successfully use the Q-Learning algorithm for discrete and continuous environments, but with discrete actions.
 
-E dey important to also study situations wey di action state go dey continuous, and when di observation space go dey more complex, like di image from Atari game screen. For dis kind problems, we go need use stronger machine learning techniques, like neural networks, to get better results. Dis advanced topics go dey for our next advanced AI course.
+E important make we also study situations where action state dey continuous too, and where observation space dey much more complex, like image from Atari game screen. For those problems, many times we need to use more powerful machine learning techniques, like neural networks, to get good results. Those more advanced topics na wetin our upcoming more advanced AI course go cover.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say automatic translation fit get mistake or no dey accurate well. Di original docu for di language wey dem write am first na di main correct one. For important information, e good make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

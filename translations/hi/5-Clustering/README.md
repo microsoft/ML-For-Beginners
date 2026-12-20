@@ -1,31 +1,31 @@
 # मशीन लर्निंग के लिए क्लस्टरिंग मॉडल
 
-क्लस्टरिंग एक मशीन लर्निंग कार्य है जिसमें समान दिखने वाली वस्तुओं को खोजा जाता है और उन्हें क्लस्टर नामक समूहों में वर्गीकृत किया जाता है। जो बात क्लस्टरिंग को मशीन लर्निंग की अन्य विधाओं से अलग करती है, वह यह है कि यह प्रक्रिया स्वचालित रूप से होती है, वास्तव में, यह कहना उचित होगा कि यह सुपरवाइज्ड लर्निंग के विपरीत है।
+क्लस्टरिंग मशीन लर्निंग का एक ऐसा कार्य है जिसमें एक-दूसरे से मिलती-जुलती वस्तुओं को ढूँढ़कर उन्हें क्लस्टर नाम के समूहों में रखा जाता है। क्लस्टरिंग को मशीन लर्निंग के अन्य तरीकों से अलग करने वाली बात यह है कि इसमें सब कुछ अपने-आप होता है। वास्तव में, यह कहना उचित होगा कि यह सुपरवाइज़्ड लर्निंग के ठीक उलट है।
 
-## क्षेत्रीय विषय: नाइजीरियाई श्रोताओं के संगीत स्वाद के लिए क्लस्टरिंग मॉडल 🎧
+## क्षेत्रीय विषय: नाइजीरियाई श्रोताओं की संगीत पसंद के लिए क्लस्टरिंग मॉडल 🎧
 
-नाइजीरिया के विविध श्रोताओं के विविध संगीत स्वाद हैं। Spotify से स्क्रैप किए गए डेटा का उपयोग करते हुए (इस लेख से प्रेरित [यहाँ](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), आइए नाइजीरिया में लोकप्रिय कुछ संगीत पर नजर डालते हैं। इस डेटा सेट में विभिन्न गानों के 'डांसबिलिटी' स्कोर, 'अकॉस्टिकनेस', लाउडनेस, 'स्पीचिनेस', लोकप्रियता और ऊर्जा के बारे में डेटा शामिल है। इस डेटा में पैटर्न खोजना रोचक होगा!
+नाइजीरिया के विविध श्रोताओं की संगीत पसंद भी विविध है। Spotify से स्क्रैप किए गए डेटा का इस्तेमाल करके (से प्रेरित [इस लेख](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421))में, आइए नाइजीरिया में लोकप्रिय कुछ संगीत पर नज़र डालें। इस डेटासेट में विभिन्न गीतों के 'डांस करने की क्षमता' स्कोर, 'ध्वनिकता', तेज़ आवाज़, 'बोलने की मात्रा', लोकप्रियता और ऊर्जा से जुड़ा डेटा शामिल है। इस डेटा में पैटर्न खोजना दिलचस्प होगा!
 
-![A turntable](../../../translated_images/hi/turntable.f2b86b13c53302dc.webp)
+![एक टर्नटेबल](../../../translated_images/hi/turntable.f2b86b13c53302dc.webp)
 
-> फोटो <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">मारसेला लस्कोस्की</a> द्वारा <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">अन्सप्लैश</a> पर
+> फ़ोटो: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> पर <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-इस पाठ श्रृंखला में, आप क्लस्टरिंग तकनीकों का उपयोग करके डेटा विश्लेषण के नए तरीके खोजेंगे। क्लस्टरिंग विशेष रूप से तब उपयोगी होती है जब आपके पास लेबल नहीं होते। यदि लेबल होते हैं, तो उस स्थिति में पूर्व पाठों में सीखी गई वर्गीकरण तकनीकें अधिक उपयोगी हो सकती हैं। लेकिन जब आप बिना लेबल वाले डेटा को समूहित करना चाहते हैं, तो क्लस्टरिंग पैटर्न खोजने का एक बेहतरीन तरीका है।
+पाठों की इस शृंखला में, आप क्लस्टरिंग तकनीकों का उपयोग करके डेटा का विश्लेषण करने के नए तरीके जानेंगे। जब आपके डेटासेट में लेबल न हों, तब क्लस्टरिंग विशेष रूप से उपयोगी होती है। यदि उसमें लेबल मौजूद हैं, तो पिछले पाठों में सीखी गई वर्गीकरण तकनीकें अधिक उपयोगी हो सकती हैं। लेकिन जब आप बिना लेबल वाले डेटा को समूहों में बाँटना चाहते हैं, तो पैटर्न खोजने के लिए क्लस्टरिंग एक शानदार तरीका है।
 
-> ऐसे उपयोगी लो-कोड टूल्स हैं जो आपको क्लस्टरिंग मॉडल के साथ काम करना सिखा सकते हैं। इस कार्य के लिए [Azure ML का प्रयास करें](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> कुछ उपयोगी लो-कोड टूल हैं जो क्लस्टरिंग मॉडल के साथ काम करना सीखने में आपकी मदद कर सकते हैं। इस काम के लिए आज़माएँ [Azure ML](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## पाठ
 
 1. [क्लस्टरिंग का परिचय](1-Visualize/README.md)
-2. [K-मींस क्लस्टरिंग](2-K-Means/README.md)
+2. [K-Means क्लस्टरिंग](2-K-Means/README.md)
 
-## क्रेडिट्स
+## आभार
 
-यह पाठ [जेन लूपर](https://www.twitter.com/jenlooper) द्वारा 🎶 के साथ लिखा गया था, और [ऋषित दागली](https://rishit_dagli/) तथा [मुहम्मद साकिब खान इनान](https://twitter.com/Sakibinan) के उपयोगी समीक्षाओं के साथ।
+इन पाठों को 🎶 के साथ लिखा [Jen Looper](https://www.twitter.com/jenlooper) और उपयोगी समीक्षाएँ कीं [Rishit Dagli](https://twitter.com/rishit_dagli) और [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[नाइजीरियाई गाने](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) का डेटा सेट Spotify से स्क्रैप करके Kaggle से प्राप्त किया गया था।
+यह [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) डेटासेट Kaggle से लिया गया था और Spotify से स्क्रैप किया गया था।
 
-उपयोगी K-मींस उदाहरणों में इस [आइरिस एक्सप्लोरेशन](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), इस [परिचयात्मक नोटबुक](https://www.kaggle.com/prashant111/k-means-clustering-with-python), और इस [काल्पनिक NGO उदाहरण](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering) शामिल हैं, जिनसे इस पाठ को बनाने में मदद मिली।
+इस पाठ को तैयार करने में मददगार K-Means के उपयोगी उदाहरणों में यह शामिल है: [आइरिस डेटा की पड़ताल](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering); यह [परिचयात्मक नोटबुक](https://www.kaggle.com/prashant111/k-means-clustering-with-python); और Kaggle उपयोगकर्ता ankandash का एक काल्पनिक NGO उदाहरण, जो अब उपलब्ध नहीं है।
 
 ---
 

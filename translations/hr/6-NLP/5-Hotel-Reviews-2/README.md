@@ -1,22 +1,22 @@
-# Analiza sentimenta s recenzijama hotela
+# Analiza sentimenta recenzija hotela
 
-Sada kada ste detaljno istražili skup podataka, vrijeme je da filtrirate stupce i primijenite NLP tehnike na skup podataka kako biste dobili nove uvide o hotelima.
+Sada kada ste detaljno istražili skup podataka, vrijeme je da filtrirate stupce i zatim primijenite tehnike NLP-a na skup podataka kako biste stekli nove uvide o hotelima.
 
-## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Operacije filtriranja i analize sentimenta
+### Filtriranje i operacije analize sentimenta
 
-Kao što ste vjerojatno primijetili, skup podataka ima nekoliko problema. Neki stupci sadrže beskorisne informacije, dok se drugi čine netočnima. Ako su točni, nije jasno kako su izračunati, a odgovore ne možete neovisno provjeriti vlastitim izračunima.
+Kao što ste vjerojatno primijetili, skup podataka ima nekoliko problema. Neki stupci ispunjeni su beskorisnim informacijama, a drugi djeluju netočno. Ako su točni, nije jasno kako su izračunati, a odgovore nije moguće neovisno provjeriti vlastitim izračunima.
 
-## Vježba: malo više obrade podataka
+## Vježba: još malo obrade podataka
 
-Očistite podatke još malo. Dodajte stupce koji će biti korisni kasnije, promijenite vrijednosti u drugim stupcima i potpuno uklonite određene stupce.
+Još malo očistite podatke. Dodajte stupce koji će vam kasnije biti korisni, promijenite vrijednosti u drugim stupcima i potpuno uklonite određene stupce.
 
 1. Početna obrada stupaca
 
    1. Uklonite `lat` i `lng`
 
-   2. Zamijenite vrijednosti u `Hotel_Address` sljedećim vrijednostima (ako adresa sadrži ime grada i države, promijenite je tako da ostanu samo grad i država).
+   2. Zamijenite `Hotel_Address` vrijednosti sljedećim vrijednostima (ako adresa sadrži naziv grada i države, promijenite je tako da sadrži samo grad i državu).
 
       Ovo su jedini gradovi i države u skupu podataka:
 
@@ -53,7 +53,7 @@ Očistite podatke još malo. Dodajte stupce koji će biti korisni kasnije, promi
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Sada možete upitima dohvatiti podatke na razini države:
+      Sada možete postavljati upite za podatke na razini države:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -61,64 +61,64 @@ Očistite podatke još malo. Dodajte stupce koji će biti korisni kasnije, promi
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Netherlands |    105     |
-      | Barcelona, Spain       |    211     |
-      | London, United Kingdom |    400     |
-      | Milan, Italy           |    162     |
-      | Paris, France          |    458     |
-      | Vienna, Austria        |    158     |
+      | Amsterdam, Nizozemska |    105     |
+      | Barcelona, Španjolska       |    211     |
+      | London, Ujedinjeno Kraljevstvo |    400     |
+      | Milano, Italija           |    162     |
+      | Pariz, Francuska          |    458     |
+      | Beč, Austrija        |    158     |
 
-2. Obrada stupaca meta-recenzija hotela
+2. Obradite stupce s metapregledima hotela
 
-   1. Uklonite `Additional_Number_of_Scoring`
+  1. Uklonite `Additional_Number_of_Scoring`
 
-   2. Zamijenite `Total_Number_of_Reviews` ukupnim brojem recenzija za taj hotel koje su stvarno prisutne u skupu podataka 
+  1. Zamijenite `Total_Number_of_Reviews` ukupnim brojem recenzija za taj hotel koje se doista nalaze u skupu podataka 
 
-   3. Zamijenite `Average_Score` vlastitim izračunatim prosjekom
+  1. Zamijenite `Average_Score` vlastitim izračunatim rezultatom
 
-   ```python
+  ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Obrada stupaca recenzija
+3. Obradite stupce s recenzijama
 
    1. Uklonite `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` i `days_since_review`
 
-   2. Zadržite `Reviewer_Score`, `Negative_Review` i `Positive_Review` kakvi jesu
+   2. Zadržite `Reviewer_Score`, `Negative_Review`, a `Positive_Review` kakvi jesu,
      
-   3. Zadržite `Tags` za sada
+   3. Zadržite `Tags` zasad
 
-     - U sljedećem dijelu ćemo provesti dodatne operacije filtriranja na oznakama, a zatim će oznake biti uklonjene
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Obrada stupaca recenzenta
+4. Obradite stupce s recenzentima
 
-   1. Uklonite `Total_Number_of_Reviews_Reviewer_Has_Given`
+  1. Uklonite `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-   2. Zadržite `Reviewer_Nationality`
+  2. Zadržite `Reviewer_Nationality`
 
-### Stupac oznaka
+### Stupci s oznakama
 
-Stupac `Tag` je problematičan jer je popis (u tekstualnom obliku) pohranjen u stupcu. Nažalost, redoslijed i broj podsekcija u ovom stupcu nisu uvijek isti. Teško je ljudima identificirati točne fraze koje bi ih mogle zanimati, jer postoji 515.000 redaka i 1427 hotela, a svaki ima malo drugačije opcije koje recenzent može odabrati. Tu dolazi NLP do izražaja. Možete skenirati tekst i pronaći najčešće fraze te ih prebrojati.
+Stupac `Tag` problematičan je jer je popis (u tekstualnom obliku) pohranjen u stupcu. Nažalost, redoslijed i broj pododjeljaka u tom stupcu nisu uvijek isti. Čovjeku je teško prepoznati izraze koji ga zanimaju jer postoji 515 000 redaka i 1427 hotela, a svaki nudi malo drukčiji izbor koji recenzent može odabrati. Upravo tu NLP dolazi do izražaja. Možete pregledati tekst, pronaći najčešće izraze i prebrojiti ih.
 
-Nažalost, ne zanima nas pojedinačne riječi, već višerječne fraze (npr. *Poslovno putovanje*). Pokretanje algoritma za distribuciju frekvencije višerječnih fraza na tolikoj količini podataka (6762646 riječi) moglo bi potrajati iznimno dugo, ali bez pregleda podataka čini se da je to nužan trošak. Tu dolazi do izražaja istraživačka analiza podataka, jer ste vidjeli uzorak oznaka poput `[' Poslovno putovanje  ', ' Solo putnik ', ' Jednokrevetna soba ', ' Boravak od 5 noći ', ' Poslano s mobilnog uređaja ']`, možete početi postavljati pitanje je li moguće značajno smanjiti obradu koju morate obaviti. Srećom, jest - ali prvo morate slijediti nekoliko koraka kako biste utvrdili oznake od interesa.
+Nažalost, ne zanimaju nas pojedinačne riječi, nego izrazi sastavljeni od više riječi (npr. *Poslovno putovanje*). Pokretanje algoritma za izračun učestalosti višerječnih izraza na tolikoj količini podataka (6 762 646 riječi) moglo bi trajati iznimno dugo, ali bez uvida u podatke činilo bi se da je taj trošak neizbježan. Tu je korisna eksplorativna analiza podataka jer ste vidjeli neke oznake, primjerice `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , pa možete početi razmišljati o tome je li moguće znatno smanjiti količinu obrade koju morate obaviti. Srećom, moguće je — ali prvo trebate slijediti nekoliko koraka kako biste utvrdili koje vas oznake zanimaju.
 
 ### Filtriranje oznaka
 
-Zapamtite da je cilj skupa podataka dodati sentiment i stupce koji će vam pomoći odabrati najbolji hotel (za sebe ili možda za klijenta koji od vas traži da napravite bot za preporuku hotela). Morate se zapitati jesu li oznake korisne ili ne u konačnom skupu podataka. Evo jedne interpretacije (ako vam je skup podataka potreban iz drugih razloga, različite oznake bi mogle ostati/izaći iz odabira):
+Imajte na umu da je cilj skupa podataka dodati sentiment i stupce koji će vam pomoći da odaberete najbolji hotel (za sebe ili, možda, za klijenta koji vas je angažirao da izradite bota za preporuku hotela). Trebate se zapitati jesu li oznake korisne u konačnom skupu podataka. Evo jednog tumačenja (ako vam je skup podataka potreban iz drugih razloga, možda ćete zadržati drukčije oznake/od onih odabranih):
 
-1. Vrsta putovanja je relevantna i treba ostati
-2. Vrsta grupe gostiju je važna i treba ostati
-3. Vrsta sobe, apartmana ili studija u kojem je gost boravio nije relevantna (svi hoteli imaju otprilike iste sobe)
-4. Uređaj s kojeg je recenzija poslana nije relevantan
-5. Broj noći koje je recenzent boravio *mogao bi* biti relevantan ako dulji boravak povežete s većim zadovoljstvom hotelom, ali to je upitno i vjerojatno nije relevantno
+1. Vrsta putovanja je relevantna i treba je zadržati
+2. Vrsta skupine gostiju je važna i treba je zadržati
+3. Vrsta sobe, apartmana ili studija u kojem je gost boravio nije relevantna (svi hoteli uglavnom imaju iste sobe)
+4. Uređaj s kojeg je poslana recenzija nije relevantan
+5. Broj noćenja recenzenta *mogao bi* biti relevantan ako biste dulji boravak povezali s time da se gostu hotel više svidio, ali to je nategnuto i vjerojatno nevažno
 
-Ukratko, **zadržite 2 vrste oznaka i uklonite ostale**.
+Ukratko, **zadržite dvije vrste oznaka, a ostale uklonite**.
 
-Prvo, ne želite brojati oznake dok nisu u boljem formatu, što znači uklanjanje uglatih zagrada i navodnika. To možete učiniti na nekoliko načina, ali želite najbrži jer bi obrada velike količine podataka mogla potrajati dugo. Srećom, pandas ima jednostavan način za svaki od ovih koraka.
+Prvo ne želite prebrojavati oznake dok ne budu u prikladnijem formatu, što znači da trebate ukloniti uglate zagrade i navodnike. To možete učiniti na nekoliko načina, ali želite odabrati najbrži jer obrada velike količine podataka može dugo trajati. Srećom, pandas nudi jednostavan način za svaki od tih koraka.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Svaka oznaka postaje nešto poput: `Poslovno putovanje, Solo putnik, Jednokrevetna soba, Boravak od 5 noći, Poslano s mobilnog uređaja`. 
+Svaka oznaka postaje nešto poput: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Zatim nailazimo na problem. Neke recenzije ili redci imaju 5 stupaca, neke 3, neke 6. To je rezultat načina na koji je skup podataka stvoren i teško ga je popraviti. Želite dobiti frekvencijski broj svake fraze, ali one su u različitom redoslijedu u svakoj recenziji, pa brojanje može biti netočno, a hotel možda neće dobiti oznaku koja mu pripada.
+Zatim nailazimo na problem. Neke recenzije, odnosno retci, imaju 5 stupaca, neke 3, a neke 6. To je posljedica načina na koji je skup podataka izrađen i teško je to ispraviti. Želite izračunati učestalost svakog izraza, ali njihov je redoslijed drukčiji u svakoj recenziji, pa bi brojanje moglo biti netočno, a hotel možda neće dobiti oznaku koju zaslužuje.
 
-Umjesto toga, iskoristit ćete različit redoslijed u svoju korist, jer je svaka oznaka višerječna, ali također odvojena zarezom! Najjednostavniji način za to je stvaranje 6 privremenih stupaca, pri čemu se svaka oznaka umetne u stupac koji odgovara njezinom redoslijedu u oznaci. Zatim možete spojiti tih 6 stupaca u jedan veliki stupac i pokrenuti metodu `value_counts()` na rezultirajućem stupcu. Kada to ispišete, vidjet ćete da je bilo 2428 jedinstvenih oznaka. Evo malog uzorka:
+Umjesto toga, različit redoslijed iskoristit ćete u svoju korist jer se svaka oznaka sastoji od više riječi, ali su oznake međusobno odvojene zarezom! Najjednostavniji je način izraditi 6 privremenih stupaca i svaku oznaku umetnuti u stupac koji odgovara njezinu redoslijedu. Zatim možete spojiti tih 6 stupaca u jedan veliki stupac i primijeniti metodu `value_counts()` na dobivenom stupcu. Kad ispišete rezultate, vidjet ćete da postoje 2428 jedinstvenih oznaka. Evo malog uzorka:
 
-| Oznaka                          | Broj   |
-| ------------------------------- | ------ |
-| Rekreacijsko putovanje          | 417778 |
-| Poslano s mobilnog uređaja      | 307640 |
-| Par                             | 252294 |
-| Boravak od 1 noći               | 193645 |
-| Boravak od 2 noći               | 133937 |
-| Solo putnik                     | 108545 |
-| Boravak od 3 noći               | 95821  |
-| Poslovno putovanje              | 82939  |
-| Grupa                           | 65392  |
-| Obitelj s malom djecom          | 61015  |
-| Boravak od 4 noći               | 47817  |
-| Dvokrevetna soba                | 35207  |
-| Standardna dvokrevetna soba     | 32248  |
-| Superior dvokrevetna soba       | 31393  |
-| Obitelj sa starijom djecom      | 26349  |
-| Deluxe dvokrevetna soba         | 24823  |
-| Dvokrevetna ili twin soba       | 22393  |
-| Boravak od 5 noći               | 20845  |
-| Standardna dvokrevetna ili twin | 17483  |
-| Klasična dvokrevetna soba       | 16989  |
-| Superior dvokrevetna ili twin   | 13570  |
-| 2 sobe                          | 12393  |
+| Oznaka                            | Broj  |
+| ------------------------------ | ------ |
+| Putovanje u slobodno vrijeme                   | 417778 |
+| Poslano s mobilnog uređaja | 307640 |
+| Par                         | 252294 |
+| Boravak od 1 noći                 | 193645 |
+| Boravak od 2 noći                | 133937 |
+| Putnik koji putuje sam                  | 108545 |
+| Boravak od 3 noći                | 95821  |
+| Poslovno putovanje                  | 82939  |
+| Skupina                          | 65392  |
+| Obitelj s malom djecom     | 61015  |
+| Boravak od 4 noći                | 47817  |
+| Dvokrevetna soba                    | 35207  |
+| Standardna dvokrevetna soba           | 32248  |
+| Superior dvokrevetna soba           | 31393  |
+| Obitelj sa starijom djecom     | 26349  |
+| Deluxe dvokrevetna soba             | 24823  |
+| Dvokrevetna soba s bračnim ili odvojenim krevetima            | 22393  |
+| Boravak od 5 noći                | 20845  |
+| Standardna dvokrevetna soba s bračnim ili odvojenim krevetima   | 17483  |
+| Klasična dvokrevetna soba            | 16989  |
+| Superior dvokrevetna soba s bračnim ili odvojenim krevetima   | 13570  |
+| 2 sobe                        | 12393  |
 
-Neke od uobičajenih oznaka poput `Poslano s mobilnog uređaja` nisu nam korisne, pa bi bilo pametno ukloniti ih prije brojanja pojavljivanja fraza, ali to je tako brza operacija da ih možete ostaviti i ignorirati.
+Neke česte oznake, kao što je `Submitted from a mobile device` , za nas nisu korisne, pa bi ih možda bilo pametno ukloniti prije brojanja pojavljivanja izraza. No, budući da je to vrlo brza operacija, možete ih ostaviti i zanemariti.
 
-### Uklanjanje oznaka duljine boravka
+### Uklanjanje oznaka trajanja boravka
 
-Uklanjanje ovih oznaka je prvi korak, što malo smanjuje ukupan broj oznaka koje treba razmotriti. Napominjemo da ih ne uklanjate iz skupa podataka, već ih samo odlučujete ukloniti iz razmatranja kao vrijednosti koje treba brojati/zadržati u skupu podataka recenzija.
+Uklanjanje tih oznaka prvi je korak i njime se malo smanjuje ukupan broj oznaka koje treba razmotriti. Imajte na umu da ih ne uklanjate iz skupa podataka, već samo izuzimate iz razmatranja pri brojanju vrijednosti koje/se zadržavaju u skupu podataka s recenzijama.
 
-| Duljina boravka | Broj   |
-| --------------- | ------ |
-| Boravak od 1 noći | 193645 |
+| Trajanje boravka   | Broj  |
+| ---------------- | ------ |
+| Boravak od 1 noći   | 193645 |
 | Boravak od 2 noći | 133937 |
-| Boravak od 3 noći | 95821  |
+| Boravak od 3 noći  | 95821  |
 | Boravak od 4 noći | 47817  |
-| Boravak od 5 noći | 20845  |
+| Boravak od 5 noći  | 20845  |
 | Boravak od 6 noći | 9776   |
-| Boravak od 7 noći | 7399   |
+| Boravak od 7 noći  | 7399   |
 | Boravak od 8 noći | 2502   |
-| Boravak od 9 noći | 1293   |
+| Boravak od 9 noći  | 1293   |
 | ...              | ...    |
 
-Postoji veliki broj soba, apartmana, studija, stanova i tako dalje. Svi oni znače otprilike isto i nisu relevantni za vas, pa ih uklonite iz razmatranja.
+Postoji mnogo različitih soba, apartmana, studija i slično. Sve to uglavnom znači isto i nije vam relevantno, pa ih izuzmite iz razmatranja.
 
 | Vrsta sobe                  | Broj |
-| --------------------------- | ----- |
-| Dvokrevetna soba            | 35207 |
-| Standardna dvokrevetna soba | 32248 |
-| Superior dvokrevetna soba   | 31393 |
-| Deluxe dvokrevetna soba     | 24823 |
-| Dvokrevetna ili twin soba   | 22393 |
-| Standardna dvokrevetna ili twin | 17483 |
-| Klasična dvokrevetna soba   | 16989 |
-| Superior dvokrevetna ili twin | 13570 |
+| ----------------------------- | ----- |
+| Dvokrevetna soba                   | 35207 |
+| Standardna dvokrevetna soba         | 32248 |
+| Superior dvokrevetna soba          | 31393 |
+| Deluxe dvokrevetna soba           | 24823 |
+| Dvokrevetna soba s bračnim ili odvojenim krevetima           | 22393 |
+| Standardna dvokrevetna soba s bračnim ili odvojenim krevetima | 17483 |
+| Klasična dvokrevetna soba           | 16989 |
+| Superior dvokrevetna soba s bračnim ili odvojenim krevetima | 13570 |
 
-Na kraju, i ovo je sjajno (jer nije zahtijevalo puno obrade), ostat ćete s sljedećim *korisnim* oznakama:
+Konačno, i to je sjajno (jer obrada uopće nije dugo trajala), ostat će vam sljedeće *korisne* oznake:
 
-| Oznaka                                       | Broj   |
-| ------------------------------------------- | ------ |
-| Rekreacijsko putovanje                      | 417778 |
-| Par                                         | 252294 |
-| Solo putnik                                 | 108545 |
-| Poslovno putovanje                          | 82939  |
-| Grupa (kombinirano s Putnici s prijateljima)| 67535  |
-| Obitelj s malom djecom                      | 61015  |
-| Obitelj sa starijom djecom                  | 26349  |
-| S kućnim ljubimcem                          | 1405   |
+| Oznaka                                           | Broj  |
+| --------------------------------------------- | ------ |
+| Putovanje u slobodno vrijeme                                  | 417778 |
+| Par                                        | 252294 |
+| Putnik koji putuje sam                                | 108545 |
+| Poslovno putovanje                                 | 82939  |
+| Skupina (u kombinaciji s oznakom „Putnici s prijateljima”) | 67535  |
+| Obitelj s malom djecom                    | 61015  |
+| Obitelj sa starijom djecom                   | 26349  |
+| S kućnim ljubimcem                                   | 1405   |
 
-Možete tvrditi da je `Putnici s prijateljima` isto što i `Grupa` više-manje, i bilo bi pošteno kombinirati te dvije oznake kao gore. Kod za identifikaciju ispravnih oznaka nalazi se u [bilježnici s oznakama](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Mogli biste ustvrditi da je `Travellers with friends` isto što i `Group` u većoj ili manjoj mjeri, i bilo bi sasvim u redu spojiti te dvije oznake kao što je gore prikazano. Kod za prepoznavanje odgovarajućih oznaka nalazi se u [bilježnici Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Završni korak je stvaranje novih stupaca za svaku od ovih oznaka. Zatim, za svaki red recenzije, ako stupac `Tag` odgovara jednom od novih stupaca, dodajte 1, ako ne, dodajte 0. Krajnji rezultat bit će broj koliko je recenzenata odabralo ovaj hotel (u zbiru) za, recimo, poslovno naspram rekreacijskog putovanja, ili za dolazak s kućnim ljubimcem, i to su korisne informacije pri preporuci hotela.
+Posljednji je korak izraditi nove stupce za svaku od tih oznaka. Zatim za svaki redak recenzije, ako se `Tag` stupac podudara s jednim od novih stupaca, dodajte 1, a ako se ne podudara, dodajte 0. Rezultat će biti broj recenzenata koji su odabrali ovaj hotel (ukupno) za, primjerice, poslovno ili turističko putovanje, odnosno za boravak s kućnim ljubimcem. To su korisne informacije pri preporučivanju hotela.
 
 ```python
 # Process the Tags into new columns
@@ -225,10 +225,10 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ### Spremite datoteku
 
-Na kraju, spremite skup podataka kakav je sada s novim imenom.
+Na kraju spremite skup podataka u njegovu trenutačnom obliku pod novim nazivom.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
@@ -237,11 +237,11 @@ df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 
 ## Operacije analize sentimenta
 
-U ovom završnom dijelu primijenit ćete analizu sentimenta na stupce recenzija i spremiti rezultate u skup podataka.
+U ovom završnom odjeljku primijenit ćete analizu sentimenta na stupce s recenzijama i spremiti rezultate u skup podataka.
 
-## Vježba: učitajte i spremite filtrirane podatke
+## Vježba: učitavanje i spremanje filtriranih podataka
 
-Napominjemo da sada učitavate filtrirani skup podataka koji je spremljen u prethodnom dijelu, **ne** originalni skup podataka.
+Imajte na umu da sada učitavate filtrirani skup podataka koji je spremljen u prethodnom odjeljku, **a ne** izvorni skup podataka.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Uklanjanje stop riječi
+### Uklanjanje zaustavnih riječi
 
-Ako biste pokrenuli analizu sentimenta na stupcima negativnih i pozitivnih recenzija, to bi moglo potrajati dugo. Testirano na snažnom testnom prijenosnom računalu s brzim CPU-om, trajalo je 12 - 14 minuta ovisno o tome koja je biblioteka za analizu sentimenta korištena. To je (relativno) dugo vrijeme, pa vrijedi istražiti može li se ubrzati.
+Analiza sentimenta stupaca s negativnim i pozitivnim recenzijama mogla bi potrajati dugo. Testiranje na snažnom prijenosnom računalu s brzim CPU-om trajalo je 12–14 minuta, ovisno o upotrijebljenoj biblioteci za analizu sentimenta. To je (relativno) dugo, pa vrijedi istražiti može li se postupak ubrzati. 
 
-Uklanjanje stop riječi, odnosno uobičajenih engleskih riječi koje ne mijenjaju sentiment rečenice, prvi je korak. Uklanjanjem tih riječi analiza sentimenta trebala bi se brže izvršiti, ali ne biti manje točna (jer stop riječi ne utječu na sentiment, ali usporavaju analizu). 
+Uklanjanje zaustavnih riječi, odnosno uobičajenih engleskih riječi koje ne mijenjaju sentiment rečenice, prvi je korak. Njihovim uklanjanjem analiza sentimenta trebala bi se ubrzati, a da pritom ne bude manje točna (jer zaustavne riječi ne utječu na sentiment, ali usporavaju analizu). 
 
-Najduža negativna recenzija imala je 395 riječi, ali nakon uklanjanja stop riječi, ima 195 riječi.
+Najdulja negativna recenzija imala je 395 riječi, no nakon uklanjanja zaustavnih riječi ostalo ih je 195.
 
-Uklanjanje stop riječi također je brza operacija, uklanjanje stop riječi iz 2 stupca recenzija preko 515.000 redaka trajalo je 3,3 sekunde na testnom uređaju. Može potrajati malo više ili manje vremena ovisno o brzini vašeg CPU-a, RAM-u, imate li SSD ili ne, i nekim drugim čimbenicima. Relativna kratkoća operacije znači da, ako poboljšava vrijeme analize sentimenta, vrijedi je provesti.
+Uklanjanje zaustavnih riječi također je brza operacija: uklanjanje zaustavnih riječi iz 2 stupca s recenzijama u više od 515 000 redaka trajalo je 3,3 sekunde na testnom uređaju. Ovisno o brzini CPU-a vašeg uređaja, količini RAM-a, tome imate li SSD i drugim čimbenicima, postupak može trajati malo kraće ili dulje. Budući da operacija traje relativno kratko, isplati se ako ubrzava analizu sentimenta.
 
 ```python
 from nltk.corpus import stopwords
@@ -294,10 +294,11 @@ df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 
 ### Provođenje analize sentimenta
 
-Sada biste trebali izračunati analizu sentimenta za stupce negativnih i pozitivnih recenzija te spremiti rezultat u 2 nova stupca. Test sentimenta bit će usporedba s ocjenom recenzenta za istu recenziju. Na primjer, ako sentiment pokazuje da negativna recenzija ima sentiment 1 (iznimno pozitivan sentiment) i sentiment pozitivne recenzije također 1, ali recenzent je hotelu dao najnižu moguću ocjenu, tada tekst recenzije ne odgovara ocjeni ili analizator sentimenta nije mogao ispravno prepoznati sentiment. Trebali biste očekivati da će neki rezultati sentimenta biti potpuno pogrešni, a često će to biti objašnjivo, npr. recenzija bi mogla biti iznimno sarkastična "Naravno da sam OBOŽAVAO spavati u sobi bez grijanja" i analizator sentimenta misli da je to pozitivan sentiment, iako bi čovjek koji to čita znao da je to sarkazam.
-NLTK nudi različite analizatore sentimenta za učenje, a možete ih zamijeniti i provjeriti je li sentiment precizniji ili manje precizan. Ovdje se koristi VADER analiza sentimenta.
+Sada biste trebali izračunati analizu sentimenta za stupce s negativnim i pozitivnim recenzijama te pohraniti rezultate u 2 nova stupca. Rezultat analize sentimenta usporedit ćete s ocjenom recenzenta za istu recenziju. Primjerice, ako analiza sentimenta zaključi da negativna recenzija ima sentiment 1 (izrazito pozitivan sentiment) i da pozitivna recenzija ima sentiment 1, ali recenzent je hotelu dao najnižu moguću ocjenu, tada se tekst recenzije ne podudara s ocjenom ili analizator sentimenta nije uspio ispravno prepoznati sentiment. Očekujte da će neke ocjene sentimenta biti potpuno pogrešne, a često će za to postojati objašnjenje. Primjerice, recenzija može biti izrazito sarkastična: „Naravno da sam OBOŽAVAO spavati u sobi bez grijanja”, a analizator sentimenta protumačit će je kao pozitivan sentiment, iako bi čovjek koji je pročita prepoznao sarkazam. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, lipanj 2014.
+NLTK nudi različite analizatore sentimenta za učenje, a možete ih zamijeniti i provjeriti je li analiza sentimenta više ili manje točna. Ovdje se upotrebljava VADER za analizu sentimenta.
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Štedljiv model temeljen na pravilima za analizu sentimenta tekstova na društvenim mrežama. Osma međunarodna konferencija o weblogovima i društvenim mrežama (ICWSM-14). Ann Arbor, MI, lipanj 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Kasnije u programu, kada budete spremni za izračunavanje sentimenta, možete ga primijeniti na svaku recenziju na sljedeći način:
+Kasnije u programu, kada budete spremni izračunati sentiment, možete ga primijeniti na svaku recenziju ovako:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Ovo traje otprilike 120 sekundi na mom računalu, ali vrijeme će varirati ovisno o računalu. Ako želite ispisati rezultate i provjeriti odgovara li sentiment recenziji:
+To na mom računalu traje približno 120 sekundi, ali vrijeme će se razlikovati od računala do računala. Ako želite ispisati rezultate i provjeriti odgovara li sentiment recenziji:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Posljednja stvar koju trebate učiniti s datotekom prije nego što je upotrijebite u izazovu jest spremiti je! Također biste trebali razmisliti o preuređivanju svih novih stupaca kako bi bili lakši za rad (za čovjeka, to je kozmetička promjena).
+Posljednje što trebate učiniti s datotekom prije nego što je upotrijebite u izazovu jest spremiti je! Trebali biste razmotriti i promjenu redoslijeda svih novih stupaca kako bi se s njima lakše radilo (za čovjeka; riječ je o kozmetičkoj promjeni).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Trebali biste pokrenuti cijeli kod za [bilježnicu analize](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (nakon što ste pokrenuli [bilježnicu za filtriranje](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) kako biste generirali datoteku Hotel_Reviews_Filtered.csv).
+Trebali biste pokrenuti cijeli kod za [bilježnicu za analizu](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (nakon što pokrenete [svoju bilježnicu za filtriranje](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) da biste generirali Hotel_Reviews_Filtered.csv datoteku).
 
-Za pregled, koraci su:
+Ukratko, koraci su sljedeći:
 
-1. Izvorna datoteka **Hotel_Reviews.csv** istražena je u prethodnoj lekciji pomoću [bilježnice za istraživanje](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv filtriran je pomoću [bilježnice za filtriranje](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), što rezultira datotekom **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv obrađen je pomoću [bilježnice za analizu sentimenta](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb), što rezultira datotekom **Hotel_Reviews_NLP.csv**
-4. Koristite Hotel_Reviews_NLP.csv u NLP izazovu u nastavku
+1. Izvorna datoteka skupa podataka **Hotel_Reviews.csv** istražuje se u prethodnoj lekciji pomoću [bilježnice za istraživanje](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv filtrira se pomoću [bilježnice za filtriranje](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) što daje **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv obrađuje se pomoću [bilježnice za analizu sentimenta](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) što daje **Hotel_Reviews_NLP.csv**
+4. Upotrijebite Hotel_Reviews_NLP.csv u NLP izazovu u nastavku
 
 ### Zaključak
 
-Kada ste započeli, imali ste skup podataka sa stupcima i podacima, ali ne sve od njih mogli ste provjeriti ili koristiti. Istražili ste podatke, filtrirali ono što vam nije potrebno, pretvorili oznake u nešto korisno, izračunali vlastite prosjeke, dodali stupce sentimenta i, nadamo se, naučili nešto zanimljivo o obradi prirodnog teksta.
+Na početku ste imali skup podataka sa stupcima i podacima, ali nije se sve moglo provjeriti ili upotrijebiti. Istražili ste podatke, izdvojili ono što vam nije potrebno, pretvorili oznake u nešto korisno, izračunali vlastite prosjeke, dodali stupce sa sentimentom i, nadamo se, naučili nešto zanimljivo o obradi prirodnog teksta.
 
-## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Izazov
 
-Sada kada ste analizirali svoj skup podataka za sentiment, pokušajte koristiti strategije koje ste naučili u ovom kurikulumu (možda klasteriranje?) kako biste odredili obrasce vezane uz sentiment.
+Sada kada ste analizirali sentiment u svojem skupu podataka, pokušajte primijeniti strategije koje ste naučili u ovom kurikulumu (možda grupiranje?) kako biste utvrdili obrasce povezane sa sentimentom. 
 
 ## Pregled i samostalno učenje
 
-Proučite [ovaj modul na Learn platformi](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) kako biste saznali više i koristili različite alate za istraživanje sentimenta u tekstu.
-
-## Zadatak
+Prođite [ovaj modul Learn](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) kako biste saznali više i upotrijebili različite alate za istraživanje sentimenta u tekstu.
+## Zadatak 
 
 [Isprobajte drugi skup podataka](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prijevod [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

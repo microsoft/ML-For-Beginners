@@ -1,619 +1,913 @@
 {
   "1-Introduction/1-intro-to-ML/README.md": {
-    "original_hash": "3a6394c6f5ce3f8aee8211e92eaf9ef0",
-    "translation_date": "2026-05-26T22:11:53+00:00",
+    "original_hash": "f9918135426ea76f6d3a4a24764a01cb8e6912d0a1da37d2903120953547b4ca",
+    "translation_date": "2026-12-20T01:50:36+00:00",
     "source_file": "1-Introduction/1-intro-to-ML/README.md",
     "language_code": "sr"
   },
   "1-Introduction/1-intro-to-ML/assignment.md": {
-    "original_hash": "4c4698044bb8af52cfb6388a4ee0e53b",
-    "translation_date": "2025-09-05T12:50:20+00:00",
+    "original_hash": "08f092ff781264f7de2331a15f008141219c60209715c305107fb1a19e79cb17",
+    "translation_date": "2026-12-20T01:50:44+00:00",
     "source_file": "1-Introduction/1-intro-to-ML/assignment.md",
     "language_code": "sr"
   },
   "1-Introduction/2-history-of-ML/README.md": {
-    "original_hash": "e6b5247d6b4dc821434070bdb58e8285",
-    "translation_date": "2026-09-15T01:25:12+00:00",
+    "original_hash": "6ff8e626ff1b16b520c045fcfe2da0c62efcf4b278ba4f81d1bea9bd2ca2fec3",
+    "translation_date": "2026-12-20T01:51:07+00:00",
     "source_file": "1-Introduction/2-history-of-ML/README.md",
     "language_code": "sr"
   },
   "1-Introduction/2-history-of-ML/assignment.md": {
-    "original_hash": "eb6e4d5afd1b21a57d2b9e6d0aac3969",
-    "translation_date": "2025-09-05T12:55:44+00:00",
+    "original_hash": "8df7879caab5e25a5f665b02fb22e6d5c3e58a20552fb31682ab85fb505fa5a8",
+    "translation_date": "2026-12-20T01:51:11+00:00",
     "source_file": "1-Introduction/2-history-of-ML/assignment.md",
     "language_code": "sr"
   },
   "1-Introduction/3-fairness/README.md": {
-    "original_hash": "0c620ca2c6d2828e9a838ecec5f01265",
-    "translation_date": "2026-09-15T01:24:17+00:00",
+    "original_hash": "9893f141ac1f25d05ad9b0ed750c0f38322d29d5926f3863e29eabd4c6c50b22",
+    "translation_date": "2026-12-20T01:49:35+00:00",
     "source_file": "1-Introduction/3-fairness/README.md",
     "language_code": "sr"
   },
   "1-Introduction/3-fairness/assignment.md": {
-    "original_hash": "c81d9affadb89d017d610eadeb6c84f9",
-    "translation_date": "2026-02-28T09:44:18+00:00",
+    "original_hash": "d03c264893b99bdde7e62b8a45654d63670b156f555b9bd5e9c1e68d8f21303e",
+    "translation_date": "2026-12-20T01:49:42+00:00",
     "source_file": "1-Introduction/3-fairness/assignment.md",
     "language_code": "sr"
   },
   "1-Introduction/4-techniques-of-ML/README.md": {
-    "original_hash": "84b1715a6be62ef1697351dcc5d7b567",
-    "translation_date": "2026-04-26T18:46:41+00:00",
+    "original_hash": "0ff6be4771d40b707b9fc98131e19c9244fff6bb9aa081ba58297963defdecce",
+    "translation_date": "2026-12-20T01:50:05+00:00",
     "source_file": "1-Introduction/4-techniques-of-ML/README.md",
     "language_code": "sr"
   },
   "1-Introduction/4-techniques-of-ML/assignment.md": {
-    "original_hash": "70d65aeddc06170bc1aed5b27805f930",
-    "translation_date": "2025-09-05T12:46:05+00:00",
+    "original_hash": "fc9c63bd9af3a018c1c28cb4afae4319d31bcc32cfb81593cb8638113fe17f00",
+    "translation_date": "2026-12-20T01:50:10+00:00",
     "source_file": "1-Introduction/4-techniques-of-ML/assignment.md",
     "language_code": "sr"
   },
   "1-Introduction/README.md": {
-    "original_hash": "c756417e83606460937e5b8f1c851524",
-    "translation_date": "2026-04-11T21:46:08+00:00",
+    "original_hash": "3f6aa980bcff6d0e3048db02a785e152291e460d528ba10a6f242962e37f8c59",
+    "translation_date": "2026-12-20T01:34:07+00:00",
     "source_file": "1-Introduction/README.md",
     "language_code": "sr"
   },
   "2-Regression/1-Tools/README.md": {
-    "original_hash": "1f4f6c95404d528041bcc36784771084",
-    "translation_date": "2026-09-15T01:26:08+00:00",
+    "original_hash": "901f5ad28f71ce80a901954c91033a97977f93634c5c91cb72e727f0b91859ce",
+    "translation_date": "2026-12-20T01:44:27+00:00",
     "source_file": "2-Regression/1-Tools/README.md",
     "language_code": "sr"
   },
   "2-Regression/1-Tools/assignment.md": {
-    "original_hash": "74a5cf83e4ebc302afbcbc4f418afd0a",
-    "translation_date": "2025-09-05T11:43:58+00:00",
+    "original_hash": "d43ea022b2f842abf197d38705e826a90fdddf7a54810c9efd95a961d28e3486",
+    "translation_date": "2026-12-20T01:44:39+00:00",
     "source_file": "2-Regression/1-Tools/assignment.md",
     "language_code": "sr"
   },
+  "2-Regression/1-Tools/notebook.ipynb": {
+    "original_hash": "5e97c3294429f111a610292819543ada986cbd20445888a336d9732647e4a54e",
+    "translation_date": "2026-12-20T00:10:08+00:00",
+    "source_file": "2-Regression/1-Tools/notebook.ipynb",
+    "language_code": "sr"
+  },
   "2-Regression/1-Tools/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T11:44:40+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:45:24+00:00",
     "source_file": "2-Regression/1-Tools/solution/Julia/README.md",
     "language_code": "sr"
   },
+  "2-Regression/1-Tools/solution/R/lesson_1-R.ipynb": {
+    "original_hash": "9be40ebc6fb675e4a017766b96db83565f784836cba90ec9335011f43879229b",
+    "translation_date": "2026-12-20T00:18:21+00:00",
+    "source_file": "2-Regression/1-Tools/solution/R/lesson_1-R.ipynb",
+    "language_code": "sr"
+  },
+  "2-Regression/1-Tools/solution/notebook.ipynb": {
+    "original_hash": "1cc78a2bb7c8840ec445cb3ccef712e300225457e2221ed05aa4ab46c00b3963",
+    "translation_date": "2026-12-20T00:16:53+00:00",
+    "source_file": "2-Regression/1-Tools/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "2-Regression/2-Data/README.md": {
-    "original_hash": "a58b2c4d16c6b122643391745ac15af6",
-    "translation_date": "2026-07-14T01:44:35+00:00",
+    "original_hash": "869cf5b2dc8a7f39aea0347d4226a58caf646b3d2580bc1356f56e22b8c09a84",
+    "translation_date": "2026-12-20T01:45:09+00:00",
     "source_file": "2-Regression/2-Data/README.md",
     "language_code": "sr"
   },
   "2-Regression/2-Data/assignment.md": {
-    "original_hash": "4485a1ed4dd1b5647365e3d87456515d",
-    "translation_date": "2025-09-05T11:48:45+00:00",
+    "original_hash": "6de29d6bdb0691f8f3d9637fef563962e17f5fa3bbe029d9932266f4b5771eda",
+    "translation_date": "2026-12-20T01:45:17+00:00",
     "source_file": "2-Regression/2-Data/assignment.md",
     "language_code": "sr"
   },
+  "2-Regression/2-Data/notebook.ipynb": {
+    "original_hash": "5aa9c5fc7cd79fe4b3cb2dfdba206755bcab646dfc1597dea102c95c6c611e25",
+    "translation_date": "2026-12-20T00:10:09+00:00",
+    "source_file": "2-Regression/2-Data/notebook.ipynb",
+    "language_code": "sr"
+  },
   "2-Regression/2-Data/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T11:49:17+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:45:26+00:00",
     "source_file": "2-Regression/2-Data/solution/Julia/README.md",
     "language_code": "sr"
   },
+  "2-Regression/2-Data/solution/R/lesson_2-R.ipynb": {
+    "original_hash": "f9086afe4fbcc405083fb834a5928d8dd679195080aac7b6b6830d547a89f7f0",
+    "translation_date": "2026-12-20T00:21:25+00:00",
+    "source_file": "2-Regression/2-Data/solution/R/lesson_2-R.ipynb",
+    "language_code": "sr"
+  },
   "2-Regression/2-Data/solution/notebook.ipynb": {
-    "original_hash": "96b95f8cf473481f2f371de8156f1571",
-    "translation_date": "2026-07-14T01:37:54+00:00",
+    "original_hash": "c33f60baec33b479b6e0e413837cd09ad6cd78bcb9a4353979e223970e116832",
+    "translation_date": "2026-12-20T00:18:32+00:00",
     "source_file": "2-Regression/2-Data/solution/notebook.ipynb",
     "language_code": "sr"
   },
   "2-Regression/3-Linear/README.md": {
-    "original_hash": "8b776e731c35b171d316d01d0e7b1369",
-    "translation_date": "2026-04-26T18:46:09+00:00",
+    "original_hash": "ef62c19e062a200ecfe1a9b500f2b4a5c19d00971a7cd55d3e968b45f8c3b278",
+    "translation_date": "2026-12-20T01:43:06+00:00",
     "source_file": "2-Regression/3-Linear/README.md",
     "language_code": "sr"
   },
   "2-Regression/3-Linear/assignment.md": {
-    "original_hash": "cc471fa89c293bc735dd3a9a0fb79b1b",
-    "translation_date": "2025-09-05T11:32:12+00:00",
+    "original_hash": "673766b49cbc5cf9370e6fec5ddc6fc77a8227441f781a88fb11da36429270b1",
+    "translation_date": "2026-12-20T01:43:10+00:00",
     "source_file": "2-Regression/3-Linear/assignment.md",
     "language_code": "sr"
   },
+  "2-Regression/3-Linear/notebook.ipynb": {
+    "original_hash": "29ca6495bfc4ebb35c7252410358a1e0d3ed57fffb01dda2ad941919f32387a3",
+    "translation_date": "2026-12-20T00:10:02+00:00",
+    "source_file": "2-Regression/3-Linear/notebook.ipynb",
+    "language_code": "sr"
+  },
   "2-Regression/3-Linear/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T11:32:49+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:45:20+00:00",
     "source_file": "2-Regression/3-Linear/solution/Julia/README.md",
     "language_code": "sr"
   },
+  "2-Regression/3-Linear/solution/R/lesson_3-R.ipynb": {
+    "original_hash": "ad2575c653f9c6c608d6537ac98ff7bc1c2b672f764e4149ec3d697418f45dc8",
+    "translation_date": "2026-12-20T00:14:07+00:00",
+    "source_file": "2-Regression/3-Linear/solution/R/lesson_3-R.ipynb",
+    "language_code": "sr"
+  },
   "2-Regression/3-Linear/solution/notebook.ipynb": {
-    "original_hash": "6781223ffbe8cfdaa38d0200f08e1288",
-    "translation_date": "2026-04-26T18:44:14+00:00",
+    "original_hash": "9afe6659176eee1518ba35311fc7b566ca77873f3c3d29873cc7870e2100b890",
+    "translation_date": "2026-12-20T00:10:46+00:00",
     "source_file": "2-Regression/3-Linear/solution/notebook.ipynb",
     "language_code": "sr"
   },
   "2-Regression/4-Logistic/README.md": {
-    "original_hash": "abf86d845c84330bce205a46b382ec88",
-    "translation_date": "2025-09-05T11:33:09+00:00",
+    "original_hash": "8e2711ad7be8748618a0875a48abedf13260d67c1bed489dc45f62cb0fd72c70",
+    "translation_date": "2026-12-20T01:43:50+00:00",
     "source_file": "2-Regression/4-Logistic/README.md",
     "language_code": "sr"
   },
   "2-Regression/4-Logistic/assignment.md": {
-    "original_hash": "8af40209a41494068c1f42b14c0b450d",
-    "translation_date": "2025-09-05T11:38:50+00:00",
+    "original_hash": "4dae5088f37acad9c6b563b8040777ce46d4b3ffdff81fae0efa5a124e0b0afe",
+    "translation_date": "2026-12-20T01:43:55+00:00",
     "source_file": "2-Regression/4-Logistic/assignment.md",
     "language_code": "sr"
   },
+  "2-Regression/4-Logistic/notebook.ipynb": {
+    "original_hash": "61a52770debd412f633412a3d9197fcd3397dd708d1d5869632dc944d5f13870",
+    "translation_date": "2026-12-20T00:10:04+00:00",
+    "source_file": "2-Regression/4-Logistic/notebook.ipynb",
+    "language_code": "sr"
+  },
   "2-Regression/4-Logistic/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T11:39:24+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:45:22+00:00",
     "source_file": "2-Regression/4-Logistic/solution/Julia/README.md",
     "language_code": "sr"
   },
+  "2-Regression/4-Logistic/solution/R/lesson_4-R.ipynb": {
+    "original_hash": "add39f50e49194f503bd4be6124f1a57c1444756905cee9f2b5c2500ea4a1963",
+    "translation_date": "2026-12-20T00:16:37+00:00",
+    "source_file": "2-Regression/4-Logistic/solution/R/lesson_4-R.ipynb",
+    "language_code": "sr"
+  },
+  "2-Regression/4-Logistic/solution/notebook.ipynb": {
+    "original_hash": "f789182b1e305e863ea8d437a9916ff0b3ca0414c0d98c46cad2513aa2511533",
+    "translation_date": "2026-12-20T00:14:23+00:00",
+    "source_file": "2-Regression/4-Logistic/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "2-Regression/README.md": {
-    "original_hash": "508582278dbb8edd2a8a80ac96ef416c",
-    "translation_date": "2025-09-05T11:24:51+00:00",
+    "original_hash": "c414523b06e11976ad758c87ed8e60011c72c77ebaedefd3b173535e9ec0d222",
+    "translation_date": "2026-12-20T01:33:38+00:00",
     "source_file": "2-Regression/README.md",
     "language_code": "sr"
   },
   "3-Web-App/1-Web-App/README.md": {
-    "original_hash": "e0b75f73e4a90d45181dc5581fe2ef5c",
-    "translation_date": "2025-09-05T12:57:25+00:00",
+    "original_hash": "495c31080a1b46c904589266c248b15018d38f694684791572003738f6f57373",
+    "translation_date": "2026-12-20T01:45:55+00:00",
     "source_file": "3-Web-App/1-Web-App/README.md",
     "language_code": "sr"
   },
   "3-Web-App/1-Web-App/assignment.md": {
-    "original_hash": "a8e8ae10be335cbc745b75ee552317ff",
-    "translation_date": "2025-09-05T13:01:03+00:00",
+    "original_hash": "410a4749431f1154bcf58a646fc07f8ac8654fd4aa18c45398db92b77ddbd00f",
+    "translation_date": "2026-12-20T01:45:59+00:00",
     "source_file": "3-Web-App/1-Web-App/assignment.md",
     "language_code": "sr"
   },
+  "3-Web-App/1-Web-App/notebook.ipynb": {
+    "original_hash": "017ebc6c67cc2800090c60d6e94a229fafa38d87be33b2ec3a11c7c9cf5810a3",
+    "translation_date": "2026-12-20T00:21:29+00:00",
+    "source_file": "3-Web-App/1-Web-App/notebook.ipynb",
+    "language_code": "sr"
+  },
+  "3-Web-App/1-Web-App/solution/notebook.ipynb": {
+    "original_hash": "dd7254221e525ca6f2b0d9874e13ecdafce27e28b8d7a46b3f171a42e48f4d86",
+    "translation_date": "2026-12-20T00:21:32+00:00",
+    "source_file": "3-Web-App/1-Web-App/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "3-Web-App/README.md": {
-    "original_hash": "9836ff53cfef716ddfd70e06c5f43436",
-    "translation_date": "2025-09-05T12:56:24+00:00",
+    "original_hash": "d1dba8a7e01ee08a34748052ab15a406a721963667446139745e7f48f99dad8d",
+    "translation_date": "2026-12-20T01:33:45+00:00",
     "source_file": "3-Web-App/README.md",
     "language_code": "sr"
   },
   "4-Classification/1-Introduction/README.md": {
-    "original_hash": "aaf391d922bd6de5efba871d514c6d47",
-    "translation_date": "2025-09-05T13:16:59+00:00",
+    "original_hash": "3da645cd419911d8ba96cdee4ca77de77dff9411a08290c5e913a6589b35e274",
+    "translation_date": "2026-12-20T01:38:34+00:00",
     "source_file": "4-Classification/1-Introduction/README.md",
     "language_code": "sr"
   },
   "4-Classification/1-Introduction/assignment.md": {
-    "original_hash": "b2a01912beb24cfb0007f83594dba801",
-    "translation_date": "2025-09-05T13:20:19+00:00",
+    "original_hash": "b9c20eb9567036335f513c257bfb507b47e054949d3c3cfe9720db7739891f40",
+    "translation_date": "2026-12-20T01:38:40+00:00",
     "source_file": "4-Classification/1-Introduction/assignment.md",
     "language_code": "sr"
   },
+  "4-Classification/1-Introduction/notebook.ipynb": {
+    "original_hash": "e4b90b960317f5fad9dadaf488e36d37cc74f5b9d5b43ae0ad0b6f1fff0baebe",
+    "translation_date": "2026-12-20T00:03:24+00:00",
+    "source_file": "4-Classification/1-Introduction/notebook.ipynb",
+    "language_code": "sr"
+  },
   "4-Classification/1-Introduction/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T13:21:06+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:38:47+00:00",
     "source_file": "4-Classification/1-Introduction/solution/Julia/README.md",
     "language_code": "sr"
   },
+  "4-Classification/1-Introduction/solution/R/lesson_10-R.ipynb": {
+    "original_hash": "be39ece86363f47066393cfadeaa49c91017ded003139d95130b02c8e5eed782",
+    "translation_date": "2026-12-20T00:09:37+00:00",
+    "source_file": "4-Classification/1-Introduction/solution/R/lesson_10-R.ipynb",
+    "language_code": "sr"
+  },
+  "4-Classification/1-Introduction/solution/notebook.ipynb": {
+    "original_hash": "123c1938d73315db57ebf695b2b5af1b67bf99f3afc92f752c32aa8e29ee2b5c",
+    "translation_date": "2026-12-20T00:07:39+00:00",
+    "source_file": "4-Classification/1-Introduction/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "4-Classification/2-Classifiers-1/README.md": {
-    "original_hash": "cb761595e5b6c42b99bb81bd13683311",
-    "translation_date": "2026-04-20T19:10:40+00:00",
+    "original_hash": "665caf510bd419a079bbe3975f83d9d3961ef334256c02d910d492f2afec8f58",
+    "translation_date": "2026-12-20T01:37:46+00:00",
     "source_file": "4-Classification/2-Classifiers-1/README.md",
     "language_code": "sr"
   },
   "4-Classification/2-Classifiers-1/assignment.md": {
-    "original_hash": "de6025f96841498b0577e9d1aee18d1f",
-    "translation_date": "2025-09-05T13:08:33+00:00",
+    "original_hash": "aa82962c1b2a3db630d1f0807165567b1a6fd64ca577f96c421fbc1b06cd12f6",
+    "translation_date": "2026-12-20T01:37:51+00:00",
     "source_file": "4-Classification/2-Classifiers-1/assignment.md",
     "language_code": "sr"
   },
+  "4-Classification/2-Classifiers-1/notebook.ipynb": {
+    "original_hash": "f1eedf783dfd11b6c58593b2178f28b9600d140102a56c97edcfc7747b92887f",
+    "translation_date": "2026-12-20T00:03:19+00:00",
+    "source_file": "4-Classification/2-Classifiers-1/notebook.ipynb",
+    "language_code": "sr"
+  },
   "4-Classification/2-Classifiers-1/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T13:09:36+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:38:45+00:00",
     "source_file": "4-Classification/2-Classifiers-1/solution/Julia/README.md",
     "language_code": "sr"
   },
+  "4-Classification/2-Classifiers-1/solution/R/lesson_11-R.ipynb": {
+    "original_hash": "973f1fd6e0aa4db4f8916aef44fda001d22dce62e75465ddc917628648a6b391",
+    "translation_date": "2026-12-20T00:07:18+00:00",
+    "source_file": "4-Classification/2-Classifiers-1/solution/R/lesson_11-R.ipynb",
+    "language_code": "sr"
+  },
+  "4-Classification/2-Classifiers-1/solution/notebook.ipynb": {
+    "original_hash": "e6b39757236f9b90409506a9837ed99aca8366ac060acd10f53be98fbefeba7e",
+    "translation_date": "2026-12-20T00:05:37+00:00",
+    "source_file": "4-Classification/2-Classifiers-1/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "4-Classification/3-Classifiers-2/README.md": {
-    "original_hash": "d94438d71164b0ff68002812aed1a8b4",
-    "translation_date": "2026-02-28T09:45:38+00:00",
+    "original_hash": "38fd8b3763c06998fa7e130dc4c418b827c96da1c18a4d17044b1de4caf441be",
+    "translation_date": "2026-12-20T01:37:18+00:00",
     "source_file": "4-Classification/3-Classifiers-2/README.md",
     "language_code": "sr"
   },
   "4-Classification/3-Classifiers-2/assignment.md": {
-    "original_hash": "58dfdaf79fb73f7d34b22bdbacf57329",
-    "translation_date": "2025-09-05T13:15:54+00:00",
+    "original_hash": "ebfefa0db1828e000fb0a8e6f4cdb896c969e32d1ab59c9e54d88967885c9dfc",
+    "translation_date": "2026-12-20T01:37:23+00:00",
     "source_file": "4-Classification/3-Classifiers-2/assignment.md",
     "language_code": "sr"
   },
   "4-Classification/3-Classifiers-2/notebook.ipynb": {
-    "original_hash": "624ca6cf73d3548ff1b3059e413fa4cd",
-    "translation_date": "2026-02-28T09:42:25+00:00",
+    "original_hash": "0d41e61fdb3b3cbd3c52fe10af20f1a73ab48da745c3a3c97e293eb1c336a35d",
+    "translation_date": "2026-12-20T00:03:17+00:00",
     "source_file": "4-Classification/3-Classifiers-2/notebook.ipynb",
     "language_code": "sr"
   },
   "4-Classification/3-Classifiers-2/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T13:16:39+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:38:43+00:00",
     "source_file": "4-Classification/3-Classifiers-2/solution/Julia/README.md",
     "language_code": "sr"
   },
+  "4-Classification/3-Classifiers-2/solution/R/lesson_12-R.ipynb": {
+    "original_hash": "63188944de6cf2dcfab6b054122730660d62c866a3c13874debfd72c74cd5952",
+    "translation_date": "2026-12-20T00:05:35+00:00",
+    "source_file": "4-Classification/3-Classifiers-2/solution/R/lesson_12-R.ipynb",
+    "language_code": "sr"
+  },
   "4-Classification/3-Classifiers-2/solution/notebook.ipynb": {
-    "original_hash": "382c1f542f31fcc58137ce6d14751413",
-    "translation_date": "2026-04-24T11:22:06+00:00",
+    "original_hash": "bd0834209cc2afba2697b2c43eddc18b3ed5f2947f3cf8341a556f106cb289e0",
+    "translation_date": "2026-12-20T00:03:34+00:00",
     "source_file": "4-Classification/3-Classifiers-2/solution/notebook.ipynb",
     "language_code": "sr"
   },
   "4-Classification/4-Applied/README.md": {
-    "original_hash": "61bdec27ed2da8b098cd9065405d9bb0",
-    "translation_date": "2025-09-05T13:09:58+00:00",
+    "original_hash": "184073b3f9073453129d54bfdfc5dfa4b665933e47b4279e27489f8ae81d0945",
+    "translation_date": "2026-12-20T01:38:09+00:00",
     "source_file": "4-Classification/4-Applied/README.md",
     "language_code": "sr"
   },
   "4-Classification/4-Applied/assignment.md": {
-    "original_hash": "799ed651e2af0a7cad17c6268db11578",
-    "translation_date": "2025-09-05T13:13:09+00:00",
+    "original_hash": "eb68e8601cdb0e672a3b4e22e8921b6b7e13a8597b27bf0b91578beaf59e58ed",
+    "translation_date": "2026-12-20T01:38:14+00:00",
     "source_file": "4-Classification/4-Applied/assignment.md",
     "language_code": "sr"
   },
+  "4-Classification/4-Applied/notebook.ipynb": {
+    "original_hash": "6fa64d73214c8d5f9fcad800dfdbc8fb1e0d17af5ed620c4a984e611b7c135d8",
+    "translation_date": "2026-12-20T00:03:22+00:00",
+    "source_file": "4-Classification/4-Applied/notebook.ipynb",
+    "language_code": "sr"
+  },
+  "4-Classification/4-Applied/solution/notebook.ipynb": {
+    "original_hash": "7cb1689ed96f0501ba5330eba965887084090442007cb8144a59b2025ff6f053",
+    "translation_date": "2026-12-20T00:07:20+00:00",
+    "source_file": "4-Classification/4-Applied/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "4-Classification/README.md": {
-    "original_hash": "74e809ffd1e613a1058bbc3e9600859e",
-    "translation_date": "2025-09-05T13:02:55+00:00",
+    "original_hash": "769d528600d0d1ca886ced2714583ee075995ce20156ad316ea20a40d3c90ae7",
+    "translation_date": "2026-12-20T01:33:18+00:00",
     "source_file": "4-Classification/README.md",
     "language_code": "sr"
   },
   "5-Clustering/1-Visualize/README.md": {
-    "original_hash": "08b00d9fbffc667a7fe7fc19ac00dfbd",
-    "translation_date": "2026-05-26T22:11:15+00:00",
+    "original_hash": "c637e2eb7af579acdbe93ca88ddad2aedac72d1c3de78e962d220bdf60a97281",
+    "translation_date": "2026-12-20T01:36:52+00:00",
     "source_file": "5-Clustering/1-Visualize/README.md",
     "language_code": "sr"
   },
   "5-Clustering/1-Visualize/assignment.md": {
-    "original_hash": "589fa015a5e7d9e67bd629f7d47b53de",
-    "translation_date": "2025-09-05T12:17:06+00:00",
+    "original_hash": "29c40406a87354ce4d0b0b256476d5298b3f7c90a4197a7964e9f8836e188814",
+    "translation_date": "2026-12-20T01:36:58+00:00",
     "source_file": "5-Clustering/1-Visualize/assignment.md",
     "language_code": "sr"
   },
+  "5-Clustering/1-Visualize/notebook.ipynb": {
+    "original_hash": "d75cbf47c8d1391b443e7d817fe3b10f6829818be73516956fc48efd46516508",
+    "translation_date": "2026-12-19T23:58:43+00:00",
+    "source_file": "5-Clustering/1-Visualize/notebook.ipynb",
+    "language_code": "sr"
+  },
   "5-Clustering/1-Visualize/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T12:17:48+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:37:03+00:00",
     "source_file": "5-Clustering/1-Visualize/solution/Julia/README.md",
     "language_code": "sr"
   },
+  "5-Clustering/1-Visualize/solution/R/lesson_14-R.ipynb": {
+    "original_hash": "27be1ef8ffb3cc194f1c54510b6a7dcbbc8d8aa031504e983fd34560be8a6319",
+    "translation_date": "2026-12-20T00:03:15+00:00",
+    "source_file": "5-Clustering/1-Visualize/solution/R/lesson_14-R.ipynb",
+    "language_code": "sr"
+  },
+  "5-Clustering/1-Visualize/solution/notebook.ipynb": {
+    "original_hash": "e37caeaa27378162406c4ea409e18567b6054daff1d4c1768964a2c257845d99",
+    "translation_date": "2026-12-20T00:01:44+00:00",
+    "source_file": "5-Clustering/1-Visualize/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "5-Clustering/2-K-Means/README.md": {
-    "original_hash": "7cdd17338d9bbd7e2171c2cd462eb081",
-    "translation_date": "2025-09-05T12:18:06+00:00",
+    "original_hash": "d226b549a050ebd0f87ed7816c0c43f942ef19d3d82adf49596c50b136238c5c",
+    "translation_date": "2026-12-20T01:36:09+00:00",
     "source_file": "5-Clustering/2-K-Means/README.md",
     "language_code": "sr"
   },
   "5-Clustering/2-K-Means/assignment.md": {
-    "original_hash": "b8e17eff34ad1680eba2a5d3cf9ffc41",
-    "translation_date": "2025-09-05T12:20:57+00:00",
+    "original_hash": "dd64f0578769dd25ec020f6273cb64170243d8d57caaa75b1695b9626580e1a3",
+    "translation_date": "2026-12-20T01:36:15+00:00",
     "source_file": "5-Clustering/2-K-Means/assignment.md",
     "language_code": "sr"
   },
+  "5-Clustering/2-K-Means/notebook.ipynb": {
+    "original_hash": "39fbccfc72a62bc05273838e99866f666630a6bc5c29bd20ba60b07acf903058",
+    "translation_date": "2026-12-19T23:58:40+00:00",
+    "source_file": "5-Clustering/2-K-Means/notebook.ipynb",
+    "language_code": "sr"
+  },
   "5-Clustering/2-K-Means/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T12:21:35+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:37:00+00:00",
     "source_file": "5-Clustering/2-K-Means/solution/Julia/README.md",
     "language_code": "sr"
   },
+  "5-Clustering/2-K-Means/solution/R/lesson_15-R.ipynb": {
+    "original_hash": "00fb7dfd5e9452324d3f493cd8790eb0297c1618ec3f03e941006178f25917ab",
+    "translation_date": "2026-12-20T00:01:22+00:00",
+    "source_file": "5-Clustering/2-K-Means/solution/R/lesson_15-R.ipynb",
+    "language_code": "sr"
+  },
+  "5-Clustering/2-K-Means/solution/notebook.ipynb": {
+    "original_hash": "c9ad7dacdaa21f2f11054f91b8b0a511c9465ca5a8a38b9f4fb008dad0e08afe",
+    "translation_date": "2026-12-19T23:59:16+00:00",
+    "source_file": "5-Clustering/2-K-Means/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
+  "5-Clustering/2-K-Means/solution/tester.ipynb": {
+    "original_hash": "b2a01ec7e20d5d9d9750826e181933cecff3655f3514ff169b51cf5d584ada91",
+    "translation_date": "2026-12-19T23:58:48+00:00",
+    "source_file": "5-Clustering/2-K-Means/solution/tester.ipynb",
+    "language_code": "sr"
+  },
   "5-Clustering/README.md": {
-    "original_hash": "c78940a1b03da1de13bd97527f9e6606",
-    "translation_date": "2026-09-15T01:22:31+00:00",
+    "original_hash": "6b351f8ea4fc155d5c0d02e40ba46ca45cd1d792d5867428b88bcb05dcc2bc7d",
+    "translation_date": "2026-12-20T01:32:36+00:00",
     "source_file": "5-Clustering/README.md",
     "language_code": "sr"
   },
   "6-NLP/1-Introduction-to-NLP/README.md": {
-    "original_hash": "1c2ec40cf55c98a028a359c27ef7e45a",
-    "translation_date": "2025-09-05T14:08:56+00:00",
+    "original_hash": "2ae9f3daa4aeef085743d7504308f03f8fe40fff334db51293649a142add3f3f",
+    "translation_date": "2026-12-20T01:39:35+00:00",
     "source_file": "6-NLP/1-Introduction-to-NLP/README.md",
     "language_code": "sr"
   },
   "6-NLP/1-Introduction-to-NLP/assignment.md": {
-    "original_hash": "1d7583e8046dacbb0c056d5ba0a71b16",
-    "translation_date": "2025-09-05T14:12:46+00:00",
+    "original_hash": "b14627a3f7a4ce7b033eb86806f62dc7258ece4c64a4e9fe1a613e64756ac9d8",
+    "translation_date": "2026-12-20T01:39:40+00:00",
     "source_file": "6-NLP/1-Introduction-to-NLP/assignment.md",
     "language_code": "sr"
   },
   "6-NLP/2-Tasks/README.md": {
-    "original_hash": "5f3cb462e3122e1afe7ab0050ccf2bd3",
-    "translation_date": "2025-09-05T13:53:33+00:00",
+    "original_hash": "8b964efa462c6a0ec57b56e21de27f0b188ce6b8b6ac0adb4d9d60441068d381",
+    "translation_date": "2026-12-20T01:39:10+00:00",
     "source_file": "6-NLP/2-Tasks/README.md",
     "language_code": "sr"
   },
   "6-NLP/2-Tasks/assignment.md": {
-    "original_hash": "2efc4c2aba5ed06c780c05539c492ae3",
-    "translation_date": "2025-09-05T13:57:14+00:00",
+    "original_hash": "72b86407c7d4a31ecbac7eda0dbfeecc4ce523c728eb5ea7a144503895f43d89",
+    "translation_date": "2026-12-20T01:39:15+00:00",
     "source_file": "6-NLP/2-Tasks/assignment.md",
     "language_code": "sr"
   },
   "6-NLP/3-Translation-Sentiment/README.md": {
-    "original_hash": "be03c8182982b87ced155e4e9d1438e8",
-    "translation_date": "2025-09-05T14:13:25+00:00",
+    "original_hash": "b747140eb73bb51a70fd8c89945f4ce264fe8d5dfe845b0e1f753cccef76472a",
+    "translation_date": "2026-12-20T01:41:17+00:00",
     "source_file": "6-NLP/3-Translation-Sentiment/README.md",
     "language_code": "sr"
   },
   "6-NLP/3-Translation-Sentiment/assignment.md": {
-    "original_hash": "9d2a734deb904caff310d1a999c6bd7a",
-    "translation_date": "2025-09-05T14:17:26+00:00",
+    "original_hash": "b81f57fcad083df75fcdfe5f9892634581b07dc75bde069091eb453e7e08b1a7",
+    "translation_date": "2026-12-20T01:41:26+00:00",
     "source_file": "6-NLP/3-Translation-Sentiment/assignment.md",
     "language_code": "sr"
   },
   "6-NLP/3-Translation-Sentiment/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T14:18:23+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:42:16+00:00",
     "source_file": "6-NLP/3-Translation-Sentiment/solution/Julia/README.md",
     "language_code": "sr"
   },
   "6-NLP/3-Translation-Sentiment/solution/R/README.md": {
-    "original_hash": "81db6ff2cf6e62fbe2340b094bb9509e",
-    "translation_date": "2025-09-05T14:18:02+00:00",
+    "original_hash": "3db41ac83a47b42725f779d66c8ca29add0365684ec1f499d70dd822e6adc8ef",
+    "translation_date": "2026-12-20T01:42:18+00:00",
     "source_file": "6-NLP/3-Translation-Sentiment/solution/R/README.md",
     "language_code": "sr"
   },
+  "6-NLP/3-Translation-Sentiment/solution/notebook.ipynb": {
+    "original_hash": "d96b800b5ebb6db7f50ff5a94649355e3b203b361e8dc2b402ebbdf72559d4a4",
+    "translation_date": "2026-12-20T00:09:55+00:00",
+    "source_file": "6-NLP/3-Translation-Sentiment/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "6-NLP/4-Hotel-Reviews-1/README.md": {
-    "original_hash": "8d32dadeda93c6fb5c43619854882ab1",
-    "translation_date": "2025-09-05T13:57:56+00:00",
+    "original_hash": "750d11c8c98f688bca1149cf35501719759c10a3a1f929cec12b83b2ba4fce4b",
+    "translation_date": "2026-12-20T01:40:33+00:00",
     "source_file": "6-NLP/4-Hotel-Reviews-1/README.md",
     "language_code": "sr"
   },
   "6-NLP/4-Hotel-Reviews-1/assignment.md": {
-    "original_hash": "bf39bceb833cd628f224941dca8041df",
-    "translation_date": "2025-09-05T14:07:26+00:00",
+    "original_hash": "67ff3cad542f2da230915a15fdb25556172b160b5d98a2937c76e6865cfee2c4",
+    "translation_date": "2026-12-20T01:40:38+00:00",
     "source_file": "6-NLP/4-Hotel-Reviews-1/assignment.md",
     "language_code": "sr"
   },
+  "6-NLP/4-Hotel-Reviews-1/notebook.ipynb": {
+    "original_hash": "de8d5e20d32396749fd447011407058de5445d920d738388c531cc1dab883045",
+    "translation_date": "2026-12-20T00:09:43+00:00",
+    "source_file": "6-NLP/4-Hotel-Reviews-1/notebook.ipynb",
+    "language_code": "sr"
+  },
   "6-NLP/4-Hotel-Reviews-1/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T14:08:13+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:42:11+00:00",
     "source_file": "6-NLP/4-Hotel-Reviews-1/solution/Julia/README.md",
     "language_code": "sr"
   },
   "6-NLP/4-Hotel-Reviews-1/solution/R/README.md": {
-    "original_hash": "81db6ff2cf6e62fbe2340b094bb9509e",
-    "translation_date": "2025-09-05T14:07:53+00:00",
+    "original_hash": "3db41ac83a47b42725f779d66c8ca29add0365684ec1f499d70dd822e6adc8ef",
+    "translation_date": "2026-12-20T01:42:13+00:00",
     "source_file": "6-NLP/4-Hotel-Reviews-1/solution/R/README.md",
     "language_code": "sr"
   },
+  "6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb": {
+    "original_hash": "ef810453cb4d6cff5e3ec068d92958ec3bef33e677e62ad3452fa758948655a9",
+    "translation_date": "2026-12-20T00:09:54+00:00",
+    "source_file": "6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "6-NLP/5-Hotel-Reviews-2/README.md": {
-    "original_hash": "2c742993fe95d5bcbb2846eda3d442a1",
-    "translation_date": "2025-09-05T14:18:41+00:00",
+    "original_hash": "7dc48df4433e53536781156ab4b0c19b1d46d1ce252a18c123e9dfa211be359f",
+    "translation_date": "2026-12-20T01:42:03+00:00",
     "source_file": "6-NLP/5-Hotel-Reviews-2/README.md",
     "language_code": "sr"
   },
   "6-NLP/5-Hotel-Reviews-2/assignment.md": {
-    "original_hash": "daf144daa552da6a7d442aff6f3e77d8",
-    "translation_date": "2025-09-05T14:26:27+00:00",
+    "original_hash": "23853e649b19e152cb94051af899a13c344f728090d34186cf7d9364c531e932",
+    "translation_date": "2026-12-20T01:42:09+00:00",
     "source_file": "6-NLP/5-Hotel-Reviews-2/assignment.md",
     "language_code": "sr"
   },
+  "6-NLP/5-Hotel-Reviews-2/notebook.ipynb": {
+    "original_hash": "07d870ccbd289d89d1be2aeb08ed3022ade3f9073c833845511ed68ef7711ee7",
+    "translation_date": "2026-12-20T00:09:54+00:00",
+    "source_file": "6-NLP/5-Hotel-Reviews-2/notebook.ipynb",
+    "language_code": "sr"
+  },
+  "6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb": {
+    "original_hash": "03a4c2a0c0fd0668a79db512262ceff17f28275fe597c690521468ac9b835a69",
+    "translation_date": "2026-12-20T00:09:55+00:00",
+    "source_file": "6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb",
+    "language_code": "sr"
+  },
+  "6-NLP/5-Hotel-Reviews-2/solution/2-notebook.ipynb": {
+    "original_hash": "d0de59ec4d3c37bc35c17d11bdec0e0e281a66fd073974e82572a43e9bbff71b",
+    "translation_date": "2026-12-20T00:09:55+00:00",
+    "source_file": "6-NLP/5-Hotel-Reviews-2/solution/2-notebook.ipynb",
+    "language_code": "sr"
+  },
+  "6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb": {
+    "original_hash": "43677807cca2f9322584513ef18559cd647063fd77dc966c33b9b16cedacaa5e",
+    "translation_date": "2026-12-20T00:09:56+00:00",
+    "source_file": "6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb",
+    "language_code": "sr"
+  },
   "6-NLP/5-Hotel-Reviews-2/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T14:27:26+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:42:20+00:00",
     "source_file": "6-NLP/5-Hotel-Reviews-2/solution/Julia/README.md",
     "language_code": "sr"
   },
   "6-NLP/5-Hotel-Reviews-2/solution/R/README.md": {
-    "original_hash": "81db6ff2cf6e62fbe2340b094bb9509e",
-    "translation_date": "2025-09-05T14:27:03+00:00",
+    "original_hash": "3db41ac83a47b42725f779d66c8ca29add0365684ec1f499d70dd822e6adc8ef",
+    "translation_date": "2026-12-20T01:42:23+00:00",
     "source_file": "6-NLP/5-Hotel-Reviews-2/solution/R/README.md",
     "language_code": "sr"
   },
   "6-NLP/README.md": {
-    "original_hash": "1eb379dc2d0c9940b320732d16083778",
-    "translation_date": "2025-09-05T13:52:29+00:00",
+    "original_hash": "38515c07e5fa970215c7ab78acead496c7a5e4b3ee43efcdc11411633673f001",
+    "translation_date": "2026-12-20T01:33:24+00:00",
     "source_file": "6-NLP/README.md",
     "language_code": "sr"
   },
   "6-NLP/data/README.md": {
-    "original_hash": "ee0670655c89e4719319764afb113624",
-    "translation_date": "2025-09-05T14:08:33+00:00",
+    "original_hash": "4b46b87127f9450ff9ef295ffaf711ed2380da9b8e326d4f6492b3dc9e723cd4",
+    "translation_date": "2026-12-20T01:41:29+00:00",
     "source_file": "6-NLP/data/README.md",
     "language_code": "sr"
   },
   "7-TimeSeries/1-Introduction/README.md": {
-    "original_hash": "662b509c39eee205687726636d0a8455",
-    "translation_date": "2025-09-05T11:58:16+00:00",
+    "original_hash": "252bf3d956c1a13512d576bc5deb0de5c38f196f356dfeb01145d2f9d84a88ab",
+    "translation_date": "2026-12-20T01:48:11+00:00",
     "source_file": "7-TimeSeries/1-Introduction/README.md",
     "language_code": "sr"
   },
   "7-TimeSeries/1-Introduction/assignment.md": {
-    "original_hash": "d1781b0b92568ea1d119d0a198b576b4",
-    "translation_date": "2025-09-05T12:02:47+00:00",
+    "original_hash": "af3b5bbf8041ca173abd4cea3c1df50d299253af030c4438031c147927b0bafa",
+    "translation_date": "2026-12-20T01:48:19+00:00",
     "source_file": "7-TimeSeries/1-Introduction/assignment.md",
     "language_code": "sr"
   },
   "7-TimeSeries/1-Introduction/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T12:03:48+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:48:53+00:00",
     "source_file": "7-TimeSeries/1-Introduction/solution/Julia/README.md",
     "language_code": "sr"
   },
   "7-TimeSeries/1-Introduction/solution/R/README.md": {
-    "original_hash": "81db6ff2cf6e62fbe2340b094bb9509e",
-    "translation_date": "2025-09-05T12:03:27+00:00",
+    "original_hash": "3db41ac83a47b42725f779d66c8ca29add0365684ec1f499d70dd822e6adc8ef",
+    "translation_date": "2026-12-20T01:48:56+00:00",
     "source_file": "7-TimeSeries/1-Introduction/solution/R/README.md",
     "language_code": "sr"
   },
+  "7-TimeSeries/1-Introduction/solution/notebook.ipynb": {
+    "original_hash": "2dcccb109c1d4b27e3f38c3a35affd94025fb633c0bccbb265701a7deaa17cdb",
+    "translation_date": "2026-12-20T00:23:01+00:00",
+    "source_file": "7-TimeSeries/1-Introduction/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
+  "7-TimeSeries/1-Introduction/working/notebook.ipynb": {
+    "original_hash": "7a6cdc9e82517c23507d5f6406aaaf2fe19a2c4796db97e6f5936a17e0182966",
+    "translation_date": "2026-12-20T00:23:07+00:00",
+    "source_file": "7-TimeSeries/1-Introduction/working/notebook.ipynb",
+    "language_code": "sr"
+  },
   "7-TimeSeries/2-ARIMA/README.md": {
-    "original_hash": "917dbf890db71a322f306050cb284749",
-    "translation_date": "2025-09-05T11:50:36+00:00",
+    "original_hash": "46e60ce2c6c0c48f3890daadce0fc2f4d06187d303553b750dd8afbfca190b0b",
+    "translation_date": "2026-12-20T01:48:45+00:00",
     "source_file": "7-TimeSeries/2-ARIMA/README.md",
     "language_code": "sr"
   },
   "7-TimeSeries/2-ARIMA/assignment.md": {
-    "original_hash": "1c814013e10866dfd92cdb32caaae3ac",
-    "translation_date": "2025-09-05T11:56:54+00:00",
+    "original_hash": "343b825e1f8dcf2d048e0014af2a94223ed3aa16b00c5834621b91cc06fde57a",
+    "translation_date": "2026-12-20T01:48:51+00:00",
     "source_file": "7-TimeSeries/2-ARIMA/assignment.md",
     "language_code": "sr"
   },
   "7-TimeSeries/2-ARIMA/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T11:57:57+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:48:58+00:00",
     "source_file": "7-TimeSeries/2-ARIMA/solution/Julia/README.md",
     "language_code": "sr"
   },
   "7-TimeSeries/2-ARIMA/solution/R/README.md": {
-    "original_hash": "81db6ff2cf6e62fbe2340b094bb9509e",
-    "translation_date": "2025-09-05T11:57:36+00:00",
+    "original_hash": "3db41ac83a47b42725f779d66c8ca29add0365684ec1f499d70dd822e6adc8ef",
+    "translation_date": "2026-12-20T01:49:01+00:00",
     "source_file": "7-TimeSeries/2-ARIMA/solution/R/README.md",
     "language_code": "sr"
   },
+  "7-TimeSeries/2-ARIMA/solution/notebook.ipynb": {
+    "original_hash": "a42963688cf5b05a3faa381fffab27a85089a2dbce429ee5241ac25d7e0cb451",
+    "translation_date": "2026-12-20T00:23:41+00:00",
+    "source_file": "7-TimeSeries/2-ARIMA/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
+  "7-TimeSeries/2-ARIMA/working/notebook.ipynb": {
+    "original_hash": "883ab3852a40394238b05915deedfbca276b51b2a673c6a28e254450ed9a4459",
+    "translation_date": "2026-12-20T00:23:45+00:00",
+    "source_file": "7-TimeSeries/2-ARIMA/working/notebook.ipynb",
+    "language_code": "sr"
+  },
   "7-TimeSeries/3-SVR/README.md": {
-    "original_hash": "482bccabe1df958496ea71a3667995cd",
-    "translation_date": "2025-09-05T12:04:07+00:00",
+    "original_hash": "74237104b766d79aa05dd63a9ab5dd1e6353dfe66f8a1cc9684bb6f5f562346d",
+    "translation_date": "2026-12-20T01:47:42+00:00",
     "source_file": "7-TimeSeries/3-SVR/README.md",
     "language_code": "sr"
   },
   "7-TimeSeries/3-SVR/assignment.md": {
-    "original_hash": "94aa2fc6154252ae30a3f3740299707a",
-    "translation_date": "2025-09-05T12:07:40+00:00",
+    "original_hash": "c10eb2d5afd7ebc20ce8f940aad7871544a030e65eca2393ce7fb9414c8a68cb",
+    "translation_date": "2026-12-20T01:47:49+00:00",
     "source_file": "7-TimeSeries/3-SVR/assignment.md",
     "language_code": "sr"
   },
+  "7-TimeSeries/3-SVR/solution/notebook.ipynb": {
+    "original_hash": "745b40f51bc4470e4ae21ba6887087521e8d5322b5753eefb5fedad78917f239",
+    "translation_date": "2026-12-20T00:22:11+00:00",
+    "source_file": "7-TimeSeries/3-SVR/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
+  "7-TimeSeries/3-SVR/working/notebook.ipynb": {
+    "original_hash": "287d26a3a03ea0029b85ac57110e832e70c7aae75fd959830258155275e9c36c",
+    "translation_date": "2026-12-20T00:22:49+00:00",
+    "source_file": "7-TimeSeries/3-SVR/working/notebook.ipynb",
+    "language_code": "sr"
+  },
   "7-TimeSeries/README.md": {
-    "original_hash": "722526664e764a2290e1def74afa5139",
-    "translation_date": "2026-09-15T01:22:42+00:00",
+    "original_hash": "bbe2b076766ee0fec35b7cd1ea942cf716702f04820a2af326592b1b407283f9",
+    "translation_date": "2026-12-20T01:34:02+00:00",
     "source_file": "7-TimeSeries/README.md",
     "language_code": "sr"
   },
   "8-Reinforcement/1-QLearning/README.md": {
-    "original_hash": "911efd5e595089000cb3c16fce1beab8",
-    "translation_date": "2026-07-14T01:45:37+00:00",
+    "original_hash": "cdea1cebd80d3a424f3a3824f522ff2e61dec1204fdb29341a494979c02ab397",
+    "translation_date": "2026-12-20T01:34:50+00:00",
     "source_file": "8-Reinforcement/1-QLearning/README.md",
     "language_code": "sr"
   },
   "8-Reinforcement/1-QLearning/assignment.md": {
-    "original_hash": "68394b2102d3503882e5e914bd0ff5c1",
-    "translation_date": "2025-09-05T13:41:55+00:00",
+    "original_hash": "326cc3633a0aa3948e5905cc114bf204a6f6d42a1f08bdc11532d4a52cc92713",
+    "translation_date": "2026-12-20T01:34:58+00:00",
     "source_file": "8-Reinforcement/1-QLearning/assignment.md",
     "language_code": "sr"
   },
+  "8-Reinforcement/1-QLearning/notebook.ipynb": {
+    "original_hash": "d152831169e3f055ae01d8cb4ed71fdb22704d0b6d67cc3281735d3ed2e02e3c",
+    "translation_date": "2026-12-19T23:54:38+00:00",
+    "source_file": "8-Reinforcement/1-QLearning/notebook.ipynb",
+    "language_code": "sr"
+  },
   "8-Reinforcement/1-QLearning/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T13:44:28+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:35:48+00:00",
     "source_file": "8-Reinforcement/1-QLearning/solution/Julia/README.md",
     "language_code": "sr"
   },
   "8-Reinforcement/1-QLearning/solution/R/README.md": {
-    "original_hash": "81db6ff2cf6e62fbe2340b094bb9509e",
-    "translation_date": "2025-09-05T13:44:08+00:00",
+    "original_hash": "3db41ac83a47b42725f779d66c8ca29add0365684ec1f499d70dd822e6adc8ef",
+    "translation_date": "2026-12-20T01:35:50+00:00",
     "source_file": "8-Reinforcement/1-QLearning/solution/R/README.md",
     "language_code": "sr"
   },
+  "8-Reinforcement/1-QLearning/solution/assignment-solution.ipynb": {
+    "original_hash": "6cdd93759b233f4a54a6778701cff10abd6a58945ffa839c5f8a78afcdeabec2",
+    "translation_date": "2026-12-19T23:57:34+00:00",
+    "source_file": "8-Reinforcement/1-QLearning/solution/assignment-solution.ipynb",
+    "language_code": "sr"
+  },
+  "8-Reinforcement/1-QLearning/solution/notebook.ipynb": {
+    "original_hash": "44812d1de4e927a1cd8ca220ff943bc6446806236a57e21827f8f6159a984ab4",
+    "translation_date": "2026-12-19T23:57:13+00:00",
+    "source_file": "8-Reinforcement/1-QLearning/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "8-Reinforcement/2-Gym/README.md": {
-    "original_hash": "107d5bb29da8a562e7ae72262d251a75",
-    "translation_date": "2025-09-05T13:44:51+00:00",
+    "original_hash": "2d1221e586a70ef652a9c4927dac8c2ff3369abc15f7087409208d94cdf0759a",
+    "translation_date": "2026-12-20T01:35:34+00:00",
     "source_file": "8-Reinforcement/2-Gym/README.md",
     "language_code": "sr"
   },
   "8-Reinforcement/2-Gym/assignment.md": {
-    "original_hash": "1f2b7441745eb52e25745423b247016b",
-    "translation_date": "2025-09-05T13:50:29+00:00",
+    "original_hash": "09e343db15a599466b1b2ca3732910e7d83ff75359c711765ac4628ac469829a",
+    "translation_date": "2026-12-20T01:35:46+00:00",
     "source_file": "8-Reinforcement/2-Gym/assignment.md",
     "language_code": "sr"
   },
+  "8-Reinforcement/2-Gym/notebook.ipynb": {
+    "original_hash": "7b1d9b4624af1e9b8f29f9a4434bb2a27764736a7771425e2bcd906d0af7584b",
+    "translation_date": "2026-12-19T23:55:32+00:00",
+    "source_file": "8-Reinforcement/2-Gym/notebook.ipynb",
+    "language_code": "sr"
+  },
   "8-Reinforcement/2-Gym/solution/Julia/README.md": {
-    "original_hash": "a39c15d63f3b2795ee2284a82b986b93",
-    "translation_date": "2025-09-05T13:52:10+00:00",
+    "original_hash": "35097c1f23f0d81419bdbd1395a8a235c7e307fff9748981330275e52c03485b",
+    "translation_date": "2026-12-20T01:35:52+00:00",
     "source_file": "8-Reinforcement/2-Gym/solution/Julia/README.md",
     "language_code": "sr"
   },
   "8-Reinforcement/2-Gym/solution/R/README.md": {
-    "original_hash": "81db6ff2cf6e62fbe2340b094bb9509e",
-    "translation_date": "2025-09-05T13:51:50+00:00",
+    "original_hash": "3db41ac83a47b42725f779d66c8ca29add0365684ec1f499d70dd822e6adc8ef",
+    "translation_date": "2026-12-20T01:35:55+00:00",
     "source_file": "8-Reinforcement/2-Gym/solution/R/README.md",
     "language_code": "sr"
   },
+  "8-Reinforcement/2-Gym/solution/notebook.ipynb": {
+    "original_hash": "c8660eca36e705d6d66c39295da2e5cfdba296f93dc2225ae361e0dc3dc4e073",
+    "translation_date": "2026-12-19T23:58:34+00:00",
+    "source_file": "8-Reinforcement/2-Gym/solution/notebook.ipynb",
+    "language_code": "sr"
+  },
   "8-Reinforcement/README.md": {
-    "original_hash": "20ca019012b1725de956681d036d8b18",
-    "translation_date": "2025-09-05T13:31:36+00:00",
+    "original_hash": "c4206d1cd10aa90e767ec39c1fe4b050ea8560916faa4d7684a3e814c7791c74",
+    "translation_date": "2026-12-20T01:32:23+00:00",
     "source_file": "8-Reinforcement/README.md",
     "language_code": "sr"
   },
   "9-Real-World/1-Applications/README.md": {
-    "original_hash": "83320d6b6994909e35d830cebf214039",
-    "translation_date": "2025-09-05T12:23:38+00:00",
+    "original_hash": "56f4a36341bddbd60ea6428faf49c4f958a961900d6af955f30df2e07b039817",
+    "translation_date": "2026-12-20T01:46:23+00:00",
     "source_file": "9-Real-World/1-Applications/README.md",
     "language_code": "sr"
   },
   "9-Real-World/1-Applications/assignment.md": {
-    "original_hash": "fdebfcd0a3f12c9e2b436ded1aa79885",
-    "translation_date": "2025-09-05T12:28:29+00:00",
+    "original_hash": "3e32cfd8dcca736eb7c49e8f1c261392e29b3f3cecd9c1ca8334bc1f29cfbd30",
+    "translation_date": "2026-12-20T01:46:28+00:00",
     "source_file": "9-Real-World/1-Applications/assignment.md",
     "language_code": "sr"
   },
   "9-Real-World/2-Debugging-ML-Models/README.md": {
-    "original_hash": "df2b538e8fbb3e91cf0419ae2f858675",
-    "translation_date": "2026-07-14T01:47:28+00:00",
+    "original_hash": "2ed9f0dfe385aab24db0e99144fe0cbe7ca5cfe3cee3c09f2f13c4099db256fb",
+    "translation_date": "2026-12-20T01:47:12+00:00",
     "source_file": "9-Real-World/2-Debugging-ML-Models/README.md",
     "language_code": "sr"
   },
   "9-Real-World/2-Debugging-ML-Models/assignment.md": {
-    "original_hash": "91c6a180ef08e20cc15acfd2d6d6e164",
-    "translation_date": "2025-09-05T12:34:09+00:00",
+    "original_hash": "f998150b0a8b00f16cd959125ab5c9db58bf2355ff38ac062a423154b9a3ed2f",
+    "translation_date": "2026-12-20T01:47:22+00:00",
     "source_file": "9-Real-World/2-Debugging-ML-Models/assignment.md",
     "language_code": "sr"
   },
   "9-Real-World/README.md": {
-    "original_hash": "5e069a0ac02a9606a69946c2b3c574a9",
-    "translation_date": "2025-09-05T12:22:53+00:00",
+    "original_hash": "3ae201c854d486a247711e4f29eb60179cf0d3307d438935756416cb5b9aef13",
+    "translation_date": "2026-12-20T01:33:56+00:00",
     "source_file": "9-Real-World/README.md",
     "language_code": "sr"
   },
   "AGENTS.md": {
-    "original_hash": "93fdaa0fd38836e50c4793e2f2f25e8b",
-    "translation_date": "2025-10-03T11:18:03+00:00",
+    "original_hash": "f5de6a33edc4eafcefd2c2be03f2d923d8d53fc09494a58c23031962c5faba1c",
+    "translation_date": "2026-12-20T01:31:02+00:00",
     "source_file": "AGENTS.md",
     "language_code": "sr"
   },
   "CODE_OF_CONDUCT.md": {
-    "original_hash": "c06b12caf3c901eb3156e3dd5b0aea56",
-    "translation_date": "2025-09-05T11:24:19+00:00",
+    "original_hash": "9daeae709a0bd71bcfd1c96dc5822ecec5210327eff929da64b0ae7f8faf1444",
+    "translation_date": "2026-12-20T01:31:37+00:00",
     "source_file": "CODE_OF_CONDUCT.md",
     "language_code": "sr"
   },
   "CONTRIBUTING.md": {
-    "original_hash": "977ec5266dfd78ad1ce2bd8d46fccbda",
-    "translation_date": "2025-09-05T11:21:33+00:00",
+    "original_hash": "0cfe5b540a965f2f369b7d694cfb5c8a67ad1883a2dc38cb55a36f999f544547",
+    "translation_date": "2026-12-20T01:31:32+00:00",
     "source_file": "CONTRIBUTING.md",
     "language_code": "sr"
   },
+  "PyTorch_Fundamentals.ipynb": {
+    "original_hash": "14da058f53fc5ca5a5476997f4ef664abf9695071f99a722179862922ccc3404",
+    "translation_date": "2026-12-19T23:53:32+00:00",
+    "source_file": "PyTorch_Fundamentals.ipynb",
+    "language_code": "sr"
+  },
   "README.md": {
-    "original_hash": "d7acca3aa7f0279c75a498e4fd086f15",
-    "translation_date": "2026-11-06T22:33:26+00:00",
+    "original_hash": "90994ffd21cbe2552c75d44493ab298b03bf668f6ae085c011c00b901dbdc51f",
+    "translation_date": "2026-12-20T01:30:42+00:00",
     "source_file": "README.md",
     "language_code": "sr"
   },
+  "REVIEW_REPORT.md": {
+    "original_hash": "59ea906b7999581114783da20c7b8365e016b78ff02c4b9f86a91249851278cb",
+    "translation_date": "2026-12-20T02:44:45+00:00",
+    "source_file": "REVIEW_REPORT.md",
+    "language_code": "sr"
+  },
   "SECURITY.md": {
-    "original_hash": "5e1b8da31aae9cca3d53ad243fa3365a",
-    "translation_date": "2025-09-05T11:22:14+00:00",
+    "original_hash": "57ee0d684515ef862e8b201e94acda713dbee69804fa7fba2f58b3cc4f39963f",
+    "translation_date": "2026-12-20T01:31:13+00:00",
     "source_file": "SECURITY.md",
     "language_code": "sr"
   },
   "SUPPORT.md": {
-    "original_hash": "09623d7343ff1c26ff4f198c1b2d3176",
-    "translation_date": "2025-10-03T12:27:17+00:00",
+    "original_hash": "ce80c9f419a0321b0d454aeb7247677033fe8589b8e378ff5b57283dd5d71e72",
+    "translation_date": "2026-12-20T01:31:21+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "sr"
   },
   "TROUBLESHOOTING.md": {
-    "original_hash": "134d8759f0e2ab886e9aa4f62362c201",
-    "translation_date": "2025-10-03T12:55:10+00:00",
+    "original_hash": "b136bd5c338bda36b73ad600035a35a1fa87e2c7a69ac07b80195e7cf2c6c5b9",
+    "translation_date": "2026-12-20T01:31:55+00:00",
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "sr"
   },
   "docs/_sidebar.md": {
-    "original_hash": "68dd06c685f6ce840e0acfa313352e7c",
-    "translation_date": "2025-09-05T12:21:55+00:00",
+    "original_hash": "bb902c06539242eee1293033c5b8983458f3acab9797a5ddebcc392c678a3363",
+    "translation_date": "2026-12-20T01:33:50+00:00",
     "source_file": "docs/_sidebar.md",
     "language_code": "sr"
   },
+  "docs/r-html-hardening.md": {
+    "original_hash": "af83f24f35016aae18dd2e88228e975e7d1cf769c0155ddc4ca3989cc94c8d10",
+    "translation_date": "2026-12-20T02:49:59+00:00",
+    "source_file": "docs/r-html-hardening.md",
+    "language_code": "sr"
+  },
   "for-teachers.md": {
-    "original_hash": "4b5b4e11bf182a803261b55a19d3ee70",
-    "translation_date": "2026-09-15T01:14:15+00:00",
+    "original_hash": "58d9b2a27087e1c482d77cdcbaaf916651d4a53f10ee4f6941fa8ed58af5b9bd",
+    "translation_date": "2026-12-20T01:29:55+00:00",
     "source_file": "for-teachers.md",
     "language_code": "sr"
   },
   "quiz-app/README.md": {
-    "original_hash": "6d130dffca5db70d7e615f926cb1ad4c",
-    "translation_date": "2025-09-05T13:01:42+00:00",
+    "original_hash": "53ee8578d3a61186e90e8aa5e29781c404d977224e4594329c9a6d538c9e77c1",
+    "translation_date": "2026-12-20T01:32:07+00:00",
     "source_file": "quiz-app/README.md",
     "language_code": "sr"
   },
   "sketchnotes/LICENSE.md": {
-    "original_hash": "fba3b94d88bfb9b81369b869a1e9a20f",
-    "translation_date": "2026-11-06T22:36:00+00:00",
+    "original_hash": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+    "translation_date": "2026-12-20T01:33:12+00:00",
     "source_file": "sketchnotes/LICENSE.md",
     "language_code": "sr"
   },
   "sketchnotes/README.md": {
-    "original_hash": "a88d5918c1b9da69a40d917a0840c497",
-    "translation_date": "2025-09-05T13:21:31+00:00",
+    "original_hash": "25c63c32080e6eddc913f28333ded2bd4759e8514f2f0889b16ef371dcb6c2f5",
+    "translation_date": "2026-12-20T01:32:41+00:00",
     "source_file": "sketchnotes/README.md",
     "language_code": "sr"
   }

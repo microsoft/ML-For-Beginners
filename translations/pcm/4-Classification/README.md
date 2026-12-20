@@ -1,34 +1,34 @@
-# How to start wit classification
+# How to start with classification
 
-## Regional topic: Sweet Asian and Indian Food 🍜
+## Regional topic: Delicious Asian and Indian food 🍜
 
-For Asia and India, food tradition dem plenty well well, and dem sweet no be small! Make we check data about food for dis region to sabi di kain ingredients wey dem dey use.
+For Asia and India, food traditions plenty different, and food dey sweet well well! Make we look data about regional food to try understand wetin dey inside dem.
 
 ![Thai food seller](../../../translated_images/pcm/thai-food.c47a7a7f9f05c218.webp)
-> Foto by <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> for <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Photo by <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> for <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Wetin you go learn
 
-For dis section, you go build on top di Regression wey you don learn before, and you go sabi about other classifiers wey fit help you understand di data well well.
+For dis section, you go build on top wetin you don learn before about Regression, and learn about other classifiers wey you fit use to understand the data better.
 
-> E get some low-code tools wey go fit help you learn how to work wit classification models. Try [Azure ML for dis work](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Useful low-code tools dey wey fit help you learn how to work with classification models. Try [Azure ML for dis task](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Lessons
 
 1. [Introduction to classification](1-Introduction/README.md)
 2. [More classifiers](2-Classifiers-1/README.md)
-3. [Yet other classifiers](3-Classifiers-2/README.md)
-4. [Applied ML: build a web app](4-Applied/README.md)
+3. [Other classifiers too](3-Classifiers-2/README.md)
+4. [Applied ML: build one web app](4-Applied/README.md)
 
 ## Credits
 
-"How to start wit classification" na work wey [Cassie Breviu](https://www.twitter.com/cassiebreviu) and [Jen Looper](https://www.twitter.com/jenlooper) write wit ♥️
+Cassie Breviu write "How to start with classification" with ♥️ [Cassie Breviu](https://www.twitter.com/cassiebreviu) and [Jen Looper](https://www.twitter.com/jenlooper)
 
-Di sweet food dataset na from [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
+Dem get the delicious cuisines dataset from [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don bin translet wit AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am accurate, abeg make una sabi say machine translet fit get mistake or no dey correct well. Di original dokyument for im native language na di main correct source. For important mata, e beta make una use professional human translet. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen from di use of dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

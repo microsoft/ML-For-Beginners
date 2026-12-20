@@ -1,46 +1,46 @@
-# Opbygning af maskinlæringsløsninger med ansvarlig AI
+# Udvikling af maskinlæringsløsninger med ansvarlig AI
  
-![Oversigt over ansvarlig AI i maskinlæring i en sketchnote](../../../../translated_images/da/ml-fairness.ef296ebec6afc98a.webp)
+![Oversigt over ansvarlig AI inden for maskinlæring i en sketchnote](../../../../translated_images/da/ml-fairness.ef296ebec6afc98a.webp)
 > Sketchnote af [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Quiz før forelæsning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Introduktion
 
-I dette kursus vil du begynde at opdage, hvordan maskinlæring kan og gør indflydelse på vores hverdag. Selv nu er systemer og modeller involveret i daglige beslutningstagning, såsom sundhedsdiagnoser, lånegodkendelser eller opdagelse af bedrageri. Derfor er det vigtigt, at disse modeller fungerer godt for at levere resultater, der er troværdige. Ligesom med enhver softwareapplikation vil AI-systemer kunne skuffe forventninger eller have et uønsket resultat. Derfor er det essentielt at kunne forstå og forklare adfærden hos en AI-model. 
+I dette pensum vil du begynde at opdage, hvordan maskinlæring påvirker – og kan påvirke – vores hverdag. Allerede nu indgår systemer og modeller i daglige beslutningsopgaver som sundhedsdiagnoser, godkendelse af lån og afsløring af svindel. Derfor er det vigtigt, at disse modeller fungerer godt og leverer pålidelige resultater. Ligesom enhver anden softwareapplikation kan AI-systemer skuffe eller give uønskede resultater. Derfor er det afgørende at kunne forstå og forklare en AI-models adfærd. 
 
-Forestil dig, hvad der kan ske, når de data, du bruger til at bygge disse modeller, mangler visse demografiske grupper, såsom race, køn, politisk holdning, religion, eller skævt repræsenterer sådanne grupper. Hvad sker der, når modellens output fortolkes til at favorisere en bestemt demografisk gruppe? Hvad er konsekvensen for applikationen? Desuden, hvad sker der, når modellen har et negativt resultat og skader mennesker? Hvem er ansvarlig for AI-systemets adfærd? Dette er nogle af de spørgsmål, vi vil udforske i dette kursus. 
+Forestil dig, hvad der kan ske, hvis de data, du bruger til at udvikle disse modeller, mangler bestemte demografiske grupper, f.eks. efter race, køn, politisk overbevisning eller religion, eller hvis sådanne grupper er uforholdsmæssigt stærkt repræsenteret. Hvad hvis modellens output fortolkes, så det favoriserer nogle demografiske grupper? Hvilke konsekvenser har det for applikationen? Og hvad sker der, når modellen giver et negativt resultat, som skader mennesker? Hvem er ansvarlig for AI-systemernes adfærd? Det er nogle af de spørgsmål, vi vil undersøge i dette pensum. 
 
 I denne lektion vil du: 
 
-- Øge din bevidsthed om vigtigheden af retfærdighed i maskinlæring og skader relateret til uretfærdighed.
-- Blive fortrolig med praksissen at undersøge outliers og usædvanlige scenarier for at sikre pålidelighed og sikkerhed.
-- Få forståelse for behovet for at styrke alle ved at designe inkluderende systemer.
-- Undersøge hvor vigtigt det er at beskytte dataprivatliv og sikkerhed for både data og mennesker.
-- Se vigtigheden af en gennemsigtig tilgang til at forklare AI-modellers adfærd.
-- Være opmærksom på, hvordan ansvarlighed er essentiel for at opbygge tillid til AI-systemer.
+- Blive mere bevidst om, hvor vigtigt det er med retfærdighed i maskinlæring, og om skader relateret til manglende retfærdighed.
+- Blive fortrolig med at undersøge afvigere og usædvanlige scenarier for at sikre pålidelighed og sikkerhed
+- Forstå behovet for at styrke alle ved at designe inkluderende systemer
+- Undersøge, hvor afgørende det er at beskytte data og menneskers privatliv og sikkerhed
+- Se, hvor vigtigt det er at anvende en gennemsigtig tilgang, der gør det muligt at forklare AI-modellers adfærd
+- Være opmærksom på, at ansvarlighed er afgørende for at opbygge tillid til AI-systemer
 
 ## Forudsætning
 
-Som forudsætning, tag venligst "Principper for ansvarlig AI" Learn Path og se videoen nedenfor om emnet:
+Som forudsætning skal du gennemføre læringsforløbet "Principper for ansvarlig AI" og se videoen nedenfor om emnet:
 
-Lær mere om ansvarlig AI ved at følge denne [Learning Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Få mere at vide om ansvarlig AI ved at følge dette [læringsforløb](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsofts tilgang til ansvarlig AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsofts tilgang til ansvarlig AI")
+[![Microsofts tilgang til ansvarlig AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klik på billedet ovenfor for en video: Microsofts tilgang til ansvarlig AI
+> 🎥 Klik på billedet ovenfor for at se en video: Microsofts tilgang til ansvarlig AI
 
 ## Retfærdighed
 
-AI-systemer skal behandle alle retfærdigt og undgå at påvirke lignende grupper af mennesker forskelligt. For eksempel, når AI-systemer giver vejledning om medicinsk behandling, låneansøgninger eller beskæftigelse, skal de give de samme anbefalinger til alle med lignende symptomer, økonomiske forhold eller faglige kvalifikationer. Hver af os som mennesker bærer arvede bias, der påvirker vores beslutninger og handlinger. Disse bias kan være synlige i de data, vi bruger til at træne AI-systemerne. Denne manipulation kan nogle gange ske utilsigtet. Det er ofte svært bevidst at vide, hvornår man introducerer bias i data. 
+AI-systemer bør behandle alle retfærdigt og undgå at påvirke lignende grupper af mennesker på forskellige måder. Når AI-systemer f.eks. giver vejledning om medicinsk behandling, låneansøgninger eller ansættelse, bør de give de samme anbefalinger til alle med lignende symptomer, økonomiske forhold eller faglige kvalifikationer. Vi mennesker bærer alle på nedarvede fordomme, som påvirker vores beslutninger og handlinger. Disse fordomme kan komme til udtryk i de data, vi bruger til at træne AI-systemer. Sådanne skævheder kan nogle gange opstå utilsigtet. Det er ofte svært bevidst at opdage, hvornår man indfører skævheder i data. 
 
-**"Uretfærdighed"** omfatter negative påvirkninger eller "skader" for en gruppe mennesker, såsom dem defineret ved race, køn, alder eller handicapstatus. De vigtigste fairness-relaterede skader kan klassificeres som: 
+**“Uretfærdighed”** omfatter negative påvirkninger eller "skader" for en gruppe mennesker, f.eks. grupper defineret ud fra race, køn, alder eller handicap. De vigtigste skader relateret til manglende retfærdighed kan inddeles i følgende kategorier: 
 
-- **Tildeling**, hvis eksempelvis et køn eller en etnicitet favoriseres over en anden.
-- **Servicekvalitet**. Hvis du træner data for et bestemt scenarie, men virkeligheden er meget mere kompleks, fører det til en dårligt fungerende service. For eksempel en håndsæbedispenser, der tilsyneladende ikke kan registrere personer med mørk hud. [Reference](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Nedværdigelse**. At uretfærdigt kritisere og mærke noget eller nogen. For eksempel blev billedgenkendelsesteknologi berygtet for at fejllabels mørkhudede personer som gorillaer.
-- **Over- eller underrepræsentation**. Ideen er, at en bestemt gruppe ikke ses i et bestemt erhverv, og enhver service eller funktion, der fortsat fremmer det, bidrager til skade.
-- **Stereotypisering**. At forbinde en given gruppe med forudbestemte egenskaber. For eksempel kan et sprogområdigelsessystem mellem engelsk og tyrkisk have unøjagtigheder på grund af ord med stereotype tilknytninger til køn.
+- **Fordeling**, hvis f.eks. ét køn eller én etnicitet favoriseres frem for en anden.
+- **Servicekvalitet**. Hvis du træner modellen på data fra ét bestemt scenarie, mens virkeligheden er langt mere kompleks, får du en service, der fungerer dårligt. Et eksempel er en håndsæbedispenser, der tilsyneladende ikke kunne registrere personer med mørk hud. [Reference](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Nedgørelse**. At kritisere og sætte mærkater på noget eller nogen på en uretfærdig måde. For eksempel blev en billedmærkningsteknologi berygtet for fejlagtigt at mærke billeder af personer med mørk hud som gorillaer.
+- **Over- eller underrepræsentation**. Tanken er, at en bestemt gruppe ikke ses i et bestemt erhverv, og at enhver tjeneste eller funktion, der bliver ved med at fremme dette, bidrager til skade.
+- **Stereotypisering**. At forbinde en bestemt gruppe med på forhånd fastlagte egenskaber. Et eksempel er et oversættelsessystem mellem engelsk og tyrkisk, som kan oversætte upræcist på grund af ord med kønsstereotype associationer.
 
 ![oversættelse til tyrkisk](../../../../translated_images/da/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
 > oversættelse til tyrkisk
@@ -48,111 +48,111 @@ AI-systemer skal behandle alle retfærdigt og undgå at påvirke lignende gruppe
 ![oversættelse tilbage til engelsk](../../../../translated_images/da/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > oversættelse tilbage til engelsk
 
-Når man designer og tester AI-systemer, skal man sikre, at AI er retfærdig og ikke programmeret til at træffe biasede eller diskriminerende beslutninger, som mennesker også er forbudt at tage. At sikre retfærdighed i AI og maskinlæring er en kompleks socio-teknisk udfordring. 
+Når vi designer og tester AI-systemer, skal vi sikre, at AI er retfærdig og ikke er programmeret til at træffe forudindtagede eller diskriminerende beslutninger, som mennesker heller ikke må træffe. At sikre retfærdighed inden for AI og maskinlæring er fortsat en kompleks socioteknisk udfordring. 
 
 ### Pålidelighed og sikkerhed
 
-For at opbygge tillid skal AI-systemer være pålidelige, sikre og konsistente under normale og uventede forhold. Det er vigtigt at kende AI-systemers opførsel i forskellige situationer, især når der er outliers. Når man opbygger AI-løsninger, skal der lægges stor vægt på at håndtere mange forskellige forhold, som AI-løsningerne kan møde. For eksempel skal en selvkørende bil have folks sikkerhed som højeste prioritet. Derfor skal AI’en bag bilen overveje alle mulige scenarier, som bilen kan støde på, såsom nat, tordenvejr eller snevejr, børn der løber over gaden, kæledyr, vejarbejde osv. Hvor godt et AI-system kan håndtere et bredt udvalg af forhold pålideligt og sikkert, afspejler det niveau af forudseenhed, som datavidenskabsmanden eller AI-udvikleren har haft i design- eller testfasen af systemet.  
+For at opbygge tillid skal AI-systemer være pålidelige, sikre og konsistente under både normale og uventede forhold. Det er vigtigt at vide, hvordan AI-systemer vil opføre sig i forskellige situationer, især i tilfælde, der afviger fra det normale. Når man udvikler AI-løsninger, skal man lægge stor vægt på, hvordan man håndterer de mange forskellige omstændigheder, som løsningerne kan støde på. En selvkørende bil skal f.eks. prioritere menneskers sikkerhed højest. Derfor skal den AI, der styrer bilen, tage højde for alle de mulige scenarier, bilen kan møde, f.eks. kørsel om natten, tordenvejr eller snestorme, børn, der løber ud på vejen, kæledyr, vejarbejde osv. Hvor godt et AI-system pålideligt og sikkert kan håndtere en lang række forhold, afspejler, hvor godt dataforskeren eller AI-udvikleren har forudset dem under design eller test af systemet.  
 
-> [🎥 Klik her for en video: Pålidelighed og sikkerhed i AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Klik her for at se en video: Pålidelighed og sikkerhed inden for AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
 ### Inklusion
 
-AI-systemer bør designes til at engagere og styrke alle. Ved design og implementering af AI-systemer identificerer datavidenskabsfolk og AI-udviklere potentielle barrierer i systemet, som utilsigtet kunne udelukke mennesker. For eksempel er der 1 milliard mennesker med handicap verden over. Med AI’s fremskridt kan de nemmere få adgang til en bred vifte af informationer og muligheder i deres daglige liv. Ved at adressere barriererne skabes muligheder for innovation og udvikling af AI-produkter med bedre oplevelser, der gavner alle. 
+AI-systemer bør designes, så de inddrager og styrker alle. Når dataforskere og AI-udviklere designer og implementerer AI-systemer, identificerer og håndterer de potentielle barrierer i systemet, der utilsigtet kan udelukke mennesker. Der er f.eks. 1 milliard mennesker med handicap på verdensplan. Takket være fremskridt inden for AI kan de lettere få adgang til en bred vifte af information og muligheder i deres dagligdag. Ved at fjerne barriererne skaber man muligheder for at udvikle innovative AI-produkter med bedre oplevelser, der gavner alle. 
 
-> [🎥 Klik her for en video: Inklusion i AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Klik her for at se en video: Inklusion inden for AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Sikkerhed og privatliv
+### Sikkerhed og privatliv 
 
-AI-systemer skal være sikre og respektere folks privatliv. Folk har mindre tillid til systemer, som bringer deres privatliv, informationer eller liv i fare. Når vi træner maskinlæringsmodeller, er vi afhængige af data for at opnå de bedste resultater. I den forbindelse skal datakildens oprindelse og integritet overvejes. For eksempel: Var dataene brugergenererede eller offentligt tilgængelige? Dernæst er det afgørende at udvikle AI-systemer, som kan beskytte fortrolige oplysninger og modstå angreb, mens man arbejder med dataene. Efterhånden som AI bliver mere udbredt, bliver beskyttelse af privatliv og sikring af vigtige personlige og forretningsmæssige oplysninger mere kritisk og komplekst. Spørgsmål om privatliv og datasikkerhed kræver særlig opmærksomhed i AI, fordi adgang til data er afgørende for, at AI-systemer kan lave præcise og informerede forudsigelser og beslutninger om mennesker. 
+AI-systemer bør være sikre og respektere folks privatliv. Folk har mindre tillid til systemer, der bringer deres privatliv, oplysninger eller liv i fare. Når vi træner maskinlæringsmodeller, bruger vi data til at opnå de bedst mulige resultater. I den forbindelse skal man tage højde for dataenes oprindelse og integritet. Er dataene f.eks. indsendt af brugere eller offentligt tilgængelige? Når man arbejder med dataene, er det desuden afgørende at udvikle AI-systemer, der kan beskytte fortrolige oplysninger og modstå angreb. I takt med at AI bliver mere udbredt, bliver det stadig vigtigere og mere komplekst at beskytte privatlivet og sikre vigtige personlige oplysninger og virksomhedsoplysninger. Beskyttelse af privatliv og datasikkerhed kræver særlig opmærksomhed inden for AI, fordi adgang til data er afgørende for, at AI-systemer kan komme med præcise og velinformerede forudsigelser og beslutninger om mennesker. 
 
-> [🎥 Klik her for en video: Sikkerhed i AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Klik her for at se en video: Sikkerhed inden for AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Som branche har vi gjort betydelige fremskridt inden for privatliv og sikkerhed, stærkt drevet af reguleringer som GDPR (Generel Databeskyttelsesforordning). 
-- Alligevel må vi med AI-systemer anerkende spændingen mellem behovet for mere personlige data til at gøre systemerne mere personlige og effektive – og privatliv.
-- Ligesom ved internetts fødsel med forbundne computere ser vi også en stor stigning i antallet af sikkerhedsproblemer relateret til AI. 
-- Samtidig har vi set AI blive brugt til at forbedre sikkerhed. For eksempel drives de fleste moderne antivirus-scannere i dag af AI-heuristikker.
-- Vi skal sikre, at vores Data Science-processer blander sig harmonisk med de seneste privatlivs- og sikkerhedspraksisser. 
+- Som branche har vi gjort store fremskridt inden for privatliv og sikkerhed, i høj grad drevet af regler som GDPR (Den generelle forordning om databeskyttelse). 
+- Men med AI-systemer må vi anerkende spændingen mellem behovet for flere personoplysninger for at gøre systemerne mere personlige og effektive – og privatlivets fred. 
+- Ligesom da forbundne computere med internetadgang blev introduceret, ser vi også en kraftig stigning i antallet af sikkerhedsproblemer relateret til AI. 
+- Samtidig har vi set, at AI bliver brugt til at forbedre sikkerheden. De fleste moderne antivirusprogrammer bruger eksempelvis i dag AI-baserede heuristikker. 
+- Vi skal sikre, at vores datavidenskabelige processer fungerer harmonisk sammen med den nyeste praksis inden for privatliv og sikkerhed. 
 
 
 ### Gennemsigtighed
-AI-systemer skal være forståelige. En central del af gennemsigtighed er at forklare AI-systemers og deres komponenters adfærd. Forbedring af forståelsen kræver, at interessenter forstår hvordan og hvorfor de fungerer, så de kan identificere potentielle problemer med ydelse, sikkerheds- og privatlivsbekymringer, bias, ekskluderende praksisser eller utilsigtede resultater. Vi mener også, at dem, der bruger AI-systemer, bør være ærlige og åbenhjertige om hvornår, hvorfor og hvordan de vælger at implementere dem. Samt om systemernes begrænsninger. For eksempel, hvis en bank bruger et AI-system til at understøtte sine lånebeslutninger, er det vigtigt at undersøge resultaterne og forstå, hvilke data der påvirker systemets anbefalinger. Regeringer begynder at regulere AI på tværs af brancher, så datavidenskabsfolk og organisationer må forklare, om et AI-system opfylder regulatoriske krav, især når der er et uønsket resultat. 
+AI-systemer bør være forståelige. En afgørende del af gennemsigtighed er at forklare AI-systemers og deres komponenters adfærd. For at øge forståelsen af AI-systemer skal interessenter forstå, hvordan og hvorfor systemerne fungerer, så de kan identificere potentielle problemer med ydeevnen, sikkerheds- og privatlivsproblemer, skævheder, ekskluderende praksis eller utilsigtede resultater. Vi mener også, at de, der bruger AI-systemer, bør være ærlige og åbne om, hvornår, hvorfor og hvordan de vælger at anvende dem, samt om begrænsningerne ved de systemer, de bruger. Hvis en bank f.eks. bruger et AI-system til at understøtte beslutninger om forbrugslån, er det vigtigt at undersøge resultaterne og forstå, hvilke data der påvirker systemets anbefalinger. Regeringer er begyndt at regulere AI på tværs af brancher, så dataforskere og organisationer skal forklare, om et AI-system opfylder de lovgivningsmæssige krav, især når resultatet er uønsket. 
 
-> [🎥 Klik her for en video: Gennemsigtighed i AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Klik her for at se en video: Gennemsigtighed inden for AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Fordi AI-systemer er så komplekse, er det svært at forstå, hvordan de fungerer, og at fortolke resultaterne. 
-- Denne manglende forståelse påvirker måden, disse systemer styres, operationaliseres og dokumenteres på. 
-- Denne manglende forståelse påvirker vigtigere beslutninger, der træffes baseret på resultaterne fra disse systemer. 
+- AI-systemer er så komplekse, at det er svært at forstå, hvordan de fungerer, og at fortolke resultaterne. 
+- Denne manglende forståelse påvirker, hvordan systemerne administreres, operationaliseres og dokumenteres. 
+- Endnu vigtigere påvirker denne manglende forståelse de beslutninger, der træffes på baggrund af systemernes resultater. 
 
-### Ansvarlighed
+### Ansvarlighed 
  
-De personer, der designer og implementerer AI-systemer, skal holdes ansvarlige for, hvordan deres systemer opererer. Behovet for ansvarlighed er særligt vigtigt ved følsomme brugsteknologier som ansigtsgenkendelse. For nylig har der været en stigende efterspørgsel efter ansigtsgenkendelsesteknologi, især fra retshåndhævende myndigheder, der ser teknologien som værktøj til at finde savnede børn. Dog kan disse teknologier potentielt bruges af regeringer til at bringe borgernes grundlæggende friheder i fare, for eksempel ved at muliggøre kontinuerlig overvågning af specifikke individer. Derfor skal datavidenskabsfolk og organisationer være ansvarlige for, hvordan deres AI-system påvirker enkeltpersoner eller samfundet.
+De personer, der designer og implementerer AI-systemer, skal stå til ansvar for, hvordan deres systemer fungerer. Ansvarlighed er særlig vigtig ved følsomme teknologier som ansigtsgenkendelse. På det seneste har efterspørgslen efter ansigtsgenkendelsesteknologi været stigende, især fra retshåndhævende myndigheder, der ser teknologiens potentiale i forbindelse med eksempelvis eftersøgning af forsvundne børn. Regeringer kan dog potentielt bruge disse teknologier til at bringe borgernes grundlæggende frihedsrettigheder i fare, f.eks. ved at muliggøre konstant overvågning af bestemte personer. Derfor skal dataforskere og organisationer tage ansvar for, hvordan deres AI-system påvirker enkeltpersoner og samfundet.
 
-[![Førende AI-forsker advarer om masseovervågning via ansigtsgenkendelse](../../../../translated_images/da/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsofts tilgang til ansvarlig AI")
+[![Førende AI-forsker advarer om masseovervågning ved hjælp af ansigtsgenkendelse](../../../../translated_images/da/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klik på billedet ovenfor for en video: Advarsler om masseovervågning via ansigtsgenkendelse
+> 🎥 Klik på billedet ovenfor for at se en video: Advarsler om masseovervågning ved hjælp af ansigtsgenkendelse 
 
-I sidste ende er et af de største spørgsmål for vores generation, som er den første generation, der bringer AI til samfundet, hvordan vi sikrer, at computere forbliver ansvarlige over for mennesker, og hvordan de personer, der designer computere, forbliver ansvarlige over for alle andre.
+I sidste ende er et af de største spørgsmål for vores generation – den første generation, der bringer AI ind i samfundet – hvordan vi sikrer, at computere fortsat står til ansvar over for mennesker, og at de mennesker, der designer computere, står til ansvar over for alle andre.
 
-## Vurdering af påvirkning
+## Konsekvensvurdering 
 
-Inden man træner en maskinlæringsmodel, er det vigtigt at foretage en vurdering af påvirkningen for at forstå formålet med AI-systemet; hvad den tiltænkte brug er; hvor det skal implementeres; og hvem der vil interagere med systemet. Dette er nyttigt for anmeldere eller testere, der evaluerer systemet, så de ved, hvilke faktorer de skal tage i betragtning, når de identificerer potentielle risici og forventede konsekvenser.
+Før man træner en maskinlæringsmodel, er det vigtigt at foretage en konsekvensvurdering for at forstå AI-systemets formål, den tilsigtede brug, hvor det skal implementeres, og hvem der skal interagere med systemet. Dette er nyttigt for bedømmer(e) eller testere, der evaluerer systemet, så de ved, hvilke faktorer de skal tage højde for, når de identificerer potentielle risici og forventede konsekvenser.
 
-Følgende er fokusområder ved gennemførelse af en vurdering af påvirkning:
+Følgende områder bør fokuseres på ved en konsekvensvurdering:
 
-* **Negativ påvirkning på individer**. Være opmærksom på eventuelle begrænsninger eller krav, uunderstøttet brug eller kendte begrænsninger, der hæmmer systemets præstation, er afgørende for at sikre, at systemet ikke anvendes på en måde, der kunne skade individer.
-* **Data krav**. At få forståelse for hvordan og hvor systemet vil bruge data, gør det muligt for anmeldere at undersøge eventuelle datakrav, man skal være opmærksom på (f.eks. GDPR eller HIPAA-databestemmelser). Desuden undersøges det, om datakilden eller datamængden er tilstrækkelig til træning.
-* **Oversigt over påvirkning**. Saml en liste over potentielle skader, der kan opstå ved brug af systemet. Under maskinlæringens livscyklus gennemgås, om de identificerede problemer afhjælpes eller adresseres.
-* **Anvendelige mål** for hver af de seks kerneprincipper. Vurder om målene fra hvert af principperne er opfyldt, og om der er huller.
-
-
-## Debugging med ansvarlig AI
-
-Ligesom man debugger en softwareapplikation, er debugging af AI-systemer en nødvendig proces med at identificere og løse problemer i systemet. Der er mange faktorer, der kan påvirke, at en model ikke præsterer som forventet eller ansvarligt. De fleste traditionelle modelpræstationsmålinger er kvantitative aggregeringer af en models præstation, hvilket ikke er tilstrækkeligt til at analysere, hvordan en model bryder de ansvarlige AI-principper. Ydermere er en maskinlæringsmodel en sort boks, som gør det svært at forstå, hvad der driver dens resultat, eller give forklaring ved fejl. Senere i dette kursus vil vi lære at bruge Responsible AI dashboardet til at hjælpe med debugging af AI-systemer. Dashboardet giver et holistisk værktøj for datavidenskabsfolk og AI-udviklere til at udføre:
-
-* **Fejlanalyse**. For at identificere modellens fejlfordeling, som kan påvirke systemets retfærdighed eller pålidelighed.
-* **Modeloversigt**. For at opdage hvor der er forskelle i modellens præstation på tværs af datakohorter.
-* **Dataanalyse**. For at forstå datadistributionen og identificere potentielle bias i data, som kan føre til problemer med retfærdighed, inklusion og pålidelighed.
-* **Modelfortolkning**. For at forstå, hvad der påvirker eller influerer modellens forudsigelser. Dette hjælper med at forklare modellens adfærd, hvilket er vigtigt for gennemsigtighed og ansvarlighed.
+* **Negativ påvirkning af enkeltpersoner**.  Det er afgørende at være opmærksom på eventuelle begrænsninger eller krav, brugsscenarier, der ikke understøttes, eller kendte begrænsninger, som hæmmer systemets ydeevne, for at sikre, at systemet ikke bruges på en måde, der kan skade enkeltpersoner.
+* **Datakrav**.  Når man forstår, hvordan og hvor systemet bruger data, kan de personer, der gennemgår det, undersøge eventuelle datakrav, man skal være opmærksom på (f.eks. GDPR- eller HIPAA-regler for data). Derudover skal man undersøge, om datakilden eller datamængden er tilstrækkelig til træning.
+* **Oversigt over konsekvenser**.  Lav en liste over potentielle skader, der kan opstå ved brug af systemet. Gennem hele ML-livscyklussen skal man undersøge, om de identificerede problemer afhjælpes eller håndteres.
+* **Relevante mål** for hvert af de seks grundlæggende principper. Vurder, om målene for hvert princip er opfyldt, og om der er mangler.
 
 
-## 🚀 Udfordring
+## Fejlfinding med ansvarlig AI  
+
+Ligesom ved fejlfinding i en softwareapplikation er fejlfinding i et AI-system en nødvendig proces til at identificere og løse problemer i systemet. Mange faktorer kan medføre, at en model ikke fungerer som forventet eller på en ansvarlig måde. De fleste traditionelle målinger af modellens ydeevne er kvantitative sammenfatninger af dens resultater, og de er ikke tilstrækkelige til at analysere, hvordan en model overtræder principperne for ansvarlig AI. Desuden er en maskinlæringsmodel en sort boks, hvilket gør det svært at forstå, hvad der ligger bag dens resultater, eller at forklare, hvorfor den begår en fejl. Senere i dette kursus lærer vi, hvordan man bruger dashboardet Responsible AI til at hjælpe med fejlfinding i AI-systemer. Dashboardet giver dataforskere og AI-udviklere et omfattende værktøj til at udføre følgende:
+
+* **Fejlanalyse**.  Identificere modellens fejldistribution, som kan påvirke systemets retfærdighed eller pålidelighed.
+* **Modeloversigt**. Opdage, hvor der er forskelle i modellens ydeevne på tværs af datagrupper.
+* **Dataanalyse**.  Forstå datafordelingen og identificere eventuelle skævheder i dataene, der kan føre til problemer med retfærdighed, inklusion og pålidelighed.
+* **Fortolkning af modellen**. Forstå, hvad der påvirker eller indvirker på modellens forudsigelser. Det hjælper med at forklare modellens adfærd, hvilket er vigtigt for gennemsigtighed og ansvarlighed.
+
+
+## 🚀 Udfordring 
  
-For at forhindre at skader opstår i første omgang bør vi: 
+For at forhindre, at der opstår skader, bør vi: 
 
-- have en mangfoldighed af baggrunde og perspektiver blandt de personer, der arbejder på systemer 
+- sikre, at de mennesker, der arbejder med systemer, har forskellige baggrunde og perspektiver 
 - investere i datasæt, der afspejler mangfoldigheden i vores samfund 
-- udvikle bedre metoder gennem hele maskinlæringslivscyklussen til at opdage og rette uansvarlig AI, når det opstår 
+- udvikle bedre metoder gennem hele maskinlæringens livscyklus til at opdage og rette op på uansvarlig AI, når det forekommer 
 
-Tænk på virkelige scenarier, hvor en models utroværdighed tydeligt viser sig i modelbygning og brug. Hvad mere bør vi overveje? 
+Tænk på virkelige scenarier, hvor en models manglende troværdighed er tydelig under modeludvikling og brug. Hvad bør vi ellers tage højde for? 
 
-## [Quiz efter forelæsning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Gennemgang og selvstudium
+## Gennemgang og selvstudium 
  
-I denne lektion har du lært nogle grundlæggende begreber om retfærdighed og uretfærdighed i maskinlæring.  
+I denne lektion har du lært nogle grundlæggende begreber om retfærdighed og uretfærdighed inden for maskinlæring.  
  
-Se denne workshop for at dykke dybere ned i emnerne: 
+Se denne workshop for at gå mere i dybden med emnerne: 
 
-- I jagten på ansvarlig AI: At bringe principper til praksis af Besmira Nushi, Mehrnoosh Sameki og Amit Sharma
+- På vej mod ansvarlig AI: Fra principper til praksis af Besmira Nushi, Mehrnoosh Sameki og Amit Sharma
 
-[![Responsible AI Toolbox: Et open source-framework til at bygge ansvarlig AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Et open source-framework til at bygge ansvarlig AI")
+[![Responsible AI Toolbox: en open source-ramme til udvikling af ansvarlig AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Klik på billedet ovenfor for en video: RAI Toolbox: Et open source-framework til at bygge ansvarlig AI af Besmira Nushi, Mehrnoosh Sameki og Amit Sharma
+> 🎥 Klik på billedet ovenfor for at se en video: RAI Toolbox: en open source-ramme til udvikling af ansvarlig AI af Besmira Nushi, Mehrnoosh Sameki og Amit Sharma
 
-Læs også:
+Læs også: 
 
-- Microsofts RAI ressourcercenter: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
+- Microsofts ressourcecenter for ansvarlig AI: [Ressourcer til ansvarlig AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsofts FATE forskningsgruppe: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Microsofts FATE-forskningsgruppe: [FATE: Retfærdighed, ansvarlighed, gennemsigtighed og etik i AI – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
-RAI Toolbox:
+RAI Toolbox: 
 
-- [Responsible AI Toolbox GitHub repository](https://github.com/microsoft/responsible-ai-toolbox)
+- [GitHub-repository for Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox)
 
 Læs om Azure Machine Learnings værktøjer til at sikre retfærdighed:
 
-- [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott)
+- [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 
 ## Opgave
 

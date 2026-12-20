@@ -1,16 +1,18 @@
-# Beszélgetés egy adatelemzővel
+# Készíts interjút egy adattudóssal
 
-## Útmutató
+## Utasítások
 
-A cégedben, egy felhasználói csoportban, vagy barátaid és diáktársaid között beszélgess valakivel, aki hivatásszerűen adatelemzőként dolgozik. Írj egy rövid (500 szavas) esszét a napi tevékenységeikről. Szakértők, vagy inkább "full stack" módon dolgoznak?
+A vállalatodnál, egy felhasználói csoportban, vagy barátaid vagy diáktársaid körében beszélgess valakivel, aki adattudósként dolgozik. Írj egy rövid dolgozatot (500 szó) a mindennapi tevékenységeiről. Szakértők-e, vagy „full stack” módon dolgoznak?
 
 ## Értékelési szempontok
 
-| Kritérium | Kiemelkedő                                                                         | Megfelelő                                                        | Fejlesztésre szorul   |
-| --------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------- |
-|           | A megfelelő hosszúságú esszé, forrásokkal ellátva, .doc fájl formátumban           | Az esszé rosszul hivatkozott vagy rövidebb a szükséges hosszúságnál | Nincs esszé benyújtva |
+| Szempontok | Kiváló                                                                            | Megfelelő                                                           | Fejlesztendő     |
+| -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
+|          | A megfelelő terjedelmű, forrásmegjelölésekkel ellátott esszé .doc fájlként kerül benyújtásra | Az esszé forrásmegjelölése hiányos, vagy rövidebb az előírtnál | Nincs benyújtott esszé |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,36 +1,36 @@
-# 使用酒店評論進行情感分析
+# 使用酒店評價進行情感分析
 
-現在您已詳細探索了數據集，是時候篩選欄位並使用自然語言處理（NLP）技術來從數據集中獲取有關酒店的新見解。
+現在你已詳細了解這個資料集，是時候篩選欄位，然後在資料集上運用自然語言處理（NLP）技術，深入了解各間酒店。
 
-## [課前測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### 篩選與情感分析操作
+### 篩選及情感分析操作
 
-如您可能已注意到，數據集存在一些問題。一些欄位充滿了無用的信息，另一些似乎不正確。如果它們是正確的，計算方式仍然不清楚，並且無法通過您自己的計算獨立驗證答案。
+你可能已注意到，這個資料集有幾個問題。有些欄位填滿了無用資料，有些則似乎不正確。即使資料正確，也不清楚它們是如何計算出來的，而且無法透過自行計算獨立驗證答案。
 
-## 練習：進一步處理數據
+## 練習：進一步處理資料
 
-稍微清理一下數據。添加一些稍後會有用的欄位，更改其他欄位中的值，並完全刪除某些欄位。
+再稍微清理一下資料。新增稍後會用到的欄位，修改其他欄位中的值，並徹底刪除某些欄位。
 
 1. 初步欄位處理
 
-   1. 刪除 `lat` 和 `lng`
+   1. 刪除 `lat` 及 `lng`
 
-   2. 將 `Hotel_Address` 的值替換為以下值（如果地址包含城市和國家的名稱，則僅保留城市和國家）。
+   2. 將 `Hotel_Address` 值替換為以下值 (如果地址包含相同的城市和國家／地區名稱，則只保留城市和國家／地區名稱).
 
-      以下是數據集中唯一的城市和國家：
+      這是資料集內唯一的城市和國家／地區：
 
-      阿姆斯特丹，荷蘭
+      荷蘭阿姆斯特丹
 
-      巴塞隆納，西班牙
+      西班牙巴塞隆拿
 
-      倫敦，英國
+      英國倫敦
 
-      米蘭，意大利
+      意大利米蘭
 
-      巴黎，法國
+      法國巴黎
 
-      維也納，奧地利 
+      奧地利維也納 
 
       ```python
       def replace_address(row):
@@ -53,7 +53,7 @@
       print(df["Hotel_Address"].value_counts())
       ```
 
-      現在您可以查詢國家級數據：
+      現在你可以查詢國家／地區層級的資料：
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -61,24 +61,24 @@
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | 阿姆斯特丹，荷蘭         |    105     |
-      | 巴塞隆納，西班牙         |    211     |
-      | 倫敦，英國               |    400     |
-      | 米蘭，意大利             |    162     |
-      | 巴黎，法國               |    458     |
-      | 維也納，奧地利           |    158     |
+      | 荷蘭阿姆斯特丹 |    105     |
+      | 西班牙巴塞隆拿       |    211     |
+      | 英國倫敦 |    400     |
+      | 意大利米蘭           |    162     |
+      | 法國巴黎          |    458     |
+      | 奧地利維也納        |    158     |
 
 2. 處理酒店元評論欄位
 
-   1. 刪除 `Additional_Number_of_Scoring`
+  1. 刪除 `Additional_Number_of_Scoring`
 
-   2. 將 `Total_Number_of_Reviews` 替換為數據集中實際存在的該酒店的評論總數
+  1. 將 `Total_Number_of_Reviews` 替換為資料集中該酒店的實際評論總數 
 
-   3. 將 `Average_Score` 替換為我們自己計算的分數
+  1. 將 `Average_Score` 替換為我們自行計算的分數
 
-   ```python
+  ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
@@ -86,39 +86,39 @@
 
 3. 處理評論欄位
 
-   1. 刪除 `Review_Total_Negative_Word_Counts`、`Review_Total_Positive_Word_Counts`、`Review_Date` 和 `days_since_review`
+   1. 刪除 `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` 及 `days_since_review`
 
-   2. 保留 `Reviewer_Score`、`Negative_Review` 和 `Positive_Review` 不變
+   2. 保留 `Reviewer_Score`, `Negative_Review`，以及 `Positive_Review` 原樣保留，
      
-   3. 暫時保留 `Tags`
+   3. 保留 `Tags` 暫時
 
-     - 我們將在下一部分對標籤進行一些額外的篩選操作，然後刪除標籤
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
 4. 處理評論者欄位
 
-   1. 刪除 `Total_Number_of_Reviews_Reviewer_Has_Given`
+  1. 刪除 `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-   2. 保留 `Reviewer_Nationality`
+  2. 保留 `Reviewer_Nationality`
 
 ### 標籤欄位
 
-`Tag` 欄位存在問題，因為它是一個列表（以文本形式）存儲在欄位中。不幸的是，該欄位中的子部分順序和數量並不總是相同。由於數據集有 515,000 行和 1427 家酒店，每位評論者可以選擇的選項略有不同，因此人類很難識別出需要關注的正確短語。這正是 NLP 的優勢所在。您可以掃描文本，找到最常見的短語並進行統計。
+該 `Tag` 欄位有問題，因為它是一個以文字形式 (呈現的清單) 儲存在欄位中。可惜這個欄位內子項目的排列次序和數量並不總是一致。人手很難辨認出值得關注的正確詞組，因為共有 515,000 列、1,427 間酒店，而且每間酒店都提供略有不同的選項，供評論者選擇。這正是 NLP 大派用場之處。你可以掃描文字，找出最常見的詞組，並計算其出現次數。
 
-不幸的是，我們對單詞不感興趣，而是對多詞短語（例如 *商務旅行*）感興趣。對如此大量的數據（6762646 個單詞）運行多詞頻率分佈算法可能需要非常長的時間，但如果不查看數據，似乎這是必要的成本。這時探索性數據分析就派上用場了，因為您已經看過標籤的樣本，例如 `[' 商務旅行 ', ' 獨行旅客 ', ' 單人房 ', ' 住了 5 晚 ', ' 從移動設備提交 ']`，您可以開始思考是否有可能大幅減少需要處理的數據量。幸運的是，可以做到，但首先需要遵循一些步驟來確定感興趣的標籤。
+可惜我們感興趣的不是單一詞語，而是多詞詞組 (例如 <em>商務旅遊</em>)。對如此大量的資料執行多詞頻率分佈演算法 (6,762,646 個詞語) 可能需要極長時間，但如果不查看資料，這似乎是必要的付出。這正是探索性資料分析派上用場之處，因為你已看過標籤樣本，例如 `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` ，便可以開始思考能否大幅減少所需的處理工作。幸運的是，這是可以做到的，但首先你需要採取幾個步驟，確定感興趣的標籤。
 
 ### 篩選標籤
 
-請記住，數據集的目標是添加情感和欄位，以幫助您選擇最佳酒店（無論是為自己還是為可能委託您製作酒店推薦機器人的客戶）。您需要問自己這些標籤在最終數據集中是否有用。以下是一種解釋（如果您需要數據集用於其他目的，可能會有不同的標籤選擇）：
+請記住，這個資料集的目標是加入情感及其他欄位，協助你選出最好的酒店 (供自己入住，或供委託你製作酒店推薦機械人的客戶使用)。你需要問問自己，這些標籤對最終資料集是否有用。以下是一種解讀方式 (如果你因其他原因需要這個資料集，可能會保留不同的標籤/在所選項目中):
 
-1. 旅行類型是相關的，應保留
-2. 客人群體類型是重要的，應保留
-3. 客人入住的房間、套房或工作室類型是無關的（所有酒店基本上都有相同的房間）
-4. 提交評論的設備是無關的
-5. 評論者入住的夜晚數 *可能* 是相關的，如果您認為更長的入住時間意味著他們更喜歡酒店，但這是一個牽強的推測，可能無關
+1. 旅程類型有參考價值，應予以保留
+2. 住客群組類型很重要，應予以保留
+3. 住客入住的客房、套房或開放式單位類型並不重要 (所有酒店基本上都有相同的房間)
+4. 提交評論所用的裝置並不重要
+5. 評論者入住的晚數 <em>可能</em> 有參考價值，例如把較長的住宿時間與住客更喜歡該酒店連繫起來，但這有點牽強，而且很可能並不重要
 
-總結來說，**保留兩種類型的標籤並移除其他標籤**。
+總括而言， **保留兩類標籤，並移除其餘標籤**.
 
-首先，您不希望在標籤格式更好之前進行統計，因此需要移除方括號和引號。您可以通過多種方式完成此操作，但您需要最快的方法，因為處理大量數據可能需要很長時間。幸運的是，pandas 提供了一種簡單的方法來完成每一步。
+首先，在標籤格式整理妥當之前，不要計算其出現次數；這表示要移除方括號和引號。你可以用幾種方法做到這一點，但應選擇最快的方法，因為處理大量資料可能需要很長時間。幸運的是，pandas 有簡單的方法逐一完成這些步驟。
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-每個標籤變成類似於：`商務旅行, 獨行旅客, 單人房, 住了 5 晚, 從移動設備提交`。
+每個標籤會變成類似以下的內容： `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-接下來我們發現了一個問題。一些評論或行有 5 列，一些有 3 列，一些有 6 列。這是數據集創建方式的結果，很難修復。您希望獲得每個短語的頻率統計，但它們在每條評論中的順序不同，因此統計可能不準確，酒店可能未被分配到它應得的標籤。
+接下來我們會發現一個問題。有些評論或資料列有 5 個欄位，有些有 3 個，有些則有 6 個。這是資料集建立方式所造成的結果，而且很難修正。你想統計每個詞組的出現頻率，但它們在每則評論中的排列次序各不相同，因此計數可能不準確，而且酒店可能會漏掉本應獲分配的標籤。
 
-相反，您可以利用不同的順序，因為每個標籤是多詞的，但也由逗號分隔！最簡單的方法是創建 6 個臨時欄位，每個標籤插入到對應於其順序的欄位中。然後您可以將 6 個欄位合併為一個大欄位，並在合併後的欄位上運行 `value_counts()` 方法。打印結果，您會看到有 2428 個唯一標籤。以下是小樣本：
+相反，你會善用排列次序各異這一點，因為每個標籤都是多詞詞組，而且以逗號分隔! 最簡單的方法是建立 6 個暫存欄位，並按標籤的排列次序，將每個標籤放入相應欄位。然後你可以把這 6 個欄位合併成一個大欄位，並對合併後的欄位執行 `value_counts()` 方法。將結果列印出來後，你會看到共有 2,428 個不重複標籤。以下是其中一小部分：
 
-| Tag                            | Count  |
+| 標籤                            | 次數  |
 | ------------------------------ | ------ |
-| 休閒旅行                       | 417778 |
-| 從移動設備提交                 | 307640 |
-| 情侶                           | 252294 |
-| 住了 1 晚                     | 193645 |
-| 住了 2 晚                     | 133937 |
-| 獨行旅客                       | 108545 |
-| 住了 3 晚                     | 95821  |
-| 商務旅行                       | 82939  |
-| 團體                           | 65392  |
-| 帶小孩的家庭                   | 61015  |
-| 住了 4 晚                     | 47817  |
-| 雙人房                         | 35207  |
-| 標準雙人房                     | 32248  |
-| 高級雙人房                     | 31393  |
-| 帶大孩的家庭                   | 26349  |
-| 豪華雙人房                     | 24823  |
-| 雙人或雙床房                   | 22393  |
-| 住了 5 晚                     | 20845  |
-| 標準雙人或雙床房               | 17483  |
-| 經典雙人房                     | 16989  |
-| 高級雙人或雙床房               | 13570  |
-| 2 間房                         | 12393  |
+| 休閒旅遊                   | 417778 |
+| 透過流動裝置提交 | 307640 |
+| 情侶                         | 252294 |
+| 入住 1 晚                 | 193645 |
+| 入住 2 晚                | 133937 |
+| 獨自旅遊                  | 108545 |
+| 入住 3 晚                | 95821  |
+| 商務旅遊                  | 82939  |
+| 團體                          | 65392  |
+| 帶年幼子女的家庭     | 61015  |
+| 入住 4 晚                | 47817  |
+| 雙人房                    | 35207  |
+| 標準雙人房           | 32248  |
+| 高級雙人房           | 31393  |
+| 帶較年長子女的家庭     | 26349  |
+| 豪華雙人房             | 24823  |
+| 雙人房或雙床房            | 22393  |
+| 入住 5 晚                | 20845  |
+| 標準雙人房或雙床房   | 17483  |
+| 經典雙人房            | 16989  |
+| 高級雙人房或雙床房   | 13570  |
+| 2 間房                        | 12393  |
 
-一些常見標籤如 `從移動設備提交` 對我們毫無用處，因此在統計短語出現次數之前移除它們可能是明智的，但這是一個非常快速的操作，您可以保留它們並忽略它們。
+一些常見標籤，例如 `Submitted from a mobile device` 對我們毫無用處，因此在統計詞組出現次數前移除它們或許是明智之舉。不過，這項操作很快，所以也可以保留它們，然後忽略不計。
 
-### 移除入住時長標籤
+### 移除住宿晚數標籤
 
-移除這些標籤是第一步，它稍微減少了需要考慮的標籤總數。注意，您並未從數據集中移除它們，只是選擇不將它們作為評論數據集中的值進行統計/保留。
+移除這些標籤是第一步，這會稍微減少需要考慮的標籤總數。請注意，你不會從資料集中移除它們，只是選擇不把它們作為計數值來/保留在評論資料集中。
 
-| 入住時長       | Count  |
-| -------------- | ------ |
-| 住了 1 晚     | 193645 |
-| 住了 2 晚     | 133937 |
-| 住了 3 晚     | 95821  |
-| 住了 4 晚     | 47817  |
-| 住了 5 晚     | 20845  |
-| 住了 6 晚     | 9776   |
-| 住了 7 晚     | 7399   |
-| 住了 8 晚     | 2502   |
-| 住了 9 晚     | 1293   |
-| ...           | ...    |
+| 住宿晚數   | 次數  |
+| ---------------- | ------ |
+| 入住 1 晚   | 193645 |
+| 入住 2 晚 | 133937 |
+| 入住 3 晚  | 95821  |
+| 入住 4 晚 | 47817  |
+| 入住 5 晚  | 20845  |
+| 入住 6 晚 | 9776   |
+| 入住 7 晚  | 7399   |
+| 入住 8 晚 | 2502   |
+| 入住 9 晚  | 1293   |
+| ...              | ...    |
 
-房間、套房、工作室、公寓等種類繁多。它們基本上都意味著相同的事情，對您來說並不重要，因此從考慮中移除它們。
+房間、套房、開放式單位、公寓等有很多不同類型。它們大致上都代表相同的意思，對你而言並不重要，因此不予考慮。
 
-| 房間類型                  | Count |
-| ------------------------- | ----- |
+| 房間類型                  | 次數 |
+| ----------------------------- | ----- |
 | 雙人房                   | 35207 |
-| 標準雙人房               | 32248 |
-| 高級雙人房               | 31393 |
-| 豪華雙人房               | 24823 |
-| 雙人或雙床房             | 22393 |
-| 標準雙人或雙床房         | 17483 |
-| 經典雙人房               | 16989 |
-| 高級雙人或雙床房         | 13570 |
+| 標準雙人房         | 32248 |
+| 高級雙人房          | 31393 |
+| 豪華雙人房           | 24823 |
+| 雙人房或雙床房           | 22393 |
+| 標準雙人房或雙床房 | 17483 |
+| 經典雙人房           | 16989 |
+| 高級雙人房或雙床房 | 13570 |
 
-最後，這是令人愉快的（因為幾乎不需要太多處理），您將只剩下以下 **有用** 的標籤：
+最後，令人欣喜的是 (因為幾乎不需要花多少時間處理)，你會得到以下 <em>有用的</em> 標籤：
 
-| Tag                                           | Count  |
+| 標籤                                           | 次數  |
 | --------------------------------------------- | ------ |
-| 休閒旅行                                      | 417778 |
-| 情侶                                          | 252294 |
-| 獨行旅客                                      | 108545 |
-| 商務旅行                                      | 82939  |
-| 團體（與朋友旅行者合併）                      | 67535  |
-| 帶小孩的家庭                                  | 61015  |
-| 帶大孩的家庭                                  | 26349  |
-| 帶寵物                                        | 1405   |
+| 休閒旅遊                                  | 417778 |
+| 情侶                                        | 252294 |
+| 獨自旅遊                                | 108545 |
+| 商務旅遊                                 | 82939  |
+| 團體 (與朋友同行合併計算) | 67535  |
+| 帶年幼子女的家庭                    | 61015  |
+| 帶較年長子女的家庭                   | 26349  |
+| 攜帶寵物                                   | 1405   |
 
-您可以認為 `與朋友旅行者` 與 `團體` 基本相同，這樣合併是合理的，如上所示。識別正確標籤的代碼位於 [Tags notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb)。
+你可以認為 `Travellers with friends` 與 `Group` 大致相同，因此如上所示，將兩者合併也很合理。用來識別正確標籤的程式碼位於 [Tags notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-最後一步是為每個這些標籤創建新欄位。然後，對於每條評論行，如果 `Tag` 欄位與新欄位之一匹配，則添加 1，否則添加 0。最終結果將是統計有多少評論者選擇了這家酒店（總體上）作為商務旅行、休閒旅行或帶寵物入住的選擇，這在推薦酒店時是有用的信息。
+最後一步是為這些標籤各自建立新欄位。然後，對每一列評論，如果 `Tag` 欄位符合其中一個新欄位，就填入 1；否則填入 0。最終結果會統計有多少評論者選擇這間酒店 (整體而言) 例如商務或休閒旅遊，或是攜帶寵物入住；這些資料在推薦酒店時很有用。
 
 ```python
 # Process the Tags into new columns
@@ -223,12 +223,12 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### 保存文件
+### 儲存檔案
 
-最後，將現在的數據集保存為新名稱。
+最後，將目前的資料集另存為新名稱。
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
@@ -237,11 +237,11 @@ df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 
 ## 情感分析操作
 
-在最後一部分中，您將對評論欄位進行情感分析，並將結果保存到數據集中。
+在最後一節中，你會對評論欄位進行情感分析，並將結果儲存至資料集。
 
-## 練習：加載並保存篩選後的數據
+## 練習：載入及儲存已篩選的資料
 
-請注意，現在您加載的是上一部分保存的篩選後數據集，而 **不是** 原始數據集。
+請注意，現在你載入的是上一節儲存的已篩選資料集， <strong>而不是</strong> 原始資料集。
 
 ```python
 import time
@@ -264,13 +264,13 @@ df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 
 ### 移除停用詞
 
-如果您對負面和正面評論欄位運行情感分析，可能需要很長時間。在一台性能強大的測試筆記本電腦上進行測試，使用快速 CPU，根據使用的情感分析庫不同，耗時 12 - 14 分鐘。這是一個（相對）較長的時間，因此值得研究是否可以加快速度。
+如果你對負面及正面評論欄位執行情感分析，可能會花很長時間。在一部配備快速 CPU 的高效能測試手提電腦上測試，視乎使用哪個情感分析程式庫，耗時約 12 至 14 分鐘。這算是 (相當) 長的時間，因此值得探討能否加快處理速度。 
 
-移除停用詞，即不改變句子情感的常見英文詞，是第一步。通過移除它們，情感分析應該會更快，但不會降低準確性（因為停用詞不影響情感，但它們會減慢分析速度）。
+移除停用詞，即不會改變句子情感的常見英文詞語，是第一步。移除這些詞語後，情感分析應會執行得更快，而且準確度不會降低 (因為停用詞不會影響情感，但會拖慢分析速度). 
 
-最長的負面評論有 395 個單詞，但移除停用詞後，只有 195 個單詞。
+最長的負面評論有 395 個詞語，但移除停用詞後，就只剩下 195 個詞語。
 
-移除停用詞也是一個快速操作，對 515,000 行的 2 個評論欄位移除停用詞在測試設備上耗時 3.3 秒。根據您的設備 CPU 速度、RAM、是否有 SSD 以及其他一些因素，可能需要稍多或稍少的時間。操作相對短暫，這意味著如果它能改善情感分析時間，那麼值得進行。
+移除停用詞也是一項快速操作；在測試裝置上，從 515,000 列資料的兩個評論欄位中移除停用詞，只需 3.3 秒。視乎裝置的 CPU 速度、RAM、是否配備 SSD 及其他因素，你的處理時間可能略長或略短。由於這項操作相對快捷，如果它能縮短情感分析時間，就值得執行。
 
 ```python
 from nltk.corpus import stopwords
@@ -292,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### 執行情感分析
+### 進行情感分析
 
-現在您應該計算負面和正面評論欄位的情感分析，並將結果存儲在 2 個新欄位中。情感分析的測試是將其與同一評論的評論者分數進行比較。例如，如果情感分析認為負面評論的情感分數為 1（極度正面情感）且正面評論的情感分數為 1，但評論者給酒店的分數是最低分，那麼要麼評論文本與分數不匹配，要麼情感分析器無法正確識別情感。您應該預期某些情感分數完全錯誤，通常可以解釋，例如評論可能非常諷刺 "當然我非常喜歡住在沒有暖氣的房間裡"，情感分析器可能認為這是正面情感，但人類閱讀時會知道這是諷刺。
-NLTK 提供了不同的情感分析器供學習使用，您可以替換它們並查看情感分析是否更準確或不準確。這裡使用的是 VADER 情感分析。
+現在你應該計算負面及正面評論欄位的情感分析結果，並將結果儲存至兩個新欄位。評估情感分析的方式，是將結果與評論者對同一則評論給予的分數作比較。例如，如果情感分析判定負面評論的情感分數為 1 (即極度正面的情感) 而正面評論的情感分數也為 1，但評論者給該酒店的卻是最低分，那麼可能是評論文字與分數不符，也可能是情感分析器未能正確辨認情感。你應預期有些情感分數會完全錯誤，而且通常可以解釋原因，例如評論可能極度諷刺：「我當然很喜歡在沒有暖氣的房間裏睡覺」，而情感分析器卻認為這是正面情感，儘管人類讀者會知道這是在諷刺。 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: 一種簡潔的基於規則的社交媒體文本情感分析模型。第八屆國際網誌與社交媒體會議 (ICWSM-14)。美國密歇根州安娜堡，2014 年 6 月。
+NLTK 提供不同的情感分析器供你學習使用，你可以替換它們，看看情感判斷是否更準確。這裏使用的是 VADER 情感分析器。
+
+> Hutto, C.J. & Gilbert, E.E. (2014)。VADER：一種用於社交媒體文字情感分析的簡約規則式模型。第八屆網誌與社交媒體國際會議 (ICWSM-14)。美國密歇根州安娜堡，2014年6月。
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-在程式中，當您準備計算情感時，可以將其應用到每個評論，如下所示：
+在程式中稍後準備好計算情感時，可按以下方式將其套用至每則評論：
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-在我的電腦上大約需要 120 秒，但每台電腦的時間可能會有所不同。如果您想打印結果並查看情感是否與評論匹配：
+在我的電腦上，這大約需要120秒，但實際所需時間會因電腦而異。如果你想列印結果，並看看情感分析是否與評論相符：
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-在挑戰中使用文件之前，最後要做的事情是保存它！您還應該考慮重新排列所有新列，使其更容易使用（對人類來說，這是一種外觀上的改變）。
+在挑戰中使用檔案前，最後要做的事就是將它儲存! 你亦應考慮重新排列所有新增欄位，讓它們更易於處理 (方便人閱讀，這只是外觀上的調整).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-您應該運行 [分析筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) 的完整程式碼（在您運行 [篩選筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) 以生成 Hotel_Reviews_Filtered.csv 文件之後）。
+你應執行整段程式碼，以便進行 [分析筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (（在執行 [你的篩選筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) 之後，以產生 Hotel_Reviews_Filtered.csv 檔案).
 
 回顧一下，步驟如下：
 
-1. 原始數據集文件 **Hotel_Reviews.csv** 在上一課中使用 [探索筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb) 進行了探索
-2. **Hotel_Reviews.csv** 通過 [篩選筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) 進行篩選，生成 **Hotel_Reviews_Filtered.csv**
-3. **Hotel_Reviews_Filtered.csv** 通過 [情感分析筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) 進行處理，生成 **Hotel_Reviews_NLP.csv**
-4. 在下面的 NLP 挑戰中使用 **Hotel_Reviews_NLP.csv**
+1. 原始資料集檔案 **Hotel_Reviews.csv** 已在上一課中透過 [資料探索筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv 由 [篩選筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) 進行篩選，產生 **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv 由 [情感分析筆記本](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) 處理，產生 **Hotel_Reviews_NLP.csv**
+4. 使用 Hotel_Reviews_NLP以下 NLP 挑戰中的 .csv
 
-### 結論
+### 總結
 
-當您開始時，您擁有一個包含列和數據的數據集，但並非所有數據都可以驗證或使用。您已探索數據，篩選出不需要的部分，將標籤轉換為有用的內容，計算自己的平均值，添加了一些情感列，希望您學到了有關處理自然文本的一些有趣知識。
+開始時，你有一個包含欄位和資料的資料集，但並非所有內容都能核實或使用。你已探索資料、篩走不需要的內容、將標籤轉換成有用的資訊、計算自己的平均值、加入一些情感欄位，並希望從中學到一些處理自然語言文字的有趣知識。
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## 挑戰
 
-現在您已經分析了數據集的情感，試著使用您在本課程中學到的策略（例如聚類）來確定情感的模式。
+現在你已分析資料集中的情感，看看能否運用本課程中學到的策略 (例如分群？) 以找出情感方面的模式。 
 
 ## 回顧與自學
 
-參加 [這個 Learn 模組](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott)，了解更多並使用不同的工具來探索文本中的情感。
+修讀 [這個 Learn 模組](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) 以進一步學習，並使用不同工具探索文字中的情感。
+## 作業 
 
-## 作業
-
-[嘗試使用不同的數據集](assignment.md)
+[嘗試使用另一個資料集](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對於因使用此翻譯而產生的任何誤解或錯誤解讀概不負責。  
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

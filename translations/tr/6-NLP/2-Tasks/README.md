@@ -1,46 +1,46 @@
-# Doğal Dil İşleme Görevleri ve Teknikleri
+# Yaygın doğal dil işleme görevleri ve teknikleri
 
-Çoğu *doğal dil işleme* görevi için işlenecek metin parçalanmalı, incelenmeli ve sonuçlar kurallar ve veri setleriyle saklanmalı veya çapraz referans yapılmalıdır. Bu görevler, programcının bir metindeki _anlamı_, _niyeti_ veya yalnızca _terimlerin ve kelimelerin sıklığını_ çıkarmasına olanak tanır.
+Çoğu *doğal dil işleme* görevinde işlenecek metin parçalara ayrılmalı, incelenmeli ve sonuçlar kurallarla ve veri kümeleriyle birlikte saklanmalı ya da karşılaştırılmalıdır. Bu görevler, programcının metindeki terimlerin ve sözcüklerin _anlamını_ ya da _amacını_ ya da yalnızca _sıklığını_ belirlemesini sağlar.
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Metin işleme sırasında kullanılan yaygın teknikleri keşfedelim. Makine öğrenimi ile birleştirildiğinde, bu teknikler büyük miktarda metni verimli bir şekilde analiz etmenize yardımcı olur. Ancak, bu görevlerde ML uygulamadan önce, bir NLP uzmanının karşılaştığı sorunları anlamamız gerekiyor.
+Metin işlemede kullanılan yaygın teknikleri keşfedelim. Makine öğrenimiyle birlikte kullanıldığında bu teknikler, büyük miktardaki metni verimli bir şekilde analiz etmenize yardımcı olur. Ancak bu görevlerde ML uygulamadan önce, bir NLP uzmanının karşılaştığı sorunları anlayalım.
 
-## NLP'ye Özgü Görevler
+## NLP'de yaygın görevler
 
-Üzerinde çalıştığınız bir metni analiz etmenin farklı yolları vardır. Gerçekleştirebileceğiniz görevler vardır ve bu görevler aracılığıyla metni anlamaya yönelik bir fikir edinebilir ve sonuçlar çıkarabilirsiniz. Genellikle bu görevleri bir sırayla gerçekleştirirsiniz.
+Üzerinde çalıştığınız bir metni analiz etmenin farklı yolları vardır. Yapabileceğiniz görevler sayesinde metni anlayabilir ve sonuçlar çıkarabilirsiniz. Bu görevleri genellikle belirli bir sırayla gerçekleştirirsiniz.
 
-### Tokenizasyon
+### Sözcüklere ayırma
 
-Muhtemelen çoğu NLP algoritmasının yapması gereken ilk şey, metni tokenlara veya kelimelere ayırmaktır. Bu basit gibi görünse de, noktalama işaretleri ve farklı dillerin kelime ve cümle sınırlarını hesaba katmak işleri zorlaştırabilir. Sınırları belirlemek için çeşitli yöntemler kullanmanız gerekebilir.
+Çoğu NLP algoritmasının muhtemelen ilk yapması gereken şey, metni belirteçlere veya sözcüklere ayırmaktır. Kulağa basit gelse de noktalama işaretlerini ve farklı dillerin sözcük ve cümle ayraçlarını hesaba katmak işi karmaşıklaştırabilir. Sınırları belirlemek için çeşitli yöntemler kullanmanız gerekebilir.
 
-![tokenization](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> **Pride and Prejudice** kitabından bir cümleyi tokenlere ayırma. [Jen Looper](https://twitter.com/jenlooper) tarafından hazırlanan infografik.
+![sözcüklere ayırma](../../../../translated_images/tr/tokenization.1641a160c66cd2d9.webp)
+> Şu eserden bir cümlenin sözcüklere ayrılması: **Pride and Prejudice**. İnfografik: [Jen Looper](https://twitter.com/jenlooper)
 
-### Gömülü Temsiller
+### Vektör gösterimleri
 
-[Kelime gömülü temsilleri](https://wikipedia.org/wiki/Word_embedding), metin verilerinizi sayısal olarak dönüştürmenin bir yoludur. Gömülü temsiller, benzer anlamlara sahip kelimelerin veya birlikte kullanılan kelimelerin bir arada kümelenmesi şeklinde yapılır.
+[Sözcük vektörleri](https://wikipedia.org/wiki/Word_embedding) metin verilerinizi sayısal biçime dönüştürmenin bir yoludur. Vektör gösterimleri, benzer anlamdaki ya da birlikte kullanılan sözcüklerin aynı kümelerde yer alacağı şekilde oluşturulur.
 
-![word embeddings](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "I have the highest respect for your nerves, they are my old friends." - **Pride and Prejudice** kitabından bir cümle için kelime gömülü temsilleri. [Jen Looper](https://twitter.com/jenlooper) tarafından hazırlanan infografik.
+![sözcük vektörleri](../../../../translated_images/tr/embedding.2cf8953c4b3101d1.webp)
+> “Sinirlerinize büyük saygı duyuyorum; onlar benim eski dostlarım.” - Şu eserden bir cümlenin sözcük vektörleri: **Pride and Prejudice**. İnfografik: [Jen Looper](https://twitter.com/jenlooper)
 
-✅ [Bu ilginç aracı](https://projector.tensorflow.org/) deneyerek kelime gömülü temsilleriyle deney yapabilirsiniz. Bir kelimeye tıklamak, 'toy' kelimesinin 'disney', 'lego', 'playstation' ve 'console' ile kümelendiği gibi benzer kelimelerin kümelerini gösterir.
+✅ Şunu deneyin: [bu ilgi çekici aracı](https://projector.tensorflow.org/) sözcük vektörlerini denemek için kullanabilirsiniz. Bir sözcüğe tıkladığınızda benzer sözcük kümeleri gösterilir: 'oyuncak'; 'disney', 'lego', 'playstation' ve 'konsol' sözcükleriyle kümelenir.
 
-### Ayrıştırma ve Sözcük Türü Etiketleme
+### Sözdizimsel çözümleme ve sözcük türü etiketleme
 
-Tokenize edilmiş her kelime, bir isim, fiil veya sıfat gibi bir sözcük türü olarak etiketlenebilir. `the quick red fox jumped over the lazy brown dog` cümlesi POS olarak şu şekilde etiketlenebilir: fox = isim, jumped = fiil.
+Belirteçlere ayrılmış her sözcük, isim, fiil veya sıfat gibi bir sözcük türüyle etiketlenebilir. Cümle `the quick red fox jumped over the lazy brown dog` POS etiketlemesinde fox = isim, jumped = fiil olarak etiketlenebilir.
 
-![parsing](../../../../6-NLP/2-Tasks/images/parse.png)
+![sözdizimsel çözümleme](../../../../translated_images/tr/parse.d0c5bbe1106eae8f.webp)
 
-> **Pride and Prejudice** kitabından bir cümleyi ayrıştırma. [Jen Looper](https://twitter.com/jenlooper) tarafından hazırlanan infografik.
+> Şu eserden bir cümlenin sözdizimsel çözümlemesi: **Pride and Prejudice**. İnfografik: [Jen Looper](https://twitter.com/jenlooper)
 
-Ayrıştırma, bir cümledeki kelimelerin birbirleriyle nasıl ilişkili olduğunu tanımaktır - örneğin `the quick red fox jumped` sıfat-isim-fiil dizisi, `lazy brown dog` dizisinden ayrı bir dizidir.
+Sözdizimsel çözümleme, bir cümlede hangi sözcüklerin birbiriyle ilişkili olduğunu belirlemektir; örneğin `the quick red fox jumped` bir sıfat-isim-fiil dizisidir ve şu `lazy brown dog` dizisinden ayrıdır.  
 
-### Kelime ve İfade Sıklıkları
+### Sözcük ve ifade sıklıkları
 
-Büyük bir metin gövdesini analiz ederken yararlı bir prosedür, ilgi çekici her kelime veya ifadenin bir sözlüğünü oluşturmak ve ne sıklıkla göründüğünü belirlemektir. `the quick red fox jumped over the lazy brown dog` ifadesi için "the" kelimesinin sıklığı 2'dir.
+Büyük bir metin bütününü analiz ederken yararlı bir yöntem, ilgi duyulan her sözcük veya ifadenin sözlüğünü oluşturmak ve bunların ne sıklıkta geçtiğini belirlemektir. İfadenin `the quick red fox jumped over the lazy brown dog` sözcük sıklığı 2'dir.
 
-Kelime sıklıklarını saydığımız bir örnek metne bakalım. Rudyard Kipling'in The Winners adlı şiiri şu dizeyi içerir:
+Sözcük sıklıklarını saydığımız örnek bir metne bakalım. Rudyard Kipling'in The Winners adlı şiirinde şu dize yer alır:
 
 ```output
 What the moral? Who rides may read.
@@ -51,80 +51,82 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-İfade sıklıkları gerektiğinde büyük/küçük harf duyarlı veya duyarsız olabilir. Örneğin, `a friend` ifadesinin sıklığı 2, `the` ifadesinin sıklığı 6 ve `travels` ifadesinin sıklığı 2'dir.
+İfade sıklıkları gerektiğinde büyük/küçük harfe duyarlı ya da duyarsız olabileceğinden, ifade `a friend` 2 kez geçer ve `the` 6 kez geçer; `travels` ise 2'dir.
 
 ### N-gramlar
 
-Bir metin, belirli bir uzunlukta kelime dizilerine bölünebilir: tek kelime (unigram), iki kelime (bigram), üç kelime (trigram) veya herhangi bir kelime sayısı (n-gram).
+Bir metin, belirli uzunlukta sözcük dizilerine bölünebilir: tek sözcüklü bir (tekli), iki sözcüklü (ikili), üç sözcüklü (üçlü) ya da herhangi sayıda sözcükten oluşan (n-gramlar).
 
-Örneğin, `the quick red fox jumped over the lazy brown dog` cümlesi için n-gram skoru 2 olduğunda şu n-gramlar üretilir:
+Örneğin `the quick red fox jumped over the lazy brown dog` n-gram puanı 2 olan ifade, aşağıdaki n-gramları oluşturur:
 
-1. the quick 
-2. quick red 
-3. red fox
-4. fox jumped 
-5. jumped over 
-6. over the 
-7. the lazy 
-8. lazy brown 
-9. brown dog
+1. çevik kızıl 
+2. kızıl tilki 
+3. tilki atladı
+4. atladı üzerinden 
+5. üzerinden tembel 
+6. tembel kahverengi 
+7. kahverengi köpek 
+8. köpek 
+9. kahverengi köpek
 
-Bunu bir cümle üzerinde kayan bir kutu olarak görselleştirmek daha kolay olabilir. İşte 3 kelimelik n-gramlar için bir örnek, her cümlede n-gram kalın olarak gösterilmiştir:
+Bunu cümlenin üzerinde kayan bir kutu olarak görselleştirmek daha kolay olabilir. İşte 3 sözcüklü n-gramlar için örnek; her cümlede n-gram kalın yazılmıştır:
 
-1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
-2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
-3.   the quick **<u>red fox jumped</u>** over the lazy brown dog
-4.   the quick red **<u>fox jumped over</u>** the lazy brown dog
-5.   the quick red fox **<u>jumped over the</u>** lazy brown dog
-6.   the quick red fox jumped **<u>over the lazy</u>** brown dog
-7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
-8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
+1.   <u>**çevik kızıl tilki**</u> üzerinden atladı tembel kahverengi köpek
+2.   çevik **<u>kızıl tilki üzerinden</u>** atladı tembel kahverengi köpek
+3.   çevik kızıl **<u>tilki üzerinden atladı</u>** tembel kahverengi köpek
+4.   çevik kızıl tilki **<u>üzerinden atladı tembel</u>** kahverengi köpek
+5.   çevik kızıl tilki üzerinden **<u>atladı tembel kahverengi</u>** köpek
+6.   çevik kızıl tilki üzerinden atladı **<u>tembel kahverengi</u>** köpek
+7.   çevik kızıl tilki üzerinden atladı tembel <u>**kahverengi köpek**</u> köpek
+8.   çevik kızıl tilki üzerinden atladı tembel kahverengi **<u>köpek</u>**
 
-![n-grams sliding window](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![kayan n-gram penceresi](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-gram değeri 3: [Jen Looper](https://twitter.com/jenlooper) tarafından hazırlanan infografik.
+> 3 n-gram değerinin infografiği: [Jen Looper](https://twitter.com/jenlooper)
 
-### İsim İfadesi Çıkarımı
+### İsim öbeği çıkarımı
 
-Çoğu cümlede, cümlenin öznesi veya nesnesi olan bir isim vardır. İngilizcede genellikle 'a', 'an' veya 'the' ile tanımlanabilir. Bir cümlenin anlamını anlamaya çalışırken 'isim ifadesini çıkarmak', NLP'de yaygın bir görevdir.
+Çoğu cümlede, cümlenin öznesi ya da nesnesi olan bir isim bulunur. İngilizcede bu isimden önce genellikle 'a', 'an' veya 'the' geldiği için ismi belirlemek kolaydır. Bir cümlenin anlamını kavramaya çalışırken 'isim öbeğini çıkararak' cümlenin öznesini ya da nesnesini belirlemek, NLP'de yaygın bir görevdir.
 
-✅ "I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun." cümlesinde isim ifadelerini belirleyebilir misiniz?
+✅ “Saati, yeri, bakışı ya da temeli atan sözleri tam olarak hatırlayamıyorum. Çok uzun zaman önceydi. Başladığımı anlamadan önce işin içindeydim.” cümlesindeki isim öbeklerini belirleyebilir misiniz?
 
-`the quick red fox jumped over the lazy brown dog` cümlesinde 2 isim ifadesi vardır: **quick red fox** ve **lazy brown dog**.
+Cümlede `the quick red fox jumped over the lazy brown dog` 2 isim öbeği vardır: **çevik kızıl tilki** ve **tembel kahverengi köpek**.
 
-### Duygu Analizi
+### Duygu analizi
 
-Bir cümle veya metin, ne kadar *pozitif* veya *negatif* olduğu açısından analiz edilebilir. Duygu, *kutupluluk* ve *nesnellik/öznelik* açısından ölçülür. Kutupluluk -1.0 ile 1.0 arasında (negatiften pozitife) ve 0.0 ile 1.0 arasında (en nesnelden en öznel) ölçülür.
+Bir cümle ya da metin, ne kadar *olumlu* ya da *olumsuz* olduğuna göre duygu bakımından analiz edilebilir. Duygu, *kutupluluk* ve *nesnellik/öznellik*. Kutupluluk -1,0 ile 1,0 arasında ölçülür (olumsuzdan olumluya) ve 0,0 ile 1,0 arasında (en nesnelden en öznele).
 
-✅ Daha sonra makine öğrenimi kullanarak duygu belirlemenin farklı yollarını öğreneceksiniz, ancak bir yol, bir insan uzman tarafından pozitif veya negatif olarak kategorize edilen kelime ve ifadelerden oluşan bir listeye sahip olmak ve bu modeli metne uygulayarak bir kutupluluk skoru hesaplamaktır. Bunun bazı durumlarda nasıl işe yarayacağını ve diğer durumlarda neden daha az etkili olacağını görebiliyor musunuz?
+✅ Daha sonra makine öğrenimini kullanarak duygu durumunu belirlemenin farklı yolları olduğunu öğreneceksiniz; ancak yöntemlerden biri, bir insan uzmanın olumlu ya da olumsuz olarak sınıflandırdığı sözcük ve ifadelerden oluşan bir listeye sahip olmak ve bu modeli metne uygulayarak bir kutupluluk puanı hesaplamaktır&#46; Bunun bazı durumlarda işe yarayıp diğerlerinde daha az işe yarayabileceğini görebiliyor musunuz?
+
+NLP araçları, onları oluşturmak için kullanılan metinlerden örüntüler öğrenir; bu nedenle diller, lehçeler ve kültürel bağlamlar arasında farklı sonuçlar verebilir&#46; Duygu puanı; alaycılığı, deyimleri, olumsuzlamayı veya konuşmanın çevresini gözden kaçırabilir&#46; Puanı bir kişi hakkında hüküm olarak değil, araştırmaya değer bir ipucu olarak değerlendirin&#46;
 
 ### Çekim
 
-Çekim, bir kelimeyi alıp kelimenin tekil veya çoğul halini elde etmenizi sağlar.
+Çekim, bir sözcüğün tekilini veya çoğulunu elde etmenizi sağlar&#46;
 
 ### Lemmatizasyon
 
-Bir *lemma*, bir kelime grubunun kökü veya ana kelimesidir. Örneğin, *flew*, *flies*, *flying* kelimelerinin lemması fiil olan *fly*dır.
+Bir *lemma* bir sözcük kümesinin kök ya da madde başı biçimidir; örneğin *uçtu*, *uçar*, *uçuyor* fiilinin lemmaları *uçmak*.
 
-NLP araştırmacıları için kullanışlı veritabanları da mevcuttur, özellikle:
+NLP araştırmacıları için kullanılabilecek yararlı veritabanları da vardır; özellikle&#58;
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/), birçok farklı dildeki her kelime için eş anlamlılar, zıt anlamlılar ve diğer birçok ayrıntıyı içeren bir kelime veritabanıdır. Çeviriler, yazım denetleyiciler veya herhangi bir türde dil araçları oluştururken son derece kullanışlıdır.
+[WordNet](https://wordnet.princeton.edu/) birçok farklı dildeki her sözcük için sözcükler, eş anlamlılar, zıt anlamlılar ve daha pek çok ayrıntıyı içeren bir veritabanıdır&#46; Çeviriler, yazım denetleyicileri veya herhangi türden dil araçları geliştirmeye çalışırken son derece yararlıdır&#46;
 
 ## NLP Kütüphaneleri
 
-Neyse ki, bu tekniklerin hepsini kendiniz oluşturmanız gerekmiyor, çünkü doğal dil işleme veya makine öğrenimi konusunda uzman olmayan geliştiriciler için çok daha erişilebilir hale getiren mükemmel Python kütüphaneleri mevcut. Bir sonraki derslerde bunların daha fazla örneğini göreceksiniz, ancak burada bir sonraki görevinizde size yardımcı olacak bazı kullanışlı örnekler öğreneceksiniz.
+Neyse ki bu tekniklerin tümünü kendiniz oluşturmanız gerekmez; doğal dil işleme veya makine öğrenimi konusunda uzmanlaşmamış geliştiricilerin de kolayca kullanabileceği mükemmel Python kütüphaneleri vardır&#46; Sonraki derslerde bunlarla ilgili daha fazla örnek göreceksiniz; burada ise bir sonraki görevde işinize yarayacak bazı örnekleri öğreneceksiniz&#46;
 
-### Egzersiz - `TextBlob` kütüphanesini kullanma
+### Alıştırma &#45; `TextBlob` kütüphanesini kullanma
 
-TextBlob adlı bir kütüphaneyi kullanalım çünkü bu tür görevlerle başa çıkmak için kullanışlı API'ler içeriyor. TextBlob "[NLTK](https://nltk.org) ve [pattern](https://github.com/clips/pattern) gibi devlerin omuzlarında durur ve her ikisiyle de uyumlu çalışır." API'sinde önemli miktarda ML gömülüdür.
+Bu tür görevleri yerine getirmek için yararlı API&#39;ler içerdiğinden TextBlob adlı bir kütüphane kullanalım&#46; TextBlob, &#34;devlerin omuzlarında yükselir&#58; [NLTK](https://nltk.org) ve [pattern](https://github.com/clips/pattern)ile iyi çalışır&#46;&#34; API&#39;sinde kayda değer miktarda makine öğrenimi yerleşik olarak bulunur&#46;
 
-> Not: Deneyimli Python geliştiricileri için önerilen bir [Hızlı Başlangıç](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) kılavuzu TextBlob için mevcuttur.
+> Not&#58; Kullanışlı bir [Hızlı Başlangıç](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) kılavuzu TextBlob için mevcuttur ve deneyimli Python geliştiricilerine önerilir 
 
-*İsim ifadelerini* tanımlamaya çalışırken, TextBlob isim ifadelerini bulmak için birkaç çıkarıcı seçeneği sunar.
+Belirlemeye çalışırken *isim öbeklerini*, TextBlob, isim öbeklerini bulmak için çeşitli çıkarıcı seçenekleri sunar&#46; 
 
-1. `ConllExtractor`'a bir göz atın.
+1. Şuna göz atın&#58; `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -138,24 +140,24 @@ TextBlob adlı bir kütüphaneyi kullanalım çünkü bu tür görevlerle başa 
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Burada neler oluyor? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor), "ConLL-2000 eğitim veri kümesiyle eğitilmiş chunk parsing kullanan bir isim ifade çıkarıcıdır." ConLL-2000, 2000 yılında düzenlenen Hesaplamalı Doğal Dil Öğrenme Konferansı'na atıfta bulunur. Her yıl konferans, zorlu bir NLP sorununu ele almak için bir atölye çalışması düzenledi ve 2000 yılında bu sorun isim chunking idi. Bir model Wall Street Journal üzerinde eğitildi, "15-18 bölümleri eğitim verisi (211727 token) ve 20. bölüm test verisi (47377 token) olarak kullanıldı". Kullanılan prosedürlere [buradan](https://www.clips.uantwerpen.be/conll2000/chunking/) ve [sonuçlara](https://ifarm.nl/erikt/research/np-chunking.html) göz atabilirsiniz.
+    > Burada neler oluyor? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) &#34;ConLL&#45;2000 eğitim derlemiyle eğitilmiş öbek ayrıştırmayı kullanan bir isim öbeği çıkarıcısıdır&#46;&#34; ConLL&#45;2000, Hesaplamalı Doğal Dil Öğrenimi Konferansı&#39;nın 2000 yılındaki etkinliğini ifade eder&#46; Konferans, her yıl zorlu bir NLP sorununu ele alan bir çalıştaya ev sahipliği yapıyordu; 2000 yılındaki konu, isim öbeklerinin parçalarına ayrılmasıydı&#46; Wall Street Journal üzerinde bir model eğitildi; &#34;15&#45;18&#46; bölümler eğitim verisi olarak kullanıldı (211727 belirteç) ve 20&#46; bölüm test verisi olarak kullanıldı (47377 belirteç)&#34;&#46; Şunları okuyabilirsiniz&#58; [ortak görev makalesini](https://aclanthology.org/W00-0726/) ve [sonuçları](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Zorluk - NLP ile botunuzu geliştirme
+### Görev &#45; botunuzu NLP ile geliştirin
 
-Önceki derste çok basit bir Soru-Cevap botu oluşturmuştunuz. Şimdi, Marvin'i biraz daha sempatik hale getirerek girdinizi analiz edip duyguya uygun bir yanıt yazdırmasını sağlayacaksınız. Ayrıca bir `noun_phrase` tespit edip onun hakkında soru sormanız gerekecek.
+Önceki derste çok basit bir soru&#45;cevap botu oluşturdunuz&#46; Şimdi, girdinizin duygu durumunu analiz edip bu duygu durumuna uygun bir yanıt yazdırarak Marvin&#39;i biraz daha anlayışlı hâle getireceksiniz&#46; Ayrıca bir `noun_phrase` belirlemeniz ve bu konu hakkında soru sormanız gerekecek&#46;
 
-Daha iyi bir konuşma botu oluştururken adımlarınız:
+Daha iyi bir sohbet botu oluştururken izleyeceğiniz adımlar&#58;
 
-1. Kullanıcıya botla nasıl etkileşim kuracağına dair talimatları yazdırın
+1. Kullanıcıya botla nasıl etkileşim kuracağını açıklayan yönergeleri yazdırın
 2. Döngüyü başlatın 
-   1. Kullanıcı girdisini kabul edin
-   2. Kullanıcı çıkmak istediğini belirtirse çıkın
-   3. Kullanıcı girdisini işleyin ve uygun duygu yanıtını belirleyin
-   4. Eğer duygu içinde bir isim ifadesi tespit edilirse, bunu çoğullaştırın ve o konu hakkında daha fazla girdi isteyin
+   1. Kullanıcı girdisini alın
+   2. Kullanıcı çıkmak istediyse döngüden çıkın
+   3. Kullanıcı girdisini işleyin ve uygun duygu durumu yanıtını belirleyin
+   4. Duygu durumunda bir isim öbeği algılanırsa onu çoğullaştırın ve bu konu hakkında daha fazla bilgi isteyin
    5. Yanıtı yazdırın
-3. 2. adıma geri dönün
+3. 2&#46; adıma geri dönün
 
-TextBlob kullanarak duygu belirlemek için kod snippet'i aşağıdadır. Duygu yanıtlarının yalnızca dört *gradyanı* vardır (isterseniz daha fazla ekleyebilirsiniz):
+TextBlob kullanarak duygu durumunu belirleyen kod parçacığı aşağıdadır&#46; Yalnızca dört *derece* duygu durumu yanıtı (vardır; isterseniz daha fazlasını ekleyebilirsiniz):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-İşte size rehberlik edecek örnek bir çıktı (kullanıcı girdisi > ile başlayan satırlarda):
+Size yol göstermesi için örnek bir çıktı aşağıda verilmiştir (kullanıcı girdisi, başında şu işaretin bulunduğu satırlardadır&#58; >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Görev için olası bir çözüm [burada](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+Görev için olası bir çözüm&#58; [burada](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
 ✅ Bilgi Kontrolü
 
-1. Sempatik yanıtların birinin botun gerçekten kendisini anladığını düşünmesini sağlayabileceğini düşünüyor musunuz?
-2. İsim ifadesini belirlemek botu daha 'inandırıcı' hale getiriyor mu?
-3. Bir cümleden 'isim ifadesi' çıkarmak neden yararlı bir şey olabilir?
+1. Sizce anlayışlı yanıtlar, botun onları gerçekten anladığını düşünmeleri için birilerini &#39;kandırabilir&#39; mi?
+2. İsim öbeğini belirlemek botu daha &#39;inandırıcı&#39; yapar mı?
+3. Bir cümleden &#39;isim öbeği&#39; çıkarmak neden yararlı olabilir?
 
 ---
 
-Önceki bilgi kontrolündeki botu uygulayın ve bir arkadaşınız üzerinde test edin. Bot onları kandırabilir mi? Botunuzu daha 'inandırıcı' hale getirebilir misiniz?
+Önceki bilgi kontrolündeki botu uygulayın ve bir arkadaşınızla deneyin&#46; Onu kandırabilir mi? Botunuzu daha &#39;inandırıcı&#39; hâle getirebilir misiniz?
 
-## 🚀Zorluk
+## 🚀Görev
 
-Önceki bilgi kontrolündeki bir görevi alın ve uygulamaya çalışın. Botu bir arkadaşınız üzerinde test edin. Bot onları kandırabilir mi? Botunuzu daha 'inandırıcı' hale getirebilir misiniz?
+Önceki bilgi kontrolündeki bir görevi seçip uygulamaya çalışın&#46; Botu bir arkadaşınızla deneyin&#46; Onu kandırabilir mi? Botunuzu daha &#39;inandırıcı&#39; hâle getirebilir misiniz?
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Sonraki birkaç derste duygu analizi hakkında daha fazla bilgi edineceksiniz. [KDNuggets](https://www.kdnuggets.com/tag/nlp) gibi makalelerde bu ilginç tekniği araştırın.
+Önümüzdeki birkaç derste duygu durumu analizi hakkında daha fazla bilgi edineceksiniz&#46; Bu ilginç tekniği şu makaleler gibi kaynaklarda araştırın&#58; [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## Ödev 
 
-[Botun Konuşmasını Sağla](assignment.md)
+[Bir bota karşılık vermeyi öğretin](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,18 @@
-# Potraga za botom
+# Potražite bota
 
 ## Upute
 
-Botovi su svugdje. Vaš zadatak: pronađite jednog i "usvojite" ga! Možete ih pronaći na web stranicama, u bankarskim aplikacijama i na telefonu, na primjer kada zovete financijske tvrtke za savjet ili informacije o računu. Analizirajte bota i provjerite možete li ga zbuniti. Ako ga možete zbuniti, zašto mislite da se to dogodilo? Napišite kratki rad o svom iskustvu.
+Botovi su posvuda. Vaš zadatak: pronađite jednog i usvojite ga! Možete ih pronaći na web-stranicama, u bankarskim aplikacijama i na telefonu, primjerice kada nazovete tvrtke za financijske usluge radi savjeta ili informacija o računu. Analizirajte bota i provjerite možete li ga zbuniti. Ako ga možete zbuniti, zašto mislite da se to dogodilo? Napišite kratak rad o svom iskustvu.
 
-## Rubrika
+## Rubrika za ocjenjivanje
 
-| Kriterij | Izvrsno                                                                                                      | Zadovoljavajuće                              | Potrebno poboljšanje  |
-| -------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------- | --------------------- |
-|          | Napisana je cijela stranica rada, objašnjava se pretpostavljena arhitektura bota i opisuje vaše iskustvo s njim | Rad je nepotpun ili nije dobro istražen       | Rad nije predan       |
+| Kriteriji | Izvrsno                                                                                                     | Zadovoljavajuće                                     | Potrebno poboljšanje     |
+| -------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------- |
+|          | Napisani rad od cijele stranice objašnjava pretpostavljenu arhitekturu bota i opisuje iskustvo s njim | Rad je nepotpun ili nije dovoljno dobro istražen | Rad nije predan |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

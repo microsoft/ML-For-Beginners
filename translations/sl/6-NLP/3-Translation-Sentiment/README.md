@@ -1,109 +1,124 @@
-# Prevajanje in analiza sentimenta z ML
+# Prevajanje in analiza sentimenta s strojnim učenjem
 
-V prejšnjih lekcijah ste se naučili, kako zgraditi osnovnega bota z uporabo knjižnice `TextBlob`, ki vključuje strojno učenje za izvajanje osnovnih nalog obdelave naravnega jezika, kot je ekstrakcija samostalniških fraz. Drug pomemben izziv v računalniški lingvistiki je natančno _prevajanje_ stavka iz enega govorjenega ali pisanega jezika v drugega.
+V prejšnjih lekcijah ste se naučili, kako zgraditi osnovnega bota z uporabo `TextBlob`, knjižnice, ki v ozadju uporablja strojno učenje za izvajanje osnovnih opravil obdelave naravnega jezika, kot je izluščanje samostalniških besednih zvez. Drug pomemben izziv računalniškega jezikoslovja je natančno _prevajanje_ stavka iz enega govorjenega ali pisnega jezika v drugega.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Preverjanje pred predavanjem](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Prevajanje je zelo težaven problem, ki ga otežuje dejstvo, da obstaja na tisoče jezikov, od katerih ima vsak lahko zelo različna slovnična pravila. Eden od pristopov je pretvorba formalnih slovničnih pravil enega jezika, kot je angleščina, v strukturo, ki ni odvisna od jezika, nato pa prevod nazaj v drug jezik. Ta pristop vključuje naslednje korake:
+Prevajanje je zelo težaven problem, ki ga še dodatno zaplete dejstvo, da obstaja na tisoče jezikov in ima vsak lahko zelo drugačna slovnična pravila. Eden od pristopov je pretvorba formalnih slovničnih pravil enega jezika, na primer angleščine, v strukturo, ki ni odvisna od jezika, nato pa prevajanje v drug jezik s pretvorbo nazaj. Pri tem pristopu bi izvedli naslednje korake:
 
-1. **Identifikacija**. Identificirajte ali označite besede v vhodnem jeziku kot samostalnike, glagole itd.
-2. **Ustvarjanje prevoda**. Ustvarite neposreden prevod vsake besede v formatu ciljnega jezika.
+1. **Prepoznavanje**. Prepoznajte ali označite besede v izvornem jeziku kot samostalnike, glagole itd.
+2. **Ustvarjanje prevoda**. Ustvarite neposreden prevod vsake besede v obliko ciljnega jezika.
 
-### Primer stavka, angleščina v irščino
+### Primer stavka: iz angleščine v irščino
 
-V 'angleščini' je stavek _I feel happy_ sestavljen iz treh besed v naslednjem vrstnem redu:
+V »angleščini« je stavek _Počutim se srečno_ sestavljen iz treh besed v naslednjem vrstnem redu:
 
-- **osebek** (I)
-- **glagol** (feel)
-- **pridevnik** (happy)
+- **osebek** (jaz)
+- **glagol** (počutim se)
+- **pridevnik** (srečno)
 
-Vendar pa ima v 'irščini' isti stavek zelo drugačno slovnično strukturo - čustva, kot sta "*happy*" ali "*sad*", se izražajo kot nekaj, kar je *na tebi*.
+Vendar ima isti stavek v »irščini« zelo drugačno slovnično zgradbo – čustva, kot sta "*srečen*" ali "*žalosten*" so izražena tako, kot da so *na* tebi.
 
-Angleški stavek `I feel happy` v irščini postane `Tá athas orm`. Dobesedni prevod bi bil `Happy is upon me`.
+Angleška fraza `I feel happy` bi se v irščino prevedla kot `Tá athas orm`. Dobesedni *dobesedni* prevod bi bil `Happy is upon me`.
 
-Govorec irščine, ki prevaja v angleščino, bi rekel `I feel happy`, ne pa `Happy is upon me`, ker razume pomen stavka, tudi če so besede in struktura stavka različne.
+Govorec irščine bi stavek v angleščino prevedel kot `I feel happy`, ne pa `Happy is upon me`, saj razume pomen stavka, četudi so besede in zgradba stavka drugačni.
 
-Formalni vrstni red stavka v irščini je:
+Formalni vrstni red besed v irskem stavku je:
 
-- **glagol** (Tá ali is)
-- **pridevnik** (athas, ali happy)
-- **osebek** (orm, ali upon me)
+- **glagol** (Tá ali je)
+- **pridevnik** (athas ali srečen)
+- **osebek** (orm ali na meni)
 
 ## Prevajanje
 
-Naiven program za prevajanje bi morda prevedel samo besede, ne da bi upošteval strukturo stavka.
+Naiven prevajalski program bi lahko prevajal samo besede in prezrl zgradbo stavka.
 
-✅ Če ste se kot odrasli naučili drugega (ali tretjega ali več) jezika, ste morda začeli razmišljati v svojem maternem jeziku, koncept prevajali besedo za besedo v glavi v drugi jezik in nato izgovorili prevod. To je podobno temu, kar počnejo naivni računalniški programi za prevajanje. Pomembno je preseči to fazo, da dosežete tekoče znanje jezika!
+✅ Če ste se kot odrasli naučili še enega (ali tretjega oziroma še več) jezika, ste morda sprva razmišljali v svojem maternem jeziku, v mislih prevajali pojem v drugi jezik besedo za besedo in nato izgovorili prevod. Podobno delujejo naivni računalniški prevajalski programi. Pomembno je preseči to fazo, da dosežete tekoče znanje jezika!
 
-Naivno prevajanje vodi do slabih (in včasih smešnih) napačnih prevodov: `I feel happy` se dobesedno prevede v `Mise bhraitheann athas` v irščini. To pomeni (dobesedno) `me feel happy` in ni veljaven irski stavek. Čeprav sta angleščina in irščina jezika, ki se govorita na dveh sosednjih otokih, sta zelo različna jezika z različnimi slovničnimi strukturami.
+Naiven prevod vodi do slabih (in včasih smešnih) napačnih prevodov: `I feel happy` se dobesedno prevede kot `Mise bhraitheann athas` v irščini. To pomeni (dobesedno) `me feel happy` in ni veljaven irski stavek. Čeprav se angleščina in irščina govorita na dveh bližnjih sosednjih otokih, sta to zelo različna jezika z različno slovnično zgradbo.
 
-> Lahko si ogledate nekaj videoposnetkov o irskih jezikovnih tradicijah, kot je [ta](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Ogledate si lahko nekaj videoposnetkov o irski jezikovni tradiciji, na primer [tega](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
 ### Pristopi strojnega učenja
 
-Do sedaj ste se naučili o formalnem pristopu pravil k obdelavi naravnega jezika. Drug pristop je ignoriranje pomena besed in _namesto tega uporaba strojnega učenja za zaznavanje vzorcev_. To lahko deluje pri prevajanju, če imate veliko besedila (*korpus*) ali besedil (*korpusi*) v izvornih in ciljnih jezikih.
+Doslej ste spoznali pristop k obdelavi naravnega jezika, ki temelji na formalnih pravilih. Drug pristop je, da prezremo pomen besed in _namesto tega uporabimo strojno učenje za zaznavanje vzorcev_. To lahko deluje pri prevajanju, če imate veliko besedil (korpus *korpus*) ali besedila (*korpusa*) v izvirnem in ciljnem jeziku.
 
-Na primer, razmislite o primeru *Prevzetnost in pristranost*, znanega angleškega romana, ki ga je leta 1813 napisala Jane Austen. Če preučite knjigo v angleščini in njen človeški prevod v *francoščino*, lahko zaznate fraze v enem jeziku, ki so _idiomatično_ prevedene v drugega. To boste storili čez trenutek.
+Oglejmo si na primer *Prevzetnost in pristranost*, znani angleški roman, ki ga je Jane Austen napisala leta 1813. Če si ogledate angleško knjigo in njen človeški prevod v *francoščino*, lahko zaznate fraze v enem jeziku, ki so v drugem _idiomatsko_ prevedene. To boste naredili čez trenutek.
 
-Na primer, ko se angleška fraza `I have no money` dobesedno prevede v francoščino, postane `Je n'ai pas de monnaie`. "Monnaie" je zavajajoča francoska 'lažna sorodnica', saj 'money' in 'monnaie' nista sinonima. Boljši prevod, ki bi ga naredil človek, bi bil `Je n'ai pas d'argent`, ker bolje izraža pomen, da nimate denarja (namesto 'drobnega denarja', kar pomeni 'monnaie').
+Na primer, ko je angleška fraza, kot je `I have no money` dobesedno prevedena v francoščino, lahko postane `Je n'ai pas de monnaie`. »Monnaie« je zapleten francoski »lažni prijatelj«, saj besedi »money« in »monnaie« nista sopomenki. Boljši prevod, ki bi ga izbral človek, bi bil `Je n'ai pas d'argent`, saj bolje izraža pomen, da nimate denarja (in ne drobiža, kar pomeni »monnaie«).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/sl/monnaie.606c5fa8369d5c3b.webp)
 
-> Slika avtorice [Jen Looper](https://twitter.com/jenlooper)
+> Slika: [Jen Looper](https://twitter.com/jenlooper)
 
-Če ima model strojnega učenja dovolj človeških prevodov za izdelavo modela, lahko izboljša natančnost prevodov z identifikacijo pogostih vzorcev v besedilih, ki so jih prej prevedli strokovni govorci obeh jezikov.
+Če ima model strojnega učenja dovolj človeških prevodov, na katerih lahko temelji, lahko izboljša natančnost prevajanja tako, da prepozna pogoste vzorce v besedilih, ki so jih že prevedli izkušeni govorci obeh jezikov.
 
-### Naloga - prevajanje
+### Izbirna vaja – strojno prevajanje
 
-Uporabite lahko `TextBlob` za prevajanje stavkov. Poskusite slavni prvi stavek iz **Prevzetnosti in pristranosti**:
+`TextBlob.translate()` je bila odstranjena v TextBlob 0.18.0. Spodnje lokalne vaje za analizo sentimenta uporabljajo `TextBlob` in ne potrebujejo prevajalske storitve. Če želite raziskati strojno prevajanje, lahko po želji uporabite `GoogleTranslator` iz knjižnice `deep-translator` .
+
+Prevajanje v živo ni obvezno. Če imate dostop do interneta in je na voljo Google Translate, namestite knjižnice v aktivno okolje Pythona:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Preizkusite znameniti prvi stavek romana **Prevzetnost in pristranost**. Pri zagonu tega primera se stavek pošlje zunanji prevajalski storitvi Google, zato uporabite samo to objavljeno besedilo Jane Austen, nikoli pa osebnih, zasebnih ali občutljivih besedil:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` naredi precej dober prevod: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate lahko ustvari prevod, kot je: »C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!«. To je ponazoritveni primer, ne pa rezultat vašega trenutnega zagona; natančen rezultat se lahko spremeni s posodobitvami storitve.
 
-Lahko bi trdili, da je prevod TextBlob-a dejansko veliko natančnejši od francoskega prevoda knjige iz leta 1932, ki sta ga naredila V. Leconte in Ch. Pressoir:
+Primerjajte ga s francoskim prevodom knjige iz leta 1932, ki sta ga pripravila V. Leconte in Ch. Pressoir:
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+»C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles.«
 
-V tem primeru prevod, ki ga vodi strojno učenje, opravi boljše delo kot človeški prevajalec, ki nepotrebno dodaja besede v ustih originalnega avtorja za 'jasnost'.
+Različica iz leta 1932 vsebuje podrobnosti, ki jih v izvirnem stavku ni. Na podlagi primerov razmislite, kako lahko izbira prevoda vpliva na pomen in kontekst; strojni prevod ni vedno boljši od človeškega in obratno.
 
-> Kaj se tukaj dogaja? In zakaj je TextBlob tako dober pri prevajanju? No, v ozadju uporablja Google Translate, sofisticirano umetno inteligenco, ki lahko analizira milijone fraz za napovedovanje najboljših nizov za določeno nalogo. Tukaj ni nič ročnega, za uporabo `blob.translate` pa potrebujete internetno povezavo.
+> Kaj se tu dogaja? V ozadju `GoogleTranslator` uporablja Google Translate, napredno umetno inteligenco, ki lahko obdela milijone fraz in za dano nalogo napove najboljše nize besed. Za ta primer potrebujete internetno povezavo, ne pa ključa API. Besedilo se pošlje zunanji storitvi, zato ne uporabljajte občutljivih ali zasebnih besedil. Razpoložljivost storitve in omejitve števila zahtevkov lahko vplivajo na vajo.
 
-✅ Poskusite še nekaj stavkov. Kaj je boljše, strojno učenje ali človeški prevod? V katerih primerih?
+Če ne morete dostopati do Google Translate oziroma storitev ni na voljo ali je dosežena omejitev števila zahtevkov, preskočite primer prevajanja v živo in uporabite zgornja primera. Ni vam treba znati francoščine ali namestiti knjižnice: angleški stavek pravi, da se od bogatega neporočenega moškega pričakuje, da si bo želel ženo. Odlomek iz leta 1932 nadaljuje z opisom sosedov, ki ga imajo za možnega ženina svojih hčera. Ta kontekst vam pomaga razpravljati o pomenu, vendar sama dolžina ne pove ničesar o natančnosti ali tonu. Nato razmislite o naslednjem:
+
+- Katere zamisli iz angleškega stavka se pojavijo v vsakem primeru? Katera dodatna zamisel se pojavi v odlomku iz leta 1932?
+- Kako dodani kontekst vpliva na pomen in natančnost? Kaj lahko opazite glede dolžine in ubeseditve? Katere presoje o natančnem pomenu ali tonu bi zahtevale znanje francoščine?
+- Kaj lahko opazite glede dolžine in ubeseditve? Katere presoje o natančnem pomenu ali tonu bi zahtevale znanje francoščine?
+- Ali dodajanje podrobnosti samodejno izboljša prevod? Zakaj oziroma zakaj ne?
+
+✅ Če je prevajanje v živo na voljo, poskusite prevesti še nekaj stavkov. Rezultate primerjajte s podanimi primeri in razpravljajte o tem, kdaj bi bile različne prevajalske rešitve lahko uporabne.
 
 ## Analiza sentimenta
 
-Drugo področje, kjer strojno učenje deluje zelo dobro, je analiza sentimenta. Pristop brez strojnega učenja k sentimentu je identificiranje besed in fraz, ki so 'pozitivne' in 'negativne'. Nato, glede na novo besedilo, izračunajte skupno vrednost pozitivnih, negativnih in nevtralnih besed za identifikacijo splošnega sentimenta. 
+Drugo področje, na katerem se lahko strojno učenje zelo dobro obnese, je analiza sentimenta. Pristop k sentimentu brez strojnega učenja je, da prepoznamo besede in fraze, ki so »pozitivne« in »negativne«. Nato na podlagi novega besedila seštejemo vrednosti pozitivnih, negativnih in nevtralnih besed, da določimo splošni sentiment. 
 
-Ta pristop je enostavno zavajati, kot ste morda videli v nalogi Marvin - stavek `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` je sarkastičen, negativno naravnan stavek, vendar preprost algoritem zazna 'great', 'wonderful', 'glad' kot pozitivne in 'waste', 'lost' ter 'dark' kot negativne. Splošni sentiment je zmeden zaradi teh nasprotujočih si besed.
+Ta pristop je mogoče zlahka pretentati, kot ste morda opazili pri nalogi z Marvinom – stavek `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` izraža sarkastičen, negativen sentiment, vendar preprost algoritem besede »great«, »wonderful« in »glad« zazna kot pozitivne, besede »waste«, »lost« in »dark« pa kot negativne. Na splošni sentiment vplivajo te nasprotujoče si besede.
 
-✅ Ustavite se za trenutek in razmislite, kako kot ljudje izražamo sarkazem. Ton glasu igra veliko vlogo. Poskusite izgovoriti frazo "Well, that film was awesome" na različne načine, da odkrijete, kako vaš glas izraža pomen.
+✅ Za trenutek se ustavite in razmislite, kako ljudje izražamo sarkazem. Veliko vlogo ima intonacija. Poskusite na različne načine izgovoriti frazo »No, ta film je bil pa odličen« in ugotovite, kako vaš glas izraža pomen.
 
 ### Pristopi strojnega učenja
 
-Pristop strojnega učenja bi bil ročno zbrati negativna in pozitivna besedila - tvite, ocene filmov ali karkoli, kjer je človek podal oceno *in* pisno mnenje. Nato se lahko na mnenja in ocene uporabijo tehnike NLP, tako da se pojavijo vzorci (npr. pozitivne ocene filmov pogosto vsebujejo frazo 'Oscar worthy' bolj kot negativne ocene filmov, ali pozitivne ocene restavracij pogosteje uporabljajo 'gourmet' kot 'disgusting').
+Pri pristopu s strojnim učenjem bi ročno zbrali negativna in pozitivna besedila – tvite, filmske kritike ali karkoli drugega, čemur je človek dodelil oceno *in* pisno mnenje. Nato lahko za mnenja in ocene uporabimo tehnike obdelave naravnega jezika, da se pokažejo vzorci (na primer: pozitivne filmske kritike pogosto vsebujejo frazo »vreden oskarja« pogosteje kot negativne filmske kritike, pozitivne ocene restavracij pa veliko pogosteje uporabljajo besedo »gurmanski« kot »nagnusen«).
 
-> ⚖️ **Primer**: Če bi delali v pisarni politika in bi se razpravljalo o novem zakonu, bi volivci morda pisali pisarni z e-poštnimi sporočili v podporo ali proti določenemu novemu zakonu. Recimo, da bi vam bilo dodeljeno branje teh e-poštnih sporočil in razvrščanje v 2 kupčka, *za* in *proti*. Če bi bilo veliko e-poštnih sporočil, bi vas lahko preplavilo branje vseh. Ali ne bi bilo lepo, če bi bot lahko prebral vsa sporočila namesto vas, jih razumel in vam povedal, v kateri kupček spada vsako sporočilo? 
+> ⚖️ **Primer**: Če bi delali v pisarni politika in bi se razpravljalo o novem zakonu, bi lahko občani pisarni pisali e-poštna sporočila v podporo ali proti določenemu zakonu. Recimo, da morate prebrati e-poštna sporočila in jih razvrstiti v dva kupa: *za* in *proti*. Če bi bilo e-poštnih sporočil veliko, bi vas lahko poskus branja vseh povsem prevzel. Ali ne bi bilo lepo, če bi jih bot lahko prebral namesto vas, jih razumel in vam povedal, v kateri kup spada posamezno sporočilo? 
 > 
-> Eden od načinov za dosego tega je uporaba strojnega učenja. Model bi trenirali z delom *proti* e-poštnih sporočil in delom *za* e-poštnih sporočil. Model bi težil k povezovanju fraz in besed z nasprotno stranjo in stranjo za, *vendar ne bi razumel nobene vsebine*, le da se določene besede in vzorci pogosteje pojavljajo v *proti* ali *za* e-poštnem sporočilu. Testirali bi ga z nekaterimi e-poštnimi sporočili, ki jih niste uporabili za treniranje modela, in preverili, ali je prišel do enakega zaključka kot vi. Ko bi bili zadovoljni z natančnostjo modela, bi lahko obdelali prihodnja e-poštna sporočila, ne da bi morali prebrati vsakega posebej.
+> Eden od načinov, kako to doseči, je uporaba strojnega učenja. Model bi naučili na delu *sporočil proti* in delu *sporočil za* . Model bi fraze in besede povezoval s stranjo »proti« oziroma »za«, *vendar vsebine ne bi razumel*, – zaznal bi le, da se določene besede in vzorci pogosteje pojavljajo v *sporočilu proti* ali *sporočilu za* . Preizkusili bi ga lahko na sporočilih, ki jih niste uporabili za učenje modela, in preverili, ali je prišel do enakega sklepa kot vi. Ko bi bili z natančnostjo modela zadovoljni, bi lahko obdelovali prihodnja sporočila, ne da bi morali prebrati vsako posebej.
 
-✅ Ali se vam ta proces zdi podoben procesom, ki ste jih uporabljali v prejšnjih lekcijah?
+✅ Se vam ta postopek zdi podoben postopkom, ki ste jih uporabili v prejšnjih lekcijah?
 
-## Naloga - sentimentalni stavki
+## Vaja – stavki in sentiment
 
-Sentiment se meri z *polarizacijo* od -1 do 1, kar pomeni, da je -1 najbolj negativni sentiment, 1 pa najbolj pozitivni. Sentiment se meri tudi z oceno od 0 do 1 za objektivnost (0) in subjektivnost (1).
+Sentiment se meri z vrednostjo *polarnosti* od -1 do 1, pri čemer -1 pomeni najbolj negativen sentiment, 1 pa najbolj pozitiven. Sentiment se meri tudi z vrednostjo objektivnosti (0) in subjektivnosti od 0 do 1. (1).
 
-Ponovno si oglejte *Prevzetnost in pristranost* Jane Austen. Besedilo je na voljo tukaj na [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Spodnji vzorec prikazuje kratek program, ki analizira sentiment prvega in zadnjega stavka iz knjige ter prikaže njegovo polarizacijo sentimenta in oceno subjektivnosti/objektivnosti.
+Znova si oglejte roman Jane Austen *Prevzetnost in pristranost*. Besedilo je na voljo tukaj: [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Spodnji primer prikazuje kratek program, ki analizira sentiment prvega in zadnjega stavka knjige ter izpiše njegovo polarnost sentimenta in subjektivnost/oziroma oceno objektivnosti.
 
-Uporabiti morate knjižnico `TextBlob` (opisano zgoraj) za določanje `sentimenta` (ni vam treba napisati lastnega kalkulatorja sentimenta) v naslednji nalogi.
+Ta vaja se izvaja lokalno s TextBlob, ki je vključen v [zahteve za tečaj](../../../../requirements.txt). Če izvajate samo to vajo, ga namestite z ukazom `python -m pip install textblob` v aktivnem okolju. Knjige vam ni treba prenesti in `deep-translator` za ta dva stavka ni treba izračunati ocene.
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Vidite naslednji izhod:
+Preberite `polarity` in `subjectivity` vrednosti, izpisane ob vsakem stavku. Kateri stavek TextBlob oceni kot bolj pozitiven? Svojo presojo primerjajte z branjem besed *sreča* in *najiskrenejša hvaležnost*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## Izziv – preverite polarnost sentimenta
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
-
-## Izziv - preverite polarizacijo sentimenta
-
-Vaša naloga je določiti, ali ima *Prevzetnost in pristranost* več absolutno pozitivnih stavkov kot absolutno negativnih. Za to nalogo lahko predpostavite, da je polarizacijska ocena 1 ali -1 absolutno pozitivna ali negativna.
+Vaša naloga je z uporabo polarnosti sentimenta ugotoviti, ali ima roman *Prevzetnost in pristranost* več povsem pozitivnih stavkov kot povsem negativnih. Pri tej nalogi lahko predpostavite, da ocena polarnosti 1 oziroma -1 pomeni povsem pozitiven oziroma negativen sentiment.
 
 **Koraki:**
 
-1. Prenesite [kopijo Prevzetnosti in pristranosti](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) s Project Gutenberg kot .txt datoteko. Odstranite metapodatke na začetku in koncu datoteke, tako da ostane samo originalno besedilo.
-2. Odprite datoteko v Pythonu in izvlecite vsebino kot niz.
-3. Ustvarite TextBlob z nizom knjige.
-4. Analizirajte vsak stavek v knjigi v zanki.
-   1. Če je polarizacija 1 ali -1, shranite stavek v seznam pozitivnih ali negativnih sporočil.
-5. Na koncu natisnite vse pozitivne stavke in negativne stavke (ločeno) ter število vsakega.
+1. Izberite **Navadno besedilo UTF-8** na strani knjige [Project Gutenberg](https://www.gutenberg.org/ebooks/1342). Shranite jo kot `pride.txt` poleg beležnice, ki jo boste zagnali. Odstranite metapodatke na začetku in koncu ter pustite samo besedilo knjige. Za to vajo, ki zajema celotno knjigo, TextBlob potrebuje tudi angleški razčlenjevalnik stavkov NLTK: zaženite `python -m nltk.downloader punkt_tab` enkrat v aktivnem okolju.
+2. V Pythonu odprite datoteko in njeno vsebino pridobite kot niz
+3. Ustvarite objekt TextBlob z nizom, ki vsebuje knjigo
+4. Z zanko analizirajte vsak stavek v knjigi
+   1. Če je polarnost 1 ali -1, shranite stavek v polje ali seznam pozitivnih oziroma negativnih sporočil
+5. Na koncu izpišite vse pozitivne in negativne stavke (ločeno) ter število stavkov v vsaki skupini.
 
-Tukaj je vzorec [rešitve](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
+Tukaj je vzorčna [rešitev](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
 ✅ Preverjanje znanja
 
-1. Sentiment temelji na besedah, uporabljenih v stavku, vendar ali koda *razume* besede?
-2. Ali menite, da je polarizacija sentimenta natančna, oziroma ali se *strinjate* z ocenami?
-   1. Zlasti, ali se strinjate ali ne strinjate z absolutno **pozitivno** polarizacijo naslednjih stavkov?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. Sentiment temelji na uporabljenih besedah v stavku, toda ali koda besede *razume* ?
+2. Ali menite, da je polarnost sentimenta natančna oziroma, drugače povedano, ali se *strinjate* z ocenami?
+   1. Zlasti: ali se strinjate z absolutno **pozitivno** polarnostjo naslednjih stavkov ali se z njo ne strinjate?
+      * »Kako izvrstnega očeta imate, dekleta!« je rekla, ko so se vrata zaprla.
+      * »Vaša presoja gospoda Darcyja je končana, predvidevam,« je rekla gospodična Bingley; »in povejte, kakšen je rezultat?« »Popolnoma sem prepričana, da gospod Darcy nima nobene pomanjkljivosti.
+      * Kako čudovito se dogajajo takšne stvari!
+      * Na svetu ne maram ničesar bolj kot prav takšne stvari.
+      * Charlotte je, upam si trditi, izvrstna upraviteljica.
+      * »To je resnično čudovito!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. Naslednji 3 stavki so bili ocenjeni z absolutno pozitivnim sentimentom, vendar ob natančnem branju niso pozitivni stavki. Zakaj je analiza sentimenta menila, da so pozitivni stavki?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Ali se strinjate ali ne strinjate z absolutno **negativno** polarizacijo naslednjih stavkov?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. Naslednje 3 povedi so bile ocenjene kot povsem pozitivne, vendar ob natančnejšem branju niso pozitivne. Zakaj je analiza sentimenta menila, da so pozitivne?
+      * Vesela bom, ko bo konec njegovega bivanja v Netherfieldu!” “Želim si, da bi ti lahko rekla kaj v tolažbo,« je odgovorila Elizabeth; »vendar je to povsem zunaj moje moči.
+      * Ko bi te le lahko videla tako srečno!
+      * Naša stiska, draga Lizzy, je zelo velika.
+   3. Se strinjate ali ne strinjate s povsem **negativno** polariteto naslednjih povedi?
+      - Vsem se gnusi njegov ponos.
+      - »Rada bi vedela, kako se vede med neznanci.« »Potem boste izvedeli – toda pripravite se na nekaj zelo grozljivega.«
+      - Premor je bil za Elizabeth grozljiv.
+      - Bilo bi grozljivo!
 
-✅ Vsak ljubitelj Jane Austen bo razumel, da pogosto uporablja svoje knjige za kritiko bolj smešnih vidikov angleške regentske družbe. Elizabeth Bennett, glavna junakinja v *Prevzetnosti in pristranosti*, je ostra opazovalka družbe (kot avtorica) in njen jezik je pogosto močno niansiran. Tudi gospod Darcy (ljubezenski interes v zgodbi) opazi Elizabethino igrivo in dražilno uporabo jezika: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ Vsak ljubitelj Jane Austen bo razumel, da v svojih knjigah pogosto kritizira bolj smešne vidike angleške družbe v obdobju regentstva. Elizabeth Bennett, glavna junakinja v *Prevzetnost in pristranost*, je pozorna opazovalka družbe (tako kot avtorica) in njen jezik je pogosto poln odtenkov. Celo gospod Darcy (romantični izbranec v zgodbi) opaža Elizabethino igrivo in zbadljivo rabo jezika: »Poznam vas že dovolj dolgo, da vem, kako zelo uživate v tem, da občasno izražate mnenja, ki v resnici niso vaša.«
 
 ---
 
 ## 🚀Izziv
 
-Ali lahko Marvina še izboljšate z ekstrakcijo drugih značilnosti iz uporabniškega vnosa?
+Ali lahko Marvina še izboljšate tako, da iz uporabniškega vnosa izluščite še druge značilnosti?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## Pregled in samostojno učenje
-Obstaja veliko načinov za pridobivanje sentimenta iz besedila. Pomislite na poslovne aplikacije, ki bi lahko uporabile to tehniko. Razmislite o tem, kako lahko gre kaj narobe. Preberite več o naprednih sistemih, pripravljenih za podjetja, ki analizirajo sentiment, kot je [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Preizkusite nekaj stavkov iz "Prevzetnost in pristranost" zgoraj in preverite, ali lahko zazna nianse.
+## Ponovitev in samostojno učenje
 
-## Naloga
+Obstaja veliko načinov za ocenjevanje sentimenta v besedilu. Razmislite o poslovnih aplikacijah, ki bi lahko uporabljale to tehniko, in o tem, kako bi lahko šlo kaj narobe. Znova si oglejte *Prevzetnost in pristranost* zgornje primere: kateri kontekst ali odtenek spregleda ocena, ki temelji na besedah?
+
+## Naloga 
 
 [Pesniška svoboda](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,152 +1,153 @@
-# సమస్య పరిష్కరణ గైడ్
+# ట్రబుల్‌షూటింగ్ మార్గదర్శిని
 
-ఈ గైడ్ మిషీన్ లెర్నింగ్ ఫర్ బిగినర్స్ పాఠ్యాంశంతో పని చేస్తున్నప్పుడు సాధారణ సమస్యలను పరిష్కరించడంలో మీకు సహాయం చేస్తుంది. మీరు ఇక్కడ పరిష్కారం కనుగొనకపోతే, దయచేసి మా [Discord చర్చలు](https://aka.ms/foundry/discord)ను చూడండి లేదా [ఇష్యూ ఓపెన్ చేయండి](https://github.com/microsoft/ML-For-Beginners/issues).
+Machine Learning for Beginners పాఠ్యాంశంతో పని చేస్తున్నప్పుడు ఎదురయ్యే సాధారణ సమస్యలను పరిష్కరించడంలో ఈ మార్గదర్శిని మీకు సహాయపడుతుంది. ఇక్కడ పరిష్కారం కనిపించకపోతే, దయచేసి మా [Discord చర్చలను](https://aka.ms/foundry/discord) లేదా [సమస్యను నమోదు చేయండి](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## విషయ సూచిక
 
-- [ఇన్‌స్టాలేషన్ సమస్యలు](../..)
-- [జుపైటర్ నోట్‌బుక్ సమస్యలు](../..)
-- [పైథాన్ ప్యాకేజ్ సమస్యలు](../..)
-- [ఆర్ ఎన్విరాన్‌మెంట్ సమస్యలు](../..)
-- [క్విజ్ అప్లికేషన్ సమస్యలు](../..)
-- [డేటా మరియు ఫైల్ పాత్ సమస్యలు](../..)
-- [సాధారణ లోప సందేశాలు](../..)
-- [పనితీరు సమస్యలు](../..)
-- [ఎన్విరాన్‌మెంట్ మరియు కాన్ఫిగరేషన్](../..)
+- [ఇన్‌స్టాలేషన్ సమస్యలు](#installation-issues)
+- [Jupyter Notebook సమస్యలు](#jupyter-notebook-issues)
+- [Python ప్యాకేజీ సమస్యలు](#python-package-issues)
+- [R ఎన్విరాన్‌మెంట్ సమస్యలు](#r-environment-issues)
+- [క్విజ్ అప్లికేషన్ సమస్యలు](#quiz-application-issues)
+- [డేటా మరియు ఫైల్ పాత్ సమస్యలు](#data-and-file-path-issues)
+- [సాధారణ దోష సందేశాలు](#common-error-messages)
+- [పనితీరు సమస్యలు](#performance-issues)
+- [ఎన్విరాన్‌మెంట్ మరియు కాన్ఫిగరేషన్](#environment-and-configuration)
 
 ---
 
 ## ఇన్‌స్టాలేషన్ సమస్యలు
 
-### పైథాన్ ఇన్‌స్టాలేషన్
+### Python ఇన్‌స్టాలేషన్
 
 **సమస్య**: `python: command not found`
 
 **పరిష్కారం**:
-1. [python.org](https://www.python.org/downloads/) నుండి Python 3.8 లేదా అంతకంటే పై వెర్షన్ ఇన్‌స్టాల్ చేయండి
+1. Python 3.11 లేదా అంతకంటే కొత్త సంస్కరణను ఇక్కడి నుంచి ఇన్‌స్టాల్ చేయండి: [python.org](https://www.python.org/downloads/)
 2. ఇన్‌స్టాలేషన్‌ను ధృవీకరించండి: `python --version` లేదా `python3 --version`
-3. macOS/Linux లో, మీరు `python` బదులు `python3` ఉపయోగించవలసి ఉండవచ్చు
+3. macOSలో/Linuxలో, మీరు `python3` బదులుగా ఉపయోగించాల్సి రావచ్చు `python`
 
-**సమస్య**: బహుళ Python వెర్షన్లు కలగలిపి సమస్యలు సృష్టించడం
+**సమస్య**: అనేక Python సంస్కరణల వల్ల సంఘర్షణలు ఏర్పడుతున్నాయి
 
 **పరిష్కారం**:
 ```bash
-# ప్రాజెక్టులను వేరుచేయడానికి వర్చువల్ ఎన్విరాన్‌మెంట్లను ఉపయోగించండి
+# Use virtual environments to isolate projects
 python -m venv ml-env
 
-# వర్చువల్ ఎన్విరాన్‌మెంట్‌ను యాక్టివేట్ చేయండి
-# విండోస్‌లో:
+# Activate virtual environment
+# On Windows:
 ml-env\Scripts\activate
-# మాక్‌ఒఎస్/లినక్స్‌లో:
+# On macOS/Linux:
 source ml-env/bin/activate
 ```
 
-### జుపైటర్ ఇన్‌స్టాలేషన్
+### Jupyter ఇన్‌స్టాలేషన్
 
 **సమస్య**: `jupyter: command not found`
 
 **పరిష్కారం**:
 ```bash
-# జూపిటర్‌ను ఇన్‌స్టాల్ చేయండి
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# లేదా pip3 తో
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
-# ఇన్‌స్టాలేషన్‌ను ధృవీకరించండి
+# Verify installation
 jupyter --version
 ```
 
-**సమస్య**: జుపైటర్ బ్రౌజర్‌లో ప్రారంభం కావడం లేదు
+**సమస్య**: Jupyter బ్రౌజర్‌లో ప్రారంభం కావడం లేదు
 
 **పరిష్కారం**:
 ```bash
-# బ్రౌజర్‌ను నిర్దేశించడానికి ప్రయత్నించండి
+# Try specifying the browser
 jupyter notebook --browser=chrome
 
-# లేదా టెర్మినల్ నుండి టోకెన్‌తో URL ను కాపీ చేసి బ్రౌజర్‌లో మాన్యువల్‌గా పేస్ట్ చేయండి
-# ఈ URL కోసం చూడండి: http://localhost:8888/?token=...
+# Or copy the URL with token from terminal and paste in browser manually
+# Look for: http://localhost:8888/?token=...
 ```
 
-### ఆర్ ఇన్‌స్టాలేషన్
+### R ఇన్‌స్టాలేషన్
 
-**సమస్య**: ఆర్ ప్యాకేజీలు ఇన్‌స్టాల్ కావడం లేదు
+**సమస్య**: R ప్యాకేజీలు ఇన్‌స్టాల్ కావడం లేదు
 
 **పరిష్కారం**:
 ```r
-# మీకు తాజా R సంస్కరణ ఉందని నిర్ధారించుకోండి
-# ఆధారాలతో ప్యాకేజీలను ఇన్‌స్టాల్ చేయండి
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
-# కంపైల్ చేయడంలో విఫలమైతే, బైనరీ సంస్కరణలను ఇన్‌స్టాల్ చేయడానికి ప్రయత్నించండి
+# If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**సమస్య**: జుపైటర్‌లో IRkernel అందుబాటులో లేదు
+**సమస్య**: Jupyterలో IRkernel అందుబాటులో లేదు
 
 **పరిష్కారం**:
 ```r
-# R కన్సోల్‌లో
+# In R console
 install.packages('IRkernel')
 IRkernel::installspec(user = TRUE)
 ```
 
 ---
 
-## జుపైటర్ నోట్‌బుక్ సమస్యలు
+## Jupyter Notebook సమస్యలు
 
-### కర్నెల్ సమస్యలు
+### కెర్నల్ సమస్యలు
 
-**సమస్య**: కర్నెల్ తరచుగా మృతి చెందడం లేదా రీస్టార్ట్ అవడం
-
-**పరిష్కారం**:
-1. కర్నెల్‌ను రీస్టార్ట్ చేయండి: `Kernel → Restart`
-2. అవుట్‌పుట్ క్లియర్ చేసి రీస్టార్ట్ చేయండి: `Kernel → Restart & Clear Output`
-3. మెమరీ సమస్యలు ఉన్నాయా చూడండి ([పనితీరు సమస్యలు](../..) చూడండి)
-4. సమస్య ఉన్న కోడ్ గుర్తించడానికి సెల్స్‌ను ఒక్కొక్కటిగా నడపండి
-
-**సమస్య**: తప్పు Python కర్నెల్ ఎంచుకున్నది
+**సమస్య**: కెర్నల్ పదేపదే ఆగిపోతోంది లేదా మళ్లీ ప్రారంభమవుతోంది
 
 **పరిష్కారం**:
-1. ప్రస్తుత కర్నెల్‌ను తనిఖీ చేయండి: `Kernel → Change Kernel`
-2. సరైన Python వెర్షన్ ఎంచుకోండి
-3. కర్నెల్ లేని పరిస్థితిలో, క్రింది విధంగా సృష్టించండి:
+1. కెర్నల్‌ను పునఃప్రారంభించండి: `Kernel → Restart`
+2. అవుట్‌పుట్‌ను తొలగించి పునఃప్రారంభించండి: `Kernel → Restart & Clear Output`
+3. మెమరీ సమస్యలున్నాయేమో తనిఖీ చేయండి (చూడండి [పనితీరు సమస్యలు](#performance-issues))
+4. సమస్యాత్మక కోడ్‌ను గుర్తించడానికి సెల్‌లను ఒక్కొక్కటిగా అమలు చేయడానికి ప్రయత్నించండి
+
+**సమస్య**: తప్పు Python కెర్నల్ ఎంచుకోబడింది
+
+**పరిష్కారం**:
+1. ప్రస్తుత కెర్నల్‌ను తనిఖీ చేయండి: `Kernel → Change Kernel`
+2. సరైన Python సంస్కరణను ఎంచుకోండి
+3. కెర్నల్ కనిపించకపోతే, దాన్ని సృష్టించండి:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**సమస్య**: కర్నెల్ ప్రారంభం కావడం లేదు
+**సమస్య**: కెర్నల్ ప్రారంభం కావడం లేదు
 
 **పరిష్కారం**:
 ```bash
-# ipykernel ను మళ్లీ ఇన్‌స్టాల్ చేయండి
-pip uninstall ipykernel
-pip install ipykernel
+# Reinstall ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
-# కర్నెల్‌ను మళ్లీ నమోదు చేయండి
+# Register the kernel again
 python -m ipykernel install --user
 ```
 
 ### నోట్‌బుక్ సెల్ సమస్యలు
 
-**సమస్య**: సెల్స్ నడుస్తున్నా అవుట్‌పుట్ చూపించడం లేదు
+**సమస్య**: సెల్‌లు అమలవుతున్నాయి, కానీ అవుట్‌పుట్ కనిపించడం లేదు
 
 **పరిష్కారం**:
-1. సెల్ ఇంకా నడుస్తుందా చూడండి (`[*]` సూచిక కోసం)
-2. కర్నెల్ రీస్టార్ట్ చేసి అన్ని సెల్స్ నడపండి: `Kernel → Restart & Run All`
-3. బ్రౌజర్ కన్సోల్‌లో జావాస్క్రిప్ట్ లోపాలు ఉన్నాయా చూడండి (F12)
+1. సెల్ ఇంకా అమలవుతోందో లేదో తనిఖీ చేయండి (దీని కోసం చూడండి `[*]` సూచిక)
+2. కెర్నల్‌ను పునఃప్రారంభించి, అన్ని సెల్‌లను అమలు చేయండి: `Kernel → Restart & Run All`
+3. JavaScript లోపాల కోసం బ్రౌజర్ కన్సోల్‌ను తనిఖీ చేయండి (F12)
 
-**సమస్య**: "Run" క్లిక్ చేసినప్పుడు సెల్స్ నడవడం లేదు
+**సమస్య**: సెల్‌లను అమలు చేయలేకపోతున్నాను — "Run" క్లిక్ చేసినప్పుడు స్పందన లేదు
 
 **పరిష్కారం**:
-1. టెర్మినల్‌లో జుపైటర్ సర్వర్ నడుస్తుందా చూడండి
+1. టెర్మినల్‌లో Jupyter సర్వర్ ఇంకా నడుస్తోందో లేదో తనిఖీ చేయండి
 2. బ్రౌజర్ పేజీని రిఫ్రెష్ చేయండి
 3. నోట్‌బుక్‌ను మూసి మళ్లీ తెరవండి
-4. జుపైటర్ సర్వర్‌ను రీస్టార్ట్ చేయండి
+4. Jupyter సర్వర్‌ను పునఃప్రారంభించండి
 
 ---
 
-## పైథాన్ ప్యాకేజ్ సమస్యలు
+## Python ప్యాకేజీ సమస్యలు
 
 ### ఇంపోర్ట్ లోపాలు
 
@@ -154,89 +155,91 @@ python -m ipykernel install --user
 
 **పరిష్కారం**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# ఈ కోర్సు కోసం సాధారణ ML ప్యాకేజీలు
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **సమస్య**: `ImportError: cannot import name 'X' from 'sklearn'`
 
 **పరిష్కారం**:
 ```bash
-# scikit-learn ను తాజా సంస్కరణకు నవీకరించండి
-pip install --upgrade scikit-learn
+# Update scikit-learn to latest version
+python -m pip install --upgrade scikit-learn
 
-# సంస్కరణను తనిఖీ చేయండి
+# Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### వెర్షన్ విరుద్ధతలు
+### సంస్కరణల మధ్య వైరుధ్యాలు
 
-**సమస్య**: ప్యాకేజ్ వెర్షన్ అసమర్థత లోపాలు
+**సమస్య**: ప్యాకేజీ సంస్కరణ అననుకూలత లోపాలు
 
 **పరిష్కారం**:
 ```bash
-# కొత్త వర్చువల్ ఎన్విరాన్‌మెంట్ సృష్టించండి
+# Create a new virtual environment
 python -m venv fresh-env
-source fresh-env/bin/activate  # లేదా Windows లో fresh-env\Scripts\activate
+source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# ప్యాకేజీలను కొత్తగా ఇన్‌స్టాల్ చేయండి
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# నిర్దిష్ట వెర్షన్ అవసరమైతే
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**సమస్య**: `pip install` అనుమతి లోపాలతో విఫలమవడం
+**సమస్య**: `pip install` అనుమతి లోపాలతో విఫలమవుతోంది
 
 **పరిష్కారం**:
 ```bash
-# ప్రస్తుత వినియోగదారునికే ఇన్‌స్టాల్ చేయండి
-pip install --user package-name
-
-# లేదా వర్చువల్ ఎన్విరాన్‌మెంట్ ఉపయోగించండి (సిఫార్సు చేయబడింది)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### డేటా లోడింగ్ సమస్యలు
 
-**సమస్య**: CSV ఫైళ్లను లోడ్ చేయడంలో `FileNotFoundError`
+**సమస్య**: `FileNotFoundError` CSV ఫైళ్లను లోడ్ చేస్తున్నప్పుడు
 
 **పరిష్కారం**:
 ```python
 import os
-# ప్రస్తుత పని డైరెక్టరీని తనిఖీ చేయండి
+# Check current working directory
 print(os.getcwd())
 
-# నోట్‌బుక్ స్థానం నుండి సాపేక్ష మార్గాలను ఉపయోగించండి
+# Use relative paths from notebook location
 df = pd.read_csv('../../data/filename.csv')
 
-# లేదా సంపూర్ణ మార్గాలను ఉపయోగించండి
+# Or use absolute paths
 df = pd.read_csv('/full/path/to/data/filename.csv')
 ```
 
 ---
 
-## ఆర్ ఎన్విరాన్‌మెంట్ సమస్యలు
+## R ఎన్విరాన్‌మెంట్ సమస్యలు
 
-### ప్యాకేజ్ ఇన్‌స్టాలేషన్
+### ప్యాకేజీ ఇన్‌స్టాలేషన్
 
-**సమస్య**: కంపైల్ లోపాలతో ప్యాకేజ్ ఇన్‌స్టాలేషన్ విఫలమవడం
+**సమస్య**: కంపైల్ లోపాలతో ప్యాకేజీ ఇన్‌స్టాలేషన్ విఫలమవుతోంది
 
 **పరిష్కారం**:
 ```r
-# బైనరీ వెర్షన్ ఇన్‌స్టాల్ చేయండి (విండోస్/మ్యాక్‌ఓఎస్)
+# Install binary version (Windows/macOS)
 install.packages("package-name", type = "binary")
 
-# ప్యాకేజీలు అవసరం అయితే R ను తాజా వెర్షన్‌కు అప్‌డేట్ చేయండి
-# R వెర్షన్‌ను తనిఖీ చేయండి
+# Update R to latest version if packages require it
+# Check R version
 R.version.string
 
-# సిస్టమ్ ఆధారాలు ఇన్‌స్టాల్ చేయండి (లినక్స్)
-# ఉబుంటు/డెబియన్ కోసం, టెర్మినల్‌లో:
+# Install system dependencies (Linux)
+# For Ubuntu/Debian, in terminal:
 # sudo apt-get install r-base-dev
 ```
 
@@ -244,29 +247,25 @@ R.version.string
 
 **పరిష్కారం**:
 ```r
-# ముందుగా ఆధారాలను ఇన్‌స్టాల్ చేయండి
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# ఆపై tidyverse ను ఇన్‌స్టాల్ చేయండి
-install.packages("tidyverse")
-
-# లేదా భాగాలను వ్యక్తిగతంగా ఇన్‌స్టాల్ చేయండి
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### ఆర్‌మార్క్‌డౌన్ సమస్యలు
+### RMarkdown సమస్యలు
 
-**సమస్య**: ఆర్‌మార్క్‌డౌన్ రేండర్ కావడం లేదు
+**సమస్య**: RMarkdown రెండర్ కావడం లేదు
 
 **పరిష్కారం**:
 ```r
-# rmarkdown ను ఇన్‌స్టాల్/అప్డేట్ చేయండి
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# అవసరమైతే pandoc ను ఇన్‌స్టాల్ చేయండి
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# PDF అవుట్పుట్ కోసం, tinytex ను ఇన్‌స్టాల్ చేయండి
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
@@ -277,64 +276,64 @@ tinytex::install_tinytex()
 
 ### బిల్డ్ మరియు ఇన్‌స్టాలేషన్
 
-**సమస్య**: `npm install` విఫలమవడం
+**సమస్య**: `npm install` విఫలమవుతోంది
 
 **పరిష్కారం**:
 ```bash
-# npm క్యాషేను క్లియర్ చేయండి
+# Clear npm cache
 npm cache clean --force
 
-# node_modules మరియు package-lock.json ను తొలగించండి
+# Remove node_modules and package-lock.json
 rm -rf node_modules package-lock.json
 
-# మళ్లీ ఇన్‌స్టాల్ చేయండి
+# Reinstall
 npm install
 
-# ఇంకా విఫలమైతే, legacy peer deps తో ప్రయత్నించండి
+# If still fails, try with legacy peer deps
 npm install --legacy-peer-deps
 ```
 
-**సమస్య**: పోర్ట్ 8080 ఇప్పటికే ఉపయోగంలో ఉంది
+**సమస్య**: 8080 పోర్ట్ ఇప్పటికే ఉపయోగంలో ఉంది
 
 **పరిష్కారం**:
 ```bash
-# వేరే పోర్ట్ ఉపయోగించండి
+# Use different port
 npm run serve -- --port 8081
 
-# లేదా పోర్ట్ 8080 ఉపయోగిస్తున్న ప్రాసెస్‌ను కనుగొని ముగించండి
-# లినక్స్/మ్యాక్‌ఓఎస్‌పై:
+# Or find and kill process using port 8080
+# On Linux/macOS:
 lsof -ti:8080 | xargs kill -9
 
-# విండోస్‌పై:
+# On Windows:
 netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
 ### బిల్డ్ లోపాలు
 
-**సమస్య**: `npm run build` విఫలమవడం
+**సమస్య**: `npm run build` విఫలమవుతోంది
 
 **పరిష్కారం**:
 ```bash
-# Node.js వెర్షన్‌ను తనిఖీ చేయండి (14+ ఉండాలి)
+# Check Node.js version (should be 14+)
 node --version
 
-# అవసరమైతే Node.js ను అప్‌డేట్ చేయండి
-# ఆపై శుభ్రంగా ఇన్‌స్టాల్ చేయండి
+# Update Node.js if needed
+# Then clean install
 rm -rf node_modules package-lock.json
 npm install
 npm run build
 ```
 
-**సమస్య**: లింటింగ్ లోపాలు బిల్డ్ ఆపడం
+**సమస్య**: లింటింగ్ లోపాల వల్ల బిల్డ్ ఆగిపోతోంది
 
 **పరిష్కారం**:
 ```bash
-# ఆటో-ఫిక్స్ చేయగల సమస్యలను సరిచేయండి
+# Fix auto-fixable issues
 npm run lint -- --fix
 
-# లేదా తాత్కాలికంగా బిల్డ్‌లో లింటింగ్‌ను నిలిపివేయండి
-# (ఉత్పత్తికి సిఫార్సు చేయబడదు)
+# Or temporarily disable linting in build
+# (not recommended for production)
 ```
 
 ---
@@ -343,21 +342,21 @@ npm run lint -- --fix
 
 ### పాత్ సమస్యలు
 
-**సమస్య**: నోట్‌బుక్ నడుపుతున్నప్పుడు డేటా ఫైళ్లు కనబడడం లేదు
+**సమస్య**: నోట్‌బుక్‌లను అమలు చేస్తున్నప్పుడు డేటా ఫైళ్లు కనిపించడం లేదు
 
 **పరిష్కారం**:
-1. **ఎప్పుడూ నోట్‌బుక్ ఉన్న డైరెక్టరీ నుండి నడపండి**
+1. **నోట్‌బుక్‌లను ఎల్లప్పుడూ అవి ఉన్న డైరెక్టరీ నుంచే అమలు చేయండి**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **కోడ్‌లో సాపేక్ష పాత్‌లను తనిఖీ చేయండి**
+2. **కోడ్‌లోని సాపేక్ష పాత్‌లను తనిఖీ చేయండి**
    ```python
-   # నోట్‌బుక్ స్థానం నుండి సరైన మార్గం
+   # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
    
-   # మీ టెర్మినల్ స్థానం నుండి కాదు
+   # Not from your terminal location
    ```
 
 3. **అవసరమైతే సంపూర్ణ పాత్‌లను ఉపయోగించండి**
@@ -367,36 +366,36 @@ npm run lint -- --fix
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### డేటా ఫైళ్లు లేమి
+### డేటా ఫైళ్లు లేవు
 
 **సమస్య**: డేటాసెట్ ఫైళ్లు లేవు
 
 **పరిష్కారం**:
-1. డేటా రిపాజిటరీలో ఉండాలి కాబట్టి తనిఖీ చేయండి - ఎక్కువ డేటాసెట్‌లు చేర్చబడ్డాయి
-2. కొన్ని పాఠాలు డేటా డౌన్లోడ్ అవసరం ఉండవచ్చు - పాఠం README చూడండి
-3. తాజా మార్పులు పొందడానికి ఈ క్రింది కమాండ్ నడపండి:
+1. డేటా రిపాజిటరీలో ఉండాల్సి ఉందో లేదో తనిఖీ చేయండి — చాలా డేటాసెట్‌లు ఇందులో ఉంటాయి
+2. కొన్ని పాఠాలకు డేటాను డౌన్‌లోడ్ చేయాల్సి రావచ్చు — పాఠం READMEని తనిఖీ చేయండి
+3. మీరు తాజా మార్పులను పొందారని నిర్ధారించుకోండి:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## సాధారణ లోప సందేశాలు
+## సాధారణ దోష సందేశాలు
 
 ### మెమరీ లోపాలు
 
-**లోపం**: డేటా ప్రాసెసింగ్ సమయంలో `MemoryError` లేదా కర్నెల్ మృతి చెందడం
+**లోపం**: `MemoryError` లేదా డేటాను ప్రాసెస్ చేస్తున్నప్పుడు కెర్నల్ ఆగిపోతోంది
 
 **పరిష్కారం**:
 ```python
-# డేటాను భాగాలుగా లోడ్ చేయండి
+# Load data in chunks
 for chunk in pd.read_csv('large_file.csv', chunksize=10000):
     process(chunk)
 
-# లేదా అవసరమైన కాలమ్స్ మాత్రమే చదవండి
+# Or read only needed columns
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 
-# పూర్తయిన తర్వాత మెమరీని విడుదల చేయండి
+# Free memory when done
 del large_dataframe
 import gc
 gc.collect()
@@ -410,10 +409,10 @@ gc.collect()
 ```python
 from sklearn.linear_model import LogisticRegression
 
-# గరిష్ట పునరావృతాలను పెంచండి
+# Increase max iterations
 model = LogisticRegression(max_iter=1000)
 
-# లేదా ముందుగా మీ లక్షణాలను స్కేలు చేయండి
+# Or scale your features first
 from sklearn.preprocessing import StandardScaler
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
@@ -421,45 +420,45 @@ X_scaled = scaler.fit_transform(X)
 
 ### ప్లాటింగ్ సమస్యలు
 
-**సమస్య**: జుపైటర్‌లో ప్లాట్లు కనిపించడం లేదు
+**సమస్య**: Jupyterలో ప్లాట్‌లు కనిపించడం లేదు
 
 **పరిష్కారం**:
 ```python
-# ఇన్‌లైన్ ప్లాటింగ్‌ను ప్రారంభించండి
+# Enable inline plotting
 %matplotlib inline
 
-# pyplot ను దిగుమతి చేసుకోండి
+# Import pyplot
 import matplotlib.pyplot as plt
 
-# ప్లాట్‌ను స్పష్టంగా చూపించండి
+# Show plot explicitly
 plt.plot(data)
 plt.show()
 ```
 
-**సమస్య**: సీబోర్న్ ప్లాట్లు వేరుగా కనిపించడం లేదా లోపాలు చూపించడం
+**సమస్య**: Seaborn ప్లాట్‌లు భిన్నంగా కనిపిస్తున్నాయి లేదా లోపాలు చూపుతున్నాయి
 
 **పరిష్కారం**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# అనుకూలమైన సంస్కరణకు నవీకరించండి
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
 ### యూనికోడ్/ఎన్‌కోడింగ్ లోపాలు
 
-**సమస్య**: ఫైళ్లు చదవడంలో `UnicodeDecodeError`
+**సమస్య**: `UnicodeDecodeError` ఫైళ్లను చదువుతున్నప్పుడు
 
 **పరిష్కారం**:
 ```python
-# ఎన్‌కోడింగ్‌ను స్పష్టంగా పేర్కొనండి
+# Specify encoding explicitly
 df = pd.read_csv('file.csv', encoding='utf-8')
 
-# లేదా వేరే ఎన్‌కోడింగ్ ప్రయత్నించండి
+# Or try different encoding
 df = pd.read_csv('file.csv', encoding='latin-1')
 
-# సమస్యాత్మక అక్షరాలను దాటవేయడానికి errors='ignore' ఉపయోగించండి
+# For errors='ignore' to skip problematic characters
 df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 ```
 
@@ -467,40 +466,40 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## పనితీరు సమస్యలు
 
-### నోట్‌బుక్ నెమ్మదిగా నడవడం
+### నోట్‌బుక్ అమలు నెమ్మదిగా ఉండటం
 
-**సమస్య**: నోట్‌బుక్‌లు చాలా నెమ్మదిగా నడుస్తున్నాయి
+**సమస్య**: నోట్‌బుక్‌లు అమలు కావడానికి చాలా సమయం పడుతోంది
 
 **పరిష్కారం**:
-1. **మెమరీ విడుదల కోసం కర్నెల్ రీస్టార్ట్ చేయండి**: `Kernel → Restart`
-2. **వాడని నోట్‌బుక్‌లను మూసివేయండి** రిసోర్సులు విడుదల చేయడానికి
-3. **పరీక్ష కోసం చిన్న డేటా నమూనాలు ఉపయోగించండి**:
+1. **మెమరీని ఖాళీ చేయడానికి కెర్నల్‌ను పునఃప్రారంభించండి**: `Kernel → Restart`
+2. **ఉపయోగించని నోట్‌బుక్‌లను మూసివేయండి** వనరులను ఖాళీ చేయడానికి
+3. **పరీక్ష కోసం చిన్న డేటా నమూనాలను ఉపయోగించండి**:
    ```python
-   # అభివృద్ధి సమయంలో ఉపసమితితో పని చేయండి
+   # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **మీ కోడ్‌ను ప్రొఫైల్ చేయండి** బాటిల్‌నెక్స్ కనుగొనడానికి:
+4. **మీ కోడ్ పనితీరును విశ్లేషించండి** అడ్డంకులను గుర్తించడానికి:
    ```python
-   %time operation()  # ఒకే ఆపరేషన్ సమయం
-   %timeit operation()  # బహుళ రన్లతో సమయం
+   %time operation()  # Time single operation
+   %timeit operation()  # Time with multiple runs
    ```
 
 ### అధిక మెమరీ వినియోగం
 
-**సమస్య**: సిస్టమ్ మెమరీ తక్కువ అవుతోంది
+**సమస్య**: సిస్టమ్‌లో మెమరీ అయిపోతోంది
 
 **పరిష్కారం**:
 ```python
-# మెమరీ వినియోగాన్ని తనిఖీ చేయండి
+# Check memory usage
 df.info(memory_usage='deep')
 
-# డేటా రకాలను ఆప్టిమైజ్ చేయండి
-df['column'] = df['column'].astype('int32')  # int64 బదులు
+# Optimize data types
+df['column'] = df['column'].astype('int32')  # Instead of int64
 
-# అవసరం లేని కాలమ్స్ తొలగించండి
-df = df[['col1', 'col2']]  # అవసరమైన కాలమ్స్ మాత్రమే ఉంచండి
+# Drop unnecessary columns
+df = df[['col1', 'col2']]  # Keep only needed columns
 
-# బ్యాచ్‌లలో ప్రాసెస్ చేయండి
+# Process in batches
 for batch in np.array_split(df, 10):
     process(batch)
 ```
@@ -511,93 +510,93 @@ for batch in np.array_split(df, 10):
 
 ### వర్చువల్ ఎన్విరాన్‌మెంట్ సమస్యలు
 
-**సమస్య**: వర్చువల్ ఎన్విరాన్‌మెంట్ యాక్టివేట్ కావడం లేదు
+**సమస్య**: వర్చువల్ ఎన్విరాన్‌మెంట్ సక్రియం కావడం లేదు
 
 **పరిష్కారం**:
 ```bash
-# విండోస్
+# Windows
 python -m venv venv
 venv\Scripts\activate.bat
 
-# మాక్OS/లినక్స్
+# macOS/Linux
 python3 -m venv venv
 source venv/bin/activate
 
-# యాక్టివేట్ అయిందో లేదో తనిఖీ చేయండి (ప్రాంప్ట్‌లో వీవిఎన్ పేరు చూపించాలి)
-which python  # వీవిఎన్ పైథాన్‌ను సూచించాలి
+# Check if activated (should show venv name in prompt)
+which python  # Should point to venv python
 ```
 
-**సమస్య**: ప్యాకేజీలు ఇన్‌స్టాల్ అయినా నోట్‌బుక్‌లో కనబడడం లేదు
+**సమస్య**: ప్యాకేజీలు ఇన్‌స్టాల్ అయ్యాయి, కానీ నోట్‌బుక్‌లో కనిపించడం లేదు
 
 **పరిష్కారం**:
 ```bash
-# నోట్‌బుక్ సరైన కర్నెల్ ఉపయోగిస్తున్నదని నిర్ధారించుకోండి
-# మీ వర్చువల్ ఎన్విరాన్‌మెంట్‌లో ipykernel ను ఇన్‌స్టాల్ చేయండి
-pip install ipykernel
+# Ensure notebook uses the correct kernel
+# Install ipykernel in your venv
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
-# జూపిటర్‌లో: కర్నెల్ → కర్నెల్ మార్చండి → Python (ml-env)
+# In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### గిట్ సమస్యలు
+### Git సమస్యలు
 
-**సమస్య**: తాజా మార్పులు పుల్ చేయలేకపోవడం - మర్జ్ విరుద్ధతలు
+**సమస్య**: తాజా మార్పులను పొందలేకపోతున్నాను — విలీనం చేసే సమయంలో వైరుధ్యాలు
 
 **పరిష్కారం**:
 ```bash
-# మీ మార్పులను స్టాష్ చేయండి
+# Stash your changes
 git stash
 
-# తాజా వర్షన్‌ను పుల్ చేయండి
+# Pull latest
 git pull origin main
 
-# మీ మార్పులను మళ్లీ వర్తింపజేయండి
+# Reapply your changes
 git stash pop
 
-# విరుద్ధతలు ఉంటే, మానవీయంగా పరిష్కరించండి లేదా:
-git checkout --theirs path/to/file  # రిమోట్ వర్షన్ తీసుకోండి
-git checkout --ours path/to/file    # మీ వర్షన్‌ను ఉంచండి
+# If conflicts, resolve manually or:
+git checkout --theirs path/to/file  # Take remote version
+git checkout --ours path/to/file    # Keep your version
 ```
 
-### VS కోడ్ ఇంటిగ్రేషన్
+### VS Code ఇంటిగ్రేషన్
 
-**సమస్య**: జుపైటర్ నోట్‌బుక్‌లు VS కోడ్‌లో తెరవడం లేదు
+**సమస్య**: VS Codeలో Jupyter నోట్‌బుక్‌లు తెరుచుకోవడం లేదు
 
 **పరిష్కారం**:
-1. VS కోడ్‌లో Python ఎక్స్‌టెన్షన్ ఇన్‌స్టాల్ చేయండి
-2. VS కోడ్‌లో Jupyter ఎక్స్‌టెన్షన్ ఇన్‌స్టాల్ చేయండి
-3. సరైన Python ఇంటర్‌ప్రెటర్ ఎంచుకోండి: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. VS కోడ్‌ను రీస్టార్ట్ చేయండి
+1. VS Codeలో Python ఎక్స్‌టెన్షన్‌ను ఇన్‌స్టాల్ చేయండి
+2. VS Codeలో Jupyter ఎక్స్‌టెన్షన్‌ను ఇన్‌స్టాల్ చేయండి
+3. సరైన Python ఇంటర్‌ప్రెటర్‌ను ఎంచుకోండి: `Ctrl+Shift+P` → "Python: Select Interpreter"
+4. VS Codeను పునఃప్రారంభించండి
 
 ---
 
 ## అదనపు వనరులు
 
-- **Discord చర్చలు**: [#ml-for-beginners చానెల్‌లో ప్రశ్నలు అడగండి మరియు పరిష్కారాలు పంచుకోండి](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML for Beginners మాడ్యూల్స్](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Discord చర్చలు**: [ఇక్కడ ప్రశ్నలు అడగండి, పరిష్కారాలను పంచుకోండి: #ml-for-beginners ఛానెల్](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [ప్రారంభకుల కోసం ML మాడ్యూల్స్](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
 - **వీడియో ట్యుటోరియల్స్**: [YouTube ప్లేలిస్ట్](https://aka.ms/ml-beginners-videos)
-- **ఇష్యూ ట్రాకర్**: [బగ్స్ నివేదించండి](https://github.com/microsoft/ML-For-Beginners/issues)
+- **సమస్యల ట్రాకర్**: [బగ్‌లను నివేదించండి](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## ఇంకా సమస్యలు ఎదురవుతున్నాయా?
+## ఇంకా సమస్యలు ఉన్నాయా?
 
-మీరు పై పరిష్కారాలను ప్రయత్నించిన తర్వాత కూడా సమస్యలు ఉంటే:
+పైన పేర్కొన్న పరిష్కారాలను ప్రయత్నించినా ఇంకా సమస్యలు ఎదురవుతుంటే:
 
-1. **ఉన్న ఇష్యూలను శోధించండి**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Discord చర్చలను తనిఖీ చేయండి**: [Discord Discussions](https://aka.ms/foundry/discord)
-3. **కొత్త ఇష్యూ ఓపెన్ చేయండి**: ఇందులో చేర్చండి:
-   - మీ ఆపరేటింగ్ సిస్టమ్ మరియు వెర్షన్
-   - Python/R వెర్షన్
-   - లోప సందేశం (పూర్తి ట్రేస్‌బ్యాక్)
-   - సమస్యను పునరుత్పత్తి చేసే దశలు
+1. **ఇప్పటికే ఉన్న సమస్యలను వెతకండి**: [GitHub సమస్యలు](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Discordలోని చర్చలను చూడండి**: [Discord చర్చలు](https://aka.ms/foundry/discord)
+3. **కొత్త సమస్యను నమోదు చేయండి**: ఈ వివరాలను చేర్చండి:
+   - మీ ఆపరేటింగ్ సిస్టమ్ మరియు సంస్కరణ
+   - Python/R సంస్కరణ
+   - దోష సందేశం (పూర్తి ట్రేస్‌బ్యాక్)
+   - సమస్యను మళ్లీ సృష్టించడానికి దశలు
    - మీరు ఇప్పటికే ప్రయత్నించినవి
 
-మేము మీకు సహాయం చేయడానికి ఇక్కడ ఉన్నాము! 🚀
+మీకు సహాయం చేయడానికి మేమున్నాం! 🚀
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. మూల పత్రం దాని స్వదేశీ భాషలో అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారితీసే అర్థాలు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

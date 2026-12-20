@@ -1,44 +1,44 @@
-# Mga classifier ng lutuin 2
+# Mga classifier ng cuisine 2
 
-Sa ikalawang aralin sa klasipikasyon na ito, susuriin mo ang higit pang mga paraan upang iklasipika ang numerikong datos. Malalaman mo rin ang mga epekto ng pagpili ng isang classifier kaysa sa iba.
+Sa ikalawang araling ito tungkol sa pag-uuri, susuriin mo ang higit pang mga paraan ng pag-uuri ng numerikong datos. Malalaman mo rin ang mga implikasyon ng pagpili ng isang classifier sa halip na iba.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
-### Paunang Kaalaman
+### Mga paunang kinakailangan
 
-Ipinagpapalagay namin na nakumpleto mo na ang mga nakaraang aralin at mayroon kang malinis na dataset sa iyong `data` folder na tinatawag na _cleaned_cuisines.csv_ sa root ng 4-lesson folder na ito.
+Ipagpapalagay naming natapos mo na ang mga naunang aralin at mayroon ka nang nalinis na dataset sa iyong `data` folder na tinatawag na _cleaned_cuisines.csv_ sa root ng folder na ito na may 4 na aralin.
 
 ### Paghahanda
 
-Na-load namin sa iyong _notebook.ipynb_ file ang malinis na dataset at hinati ito sa mga dataframe na X at y, na handa na para sa proseso ng paggawa ng modelo.
+Na-load na namin ang iyong _notebook.ipynb_ file kasama ang nalinis na dataset at hinati na namin ito sa mga dataframe na X at y, na handa na para sa proseso ng pagbuo ng modelo.
 
-## Isang mapa ng klasipikasyon
+## Mapa ng pag-uuri
 
-Dati, natutunan mo ang iba't ibang mga opsyon na mayroon ka sa pagpapangkat ng data gamit ang cheat sheet ng Microsoft. Nag-aalok ang Scikit-learn ng katulad, ngunit mas detalyadong cheat sheet na makakatulong pang paliitin ang iyong mga estimator (ibang tawag sa mga classifier):
+Noong nakaraan, natutuhan mo ang iba't ibang opsyong mayroon ka sa pag-uuri ng datos gamit ang cheat sheet ng Microsoft. May katulad na cheat sheet ang Scikit-learn, ngunit mas detalyado ito at makakatulong pang higit na paliitin ang pagpipilian ng mga estimator mo (isa pang tawag sa mga classifier):
 
-![ML Map from Scikit-learn](../../../../translated_images/tl/map.e963a6a51349425a.webp)
-> Tip: [bisitahin ang mapang ito online](https://scikit-learn.org/stable/tutorial/machine_learning_map/) at i-click ang mga landas upang basahin ang dokumentasyon.
+![Mapa ng ML mula sa Scikit-learn](../../../../translated_images/tl/map.e963a6a51349425a.webp)
+> Tip: [bisitahin ang mapang ito online](https://scikit-learn.org/stable/tutorial/machine_learning_map/) at mag-click sa mga landas para basahin ang dokumentasyon.
 
 ### Ang plano
 
-Napakabisa ng mapang ito kapag malinaw na ang iyong pagkakaintindi sa data, dahil maaari kang ‘maglakad’ sa mga landas nito upang makagawa ng desisyon:
+Napakahalaga ng mapang ito kapag malinaw na sa iyo ang katangian ng datos mo, dahil maaari mong sundan ang mga landas nito hanggang sa makapagpasya:
 
-- Mayroon tayong >50 samples
+- Mayroon tayong >50 sample
 - Gusto nating hulaan ang isang kategorya
-- Mayroon tayong tinag na data
-- Mas kaunti tayo sa 100K samples
-- ✨ Pwede tayong pumili ng Linear SVC
-- Kung hindi ito gumana, dahil numeriko ang data natin
-    - Pwede nating subukan ang ✨ KNeighbors Classifier 
-      - Kung hindi pa rin ito gumana, subukan ang ✨ SVC at ✨ Ensemble Classifiers
+- Mayroon tayong may-label na datos
+- Mas kaunti sa 100K ang mga sample natin
+- ✨ Maaari tayong pumili ng Linear SVC
+- Kung hindi iyon gagana, dahil numeriko ang datos natin
+    - Maaari nating subukan ang ✨ KNeighbors Classifier 
+      - Kung hindi iyon gagana, subukan ang ✨ SVC at ✨ Ensemble Classifiers
 
-Napakagandang landas ito na sundan.
+Napakakapaki-pakinabang na landas ito na sundan.
 
-## Ehersisyo - hatiin ang data
+## Ehersisyo - hatiin ang datos
 
-Sa pagsunod sa landas na ito, magsisimula tayong mag-import ng ilang mga library na gagamitin.
+Kung susundan ang landas na ito, dapat magsimula tayo sa pag-import ng ilang library na gagamitin.
 
-1. I-import ang mga kinakailangang library:
+1. I-import ang mga kailangang library:
 
     ```python
     from sklearn.neighbors import KNeighborsClassifier
@@ -50,31 +50,38 @@ Sa pagsunod sa landas na ito, magsisimula tayong mag-import ng ilang mga library
     import numpy as np
     ```
 
-1. Hatiin ang iyong training at test data:
+1. Hatiin ang datos mo para sa pagsasanay at pagsusuri:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
+
+Huwag baguhin ang sampling ng set ng pagsusuri upang maglaman lamang ito ng mga orihinal na recipe na may likas na distribusyon ng mga klase. Dapat patakbuhin ang SMOTE pagkatapos ng paghahati, sa datos ng pagsasanay lamang, upang maiwasan ang pagtagas ng impormasyon sa pagsusuri. Mga halimbawa ang mga resulta sa ibaba; maaaring mag-iba ang mga score depende sa bersyon ng mga library at sa pagiging random ng classifier.
 
 ## Linear SVC classifier
 
-Ang Support-Vector clustering (SVC) ay bahagi ng pamilya ng Support-Vector machines na mga teknik sa ML (matuto pa tungkol dito sa ibaba). Sa pamamaraang ito, maaari kang pumili ng 'kernel' para tukuyin kung paano i-cluster ang mga label. Ang parameter na 'C' ay tumutukoy sa 'regularization' na nagreregula sa impluwensya ng mga parameter. Ang kernel ay isa sa [marami](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); dito inilagay natin ito sa 'linear' upang matiyak na magagamit natin ang linear SVC. Ang default ng probability ay 'false'; dito itinakda natin ito sa 'true' upang makuha ang mga pagtatantiya ng posibilidad. Itinakda namin ang random state sa '0' upang i-shuffle ang data para makuha ang mga posibilidad.
+Pagkakumpol gamit ang Support Vector (SVC) ay kabilang sa pamilya ng mga teknik ng ML na Support-Vector machines (alamin pa ang tungkol sa mga ito sa ibaba). Sa paraang ito, maaari kang pumili ng 'kernel' upang pagpasiyahan kung paano pagsasama-samahin ang mga label. Tumutukoy ang parameter na 'C' sa 'regularization', na kumokontrol sa impluwensiya ng mga parameter. Maaaring isa sa mga sumusunod ang kernel: [ilan](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); dito, itinatakda natin ito sa 'linear' upang matiyak na magagamit natin ang linear SVC. 'false' ang default ng Probability; dito, itinatakda natin ito sa 'true' upang makakuha ng mga pagtataya ng posibilidad. Itinatakda natin sa '0' ang random state upang i-shuffle ang datos at makakuha ng mga posibilidad.
 
-### Ehersisyo - ipatupad ang linear SVC
+### Ehersisyo - gumamit ng linear SVC
 
-Magsimula sa paggawa ng array ng mga classifier. Unang idadagdag mo rito habang nagt-test tayo.
+Magsimula sa paggawa ng array ng mga classifier. Unti-unti kang magdaragdag dito habang sumusubok tayo. 
 
-1. Magsimula sa isang Linear SVC:
+1. Magsimula sa Linear SVC:
 
     ```python
     C = 10
-    # Gumawa ng iba't ibang mga classifier.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
     ```
 
-2. I-train ang iyong modelo gamit ang Linear SVC at i-print ang umiulat na ulat:
+2. Sanayin ang modelo mo gamit ang Linear SVC at mag-print ng ulat:
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,69 +91,69 @@ Magsimula sa paggawa ng array ng mga classifier. Unang idadagdag mo rito habang 
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
     Maganda ang resulta:
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ## K-Neighbors classifier
 
-Ang K-Neighbors ay bahagi ng "neighbors" na pamilya ng mga ML na pamamaraan, na maaaring gamitin sa parehong supervised at unsupervised na pagkatuto. Sa pamamaraang ito, isang paunang tinukoy na bilang ng mga punto ang nilikha at nakaipon ang data sa paligid ng mga puntong ito upang mahulaan ang mga generalized na label para sa data.
+Bahagi ang K-Neighbors ng pamilya ng mga paraang ML na "neighbors", na magagamit kapwa sa supervised at unsupervised learning. Sa paraang ito, gumagawa ng paunang itinakdang bilang ng mga punto at tinitipon ang datos sa paligid ng mga puntong ito upang mahulaan ang mga pangkalahatang label para sa datos.
 
-### Ehersisyo - ipatupad ang K-Neighbors classifier
+### Ehersisyo - gumamit ng K-Neighbors classifier
 
-Maganda ang naunang classifier, at mabisa sa data, pero baka pwede pa nating mapahusay ang katumpakan. Subukan ang K-Neighbors classifier.
+Maganda ang naunang classifier at maayos itong gumana sa datos, pero baka mas mapahusay pa natin ang katumpakan. Subukan ang K-Neighbors classifier.
 
-1. Magdagdag ng linya sa iyong classifier array (maglagay ng kuwit pagkatapos ng Linear SVC item):
+1. Magdagdag ng linya sa array ng mga classifier mo (magdagdag ng kuwit pagkatapos ng Linear SVC item):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
     ```
 
-    Medyo mas mababa ang resulta:
+    Bahagyang mas masama ang resulta:
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
     ✅ Matuto tungkol sa [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
 ## Support Vector Classifier
 
-Ang Support-Vector classifiers ay bahagi ng pamilya ng [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) na mga teknik sa ML na ginagamit sa klasipikasyon at regression na mga gawain. Ang SVM ay "nagma-map ng mga halimbawa ng pagsasanay sa mga puntos sa espasyo" upang i-maximize ang distansya sa pagitan ng dalawang kategorya. Ang mga kasunod na data ay pinapasok sa puwang na ito upang mahulaan ang kanilang kategorya.
+Bahagi ang mga Support-Vector classifier ng pamilya ng mga paraang ML na [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) na ginagamit sa mga gawain sa pag-uuri at regression. "Inilalapat ng mga SVM ang mga halimbawa ng pagsasanay sa mga punto sa espasyo" upang mapalaki ang distansya sa pagitan ng dalawang kategorya. Inilalapat ang susunod na datos sa espasyong ito upang mahulaan ang kategorya nito.
 
-### Ehersisyo - ipatupad ang Support Vector Classifier
+### Ehersisyo - gumamit ng Support Vector Classifier
 
-Subukan natin ang medyo mas mataas na katumpakan gamit ang Support Vector Classifier.
+Subukan nating pagandahin pa nang kaunti ang katumpakan gamit ang Support Vector Classifier.
 
-1. Magdagdag ng kuwit pagkatapos ng K-Neighbors item, at idagdag ang linyang ito:
+1. Magdagdag ng kuwit pagkatapos ng K-Neighbors item, at pagkatapos ay idagdag ang linyang ito:
 
     ```python
     'SVC': SVC(),
@@ -155,88 +162,88 @@ Subukan natin ang medyo mas mataas na katumpakan gamit ang Support Vector Classi
     Medyo maganda ang resulta!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
     ✅ Matuto tungkol sa [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
 
 ## Ensemble Classifiers
 
-Sundan natin ang landas hanggang sa dulo, kahit maganda na ang nauna nating test. Subukan natin ang ilang 'Ensemble Classifiers', partikular ang Random Forest at AdaBoost:
+Sundan natin ang landas hanggang sa pinakadulo, kahit medyo maganda ang resulta ng naunang pagsubok. Subukan natin ang ilang 'Ensemble Classifiers', partikular ang Random Forest at AdaBoost:
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-Napakabuti ang resulta, lalo na sa Random Forest:
+Nagbibigay-daan ang mga resulta na paghambingin ang Random Forest at AdaBoost gamit ang parehong orihinal na mga recipe sa pagsusuri:
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
 ✅ Matuto tungkol sa [Ensemble Classifiers](https://scikit-learn.org/stable/modules/ensemble.html)
 
-Ang pamamaraang ito sa Machine Learning ay "pinaghalong prediksyon ng ilang base estimator" para mapabuti ang kalidad ng modelo. Sa aming halimbawa, gumamit kami ng Random Trees at AdaBoost. 
+"Pinagsasama ng paraang ito ng Machine Learning ang mga hula ng ilang batayang estimator" upang mapahusay ang kalidad ng modelo. Sa halimbawa natin, gumamit tayo ng Random Trees at AdaBoost. 
 
-- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), isang paraan ng pag-average, ay bumubuo ng 'gubat' ng mga 'puno ng desisyon' na may kasamang randomness upang maiwasan ang overfitting. Ang parameter na n_estimators ay itinakda sa bilang ng mga puno.
+- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), isang paraang gumagamit ng pag-a-average, ang bumubuo ng 'kagubatan' ng mga 'decision tree' na nilagyan ng pagiging random upang maiwasan ang overfitting. Itinatakda ang n_estimators parameter sa bilang ng mga puno.
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) ay nagta-takda ng classifier sa isang dataset at pagkatapos ay nagta-takda ng mga kopya ng classifier na iyon sa parehong dataset. Nakatuon ito sa mga timbang ng mga maling naklasipikang item at inaayos ang fit para sa susunod na classifier upang itama ito.
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) nag-aangkop ng classifier sa isang dataset at pagkatapos ay nag-aangkop ng mga kopya ng classifier na iyon sa parehong dataset. Binibigyang-pansin nito ang mga timbang ng mga item na maling nauri at inaayos ang pag-aangkop para maitama ito ng susunod na classifier.
 
 ---
 
-## 🚀Pagsubok
+## 🚀Hamon
 
-Bawat isa sa mga teknik na ito ay may maraming parameter na pwede mong i-tweak. Siyasatin ang mga default na parametro ng bawat isa at pag-isipang ano ang ibig sabihin ng pag-aayos ng mga parameter na ito para sa kalidad ng modelo.
+Maraming parameter ang bawat isa sa mga teknik na ito na maaari mong baguhin. Magsaliksik tungkol sa mga default na parameter ng bawat isa at pag-isipan kung ano ang magiging epekto ng pagbabago sa mga parameter na ito sa kalidad ng modelo.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
-## Review at Pansariling Pag-aaral
+## Pagrepaso at sariling pag-aaral
 
-Maraming jargon sa mga araling ito, kaya maglaan ng sandali para suriin ang [listahang ito](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) ng mga kapaki-pakinabang na termino!
+Maraming jargon sa mga araling ito, kaya maglaan ng sandali upang repasuhin [ang listahang ito](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) ng mga kapaki-pakinabang na termino!
 
 ## Takdang-aralin 
 
-[Parameter play](assignment.md)
+[Pag-eksperimento sa mga parameter](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Paunawa**:
-Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI na pagsasalin na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat nagsusumikap kami para sa katumpakan, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di-tumpak na impormasyon. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasaling-tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

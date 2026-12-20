@@ -2,17 +2,19 @@
 
 ## Instrucciones
 
-En esta lección, aprendiste sobre muchos casos de uso reales que se resolvieron utilizando ML clásico. Aunque el uso de aprendizaje profundo, nuevas técnicas y herramientas en IA, y el aprovechamiento de redes neuronales han ayudado a acelerar la producción de herramientas para ayudar en estos sectores, el ML clásico utilizando las técnicas de este currículo sigue teniendo un gran valor.
+En esta lección, aprendiste sobre muchos casos de uso reales resueltos mediante ML clásico. Aunque el uso del aprendizaje profundo, de nuevas técnicas y herramientas de IA, y de redes neuronales ha contribuido a acelerar la creación de herramientas que ayudan en estos sectores, el ML clásico que utiliza las técnicas de este plan de estudios sigue teniendo un gran valor.
 
-En esta tarea, imagina que estás participando en un hackatón. Usa lo que aprendiste en el currículo para proponer una solución utilizando ML clásico para resolver un problema en uno de los sectores discutidos en esta lección. Crea una presentación donde discutas cómo implementarás tu idea. ¡Puntos extra si puedes recopilar datos de muestra y construir un modelo de ML para respaldar tu concepto!
+En esta tarea, imagina que participas en un hackatón. Usa lo que aprendiste en el plan de estudios para proponer una solución con ML clásico que resuelva un problema en uno de los sectores tratados en esta lección. Crea una presentación en la que expliques cómo implementarás tu idea. Puedes obtener puntos adicionales si recopilas datos de muestra y creas un modelo de ML para respaldar tu propuesta!
 
 ## Rúbrica
 
-| Criterios | Sobresaliente                                                      | Adecuado                                          | Necesita Mejorar       |
-| --------- | ------------------------------------------------------------------ | ------------------------------------------------ | ---------------------- |
-|           | Se presenta una presentación en PowerPoint - bono por construir un modelo | Se presenta una presentación básica y poco innovadora | El trabajo está incompleto |
+| Criterios | Excelente                                                           | Adecuado                                          | Necesita mejorar      |
+| -------- | ------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
+|          | Se presenta una presentación de PowerPoint; se otorgan puntos adicionales por crear un modelo | Se presenta una presentación básica y poco innovadora | El trabajo está incompleto |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

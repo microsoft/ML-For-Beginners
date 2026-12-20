@@ -1,47 +1,47 @@
 # Bevezetés a megerősítéses tanulásba és a Q-tanulásba
 
-![Összegzés a megerősítéses tanulásról gépi tanulásban egy vázlatjegyzetben](../../../../translated_images/hu/ml-reinforcement.94024374d63348db.webp)
-> Vázlatjegyzet készítette: [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![A megerősítéses tanulás összefoglalása egy vázlatrajzon](../../../../translated_images/hu/ml-reinforcement.94024374d63348db.webp)
+> A vázlatrajzot készítette: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-A megerősítéses tanulás három fontos fogalmat foglal magában: az ágentet, néhány állapotot és állapotonként egy cselekvési halmazt. Egy adott állapotban végrehajtott cselekedetért az ágens jutalmat kap. Gondoljunk újra a Super Mario számítógépes játékra. Te vagy Mario, egy játék szinten, egy szikla szélén állsz. Fent feletted egy érme van. Te, mint Mario, egy játékszinten, egy adott pozícióban... ez az állapotod. Egy lépés jobbra (cselekvés) átesne a sziklaperemen, és ez alacsony numerikus pontszámot eredményezne. Azonban a ugrás gomb megnyomásával pontot szerezhetnél, és életben maradnál. Ez egy pozitív eredmény, ami pozitív numerikus pontszámot kell, hogy adjon.
+A megerősítéses tanulás három fontos fogalmat foglal magában: az ágenst, az állapotokat és az állapotonkénti lehetséges műveletek halmazát. Egy adott állapotban végrehajtott műveletért az ágens jutalmat kap. Képzeljük el ismét a Super Mario számítógépes játékot. Te vagy Mario, egy pályán állsz egy szakadék szélén. Fölötted egy érme lebeg. Az, hogy Mario vagy, egy pályán, egy adott pozícióban... ez az állapotod. Ha egy lépést teszel jobbra, az (művelet) átjuttat a szakadék fölött, ami alacsony pontszámot eredményezne. Ha viszont megnyomod az ugrás gombot, pontot szerezhetsz, és életben maradhatsz. Ez pozitív kimenetel, ezért pozitív pontszámot kellene kapnod érte.
 
-Megerősítéses tanulás és egy szimulátor (a játék) használatával megtanulhatod, hogyan játszd a játékot úgy, hogy maximalizáld a jutalmat, ami az életben maradás és minél több pont szerzése.
+A megerősítéses tanulás és egy szimulátor, vagyis (a játék)segítségével megtanulhatod úgy játszani a játékot, hogy maximalizáld a jutalmat: életben maradj, és a lehető legtöbb pontot szerezd meg.
 
 [![Bevezetés a megerősítéses tanulásba](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Kattints a fent látható képre, hogy meghallgasd Dmitry előadását a megerősítéses tanulásról
+> 🎥 Kattints a fenti képre, ha meg szeretnéd hallgatni Dmitryt, amint a megerősítéses tanulásról beszél
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
 ## Előfeltételek és beállítás
 
-Ebben az órában kódokat fogunk kipróbálni Pythonban. Képesnek kell lenned futtatni a Jupyter Notebook kódját ennek a leckének, akár a számítógépeden, akár a felhőben.
+Ebben a leckében Python-kóddal fogunk kísérletezni. Le kell tudnod futtatni a leckéhez tartozó Jupyter Notebook-kódot a számítógépeden vagy a felhőben.
 
-Megnyithatod [a lecke jegyzetfüzetét](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb), és végigkövetheted a leckét a felépítéshez.
+Megnyithatod [a lecke jegyzetfüzetét](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) és végigkövetheted a leckét az elkészítéséhez.
 
-> **Megjegyzés:** Ha a kódot a felhőből nyitod meg, akkor le kell töltened a [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) fájlt is, amely a notebook kódban használatos. Tedd ezt a jegyzetfüzet könyvtárába.
+> **Megjegyzés:** Ha a kódot a felhőből nyitod meg, le kell töltened a [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) fájlt is, amelyet a jegyzetfüzet kódja használ. Helyezd a jegyzetfüzettel azonos könyvtárba. Győződj meg róla, hogy `numpy`, `matplotlib`és `opencv-python` telepítve van (`pip install numpy matplotlib opencv-python`)mivel a `rlboard.py` OpenCV-t használja (`cv2`) a tábla megjelenítéséhez.
 
 ## Bevezetés
 
-Ebben a leckében felfedezzük a **[Péter és a farkas](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)** világát, melyet egy orosz zeneszerző, [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev) zenés meséje ihletett. Megerősítéses tanulást fogunk alkalmazni, hogy Péter felfedezhesse a környezetét, gyűjtheesse az ízletes almákat, és elkerülhesse a farkast.
+Ebben a leckében felfedezzük **[Péter és a farkas](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, világát, amelyet egy orosz zeneszerző zenés meséje ihletett: [Szergej Prokofjev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). A **megerősítéses tanulás segítségével** engedjük, hogy Péter felfedezze a környezetét, ízletes almákat gyűjtsön, és elkerülje a farkassal való találkozást.
 
-A **Megerősítéses tanulás** (RL) egy olyan tanulási technika, amely lehetővé teszi számunkra, hogy egy **ágens** optimális viselkedését megtanuljuk egy adott **környezetben** sok kísérlet segítségével. Az ágensnek ebben a környezetben van egy **célja**, amelyet egy **jutalomfüggvény** határoz meg.
+**A megerősítéses tanulás** ((RL)) olyan tanulási módszer, amely lehetővé teszi, hogy megtanuljuk egy **ágens** optimális viselkedését egy adott **környezetben** számos kísérlet végrehajtásával. Az ágensnek ebben a környezetben rendelkeznie kell valamilyen **céllal**, , amelyet egy **jutalmazási függvény**.
 
 ## A környezet
 
-Az egyszerűség kedvéért tekintsük Péter világát egy `szélesség` x `magasság` méretű négyzetes táblának, így:
+Az egyszerűség kedvéért tekintsük Péter világát egy négyzet alakú, ekkora méretű táblának: `width` × `height`, ahogy itt látható:
 
 ![Péter környezete](../../../../translated_images/hu/environment.40ba3cb66256c93f.webp)
 
-A táblán minden cella lehet:
+A tábla minden mezője lehet:
 
-* **föld**, amelyen Péter és más lények járhatnak.
-* **víz**, amelyen természetesen nem lehet járni.
-* egy **fa** vagy **fű**, ahol meg lehet pihenni.
-* egy **alma**, ami valami olyasmit jelent, amit Péter örömmel találna meg, hogy táplálkozhasson.
-* egy **farkas**, amely veszélyes és kerülendő.
+* **föld**, , amelyen Péter és a többi lény járhat.
+* **víz**, , amelyen nyilvánvalóan nem lehet járni.
+* egy **fa** vagy **fű**, , ahol meg lehet pihenni.
+* egy **alma**, , amely olyasvalamit jelképez, amit Péter szívesen találna, hogy táplálkozhasson.
+* egy **farkas**, , amely veszélyes, ezért el kell kerülni.
 
-Van egy külön Python modul, a [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), amely tartalmazza a kódot a környezettel való munkához. Mivel ez a kód nem fontos a fogalmak megértéséhez, importáljuk a modult, és használjuk a minta tábla létrehozásához (kódblokk 1):
+Van egy különálló Python-modul, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), amely a környezettel való munkához szükséges kódot tartalmazza. Mivel a kód nem fontos az alapelveink megértéséhez, importáljuk a modult, és használjuk egy mintatábla létrehozásához (1. kódblokk):
 
 ```python
 from rlboard import *
@@ -52,63 +52,63 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Ez a kód ki kell, hogy írjon egy képet a környezetről, amely hasonló a fentiekhez.
+Ennek a kódnak a fentihez hasonló képet kell kiírnia a környezetről.
 
-## Cselekvések és szabályzat
+## Műveletek és szabályzat
 
-Péter célja példánkban az volna, hogy megtaláljon egy almát, miközben elkerüli a farkast és egyéb akadályokat. Ehhez lényegében körbejárhat, amíg talál egy almát.
+A példánkban Péter célja az alma megtalálása, miközben elkerüli a farkast és az egyéb akadályokat. Ehhez lényegében addig járkálhat, amíg meg nem talál egy almát.
 
-Ezért bármely pozícióban választhat a következő cselekvések közül: fel, le, balra és jobbra.
+Ezért bármely pozícióban a következő műveletek közül választhat: fel, le, balra és jobbra.
 
-Ezeket a cselekvéseket egy szótárként definiáljuk, és hozzárendeljük az adott koordinátaváltozásokat. Például a jobbra való mozgás (`R`) egy `(1,0)` párnak felel meg (kódblokk 2):
+Ezeket a műveleteket egy szótárban határozzuk meg, és a megfelelő koordinátaváltozás-párokhoz rendeljük őket. Például a jobbra lépés (`R`) egy párnak felel meg `(1,0)`. (2. kódblokk):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Összefoglalva, a stratégia és a cél az alábbiak:
+Összefoglalva, a forgatókönyv stratégiája és célja a következő:
 
-- **A stratégia** az ágensemnek (Péter) egy ún. **szabályzat** által van megadva. Egy szabályzat egy függvény, ami visszaadja az adott állapotban végrehajtandó cselekvést. A mi esetünkben a probléma állapota a tábla, beleértve a játékos pillanatnyi pozícióját.
+- **Az ágensünk**, stratégiáját (Péter) az úgynevezett **szabályzat**. A szabályzat egy olyan függvény, amely bármely adott állapotban visszaadja a végrehajtandó műveletet. Esetünkben a probléma állapotát a tábla jelképezi, beleértve a játékos aktuális pozícióját is.
 
-- **A cél**, a megerősítéses tanulásban, hogy végül megtanuljunk egy jó szabályzatot, amely hatékonyan megoldja a problémát. Mégis, kiindulásként vegyük a legegyszerűbb szabályzatot, az ún. **véletlenszerű sétát**.
+- **A megerősítéses tanulás**, célja végső soron egy olyan jó szabályzat megtanulása, amely lehetővé teszi a probléma hatékony megoldását. Kiindulási alapként azonban tekintsük a legegyszerűbb szabályzatot, amelyet **véletlenszerű bolyongásnak**.
 
-## Véletlenszerű séta
+## Véletlenszerű bolyongás
 
-Először oldjuk meg problémánkat a véletlenszerű séta stratégiával. Véletlenszerű sétával véletlenszerűen választjuk ki a következő cselekvést az engedélyezett cselekvések közül, amíg el nem érjük az almát (kódblokk 3).
+Először oldjuk meg a problémát egy véletlenszerű bolyongási stratégia megvalósításával. E módszerrel véletlenszerűen választjuk ki a következő műveletet a megengedett műveletek közül, amíg el nem érjük az almát (3. kódblokk).
 
-1. Valósítsuk meg a véletlenszerű sétát az alábbi kóddal:
+1. Valósítsd meg a véletlenszerű bolyongást az alábbi kóddal:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # lépések száma
-        # állítsa be a kezdő pozíciót
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # siker!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # farkas elnyelte vagy vízbe fulladt
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # hajtsa végre a tényleges lépést
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    A `walk` hívás vissza kell, hogy adja az adott út hosszát, amely egyik futásról a másikra változhat.
+    A `walk` hívásnak a megfelelő útvonal hosszát kell visszaadnia, amely futtatásonként változhat. 
 
-1. Futtasd a séta kísérletet több alkalommal (például 100), és írd ki az eredménystatisztikát (kódblokk 4):
+1. Futtasd le többször a bolyongási kísérletet (például 100-szor), és írd ki az eredményül kapott statisztikákat (4. kódblokk):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Először oldjuk meg problémánkat a véletlenszerű séta stratégiával. Vél
     print_statistics(random_policy)
     ```
 
-    Megjegyzés: az átlagos út hossza kb. 30-40 lépés, ami elég sok, figyelembe véve, hogy az átlagos távolság a legközelebbi almához kb. 5-6 lépés.
+    Figyeld meg, hogy egy útvonal átlagos hossza körülbelül 30–40 lépés, ami meglehetősen sok, tekintve, hogy a legközelebbi almáig vezető átlagos távolság körülbelül 5–6 lépés.
 
-    Megnézheted, hogyan néz ki Péter mozgása a véletlenszerű séta során:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Péter véletlenszerű sétája](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
-## Jutalomfüggvény
+## Jutalmazási függvény
 
-Ahhoz, hogy szabályzatunk okosabb legyen, meg kell értenünk, mely lépések "jobbak", mint mások. Ehhez definiálnunk kell a célunkat.
+Ahhoz, hogy a szabályzatunk intelligensebb legyen, meg kell értenünk, mely lépések „jobbak” a többinél. Ehhez meg kell határoznunk a célunkat.
 
-A célt egy **jutalomfüggvénnyel** határozhatjuk meg, amely minden állapothoz pontszámot rendel. Minél nagyobb a szám, annál jobb a jutalomfüggvény. (kódblokk 5)
+A cél meghatározható egy **jutalmazási függvény**, segítségével, amely minden állapothoz pontszámot rendel. Minél nagyobb ez a szám, annál jobb a jutalmazási függvény értéke. (5. kódblokk)
 
 ```python
 move_reward = -0.1
@@ -154,70 +154,70 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Érdekes, hogy a jutalomfüggvények többségében *a jelentős jutalmat csak a játék végén kapjuk meg*. Ez azt jelenti, hogy algoritmusunknak valahogy meg kell jegyeznie azokat a "jó" lépéseket, amelyek pozitív jutalomhoz vezetnek a végén, és azok fontosságát növelnie kell. Hasonlóképpen, minden rossz eredményhez vezető lépést ösztönözni kell, hogy elkerülje az algoritmus.
+A jutalmazási függvények érdekessége, hogy a legtöbb esetben *csak a játék végén kapunk jelentős jutalmat*. Ez azt jelenti, hogy az algoritmusunknak valahogyan meg kell jegyeznie azokat a „jó” lépéseket, amelyek a végén pozitív jutalomhoz vezetnek, és növelnie kell a jelentőségüket. Hasonlóképpen, el kell venni a kedvét az olyan lépéseknek, amelyek rossz eredményhez vezetnek.
 
 ## Q-tanulás
 
-Egy algoritmus, amelyet itt megvitatunk, a **Q-tanulás**. Ebben az algoritmusban a szabályzat egy függvénnyel (vagy adatszerkezettel) van definiálva, amit **Q-táblának** nevezünk. Ez rögzíti az egyes állapotokban elérhető cselekvések "jósságát".
+Az itt bemutatott algoritmus neve **Q-tanulás**. Ebben az algoritmusban a szabályzatot egy (vagy egy adatstruktúra) nevű **Q-táblázat**. határozza meg. Ez rögzíti, hogy egy adott állapotban melyik művelet mennyire „jó”.
 
-Q-táblának hívjuk, mert gyakran kényelmes táblázatként vagy többdimenziós tömbként ábrázolni. Mivel a táblánk mérete `szélesség` x `magasság`, a Q-táblát egy numpy tömbbel ábrázolhatjuk, amelynek alakja `szélesség` x `magasság` x `len(cselekvések)`: (kódblokk 6)
+Q-táblázatnak azért nevezzük, mert gyakran kényelmes táblázatként vagy többdimenziós tömbként ábrázolni. Mivel a táblánk mérete `width` × `height`, a Q-táblázatot egy ilyen alakú numpy tömbbel ábrázolhatjuk: `width` × `height` × `len(actions)`: (6. kódblokk)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
-Vegyük észre, hogy a Q-tábla összes értékét egyenlőre inicializáljuk, nálunk ez 0.25. Ez megfelel a "véletlenszerű séta" szabályzatnak, mert minden lépés minden állapotban egyformán jó. A Q-táblát átadhatjuk a `plot` függvénynek, hogy megjelenítsük azt a táblán: `m.plot(Q)`.
+Figyeld meg, hogy a Q-táblázat minden értékét azonos értékre, esetünkben 0,25-re állítjuk. Ez a „véletlenszerű bolyongás” szabályzatnak felel meg, mert minden állapotban minden lépés egyformán jónak számít. A Q-táblázatot átadhatjuk a `plot` függvénynek, hogy megjelenítsük a táblán: `m.plot(Q)`.
 
 ![Péter környezete](../../../../translated_images/hu/env_init.04e8f26d2d60089e.webp)
 
-Minden cella közepén egy "nyíl" jelzi az előnyben részesített mozgásirányt. Mivel minden irány egyenlő, egy pont van megjelenítve helyette.
+Minden mező közepén egy „nyíl” jelzi a preferált haladási irányt. Mivel minden irány egyformán jó, egy pont jelenik meg.
 
-Most futtatnunk kell a szimulációt, felfedezni környezetünket, és megtanulni egy jobb Q-tábla értékeloszlást, amely gyorsabban megtalálja az almához vezető utat.
+Most le kell futtatnunk a szimulációt, fel kell fedeznünk a környezetünket, és meg kell tanulnunk a Q-táblázat értékeinek jobb eloszlását, amely lehetővé teszi, hogy sokkal gyorsabban megtaláljuk az almához vezető utat.
 
-## Q-tanulás lényege: Bellman-egyenlet
+## A Q-tanulás lényege: a Bellman-egyenlet
 
-Amikor elindulunk, minden cselekvéshez tartozik egy jutalom, vagyis elméletileg kiválaszthatnánk a következő cselekvést a legmagasabb azonnali jutalom alapján. Azonban a legtöbb állapotban a lépés nem teljesíti célunkat, vagyis nem jutunk az almához, így nem dönthetünk azonnal, melyik irány a jobb.
+Amint elindulunk, minden művelethez jutalom tartozik, vagyis elméletileg a legnagyobb közvetlen jutalom alapján választhatjuk ki a következő műveletet. A legtöbb állapotban azonban a lépés nem visz közelebb az alma eléréséhez, ezért nem tudjuk azonnal eldönteni, melyik irány a jobb.
 
-> Ne feledd, hogy nem az azonnali eredmény számít, hanem a végső eredmény, amit a szimuláció végén kapunk meg.
+> Ne feledd, nem a közvetlen eredmény számít, hanem a végső eredmény, amelyet a szimuláció végén kapunk.
 
-A késleltetett jutalom figyelembe vételéhez a **[dinamikus programozás](https://en.wikipedia.org/wiki/Dynamic_programming)** elveit kell alkalmaznunk, amelyek lehetővé teszik a probléma rekurzív megfontolását.
+A késleltetett jutalom figyelembevételéhez a **[dinamikus programozás](https://en.wikipedia.org/wiki/Dynamic_programming)**, elveit kell használnunk, amelyek segítségével rekurzívan gondolkodhatunk a problémáról.
 
-Tegyük fel, hogy most az *s* állapotban vagyunk, és a következő *s'* állapotba akarunk lépni. Ezzel kapjuk az azonnali jutalmat *r(s,a)* a jutalomfüggvényből, plusz egy jövőbeni jutalmat. Ha feltételezzük, hogy a Q-tábla helyesen tükrözi a cselekvések "vonzerejét", akkor az *s'* állapotban kiválasztjuk az *a* cselekvést, amely a *Q(s',a')* legmagasabb értékéhez tartozik. Így a legjobb jövőbeni jutalom az *s* állapotban legyen a `max`<sub>a'</sub>*Q(s',a')* (a maximum az összes lehetséges *a'* cselekvésen számított).
+Tegyük fel, hogy most a következő állapotban vagyunk: *s*, , és a következő állapotba szeretnénk lépni: *s'*. Ekkor megkapjuk a közvetlen jutalmat, azaz *r(s,a)*, értéket, amelyet a jutalmazási függvény határoz meg, valamint valamennyi jövőbeli jutalmat. Ha feltesszük, hogy a Q-táblázat helyesen tükrözi az egyes műveletek „vonzerejét”, akkor az *s'* állapotban olyan műveletet választunk, *a* amely a legnagyobb *Q(s',a')*. értéknek felel meg. Így az *s* állapotban elérhető lehető legnagyobb jövőbeli jutalom értéke a következőképpen adható meg: `max`<sub>a'</sub>*Q(s',a')* (itt a maximumot az összes lehetséges műveletre számítjuk ki *a'* az *s'*).
 
-Ez adja a **Bellman formula**-t a Q-tábla értékének kiszámításához az *s* állapotban, adott *a* cselekvésnél:
+Ebből kapjuk a **Bellman-képletet** a Q-táblázat értékének kiszámítására az *s*, állapotban, az adott *a*:
 
-<img src="../../../../translated_images/hu/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/hu/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
-Itt γ az ún. **diszkont faktor**, amely meghatározza, milyen mértékben preferáljuk a jelenlegi jutalmat a jövőbelivel szemben és fordítva.
+művelet mellett. A γ az úgynevezett **diszkonttényező** , amely meghatározza, milyen mértékben részesítsük előnyben a jelenlegi jutalmat a jövőbeli jutalommal szemben, illetve fordítva.
 
 ## Tanulási algoritmus
 
-A fenti egyenlet alapján most megírhatjuk pszeudokódban a tanulási algoritmust:
+A fenti egyenlet alapján most már megírhatjuk a tanulási algoritmus pszeudokódját:
 
-* Inicializáljuk a Q-táblát Q azonos számokkal minden állapothoz és cselekvéshez
-* Beállítjuk a tanulási rátát α ← 1
-* Ismételjük meg a szimulációt sokszor
-   1. Induljunk véletlenszerű pozícióból
-   1. Ismételjük
-        1. Válasszuk ki a cselekvést *a* az állapot *s*-ben
-        2. Hajtsuk végre a cselekvést, lépjünk az új *s'* állapotba
-        3. Ha vége a játéknak, vagy a teljes jutalom túl kicsi - lépjünk ki a szimulációból  
-        4. Számítsuk ki a jutalmat *r* az új állapotban
-        5. Frissítsük a Q-függvényt a Bellman-egyenlet szerint: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+* Inicializáld a Q Q-táblázatot azonos számokkal minden állapotra és műveletre
+* Állítsd be a tanulási rátát: α ← 1
+* Ismételd meg sokszor a szimulációt
+   1. Indulj véletlenszerű pozícióból
+   1. Ismételd
+        1. Válassz egy műveletet *a* az *s*
+        2. Hajtsd végre a műveletet egy új állapotba lépéssel *s'*
+        3. Ha a játék véget ér, vagy az összesített jutalom túl alacsony, lépj ki a szimulációból  
+        4. Számítsd ki a jutalmat: *r* az új állapotban
+        5. Frissítsd a Q-függvényt a Bellman-egyenlet szerint: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
-        7. Frissítsük a teljes jutalmat és csökkentsük az α-t.
+        7. Frissítsd az összesített jutalmat, és csökkentsd α értékét.
 
-## Kiaknázás vs. felfedezés
+## Kiaknázás vagy felfedezés
 
-A fenti algoritmusban nem részleteztük, pontosan hogyan válasszuk ki a cselekvést a 2.1 lépésben. Ha véletlenszerűen választunk, akkor véletlenszerűen felfedezzük a környezetet, és gyakran meghalhatunk, valamint bejárhatunk olyan területeket is, ahová egyébként nem mennénk. Alternatív megoldás, hogy kiaknázod a Q-tábla ismert értékeit, és így a legjobb cselekvést választod az adott állapotban (magasabb Q-értékű). Ez azonban megakadályozza a többi állapot felfedezését, és valószínűleg nem találjuk meg az optimális megoldást.
+A fenti algoritmusban nem határoztuk meg pontosan, hogyan válasszunk műveletet a 2.1. lépésben. Ha véletlenszerűen választunk műveletet, véletlenszerűen **felfedezzük** a környezetet, és valószínűleg gyakran meg is halunk, miközben olyan területeket is bejárunk, ahová egyébként nem mennénk. Egy másik megközelítés az lenne, ha **kiaknáznánk** a már ismert Q-táblázat értékeit, és így a legjobb műveletet választanánk (a nagyobb Q-táblázatbeli érték alapján) az *s*. állapotban. Ez azonban megakadályozná, hogy más állapotokat is felfedezzünk, így valószínűleg nem találnánk meg az optimális megoldást.
 
-Ezért a legjobb megközelítés egyensúlyt teremteni a felfedezés és a kiaknázás között. Ezt úgy érhetjük el, ha az állapotban lévő cselekvéseket a Q-tábla értékeinek arányában választjuk ki valószínűséggel. Eleinte, amikor minden Q-érték azonos, ez véletlenszerű választásnak felel meg, de ahogy többet tanulunk a környezetünkről, egyre valószínűbb, hogy követjük az optimális útvonalat, miközben az ágnes néha felfedező útra is mehet.
+Ezért a legjobb megközelítés az, ha egyensúlyt teremtünk a felfedezés és a kiaknázás között. Ezt úgy érhetjük el, hogy az *s* állapotban olyan valószínűségekkel választjuk ki a műveletet, amelyek arányosak a Q-táblázat értékeivel. Kezdetben, amikor a Q-táblázat értékei azonosak, ez véletlenszerű választásnak felel meg, de ahogy egyre többet tanulunk a környezetünkről, nagyobb eséllyel követjük az optimális útvonalat, miközben időnként lehetővé tesszük az ágensnek, hogy egy még fel nem fedezett utat válasszon.
 
-## Python megvalósítás
+## Python-megvalósítás
 
-Most készen állunk a tanulási algoritmus megvalósítására. Mielőtt ezt megtennénk, szükségünk van egy függvényre, amely a Q-tábla tetszőleges számait átalakítja a megfelelő cselekvések valószínűségi vektorává.
+Most már készen állunk a tanulási algoritmus megvalósítására. Előtte azonban szükségünk van egy függvényre is, amely a Q-táblázat tetszőleges számait a megfelelő műveletek valószínűségeinek vektorává alakítja.
 
-1. Hozd létre a `probs()` függvényt:
+1. Hozz létre egy függvényt `probs()`:
 
     ```python
     def probs(v,eps=1e-4):
@@ -226,43 +226,43 @@ Most készen állunk a tanulási algoritmus megvalósítására. Mielőtt ezt me
         return v
     ```
 
-    Egy kis `eps` értéket adunk hozzá az eredeti vektorhoz, hogy elkerüljük a 0-val való osztást az induló esetben, amikor a vektor összetevői azonosak.
+    Néhány `eps` értéket adunk az eredeti vektorhoz, hogy elkerüljük a nullával való osztást a kezdeti esetben, amikor a vektor minden eleme azonos.
 
-Futtasd az algoritmust 5000 kísérlet, ún. **epocha** során: (kódblokk 8)
+Futtassuk le a tanulási algoritmust 5000 kísérleten keresztül, amelyeket **korszaknak**: (nevezünk: 8. kódblokk)
 ```python
-    for epoch in range(5000):
-    
-        # Válassz kezdeti pontot
-        m.random_start()
-        
-        # Kezdd el az utazást
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # Megengedjük, hogy a játékos a táblán kívülre lépjen, ami az epizód végét jelenti
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
-Az algoritmus futása után a Q-táblát frissíteni kell azzal az értékkel, amely meghatározza a különböző cselekvések vonzerejét minden lépésnél. Megpróbálhatjuk vizualizálni a Q-táblát azáltal, hogy minden cellában megjelenítünk egy vektort, ami a kívánt mozgás irányába mutat. Egyszerűség kedvéért egy kis kört rajzolunk nyílhegy helyett.
+Az algoritmus végrehajtása után a Q-táblázatot olyan értékekkel kell frissíteni, amelyek meghatározzák az egyes lépésekben végrehajtható műveletek vonzerejét. Megpróbálhatjuk megjeleníteni a Q-táblázatot úgy, hogy minden mezőbe egy, a kívánt haladási irányba mutató vektort rajzolunk. Az egyszerűség kedvéért nyílhegy helyett egy kis kört rajzolunk.
 
-<img src="../../../../translated_images/hu/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/hu/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
 ## A szabályzat ellenőrzése
 
-Mivel a Q-tábla felsorolja az egyes cselekvések "vonzerősségét" minden állapotban, könnyű vele hatékony navigációt definiálni a világunkban. A legegyszerűbb esetben a legmagasabb Q-táblabeli értékhez tartozó cselekvést választjuk: (kódblokk 9)
+Mivel a Q-Table az egyes állapotokban elérhető műveletek „vonzerejét” sorolja fel, könnyen felhasználhatjuk a világunkban való hatékony navigáció meghatározására. A legegyszerűbb esetben kiválaszthatjuk a Q-Table legnagyobb értékének megfelelő műveletet: (9. kódblokk)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
-
-> Ha többször is lefuttatod a fenti kódot, észreveheted, hogy néha "lefagy", és a megszakításhoz meg kell nyomnod a STOP gombot a jegyzetfüzetben. Ez azért fordul elő, mert előfordulhat olyan helyzet, amikor két állapot "mutat egymásra" az optimális Q-érték tekintetében, ilyenkor az ágensek végtelenül mozognak ezek között az állapotok között.
+> Ha többször is kipróbálod a fenti kódot, észreveheted, hogy néha „lefagy”, és a megszakításához meg kell nyomnod a STOP gombot a notebookban. Ez azért történik, mert előfordulhat, hogy a két állapot az optimális Q-Value szempontjából „egymásra mutat”; ilyenkor az ágens határozatlan ideig mozog a két állapot között.
 
 ## 🚀Kihívás
 
-> **1. feladat:** Módosítsd a `walk` függvényt, hogy korlátozd a maximális út hosszát egy bizonyos lépésszámra (például 100 lépés), és figyeld, hogy a fenti kód időről időre visszaadja ezt az értéket.
+> **1. feladat:** Módosítsd a `walk` függvényt úgy, hogy egy adott lépésszámmal korlátozza az út maximális hosszát (mondjuk 100), és figyeld meg, ahogy a fenti kód időnként ezt az értéket adja vissza.
 
-> **2. feladat:** Módosítsd a `walk` függvényt úgy, hogy ne térjen vissza azokhoz a helyekhez, ahol már járt korábban. Ez megakadályozza, hogy a `walk` ciklikusan mozogjon, azonban az ágensek még így is csapdába eshetnek egy olyan helyen, ahonnan nem tudnak elmenekülni.
+> **2. feladat:** Módosítsd a `walk` függvényt úgy, hogy ne térjen vissza olyan helyekre, ahol már járt. Ezzel megakadályozható, hogy `walk` ciklusba kerüljön, az ágens azonban így is „csapdába eshet” egy olyan helyen, ahonnan nem tud kijutni.
 
 ## Navigáció
 
-Egy jobb navigációs politika az, amit a tanulás során használtunk, amely kombinálja a kihasználást és a felfedezést. Ebben a politikában minden egyes akciót bizonyos valószínűséggel választunk ki, arányosan a Q-tábla értékeivel. Ez a stratégia még mindig eredményezheti, hogy az ágensek visszatérjenek egy már felfedezett helyre, de, ahogy a lenti kódból látható, nagyon rövid átlagos utat eredményez a kívánt helyhez (emlékezz rá, hogy a `print_statistics` százszor futtatja a szimulációt): (kódblokk 10)
+Jobb navigációs stratégia lenne az, amelyet a tanítás során használtunk, vagyis amely az kiaknázást és a felfedezést ötvözi. E stratégia szerint minden műveletet a Q-Table értékeivel arányos valószínűséggel választunk ki. Ez a stratégia továbbra is oda vezethet, hogy az ágens visszatér egy már felfedezett helyre, de amint az alábbi kódból láthatod, az átlagos úthossz nagyon rövid lesz a kívánt helyig (ne feledd, hogy a `print_statistics` 100 alkalommal futtatja a szimulációt): (10. kódblokk)
 
 ```python
 def qpolicy(m):
@@ -297,28 +296,28 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Ennek a kódnak a lefuttatása után sokkal kisebb átlagos út hosszt kell kapni, mint korábban, körülbelül 3-6 között.
+A kód futtatása után a korábbinál jóval kisebb, 3–6 közötti átlagos úthosszt kell kapnod.
 
 ## A tanulási folyamat vizsgálata
 
-Ahogy említettük, a tanulási folyamat az új ismeretek felfedezése és hasznosítása közötti egyensúly. Láttuk, hogy a tanulás eredménye (az ágensek segítségével a célhoz vezető rövid út megtalálásának képessége) javult, de érdekes megfigyelni, hogyan viselkedik az átlagos út hossz a tanulási folyamat során:
+Mint említettük, a tanulási folyamat egyensúlyt teremt a felfedezés és a problématér szerkezetéről szerzett ismeretek kiaknázása között. Láttuk, hogy a tanulás eredményei (az a képesség, hogy segítsen az ágensnek rövid utat találni a célhoz) javultak, de azt is érdekes megfigyelni, hogyan változik az átlagos úthossz a tanulási folyamat során:
 
-<img src="../../../../translated_images/hu/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/hu/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
-A tanulságok összefoglalva:
+A tanulás eredményei a következőkben foglalhatók össze:
 
-- **Az átlagos út hossz nő**. Amit itt látunk, az az, hogy kezdetben az átlagos út hossz nő. Valószínűleg azért, mert amikor semmit sem tudunk a környezetről, akkor könnyen csapdába eshetünk rossz állapotokban, például vízben vagy a farkasnál. Ahogy többet tanulunk és használjuk ezt a tudást, hosszabb ideig tudjuk felfedezni a környezetet, de még mindig nem ismerjük jól, hol vannak az almák.
+- **Az átlagos úthossz növekszik**. Itt azt látjuk, hogy az átlagos úthossz kezdetben növekszik. Ez valószínűleg annak köszönhető, hogy amikor még semmit sem tudunk a környezetről, könnyen rossz állapotokba kerülünk, például vízbe vagy farkassal teli mezőre. Ahogy egyre többet tanulunk és elkezdjük felhasználni ezt a tudást, hosszabb ideig tudjuk felfedezni a környezetet, de még nem tudjuk igazán, hol vannak az almák.
 
-- **Az út hossz csökken, ahogy többet tanulunk**. Miután elég sokat megtanultunk, az ügynök számára könnyebb elérni a célt, és az út hossza elkezd csökkeni. Azonban még mindig nyitottak vagyunk a felfedezésre, így gyakran eltérünk a legjobb úttól, és új lehetőségeket fedezünk fel, ami az út hosszát az optimálisnál hosszabbá teszi.
+- **Az úthossz csökken, ahogy egyre többet tanulunk**. Ha már eleget tanultunk, az ágens könnyebben eléri a célt, és az úthossz csökkenni kezd. Mivel azonban továbbra is felfedezünk, gyakran letérünk a legjobb útról, és új lehetőségeket próbálunk ki, így az út hosszabb lesz az optimálisnál.
 
-- **A hossz hirtelen megnő**. A grafikonon azt is megfigyelhetjük, hogy egy ponton a hossz hirtelen megnőtt. Ez a folyamat sztochasztikus jellegére utal, és arra, hogy egy ponton "tönkretehetjük" a Q-tábla együtthatóit, ha új értékekkel felülírjuk azokat. Ezt ideális esetben csökkenteni kell a tanulási ráta visszaesésével (például a tanulás végén csak kis mértékben módosítjuk a Q-tábla értékeit).
+- **Az úthossz hirtelen megnő**. A grafikonon azt is megfigyelhetjük, hogy egy ponton az úthossz hirtelen megnőtt. Ez a folyamat sztochasztikus jellegét mutatja: időnként „elronthatjuk” a Q-Table együtthatóit azzal, hogy új értékekkel írjuk felül őket. Ezt ideális esetben a tanulási ráta csökkentésével kell mérsékelni (például a tanítás vége felé már csak kis mértékben módosítjuk a Q-Table értékeit).
 
-Összességében fontos megjegyezni, hogy a tanulási folyamat sikere és minősége jelentősen függ a paraméterektől, mint például a tanulási ráta, a tanulási ráta csökkenése és a diszkont faktor. Ezeket gyakran **hiperparamétereknek** nevezzük, hogy elkülönítsük őket a **paraméterektől**, amelyeket a tanulás során optimalizálunk (például a Q-tábla együtthatóit). A legjobb hiperparaméter értékek megtalálásának folyamatát **hiperparaméter optimalizációnak** nevezzük, ami egy külön téma.
+Összességében fontos észben tartani, hogy a tanulási folyamat sikere és minősége jelentősen függ olyan paraméterektől, mint a tanulási ráta, a tanulási ráta csökkenése és a diszkonttényező. Ezeket gyakran **hiperparamétereknek**, nevezzük, hogy megkülönböztessük őket a **paraméterektől**, amelyeket a tanítás során optimalizálunk (például a Q-Table együtthatóitól). A legjobb hiperparaméter-értékek megtalálásának folyamatát **hiperparaméter-optimalizálásnak**, nevezzük; ez külön témát érdemel.
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
-## Feladat
-[Egy valósághűbb világ](assignment.md)
+## Feladat 
+[Egy életszerűbb világ](assignment.md)
 
 ---
 

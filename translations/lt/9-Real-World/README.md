@@ -1,23 +1,25 @@
-# Postscriptas: Klasikinio mašininio mokymosi realaus pasaulio taikymas
+# Priedas: klasikinio mašininio mokymosi taikymas realiame pasaulyje
 
-Šioje mokymo programos dalyje susipažinsite su kai kuriais klasikinio mašininio mokymosi realaus pasaulio taikymais. Mes peržiūrėjome internetą, ieškodami straipsnių ir mokslinių darbų apie taikymus, kurie naudoja šias strategijas, vengdami neuroninių tinklų, giluminio mokymosi ir dirbtinio intelekto, kiek įmanoma. Sužinokite, kaip mašininis mokymasis naudojamas verslo sistemose, ekologiniuose projektuose, finansuose, mene ir kultūroje bei kitose srityse.
+Šioje mokymo programos dalyje susipažinsite su keliomis klasikinio mašininio mokymosi taikymo realiame pasaulyje sritimis. Išnaršėme internetą, kad rastume baltąsias knygas ir straipsnius apie šių metodų taikymą, kiek įmanoma vengdami neuroninių tinklų, giluminio mokymosi ir dirbtinio intelekto. Sužinokite, kaip mašininis mokymasis naudojamas verslo sistemose, ekologijoje, finansuose, mene ir kultūroje bei kitose srityse.
 
 ![šachmatai](../../../translated_images/lt/chess.e704a268781bdad8.webp)
 
-> Nuotrauka <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> iš <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Nuotrauka, kurią padarė <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> platformoje <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Pamoka
 
-1. [Mašininio mokymosi realaus pasaulio taikymai](1-Applications/README.md)
-2. [Modelių derinimas mašininio mokymosi srityje naudojant atsakingo AI prietaisų skydelio komponentus](2-Debugging-ML-Models/README.md)
+1. [Mašininio mokymosi taikymas realiame pasaulyje](1-Applications/README.md)
+2. [Modelių derinimas mašininiame mokymesi naudojant atsakingo dirbtinio intelekto informacijos suvestinės komponentus](2-Debugging-ML-Models/README.md)
 
-## Kreditas
+## Padėkos
 
-„Real-World Applications“ parašė komanda, įskaitant [Jen Looper](https://twitter.com/jenlooper) ir [Ornella Altunyan](https://twitter.com/ornelladotcom).
+„Taikymą realiame pasaulyje“ parašė žmonių komanda, įskaitant [Jen Looper](https://twitter.com/jenlooper) ir [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-„Modelių derinimas mašininio mokymosi srityje naudojant atsakingo AI prietaisų skydelio komponentus“ parašė [Ruth Yakubu](https://twitter.com/ruthieyakubu)
+„Modelių derinimas mašininiame mokymesi naudojant atsakingo dirbtinio intelekto informacijos suvestinės komponentus“ parašė [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

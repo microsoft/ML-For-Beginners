@@ -1,31 +1,31 @@
-# Clustermodellen voor machine learning
+# Clusteringmodellen voor machine learning
 
-Clustering is een machine learning taak waarbij het erop gericht is objecten te vinden die op elkaar lijken en deze te groeperen in groepen die clusters worden genoemd. Wat clustering onderscheidt van andere benaderingen in machine learning, is dat dingen automatisch gebeuren; in feite kun je zeggen dat het het tegenovergestelde is van supervised learning.
+Clustering is een machine-learningtaak waarbij wordt gezocht naar objecten die op elkaar lijken, om ze vervolgens in groepen, clusters genoemd, in te delen. Wat clustering onderscheidt van andere benaderingen in machine learning, is dat alles automatisch gebeurt; je zou zelfs kunnen zeggen dat het het tegenovergestelde is van supervised learning.
 
-## Regionaal onderwerp: clustermodellen voor de muzikale smaak van een Nigeriaans publiek 🎧
+## Regionaal onderwerp: clusteringmodellen voor de muzieksmaak van een Nigeriaans publiek 🎧
 
-Nigeria's diverse publiek heeft diverse muzikale smaken. Met behulp van data verzameld van Spotify (geïnspireerd door [dit artikel](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)) bekijken we wat muziek die populair is in Nigeria. Deze dataset bevat gegevens over verschillende nummers zoals de 'danceability' score, 'acousticness', luidheid, 'speechiness', populariteit en energie. Het zal interessant zijn om patronen in deze data te ontdekken!
+Het diverse publiek van Nigeria heeft uiteenlopende muzieksmaken. Met gegevens die van Spotify zijn geschraapt (geïnspireerd door [dit artikel](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), bekijken we enkele muziekstukken die populair zijn in Nigeria. Deze dataset bevat gegevens over de 'danceability'-score, 'acousticness', luidheid, 'speechiness', populariteit en energie van verschillende nummers. Het wordt interessant om patronen in deze gegevens te ontdekken!
 
-![Een draaitafel](../../../translated_images/nl/turntable.f2b86b13c53302dc.webp)
+![Een platenspeler](../../../translated_images/nl/turntable.f2b86b13c53302dc.webp)
 
-> Foto door <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> op <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Foto van <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> op <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-In deze reeks lessen ontdek je nieuwe manieren om data te analyseren met clustering technieken. Clustering is vooral nuttig wanneer je dataset geen labels heeft. Als die er wel zijn, kunnen classificatietechnieken zoals die je in eerdere lessen hebt geleerd nuttiger zijn. Maar in gevallen waarin je onlabelde data wilt groeperen, is clustering een geweldige manier om patronen te ontdekken.
+In deze lessenreeks ontdek je nieuwe manieren om gegevens te analyseren met behulp van clusteringtechnieken. Clustering is vooral nuttig wanneer je dataset geen labels bevat. Als er wel labels zijn, zijn classificatietechnieken zoals je die in eerdere lessen hebt geleerd mogelijk nuttiger. Maar als je gegevens zonder labels wilt groeperen, is clustering een uitstekende manier om patronen te ontdekken.
 
-> Er zijn handige low-code tools die je kunnen helpen met het werken met clustermodellen. Probeer [Azure ML voor deze taak](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Er zijn handige low-codehulpmiddelen waarmee je kunt leren werken met clusteringmodellen. Probeer [Azure ML voor deze taak](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Lessen
 
-1. [Introductie tot clustering](1-Visualize/README.md)
-2. [K-Means clustering](2-K-Means/README.md)
+1. [Inleiding tot clustering](1-Visualize/README.md)
+2. [K-Means-clustering](2-K-Means/README.md)
 
-## Credits
+## Colofon
 
-Deze lessen zijn geschreven met 🎶 door [Jen Looper](https://www.twitter.com/jenlooper) met behulpzame recensies van [Rishit Dagli](https://rishit_dagli/) en [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Deze lessen zijn met 🎶 geschreven door [Jen Looper](https://www.twitter.com/jenlooper) met nuttige beoordelingen van [Rishit Dagli](https://twitter.com/rishit_dagli) en [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-De [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) dataset is afkomstig van Kaggle en gescraped van Spotify.
+De [dataset Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) is afkomstig van Kaggle en is samengesteld uit gegevens die van Spotify zijn geschraapt.
 
-Nuttige K-Means voorbeelden die hebben geholpen bij het maken van deze les zijn onder andere deze [iris verkenning](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), deze [introductie notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python), en dit [hypothetische NGO voorbeeld](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Nuttige K-Means-voorbeelden die hebben geholpen bij het maken van deze les zijn onder andere deze [verkenning van irisgegevens](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), dit [inleidende notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python), en een hypothetisch voorbeeld van een ngo door Kaggle-gebruiker ankandash dat niet langer beschikbaar is.
 
 ---
 

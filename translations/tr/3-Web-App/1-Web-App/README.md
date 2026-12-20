@@ -1,58 +1,58 @@
-# Bir ML Modelini Kullanmak için Bir Web Uygulaması Oluşturun
+# Bir ML Modeli Kullanmak için Web Uygulaması Oluşturun
 
-Bu derste, NUFORC'un veritabanından alınan _son yüzyıldaki UFO gözlemleri_ verileri üzerinde bir ML modeli eğiteceksiniz.
+Bu derste, dünyamızın dışından gelen bir veri kümesiyle bir ML modeli eğiteceksiniz: _son yüzyıldaki UFO gözlemleri_, NUFORC'un veritabanından alınmıştır.
 
-Öğrenecekleriniz:
+Şunları öğreneceksiniz:
 
-- Eğitilmiş bir modeli 'pickle'lama
-- Bu modeli bir Flask uygulamasında kullanma
+- Eğitilmiş bir modeli 'pickle' ile serileştirmeyi
+- Bu modeli bir Flask uygulamasında kullanmayı
 
-Verileri temizlemek ve modelimizi eğitmek için defterleri kullanmaya devam edeceğiz, ancak süreci bir adım öteye taşıyarak modeli bir web uygulamasında kullanmayı keşfedebilirsiniz.
+Verileri temizlemek ve modelimizi eğitmek için not defterlerini kullanmaya devam edeceğiz. Ancak bir modeli, tabiri caizse, 'gerçek dünyada' kullanmayı; yani bir web uygulamasında kullanmayı keşfederek süreci bir adım ileri taşıyabilirsiniz.
 
-Bunu yapmak için Flask kullanarak bir web uygulaması oluşturmanız gerekecek.
+Bunu yapmak için Flask kullanarak bir web uygulaması oluşturmanız gerekir.
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi sınavı](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
-## Bir Uygulama Oluşturma
+## Uygulama oluşturma
 
-Makine öğrenimi modellerini tüketmek için web uygulamaları oluşturmanın birkaç yolu vardır. Web mimariniz, modelinizin nasıl eğitildiğini etkileyebilir. Bir işletmede çalıştığınızı ve veri bilimi ekibinin bir model eğittiğini ve bu modeli bir uygulamada kullanmanızı istediğini hayal edin.
+Makine öğrenmesi modellerini kullanacak web uygulamaları oluşturmanın çeşitli yolları vardır. Web mimariniz, modelinizin eğitilme şeklini etkileyebilir. Veri bilimi ekibinin bir model eğittiği ve bu modeli bir uygulamada kullanmanızı istediği bir şirkette çalıştığınızı düşünün.
 
-### Dikkate Alınması Gerekenler
+### Dikkat edilmesi gerekenler
 
 Sormanız gereken birçok soru var:
 
-- **Bu bir web uygulaması mı yoksa mobil uygulama mı?** Eğer bir mobil uygulama geliştiriyorsanız veya modeli bir IoT bağlamında kullanmanız gerekiyorsa, [TensorFlow Lite](https://www.tensorflow.org/lite/) kullanabilir ve modeli bir Android veya iOS uygulamasında kullanabilirsiniz.
-- **Model nerede barındırılacak?** Bulutta mı yoksa yerel olarak mı?
-- **Çevrimdışı destek.** Uygulama çevrimdışı çalışmak zorunda mı?
+- **Bu bir web uygulaması mı, yoksa mobil uygulama mı?** Bir mobil uygulama geliştiriyorsanız veya modeli IoT bağlamında kullanmanız gerekiyorsa, [TensorFlow Lite](https://www.tensorflow.org/lite/) kullanabilir ve modeli bir Android veya iOS uygulamasında çalıştırabilirsiniz.
+- **Model nerede bulunacak?** Bulutta mı, yoksa yerel olarak mı?
+- **Çevrimdışı destek.** Uygulamanın çevrimdışı çalışması gerekiyor mu?
 - **Modeli eğitmek için hangi teknoloji kullanıldı?** Seçilen teknoloji, kullanmanız gereken araçları etkileyebilir.
-    - **TensorFlow kullanımı.** Örneğin, TensorFlow kullanarak bir model eğitiyorsanız, bu ekosistem, bir web uygulamasında kullanılmak üzere bir TensorFlow modelini [TensorFlow.js](https://www.tensorflow.org/js/) kullanarak dönüştürme yeteneği sağlar.
-    - **PyTorch kullanımı.** Eğer [PyTorch](https://pytorch.org/) gibi bir kütüphane kullanarak bir model oluşturuyorsanız, modeli [ONNX](https://onnx.ai/) (Open Neural Network Exchange) formatında dışa aktarma seçeneğiniz vardır. Bu format, [Onnx Runtime](https://www.onnxruntime.ai/) kullanabilen JavaScript web uygulamalarında kullanılabilir. Bu seçenek, Scikit-learn ile eğitilmiş bir model için ilerideki bir derste keşfedilecektir.
-    - **Lobe.ai veya Azure Custom Vision kullanımı.** Eğer bir ML SaaS (Hizmet Olarak Yazılım) sistemi olan [Lobe.ai](https://lobe.ai/) veya [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) kullanarak bir model eğitiyorsanız, bu tür yazılımlar, modeli birçok platform için dışa aktarma yolları sağlar. Buna, çevrimiçi uygulamanız tarafından bulutta sorgulanabilecek özel bir API oluşturma da dahildir.
+    - **TensorFlow kullanma.** Örneğin TensorFlow kullanarak bir model eğitiyorsanız, bu ekosistem TensorFlow modelini bir web uygulamasında kullanmak üzere dönüştürme olanağı sunar. Bunun için [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **PyTorch kullanma.** Şu tür bir kitaplık kullanarak bir model oluşturuyorsanız: [PyTorch](https://pytorch.org/), modeli şu biçimde dışa aktarma seçeneğiniz vardır: [ONNX](https://onnx.ai/) (Open Neural Network Exchange) biçimi. Bu biçim, [Onnx Runtime](https://www.onnxruntime.ai/)kullanabilen JavaScript web uygulamalarında kullanılabilir. Bu seçenek, Scikit-learn ile eğitilmiş bir model için ilerideki bir derste ele alınacaktır.
+    - **Lobe.ai veya Azure Custom Vision kullanma.** Şu tür bir ML SaaS (Hizmet olarak Yazılım) sistemi kullanıyorsanız: [Lobe.ai](https://lobe.ai/) veya [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) modeli eğitmek için bu tür yazılımlar, modelin birçok platform için dışa aktarılmasını sağlar. Buna, çevrimiçi uygulamanızın bulutta sorgulayabileceği özel bir API oluşturmak da dahildir.
 
-Ayrıca, bir web tarayıcısında modeli kendisi eğitebilecek bir Flask web uygulaması oluşturma fırsatınız da var. Bu, JavaScript bağlamında TensorFlow.js kullanılarak da yapılabilir.
+Ayrıca, modelin kendisini bir web tarayıcısında eğitebilecek eksiksiz bir Flask web uygulaması oluşturabilirsiniz. Bu, JavaScript bağlamında TensorFlow.js kullanılarak da yapılabilir.
 
-Bizim amacımız için, Python tabanlı defterlerle çalıştığımızdan, eğitilmiş bir modeli böyle bir defterden Python ile oluşturulmuş bir web uygulaması tarafından okunabilir bir formata dışa aktarmak için gereken adımları inceleyelim.
+Bizim amacımız açısından, Python tabanlı not defterleriyle çalıştığımız için, eğitilmiş bir modeli böyle bir not defterinden Python ile oluşturulmuş bir web uygulamasının okuyabileceği biçime aktarmak için gereken adımları inceleyelim.
 
 ## Araçlar
 
-Bu görev için iki araca ihtiyacınız var: Flask ve Pickle, her ikisi de Python üzerinde çalışır.
+Bu görev için Python üzerinde çalışan iki araca ihtiyacınız var: Flask ve Pickle.
 
-✅ [Flask](https://palletsprojects.com/p/flask/) nedir? Yaratıcıları tarafından bir 'mikro-çerçeve' olarak tanımlanan Flask, Python kullanarak web çerçevelerinin temel özelliklerini ve web sayfaları oluşturmak için bir şablon motoru sağlar. Flask ile uygulama geliştirmeyi pratik etmek için [bu Öğrenme modülüne](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) göz atın.
+✅ Nedir [Flask](https://palletsprojects.com/p/flask/)? Oluşturucularının 'mikro çatı' olarak tanımladığı Flask, web sayfaları oluşturmak için Python ve bir şablon motoru kullanarak web çatılarına ait temel özellikleri sunar. Flask ile uygulama geliştirme pratiği yapmak için [bu Learn modülüne](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) göz atın.
 
-✅ [Pickle](https://docs.python.org/3/library/pickle.html) nedir? Pickle 🥒, bir Python nesne yapısını serileştiren ve serileştirmeyi kaldıran bir Python modülüdür. Bir modeli 'pickle'ladığınızda, yapısını webde kullanım için serileştirir veya düzleştirirsiniz. Dikkatli olun: pickle doğası gereği güvenli değildir, bu yüzden bir dosyayı 'un-pickle'lamanız istendiğinde dikkatli olun. Picklelanmış bir dosya `.pkl` uzantısına sahiptir.
+✅ Nedir [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒, Python nesne yapılarını serileştiren ve serileştirmeyi geri alan bir Python modülüdür. Bir modeli 'pickle' ile serileştirdiğinizde, modelin yapısını web'de kullanmak üzere serileştirir veya düzleştirirsiniz. Dikkatli olun: pickle doğası gereği güvenli değildir; bu nedenle bir dosyayı 'un-pickle' etmeniz istendiğinde dikkatli davranın. Pickle ile serileştirilmiş bir dosyanın uzantısı `.pkl`.
 
-## Alıştırma - Verilerinizi Temizleyin
+## Alıştırma - verilerinizi temizleyin
 
-Bu derste, [NUFORC](https://nuforc.org) (Ulusal UFO Raporlama Merkezi) tarafından toplanan 80.000 UFO gözlemi verilerini kullanacaksınız. Bu verilerde UFO gözlemlerine dair ilginç açıklamalar bulunuyor, örneğin:
+Bu derste, [NUFORC](https://nuforc.org) (The National UFO Reporting Center)tarafından derlenen 80.000 UFO gözlemine ait verileri kullanacaksınız. Bu veriler, örneğin şu tür ilginç UFO gözlemi açıklamaları içeriyor:
 
-- **Uzun örnek açıklama.** "Gece bir çimenlik alana ışık huzmesiyle inen bir adam, Texas Instruments otoparkına doğru koşuyor."
-- **Kısa örnek açıklama.** "Işıklar bizi kovaladı."
+- **Uzun örnek açıklama.** "Gece vakti çimenlik bir alana ışık huzmesi düşer ve içinden bir adam çıkar; adam Texas Instruments otoparkına doğru koşar."
+- **Kısa örnek açıklama.** "ışıklar bizi kovaladı".
 
-[ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) elektronik tablosu, gözlemin gerçekleştiği `şehir`, `eyalet` ve `ülke`, nesnenin `şekli` ve `enlem` ile `boylam` bilgilerini içeren sütunlar içerir.
+Şu [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) elektronik tablosunda şu konularla ilgili sütunlar bulunur: `city`, `state` ve `country` gözlemin gerçekleştiği yer, nesnenin `shape` ve `latitude` bilgileri. `longitude`.
 
-Bu derste yer alan boş [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) dosyasında:
+Bu derse eklenmiş boş [not defterinde](notebook.ipynb) :
 
-1. Daha önceki derslerde olduğu gibi `pandas`, `matplotlib` ve `numpy` modüllerini içe aktarın ve UFO elektronik tablosunu yükleyin. Örnek bir veri setine göz atabilirsiniz:
+1. içe aktarın `pandas`, `matplotlib`ve `numpy` önceki derslerde yaptığınız gibi, ufos elektronik tablosunu içe aktarın. Örnek bir veri kümesine göz atabilirsiniz:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ Bu derste yer alan boş [notebook](../../../../3-Web-App/1-Web-App/notebook.ipyn
     ufos.head()
     ```
 
-1. UFO verilerini yeni başlıklarla küçük bir veri çerçevesine dönüştürün. `Country` alanındaki benzersiz değerleri kontrol edin.
+1. ufos verilerini yeni başlıklarla küçük bir DataFrame'e dönüştürün. İçindeki benzersiz değerleri kontrol edin: `Country` alan.
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,19 +70,19 @@ Bu derste yer alan boş [notebook](../../../../3-Web-App/1-Web-App/notebook.ipyn
     ufos.Country.unique()
     ```
 
-1. Şimdi, ele almamız gereken veri miktarını azaltmak için boş değerleri düşürerek ve yalnızca 1-60 saniye arasındaki gözlemleri içe aktararak verileri azaltabilirsiniz:
+1. Şimdi, eksik değerleri kaldırıp yalnızca 1-60 saniye arasındaki gözlemleri içe aktararak üzerinde çalışmamız gereken veri miktarını azaltabilirsiniz:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
     ufos.info()
     ```
 
-1. Ülkeler için metin değerlerini bir sayıya dönüştürmek için Scikit-learn'ün `LabelEncoder` kütüphanesini içe aktarın:
+1. Scikit-learn'ün `LabelEncoder` kitaplığını içe aktararak ülke metin değerlerini sayıya dönüştürün:
 
-    ✅ LabelEncoder verileri alfabetik olarak kodlar
+    ✅ LabelEncoder verileri alfabetik sıraya göre kodlar
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -92,7 +92,7 @@ Bu derste yer alan boş [notebook](../../../../3-Web-App/1-Web-App/notebook.ipyn
     ufos.head()
     ```
 
-    Verileriniz şu şekilde görünmelidir:
+    Verileriniz şöyle görünmelidir:
 
     ```output
     	Seconds	Country	Latitude	Longitude
@@ -103,11 +103,11 @@ Bu derste yer alan boş [notebook](../../../../3-Web-App/1-Web-App/notebook.ipyn
     24	3.0		3		51.783333	-0.783333
     ```
 
-## Alıştırma - Modelinizi Oluşturun
+## Alıştırma - modelinizi oluşturun
 
-Şimdi, verileri eğitim ve test gruplarına ayırarak bir model eğitmeye hazır olabilirsiniz.
+Şimdi verileri eğitim ve test gruplarına ayırarak modeli eğitmeye hazırlanabilirsiniz.
 
-1. X vektörünüz olarak eğitmek istediğiniz üç özelliği seçin ve y vektörü `Country` olacaktır. `Seconds`, `Latitude` ve `Longitude` girdilerini alıp bir ülke kimliği döndürmek istiyorsunuz.
+1. Eğitmek istediğiniz üç özelliği X vektörünüz olarak seçin; y vektörü ise `Country`olacaktır. Girdi olarak `Seconds`, `Latitude` ve `Longitude` sağlayıp karşılığında bir ülke kimliği elde edebilmek istiyorsunuz.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -125,7 +125,7 @@ Bu derste yer alan boş [notebook](../../../../3-Web-App/1-Web-App/notebook.ipyn
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -134,32 +134,38 @@ Bu derste yer alan boş [notebook](../../../../3-Web-App/1-Web-App/notebook.ipyn
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-Doğruluk oranı fena değil **(%95 civarında)**, şaşırtıcı değil, çünkü `Country` ve `Latitude/Longitude` arasında bir ilişki var.
+Doğruluk fena değil **(yaklaşık %95)**, şaşırtıcı değil, çünkü `Country` ve `Latitude/Longitude` birbiriyle ilişkili.
 
-Oluşturduğunuz model çok devrimsel değil, çünkü bir ülkeyi `Latitude` ve `Longitude` değerlerinden çıkarabilmelisiniz, ancak bu, temizlediğiniz ham verilerden bir model eğitme, dışa aktarma ve ardından bu modeli bir web uygulamasında kullanma alıştırması yapmak için iyi bir egzersizdir.
+Oluşturduğunuz model pek çığır açıcı değil; çünkü bir `Country` değerini, onun `Latitude` ve `Longitude`bilgilerinden çıkarabilmeniz gerekir. Ancak temizlediğiniz ve dışa aktardığınız ham verilerle model eğitmeyi, ardından bu modeli bir web uygulamasında kullanmayı denemek iyi bir alıştırmadır.
 
-## Alıştırma - Modelinizi 'Pickle'layın
+## Alıştırma - modelinizi 'pickle' ile serileştirin
 
-Şimdi, modelinizi _pickle_lama zamanı! Bunu birkaç satır kodla yapabilirsiniz. Model _pickle_landıktan sonra, picklelanmış modeli yükleyin ve saniye, enlem ve boylam değerlerini içeren bir örnek veri dizisine karşı test edin.
+Şimdi modelinizi _pickle ile serileştirme_ zamanı! Bunu birkaç satır kodla yapabilirsiniz. Modeliniz _pickle ile serileştirildikten sonra,_, pickle ile serileştirilmiş modelinizi yükleyin ve saniye, enlem ve boylam değerlerini içeren örnek bir veri dizisiyle test edin:
 
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
-Model **'3'** döndürüyor, bu da Birleşik Krallık'ın ülke kodu. Harika! 👽
+Model şu değeri döndürür: **'3'**, Birleşik Krallık'ın ülke kodu olan '3'. Vay canına!! 👽
 
-## Alıştırma - Bir Flask Uygulaması Oluşturun
+Yalnızca kendiniz oluşturduğunuz veya güvenilir bir kaynaktan edindiğiniz pickle dosyalarını yükleyin: bir pickle dosyasını yüklemek Python kodu çalıştırabilir. Kitaplık sürümlerinin eşleşmesi için modeli, Flask'ta kullanacağınız Python ortamında eğitip kaydedin.
 
-Şimdi, modelinizi çağırıp benzer sonuçları daha görsel olarak hoş bir şekilde döndüren bir Flask uygulaması oluşturabilirsiniz.
+> **Bunu yerel bir öğrenme demosu olarak kullanın.** Uygulama şunu ayarlar: `debug=False`, ancak Flask'ın yerleşik geliştirme sunucusu hâlâ üretim ortamı için değil, yerel pratik içindir. Bunu herkese açık bir hizmet olarak sunmayın; dağıtım için [Flask'ın üretim ortamına yönelik yönergelerini](https://flask.palletsprojects.com/en/stable/deploying/).
 
-1. _notebook.ipynb_ dosyasının yanına **web-app** adlı bir klasör oluşturun ve _ufo-model.pkl_ dosyanız burada bulunsun.
+## Alıştırma - bir Flask uygulaması oluşturun
 
-1. Bu klasörde üç klasör daha oluşturun: **static** (içinde bir **css** klasörü ile) ve **templates**. Şimdi aşağıdaki dosya ve dizinlere sahip olmalısınız:
+Şimdi modelinizi çağırıp benzer sonuçlar döndüren, ancak görsel açıdan daha hoş bir Flask uygulaması oluşturabilirsiniz.
+
+1. Önce şu adlı bir klasör oluşturun: **web-app** şu dosyanın yanına: _notebook.ipynb_ içinde _ufo-model.pkl_ dosyasının bulunduğu dosyanın.
+
+1. Bu klasörün içinde üç klasör daha oluşturun: **static**, içinde bir klasör **css** bulunsun ve **templates**. Artık aşağıdaki dosya ve dizinlere sahip olmalısınız:
 
     ```output
     web-app/
@@ -170,9 +176,13 @@ Model **'3'** döndürüyor, bu da Birleşik Krallık'ın ülke kodu. Harika! �
     ufo-model.pkl
     ```
 
-    ✅ Bitmiş uygulamanın görünümünü görmek için çözüm klasörüne bakın
+    ✅ Tamamlanmış uygulamayı görmek için çözüm klasörüne bakın
 
-1. _web-app_ klasöründe oluşturulacak ilk dosya **requirements.txt** dosyasıdır. Bir JavaScript uygulamasındaki _package.json_ gibi, bu dosya uygulama tarafından gereken bağımlılıkları listeler. **requirements.txt** dosyasına şu satırları ekleyin:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. Oluşturulacak ilk dosya _web-app_ klasöründeki dosya **requirements.txt** dosyasıdır. JavaScript uygulamasındaki _package.json_ gibi bu dosya da uygulamanın gereksinim duyduğu bağımlılıkları listeler. Şu dosyaya **requirements.txt** satırları ekleyin:
 
     ```text
     scikit-learn
@@ -181,25 +191,25 @@ Model **'3'** döndürüyor, bu da Birleşik Krallık'ın ülke kodu. Harika! �
     flask
     ```
 
-1. Şimdi, bu dosyayı çalıştırmak için _web-app_ dizinine gidin:
+1. Şimdi şu dizine gidip bu dosyayı çalıştırın: _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. Terminalinizde `pip install` yazarak _requirements.txt_ dosyasında listelenen kütüphaneleri yükleyin:
+1. Terminalinize şunu yazın: `pip install`, böylece listelenen kitaplıklar _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Şimdi, uygulamayı tamamlamak için üç dosya daha oluşturabilirsiniz:
+1. dosyasına yüklenir.
 
-    1. Kök dizinde **app.py** oluşturun.
-    2. _templates_ dizininde **index.html** oluşturun.
-    3. _static/css_ dizininde **styles.css** oluşturun.
+    1. Şimdi uygulamayı tamamlamak için üç dosya daha oluşturabilirsiniz: **app.py** dosyasını kök dizinde oluşturun.
+    2. Oluşturun: **index.html** şu _templates_ dizininin içinde.
+    3. Oluşturun: **styles.css** şu _static/css_ dizininin içinde.
 
-1. _styles.css_ dosyasını birkaç stil ile oluşturun:
+1. Şu dosyaya stiller ekleyin: _styles.css_ dosyasına birkaç stil ekleyin:
 
     ```css
     body {
@@ -233,7 +243,7 @@ Model **'3'** döndürüyor, bu da Birleşik Krallık'ın ülke kodu. Harika! �
     }
     ```
 
-1. Ardından, _index.html_ dosyasını oluşturun:
+1. Ardından şu dosyayı oluşturun: _index.html_ :
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +262,9 @@ Model **'3'** döndürüyor, bu da Birleşik Krallık'ın ülke kodu. Harika! �
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +278,30 @@ Model **'3'** döndürüyor, bu da Birleşik Krallık'ın ülke kodu. Harika! �
     </html>
     ```
 
-    Bu dosyadaki şablonlamaya bir göz atın. Uygulama tarafından sağlanacak değişkenlerin etrafındaki 'bıyık' sözdizimine dikkat edin, örneğin tahmin metni: `{{}}`. Ayrıca, `/predict` rotasına bir tahmin gönderen bir form da var.
+    Bu dosyadaki şablon kullanımına göz atın. Tahmin metni gibi uygulama tarafından sağlanacak değişkenlerin çevresindeki 'mustache' söz dizimine dikkat edin: `{{}}`. Ayrıca tahmini şu adrese gönderen bir form da vardır: `/predict` yoluna.
 
-    Son olarak, modeli tüketen ve tahminlerin görüntülenmesini sağlayan Python dosyasını oluşturabilirsiniz:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. `app.py` dosyasına şunları ekleyin:
+1. Şu dosyaya `app.py` ekleyin:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +311,29 @@ Model **'3'** döndürüyor, bu da Birleşik Krallık'ın ülke kodu. Harika! �
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,39 +346,42 @@ Model **'3'** döndürüyor, bu da Birleşik Krallık'ın ülke kodu. Harika! �
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 İpucu: Flask kullanarak web uygulamasını çalıştırırken [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) eklediğinizde, uygulamanızda yaptığınız değişiklikler sunucuyu yeniden başlatmaya gerek kalmadan hemen yansıtılır. Dikkat! Bu modu bir üretim uygulamasında etkinleştirmeyin.
+    > 💡 İpucu: Bu örnekte hata ayıklama modunu kapalı tutun. Flask'ın yerleşik sunucusu üretim ortamında barındırma için değil, yerel öğrenme içindir.
 
-`python app.py` veya `python3 app.py` çalıştırırsanız - yerel olarak web sunucunuz başlar ve UFO'ların nerede görüldüğüne dair merak ettiğiniz soruya cevap almak için kısa bir form doldurabilirsiniz!
+Şunu çalıştırırsanız: `python app.py` veya `python3 app.py` web sunucunuz yerel olarak başlar ve UFO'ların nerede görüldüğüne ilişkin merak ettiğiniz sorunun yanıtını almak için kısa bir form doldurabilirsiniz!
 
-Bunu yapmadan önce, `app.py` dosyasının bölümlerine bir göz atın:
+Bunu yapmadan önce, şu dosyanın bölümlerine göz atın: `app.py`:
 
-1. İlk olarak, bağımlılıklar yüklenir ve uygulama başlar.
-1. Daha sonra, model içe aktarılır.
-1. Ardından, ana rotada index.html işlenir.
+1. Önce bağımlılıklar yüklenir ve uygulama başlatılır.
+1. Ardından model içe aktarılır.
+1. Sonra index.html ana sayfa yolunda oluşturulur.
 
-`/predict` rotasında, form gönderildiğinde birkaç şey olur:
+Şu `/predict` yolunda, form gönderildiğinde birkaç işlem gerçekleşir:
 
-1. Form değişkenleri toplanır ve bir numpy dizisine dönüştürülür. Daha sonra modele gönderilir ve bir tahmin döndürülür.
-2. Görüntülenmesini istediğimiz ülkeler, tahmin edilen ülke kodundan okunabilir metin olarak yeniden işlenir ve bu değer index.html'e şablonda işlenmek üzere geri gönderilir.
+1. Uygulama, formun adı belirtilen her alan için tam olarak bir değer içerdiğini denetler. Saniye değeri, eğitim verileriyle uyumlu olarak 1 ile 60 arasında olmalıdır; enlem -90 ile 90 derece, boylam ise -180 ile 180 derece arasında olmalıdır. Ondalık değerlere izin verilir. Eksik, fazladan, yinelenen, sayısal olmayan, sonlu olmayan veya aralık dışındaki değerlerde form bir açıklamayla birlikte HTTP `400` (bad request).
+1. durum koduyla geri döndürülür. Geçerli değerler, eğitim verileriyle aynı sütun adlarına ve sıralamasına sahip tek satırlı bir DataFrame'e yerleştirilir: `Seconds`, `Latitude`, `Longitude`. Gönderilen form alanlarının sırası, özelliklerin anlamını değiştirmez.
+2. Görüntülemek istediğimiz ülkeler, tahmin edilen ülke kodlarından okunabilir metinlere dönüştürülerek yeniden oluşturulur ve bu değer şablonda işlenmek üzere index.html dosyasına gönderilir.
 
-Bir modeli bu şekilde, Flask ve picklelanmış bir model ile kullanmak oldukça basittir. En zor şey, modele bir tahmin almak için gönderilmesi gereken verilerin şeklini anlamaktır. Bu tamamen modelin nasıl eğitildiğine bağlıdır. Bu model, bir tahmin almak için üç veri noktası girişi gerektirir.
+Flask ve pickle ile serileştirilmiş bir model kullanmak görece kolaydır. En zor kısım, tahmin almak için modele gönderilmesi gereken verinin biçimini anlamaktır. Bu tamamen modelin nasıl eğitildiğine bağlıdır. Bu modele tahmin yaptırmak için sırayla üç veri noktası girmek gerekir.
 
-Profesyonel bir ortamda, modeli eğiten kişiler ile bunu bir web veya mobil uygulamada tüketen kişiler arasında iyi iletişimin ne kadar önemli olduğunu görebilirsiniz. Bizim durumumuzda, bu sadece bir kişi, yani sizsiniz!
+Tamamlanmış örneği denetlemek için, ders dizininden `python -m unittest discover -s solution/web-app -p test_app.py -v` çalıştırın. Testler, çözüm not defterindeki Python hücrelerini geçici bir kopyada çalıştırır, kendi modellerini oluşturur ve geçerli tahminleri, alan sıralamasını, geçersiz girdileri, model konumunu ve hata ayıklama ayarını denetler. Modelinizin veya not defterinizin üzerine yazmazlar.
+
+Profesyonel bir ortamda, modeli eğiten kişilerle modeli bir web veya mobil uygulamada kullanan kişiler arasında iyi iletişimin ne kadar gerekli olduğunu görebilirsiniz. Bizim durumumuzda bu kişi yalnızca bir kişi: siz!
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan okuma
 
-Bir defterde çalışmak ve modeli Flask uygulamasına aktarmak yerine, modeli doğrudan Flask uygulamasında eğitebilirsiniz! Python kodunuzu defterdeki veriler temizlendikten sonra uygulama içinde bir `train` rotasında modeli eğitmek için dönüştürmeyi deneyin. Bu yöntemi takip etmenin artıları ve eksileri nelerdir?
+Bir not defterinde çalışıp modeli Flask uygulamasına aktarmak yerine, modeli doğrudan Flask uygulamasının içinde eğitebilirsiniz! Not defterindeki Python kodunuzu, belki verileriniz temizlendikten sonra, uygulama içinden modeli eğitmek üzere şu adlı bir rotada dönüştürmeyi deneyin: `train`. Bu yöntemi izlemenin artıları ve eksileri nelerdir?
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
-## İnceleme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-ML modellerini tüketmek için bir web uygulaması oluşturmanın birçok yolu vardır. Makine öğrenimini kullanmak için JavaScript veya Python ile bir web uygulaması oluşturmanın yollarını listeleyin. Mimarileri düşünün: Model uygulamada mı kalmalı yoksa bulutta mı barındırılmalı? Eğer bulutta barındırılacaksa, ona nasıl erişirsiniz? Uygulamalı bir ML web çözümü için bir mimari model çizin.
+ML modellerini kullanacak bir web uygulaması oluşturmanın birçok yolu vardır. Makine öğreniminden yararlanan bir web uygulaması geliştirmek için JavaScript veya Python kullanabileceğiniz yolların bir listesini yapın. Mimariyi göz önünde bulundurun: Model uygulamanın içinde mi kalmalı, yoksa bulutta mı çalışmalı? İkincisi söz konusuysa modele nasıl erişirsiniz? Uygulamalı bir ML web çözümü için mimari bir model çizin.
 
 ## Ödev
 
@@ -346,5 +389,7 @@ ML modellerini tüketmek için bir web uygulaması oluşturmanın birçok yolu v
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

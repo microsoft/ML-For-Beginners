@@ -1,58 +1,60 @@
 # Wprowadzenie do uczenia ze wzmocnieniem
 
-Uczenie ze wzmocnieniem (RL) jest postrzegane jako jeden z podstawowych paradygmatów uczenia maszynowego, obok uczenia nadzorowanego i nienadzorowanego. RL dotyczy podejmowania decyzji: dostarczania właściwych decyzji lub przynajmniej uczenia się na ich podstawie.
+Uczenie ze wzmocnieniem (RL) jest uznawane za jeden z podstawowych paradygmatów uczenia maszynowego, obok uczenia nadzorowanego i nienadzorowanego. RL polega na podejmowaniu decyzji: podejmowaniu właściwych decyzji lub przynajmniej uczeniu się na ich podstawie.
 
-Wyobraź sobie, że masz symulowane środowisko, takie jak rynek akcji. Co się stanie, jeśli wprowadzisz określone regulacje? Czy będzie to miało pozytywny czy negatywny efekt? Jeśli wydarzy się coś negatywnego, musisz przyjąć tę _negatywną informację zwrotną_, nauczyć się z niej i zmienić kierunek działania. Jeśli wynik jest pozytywny, musisz budować na tej _pozytywnej informacji zwrotnej_.
+Wyobraź sobie symulowane środowisko, takie jak giełda. Co się stanie, jeśli wprowadzisz określone regulacje? Czy przyniosą pozytywne, czy negatywne skutki? Jeśli wydarzy się coś złego, musisz potraktować to jako _negatywne wzmocnienie_, wyciągnąć z niego wnioski i zmienić kierunek. Jeśli wynik jest pozytywny, musisz wykorzystać _pozytywne wzmocnienie_.
 
 ![Piotruś i wilk](../../../translated_images/pl/peter.779730f9ba3a8a8d.webp)
 
-> Piotruś i jego przyjaciele muszą uciec przed głodnym wilkiem! Obraz autorstwa [Jen Looper](https://twitter.com/jenlooper)
+> Piotruś i jego przyjaciele muszą uciec przed głodnym wilkiem! Ilustracja: [Jen Looper](https://twitter.com/jenlooper)
 
 ## Temat regionalny: Piotruś i wilk (Rosja)
 
-[Piotruś i wilk](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) to muzyczna bajka napisana przez rosyjskiego kompozytora [Siergieja Prokofiewa](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Opowiada historię młodego pioniera Piotrusia, który odważnie wychodzi z domu na polanę w lesie, aby ścigać wilka. W tej sekcji będziemy trenować algorytmy uczenia maszynowego, które pomogą Piotrusiowi:
+[Piotruś i wilk](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) to muzyczna baśń napisana przez rosyjskiego kompozytora [Siergieja Prokofiewa](https://en.wikipedia.org/wiki/Sergei_Prokofiev). To opowieść o młodym pionierze Piotrusiu, który odważnie wychodzi z domu na leśną polanę, by przegonić wilka. W tej sekcji wytrenujemy algorytmy uczenia maszynowego, które pomogą Piotrusiowi:
 
-- **Eksplorować** otaczający teren i stworzyć optymalną mapę nawigacyjną.
-- **Nauczyć się** korzystać z deskorolki i utrzymywać równowagę, aby poruszać się szybciej.
+- **Eksplorować** okolicę i stworzyć optymalną mapę nawigacyjną
+- **Nauczyć się** jeździć na deskorolce i utrzymywać na niej równowagę, aby szybciej się przemieszczać.
 
 [![Piotruś i wilk](https://img.youtube.com/vi/Fmi5zHg4QSM/0.jpg)](https://www.youtube.com/watch?v=Fmi5zHg4QSM)
 
-> 🎥 Kliknij obrazek powyżej, aby posłuchać "Piotruś i wilk" autorstwa Prokofiewa
+> 🎥 Kliknij powyższy obraz, aby posłuchać utworu Prokofiewa „Piotruś i wilk”
 
 ## Uczenie ze wzmocnieniem
 
-W poprzednich sekcjach widziałeś dwa przykłady problemów uczenia maszynowego:
+W poprzednich sekcjach poznano dwa przykłady problemów z zakresu uczenia maszynowego:
 
-- **Nadzorowane**, gdzie mamy zbiory danych sugerujące przykładowe rozwiązania problemu, który chcemy rozwiązać. [Klasyfikacja](../4-Classification/README.md) i [regresja](../2-Regression/README.md) to zadania uczenia nadzorowanego.
-- **Nienadzorowane**, w którym nie mamy oznaczonych danych treningowych. Głównym przykładem uczenia nienadzorowanego jest [Grupowanie](../5-Clustering/README.md).
+- **Nadzorowane**, w którym mamy zbiory danych zawierające przykładowe rozwiązania problemu, który chcemy rozwiązać. [Klasyfikacja](../4-Classification/README.md) i [regresja](../2-Regression/README.md) to zadania z zakresu uczenia nadzorowanego.
+- **Nienadzorowane**, w którym nie mamy oznaczonych danych treningowych. Głównym przykładem uczenia nienadzorowanego jest [grupowanie](../5-Clustering/README.md).
 
-W tej sekcji wprowadzimy nowy typ problemu uczenia, który nie wymaga oznaczonych danych treningowych. Istnieje kilka rodzajów takich problemów:
+W tej sekcji przedstawimy nowy rodzaj problemu związanego z uczeniem, który nie wymaga oznaczonych danych treningowych. Istnieje kilka rodzajów takich problemów:
 
-- **[Uczenie półnadzorowane](https://wikipedia.org/wiki/Semi-supervised_learning)**, gdzie mamy dużo nieoznaczonych danych, które można wykorzystać do wstępnego trenowania modelu.
-- **[Uczenie ze wzmocnieniem](https://wikipedia.org/wiki/Reinforcement_learning)**, w którym agent uczy się, jak się zachowywać, wykonując eksperymenty w symulowanym środowisku.
+- **[Uczenie półnadzorowane](https://wikipedia.org/wiki/Semi-supervised_learning)**, w którym mamy wiele nieoznaczonych danych, których można użyć do wstępnego trenowania modelu.
+- **[Uczenie ze wzmocnieniem](https://wikipedia.org/wiki/Reinforcement_learning)**, w którym agent uczy się zachowania, przeprowadzając eksperymenty w symulowanym środowisku.
 
-### Przykład - gra komputerowa
+### Przykład — gra komputerowa
 
-Załóżmy, że chcesz nauczyć komputer grać w grę, na przykład w szachy lub [Super Mario](https://wikipedia.org/wiki/Super_Mario). Aby komputer mógł grać w grę, musimy nauczyć go przewidywać, jaki ruch wykonać w każdym stanie gry. Choć może się to wydawać problemem klasyfikacji, tak nie jest - ponieważ nie mamy zbioru danych ze stanami i odpowiadającymi im akcjami. Chociaż możemy mieć dane, takie jak istniejące partie szachowe lub nagrania graczy grających w Super Mario, prawdopodobnie te dane nie będą wystarczająco obejmować dużej liczby możliwych stanów.
+Załóżmy, że chcesz nauczyć komputer grać w grę, na przykład w szachy lub [Super Mario](https://wikipedia.org/wiki/Super_Mario). Aby komputer mógł grać, musi przewidywać, jaki ruch wykonać w każdym stanie gry. Może się wydawać, że jest to problem klasyfikacji, ale tak nie jest — ponieważ nie mamy zbioru danych zawierającego stany i odpowiadające im działania. Możemy dysponować pewnymi danymi, takimi jak zapisy rozegranych partii szachów lub nagrania osób grających w Super Mario, ale prawdopodobnie nie obejmą one wystarczająco dużej liczby możliwych stanów.
 
-Zamiast szukać istniejących danych o grze, **Uczenie ze wzmocnieniem** (RL) opiera się na idei *sprawienia, by komputer grał* wiele razy i obserwował wynik. Aby zastosować uczenie ze wzmocnieniem, potrzebujemy dwóch rzeczy:
+Zamiast szukać istniejących danych dotyczących gier, **uczenie ze wzmocnieniem** ((RL)) opiera się na pomyśle, by *wielokrotnie kazać komputerowi grać* i obserwować wyniki. Aby zastosować uczenie ze wzmocnieniem, potrzebujemy więc dwóch rzeczy:
 
-- **Środowiska** i **symulatora**, które pozwolą nam grać w grę wiele razy. Ten symulator definiuje wszystkie zasady gry, a także możliwe stany i akcje.
+- **Środowiska** i **symulatora** które pozwolą nam wielokrotnie rozgrywać grę. Symulator ten określałby wszystkie reguły gry, a także możliwe stany i działania.
 
-- **Funkcji nagrody**, która powie nam, jak dobrze radziliśmy sobie podczas każdego ruchu lub gry.
+- **Funkcji nagrody**, która informowałaby nas, jak dobrze poradziliśmy sobie przy każdym ruchu lub w całej grze.
 
-Główna różnica między innymi typami uczenia maszynowego a RL polega na tym, że w RL zazwyczaj nie wiemy, czy wygrywamy, czy przegrywamy, dopóki nie zakończymy gry. Dlatego nie możemy powiedzieć, czy dany ruch sam w sobie jest dobry czy nie - otrzymujemy nagrodę dopiero na końcu gry. Naszym celem jest zaprojektowanie algorytmów, które pozwolą nam trenować model w warunkach niepewności. Poznamy jeden algorytm RL zwany **Q-learning**.
+Główna różnica między innymi rodzajami uczenia maszynowego a RL polega na tym, że w RL zazwyczaj nie wiemy, czy wygraliśmy, czy przegraliśmy, dopóki nie skończymy gry. Nie możemy więc stwierdzić, czy dany ruch sam w sobie jest dobry — nagrodę otrzymujemy dopiero po zakończeniu gry. Naszym celem jest opracowanie algorytmów, które pozwolą nam trenować model w warunkach niepewności. Poznamy jeden z algorytmów RL, nazywany **Q-learningiem**.
 
 ## Lekcje
 
 1. [Wprowadzenie do uczenia ze wzmocnieniem i Q-Learning](1-QLearning/README.md)
-2. [Korzystanie z symulowanego środowiska gym](2-Gym/README.md)
+2. [Korzystanie ze środowiska symulacyjnego Gymnasium](2-Gym/README.md)
 
 ## Podziękowania
 
-"Wprowadzenie do uczenia ze wzmocnieniem" zostało napisane z ♥️ przez [Dmitry Soshnikov](http://soshnikov.com)
+„Wprowadzenie do uczenia ze wzmocnieniem” napisał z ♥️ [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za źródło autorytatywne. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

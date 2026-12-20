@@ -1,57 +1,57 @@
-# 料理推薦ウェブアプリを作成する
+# 料理レコメンダーWebアプリを作成する
 
-このレッスンでは、これまでのレッスンで学んだ技術を活用し、美味しい料理データセットを使用して分類モデルを構築します。また、保存したモデルを使用する小さなウェブアプリを作成し、Onnxのウェブランタイムを活用します。
+このレッスンでは、これまでのレッスンで学んだ手法と、このシリーズで一貫して使用してきたおいしい料理のデータセットを使って、分類モデルを作成します。さらに、保存したモデルを使用する小さなWebアプリを作成し、OnnxのWebランタイムを活用します。
 
-機械学習の最も実用的な用途の1つは推薦システムの構築です。今日はその第一歩を踏み出しましょう！
+機械学習の最も実用的で役立つ活用方法の1つはレコメンデーションシステムの構築です。今日はその第一歩を踏み出しましょう!
 
-[![このウェブアプリを紹介](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
+[![このWebアプリをご紹介します](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 上の画像をクリックすると動画が再生されます: Jen Looperが分類された料理データを使用してウェブアプリを構築します
+> 🎥 上の画像をクリックして動画をご覧ください：Jen Looperが分類済みの料理データを使ってWebアプリを作成します
 
-## [講義前クイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [レッスン前のクイズ](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
-このレッスンで学ぶこと:
+このレッスンでは、次のことを学びます：
 
-- モデルを構築し、Onnxモデルとして保存する方法
-- Netronを使用してモデルを確認する方法
-- ウェブアプリでモデルを使用して推論を行う方法
+- モデルを作成し、Onnxモデルとして保存する方法
+- Netronを使ってモデルを調べる方法
+- 推論のためにWebアプリでモデルを使う方法
 
-## モデルを構築する
+## モデルを作成する
 
-応用機械学習システムを構築することは、これらの技術をビジネスシステムに活用する重要な部分です。Onnxを使用することで、ウェブアプリケーション内でモデルを使用し、必要に応じてオフライン環境でも利用できます。
+応用機械学習システムの構築は、ビジネスシステムでこうしたテクノロジーを活用するうえで重要です。Webアプリケーション内でモデルを使用でき、 (必要に応じてオフライン環境でも利用できます。) そのためにはOnnxを使用します。
 
-[前のレッスン](../../3-Web-App/1-Web-App/README.md)では、UFO目撃情報に関する回帰モデルを構築し、「ピクル化」してFlaskアプリで使用しました。このアーキテクチャは非常に有用ですが、フルスタックのPythonアプリであり、要件によってはJavaScriptアプリケーションを使用する必要がある場合があります。
+以前の [レッスン](../../3-Web-App/1-Web-App/README.md)では、UFO目撃情報に関する回帰モデルを作成し、「pickle化」して、Flaskアプリで使用しました。このアーキテクチャを知っておくことは非常に役立ちますが、これはフルスタックのPythonアプリです。要件によっては、JavaScriptアプリケーションを使う必要があるかもしれません。 
 
-このレッスンでは、推論のための基本的なJavaScriptベースのシステムを構築します。ただし、まずモデルをトレーニングし、Onnxで使用できるように変換する必要があります。
+このレッスンでは、推論を行う基本的なJavaScriptベースのシステムを作成できます。ただし、その前にモデルをトレーニングし、Onnxで使えるように変換する必要があります。
 
 ## 演習 - 分類モデルをトレーニングする
 
-まず、以前使用したクリーンな料理データセットを使用して分類モデルをトレーニングします。
+まず、使用したきれいな料理データセットを使って分類モデルをトレーニングします。 
 
-1. 便利なライブラリをインポートします:
+1. 最初に、便利なライブラリをインポートします：
 
     ```python
     !pip install skl2onnx
     import pandas as pd 
     ```
 
-    Scikit-learnモデルをOnnx形式に変換するために、'[skl2onnx](https://onnx.ai/sklearn-onnx/)'が必要です。
+    変換には「[skl2onnx](https://onnx.ai/sklearn-onnx/)」が必要です。Scikit-learnモデルをOnnx形式に変換するのに役立ちます。
 
-1. 前のレッスンと同様に、`read_csv()`を使用してCSVファイルを読み込みます:
+1. 次に、これまでのレッスンと同じように、CSVファイルを読み込んでデータを扱います。使用するのは `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. 最初の2つの不要な列を削除し、残りのデータを「X」として保存します:
+1. 最初の不要な2列を削除し、残りのデータを「X」として保存します：
 
     ```python
     X = data.iloc[:,2:]
     X.head()
     ```
 
-1. ラベルを「y」として保存します:
+1. ラベルを「y」として保存します：
 
     ```python
     y = data[['cuisine']]
@@ -59,11 +59,11 @@
     
     ```
 
-### トレーニングルーチンを開始する
+### トレーニングを開始する
 
-精度が良い「SVC」ライブラリを使用します。
+精度の高い「SVC」ライブラリを使用します。
 
-1. Scikit-learnから適切なライブラリをインポートします:
+1. Scikit-learnから適切なライブラリをインポートします：
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,52 +72,58 @@
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. トレーニングセットとテストセットを分割します:
+1. クラスの比率を保ちながらトレーニングセットとテストセットに分割し、その後、トレーニングセットのみを調整します：
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. 前のレッスンと同様にSVC分類モデルを構築します:
+    分割する前にSMOTEを適用すると、情報漏洩が起こり、評価スコアが実際より高くなる可能性があります。テストセットは変更せず、元のレシピのみを自然なクラス分布で含めるようにしてください。
+
+1. 前のレッスンと同じように、SVC分類モデルを作成します：
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. 次に、`predict()`を呼び出してモデルをテストします:
+1. 次に、モデルをテストします。呼び出すのは `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. 分類レポートを出力してモデルの品質を確認します:
+1. 分類レポートを出力して、モデルの品質を確認します：
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    以前見たように、精度は良好です:
+    元のテストレシピでのレポート例を次に示します (結果はライブラリのバージョンによって異なる場合があります):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ### モデルをOnnxに変換する
 
-適切なテンソル数で変換を行うことを確認してください。このデータセットには380の材料がリストされているため、`FloatTensorType`にその数を記載する必要があります。
+適切なTensorの数を指定して変換してください。このデータセットには380個の材料が含まれているため、その数を `FloatTensorType`:
 
-1. テンソル数380で変換します。
+1. Tensorの数を380に指定して変換します。
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. **model.onnx**というファイルとして保存します:
+1. onxを作成し、ファイルとして保存します **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@
         f.write(onx.SerializeToString())
     ```
 
-    > 注意: 変換スクリプトに[オプション](https://onnx.ai/sklearn-onnx/parameterized.html)を渡すことができます。この場合、「nocl」をTrue、「zipmap」をFalseに設定しました。このモデルは分類モデルであるため、辞書のリストを生成するZipMapを削除するオプションがあります（不要）。「nocl」はモデルにクラス情報を含めるかどうかを指します。「nocl」をTrueに設定してモデルのサイズを縮小します。
+    > なお、変換スクリプトでは [options](https://onnx.ai/sklearn-onnx/parameterized.html) を指定できます。この例では、「nocl」をTrueに、「zipmap」をFalseに設定しました。これは分類モデルなので、辞書のリストを生成するZipMapを削除することもできます (必要ありません). `nocl` は、クラス情報をモデルに含めることを指します。設定を変更してモデルのサイズを小さくしましょう `nocl` を「True」に設定します。 
 
-ノートブック全体を実行すると、Onnxモデルが構築され、このフォルダに保存されます。
+ノートブック全体を実行すると、Onnxモデルが作成され、このフォルダーに保存されます。
 
 ## モデルを確認する
 
-OnnxモデルはVisual Studio Codeではあまり視覚的に確認できませんが、多くの研究者が使用する非常に優れた無料ソフトウェアがあります。モデルが正しく構築されていることを確認するために[Netron](https://github.com/lutzroeder/Netron)をダウンロードし、model.onnxファイルを開きます。380の入力と分類器がリストされたシンプルなモデルが視覚化されます:
+OnnxモデルはVisual Studio Codeではあまり見やすくありませんが、モデルが正しく構築されているか確認するために多くの研究者が使っている、モデルを可視化する優れた無料ソフトウェアがあります。ダウンロードするのは [Netron](https://github.com/lutzroeder/Netron) です。model.onnxファイルを開くと、380個の入力と分類器を備えたシンプルなモデルを可視化して確認できます：
 
-![Netronの視覚化](../../../../4-Classification/4-Applied/images/netron.png)
+![Netronの表示](../../../../translated_images/ja/netron.a05f39410211915e.webp)
 
-Netronはモデルを確認するための便利なツールです。
+Netronはモデルの表示に便利なツールです。
 
-これで、この便利なモデルをウェブアプリで使用する準備が整いました。冷蔵庫を見て、残り物の材料の組み合わせでどの料理を作れるかをモデルで判断するアプリを作りましょう。
+これで、この便利なモデルをWebアプリで使う準備ができました。冷蔵庫を開けて、残り物の材料をどのように組み合わせれば、モデルが判定する特定の料理を作れるのか考えるときに役立つアプリを作りましょう。
 
-## 推薦ウェブアプリを構築する
+## レコメンダーWebアプリケーションを作成する
 
-モデルを直接ウェブアプリで使用できます。このアーキテクチャにより、ローカルで実行したり、必要に応じてオフラインでも使用できます。`model.onnx`ファイルを保存したのと同じフォルダに`index.html`ファイルを作成することから始めます。
+モデルはWebアプリで直接使用できます。このアーキテクチャなら、必要に応じてローカル環境やオフラインでも実行できます。まず、 `index.html` ファイルを、 `model.onnx` を保存したフォルダーに作成します。
 
-1. このファイル _index.html_ に以下のマークアップを追加します:
+1. このファイル _index.html_, に、次のマークアップを追加します：
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Netronはモデルを確認するための便利なツールです。
     </html>
     ```
 
-1. 次に、`body`タグ内で、いくつかの材料を反映するチェックボックスのリストを表示するためのマークアップを追加します:
+1. 次に、 `body` タグ内で、材料を表すチェックボックスのリストを表示するためのマークアップを少し追加します：
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ Netronはモデルを確認するための便利なツールです。
             </div> 
     ```
 
-    各チェックボックスには値が設定されています。これはデータセットに基づいて材料が見つかるインデックスを反映しています。例えば、Appleはこのアルファベット順のリストで5番目の列にあり、カウントが0から始まるため、その値は「4」です。[材料スプレッドシート](../../../../4-Classification/data/ingredient_indexes.csv)を参照して、特定の材料のインデックスを確認できます。
+    各チェックボックスには値が設定されていることに注目してください。これは、データセット内でその材料が見つかる位置を表します。たとえば、このアルファベット順のリストでAppleは5番目の列にあるため、0から数えると値は「4」です。材料のインデックスを調べるには、 [材料のスプレッドシート](../../../../4-Classification/data/ingredient_indexes.csv) を参照してください。
 
-    index.htmlファイルで作業を続け、最後の閉じタグ`</div>`の後にスクリプトブロックを追加してモデルを呼び出します。
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. まず、[Onnx Runtime](https://www.onnxruntime.ai/)をインポートします:
+1. まず、 [Onnx Runtime](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtimeは、幅広いハードウェアプラットフォームでOnnxモデルを実行できるようにするために使用され、最適化やAPIを提供します。
+    > Onnx Runtimeを使うと、最適化機能や利用用APIを備えた幅広いハードウェアプラットフォームで、Onnxモデルを実行できます。
 
-1. Runtimeが設定されたら、呼び出します:
+1. Runtimeを準備したら、次のように呼び出せます：
 
     ```html
     <script>
@@ -276,45 +282,46 @@ Netronはモデルを確認するための便利なツールです。
     </script>
     ```
 
-このコードでは、以下のことが行われています:
+このコードでは、いくつかの処理を行っています：
 
-1. 380の可能な値（1または0）の配列を作成し、材料のチェックボックスがチェックされているかどうかに応じてモデルに送信します。
-2. チェックボックスの配列を作成し、アプリケーションが開始されたときに呼び出される`init`関数でチェックされているかどうかを確認します。チェックボックスがチェックされると、`ingredients`配列が選択された材料を反映するように変更されます。
-3. チェックボックスがチェックされているかどうかを確認する`testCheckboxes`関数を作成します。
-4. ボタンが押されたときに`startInference`関数を使用し、チェックボックスがチェックされている場合は推論を開始します。
-5. 推論ルーチンには以下が含まれます:
-   1. モデルの非同期ロードを設定
-   2. モデルに送信するテンソル構造を作成
-   3. トレーニング時に作成した`float_input`入力を反映する「feeds」を作成（Netronを使用して名前を確認できます）
+1. 380個の候補値からなる配列を作成しました。 (1または0) を、材料のチェックボックスが選択されているかどうかに応じて設定し、推論のためにモデルへ送信します。
+2. チェックボックスの配列を作成し、チェックされているかどうかを判定する方法を用意しました。 `init` アプリケーションの起動時に呼び出される関数内で、チェックボックスが選択されると、 `ingredients` 配列が選択された材料を反映するように変更されます。
+3. を作成し、 `testCheckboxes` いずれかのチェックボックスが選択されているかどうかを確認する関数を作りました。
+4. ボタンが押されたときに `startInference` 関数を使い、チェックボックスが1つでも選択されていれば推論を開始します。
+5. 推論処理には次の内容が含まれます：
+   1. モデルを非同期で読み込む設定
+   2. モデルに送信するTensor構造の作成
+   3. 作成した `float_input` 入力を反映する「feeds」の作成 (名前はNetronで確認できます)
    4. これらの「feeds」をモデルに送信し、応答を待つ
 
 ## アプリケーションをテストする
 
-Visual Studio Codeのターミナルセッションを開き、index.htmlファイルがあるフォルダに移動します。[http-server](https://www.npmjs.com/package/http-server)がグローバルにインストールされていることを確認し、プロンプトで`http-server`と入力します。ローカルホストが開き、ウェブアプリを表示できます。さまざまな材料に基づいてどの料理が推薦されるかを確認してください:
+index.htmlファイルがあるフォルダーで、Visual Studio Codeのターミナルを開きます。 [http-server](https://www.npmjs.com/package/http-server) がグローバルにインストールされていることを確認し、プロンプトで `http-server` と入力します。localhostが開き、Webアプリを表示できます。さまざまな材料を使って、おすすめされる料理を確認してください：
 
-![材料ウェブアプリ](../../../../4-Classification/4-Applied/images/web-app.png)
+![材料を使ったWebアプリ](../../../../translated_images/ja/web-app.4c76450cabe20036.webp)
 
-おめでとうございます！いくつかのフィールドを持つ「推薦」ウェブアプリを作成しました。このシステムを構築する時間を取ってください！
-
+おめでとうございます。いくつかの入力欄を備えた「レコメンデーション」Webアプリを作成できました。このシステムをさらに発展させてみましょう!
 ## 🚀チャレンジ
 
-ウェブアプリは非常にシンプルなので、[ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv)データの材料とそのインデックスを使用してさらに構築してください。どの味の組み合わせが特定の国の料理を作るのに適しているでしょうか？
+Webアプリはとてもシンプルなので、 [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) データに含まれる材料とそのインデックスを使って、さらに機能を追加しましょう。特定の国の料理を作るには、どのような風味の組み合わせがよいでしょうか？
 
-## [講義後クイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [レッスン後のクイズ](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## 復習と自己学習
+## 復習と自主学習
 
-このレッスンでは、食品材料の推薦システムを作成することの有用性に触れただけですが、この分野の機械学習アプリケーションには豊富な例があります。これらのシステムがどのように構築されるかについてさらに読んでみてください:
+このレッスンでは、食材のレコメンデーションシステムを作る有用性に少し触れただけですが、この機械学習の応用分野には豊富な事例があります。こうしたシステムの構築方法について、さらに読んでみましょう：
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
 - https://www.technologyreview.com/2015/03/23/168831/everything-is-a-recommendation/
 
-## 課題
+## 課題 
 
-[新しい推薦システムを構築する](assignment.md)
+[新しいレコメンダーを作成する](assignment.md)
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確さが含まれる可能性があります。元の言語で記載された原文が正式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当社は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

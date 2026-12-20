@@ -1,103 +1,103 @@
 # Úvod do zpracování přirozeného jazyka
 
-Tato lekce se zabývá stručnou historií a důležitými koncepty *zpracování přirozeného jazyka*, což je podoblast *počítačové lingvistiky*.
+Tato lekce se věnuje stručné historii a důležitým konceptům *zpracování přirozeného jazyka*, podoboru *výpočetní lingvistiky*.
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Úvod
 
-NLP, jak se běžně nazývá, je jednou z nejznámějších oblastí, kde bylo strojové učení aplikováno a používáno v produkčním softwaru.
+Zpracování přirozeného jazyka, běžně označované zkratkou NLP, je jednou z nejznámějších oblastí, v nichž se strojové učení uplatnilo a používá v produkčním softwaru.
 
-✅ Dokážete si představit software, který používáte každý den a který pravděpodobně obsahuje nějaké NLP? Co třeba vaše textové procesory nebo mobilní aplikace, které pravidelně používáte?
+✅ Napadá vás nějaký software, který používáte každý den a který pravděpodobně obsahuje prvky zpracování přirozeného jazyka? A co vaše textové editory nebo mobilní aplikace, které pravidelně používáte?
 
 Dozvíte se o:
 
-- **Myšlence jazyků**. Jak se jazyky vyvíjely a jaké byly hlavní oblasti studia.
-- **Definici a konceptech**. Naučíte se také definice a koncepty o tom, jak počítače zpracovávají text, včetně analýzy, gramatiky a identifikace podstatných jmen a sloves. V této lekci jsou některé programovací úkoly a několik důležitých konceptů, které se později naučíte programovat v dalších lekcích.
+- **Jazycích**. Jak se jazyky vyvíjely a jaké byly hlavní oblasti jejich studia.
+- **Definicích a konceptech**. Dozvíte se také definice a koncepty týkající se toho, jak počítače zpracovávají text, včetně syntaktické analýzy, gramatiky a určování podstatných jmen a sloves. V této lekci jsou také programovací úkoly a představíme několik důležitých konceptů, které se naučíte programovat v dalších lekcích.
 
-## Počítačová lingvistika
+## Výpočetní lingvistika
 
-Počítačová lingvistika je oblast výzkumu a vývoje, která se po mnoho desetiletí zabývá tím, jak mohou počítače pracovat s jazyky, rozumět jim, překládat je a komunikovat v nich. Zpracování přirozeného jazyka (NLP) je příbuzná oblast zaměřená na to, jak mohou počítače zpracovávat „přirozené“, tedy lidské jazyky.
+Výpočetní lingvistika je oblast výzkumu a vývoje, která se rozvíjí již mnoho desetiletí a zkoumá, jak mohou počítače pracovat s jazyky, a dokonce jim rozumět, překládat je a komunikovat v nich. Zpracování přirozeného jazyka (ZPJ) je příbuzný obor zaměřený na to, jak mohou počítače zpracovávat „přirozené“, tedy lidské jazyky.
 
-### Příklad - diktování na telefonu
+### Příklad – diktování do telefonu
 
-Pokud jste někdy diktovali svému telefonu místo psaní nebo se ptali virtuálního asistenta na otázku, váš hlas byl převeden do textové podoby a poté zpracován nebo *analyzován* z jazyka, kterým jste mluvili. Detekovaná klíčová slova byla poté zpracována do formátu, kterému telefon nebo asistent rozuměl a mohl na něj reagovat.
+Pokud jste někdy diktovali do telefonu místo psaní nebo položili otázku virtuálnímu asistentovi, vaše řeč se převedla na text a poté zpracovala nebo *syntakticky analyzovala* podle jazyka, kterým jste mluvili. Rozpoznaná klíčová slova se pak převedla do formátu, kterému telefon nebo asistent rozuměl a podle kterého mohl jednat.
 
-![porozumění](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
-> Skutečné jazykové porozumění je těžké! Obrázek od [Jen Looper](https://twitter.com/jenlooper)
+![porozumění](../../../../translated_images/cs/comprehension.619708fc5959b0f6.webp)
+> Skutečné jazykové porozumění je obtížné! Obrázek od [Jen Looper](https://twitter.com/jenlooper)
 
-### Jak je tato technologie možná?
+### Jak tato technologie funguje?
 
-To je možné díky tomu, že někdo napsal počítačový program, který to umožňuje. Před několika desetiletími někteří autoři sci-fi předpovídali, že lidé budou většinou mluvit se svými počítači a počítače vždy přesně pochopí, co tím myslí. Bohužel se ukázalo, že je to těžší problém, než si mnozí představovali, a přestože je dnes mnohem lépe pochopený, stále existují významné výzvy při dosažení „dokonalého“ zpracování přirozeného jazyka, pokud jde o pochopení významu věty. To je obzvláště obtížné, pokud jde o pochopení humoru nebo detekci emocí, jako je sarkasmus, ve větě.
+Je to možné díky tomu, že někdo napsal počítačový program, který to dokáže. Před několika desetiletími někteří autoři sci-fi předpovídali, že lidé budou s počítači většinou mluvit a počítače vždy přesně pochopí, co mají na mysli. Ukázalo se však, že jde o obtížnější problém, než si mnozí představovali. Ačkoli mu dnes rozumíme mnohem lépe, při snaze dosáhnout „dokonalého“ zpracování přirozeného jazyka stále narážíme na značné překážky, pokud jde o pochopení významu věty. Obzvlášť obtížné je porozumět humoru nebo rozpoznat emoce, například sarkasmus ve větě.
 
-V tuto chvíli si možná vzpomínáte na školní hodiny, kde učitel probíral části gramatiky ve větě. V některých zemích se studenti učí gramatiku a lingvistiku jako samostatný předmět, ale v mnoha zemích jsou tyto témata zahrnuty jako součást výuky jazyka: buď vašeho prvního jazyka na základní škole (učení čtení a psaní) a možná druhého jazyka na střední škole. Nemějte obavy, pokud nejste odborníkem na rozlišování podstatných jmen od sloves nebo příslovcí od přídavných jmen!
+Možná si teď vzpomínáte na hodiny ve škole, kde učitel probíral větné členy a slovní druhy. V některých zemích se žáci učí gramatiku a lingvistiku jako samostatný předmět, v mnoha zemích jsou však tato témata součástí výuky jazyka: buď vašeho mateřského jazyka na základní škole (při výuce čtení a psaní) a případně druhého jazyka na druhém stupni nebo na střední škole. Nedělejte si starosti, pokud nedokážete snadno rozlišit podstatná jména od sloves nebo příslovce od přídavných jmen!
 
-Pokud máte potíže s rozdílem mezi *jednoduchým přítomným časem* a *přítomným průběhovým časem*, nejste sami. To je náročné pro mnoho lidí, dokonce i rodilé mluvčí jazyka. Dobrou zprávou je, že počítače jsou opravdu dobré v aplikaci formálních pravidel, a naučíte se psát kód, který dokáže *analyzovat* větu stejně dobře jako člověk. Větší výzvou, kterou později prozkoumáte, je pochopení *významu* a *sentimentu* věty.
+Pokud máte potíže s rozlišením mezi *prostým přítomným časem* a *přítomným průběhovým časem*, nejste sami. Pro mnoho lidí, dokonce i pro rodilé mluvčí, je to náročné. Dobrou zprávou je, že počítače umějí velmi dobře uplatňovat formální pravidla a naučíte se psát kód, který dokáže větu *syntakticky analyzovat* stejně jako člověk. Větší výzvou, kterou se budeme zabývat později, je porozumění *významu*, a *sentimentu*, věty.
 
 ## Předpoklady
 
-Pro tuto lekci je hlavním předpokladem schopnost číst a rozumět jazyku této lekce. Nejsou zde žádné matematické problémy ani rovnice k řešení. Zatímco původní autor napsal tuto lekci v angličtině, je také přeložena do jiných jazyků, takže byste mohli číst překlad. Existují příklady, kde je použito několik různých jazyků (pro porovnání různých gramatických pravidel různých jazyků). Tyto *nejsou* přeloženy, ale vysvětlující text ano, takže význam by měl být jasný.
+Hlavním předpokladem pro tuto lekci je schopnost číst a rozumět jazyku, ve kterém je napsaná. Nemusíte řešit žádné matematické úlohy ani rovnice. Původní autor sice lekci napsal anglicky, ale byla přeložena i do dalších jazyků, takže možná čtete překlad. Najdete tu příklady, v nichž se používá několik různých jazyků (pro porovnání gramatických pravidel jednotlivých jazyků). Tyto příklady *nejsou* přeložené, ale vysvětlující text ano, takže by měl být jejich význam jasný.
 
-Pro programovací úkoly budete používat Python a příklady jsou v Pythonu 3.8.
+V programovacích úkolech budete používat Python a příklady jsou napsané pro Python 3.8.
 
 V této části budete potřebovat a používat:
 
-- **Porozumění Pythonu 3**. Porozumění programovacímu jazyku Python 3, tato lekce používá vstupy, smyčky, čtení souborů, pole.
-- **Visual Studio Code + rozšíření**. Budeme používat Visual Studio Code a jeho rozšíření pro Python. Můžete také použít Python IDE dle svého výběru.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) je zjednodušená knihovna pro zpracování textu v Pythonu. Postupujte podle pokynů na stránkách TextBlob pro instalaci na váš systém (nainstalujte také korpusy, jak je uvedeno níže):
+- **Znalost Pythonu 3**.  Znalost programování v Pythonu 3; v této lekci se používá vstup, cykly, čtení souborů a pole.
+- **Visual Studio Code + rozšíření**. Budeme používat Visual Studio Code a jeho rozšíření pro Python. Můžete také použít libovolné vývojové prostředí pro Python.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) je zjednodušená knihovna pro zpracování textu v Pythonu. Při instalaci do svého systému postupujte podle pokynů na webu TextBlob (a nainstalujte také korpusy, jak je ukázáno níže):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Tip: Python můžete spouštět přímo v prostředí VS Code. Podívejte se na [dokumentaci](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) pro více informací.
+> 💡 Tip: Python můžete spouštět přímo v prostředí VS Code. Další informace najdete v [dokumentaci](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) .
 
-## Komunikace s počítači
+## Komunikace se stroji
 
-Historie snahy přimět počítače, aby rozuměly lidskému jazyku, sahá desítky let zpět, a jedním z prvních vědců, kteří se zabývali zpracováním přirozeného jazyka, byl *Alan Turing*.
+Snaha naučit počítače rozumět lidskému jazyku trvá už desetiletí a jedním z prvních vědců, kteří se zabývali zpracováním přirozeného jazyka, byl *Alan Turing*.
 
 ### Turingův test
 
-Když Turing v 50. letech 20. století zkoumal *umělou inteligenci*, uvažoval, zda by mohl být člověku a počítači (prostřednictvím psané komunikace) zadán konverzační test, při kterém by člověk v konverzaci nebyl schopen určit, zda komunikuje s jiným člověkem nebo počítačem.
+Když Turing v 50. letech 20. století zkoumal *umělou inteligenci* uvažoval, zda by bylo možné podrobit člověka a počítač konverzačnímu testu (prostřednictvím psané komunikace) při němž by člověk v rozhovoru nevěděl, zda komunikuje s jiným člověkem, nebo s počítačem.
 
-Pokud by po určité délce konverzace člověk nemohl určit, zda odpovědi pocházejí od počítače nebo ne, mohl by být počítač považován za *myslící*?
+Pokud by člověk po určité době rozhovoru nedokázal poznat, zda odpovědi pocházejí od počítače, mohl by se počítač považovat za *myslící*?
 
-### Inspirace - hra „imitační hra“
+### Inspirace – „hra na imitaci“
 
-Myšlenka na to přišla z párty hry nazvané *Imitační hra*, kde je vyšetřovatel sám v místnosti a má za úkol určit, kdo ze dvou lidí (v jiné místnosti) je muž a žena. Vyšetřovatel může posílat poznámky a musí se snažit vymyslet otázky, na které písemné odpovědi odhalí pohlaví tajemné osoby. Samozřejmě, hráči v jiné místnosti se snaží zmást vyšetřovatele tím, že odpovídají na otázky takovým způsobem, aby ho uvedli v omyl nebo zmátli, zatímco zároveň dávají dojem, že odpovídají upřímně.
+Nápad vycházel z párty hry nazvané *Hra na imitaci* v níž je tazatel sám v místnosti a má za úkol určit, která ze dvou osob (v jiné místnosti) je muž a která žena. Tazatel může posílat lístky s otázkami a musí se pokusit vymyslet takové otázky, aby písemné odpovědi odhalily pohlaví neznámé osoby. Hráči v druhé místnosti se samozřejmě snaží tazatele oklamat: odpovídají tak, aby ho uvedli v omyl nebo zmátli, a přitom působili, jako by odpovídali poctivě.
 
 ### Vývoj Elizy
 
-V 60. letech 20. století vyvinul vědec z MIT *Joseph Weizenbaum* [*Elizu*](https://wikipedia.org/wiki/ELIZA), počítačového „terapeuta“, který by kladl člověku otázky a dával dojem, že rozumí jeho odpovědím. Nicméně, zatímco Eliza dokázala analyzovat větu a identifikovat určité gramatické konstrukce a klíčová slova, aby dala rozumnou odpověď, nemohlo se říci, že větu *rozumí*. Pokud byla Elize předložena věta ve formátu "**Jsem** <u>smutný</u>", mohla by přeskupit a nahradit slova ve větě, aby vytvořila odpověď "Jak dlouho jste **smutný**?".
+V 60. letech 20. století vyvinul vědec z MIT jménem *Joseph Weizenbaum* program [*Elizu*](https://wikipedia.org/wiki/ELIZA), počítačovou „terapeutku“, která kladla člověku otázky a budila dojem, že jeho odpovědím rozumí. Eliza však dokázala pouze syntakticky analyzovat větu a rozpoznat určité gramatické konstrukce a klíčová slova, aby mohla vytvořit přijatelnou odpověď; nedalo se říct, že by větě skutečně *rozuměla* . Pokud Eliza dostala větu ve tvaru "**Jsem** <u>smutný</u>“ mohla ve větě přeskládat a nahradit slova a vytvořit odpověď „Jak dlouho už jste **byl** <u>smutný</u>". 
 
-To dávalo dojem, že Eliza rozumí tvrzení a klade následnou otázku, zatímco ve skutečnosti měnila čas a přidávala některá slova. Pokud Eliza nemohla identifikovat klíčové slovo, na které měla odpověď, místo toho by dala náhodnou odpověď, která by mohla být použitelná pro mnoho různých tvrzení. Elizu bylo snadné oklamat, například pokud uživatel napsal "**Ty jsi** <u>kolo</u>", mohla by odpovědět "Jak dlouho jsem **kolo**?", místo rozumnější odpovědi.
+“. Vypadalo to, jako by Eliza výroku rozuměla a pokládala navazující otázku, ve skutečnosti však jen změnila slovesný čas a přidala několik slov. Pokud Eliza nedokázala rozpoznat klíčové slovo, na které měla připravenou odpověď, místo toho odpověděla náhodně něčím, co se hodilo k mnoha různým výrokům. Elizu bylo snadné oklamat. Například pokud uživatel napsal "**Jste** na <u>jízdním kole</u>“, mohla odpovědět „Jak dlouho už **jsem byl** na <u>jízdním kole</u>?“, místo aby poskytla smysluplnější odpověď.
 
-[![Rozhovor s Elizou](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Rozhovor s Elizou")
+[![Rozhovor s Elizou](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Klikněte na obrázek výše pro video o původním programu ELIZA
+> 🎥 Kliknutím na obrázek výše spustíte video o původním programu ELIZA
 
-> Poznámka: Původní popis [Elizy](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) publikovaný v roce 1966 si můžete přečíst, pokud máte účet ACM. Alternativně si přečtěte o Elize na [wikipedii](https://wikipedia.org/wiki/ELIZA).
+> Poznámka: Původní popis programu [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) vydaný v roce 1966, si můžete přečíst, pokud máte účet ACM. Případně si můžete přečíst informace o Elize na [Wikipedii](https://wikipedia.org/wiki/ELIZA)
 
-## Cvičení - programování základního konverzačního bota
+## Cvičení – naprogramujte jednoduchého konverzačního bota
 
-Konverzační bot, jako Eliza, je program, který vyžaduje vstup od uživatele a zdá se, že rozumí a inteligentně reaguje. Na rozdíl od Elizy náš bot nebude mít několik pravidel, která by mu dávala dojem inteligentní konverzace. Místo toho bude mít pouze jednu schopnost, a to pokračovat v konverzaci s náhodnými odpověďmi, které by mohly fungovat téměř v jakékoli triviální konverzaci.
+Konverzační bot, jako je Eliza, je program, který získává vstupy od uživatele a zdánlivě jim rozumí a inteligentně na ně odpovídá. Na rozdíl od Elizy nebude mít náš bot sadu pravidel, díky nimž by působil, jako že vede inteligentní rozhovor. Bude umět pouze jednu věc: udržovat konverzaci pomocí náhodných odpovědí, které se mohou hodit téměř do jakéhokoli jednoduchého rozhovoru.
 
 ### Plán
 
-Vaše kroky při vytváření konverzačního bota:
+Při vytváření konverzačního bota postupujte takto:
 
-1. Vytiskněte pokyny, které uživateli poradí, jak komunikovat s botem.
-2. Spusťte smyčku.
-   1. Přijměte vstup od uživatele.
-   2. Pokud uživatel požádá o ukončení, ukončete.
-   3. Zpracujte vstup uživatele a určete odpověď (v tomto případě je odpověď náhodný výběr ze seznamu možných obecných odpovědí).
-   4. Vytiskněte odpověď.
-3. Vraťte se zpět ke kroku 2.
+1. Vypište pokyny, které uživateli poradí, jak s botem komunikovat
+2. Spusťte cyklus
+   1. Přijměte vstup od uživatele
+   2. Pokud chce uživatel skončit, ukončete program
+   3. Zpracujte vstup od uživatele a určete odpověď (v tomto případě bude odpovědí náhodně vybraná možnost ze seznamu obecných odpovědí)
+   4. Vypište odpověď
+3. Vraťte se ke kroku 2
 
 ### Vytvoření bota
 
-Pojďme nyní vytvořit bota. Začneme definováním některých frází.
+Teď si bota vytvoříme. Začneme definováním několika frází.
 
 1. Vytvořte si tohoto bota sami v Pythonu s následujícími náhodnými odpověďmi:
 
@@ -110,7 +110,7 @@ Pojďme nyní vytvořit bota. Začneme definováním některých frází.
                         "Did you catch the game last night?"]
     ```
 
-    Zde je ukázkový výstup, který vás může vést (vstup uživatele je na řádcích začínajících `>`):
+    Pro představu se podívejte na tento ukázkový výstup (vstup uživatele je na řádcích začínajících na `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,38 +133,40 @@ Pojďme nyní vytvořit bota. Začneme definováním některých frází.
     It was nice talking to you, goodbye!
     ```
 
-    Jedno možné řešení úkolu je [zde](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    Jedním z možných řešení úkolu je [zde](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Zastavte se a zamyslete se
+    ✅ Stop and consider
 
-    1. Myslíte si, že náhodné odpovědi by „oklamaly“ někoho, aby si myslel, že bot skutečně rozumí?
-    2. Jaké funkce by bot potřeboval, aby byl efektivnější?
-    3. Pokud by bot skutečně „rozuměl“ významu věty, potřeboval by si „pamatovat“ význam předchozích vět v konverzaci?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
 ## 🚀Výzva
 
-Vyberte si jeden z prvků „zastavte se a zamyslete se“ výše a buď se ho pokuste implementovat v kódu, nebo napište řešení na papír pomocí pseudokódu.
+Vyberte si jeden z výše uvedených prvků „Zastavte se a zamyslete se“ a buď ho zkuste naprogramovat, nebo řešení napište na papír pomocí pseudokódu.
 
-V další lekci se dozvíte o řadě dalších přístupů k analýze přirozeného jazyka a strojovému učení.
+V příští lekci se seznámíte s několika dalšími přístupy k syntaktické analýze přirozeného jazyka a strojovému učení.
 
-## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Podívejte se na níže uvedené odkazy jako příležitosti k dalšímu čtení.
+Pro další čtení se podívejte na níže uvedené odkazy.
 
 ### Odkazy
 
-1. Schubert, Lenhart, "Computational Linguistics", *The Stanford Encyclopedia of Philosophy* (Spring 2020 Edition), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "About WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
+1. Schubert, Lenhart, „Computational Linguistics“, *Stanfordská encyklopedie filozofie* (jarní vydání 2020), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Princeton University, „O projektu WordNet.“ [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
 
-## Úkol 
+## Zadání 
 
 [Vyhledejte bota](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,18 @@
-# Otsi robotit
+# Otsi bot
 
 ## Juhised
 
-Robotid on kõikjal. Sinu ülesanne: leia üks ja võta see omaks! Sa võid neid leida veebilehtedelt, pangarakendustest ja telefonikõnedest, näiteks kui helistad finantsteenuste ettevõtetele nõu või kontoinfot saama. Analüüsi robotit ja vaata, kas suudad selle segadusse ajada. Kui suudad, siis miks sa arvad, et see juhtus? Kirjuta lühike aruanne oma kogemusest.
+Bote leidub kõikjal. Sinu ülesanne: leia üks ja võta see enda kasutusse! Neid võib leida veebisaitidelt, pangarakendustest ja telefonist, näiteks kui helistad finantsteenuseid pakkuvatele ettevõtetele nõu või kontoteabe saamiseks. Analüüsi botit ja vaata, kas suudad selle segadusse ajada. Kui suudad botit segadusse ajada, siis miks see sinu arvates juhtus? Kirjuta oma kogemuse kohta lühike töö.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Suurepärane                                                                                                 | Piisav                                      | Vajab parandamist    |
-| ---------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------- | -------------------- |
-|            | Kirjutatud on terve lehekülje pikkune aruanne, mis selgitab eeldatavat roboti arhitektuuri ja kirjeldab kogemust sellega | Aruanne on puudulik või halvasti uuritud    | Aruannet ei ole esitatud |
+| Kriteeriumid | Suurepärane                                                                                                     | Piisav                                     | Vajab parandamist     |
+| -------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------- |
+|          | Kirjutatud on täisleheküljeline töö, milles selgitatakse roboti eeldatavat arhitektuuri ja kirjeldatakse selle kasutamise kogemust | Töö on puudulik või pole piisavalt põhjalikult uuritud | Tööd ei esitata |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

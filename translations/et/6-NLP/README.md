@@ -1,29 +1,31 @@
-# Loomulik keele töötlemisega alustamine
+# Alustamine loomuliku keele töötlemisega
 
-Loomulik keele töötlemine (NLP) on arvutiprogrammi võime mõista inimkeelt nii, nagu seda räägitakse ja kirjutatakse – viidates loomulikule keelele. See on tehisintellekti (AI) komponent. NLP on eksisteerinud üle 50 aasta ja selle juured ulatuvad lingvistika valdkonda. Kogu valdkond on suunatud masinate aitamisele inimkeele mõistmisel ja töötlemisel. Seda saab kasutada ülesannete täitmiseks, nagu õigekirjakontroll või masintõlge. Sellel on mitmesuguseid praktilisi rakendusi mitmes valdkonnas, sealhulgas meditsiiniuuringutes, otsingumootorites ja äriluures.
+Loomuliku keele töötlemine (NLP) on arvutiprogrammi võime mõista inimkeelt nii kõnes kui ka kirjas – seda nimetatakse loomulikuks keeleks. See on tehisintellekti osa (AI). NLP on eksisteerinud üle 50 aasta ning selle juured ulatuvad keeleteaduse valdkonda. Kogu selle valdkonna eesmärk on aidata masinatel inimkeelt mõista ja töödelda. Seda saab kasutada näiteks õigekirjakontrolliks või masintõlkeks. Sellel on mitmes valdkonnas palju reaalseid rakendusi, sealhulgas meditsiiniuuringutes, otsingumootorites ja äriteabes.
 
-## Regionaalne teema: Euroopa keeled ja kirjandus ning romantilised hotellid Euroopas ❤️
+## Piirkondlik teema: Euroopa keeled ja kirjandus ning Euroopa romantilised hotellid ❤️
 
-Selles õppekava osas tutvustatakse teile üht masinõppe kõige laialdasemalt kasutatavat valdkonda: loomulikku keele töötlemist (NLP). Arvutuslingvistikast tuletatud tehisintellekti kategooria on inimeste ja masinate vaheline sild hääle või tekstilise suhtluse kaudu.
+Selles õppekava osas tutvud masinõppe ühe levinuima kasutusvaldkonnaga: loomuliku keele töötlemisega (NLP). Arvutuslingvistikast välja kasvanud tehisintellekti haru loob inimeste ja masinate vahel silla hääle või teksti kaudu suhtlemiseks.
 
-Nendes tundides õpime NLP põhialuseid, luues väikeseid vestlusroboteid, et mõista, kuidas masinõpe aitab neid vestlusi üha "nutikamaks" muuta. Rändate ajas tagasi, vesteldes Elizabeth Bennetti ja Mr. Darcyga Jane Austeni klassikalisest romaanist **Uhkus ja eelarvamus**, mis avaldati 1813. aastal. Seejärel süvendate oma teadmisi, õppides sentimentanalüüsi Euroopa hotellide arvustuste kaudu.
+Nendes õppetundides õpime NLP põhitõdesid, ehitades väikeseid vestlusroboteid, et saada teada, kuidas masinõpe aitab muuta need vestlused üha targemaks. Rändame ajas tagasi ja vestleme Jane Austeni klassikalise romaani tegelaste Elizabeth Bennetti ja härra Darcyga, **Uhkus ja eelarvamus**, mis ilmus 1813. aastal. Seejärel süvendad oma teadmisi, õppides sentimentide analüüsi kohta Euroopa hotellide arvustuste põhjal.
 
-![Uhkus ja eelarvamus raamat ja tee](../../../translated_images/et/p&p.279f1c49ecd88941.webp)
-> Foto autor <a href="https://unsplash.com/@elaineh?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Elaine Howlin</a> lehel <a href="https://unsplash.com/s/photos/pride-and-prejudice?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![Raamat „Uhkus ja eelarvamus“ ja tee](../../../translated_images/et/p&p.279f1c49ecd88941.webp)
+> Foto autor <a href="https://unsplash.com/@elaineh?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Elaine Howlin</a> saidil <a href="https://unsplash.com/s/photos/pride-and-prejudice?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-## Tunnid
+## Õppetunnid
 
-1. [Sissejuhatus loomulikku keele töötlemisse](1-Introduction-to-NLP/README.md)
-2. [Levinud NLP ülesanded ja tehnikad](2-Tasks/README.md)
-3. [Masinõppega tõlkimine ja sentimentanalüüs](3-Translation-Sentiment/README.md)
+1. [Sissejuhatus loomuliku keele töötlemisse](1-Introduction-to-NLP/README.md)
+2. [Levinud NLP-ülesanded ja -tehnikad](2-Tasks/README.md)
+3. [Tõlkimine ja sentimentide analüüs masinõppe abil](3-Translation-Sentiment/README.md)
 4. [Andmete ettevalmistamine](4-Hotel-Reviews-1/README.md)
-5. [NLTK sentimentanalüüsiks](5-Hotel-Reviews-2/README.md)
+5. [NLTK sentimentide analüüsiks](5-Hotel-Reviews-2/README.md)
 
-## Autorid 
+## Tänusõnad 
 
-Need loomuliku keele töötlemise tunnid on kirjutatud ☕ poolt [Stephen Howell](https://twitter.com/Howell_MSFT)
+Need loomuliku keele töötlemise õppetunnid on kirjutanud ☕ [Stephen Howell](https://twitter.com/Howell_MSFT)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

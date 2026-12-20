@@ -1,31 +1,31 @@
 # Regression models for machine learning
-## Regional topic: Regression models for pumpkin prices in North America 🎃
+## Regional topic: Regression models for pumpkin prices for North America 🎃
 
-For North America, dem dey use pumpkin plenty for Halloween, dem dey carve am make e look scary. Make we learn more about dis vegetable wey dey interesting!
+For North America, people dey often carve scary faces into pumpkins for Halloween. Make we discover more about these interesting vegetables!
 
 ![jack-o-lanterns](../../../translated_images/pcm/jack-o-lanterns.181c661a9212457d.webp)
-> Foto by <a href="https://unsplash.com/@teutschmann?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Beth Teutschmann</a> for <a href="https://unsplash.com/s/photos/jack-o-lanterns?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Photo by <a href="https://unsplash.com/@teutschmann?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Beth Teutschmann</a> for <a href="https://unsplash.com/s/photos/jack-o-lanterns?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Wetin you go learn
 
 [![Introduction to Regression](https://img.youtube.com/vi/5QnJtDad4iQ/0.jpg)](https://youtu.be/5QnJtDad4iQ "Regression Introduction video - Click to Watch!")
-> 🎥 Click di image wey dey up for quick video wey go introduce dis lesson
+> 🎥 Click the image wey dey up for quick introduction video about this lesson
 
-Di lessons for dis section go talk about di different types of regression for machine learning. Regression models fit help us sabi di _relationship_ wey dey between variables. Dis kind model fit predict values like length, temperature, or age, and e go help us see di relationship wey dey between di variables as e dey analyze di data.
+The lessons for this section cover different types of regression for machine learning. Regression models fit help determine the _relationship_ between variables. This kind model fit predict values like length, temperature, or age, and e dey uncover relationships between variables as e dey analyze data points.
 
-For dis series of lessons, you go sabi di difference wey dey between linear regression and logistic regression, and you go sabi di time wey you go use one instead of di other.
+For this series of lessons, you go discover the differences between linear and logistic regression, and when you suppose choose one instead of the other.
 
 [![ML for beginners - Introduction to Regression models for Machine Learning](https://img.youtube.com/vi/XA3OaoW86R8/0.jpg)](https://youtu.be/XA3OaoW86R8 "ML for beginners - Introduction to Regression models for Machine Learning")
 
-> 🎥 Click di image wey dey up for short video wey dey introduce regression models.
+> 🎥 Click the image wey dey up for short video wey introduce regression models.
 
-For dis group of lessons, you go learn how to start machine learning tasks, including how to set up Visual Studio Code to manage notebooks, wey be di common environment for data scientists. You go sabi Scikit-learn, one library for machine learning, and you go build your first models, wey go focus on Regression models for dis chapter.
+For this group of lessons, you go set up to start machine learning tasks, including how to configure Visual Studio Code to manage notebooks, wey be the common environment for data scientists. You go discover Scikit-learn, a library for machine learning, and build your first models, with focus on Regression models for this chapter.
 
-> E get some low-code tools wey fit help you learn how to work with regression models. Try [Azure ML for dis task](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Some useful low-code tools fit help you learn how to work with regression models. Make you try [Azure ML for this task](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ### Lessons
 
-1. [Tools wey you go need](1-Tools/README.md)
+1. [Tools of the trade](1-Tools/README.md)
 2. [How to manage data](2-Data/README.md)
 3. [Linear and polynomial regression](3-Linear/README.md)
 4. [Logistic regression](4-Logistic/README.md)
@@ -33,15 +33,15 @@ For dis group of lessons, you go learn how to start machine learning tasks, incl
 ---
 ### Credits
 
-"ML with regression" na work wey [Jen Looper](https://twitter.com/jenlooper) write with ♥️
+"ML with regression" na [Jen Looper](https://twitter.com/jenlooper)
 
-♥️ Quiz contributors na: [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) and [Ornella Altunyan](https://twitter.com/ornelladotcom)
+♥️ People wey contribute to the quiz include: [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) and [Ornella Altunyan](https://twitter.com/ornelladotcom)
 
-Di pumpkin dataset na suggestion from [dis project for Kaggle](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) and di data na from di [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) wey United States Department of Agriculture distribute. We don add some points about color based on variety to normalize di distribution. Dis data dey public domain.
+The pumpkin dataset na suggestion from [this project on Kaggle](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) and dem source the data from the [Specialty Crops Terminal Markets Standard Reports](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) wey United States Department of Agriculture distribute. We add some points for color based on variety to normalize the distribution. This data dey public domain.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say transleshion wey machine do fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di correct source. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

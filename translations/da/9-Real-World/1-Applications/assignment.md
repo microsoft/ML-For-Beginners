@@ -1,18 +1,20 @@
-# En ML Skattejagt
+# En ML-skattejagt
 
 ## Instruktioner
 
-I denne lektion lærte du om mange virkelige anvendelser, der blev løst ved hjælp af klassisk ML. Selvom brugen af dyb læring, nye teknikker og værktøjer inden for AI og udnyttelse af neurale netværk har hjulpet med at fremskynde udviklingen af værktøjer til at hjælpe i disse sektorer, har klassisk ML ved brug af teknikkerne i dette pensum stadig stor værdi.
+I denne lektion har du lært om mange anvendelser fra det virkelige liv, der er blevet løst ved hjælp af klassisk ML. Selvom brugen af deep learning, nye teknikker og værktøjer inden for AI samt udnyttelsen af neurale netværk har bidraget til at fremskynde udviklingen af værktøjer til disse sektorer, har klassisk ML med teknikkerne i dette pensum stadig stor værdi.
 
-I denne opgave skal du forestille dig, at du deltager i et hackathon. Brug det, du har lært i pensum, til at foreslå en løsning ved hjælp af klassisk ML til at løse et problem i en af de sektorer, der blev diskuteret i denne lektion. Lav en præsentation, hvor du forklarer, hvordan du vil implementere din idé. Ekstra point, hvis du kan samle eksempler på data og bygge en ML-model for at understøtte dit koncept!
+I denne opgave skal du forestille dig, at du deltager i et hackathon. Brug det, du har lært i pensummet, til at foreslå en løsning med klassisk ML på et problem inden for en af de sektorer, der blev omtalt i denne lektion. Lav en præsentation, hvor du beskriver, hvordan du vil føre din idé ud i livet. Du får ekstra point, hvis du kan indsamle eksempeldata og bygge en ML-model til at understøtte dit koncept!
 
 ## Bedømmelseskriterier
 
-| Kriterier | Eksemplarisk                                                        | Tilstrækkeligt                                   | Kræver forbedring      |
-| --------- | ------------------------------------------------------------------- | ------------------------------------------------ | ---------------------- |
-|           | En PowerPoint-præsentation fremlægges - bonus for at bygge en model | En ikke-innovativ, grundlæggende præsentation fremlægges | Arbejdet er ufuldstændigt |
+| Kriterier | Fremragende                                                           | Tilstrækkeligt                                          | Skal forbedres      |
+| -------- | ------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
+|          | Der er udarbejdet en PowerPoint-præsentation – ekstra point for at bygge en model | Der er udarbejdet en grundlæggende præsentation uden nytænkning | Arbejdet er ufuldstændigt |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

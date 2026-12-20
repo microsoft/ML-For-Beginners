@@ -1,44 +1,44 @@
 # K-Means-klusterointi
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-Tässä oppitunnissa opit luomaan klustereita Scikit-learnin avulla ja käyttämällä aiemmin tuomaasi Nigerian musiikkidataa. Käymme läpi K-Meansin perusteet klusterointia varten. Muista, että kuten opit aiemmassa oppitunnissa, klustereiden kanssa työskentelyyn on monia tapoja, ja käyttämäsi menetelmä riippuu datastasi. Kokeilemme K-Meansia, koska se on yleisin klusterointitekniikka. Aloitetaan!
+Tässä oppitunnissa opit luomaan klustereita Scikit-learnin ja aiemmin tuomasi Nigerian musiikkiaineiston avulla. Tutustumme K-Means-klusteroinnin perusteisiin. Muista, että kuten opit edellisessä oppitunnissa, klustereita voi käsitellä monin eri tavoin, ja käyttämäsi menetelmä riippuu datastasi. Kokeilemme K-Means-menetelmää, koska se on yleisin klusterointitekniikka. Aloitetaan!
 
-Termit, joista opit lisää:
+Opit seuraavat käsitteet:
 
-- Silhouette-pisteytys
+- Silhuettipisteytys
 - Kyynärpäämenetelmä
 - Inertia
 - Varianssi
 
 ## Johdanto
 
-[K-Means-klusterointi](https://wikipedia.org/wiki/K-means_clustering) on menetelmä, joka on peräisin signaalinkäsittelyn alalta. Sitä käytetään jakamaan ja ryhmittelemään dataa 'k' klusteriin havaintojen avulla. Jokainen havainto pyrkii ryhmittelemään tietyn datapisteen lähimpään 'keskiarvoon' eli klusterin keskipisteeseen.
+[K-Means-klusterointi](https://wikipedia.org/wiki/K-means_clustering) on signaalinkäsittelyn alalta peräisin oleva menetelmä. Sitä käytetään jakamaan dataa ryhmiin ja osioihin 'k' klusteriin havaintojen avulla. Kukin havainto auttaa ryhmittelemään datapisteen lähimpänä olevan 'keskiarvon' eli klusterin keskipisteen mukaan.
 
-Klusterit voidaan visualisoida [Voronoi-diagrammeina](https://wikipedia.org/wiki/Voronoi_diagram), jotka sisältävät pisteen (tai 'siemenen') ja sen vastaavan alueen.
+Klusterit voidaan visualisoida [Voronoi-diagrammeina](https://wikipedia.org/wiki/Voronoi_diagram), joihin sisältyy piste (eli ”siemen”) ja sitä vastaava alue. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronoi-diagrammi](../../../../translated_images/fi/voronoi.1dc1613fb0439b95.webp)
 
-> Infografiikka: [Jen Looper](https://twitter.com/jenlooper)
+> infografiikka: [Jen Looper](https://twitter.com/jenlooper)
 
-K-Means-klusterointiprosessi [etenee kolmivaiheisessa prosessissa](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+K-Means-klusterointiprosessi [etenee kolmessa vaiheessa](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algoritmi valitsee k-määrän keskipisteitä ottamalla näytteitä datasta. Tämän jälkeen se toistaa:
-    1. Se määrittää jokaisen näytteen lähimpään keskipisteeseen.
-    2. Se luo uusia keskipisteitä laskemalla kaikkien edellisiin keskipisteisiin määritettyjen näytteiden keskiarvon.
-    3. Sitten se laskee eron uusien ja vanhojen keskipisteiden välillä ja toistaa, kunnes keskipisteet vakiintuvat.
+1. Algoritmi valitsee aineistosta otantaan perustuen k keskipistettä. Tämän jälkeen se toistaa seuraavat vaiheet:
+    1. Se määrittää kunkin näytteen lähimmälle sentroidille.
+    2. Se luo uudet centroidit laskemalla kullekin edellisille centroideille määritetyistä näytteistä keskiarvon.
+    3. Sen jälkeen se laskee uusien ja vanhojen centroidien välisen eron ja toistaa vaiheet, kunnes centroidit vakiintuvat.
 
-Yksi K-Meansin käytön haittapuoli on se, että sinun täytyy määrittää 'k', eli keskipisteiden määrä. Onneksi 'kyynärpäämenetelmä' auttaa arvioimaan hyvän lähtöarvon 'k':lle. Kokeilet sitä pian.
+Yksi K-Means-menetelmän haittapuoli on, että sinun on määritettävä 'k' eli centroidien määrä. Onneksi ”kyynärpäämenetelmä” auttaa arvioimaan hyvän alkuarvon k:lle. Kokeilet sitä hetken kuluttua.
 
-## Esitiedot
+## Edellytys
 
-Työskentelet tämän oppitunnin [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb)-tiedostossa, joka sisältää datan tuonnin ja alustavan puhdistuksen, jonka teit edellisessä oppitunnissa.
+Työskentelet tämän oppitunnin [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) tiedostossa, joka sisältää edellisellä oppitunnilla tekemäsi datan tuonnin ja alustavan puhdistuksen.
 
-## Harjoitus - valmistelu
+## Harjoitus – valmistelu
 
-Aloita tarkastelemalla uudelleen kappaledataa.
+Aloita tarkastelemalla kappaledataa uudelleen.
 
-1. Luo laatikkokaavio kutsumalla `boxplot()` jokaiselle sarakkeelle:
+1. Luo laatikkokaavio kutsumalla `boxplot()` kullekin sarakkeelle:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Aloita tarkastelemalla uudelleen kappaledataa.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Tämä data on hieman meluisaa: tarkastelemalla kutakin saraketta laatikkokaaviona voit nähdä poikkeamia.
+    Tässä datassa on jonkin verran kohinaa: kun tarkastelet kutakin saraketta laatikkokaaviona, näet poikkeavia havaintoja.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/fi/boxplots.8228c29dabd0f292.webp)
 
-Voisit käydä datasetin läpi ja poistaa nämä poikkeamat, mutta se tekisi datasta melko vähäistä.
+Voisit käydä aineiston läpi ja poistaa nämä poikkeavat havainnot, mutta silloin dataa jäisi melko vähän.
 
-1. Valitse toistaiseksi, mitkä sarakkeet käytät klusterointiharjoituksessa. Valitse sarakkeet, joilla on samanlaiset vaihteluvälit, ja koodaa `artist_top_genre`-sarake numeeriseksi dataksi:
+1. Valitse tässä vaiheessa, mitä sarakkeita käytät klusterointiharjoituksessa. Valitse sarakkeita, joiden vaihteluvälit ovat samankaltaiset, ja koodaa `artist_top_genre` sarake numeeriseksi dataksi:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Voisit käydä datasetin läpi ja poistaa nämä poikkeamat, mutta se tekisi dat
     y = le.transform(y)
     ```
 
-1. Nyt sinun täytyy päättää, kuinka monta klusteria kohdistat. Tiedät, että datasetistä on erotettu kolme kappaletyyliä, joten kokeillaan kolmea:
+1. Nyt sinun on valittava, kuinka monta klusteria haluat. Tiedät, että aineistosta rajattiin esiin kolme kappaleiden lajityyppiä, joten kokeillaan kolmea:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Voisit käydä datasetin läpi ja poistaa nämä poikkeamat, mutta se tekisi dat
     y_cluster_kmeans
     ```
 
-Näet tulostettuna taulukon, jossa on ennustetut klusterit (0, 1 tai 2) jokaiselle dataframe-riville.
+Näet tulostetun taulukon, jossa on ennustetut klusterit (0, 1 tai 2) jokaiselle dataframe-riville.
 
-1. Käytä tätä taulukkoa laskeaksesi 'silhouette-pisteen':
+1. Laske tämän taulukon avulla silhuettipisteytys:
 
     ```python
     from sklearn import metrics
@@ -128,13 +128,13 @@ Näet tulostettuna taulukon, jossa on ennustetut klusterit (0, 1 tai 2) jokaisel
     score
     ```
 
-## Silhouette-pisteytys
+## Silhuettipisteytys
 
-Etsi silhouette-piste, joka on lähempänä 1:tä. Tämä piste vaihtelee -1:stä 1:een, ja jos piste on 1, klusteri on tiivis ja hyvin erotettu muista klustereista. Arvo lähellä 0:aa edustaa päällekkäisiä klustereita, joissa näytteet ovat hyvin lähellä naapuriklusterien päätösrajaa. [(Lähde)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Pyri saamaan silhuettipisteytys lähelle arvoa 1. Pisteytys vaihtelee välillä −1–1. Jos arvo on 1, klusteri on tiivis ja erottuu selvästi muista klustereista. Nollan lähellä oleva arvo tarkoittaa päällekkäisiä klustereita, joiden näytteet ovat hyvin lähellä viereisten klustereiden päätösrajaa. [(Lähde)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Meidän pisteemme on **.53**, eli keskivaiheilla. Tämä osoittaa, että datamme ei ole erityisen hyvin soveltuvaa tämän tyyppiseen klusterointiin, mutta jatketaan.
+Pisteytyksemme on **.53**, eli aivan keskivaiheilla. Tämä kertoo, ettei datamme sovellu erityisen hyvin tällaiseen klusterointiin, mutta jatketaan silti.
 
-### Harjoitus - mallin rakentaminen
+### Harjoitus – mallin rakentaminen
 
 1. Tuo `KMeans` ja aloita klusterointiprosessi.
 
@@ -149,23 +149,23 @@ Meidän pisteemme on **.53**, eli keskivaiheilla. Tämä osoittaa, että datamme
     
     ```
 
-    Tässä on muutama osa, jotka vaativat selitystä.
+    Tässä on muutama selittämisen arvoinen kohta.
 
-    > 🎓 range: Nämä ovat klusterointiprosessin iteroinnit.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Määrittää satunnaislukugeneraation keskipisteiden alustamiseen." [Lähde](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "klusterin sisäiset neliösummat" mittaa kaikkien klusterin sisällä olevien pisteiden keskipisteeseen kohdistuvan keskimääräisen etäisyyden neliön. [Lähde](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inertia: K-Means-algoritmit pyrkivät valitsemaan keskipisteet minimoimaan 'inertiaa', "mitta, kuinka sisäisesti yhtenäisiä klusterit ovat." [Lähde](https://scikit-learn.org/stable/modules/clustering.html). Arvo lisätään wcss-muuttujaan jokaisella iteroinnilla.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: [Scikit-learnissa](https://scikit-learn.org/stable/modules/clustering.html#k-means) voit käyttää 'k-means++'-optimointia, joka "alustaa keskipisteet olemaan (yleensä) kaukana toisistaan, mikä johtaa todennäköisesti parempiin tuloksiin kuin satunnainen alustus."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
 ### Kyynärpäämenetelmä
 
-Aiemmin oletit, että koska olet kohdistanut kolme kappaletyyliä, sinun pitäisi valita kolme klusteria. Mutta onko näin?
+Päätelit aiemmin, että koska kohteena on kolme kappaleiden lajityyppiä, sinun pitäisi valita kolme klusteria. Mutta pitääkö tämä paikkansa?
 
-1. Käytä 'kyynärpäämenetelmää' varmistaaksesi.
+1. Varmista asia kyynärpäämenetelmällä.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Aiemmin oletit, että koska olet kohdistanut kolme kappaletyyliä, sinun pitäis
     plt.show()
     ```
 
-    Käytä `wcss`-muuttujaa, jonka rakensit edellisessä vaiheessa, luodaksesi kaavion, joka näyttää, missä kyynärpään "taite" on, mikä osoittaa optimaalisen klusterien määrän. Ehkä se **onkin** 3!
+    Luo `wcss` edellisessä vaiheessa rakentamasi muuttujan avulla kaavio, joka näyttää, missä kyynärpään ”taitekohta” on. Se ilmaisee klustereiden optimaalisen määrän. Ehkä se **on** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/fi/elbow.72676169eed744ff.webp)
 
-## Harjoitus - klustereiden näyttäminen
+## Harjoitus – klustereiden näyttäminen
 
-1. Kokeile prosessia uudelleen, tällä kertaa asettamalla kolme klusteria, ja näytä klusterit hajontakaaviona:
+1. Kokeile prosessia uudelleen tällä kertaa asettamalla klustereiden määräksi kolme, ja näytä klusterit hajontakaaviona:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,46 +207,48 @@ Aiemmin oletit, että koska olet kohdistanut kolme kappaletyyliä, sinun pitäis
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Tämän mallin tarkkuus ei ole kovin hyvä, ja klustereiden muoto antaa vihjeen miksi.
+    Tämän mallin tarkkuus ei ole kovin hyvä, ja klustereiden muoto antaa vihjeen siitä, miksi näin on. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/fi/clusters.b635354640d8e4fd.webp)
 
-    Tämä data on liian epätasapainoista, liian vähän korreloitua ja sarakearvojen välillä on liikaa vaihtelua, jotta klusterointi onnistuisi hyvin. Itse asiassa muodostuvat klusterit ovat todennäköisesti vahvasti vaikuttuneita tai vinoutuneita yllä määrittelemiemme kolmen tyylilajin mukaan. Tämä oli oppimisprosessi!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    Scikit-learnin dokumentaatiosta voit nähdä, että tällaisella mallilla, jossa klusterit eivät ole kovin hyvin rajattuja, on 'varianssi'-ongelma:
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografiikka: Scikit-learn
+    ![problem models](../../../../translated_images/fi/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Varianssi
 
-Varianssi määritellään "keskiarvona neliöllisistä eroista keskiarvosta" [(Lähde)](https://www.mathsisfun.com/data/standard-deviation.html). Tässä klusterointiongelman kontekstissa se viittaa dataan, jossa datasetin numerot poikkeavat hieman liikaa keskiarvosta.
+Varianssi määritellään ”keskiarvosta laskettujen neliöityjen erojen keskiarvona” [(Lähde)](https://www.mathsisfun.com/data/standard-deviation.html). Tässä klusterointiongelmassa sillä tarkoitetaan sitä, että aineistomme arvot poikkeavat keskiarvosta hieman liikaa. 
 
-✅ Tämä on hyvä hetki miettiä kaikkia tapoja, joilla voisit korjata tämän ongelman. Voisitko muokata dataa hieman enemmän? Käyttää eri sarakkeita? Käyttää eri algoritmia? Vinkki: Kokeile [skaalata dataasi](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) normalisoidaksesi sen ja testataksesi muita sarakkeita.
+✅ Nyt on hyvä hetki pohtia kaikkia keinoja, joilla voisit korjata ongelman. Muokkaa dataa vielä hieman? Käytä eri sarakkeita? Kokeile toista algoritmia? Vihje: kokeile [datan skaalaamista](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) normalisoidaksesi sen ja testaa muita sarakkeita.
 
-> Kokeile tätä '[varianssilaskuria](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' ymmärtääksesi konseptia hieman paremmin.
+> Kokeile tätä ”[varianssilaskuria](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)” ymmärtääksesi käsitettä hieman paremmin.
 
 ---
 
 ## 🚀Haaste
 
-Käytä aikaa tämän notebookin parissa ja säädä parametreja. Voitko parantaa mallin tarkkuutta puhdistamalla dataa enemmän (esimerkiksi poistamalla poikkeamat)? Voit käyttää painotuksia antaaksesi enemmän painoarvoa tietyille datanäytteille. Mitä muuta voisit tehdä luodaksesi parempia klustereita?
+Käytä hetki tämän muistikirjan parissa ja säädä parametreja. Voitko parantaa mallin tarkkuutta puhdistamalla dataa vielä lisää (poistamalla esimerkiksi poikkeavia havaintoja)? Voit painottaa tiettyjä datanäytteitä. Mitä muuta voit tehdä klustereiden parantamiseksi?
 
-Vinkki: Kokeile skaalata dataasi. Notebookissa on kommentoitua koodia, joka lisää standardisoinnin, jotta datan sarakkeet muistuttaisivat toisiaan enemmän vaihteluvälin osalta. Huomaat, että vaikka silhouette-piste laskee, kyynärpääkaavion "taite" tasoittuu. Tämä johtuu siitä, että jättämällä datan skaalaamatta, data, jolla on vähemmän varianssia, saa enemmän painoarvoa. Lue lisää tästä ongelmasta [täältä](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Vihje: kokeile datan skaalaamista. Muistikirjassa on kommentoitua koodia, joka lisää standardoinnin, jotta datasarakkeiden vaihteluvälit olisivat keskenään samankaltaisempia. Huomaat, että silhuettipisteytys pienenee, mutta kyynärpääkaavion ”mutka” tasoittuu. Tämä johtuu siitä, että skaalaamattomassa datassa pienemmän varianssin data saa suuremman painoarvon. Lue tästä ongelmasta lisää [täältä](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Jälkikysely](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tutustu K-Means-simulaattoriin [kuten tähän](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Voit käyttää tätä työkalua visualisoidaksesi näytepisteitä ja määrittääksesi niiden keskipisteet. Voit muokata datan satunnaisuutta, klusterien määrää ja keskipisteiden määrää. Auttaako tämä sinua saamaan käsityksen siitä, miten data voidaan ryhmitellä?
+Tutustu K-Means-simulaattoriin [kuten tähän](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Tällä työkalulla voit visualisoida esimerkkidatapisteitä ja määrittää niiden centroidit. Voit muokata datan satunnaisuutta, klustereiden määrää ja centroidien määrää. Auttaako tämä sinua hahmottamaan, miten dataa voidaan ryhmitellä?
 
-Tutustu myös [tähän K-Means-materiaaliin](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) Stanfordilta.
+Tutustu myös [tähän K-Means-esitteeseen](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) Stanfordin yliopistolta.
 
 ## Tehtävä
 
-[Kokeile eri klusterointimenetelmiä](assignment.md)
+[Kokeile erilaisia klusterointimenetelmiä](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

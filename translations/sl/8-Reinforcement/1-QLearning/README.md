@@ -1,47 +1,47 @@
-# Uvod v učenje s krepitvijo in Q-učenje
+# Uvod v učenje z okrepitvijo in Q-učenje
 
-![Povzetek učenja s krepitvijo v strojni inteligenci v sketchnote](../../../../translated_images/sl/ml-reinforcement.94024374d63348db.webp)
-> Sketchnote avtorja [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Povzetek učenja z okrepitvijo v strojnem učenju v obliki sketchnota](../../../../translated_images/sl/ml-reinforcement.94024374d63348db.webp)
+> Sketchnote je ustvaril [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Učenje s krepitvijo vključuje tri pomembne pojme: agent, nekaj stanj in nabor dejanj za vsako stanje. Z izvajanjem dejanja v določenem stanju agent prejme nagrado. Ponovno si predstavljajte računalniško igro Super Mario. Vi ste Mario, v igralni ravni, stojite ob robu pečine. Nad vami je kovček. Vi, kot Mario, v igralni ravni, na določenem mestu ... to je vaše stanje. Premik za korak desno (dejanje) vas bo ponesel preko roba in to bi vam dalo nizko numerično oceno. Vendar pa bi pritisk na gumb za skok omogočil, da si pridobite točko in bi ostali živi. To je pozitiven izid in to bi moralo podeliti pozitivno numerično oceno.
+Učenje z okrepitvijo vključuje tri pomembne pojme: agenta, določena stanja in nabor dejanj za vsako stanje. Ko agent izvede dejanje v določenem stanju, prejme nagrado. Spet si predstavljajmo računalniško igro Super Mario. Ti si Mario, v igralni stopnji stojiš ob robu prepada. Nad tabo je kovanec. Ti kot Mario, v igralni stopnji, na določenem položaju ... to je tvoje stanje. Če se premakneš za en korak v desno (dejanje) te bo poneslo čez rob, kar bi ti prineslo nizko številčno oceno. Če pa pritisneš gumb za skok, boš osvojil točko in ostal živ. To je pozitiven izid, ki bi ti moral prinesti pozitivno številčno oceno.
 
-Z uporabo učenja s krepitvijo in simulatorja (igre) se lahko naučite igrati igro tako, da maksimizirate nagrado, ki je ostati živ in zbrati čim več točk.
+Z uporabo učenja z okrepitvijo in simulatorja (igre)se lahko naučiš igrati tako, da povečaš nagrado, ki jo predstavljata preživetje in osvojitev čim večjega števila točk.
 
-[![Uvod v učenje s krepitvijo](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
+[![Uvod v učenje z okrepitvijo](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Kliknite na sliko zgoraj, da slišite Dmitryja o učenju s krepitvijo
+> 🎥 Kliknite zgornjo sliko in prisluhnite Dmitryju, ki govori o učenju z okrepitvijo
 
-## [Predpredavalni kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
-## Predpogoji in namestitev
+## Predpogoji in nastavitev
 
-V tej lekciji bomo eksperimentirali z nekaj Python kode. Morali bi biti sposobni zagnati Jupyter Notebook iz te lekcije, bodisi na svojem računalniku ali nekje v oblaku.
+V tej lekciji bomo preizkušali nekaj kode v Pythonu. Kodo zvezka Jupyter iz te lekcije bi morali znati zagnati na svojem računalniku ali v oblaku.
 
-Lahko odprete [lekcijsko beležko](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) in sledite tej lekciji, da se jo naučite.
+Odprete lahko [zvezek z lekcijo](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) in sledite navodilom v lekciji, da ga sestavite.
 
-> **Opomba:** Če odpirate to kodo iz oblaka, morate prav tako pridobiti datoteko [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), ki se uporablja v kodi beležke. Dodajte jo v isti imenik kot beležko.
+> **Opomba:** Če to kodo odpirate v oblaku, morate pridobiti tudi [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) datoteko, ki jo uporablja koda v zvezku. Dodajte jo v isto mapo kot zvezek. Prepričajte se, da sta nameščena `numpy`, `matplotlib`in `opencv-python` nameščena (`pip install numpy matplotlib opencv-python`)saj `rlboard.py` uporablja OpenCV (`cv2`) za izris plošče.
 
 ## Uvod
 
-V tej lekciji bomo raziskovali svet **[Peter in volk](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, ki je navdihnjen z glasbeno pravljico ruske skladateljice, [Sergeja Prokofieva](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Uporabili bomo **učvrstitev učenja**, da bo Peter raziskal svoje okolje, zbiral okusne jabolke in se izogibal srečanju z volkom.
+V tej lekciji bomo raziskali svet **[Petra in volka](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, po navdihu glasbene pravljice ruskega skladatelja [Sergeja Prokofjeva](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Uporabili bomo **učenje z okrepitvijo** da bi Petru omogočili raziskovanje okolja, nabiranje okusnih jabolk in izogibanje srečanju z volkom.
 
-**Učenje s krepitvijo** (RL) je tehnika učenja, ki nam omogoča, da se naučimo optimalnega vedenja **agenta** v določenem **okolju** z izvajanjem številnih poskusov. Agent v tem okolju mora imeti določen **cilj**, definiran z **funkcijo nagrajevanja**.
+**Učenje z okrepitvijo** (Učenje z okrepitvijo) je tehnika učenja, ki nam omogoča, da se naučimo optimalnega vedenja **agenta** v določenem **okolju** z izvajanjem številnih poskusov. Agent v tem okolju bi moral imeti **cilj**, ki ga določa **funkcija nagrajevanja**.
 
 ## Okolje
 
-Zaradi preprostosti si zamislimo Peterjev svet kot kvadratno ploščo velikosti `width` x `height`, kot je ta:
+Za poenostavitev predpostavimo, da je Petrov svet kvadratna plošča velikosti `width` x `height`, takole:
 
-![Peterjevo okolje](../../../../translated_images/sl/environment.40ba3cb66256c93f.webp)
+![Petrovo okolje](../../../../translated_images/sl/environment.40ba3cb66256c93f.webp)
 
 Vsaka celica na tej plošči je lahko:
 
-* **tla**, po katerih lahko hodijo Peter in druge živali.
-* **voda**, po kateri očitno ne morete hoditi.
-* **drevo** ali **trava**, mesto kjer se lahko spočijete.
-* **jabolko**, ki predstavlja nekaj, kar bi Peter z veseljem našel, da bi se nahranil.
-* **volk**, ki je nevaren in se mu je treba izogniti.
+* **tla**, po katerih lahko hodijo Peter in druga bitja.
+* **voda**, po kateri očitno ne moreš hoditi.
+* drevo **drevo** ali **trava**, kraj, kjer si lahko odpočiješ.
+* jabolko **jabolko**, ki predstavlja nekaj, kar bi Peter z veseljem našel, da bi se nahranil.
+* volk **volk**, ki je nevaren in se mu je treba izogniti.
 
-Obstaja ločen Python modul, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), ki vsebuje kodo za delo s tem okoljem. Ker ta koda ni pomembna za razumevanje naših konceptov, bomo modul uvozili in ga uporabili za ustvarjanje vzorčne plošče (koda blok 1):
+Obstaja ločen modul Python [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), ki vsebuje kodo za delo s tem okoljem. Ker ta koda ni pomembna za razumevanje naših konceptov, bomo uvozili modul in ga uporabili za izdelavo vzorčne plošče (kodni blok 1):
 
 ```python
 from rlboard import *
@@ -52,63 +52,63 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Ta koda naj natisne sliko okolja, podobno zgornji.
+Ta koda bi morala izpisati sliko okolja, podobno zgornji.
 
-## Dejanja in politika
+## Dejanja in strategija
 
-V našem primeru je Peterjev cilj najti jabolko, pri tem pa se izogniti volku in drugim oviram. Za to lahko preprosto hodi, dokler ne najde jabolka.
+V našem primeru bi bil Petrov cilj najti jabolko, pri tem pa se izogibati volku in drugim oviram. To lahko stori tako, da se sprehaja naokrog, dokler ne najde jabolka.
 
-Zato lahko na kateri koli poziciji izbere eno od naslednjih dejanj: gor, dol, levo in desno.
+Zato lahko na vsakem položaju izbira med naslednjimi dejanji: gor, dol, levo in desno.
 
-Ta dejanja bomo definirali kot slovar in jih povezali s pari ustreznih sprememb koordinat. Na primer, premik desno (`R`) ustreza paru `(1,0)`. (koda blok 2):
+Ta dejanja bomo določili s slovarjem in jih preslikali v pare ustreznih sprememb koordinat. Premik v desno bi na primer (`R`) ustrezal paru `(1,0)`. (kodni blok 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Na kratko, strategija in cilj tega scenarija sta naslednja:
+Če povzamemo, sta strategija in cilj tega scenarija naslednja:
 
-- **Strategija**, našega agenta (Petra) je definirana s tako imenovano **politiko**. Politika je funkcija, ki vrne dejanje za katerokoli dano stanje. V našem primeru je stanje problema predstavljeno s ploščo, vključno s trenutno pozicijo igralca.
+- **Strategija**, našega agenta (Petra) je določena s tako imenovano **politiko**. Politika je funkcija, ki vrne dejanje za katero koli dano stanje. V našem primeru stanje problema predstavlja plošča, vključno s trenutnim položajem igralca.
 
-- **Cilj** učenja s krepitvijo je, da na koncu pridobimo dobro politiko, ki nam bo omogočila učinkovito reševanje problema. Kot osnovno politiko bomo upoštevali najpreprostejšo, imenovano **naključni sprehod**.
+- **Cilj**, učenja z okrepitvijo je sčasoma naučiti se dobre politike, ki nam bo omogočila učinkovito reševanje problema. Za izhodišče pa si oglejmo najpreprostejšo politiko, imenovano **naključni sprehod**.
 
 ## Naključni sprehod
 
-Najprej rešimo problem z implementacijo strategije naključnega sprehoda. Pri naključnem sprehodu bomo naključno izbirali naslednje dejanje iz dovoljenih dejanj, dokler ne pridemo do jabolka (koda blok 3).
+Najprej poskusimo rešiti problem z implementacijo strategije naključnega sprehoda. Pri naključnem sprehodu naključno izberemo naslednje dejanje med dovoljenimi dejanji, dokler ne dosežemo jabolka (kodni blok 3).
 
-1. Implementirajte naključni sprehod z naslednjo kodo:
+1. Naključni sprehod implementirajte s spodnjo kodo:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # število korakov
-        # nastavi začetni položaj
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # uspeh!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # pojedel volk ali utonil
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # naredi dejanski premik
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    Klic funkcije `walk` naj vrne dolžino ustrezne poti, ki se lahko razlikuje pri vsakem zagonu. 
+    Klic funkcije `walk` bi moral vrniti dolžino ustrezne poti, ki se lahko med posameznimi zagoni razlikuje. 
 
-1. Poženite eksperiment sprehoda večkrat (recimo 100-krat) in natisnite nastale statistike (koda blok 4):
+1. Poskus sprehoda izvedite večkrat (recimo 100-krat), nato izpišite dobljeno statistiko (kodni blok 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Najprej rešimo problem z implementacijo strategije naključnega sprehoda. Pri n
     print_statistics(random_policy)
     ```
 
-    Upoštevajte, da je povprečna dolžina poti približno 30-40 korakov, kar je precej veliko, glede na dejstvo, da je povprečna razdalja do najbližjega jabolka približno 5-6 korakov.
+    Upoštevajte, da je povprečna dolžina poti približno 30–40 korakov, kar je precej veliko, če upoštevamo, da je povprečna razdalja do najbližjega jabolka približno 5–6 korakov.
 
-    Vidite lahko tudi, kako izgleda Peterjevo gibanje med naključnim sprehodom:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Peterjev naključni sprehod](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
 ## Funkcija nagrajevanja
 
-Da bi naredili našo politiko bolj pametno, moramo razumeti, kater premiki so "boljši" od drugih. Za to moramo definirati naš cilj.
+Da bi bila naša politika pametnejša, moramo razumeti, katere poteze so »boljše« od drugih. Zato moramo določiti svoj cilj.
 
-Cilj lahko definiramo z vidika **funkcije nagrajevanja**, ki vrne neko vrednost ocene za vsako stanje. Višje število pomeni boljšo funkcijo nagrajevanja. (koda blok 5)
+Cilj lahko določimo s pomočjo **funkcije nagrajevanja**, ki bo za vsako stanje vrnila določeno vrednost ocene. Višja kot je številka, boljša je funkcija nagrajevanja. (kodni blok 5)
 
 ```python
 move_reward = -0.1
@@ -154,68 +154,68 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Zanimivo pri funkcijah nagrajevanja je, da v večini primerov *dobimo pomembno nagrado šele na koncu igre*. To pomeni, da mora naš algoritem nekako zapomniti "dobre" korake, ki vodijo do pozitivne nagrade na koncu, in povečati njihovo pomembnost. Prav tako je treba discouraged vsa dejanja, ki vodijo do slabih rezultatov.
+Zanimivo pri funkcijah nagrajevanja je, da v večini primerov *prejmemo znatno nagrado šele ob koncu igre*. To pomeni, da bi si moral naš algoritem nekako zapomniti »dobre« korake, ki vodijo do pozitivne nagrade ob koncu, in povečati njihovo pomembnost. Podobno bi bilo treba odsvetovati vse poteze, ki vodijo do slabih izidov.
 
 ## Q-učenje
 
-Algoritem, ki ga bomo obravnavali, se imenuje **Q-učenje**. V tem algoritmu je politika definirana z funkcijo (ali podatkovno strukturo), imenovano **Q-tabela**. Ta beleži "dobroto" vsakega dejanja v določenem stanju.
+Algoritem, ki ga bomo obravnavali tukaj, se imenuje **Q-učenje**. Pri tem algoritmu je politika določena s funkcijo (ali podatkovno strukturo) z imenom **tabela Q**. Zapisuje »dobrost« vsakega dejanja v danem stanju.
 
-Ime Q-tabela dobi, ker je pogosto priročno predstavljati jo kot tabelo ali večdimenzionalno matriko. Ker naša plošča ima dimenziji `width` x `height`, lahko Q-tabelo predstavimo z numpy matriko z obliko `width` x `height` x `len(actions)`: (koda blok 6)
+Imenuje se tabela Q, ker jo je pogosto priročno predstaviti kot tabelo ali večdimenzionalno polje. Ker ima naša plošča dimenzije `width` x `height`, lahko tabelo Q predstavimo s poljem numpy oblike `width` x `height` x `len(actions)`: (kodni blok 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
-Opazite, da začnemo z vsemi vrednostmi Q-tabele nastavljeno na enako vrednost, v našem primeru 0.25. To ustreza "politični random walk", saj so vsi premiki v vsakem stanju enako dobri. Q-tabelo lahko predamo funkciji `plot` za vizualizacijo tabele na plošči: `m.plot(Q)`.
+Opazite, da vse vrednosti tabele Q inicializiramo z enako vrednostjo, v našem primeru z -0,25. To ustreza politiki »naključnega sprehoda«, saj so vse poteze v posameznem stanju enako dobre. Tabelo Q lahko posredujemo funkciji `plot` za vizualizacijo tabele na plošči: `m.plot(Q)`.
 
-![Peterjevo okolje](../../../../translated_images/sl/env_init.04e8f26d2d60089e.webp)
+![Petrovo okolje](../../../../translated_images/sl/env_init.04e8f26d2d60089e.webp)
 
-V središču vsake celice je "puščica", ki kaže prednostno smer gibanja. Ker so vse smeri enake, je prikazana pika.
+Na sredini vsake celice je »puščica«, ki označuje prednostno smer gibanja. Ker so vse smeri enakovredne, je prikazana pika.
 
-Zdaj moramo zagnati simulacijo, raziskati okolje in se naučiti boljše porazdelitve vrednosti Q-tabele, kar nam bo omogočilo, da hitreje najdemo pot do jabolka.
+Zdaj moramo zagnati simulacijo, raziskati okolje in se naučiti boljše porazdelitve vrednosti tabele Q, kar nam bo omogočilo, da pot do jabolka najdemo veliko hitreje.
 
 ## Bistvo Q-učenja: Bellmanova enačba
 
-Ko začnemo z gibanjem, bo vsako dejanje imelo pripadajočo nagrado, torej lahko teoretično izberemo naslednje dejanje glede na najvišjo takojšnjo nagrado. Vendar pa v večini stanj ta poteza ne bo dosegla našega cilja - doseči jabolko, zato ne moremo takoj odločiti, katera smer je boljša.
+Ko se začnemo premikati, ima vsako dejanje ustrezno nagrado, tj. naslednje dejanje bi lahko teoretično izbrali na podlagi najvišje takojšnje nagrade. Vendar pa v večini stanj poteza ne bo dosegla našega cilja, da bi prišli do jabolka, zato ne moremo takoj presoditi, katera smer je boljša.
 
-> Zapomnite si, da ni pomemben takojšnji rezultat, ampak končni rezultat, ki ga bomo dobili na koncu simulacije.
+> Zapomnite si, da ni pomemben takojšnji izid, temveč končni izid, ki ga bomo dobili ob koncu simulacije.
 
-Da bi upoštevali to zamaknjeno nagrado, moramo uporabiti principe **[dinamičnega programiranja](https://en.wikipedia.org/wiki/Dynamic_programming)**, ki nam omogočajo rekurzivno razmišljanje o našem problemu.
+Da bi upoštevali to zakasnjeno nagrado, moramo uporabiti načela **[dinamičnega programiranja](https://en.wikipedia.org/wiki/Dynamic_programming)**, ki nam omogočajo rekurzivno razmišljanje o našem problemu.
 
-Predpostavimo, da smo sedaj v stanju *s* in želimo preiti v naslednje stanje *s'*. S tem bomo prejeli takojšnjo nagrado *r(s,a)*, definirano s funkcijo nagrajevanja, poleg tega pa še neko prihodnjo nagrado. Če predpostavimo, da naša Q-tabela pravilno odraža "privlačnost" vsakega dejanja, potem bomo v stanju *s'* izbrali dejanje *a*, ki ustreza maksimalni vrednosti *Q(s',a')*. Zato bo najboljša možna prihodnja nagrada v stanju *s* definirana kot `max`<sub>a'</sub>*Q(s',a')* (maksimum je tukaj izračunan preko vseh možnih dejanj *a'* v stanju *s'*).
+Predpostavimo, da smo zdaj v stanju *s*, in se želimo premakniti v naslednje stanje *s'*. S tem bomo prejeli takojšnjo nagrado *r(s,a)*, ki jo določa funkcija nagrajevanja, in še neko prihodnjo nagrado. Če predpostavimo, da tabela Q pravilno odraža »privlačnost« vsakega dejanja, bomo v stanju *s'* izbrali dejanje *a* ki ustreza največji vrednosti *Q(s',a')*. Torej bo najboljša mogoča prihodnja nagrada, ki jo lahko dobimo v stanju *s* določena kot `max`<sub>a'</sub>*Q(s',a')* (maksimum se tu izračuna za vsa mogoča dejanja *a'* v stanju *s'*).
 
-To daje **Bellmanovo formulo** za izračun vrednosti Q-tabele v stanju *s*, glede na dejanje *a*:
+Tako dobimo **Bellmanovo formulo** za izračun vrednosti tabele Q v stanju *s*, pri dejanju *a*:
 
-<img src="../../../../translated_images/sl/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/sl/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
-Tukaj je γ tako imenovani **faktor diskontiranja**, ki določa, v kolikšni meri naj se trenutno nagrado preferira pred prihodnjo nagrado in obratno.
+Tu je γ tako imenovani **diskontni faktor** ki določa, v kolikšni meri naj damo prednost trenutni nagradi pred prihodnjo in obratno.
 
-## Algoritem učenja
+## Učni algoritem
 
-Glede na zgornjo enačbo lahko zdaj napišemo psevdokodo za naš algoritem učenja:
+Na podlagi zgornje enačbe lahko zdaj zapišemo psevdokodo za naš učni algoritem:
 
-* Inicializiraj Q-tabelo Q z enakimi vrednostmi za vsa stanja in dejanja
-* Nastavi hitrost učenja α ← 1
-* Ponovi simulacijo večkrat
-   1. Začni na naključni poziciji
-   1. Ponovi
+* Tabelo Q inicializiraj z enakimi števili za vsa stanja in dejanja
+* Učni koeficient nastavi na α ← 1
+* Simulacijo večkrat ponovi
+   1. Začni na naključnem položaju
+   1. Ponavljaj
         1. Izberi dejanje *a* v stanju *s*
-        2. Izvedi dejanje s premikom v novo stanje *s'*
-        3. Če zasledimo pogoj konca igre ali je celotna nagrada premajhna - končaj simulacijo  
+        2. Izvedi dejanje tako, da se premakneš v novo stanje *s'*
+        3. Če naletimo na pogoj za konec igre ali je skupna nagrada premajhna, končaj simulacijo  
         4. Izračunaj nagrado *r* v novem stanju
-        5. Posodobi Q-funkcijo po Bellmanovi enačbi: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        5. Posodobi funkcijo Q v skladu z Bellmanovo enačbo: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
-        7. Posodobi skupno nagrado in znižaj α.
+        7. Posodobi skupno nagrado in zmanjšaj α.
 
-## Izkoristi vs. raziskuj
+## Izkoriščanje ali raziskovanje
 
-V zgornjem algoritmu nismo natančno določili, kako izbrati dejanje v koraku 2.1. Če dejanja izbiramo naključno, bomo naključno **raziskovali** okolje, in precej verjetno bomo pogosto umrli ter obiskali območja, kjer sicer ne bi šli. Alternativni pristop bi bil **izkoristiti** že znane vrednosti Q-tabele in tako izbrati najboljše dejanje (z višjo vrednostjo v Q-tabeli) v stanju *s*. To pa bi nas preprečilo, da bi raziskali druga stanja, zato verjetno ne bomo našli optimalne rešitve.
+V zgornjem algoritmu nismo določili, kako natančno naj izberemo dejanje v koraku 2.1. Če dejanje izberemo naključno, bomo okolje naključno **raziskovali** in verjetno bomo pogosto umrli ter raziskovali območja, kamor običajno ne bi šli. Druga možnost je, da **izkoriščamo** vrednosti tabele Q, ki jih že poznamo, in zato izberemo najboljše dejanje (z višjo vrednostjo v tabeli Q) v stanju *s*. Vendar bi nam to preprečilo raziskovanje drugih stanj, zato verjetno ne bi našli optimalne rešitve.
 
-Zato je najboljši pristop doseči ravnovesje med raziskovanjem in izkoriščanjem. To dosežemo tako, da izbiramo dejanje v stanju *s* z verjetnostmi, sorazmernimi z vrednostmi v Q-tabeli. Na začetku, ko so vrednosti Q-tabele vse enake, bi to ustrezalo naključni izbiri, vendar ko se več naučimo o našem okolju, bomo verjetneje sledili optimalni poti, hkrati pa bomo agentu dovolili, da včasih izbere neodkrito pot.
+Najbolje je torej najti ravnovesje med raziskovanjem in izkoriščanjem. To lahko dosežemo tako, da dejanje v stanju *s* izberemo z verjetnostmi, sorazmernimi z vrednostmi v tabeli Q. Na začetku, ko so vse vrednosti tabele Q enake, to ustreza naključnemu izboru. Ko pa se naučimo več o okolju, bomo verjetneje sledili optimalni poti, hkrati pa agentu občasno omogočili izbiro še neraziskane poti.
 
 ## Implementacija v Pythonu
 
-Zdaj smo pripravljeni implementirati algoritem učenja. Pred tem potrebujemo še funkcijo, ki bo pretvorila poljubna števila v Q-tabeli v vektor verjetnosti za ustrezna dejanja.
+Zdaj smo pripravljeni implementirati učni algoritem. Pred tem potrebujemo še funkcijo, ki bo poljubna števila v tabeli Q pretvorila v vektor verjetnosti za ustrezna dejanja.
 
 1. Ustvari funkcijo `probs()`:
 
@@ -226,43 +226,43 @@ Zdaj smo pripravljeni implementirati algoritem učenja. Pred tem potrebujemo še
         return v
     ```
 
-    Dodamo nekaj `eps` originalnemu vektorju, da se izognemo deljenju z 0 v začetnem primeru, ko so vse komponente vektorja enake.
+    Izvirnemu vektorju prištejemo nekaj `eps` da se v začetnem primeru, ko so vse komponente vektorja enake, izognemo deljenju z 0.
 
-Zaženimo algoritem učenja skozi 5000 poskusov, imenovanih tudi **epoh**: (koda blok 8)
+Učni algoritem zaženimo skozi 5000 poskusov, imenovanih tudi **epohe**: (kodni blok 8)
 ```python
-    for epoch in range(5000):
-    
-        # Izberi začetno točko
-        m.random_start()
-        
-        # Začni potovanje
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # dovolimo igralcu, da se premakne izven plošče, kar zaključuje epizodo
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
-Po izvedbi tega algoritma naj bi bila Q-tabela posodobljena z vrednostmi, ki določajo privlačnost različnih dejanj v vsakem koraku. Poskusimo lahko vizualizirati Q-tabelo tako, da izrišemo vektor v vsaki celici, ki kaže v želeno smer gibanja. Zaradi preprostosti narišemo majhen krog namesto konice puščice.
+Po izvedbi tega algoritma bi se morala tabela Q posodobiti z vrednostmi, ki določajo privlačnost različnih dejanj v posameznem koraku. Tabelo Q lahko poskusimo prikazati tako, da v vsaki celici izrišemo vektor, usmerjen v želeno smer gibanja. Zaradi preprostosti namesto konice puščice narišemo majhen krog.
 
-<img src="../../../../translated_images/sl/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/sl/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
 ## Preverjanje politike
 
-Ker Q-tabela našteta "privlačnost" vsakega dejanja v vsakem stanju, jo je razmeroma enostavno uporabiti za določanje učinkovite navigacije v našem svetu. V najpreprostejšem primeru lahko izberemo dejanje, ki ustreza najvišji vrednosti v Q-tabeli: (koda blok 9)
+Ker so v tabeli Q-Table navedene »privlačnosti« posameznih dejanj v posameznih stanjih, jo lahko preprosto uporabimo za določitev učinkovitega premikanja po našem svetu. V najpreprostejšem primeru izberemo dejanje, ki ustreza najvišji vrednosti v tabeli Q-Table: (kodni blok 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
-
-> Če zgornjo kodo preizkusite večkrat, boste morda opazili, da se včasih "zatakne" in morate pritisniti gumb STOP v zvezku, da jo prekinete. To se zgodi, ker so lahko situacije, ko se dve stanji "kažeta" drug na drugega glede optimalne Q-vrednosti, v tem primeru agent nenehno prehaja med tema stanji.
+> Če zgornjo kodo preizkusite večkrat, boste morda opazili, da se včasih »zatakne« in jo morate prekiniti s klikom na gumb STOP v zvezku. To se zgodi, ker lahko pride do situacij, ko dve stanji v smislu optimalne vrednosti Q »kažeta« drugo na drugo; v tem primeru se agent neskončno premika med tema stanjema.
 
 ## 🚀Izziv
 
-> **Naloga 1:** Spremenite funkcijo `walk`, da omejite največjo dolžino poti na določeno število korakov (recimo 100) in opazujte, kako zgornja koda občasno vrne to vrednost.
+> **Naloga 1:** Spremenite `walk` funkcijo tako, da omejite največjo dolžino poti na določeno število korakov (recimo 100), in opazujte, kako zgornja koda občasno vrne to vrednost.
 
-> **Naloga 2:** Spremenite funkcijo `walk` tako, da ne bo šla nazaj na kraje, kjer je že bila prej. S tem boste preprečili zanko v funkciji `walk`, vendar pa se agent lahko še vedno znajde "ujet" na mestu, iz katerega ne more pobegniti.
+> **Naloga 2:** Spremenite `walk` funkcijo tako, da se ne vrne na mesta, kjer je že bil. Tako boste preprečili `walk` neskončno ponavljanje, vendar se lahko agent še vedno »ujame« na mestu, s katerega ne more pobegniti.
 
 ## Navigacija
 
-Boljša navigacijska politika bi bila tista, ki smo jo uporabili med učenjem, ki združuje izkoriščanje in raziskovanje. V tej politiki bomo vsako dejanje izbrali z določeno verjetnostjo, sorazmerno vrednostim v Q-tabeli. Ta strategija lahko še vedno privede do tega, da agent nazaj pride na že raziskano položaj, vendar, kot vidite v spodnji kodi, to vodi do zelo kratke povprečne poti do želenega mesta (spomnite se, da `print_statistics` zažene simulacijo 100-krat): (koda blok 10)
+Boljša navigacijska strategija bi bila tista, ki smo jo uporabljali med učenjem in združuje izkoriščanje naučenega ter raziskovanje. Pri tej strategiji bomo vsako dejanje izbrali z določeno verjetnostjo, sorazmerno vrednostim v tabeli Q-Table. Zaradi te strategije se lahko agent še vedno vrne na položaj, ki ga je že raziskal, vendar, kot lahko vidite v spodnji kodi, je povprečna pot do želene lokacije zelo kratka (ne pozabite, da `print_statistics` simulacijo izvede 100-krat): (kodni blok 10)
 
 ```python
 def qpolicy(m):
@@ -297,28 +296,28 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Po zagonu te kode bi morali dobiti precej krajšo povprečno dolžino poti kot prej, v območju 3-6.
+Po zagonu te kode bi morala biti povprečna dolžina poti precej krajša kot prej, in sicer med 3 in 6.
 
-## Preučevanje procesa učenja
+## Raziskovanje učnega procesa
 
-Kot smo že omenili, je proces učenja ravnotežje med raziskovanjem in izkoriščanjem pridobljenega znanja o strukturi problema. Videli smo, da so rezultati učenja (sposobnost pomagati agentu najti kratko pot do cilja) izboljšani, vendar je tudi zanimivo opazovati, kako se povprečna dolžina poti obnaša med procesom učenja:
+Kot smo omenili, je učni proces ravnovesje med raziskovanjem in izkoriščanjem pridobljenega znanja o strukturi problemskega prostora. Videli smo, da so se rezultati učenja (zmožnost pomagati agentu najti kratko pot do cilja) izboljšali, zanimivo pa je tudi opazovati, kako se povprečna dolžina poti spreminja med učenjem:
 
-<img src="../../../../translated_images/sl/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/sl/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
-Povzetek učenja:
+Ugotovitve lahko povzamemo takole:
 
-- **Povprečna dolžina poti se povečuje**. Tukaj lahko vidimo, da se povprečna dolžina poti najprej poveča. To je verjetno posledica dejstva, da, ko ne vemo ničesar o okolju, se verjetno zataknemo v slabih stanjih, kot sta voda ali volk. Ko se več naučimo in začnemo uporabljati to znanje, lahko okolje dlje raziskujemo, vendar še ne vemo zelo dobro, kje so jabolka.
+- **Povprečna dolžina poti se poveča**. Tukaj vidimo, da se povprečna dolžina poti sprva poveča. To je verjetno zato, ker se ob nepoznavanju okolja pogosto znajdemo v neugodnih stanjih, na primer v vodi ali ob volku. Ko se naučimo več in začnemo to znanje uporabljati, lahko okolje raziskujemo dlje, vendar še vedno ne vemo dobro, kje so jabolka.
 
-- **Dolžina poti se skrajša, ko se več naučimo**. Ko se naučimo dovolj, postane agentu lažje doseči cilj in dolžina poti začne upadati. Kljub temu smo še vedno odprti za raziskovanje, zato pogosto odklonimo od najboljše poti in raziskujemo nove možnosti, zaradi česar je pot daljša od optimalne.
+- **Dolžina poti se z učenjem zmanjšuje**. Ko se naučimo dovolj, agent lažje doseže cilj in dolžina poti se začne zmanjševati. Vendar smo še vedno odprti za raziskovanje, zato pogosto zaidemo z najboljše poti in raziskujemo nove možnosti, zaradi česar je pot daljša od optimalne.
 
-- **Dolžina nenadoma naraste**. Še nekaj, kar lahko opazimo na tem grafu, je, da se je dolžina nekje nenadoma povečala. To kaže na stokastičen značaj procesa in da lahko kdaj "pokvarimo" koeficiente v Q-tabeli z prepisovanjem z novimi vrednostmi. To bi bilo idealno minimizirati z zmanjševanjem stopnje učenja (na primer proti koncu treninga prilagodimo vrednosti Q-tabele le z majhno vrednostjo).
+- **Dolžina se nenadoma poveča**. Na tem grafu opazimo tudi, da se dolžina na neki točki nenadoma poveča. To kaže na stohastično naravo procesa in na to, da lahko včasih »pokvarimo« koeficiente tabele Q-Table tako, da jih prepišemo z novimi vrednostmi. To bi bilo idealno čim bolj omejiti z zmanjšanjem stopnje učenja (na primer tako, da proti koncu učenja vrednosti v tabeli Q-Table spreminjamo le za majhno vrednost).
 
-Na splošno je pomembno vedeti, da uspeh in kakovost procesa učenja močno odvisna od parametrov, kot so stopnja učenja, upad stopnje učenja in faktor diskontiranja. Ti parametri se pogosto imenujejo **hiperparametri**, da jih razlikujemo od **parametrov**, ki jih optimiziramo med učenjem (na primer koeficienti v Q-tabeli). Proces iskanja najboljših vrednosti hiperparametrov se imenuje **optimizacija hiperparametrov** in si zasluži svojo temo.
+Na splošno si je pomembno zapomniti, da sta uspešnost in kakovost učnega procesa v veliki meri odvisni od parametrov, kot so stopnja učenja, upadanje stopnje učenja in faktor diskontiranja. Te pogosto imenujemo **hiperparametri**, da jih razlikujemo od **parametrov**, ki jih optimiziramo med učenjem (na primer koeficientov tabele Q-Table). Postopek iskanja najboljših vrednosti hiperparametrov se imenuje **optimizacija hiperparametrov**, in si zasluži posebno poglavje.
 
-## [Kvizek po predavanju](https://ff-quizzes.netlify.app/en/ml/)
+## [Preverjanje znanja po predavanju](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
-## Domača naloga 
-[Bolj realističen svet](assignment.md)
+## Naloga 
+[Bolj realistično okolje](assignment.md)
 
 ---
 

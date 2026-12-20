@@ -2,17 +2,19 @@
 
 ## Istruzioni
 
-Dai un'occhiata al [dataset Linnerud](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) in Scikit-learn. Questo dataset ha diversi [target](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): 'Consiste in tre variabili di esercizio (dati) e tre variabili fisiologiche (target) raccolte da venti uomini di mezza età in un centro fitness'.
+Dai un'occhiata al [dataset Linnerud](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) in Scikit-learn. Questo dataset ha più [variabili target](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): «È composto da tre dati relativi agli esercizi (dati) e tre variabili fisiologiche di (target) raccolte da venti uomini di mezza età in un centro fitness».
 
-Con parole tue, descrivi come creare un modello di Regressione che rappresenti graficamente la relazione tra la circonferenza della vita e il numero di sit-up eseguiti. Fai lo stesso per gli altri punti dati in questo dataset.
+Descrivi con parole tue come creare un modello di regressione che rappresenti graficamente la relazione tra la circonferenza vita e il numero di addominali eseguiti. Fai lo stesso per gli altri punti dati di questo dataset.
 
-## Rubrica
+## Rubrica di valutazione
 
-| Criteri                        | Esemplare                           | Adeguato                      | Da migliorare              |
+| Criteri                       | Eccellente                           | Adeguato                      | Da migliorare          |
 | ------------------------------ | ----------------------------------- | ----------------------------- | -------------------------- |
-| Invia un paragrafo descrittivo | Viene inviato un paragrafo ben scritto | Vengono inviate alcune frasi  | Non viene fornita alcuna descrizione |
+| Invia un paragrafo descrittivo | È stato inviato un paragrafo ben scritto | Sono state inviate alcune frasi | Non è stata fornita alcuna descrizione |
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

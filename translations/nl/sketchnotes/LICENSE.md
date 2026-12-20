@@ -1,25 +1,25 @@
-Attribution-ShareAlike 4.0 Internationaal
+Naamsvermelding-GelijkDelen 4.0 Internationaal
 
 =======================================================================
 
 Creative Commons Corporation ("Creative Commons") is geen advocatenkantoor en
-verleent geen juridische diensten of juridisch advies. Distributie van
-Creative Commons openbare licenties creëert geen advocaat-cliënt of
-andere relatie. Creative Commons stelt haar licenties en gerelateerde
-informatie beschikbaar op een "as-is" basis. Creative Commons geeft geen
-garanties met betrekking tot haar licenties, enig materiaal dat onder
-hun voorwaarden wordt gelicentieerd, of enige gerelateerde informatie.
-Creative Commons wijst alle aansprakelijkheid voor schade voortvloeiend uit
-het gebruik daarvan af voor zover mogelijk.
+verleent geen juridische diensten of juridisch advies. Verspreiding van
+de openbare licenties van Creative Commons schept geen relatie tussen advocaat en cliënt of
+een andere relatie. Creative Commons stelt zijn licenties en bijbehorende
+informatie beschikbaar op basis van "zoals deze is". Creative Commons geeft geen
+garanties met betrekking tot zijn licenties, materiaal dat onder de
+voorwaarden daarvan is gelicentieerd of enige gerelateerde informatie. Creative Commons
+wijst alle aansprakelijkheid af voor schade als gevolg van het gebruik ervan, voor zover
+wettelijk maximaal is toegestaan.
 
-Gebruik van Creative Commons Openbare Licenties
+Gebruik van openbare licenties van Creative Commons
 
-Creative Commons openbare licenties bieden een standaard set van voorwaarden die
-makers en andere rechthebbenden kunnen gebruiken om originele
-auteurswerken en ander materiaal dat onder copyright valt en bepaalde
-andere rechten zoals gespecificeerd in de onderstaande openbare licentie,
-te delen. De volgende overwegingen zijn enkel informatief, niet
-uitputtend, en maken geen deel uit van onze licenties.
+De openbare licenties van Creative Commons bieden een standaardreeks voorwaarden die
+makers en andere rechthebbenden kunnen gebruiken om
+oorspronkelijke werken en ander materiaal waarop auteursrecht rust
+en bepaalde andere rechten zoals omschreven in de onderstaande openbare licentie, te delen. De
+volgende overwegingen dienen uitsluitend ter informatie, zijn niet
+uitputtend en maken geen deel uit van onze licenties.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,95 +54,95 @@ uitputtend, en maken geen deel uit van onze licenties.
 
 =======================================================================
 
-Creative Commons Attribution-ShareAlike 4.0 Internationale Openbare
+Openbare licentie Naamsvermelding-GelijkDelen 4.0 Internationaal van Creative Commons
 Licentie
 
-Door de Gelicentieerde Rechten uit te oefenen (hieronder gedefinieerd), accepteert en stemt u
-in met de voorwaarden van deze Creative Commons
-Attribution-ShareAlike 4.0 Internationale Openbare Licentie ("Openbare
-Licentie"). Voor zover deze Openbare Licentie als een contract kan worden
-geïnterpreteerd, krijgt u de Gelicentieerde Rechten in ruil voor uw
-acceptatie van deze voorwaarden, en verleent de Licentiegever u
-dergelijke rechten in ruil voor de voordelen die de Licentiegever ontvangt
-door het beschikbaar stellen van het Gelicentieerde Materiaal onder deze
-voorwaarden.
+Door de Gelicentieerde Rechten uit te oefenen (zoals hieronder gedefinieerd), aanvaardt U en stemt U ermee in
+gebonden te zijn aan de voorwaarden van deze openbare licentie van Creative Commons
+Naamsvermelding-GelijkDelen 4.0 Internationaal ("Openbare
+Licentie"). Voor zover deze Openbare Licentie als een
+overeenkomst kan worden uitgelegd, worden de Gelicentieerde Rechten aan U verleend in ruil voor Uw
+aanvaarding van deze voorwaarden, en verleent de Licentiegever U
+deze rechten in ruil voor de voordelen die de Licentiegever ontvangt doordat
+het Gelicentieerde Materiaal onder deze voorwaarden
+beschikbaar wordt gesteld.
 
 
-Sectie 1 -- Definities.
+Artikel 1 — Definities.
 
-  a. Aangepast Materiaal betekent materiaal onderhevig aan Copyright en
-     Soortgelijke Rechten dat is afgeleid van of gebaseerd op het Gelicentieerde
-     Materiaal en waarin het Gelicentieerde Materiaal is vertaald, gewijzigd,
-     herschikt, getransformeerd of anderszins aangepast op een wijze die
-     toestemming vereist onder het Copyright en de Soortgelijke Rechten die de
-     Licentiegever bezit. Voor de doeleinden van deze Openbare Licentie,
-     wanneer het Gelicentieerde Materiaal een muzikaal werk, uitvoering, of
-     geluidsopname is, wordt Aangepast Materiaal altijd geproduceerd wanneer
-     het Gelicentieerde Materiaal gesynchroniseerd wordt in getimede relatie met een bewegend beeld.
+  a. Afgeleid Materiaal betekent materiaal waarop auteursrecht en soortgelijke
+     rechten rusten en dat is afgeleid van of gebaseerd op het Gelicentieerde Materiaal
+     en waarin het Gelicentieerde Materiaal is vertaald, gewijzigd,
+     gerangschikt, getransformeerd of anderszins bewerkt op een manier waarvoor
+     toestemming vereist is op grond van het auteursrecht en de soortgelijke rechten van de
+     Licentiegever. Voor de toepassing van deze Openbare Licentie geldt dat wanneer het Gelicentieerde
+     Materiaal een muziekwerk, uitvoering of geluidsopname is,
+     er altijd Afgeleid Materiaal ontstaat wanneer het Gelicentieerde Materiaal
+     in tijdsverband met bewegend beeld wordt gesynchroniseerd.
 
-  b. Licentie van Aanpasser betekent de licentie die u toepast op uw Copyright
-     en Soortgelijke Rechten in uw bijdragen aan Aangepast Materiaal in
-     overeenstemming met de voorwaarden van deze Openbare Licentie.
+  b. Licentie voor Afgeleid Materiaal betekent de licentie die U verleent op Uw auteursrecht
+     en soortgelijke rechten op Uw bijdragen aan Afgeleid Materiaal, overeenkomstig
+     de voorwaarden van deze Openbare Licentie.
 
-  c. BY-SA Compatibele Licentie betekent een licentie vermeld op
-     creativecommons.org/compatiblelicenses, goedgekeurd door Creative
-     Commons als in wezen gelijkwaardig aan deze Openbare Licentie.
+  c. BY-SA-compatibele licentie betekent een licentie die vermeld staat op
+     creativecommons.org/compatiblelicenses, en door Creative Commons is goedgekeurd
+     als in wezen gelijkwaardig aan deze Openbare Licentie.
 
-  d. Copyright en Soortgelijke Rechten betekent copyright en/of soortgelijke rechten
-     nauw verwant aan copyright inclusief, zonder beperking,
-     uitvoering, uitzending, geluidsopname, en Soortgelijke Database
-     Rechten, ongeacht hoe de rechten worden benoemd of
-     gecategoriseerd. Voor de doeleinden van deze Openbare Licentie vallen de rechten
-     gespecificeerd in Sectie 2(b)(1)-(2) niet onder Copyright en Soortgelijke
-     Rechten.
+  d. Auteursrecht en soortgelijke rechten betekent auteursrecht en/of soortgelijke rechten
+     die nauw verwant zijn aan het auteursrecht, waaronder, maar niet beperkt tot,
+     rechten op uitvoeringen, uitzendingen, geluidsopnamen en sui-generisdatabanken,
+     ongeacht hoe die rechten worden aangeduid of
+     ingedeeld. Voor de toepassing van deze Openbare Licentie zijn de rechten
+     zoals omschreven in artikel 2(b)(1)-(2) geen auteursrecht en soortgelijke
+     rechten.
 
-  e. Effectieve Technologische Maatregelen zijn die maatregelen die, in afwezigheid
-     van de juiste autoriteit, niet omzeild mogen worden onder wetten die
-     verplichtingen vervullen onder Artikel 11 van het WIPO Copyright
-     Verdrag aangenomen op 20 december 1996, en/of soortgelijke internationale
+  e. Effectieve Technologische Maatregelen betekent maatregelen die zonder
+     de vereiste bevoegdheid niet mogen worden omzeild op grond van wetten
+     die uitvoering geven aan artikel 11 van het WIPO-verdrag inzake auteursrecht,
+     aangenomen op 20 december 1996, en/of soortgelijke internationale
      overeenkomsten.
 
-  f. Uitzonderingen en Beperkingen betekent fair use, fair dealing, en/of
-     enige andere uitzondering of beperking op Copyright en Soortgelijke Rechten
-     die van toepassing is op uw gebruik van het Gelicentieerde Materiaal.
+  f. Uitzonderingen en Beperkingen betekent fair use, fair dealing en/of
+     elke andere uitzondering op of beperking van het auteursrecht en soortgelijke rechten
+     die van toepassing is op Uw gebruik van het Gelicentieerde Materiaal.
 
-  g. Licentie-elementen betekent de licentie-attributen vermeld in de naam
-     van een Creative Commons Openbare Licentie. De Licentie-elementen van deze
-     Openbare Licentie zijn Attribution en ShareAlike.
+  g. Licentie-elementen betekent de licentiekenmerken die worden vermeld in de naam
+     van een openbare licentie van Creative Commons. De Licentie-elementen van deze
+     Openbare Licentie zijn Naamsvermelding en GelijkDelen.
 
-  h. Gelicentieerd Materiaal betekent het artistieke of literaire werk, database,
+  h. Gelicentieerd Materiaal betekent het artistieke of literaire werk, de databank
      of ander materiaal waarop de Licentiegever deze Openbare
-     Licentie heeft toegepast.
+     Licentie van toepassing heeft verklaard.
 
-  i. Gelicentieerde Rechten betekent de rechten die u worden verleend onder
-     de voorwaarden van deze Openbare Licentie, welke beperkt zijn tot
-     alle Copyright en Soortgelijke Rechten die van toepassing zijn op uw gebruik van het
-     Gelicentieerd Materiaal en die de Licentiegever het recht heeft te licentiëren.
+  i. Gelicentieerde Rechten betekent de rechten die aan U worden verleend onderworpen aan de
+     voorwaarden van deze Openbare Licentie, en die beperkt zijn tot
+     alle auteursrechten en soortgelijke rechten die van toepassing zijn op Uw gebruik van het
+     Gelicentieerde Materiaal en waarvoor de Licentiegever bevoegd is een licentie te verlenen.
 
-  j. Licentiegever betekent de individuen of entiteiten die rechten verlenen
+  j. Licentiegever betekent de persoon(en) of rechtspersoon(en) die rechten verleent
      onder deze Openbare Licentie.
 
-  k. Delen betekent materiaal beschikbaar stellen aan het publiek via elke methode of
-     procedure die toestemming vereist onder de Gelicentieerde Rechten, zoals
-     reproductie, publieke vertoning, publieke uitvoering, distributie,
-     verspreiding, communicatie of invoer, en om het materiaal beschikbaar te maken
-     voor het publiek op manieren waarop leden van het
-     publiek toegang kunnen krijgen tot het materiaal vanaf een locatie en op een tijd
-     die zij individueel kiezen.
+  k. Delen betekent materiaal aan het publiek ter beschikking stellen met een middel of
+     werkwijze waarvoor toestemming vereist is op grond van de Gelicentieerde Rechten, zoals
+     verveelvoudiging, openbare vertoning, openbare uitvoering, verspreiding,
+     distributie, mededeling of invoer, en materiaal
+     beschikbaar stellen aan het publiek, ook op manieren waarop leden van het
+     publiek toegang kunnen krijgen tot het materiaal vanaf een plaats en op een tijdstip
+     dat zij individueel kiezen.
 
-  l. Soortgelijke Database-rechten betekent rechten anders dan copyright
-     voortvloeiend uit Richtlijn 96/9/EG van het Europees Parlement en de
-     Raad van 11 maart 1996 betreffende de rechtsbescherming van databases,
-     zoals gewijzigd en/of opgevolgd, evenals andere wezenlijk equivalente rechten
-     overal ter wereld.
+  l. Sui-generisdatabankrechten betekent andere rechten dan auteursrecht
+     die voortvloeien uit Richtlijn 96/9/EG van het Europees Parlement en de
+     Raad van 11 maart 1996 betreffende de rechtsbescherming van databanken,
+     zoals gewijzigd en/of vervangen, en andere in wezen
+     gelijkwaardige rechten waar ook ter wereld.
 
-  m. U betekent de individuele of entiteit die de Gelicentieerde Rechten
-     onder deze Openbare Licentie uitoefent. Uw heeft een overeenkomstige betekenis.
+  m. U betekent de persoon of rechtspersoon die de Gelicentieerde Rechten uitoefent
+     onder deze Openbare Licentie. Uw heeft een overeenkomstige betekenis.
 
 
-Sectie 2 -- Reikwijdte.
+Artikel 2 — Reikwijdte.
 
-  a. Licentieverlening.
+  a. Verlening van de licentie.
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -202,7 +202,7 @@ Sectie 2 -- Reikwijdte.
           the Licensor or others designated to receive attribution as
           provided in Section 3(a)(1)(A)(i).
 
-  b. Andere rechten.
+  b. Overige rechten.
 
        1. Moral rights, such as the right of integrity, are not
           licensed under this Public License, nor are publicity,
@@ -223,7 +223,7 @@ Sectie 2 -- Reikwijdte.
           reserves any right to collect such royalties.
 
 
-Sectie 3 -- Licentievoorwaarden.
+Artikel 3 — Licentievoorwaarden.
 
 Uw uitoefening van de Gelicentieerde Rechten is uitdrukkelijk onderworpen aan de
 volgende voorwaarden.
@@ -270,7 +270,7 @@ volgende voorwaarden.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. ShareAlike.
+  b. GelijkDelen.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ volgende voorwaarden.
           rights granted under the Adapter's License You apply.
 
 
-Sectie 4 -- Sui Generis Databaserechten.
+Artikel 4 — Sui-generisdatabankrechten.
 
-Waar de Gelicentieerde Rechten Sui Generis Databaserechten omvatten die
-van toepassing zijn op uw gebruik van het Gelicentieerde Materiaal:
+Wanneer de Gelicentieerde Rechten sui-generisdatabankrechten omvatten die
+van toepassing zijn op Uw gebruik van het Gelicentieerde Materiaal:
 
-  a. ter voorkoming van twijfel, verleent Sectie 2(a)(1) u het recht
-     om alle of een substantieel deel van de inhoud van de database
-     te extraheren, hergebruiken, reproduceren en delen;
+  a. ter voorkoming van twijfel verleent artikel 2(a)(1) U het recht
+     om alle of een substantieel deel van de inhoud van de databank te onttrekken, te hergebruiken, te verveelvoudigen en te Delen;
+     ;
 
-  b. als u alle of een substantieel deel van de inhoud van de database opneemt
-     in een database waarvan u Sui Generis Databaserechten heeft,
-     dan is de database waarin u Sui Generis Databaserechten heeft (maar niet
-     de individuele inhoud ervan) Aangepast Materiaal,
+  b. als U alle of een substantieel deel van de inhoud van de databank
+     opneemt in een databank waarop U sui-generisdatabankrechten bezit, dan zijn de databankrechten
+     waarop U sui-generisdatabankrechten bezit
+     Rechten (maar niet de afzonderlijke inhoud ervan) Afgeleid Materiaal,
 
      including for purposes of Section 3(b); and
-  c. U moet voldoen aan de voorwaarden in Sectie 3(a) als u alle of een substantieel deel van de inhoud van de database deelt.
+  c. U moet voldoen aan de voorwaarden in artikel 3(a) als U Delen
+     alle of een substantieel deel van de inhoud van de databank.
 
-
-Publieke Licentie aan en vervangt deze niet wanneer de Gelicentieerde
+Ter voorkoming van twijfel vormt dit artikel 4 een aanvulling op en geen
+vervanging van Uw verplichtingen onder deze Openbare Licentie wanneer de Gelicentieerde
 Rechten andere auteursrechten en soortgelijke rechten omvatten.
 
 
+Artikel 5 — Afwijzing van garanties en beperking van aansprakelijkheid.
 
-
-
-     VOOR ZOVER MOGELIJK, BIEDT DE LICENTIEVERLENER HET GELICENTIEERDE MATERIAAL
-     AAN ZOALS HET IS EN ZOALS BESCHIKBAAR, EN DOET GEEN ENKELE UITSPRAAK OF
-     GARANTIE MET BETREKKING TOT HET GELICENTIEERDE MATERIAAL, HETZIJ UITDRUKKELIJK,
-     IMPLICIET, WETTELIJK OF ANDERS. DIT INCLUSIEF, ZONDER BEPERKING, GARANTIES
-     VAN EIGENDOMSRECHT, VERHANDELBAARHEID, GESCHIKTHEID VOOR EEN BEPAALD
+  TENZIJ DE LICENTIEGEVER AFZONDERLIJK ANDERS IS OVEREENGEKOMEN, BIEDT DE
+     LICENTIEGEVER, VOOR ZOVER MOGELIJK, HET GELICENTIEERDE MATERIAAL AAN ZOALS HET IS
+     EN ZOALS HET BESCHIKBAAR IS, EN GEEFT GEEN ENKELE VERKLARING OF GARANTIE
+     MET BETREKKING TOT HET GELICENTIEERDE MATERIAAL, EXPLICIET,
+     IMPLICIET, WETTELIJK OF ANDERSZINS. DIT OMVAT, MAAR IS NIET BEPERKT TOT,
+     GARANTIES VAN EIGENDOM, VERKOOPBAARHEID, GESCHIKTHEID VOOR EEN BEPAALD
      DOEL, NIET-INBREUK, AFWEZIGHEID VAN VERBORGEN OF ANDERE GEBREKEN,
-     JUISTHEID OF DE AANWEZIGHEID OF AFWEZIGHEID VAN FOUTEN, HETZIJ BEKEND OF
-     ONTDEKBAAR. WAAR VRIJWARINGEN VAN GARANTIES NIET VOLLEDIG OF GEDEELTELIJK
-     TOEGESTAAN ZIJN, IS DEZE VRIJWARING MISSCHIEN NIET OP U VAN TOEPASSING.
+     NAUWKEURIGHEID OF DE AANWEZIGHEID OF AFWEZIGHEID VAN FOUTEN, ONGEACHT OF DIE
+     BEKEND ZIJN OF KUNNEN WORDEN ONTDEKT. WANNEER AFWIJZING VAN GARANTIES NIET
+     GEHEEL OF GEDEELTELIJK IS TOEGESTAAN, IS DEZE AFWIJZING MOGELIJK NIET OP U VAN TOEPASSING.
+
+  VOOR ZOVER MOGELIJK IS DE LICENTIEGEVER IN GEEN GEVAL AANSPRAKELIJK
+     JEGENS U OP GROND VAN ENIGE RECHTSGROND (MET INBEGRIP VAN, MAAR NIET BEPERKT TOT,
+     NALATIGHEID) OF ANDERSZINS, VOOR DIRECTE, BIJZONDERE, INDIRECTE,
+     INCIDENTELE, GEVOLG-, PUNITIEVE, EXEMPLAIRE OF ANDERE VERLIEZEN,
+     KOSTEN, UITGAVEN OF SCHADE DIE VOORTVLOEIEN UIT DEZE OPENBARE LICENTIE OF
+     HET GEBRUIK VAN HET GELICENTIEERDE MATERIAAL, ZELFS ALS DE LICENTIEGEVER
+     OP DE MOGELIJKHEID VAN DERGELIJKE VERLIEZEN, KOSTEN, UITGAVEN OF
+     SCHADE IS GEWEZEN. WANNEER BEPERKING VAN AANSPRAKELIJKHEID NIET GEHEEL OF
+     GEDEELTELIJK IS TOEGESTAAN, IS DEZE BEPERKING MOGELIJK NIET OP U VAN TOEPASSING.
+
+  c. De bovenstaande afwijzing van garanties en beperking van aansprakelijkheid
+     moeten zo worden uitgelegd dat deze, voor zover
+     mogelijk, het dichtst in de buurt komen van een absolute afwijzing en
+     uitsluiting van iedere aansprakelijkheid.
 
 
-     TEGENOVER U OP WELKE JURIDISCHE GROND DAN OOK (INCLUSIEF, ZONDER BEPERKING,
-     WANBEHEER) OF ANDERSZINS, VOOR ENIGE RECHTSTREEKSE, SPECIALE, INDIRECTE,
-     INCIDENTELE, GEVOLGSCHADE, STRAFBEPALING, EXEMPLARISCHE OF ANDERE VERLIEZEN,
-     KOSTEN, UITGAVEN OF SCHADE DIE VOORTVLOEIEN UIT DEZE PUBLIEKE LICENTIE OF
-     HET GEBRUIK VAN HET GELICENTIEERDE MATERIAAL, ZELFS INDIEN DE LICENTIEVERLENER
-     GEWAARSCHUWD IS VAN DE MOGELIJKHEID VAN DERGELIJKE VERLIEZEN, KOSTEN,
-     UITGAVEN OF SCHADE. WAAR EEN BEPERKING VAN AANSPRAKELIJKHEID NIET VOLLEDIG
-     OF GEDEELTELIJK TOEGESTAAN IS, IS DEZE BEPERKING MISSCHIEN NIET OP U VAN
-     TOEPASSING.
+Artikel 6 — Looptijd en beëindiging.
 
-  c. De vrijwaring van garanties en beperking van aansprakelijkheid zoals hierboven
-     aangegeven, zullen worden geïnterpreteerd op een wijze die, voor zover
-     mogelijk, het dichtst in de buurt komt van een absolute vrijwaring en
-     afstand van alle aansprakelijkheid.
+  a. Deze Openbare Licentie geldt gedurende de looptijd van de auteursrechten en
+     soortgelijke rechten die hierin worden gelicentieerd. Als U echter niet voldoet aan
+     deze Openbare Licentie, worden Uw rechten onder deze Openbare Licentie
+     automatisch beëindigd.
 
-
-Sectie 6 -- Duur en Beëindiging.
-
-  a. Deze Publieke Licentie geldt voor de duur van de hier gelicentieerde
-     Auteursrechten en Soortgelijke Rechten. Als u echter niet voldoet aan deze
-     Publieke Licentie, eindigen uw rechten onder deze Publieke Licentie
-     automatisch.
-
-  b. Waar uw recht op het gebruik van het Gelicentieerde Materiaal is beëindigd
-     op grond van Sectie 6(a), wordt dit hersteld:
+  b. Wanneer Uw recht om het Gelicentieerde Materiaal te gebruiken is beëindigd op grond van
+     artikel 6(a), wordt het hersteld:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ Sectie 6 -- Duur en Beëindiging.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Ter voorkoming van twijfel kan de Licentiegever het Gelicentieerde Materiaal
-     ook onder afzonderlijke voorwaarden aanbieden of op elk moment
-     stoppen met het distribueren van het Gelicentieerde Materiaal; het doen van
-     dit zal deze Publieke Licentie echter niet beëindigen.
+  c. Ter voorkoming van twijfel mag de Licentiegever het
+     Gelicentieerde Materiaal ook onder afzonderlijke voorwaarden aanbieden of de
+     verspreiding van het Gelicentieerde Materiaal op elk moment staken; dit
+     beëindigt deze Openbare Licentie echter niet.
 
-  d. Secties 1, 5, 6, 7, en 8 blijven van kracht na beëindiging van deze Publieke
-     Licentie.
-
-
-Sectie 7 -- Overige Voorwaarden en Bepalingen.
-
-  a. De Licentiegever is niet gebonden aan aanvullende of afwijkende voorwaarden
-     die door u worden gecommuniceerd, tenzij uitdrukkelijk overeengekomen.
-
-  b. Eventuele regelingen, afspraken of overeenkomsten betreffende het Gelicentieerde
-     Materiaal die hier niet zijn vermeld, zijn afzonderlijk en
-     onafhankelijk van de voorwaarden van deze Publieke Licentie.
+  d. De artikelen 1, 5, 6, 7 en 8 blijven na beëindiging van deze Openbare
+     Licentie van kracht.
 
 
-Sectie 8 -- Interpretatie.
+Artikel 7 — Overige voorwaarden.
 
-  a. Ter voorkoming van twijfel, vermindert, beperkt, beperkt deze Publieke Licentie
-     niet en mag ze niet worden geïnterpreteerd als vermindering,
-     beperking, beperking of oplegging van voorwaarden op enig gebruik van het
-     Gelicentieerde Materiaal dat wettelijk zonder toestemming onder deze Publieke
+  a. De Licentiegever is niet gebonden aan aanvullende of afwijkende
+     voorwaarden die U meedeelt, tenzij daarmee uitdrukkelijk is ingestemd.
+
+  b. Alle regelingen, afspraken of overeenkomsten met betrekking tot het
+     Gelicentieerde Materiaal die hierin niet zijn vermeld, staan los van en zijn
+     onafhankelijk van de voorwaarden van deze Openbare Licentie.
 
 
-  b. Voor zover mogelijk, wordt indien een bepaling van deze Publieke Licentie niet
-     afdwingbaar wordt geacht, deze automatisch gewijzigd naar de minimale
-     noodzakelijke mate om deze afdwingbaar te maken. Indien de bepaling niet kan
-     worden gewijzigd, zal deze worden verwijderd uit deze Publieke Licentie zonder
-     de afdwingbaarheid van de resterende voorwaarden te beïnvloeden.
+Artikel 8 — Uitlegging.
 
-  c. Geen enkele bepaling van deze Publieke Licentie wordt opgeheven en geen enkel falen
-     om te voldoen wordt geaccepteerd tenzij uitdrukkelijk overeengekomen door de
-     Licentiegever.
+  a. Ter voorkoming van twijfel doet deze Openbare Licentie geen afbreuk aan
+     en mag zij niet zo worden uitgelegd dat zij enig gebruik van het Gelicentieerde Materiaal dat wettelijk
+     zonder toestemming op grond van deze Openbare Licentie kan worden gemaakt, vermindert, beperkt of aan
+     voorwaarden onderwerpt.
 
-  d. Niets in deze Publieke Licentie vormt of mag worden geïnterpreteerd als een
-     beperking van, of afstand van, enige voorrechten en immuniteiten die gelden voor de
-     Licentiegever of u, inclusief die afkomstig zijn van juridische procedures van
-     enige jurisdictie of autoriteit.
+  b. Voor zover mogelijk wordt een bepaling van deze Openbare Licentie die
+     onafdwingbaar wordt geacht automatisch aangepast tot het
+     minimaal noodzakelijke om haar afdwingbaar te maken. Als de bepaling
+     niet kan worden aangepast, wordt zij van deze Openbare Licentie afgescheiden
+     zonder dat dit afbreuk doet aan de afdwingbaarheid van de overige voorwaarden
+     en bepalingen.
+
+  c. Er wordt geen voorwaarde van deze Openbare Licentie kwijtgescholden en er wordt geen
+     verzuim om aan de voorwaarden te voldoen aanvaard, tenzij de
+     Licentiegever daar uitdrukkelijk mee instemt.
+
+  d. Niets in deze Openbare Licentie vormt of kan worden uitgelegd
+     als een beperking van of afstand van voorrechten en immuniteiten
+     die van toepassing zijn op de Licentiegever of U, met inbegrip van immuniteiten tegen de juridische
+     procedures van enig rechtsgebied of enige autoriteit.
 
 
 =======================================================================
 
-Creative Commons is geen partij bij haar publieke
-licenties. Niettemin kan Creative Commons ervoor kiezen om een van haar publieke
-licenties toe te passen op materiaal dat zij publiceert en in die gevallen
-wordt zij beschouwd als de “Licentiegever.” De tekst van de Creative Commons
-publieke licenties is toegewijd aan het publieke domein onder de CC0 Public
+Creative Commons is geen partij bij zijn openbare
+licenties. Desondanks kan Creative Commons besluiten een van zijn
+openbare licenties toe te passen op materiaal dat het publiceert; in die gevallen
+wordt Creative Commons beschouwd als de “Licentiegever”. De tekst van de openbare licenties van Creative Commons
+is aan het publieke domein gewijd onder de CC0 Public
 Domain Dedication. Behalve voor het beperkte doel om aan te geven dat
-materiaal wordt gedeeld onder een Creative Commons publieke licentie of zoals
-anders toegestaan door de Creative Commons beleidslijnen gepubliceerd op
-creativecommons.org/policies, geeft Creative Commons geen toestemming voor het
+materiaal wordt gedeeld onder een openbare licentie van Creative Commons, of zoals
+anderszins toegestaan in het beleid van Creative Commons dat is gepubliceerd op
+creativecommons.org/policies, staat Creative Commons het
 gebruik van het handelsmerk "Creative Commons" of enig ander handelsmerk of logo
-van Creative Commons zonder haar voorafgaande schriftelijke toestemming, inclusief,
-maar niet beperkt tot, in verband met ongeautoriseerde wijzigingen
-aan een van haar publieke licenties of enige andere regelingen,
-afspraken of overeenkomsten betreffende het gebruik van gelicenseerd materiaal. Ter
-voorkoming van twijfel vormt deze alinea geen onderdeel van de
-publieke licenties.
+van Creative Commons niet toe zonder voorafgaande schriftelijke toestemming, met inbegrip van,
+maar niet beperkt tot, gebruik in verband met ongeoorloofde wijzigingen
+van een van zijn openbare licenties of andere regelingen,
+afspraken of overeenkomsten over het gebruik van gelicentieerd materiaal. Ter
+voorkoming van twijfel maakt deze alinea geen deel uit van de
+openbare licenties.
 
-Creative Commons is te contacteren via creativecommons.org.
+U kunt contact opnemen met Creative Commons via creativecommons.org.
 
 ---
 

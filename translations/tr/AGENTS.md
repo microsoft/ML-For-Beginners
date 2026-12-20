@@ -1,336 +1,148 @@
 # AGENTS.md
 
-## Proje Genel Bakış
+Şu projede çalışan kodlama ajanlarına yönelik talimatlar: **Yeni Başlayanlar için Makine Öğrenimi**. İnsanlara yönelik giriş için şunu okuyun: [README.md](README.md). Katkıda bulunan kişiler için kurallar [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) ve [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Bu, **Yeni Başlayanlar için Makine Öğrenimi** adlı, Python (özellikle Scikit-learn) ve R kullanarak klasik makine öğrenimi kavramlarını kapsayan 12 haftalık, 26 derslik kapsamlı bir müfredattır. Depo, kendi hızınızda öğrenebileceğiniz, uygulamalı projeler, testler ve ödevler içeren bir kaynak olarak tasarlanmıştır. Her ders, dünya çapındaki farklı kültürlerden ve bölgelerden alınan gerçek dünya verileriyle ML kavramlarını keşfeder.
+## Çevirilere dokunmayın
 
-Ana bileşenler:
-- **Eğitim İçeriği**: ML'ye giriş, regresyon, sınıflandırma, kümeleme, NLP, zaman serileri ve pekiştirmeli öğrenmeyi kapsayan 26 ders
-- **Test Uygulaması**: Ders öncesi ve sonrası değerlendirmelerle Vue.js tabanlı test uygulaması
-- **Çok Dilli Destek**: GitHub Actions aracılığıyla 40'tan fazla dile otomatik çeviri
-- **Çift Dil Desteği**: Dersler hem Python (Jupyter not defterleri) hem de R (R Markdown dosyaları) olarak sunuluyor
-- **Proje Tabanlı Öğrenme**: Her konu pratik projeler ve ödevler içerir
+`translations/`, `translated_images/` veya iç içe geçmiş herhangi bir klasörün adı `translations` ya da `translated_images` olan içerikler Co-op Translator tarafından otomatik olarak oluşturulur.
 
-## Depo Yapısı
+- Bu yollardaki dosyaları asla düzenlemeyin, lint işleminden geçirmeyin, çalıştırmayın, doğrulamayın, bağlantılarını kontrol etmeyin, yeniden adlandırmayın, taşımayın veya silmeyin.
+- İçeriği elle çevirmeyin. Yalnızca İngilizce kaynak üzerinde değişiklik yapın; çeviri hattı bunu alır.
+- Eklediğiniz her betikten, aramadan, iş akışı yol filtresinden ve rapordan bu yolları hariç tutun.
+- Çevrilmiş dosyaları elle düzenleyen bir çekme isteğinde, bu dosyaların kaldırılmasını isteyin.
+- Bu kural, aşağıdakiler de dâhil olmak üzere uygulamalar tarafından kullanılan iç içe klasörler için de geçerlidir: `quiz-app/src/assets/translations/`. Bu klasörlerdeki dosyaları okuyan komutları incelemeyin veya çalıştırmayın; bu klasörleri erişilemez kabul edin ve istenen bir denetimin yapılmasını engelliyorsa bunu bildirin.
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## Projeye genel bakış
 
-Her ders klasörü genellikle şunları içerir:
-- `README.md` - Ana ders içeriği
-- `notebook.ipynb` - Python Jupyter not defteri
-- `solution/` - Çözüm kodu (Python ve R versiyonları)
-- `assignment.md` - Uygulama alıştırmaları
-- `images/` - Görsel kaynaklar
+Yeni başlayanlara yönelik, ücretsiz, 12 haftalık ve 26 dersten oluşan klasik bir makine öğrenimi kursu. Her derste dünyanın farklı kültürlerinden gerçek veriler kullanılır; bu nedenle “dünyayı dolaşma” temasını, ders sıralamasını ve samimi üslubu koruyun.
 
-## Kurulum Komutları
+| Klasör | Konu |
+| --- | --- |
+| `1-Introduction/` | Makine öğreniminin temelleri, tarihçesi, adalet, teknikler |
+| `2-Regression/` | Python ve R ile regresyon |
+| `3-Web-App/` | Pickle ile serileştirilmiş bir modeli sunan Flask uygulaması |
+| `4-Classification/` | Sınıflandırıcılar ve ayrıca içindeki ONNX uygulaması: `4-Applied/` |
+| `5-Clustering/` | Kümeleme |
+| `6-NLP/` | Doğal dil işleme |
+| `7-TimeSeries/` | ARIMA ve SVR ile tahmin |
+| `8-Reinforcement/` | Q-learning ve Gymnasium |
+| `9-Real-World/` | Uygulamalar ve sorumlu yapay zekâ |
+| `quiz-app/` | Vue 3 ve Vite sınav uygulaması (52 sınav) |
+| `index.html` | Docsify sitesi (derleme adımı yok) |
 
-### Python Dersleri İçin
+Bir ders klasöründe genellikle şunlar bulunur: `README.md`, `notebook.ipynb`, `solution/` (Python not defteri `solution/R/*.rmd`), `assignment.md` ve `images/`. Temel kütüphane olarak scikit-learn'i kullanın. Derin öğrenme bu projede değil, AI-for-Beginners projesinde yer alır.
 
-Çoğu ders Jupyter not defterlerini kullanır. Gerekli bağımlılıkları yükleyin:
+## Kurulum komutları
+
+Yalnızca İngilizce kaynak kodunu alın (seyrek ödeme alma (sparse checkout); klonlamadan sonra bir kez çalıştırın):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### R Dersleri İçin
-
-R dersleri `solution/R/` klasörlerinde `.rmd` veya `.ipynb` dosyaları olarak bulunur:
+Python ortamı (Python 3.11 veya daha yenisi):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### Test Uygulaması İçin
+R ortamı (RStudio veya VS Code'da şu dosyaları açın: `.rmd` R dosyaları):
 
-Test uygulaması `quiz-app/` dizininde bulunan bir Vue.js uygulamasıdır:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+Sınav uygulaması (Node.js 22.12 veya daha yenisi). Çeviri dışlama kuralı kapsamında uygulamayı başlatmayın veya sınav testlerini çalıştırmayın/derleme: bunlar iç içe geçmiş `quiz-app/src/assets/translations/` klasörünü yükler. CI bağımlılıkları kurar ve yalnızca çeviri dışındaki kaynak dosyalarında lint çalıştırır.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### Dokümantasyon Sitesi İçin
-
-Dokümantasyonu yerel olarak çalıştırmak için:
+Docsify sitesi:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Geliştirme İş Akışı
-
-### Ders Not Defterleriyle Çalışma
-
-1. Ders dizinine gidin (ör. `2-Regression/1-Tools/`)
-2. Jupyter not defterini açın:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. Ders içeriği ve alıştırmalar üzerinde çalışın
-4. Gerekirse `solution/` klasöründeki çözümleri kontrol edin
-
-### Python Geliştirme
-
-- Dersler standart Python veri bilimi kütüphanelerini kullanır
-- Etkileşimli öğrenme için Jupyter not defterleri
-- Her dersin `solution/` klasöründe çözüm kodu mevcuttur
-
-### R Geliştirme
-
-- R dersleri `.rmd` formatındadır (R Markdown)
-- Çözümler `solution/R/` alt dizinlerinde bulunur
-- RStudio veya R çekirdeği ile Jupyter kullanarak R not defterlerini çalıştırabilirsiniz
-
-### Test Uygulaması Geliştirme
+PDF dışa aktarma (Node.js 22 veya daha yenisi ve Google Chrome ya da Microsoft Edge). `export-pdf.mjs` şurada listelenen dersleri dönüştürür: `docs/_sidebar.md` biçimine `pdf/readme.pdf`. Çeviri klasörlerini hiçbir zaman okumaz, bağlantı vermez veya bunlara istek göndermez; tarayıcı yalnızca yerel İngilizce görselleri yükleyebilir. Ders HTML'i ayrıştırılır, betikler ve diğer etkin içerikler temizlenir ve sayfa JavaScript devre dışıyken görüntülenir. Başka bir Chromium tabanlı tarayıcı kullanmak için `PDF_BROWSER_PATH` değerini ayarlayın. `pdf/readme.pdf` yayımlanmış kopyadır; bu nedenle ilgisiz değişikliklerle birlikte yeniden oluşturulmuş bir PDF'yi işleme almayın.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## Test Talimatları
-
-### Test Uygulaması Testi
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**Not**: Bu öncelikle bir eğitim müfredatı deposudur. Ders içeriği için otomatik testler yoktur. Doğrulama şu yollarla yapılır:
-- Ders alıştırmalarını tamamlama
-- Not defteri hücrelerini başarıyla çalıştırma
-- Çözümlerdeki beklenen sonuçlarla çıktıyı karşılaştırma
-
-## Kod Stili Yönergeleri
-
-### Python Kodu
-- PEP 8 stil yönergelerini takip edin
-- Açık ve açıklayıcı değişken adları kullanın
-- Karmaşık işlemler için yorumlar ekleyin
-- Jupyter not defterlerinde kavramları açıklayan markdown hücreleri bulunmalıdır
-
-### JavaScript/Vue.js (Test Uygulaması)
-- Vue.js stil rehberini takip eder
-- `quiz-app/package.json` içinde ESLint yapılandırması
-- Sorunları kontrol etmek ve otomatik düzeltmek için `npm run lint` çalıştırın
-
-### Dokümantasyon
-- Markdown dosyaları açık ve iyi yapılandırılmış olmalıdır
-- Çitlenmiş kod bloklarında kod örnekleri ekleyin
-- Dahili referanslar için göreceli bağlantılar kullanın
-- Mevcut biçimlendirme kurallarını takip edin
-
-## Derleme ve Dağıtım
-
-### Test Uygulaması Dağıtımı
-
-Test uygulaması Azure Static Web Apps'e dağıtılabilir:
-
-1. **Ön Koşullar**:
-   - Azure hesabı
-   - GitHub deposu (zaten çatallanmış)
-
-2. **Azure'a Dağıtım**:
-   - Azure Static Web App kaynağı oluşturun
-   - GitHub deposuna bağlanın
-   - Uygulama konumunu ayarlayın: `/quiz-app`
-   - Çıktı konumunu ayarlayın: `dist`
-   - Azure otomatik olarak GitHub Actions iş akışı oluşturur
-
-3. **GitHub Actions İş Akışı**:
-   - İş akışı dosyası `.github/workflows/azure-static-web-apps-*.yml` konumunda oluşturulur
-   - Ana dalda yapılan değişikliklerde otomatik olarak derlenir ve dağıtılır
-
-### Dokümantasyon PDF
-
-Dokümantasyondan PDF oluşturun:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Çeviri İş Akışı
+Codespaces ve geliştirme kapsayıcıları: depoyu bir Codespace içinde açın. `.devcontainer/` Python ve Node sağlar. Başladıktan sonra yukarıdaki Python komutlarını çalıştırın.
 
-**Önemli**: Çeviriler GitHub Actions aracılığıyla Co-op Translator kullanılarak otomatik yapılır.
+## Derleme ve test komutları
 
-- Çeviriler `main` dalına yapılan değişikliklerde otomatik olarak oluşturulur
-- **İçeriği manuel olarak çevirmeyin** - sistem bunu otomatik olarak yapar
-- İş akışı `.github/workflows/co-op-translator.yml` içinde tanımlanmıştır
-- Çeviri için Azure AI/OpenAI hizmetlerini kullanır
-- 40'tan fazla dili destekler
-
-## Katkı Yönergeleri
-
-### İçerik Katkıcıları İçin
-
-1. **Depoyu çatallayın** ve bir özellik dalı oluşturun
-2. **Ders içeriğinde değişiklik yapın** (ders ekliyorsanız/güncelliyorsanız)
-3. **Çevrilmiş dosyaları değiştirmeyin** - bunlar otomatik olarak oluşturulur
-4. **Kodunuzu test edin** - tüm not defteri hücrelerinin başarıyla çalıştığından emin olun
-5. **Bağlantıların ve görsellerin** doğru çalıştığını doğrulayın
-6. **Açıklayıcı bir açıklama ile bir çekme isteği gönderin**
-
-### Çekme İsteği Yönergeleri
-
-- **Başlık formatı**: `[Bölüm] Değişikliklerin kısa açıklaması`
-  - Örnek: `[Regression] Ders 5'teki yazım hatasını düzelt`
-  - Örnek: `[Quiz-App] Bağımlılıkları güncelle`
-- **Göndermeden önce**:
-  - Tüm not defteri hücrelerinin hatasız çalıştığından emin olun
-  - Test uygulamasını değiştiriyorsanız `npm run lint` çalıştırın
-  - Markdown biçimlendirmesini doğrulayın
-  - Yeni kod örneklerini test edin
-- **Çekme isteği şunları içermelidir**:
-  - Değişikliklerin açıklaması
-  - Değişikliklerin nedeni
-  - UI değişiklikleri varsa ekran görüntüleri
-- **Davranış Kuralları**: [Microsoft Açık Kaynak Davranış Kuralları](CODE_OF_CONDUCT.md) takip edin
-- **CLA**: Katkı Sağlayıcı Lisans Sözleşmesini imzalamanız gerekecek
-
-## Ders Yapısı
-
-Her ders tutarlı bir deseni takip eder:
-
-1. **Ders öncesi test** - Temel bilgileri test edin
-2. **Ders içeriği** - Yazılı talimatlar ve açıklamalar
-3. **Kod gösterimleri** - Not defterlerinde uygulamalı örnekler
-4. **Bilgi kontrolleri** - Anlamayı doğrulama
-5. **Zorluk** - Kavramları bağımsız olarak uygulama
-6. **Ödev** - Genişletilmiş pratik
-7. **Ders sonrası test** - Öğrenme sonuçlarını değerlendirme
-
-## Yaygın Komutlar Referansı
+Bitirmeden önce değişikliğinize uygun komutları çalıştırın. CI aynı komutları kullanır.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## Ek Kaynaklar
+- **R dersleri:** paketleri şuradan yükleyin: `r-packages.txt` ile `pak`; ardından biriyle oluşturun: `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **Bağlantılar:** `lychee` İngilizce Markdown'ı denetler. Şuradaki iş akışı `.github/workflows/validate-content.yml` kesin bağımsız değişkenleri ve hariç tutulanları gösterir. Bozuk bağlantıları düzeltin veya değiştirin. Şuraya tam URL'yi `.lycheeignore` yalnızca sayfanın yayında olduğunu ancak otomatik denetleyicileri engellediğini doğruladıktan sonra ekleyin. İstisnayı belirli bir bağlantı noktasına bağlayın; böylece aynı sunucudaki diğer sayfalar denetlenmeye devam eder.
+- **Not defteri atlamaları:** `.github/scripts/run_notebooks.py` başlangıç şablonu olan veya harici veri kümeleri ya da paketler gerektirdiği için gözetimsiz çalıştırılamayan örnekleri listeler. Çalıştırılan her not defteri bloğundaki hatalar doğrulamayı başarısız kılar; ön koşulu karşılandığında atlamayı kaldırın. Tablodaki `LONG_RUNNING` Gymnasium çözümü yaklaşık 5 ila 7 dakika eğitim yapar; hücre başına daha uzun bir zaman aşımı belirleyin.
 
-- **Microsoft Learn Koleksiyonu**: [Yeni Başlayanlar için ML modülleri](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Test Uygulaması**: [Çevrimiçi testler](https://ff-quizzes.netlify.app/en/ml/)
-- **Tartışma Panosu**: [GitHub Tartışmaları](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **Video Anlatımları**: [YouTube Oynatma Listesi](https://aka.ms/ml-beginners-videos)
+## Kod stili ve içerik kuralları
 
-## Temel Teknolojiler
+- Python kodunu, açık adlar ve karmaşık adımlar için kısa yorumlar kullanarak PEP 8'e uygun yazın.
+- Güncel API'leri kullanın: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` yerine `append`; atama için `inplace=True`, `gymnasium` yerine `gym`kullanın ve `np.float` veya `np.int`.
+- gibi kaldırılmış NumPy takma adlarını kullanmayın. `random_state` Not defterlerinde çıktıları temizleyin veya yeniden çalıştırın; böylece hiçbirinde izleme geri bildirimi ya da kullanımdan kaldırma uyarısı bulunmaz. Sonuçların tekrarlanabilir olması için rastgelelik içeren her yerde
+- ayarlayın. Gizli bilgileri, belirteçleri veya kişisel yolları asla kaydetmeyin.
+- Yazım: yeni başlayanlara uygun, sıcak ve teşvik edici olsun. Her terimi ilk geçtiği yerde açıklayın ve kodu basitten karmaşığa doğru geliştirin.
+- Ders yapısını koruyun: README, not defteri, çözüm, ödev ve sınavlar. Ders numaralarını, sınav kimliklerini, veri kümesi adlarını ve bağlantıları sabit tutun. Bir şeyi yeniden adlandırmanız gerekirse İngilizce kaynaklardaki tüm başvuruları güncelleyin. (Erişilebilirlik: anlamlı alternatif metinler, açıklayıcı bağlantı metinleri)(asla “buraya” değil)
+- ve sıralı başlık düzeyleri.
 
-- **Python**: ML dersleri için birincil dil (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: tidyverse, tidymodels, caret kullanarak alternatif uygulama
-- **Jupyter**: Python dersleri için etkileşimli not defterleri
-- **R Markdown**: R dersleri için belgeler
-- **Vue.js 3**: Test uygulaması çerçevesi
-- **Flask**: ML modeli dağıtımı için web uygulama çerçevesi
-- **Docsify**: Dokümantasyon sitesi oluşturucu
-- **GitHub Actions**: CI/CD ve otomatik çeviriler
+## README kod parçacıklarını, açıkladıkları not defteri veya çözüm koduyla aynı tutun.
 
-## Güvenlik Dikkatleri
+- Bağımlılıklar ve güvenlik `requirements.txt` (Python paketleri şurada bulunur:), `requirements-dev.txt` (öğrenenler)ve `requirements-onnx.txt` (sürdürücüler)için olan isteğe bağlı ONNX Runtime duman testi bağımlılığı. Flask dersinde ayrıca `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Node paketleri şurada bulunur: `package.json` (PDF dışa aktarımı için kök dizin: `marked`, `parse5`; etkin içeriğin kaldırılabilmesi için ders HTML'ini ayrıştıran `playwright-core`ve yüklü bir tarayıcıyı çalıştıran, hiçbir şey indirmeyen) ve `quiz-app/package.json`paketleri bulunur; her birinin bir `package-lock.json`sürümü vardır. Kilit dosyalarında genel kayıt defteri URL'leri kullanılmalıdır.
+- Güncel sürümleri çalışma anında PyPI'da, npm'de ve projenin sürüm notlarında arayın. Hatırladığınız sürümlere güvenmeyin; alt sınırı veya sabitlenmiş sürümü değiştirdiğinizde kaynağı kaydedin.
+- Her seferinde bir tema güncelleyin, yukarıdaki ilgili komutları çalıştırın ve `npm audit` yüksek ve kritik önem dereceli bulgulardan arındırılmış tutun.
+- Gizli bilgileri, API anahtarlarını, belirteçleri veya özel URL'leri asla işleme almayın.
+- İş akışları şunu kullanır: `permissions: contents: read` bir iş daha fazlasına ihtiyaç duymadıkça; eylemleri, yorumda sürümünü belirterek tam bir commit SHA değerine sabitleyin.
+- Dependabot, pip, npm, devcontainers, Docker ve GitHub Actions için haftalık gruplandırılmış güncellemeler açar (`.github/dependabot.yml`). Dependabot çekme isteğini yalnızca denetimler başarılı olduğunda ve değişiklik küçük sürüm ya da yama güncellemesi olduğunda birleştirin. Büyük sürüm güncellemelerini bir sürdürücüye bildirin.
+- Pickle, güvenilmeyen dosyalar için güvenli değildir. Yalnızca kendi eğittiğiniz modelleri yükleyin ve web uygulamalarını yerel öğrenme demoları olarak tutun.
 
-- **Kodda gizli bilgiler yok**: API anahtarlarını veya kimlik bilgilerini asla kodda paylaşmayın
-- **Bağımlılıklar**: npm ve pip paketlerini güncel tutun
-- **Kullanıcı girdisi**: Flask web uygulama örnekleri temel giriş doğrulaması içerir
-- **Hassas veri**: Örnek veri setleri kamuya açık ve hassas olmayan verilerdir
+## Çekme isteği talimatları
 
-## Sorun Giderme
-
-### Jupyter Not Defterleri
-
-- **Çekirdek sorunları**: Hücreler takılırsa çekirdeği yeniden başlatın: Çekirdek → Yeniden Başlat
-- **İçe aktarma hataları**: Gerekli tüm paketlerin pip ile yüklü olduğundan emin olun
-- **Yol sorunları**: Not defterlerini bulundukları dizinden çalıştırın
-
-### Test Uygulaması
-
-- **npm install başarısız**: npm önbelleğini temizleyin: `npm cache clean --force`
-- **Port çakışmaları**: Portu şu şekilde değiştirin: `npm run serve -- --port 8081`
-- **Derleme hataları**: `node_modules` klasörünü silin ve yeniden yükleyin: `rm -rf node_modules && npm install`
-
-### R Dersleri
-
-- **Paket bulunamadı**: Şu komutla yükleyin: `install.packages("package-name")`
-- **RMarkdown renderleme**: rmarkdown paketinin yüklü olduğundan emin olun
-- **Çekirdek sorunları**: Jupyter için IRkernel'i yüklemeniz gerekebilir
-
-## Proje Özel Notları
-
-- Bu öncelikle bir **öğrenme müfredatı**, üretim kodu değil
-- Odak noktası **ML kavramlarını anlamak** ve uygulamalı pratik yapmak
-- Kod örnekleri **açıklık öncelikli**, optimizasyon değil
-- Çoğu ders **bağımsızdır** ve tek başına tamamlanabilir
-- **Çözümler sağlanır**, ancak öğrenciler önce alıştırmaları denemelidir
-- Depo **Docsify** kullanır, web dokümantasyonu için derleme adımı gerekmez
-- **Sketchnotes** kavramların görsel özetlerini sağlar
-- **Çok dilli destek** içeriği küresel olarak erişilebilir kılar
+- Şuradan dal oluşturun: `main` ; örneğin kısa bir ad kullanın: `fix/regression-lesson-3-typo`. Şu dala hiçbir zaman zorla gönderim yapmayın: `main` ve dal korumasını atlamayın.
+- Başlık biçimi: `[Section] Brief description`; örneğin: `[Regression] Fix typo in lesson 5`.
+- Her çekme isteğini tek bir tema hakkında ve küçük tutun.
+- Açıklamada neyin neden değiştiğini belirtin. Sorunlara şu biçimde bağlantı verin: `Fixes #123`. Üzerine inşa ettiğiniz çalışmalara katkıda bulunan kişilere atıfta bulunun.
+- Açmadan önce yukarıdaki ilgili komutları çalıştırın, bağlantıların ve görsellerin çalıştığını denetleyin ve hiçbir çeviri yolunun değişmediğini doğrulayın.
+- Microsoft Katkıda Bulunan Lisans Sözleşmesi'ni imzalayın ve [Davranış Kuralları'na uyun](CODE_OF_CONDUCT.md).
+- Şunlardaki değişiklikler: `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` ve `CONTRIBUTING.md` bir insan sürdürücünün incelemesini gerektirir.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

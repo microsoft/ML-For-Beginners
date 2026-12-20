@@ -1,59 +1,59 @@
-# Introduction to classification
+# Introdushon to classification
 
-For dis four lessons, you go learn one important part of classic machine learning - _classification_. We go show you how to use different classification algorithms with one dataset wey dey talk about all di sweet cuisines for Asia and India. Hope say you dey hungry!
+For dis lesson dem, you go explore one important part of classic machine learning - _classification_. We go show you how to use different classification algorithms wit one dataset about all di beta cuisines for Asia and India. Hope say you dey hungry!
 
-![just a pinch!](../../../../translated_images/pcm/pinch.1b035ec9ba7e0d40.webp)
+![just small pinch!](../../../../translated_images/pcm/pinch.1b035ec9ba7e0d40.webp)
 
-> Make we celebrate pan-Asian cuisines for dis lessons! Image by [Jen Looper](https://twitter.com/jenlooper)
+> Celebrate pan-Asian cuisines for dis lesson dem! Image by [Jen Looper](https://twitter.com/jenlooper)
 
-Classification na one type of [supervised learning](https://wikipedia.org/wiki/Supervised_learning) wey get plenty similarity with regression techniques. If machine learning na all about predicting values or names for things by using datasets, then classification dey usually fall into two groups: _binary classification_ and _multiclass classification_.
+Classification na one kind of [supervised learning](https://wikipedia.org/wiki/Supervised_learning) wey get plenty things in common wit regression techniques. If machine learning na to predict values or names for things by using datasets, then classification dey usually fall into two groups: _binary classification_ and _multiclass classification_.
 
-[![Introduction to classification](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
+[![Introdushon to classification](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Click di image above for video: MIT's John Guttag dey explain classification
+> 🎥 Click di image wey dey above to watch video: John Guttag from MIT dey introduce classification
 
 Remember:
 
-- **Linear regression** help you predict relationship between variables and make correct predictions about where new datapoint go fall for di line. For example, you fit predict _wetin pumpkin price go be for September vs. December_.
-- **Logistic regression** help you find "binary categories": for dis price level, _dis pumpkin na orange or e no be orange_?
+- **Linear regression** help you predict di relationship between variables and make correct predictions about where new datapoint go fall compared to dat line. So, for example, you fit predict _wetin price pumpkin go cost for September compared to December_, for example.
+- **Logistic regression** help you find "binary categories": for dis price, _dis pumpkin orange or e no orange_?
 
-Classification dey use different algorithms to find other ways to determine di label or class of one data point. Make we use dis cuisine data to see whether, by looking di group of ingredients, we fit know di cuisine origin.
+Classification dey use different algorithms to find other ways to determine di label or class of one data point. Make we work wit dis cuisine data see if, by looking at one group of ingredients, we fit determine di cuisine wey e come from.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz before di lesson](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
 > ### [Dis lesson dey available for R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Introduction
 
-Classification na one of di main work wey machine learning researchers and data scientists dey do. From simple classification of binary value ("dis email na spam or e no be spam"), to complex image classification and segmentation using computer vision, e dey always useful to fit sort data into classes and ask questions about am.
+Classification na one of di main things machine learning researchers and data scientists dey do. From simple classification of one binary value ("dis email na spam or e no be spam?"), reach complex image classification and segmentation wey computer vision dey use, e always dey useful to fit sort data into classes and ask am questions.
 
-To talk di process in one more scientific way, di classification method go create one predictive model wey go help you map di relationship between input variables to output variables.
+To explain di process in a more scientific way, your classification method dey create predictive model wey allow you map di relationship between input variables and output variables.
 
 ![binary vs. multiclass classification](../../../../translated_images/pcm/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Binary vs. multiclass problems wey classification algorithms dey handle. Infographic by [Jen Looper](https://twitter.com/jenlooper)
+> Binary and multiclass problems wey classification algorithms dey handle. Infographic by [Jen Looper](https://twitter.com/jenlooper)
 
-Before we start di process to clean our data, visualize am, and prepare am for our ML tasks, make we first learn small about di different ways wey machine learning fit classify data.
+Before we start to clean our data, show am visually, and prepare am for our ML tasks, make we learn small about di different ways wey machine learning fit help classify data.
 
-From [statistics](https://wikipedia.org/wiki/Statistical_classification), classification using classic machine learning dey use features like `smoker`, `weight`, and `age` to find _di chance to get X disease_. As one supervised learning technique wey be like di regression exercises wey you don do before, your data dey labeled and di ML algorithms go use di labels to classify and predict classes (or 'features') of one dataset and assign dem to one group or outcome.
+E come from [statistics](https://wikipedia.org/wiki/Statistical_classification), classification wey dey use classic machine learning dey use features, like `smoker`, `weight`, and `age` to determine _di chance say person go develop X disease_. As supervised learning technique wey be like di regression exercises wey you do earlier, your data get labels and di ML algorithms dey use those labels to classify and predict classes (or 'features') for one dataset and put dem into one group or outcome.
 
-✅ Take small time to imagine one dataset about cuisines. Wetin multiclass model fit answer? Wetin binary model fit answer? Wetin if you wan know whether one given cuisine dey likely to use fenugreek? Wetin if you wan see whether, if dem give you one grocery bag wey get star anise, artichokes, cauliflower, and horseradish, you fit make one typical Indian dish?
+✅ Take small time imagine one dataset about cuisines. Wetin multiclass model fit answer? Wetin binary model fit answer? What if you wan determine whether one cuisine likely dey use fenugreek? What if you wan see whether, if person give you grocery bag full of star anise, artichokes, cauliflower, and horseradish, you fit make typical Indian dish?
 
 [![Crazy mystery baskets](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Click di image above for video. Di whole idea of di show 'Chopped' na di 'mystery basket' where chefs go make one dish from random ingredients. Machine learning model for don help!
+> 🎥 Click di image wey dey above to watch video. Di whole idea of di show 'Chopped' na di 'mystery basket' wey chefs must use random ingredients make one dish. Surely, ML model for don help!
 
 ## Hello 'classifier'
 
-Di question wey we wan ask for dis cuisine dataset na **multiclass question**, because we get plenty national cuisines to work with. If we get one batch of ingredients, which of di many classes di data go fit?
+Di question wey we wan ask about dis cuisine dataset na actually **multiclass question**, because we get plenty possible national cuisines to work with. If we get some ingredients, which of all dese classes di data go fit into?
 
-Scikit-learn get different algorithms wey you fit use to classify data, depending on di kind problem wey you wan solve. For di next two lessons, you go learn about some of dis algorithms.
+Scikit-learn get different algorithms wey you fit use classify data, depending on di kind of problem wey you wan solve. For di next two lessons, you go learn about some of dese algorithms.
 
 ## Exercise - clean and balance your data
 
-Di first work wey you go do before you start dis project na to clean and **balance** your data to get better results. Start with di blank _notebook.ipynb_ file wey dey di root of dis folder.
+Di first task before we start dis project na to clean your data and check how to **balance** am. Start wit di empty _notebook.ipynb_ file wey dey di root of dis folder.
 
-Di first thing wey you go install na [imblearn](https://imbalanced-learn.org/stable/). Dis na Scikit-learn package wey go help you balance di data better (you go learn more about dis work soon).
+Di first thing to install na [imblearn](https://imbalanced-learn.org/stable/). Dis na Scikit-learn package wey go help you balance di data better (you go learn more about dis task shortly).
 
 1. To install `imblearn`, run `pip install`, like dis:
 
@@ -61,7 +61,7 @@ Di first thing wey you go install na [imblearn](https://imbalanced-learn.org/sta
     pip install imblearn
     ```
 
-1. Import di packages wey you need to import your data and visualize am, also import `SMOTE` from `imblearn`.
+1. Import di packages wey you need to import your data and show am visually; also import `SMOTE` from `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,15 +71,15 @@ Di first thing wey you go install na [imblearn](https://imbalanced-learn.org/sta
     from imblearn.over_sampling import SMOTE
     ```
 
-    Now you don ready to import di data next.
+    Now everything don set to read and import di data next.
 
-1. Di next work na to import di data:
+1. Di next task na to import di data:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   Using `read_csv()` go read di content of di csv file _cusines.csv_ and put am inside di variable `df`.
+   Use `read_csv()` go read di content of di csv file _cusines.csv_ and put am inside di variable `df`.
 
 1. Check di shape of di data:
 
@@ -87,7 +87,7 @@ Di first thing wey you go install na [imblearn](https://imbalanced-learn.org/sta
     df.head()
     ```
 
-   Di first five rows go look like dis:
+   Di first five rows look like dis:
 
     ```output
     |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
@@ -99,13 +99,13 @@ Di first thing wey you go install na [imblearn](https://imbalanced-learn.org/sta
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Get info about dis data by calling `info()`:
+1. Get information about dis data by calling `info()`:
 
     ```python
     df.info()
     ```
 
-    Your output go resemble:
+    Your output go look like dis:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ Di first thing wey you go install na [imblearn](https://imbalanced-learn.org/sta
     memory usage: 7.2+ MB
     ```
 
-## Exercise - learning about cuisines
+## Exercise - learn about cuisines
 
-Now di work dey start to dey interesting. Make we find di distribution of data, per cuisine.
+Now di work dey become more interesting. Make we find out how di data dey spread across each cuisine 
 
-1. Plot di data as bars by calling `barh()`:
+1. Show di data as bars by calling `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![cuisine data distribution](../../../../translated_images/pcm/cuisine-dist.d0cc2d551abe5c25.webp)
+    ![how di cuisine data dey spread](../../../../translated_images/pcm/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    We get limited number of cuisines, but di distribution of data no dey even. You fit fix am! Before you do am, explore small more.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Find how much data dey available per cuisine and print am out:
+1. Find out how much data dey for each cuisine and print am:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Now di work dey start to dey interesting. Make we find di distribution of data, 
     print(f'korean df: {korean_df.shape}')
     ```
 
-    Di output go look like dis:
+    di output go look like dis:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Now di work dey start to dey interesting. Make we find di distribution of data, 
     korean df: (799, 385)
     ```
 
-## Discovering ingredients
+## Find out about ingredients
 
-Now you fit dig deeper into di data and learn wetin be di common ingredients for each cuisine. You go need clean out di data wey dey repeat and dey cause confusion between cuisines, so make we learn about dis problem.
+Now you fit dig deeper into di data and learn which ingredients dey common for each cuisine. You suppose remove repeated data wey dey cause confusion between cuisines, so make we learn about dis problem.
 
-1. Create one function `create_ingredient()` for Python to create one ingredient dataframe. Dis function go start by dropping one column wey no dey helpful and sort di ingredients by their count:
+1. Create one function `create_ingredient()` for Python to create ingredient dataframe. Dis function go start by dropping one column wey no help and sorting ingredients by how many times dem show:
 
     ```python
     def create_ingredient_df(df):
@@ -170,9 +170,9 @@ Now you fit dig deeper into di data and learn wetin be di common ingredients for
         return ingredient_df
     ```
 
-   Now you fit use dis function to get idea of di top ten most popular ingredients by cuisine.
+   Now you fit use dat function to find out di top ten most popular ingredients for each cuisine.
 
-1. Call `create_ingredient()` and plot am by calling `barh()`:
+1. Call `create_ingredient()` and show am by calling `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
@@ -190,7 +190,7 @@ Now you fit dig deeper into di data and learn wetin be di common ingredients for
 
     ![japanese](../../../../translated_images/pcm/japanese.30260486f2a05c46.webp)
 
-1. Now for di Chinese ingredients:
+1. Now make we check di Chinese ingredients:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
@@ -199,7 +199,7 @@ Now you fit dig deeper into di data and learn wetin be di common ingredients for
 
     ![chinese](../../../../translated_images/pcm/chinese.e62cafa5309f111a.webp)
 
-1. Plot di Indian ingredients:
+1. Show di Indian ingredients:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
@@ -208,7 +208,7 @@ Now you fit dig deeper into di data and learn wetin be di common ingredients for
 
     ![indian](../../../../translated_images/pcm/indian.2c4292002af1a1f9.webp)
 
-1. Finally, plot di Korean ingredients:
+1. Last, show di Korean ingredients:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
@@ -217,9 +217,9 @@ Now you fit dig deeper into di data and learn wetin be di common ingredients for
 
     ![korean](../../../../translated_images/pcm/korean.4a4f0274f3d9805a.webp)
 
-1. Now, drop di common ingredients wey dey cause confusion between different cuisines, by calling `drop()`:
+1. Now, drop di ingredients wey dey common pass and dey cause confusion between different cuisines, by calling `drop()`: 
 
-   Everybody like rice, garlic, and ginger!
+   Everybody like rice, garlic and ginger!
 
     ```python
     feature_df= df.drop(['cuisine','Unnamed: 0','rice','garlic','ginger'], axis=1)
@@ -231,16 +231,18 @@ Now you fit dig deeper into di data and learn wetin be di common ingredients for
 
 Now wey you don clean di data, use [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Synthetic Minority Over-sampling Technique" - to balance am.
 
-1. Call `fit_resample()`, dis strategy dey generate new samples by interpolation.
+Na only demonstration be dis: we go save di cleaned original data, no be dese synthetic samples. For di next lessons, split di data first and apply SMOTE only to di training set. If you resample before splitting, information go leak between training and test samples, and e fit make di evaluation scores look higher than dem suppose be. Di test set suppose get only original samples wit their natural class distribution. For cross-validation, use one `imblearn` pipeline so SMOTE go run only inside each training fold.
+
+1. Call `fit_resample()`, dis strategy dey create new samples through interpolation.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    By balancing your data, you go get better results when you dey classify am. Think about binary classification. If most of your data dey one class, machine learning model go dey predict dat class more often, just because e get more data for am. Balancing di data go help remove dis imbalance.
+    If you balance your data, your results go better when you classify am. Think about binary classification. If most of your data belong to one class, ML model go predict dat class more often, just because more data dey for am. Balancing di data dey correct any uneven distribution and help remove dis imbalance. 
 
-1. Now you fit check di numbers of labels per ingredient:
+1. Now you fit check how many labels dey for each ingredient:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
@@ -264,35 +266,35 @@ Now wey you don clean di data, use [SMOTE](https://imbalanced-learn.org/dev/refe
     Name: cuisine, dtype: int64
     ```
 
-    Di data dey clean, balanced, and very sweet!
+    Di data don clean well, e don balance, and e dey very delicious! 
 
-1. Di last step na to save your balanced data, including labels and features, into one new dataframe wey you fit export into one file:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. You fit look di data one more time using `transformed_df.head()` and `transformed_df.info()`. Save one copy of dis data for future lessons:
+1. Di last step na to join di original labels and cleaned features, while keeping di unbalanced data for future lessons:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Dis fresh CSV dey now for di root data folder.
+1. You fit look di data one more time by using `cleaned_df.head()` and `cleaned_df.info()`. Save one copy of dis data to use for future lessons:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    You fit find dis fresh CSV for di root data folder now.
 
 ---
 
 ## 🚀Challenge
 
-Dis curriculum get plenty interesting datasets. Check di `data` folders and see whether any dey wey fit work for binary or multi-class classification? Wetin be di questions wey you go ask for dis dataset?
+Dis curriculum get several interesting datasets. Check di `data` folders and see if any get datasets wey go work for binary or multi-class classification? Wetin you go ask about dis dataset?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz after di lesson](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
 ## Review & Self Study
 
-Explore SMOTE's API. Wetin be di use cases wey e dey best for? Wetin be di problems wey e dey solve?
+Explore SMOTE API. For which kind situations e dey work best? Which problems e dey solve?
 
 ## Assignment 
 
@@ -301,6 +303,6 @@ Explore SMOTE's API. Wetin be di use cases wey e dey best for? Wetin be di probl
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say automatik transleshion fit get mistake or no correct well. Di original dokyument wey dey for im native language na di one wey you go take as di main source. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong meaning wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

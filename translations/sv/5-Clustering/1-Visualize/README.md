@@ -1,115 +1,115 @@
 # Introduktion till klustring
 
-Klustring är en typ av [Oövervakad inlärning](https://wikipedia.org/wiki/Unsupervised_learning) som förutsätter att en dataset är oetiketterad eller att dess indata inte är kopplade till fördefinierade utdata. Den använder olika algoritmer för att sortera igenom oetiketterad data och skapa grupper baserat på mönster den upptäcker i datan.
+Klustring är en typ av [oövervakad inlärning](https://wikipedia.org/wiki/Unsupervised_learning) som förutsätter att en datamängd är omärkt eller att dess indata inte är parade med fördefinierade utdata. Den använder olika algoritmer för att sortera omärkta data och skapa grupper utifrån mönster som den urskiljer i data. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You av PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Klicka på bilden ovan för en video. Medan du studerar maskininlärning med klustring, njut av några nigerianska Dance Hall-spår – detta är en mycket uppskattad låt från 2014 av PSquare.
+> 🎥 Klicka på bilden ovan för att se en video. Medan du studerar maskininlärning med klustring kan du lyssna på några nigerianska dancehall-låtar – det här är en högt rankad låt från 2014 av PSquare.
 
-## [Förföreläsningsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Förkunskapstest](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Introduktion
 
-[Klustring](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) är mycket användbart för datautforskning. Låt oss se om det kan hjälpa till att upptäcka trender och mönster i hur nigerianska publikgrupper konsumerar musik.
+[Klustring](https://doi.org/10.1007/978-0-387-30164-8_124) är mycket användbart för datautforskning. Låt oss se om det kan hjälpa oss att upptäcka trender och mönster i hur nigeriansk publik lyssnar på musik.
 
-✅ Ta en minut och tänk på användningarna av klustring. I verkliga livet sker klustring när du har en hög med tvätt och behöver sortera ut familjemedlemmarnas kläder 🧦👕👖🩲. Inom datavetenskap sker klustring när man försöker analysera en användares preferenser eller bestämma egenskaper för någon oetiketterad dataset. Klustring hjälper på sätt och vis till att skapa ordning i kaos, som en strumplåda.
+✅ Ta en minut och fundera över hur klustring kan användas. I verkliga livet sker klustring när du har en hög med tvätt och behöver sortera familjemedlemmarnas kläder 🧦👕👖🩲. Inom datavetenskap sker klustring när man försöker analysera en användares preferenser eller fastställa egenskaperna hos en omärkt datamängd. Klustring hjälper på sätt och vis till att bringa ordning i kaos, ungefär som en strumplåda.
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![Introduktion till maskininlärning](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Klicka på bilden ovan för en video: MIT:s John Guttag introducerar klustring
+> 🎥 Klicka på bilden ovan för att se en video: John Guttag från MIT introducerar klustring
 
-I en professionell miljö kan klustring användas för att avgöra saker som marknadssegmentering, till exempel för att bestämma vilka åldersgrupper som köper vilka varor. En annan användning kan vara anomalidetektion, kanske för att upptäcka bedrägeri i en dataset med kreditkortstransaktioner. Eller så kan du använda klustring för att identifiera tumörer i en samling medicinska skanningar.
+I professionella sammanhang kan klustring användas för att fastställa exempelvis marknadssegmentering och vilka åldersgrupper som köper vilka produkter. Ett annat användningsområde är avvikelsedetektering, till exempel för att upptäcka bedrägerier i en datamängd med kreditkortstransaktioner. Du kan också använda klustring för att identifiera tumörer i en serie medicinska bildskanningar. 
 
-✅ Tänk en minut på hur du kan ha stött på klustring 'i det vilda', i bank-, e-handels- eller affärssammanhang.
+✅ Fundera en stund på hur du kan ha stött på klustring ”i verkligheten”, inom bank-, e-handels- eller affärsverksamhet.
 
-> 🎓 Intressant nog härstammar klusteranalys från antropologi och psykologi på 1930-talet. Kan du föreställa dig hur det kunde ha använts?
+> 🎓 Intressant nog uppstod klusteranalys inom antropologi och psykologi på 1930-talet. Kan du föreställa dig hur den kan ha använts?
 
-Alternativt kan du använda det för att gruppera sökresultat – till exempel efter shoppinglänkar, bilder eller recensioner. Klustring är användbart när du har en stor dataset som du vill reducera och på vilken du vill utföra mer granulär analys, så tekniken kan användas för att lära sig om data innan andra modeller konstrueras.
+Du kan också använda den för att gruppera sökresultat, till exempel efter shoppinglänkar, bilder eller recensioner. Klustring är användbart när du har en stor datamängd som du vill reducera och analysera mer detaljerat. Tekniken kan alltså användas för att lära sig mer om data innan andra modeller byggs upp.
 
-✅ När din data är organiserad i kluster tilldelar du den ett kluster-ID, och denna teknik kan vara användbar för att bevara datas integritet; du kan istället referera till en datapunkt med dess kluster-ID snarare än med mer avslöjande identifierbar data. Kan du komma på andra skäl till varför du skulle använda ett kluster-ID snarare än andra element i klustret för att identifiera det?
+✅ När dina data har ordnats i kluster tilldelar du dem ett kluster-ID. Tekniken kan vara användbar för att skydda en datamängds integritet; i stället för mer avslöjande identifierande data kan du hänvisa till en datapunkt med dess kluster-ID. Kan du komma på andra skäl till att hänvisa till ett kluster-ID i stället för andra element i klustret när du identifierar det?
 
-Fördjupa din förståelse om klustringstekniker i denna [Learn-modul](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
-## Komma igång med klustring
+Fördjupa din förståelse för klustringstekniker i den här [inlärningsmodulen](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Kom igång med klustring
 
-[Scikit-learn erbjuder ett stort urval](https://scikit-learn.org/stable/modules/clustering.html) av metoder för att utföra klustring. Vilken typ du väljer beror på ditt användningsfall. Enligt dokumentationen har varje metod olika fördelar. Här är en förenklad tabell över metoderna som stöds av Scikit-learn och deras lämpliga användningsområden:
+[Scikit-learn erbjuder ett stort urval](https://scikit-learn.org/stable/modules/clustering.html) av metoder för att utföra klustring. Vilken typ du väljer beror på ditt användningsfall. Enligt dokumentationen har varje metod olika fördelar. Här är en förenklad tabell över metoderna som Scikit-learn stöder och deras lämpliga användningsfall:
 
-| Metodnamn                   | Användningsfall                                                      |
-| :-------------------------- | :------------------------------------------------------------------ |
-| K-Means                     | allmänt ändamål, induktiv                                           |
-| Affinity propagation        | många, ojämna kluster, induktiv                                     |
-| Mean-shift                  | många, ojämna kluster, induktiv                                     |
-| Spektral klustring          | få, jämna kluster, transduktiv                                      |
-| Ward hierarkisk klustring   | många, begränsade kluster, transduktiv                              |
-| Agglomerativ klustring      | många, begränsade, icke-Euklidiska avstånd, transduktiv            |
-| DBSCAN                      | icke-plan geometri, ojämna kluster, transduktiv                    |
-| OPTICS                      | icke-plan geometri, ojämna kluster med variabel densitet, transduktiv |
-| Gaussiska blandningar       | plan geometri, induktiv                                             |
-| BIRCH                       | stor dataset med uteliggare, induktiv                               |
+| Metodnamn                  | Användningsfall                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | allmän användning, induktiv                                             |
+| Affinitetspropagering         | många ojämna kluster, induktiv                                       |
+| Mean-shift                   | många ojämna kluster, induktiv                                       |
+| Spektralklustring          | få jämna kluster, transduktiv                                       |
+| Ward-hierarkisk klustring | många begränsade kluster, transduktiv                               |
+| Agglomerativ klustring     | många begränsade kluster, icke-euklidiska avstånd, transduktiv               |
+| DBSCAN                       | icke-plan geometri, ojämna kluster, transduktiv                       |
+| OPTICS                       | icke-plan geometri, ojämna kluster med varierande täthet, transduktiv |
+| Gaussiska blandningar            | plan geometri, induktiv                                               |
+| BIRCH                        | stor datamängd med avvikare, induktiv                                 |
 
-> 🎓 Hur vi skapar kluster har mycket att göra med hur vi samlar datapunkterna till grupper. Låt oss gå igenom lite terminologi:
+> 🎓 Hur vi skapar kluster har mycket att göra med hur vi samlar datapunkterna i grupper. Låt oss gå igenom några begrepp:
 >
-> 🎓 ['Transduktiv' vs. 'induktiv'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [”Transduktiv” kontra ”induktiv”](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Transduktiv inferens härleds från observerade träningsfall som kartläggs till specifika testfall. Induktiv inferens härleds från träningsfall som kartläggs till generella regler som först därefter appliceras på testfall.
+> Transduktiv slutledning bygger på observerade träningsfall som mappas till specifika testfall. Induktiv slutledning bygger på träningsfall som mappas till allmänna regler, vilka sedan tillämpas på testfall. 
 > 
-> Exempel: Föreställ dig att du har en dataset som bara delvis är etiketterad. Några saker är 'skivor', några 'cd-skivor' och några är tomma. Din uppgift är att tilldela etiketter till de tomma. Om du väljer en induktiv metod skulle du träna en modell för att känna igen 'skivor' och 'cd-skivor' och applicera dessa etiketter på din oetiketterade data. Denna metod kommer att ha svårt att klassificera saker som faktiskt är 'kassetter'. En transduktiv metod hanterar däremot denna okända data mer effektivt då den arbetar för att gruppera liknande objekt tillsammans och därefter tilldela en etikett till gruppen. I detta fall kan kluster reflektera 'runda musiksaker' och 'fyrkantiga musiksaker'.
+> Ett exempel: Tänk dig att du har en datamängd som bara delvis är märkt. Vissa saker är ”LP-skivor”, andra är ”CD-skivor” och några saknar märkning. Din uppgift är att märka de omärkta. Om du väljer ett induktivt tillvägagångssätt tränar du en modell på ”LP-skivor” och ”CD-skivor” och tillämpar sedan dessa etiketter på dina omärkta data. Det här tillvägagångssättet har svårt att klassificera saker som faktiskt är ”kassettband”. Ett transduktivt tillvägagångssätt hanterar däremot dessa okända data mer effektivt, eftersom det grupperar liknande objekt och sedan tilldelar gruppen en etikett. I det här fallet kan klustren motsvara ”runda musikprylar” och ”fyrkantiga musikprylar”. 
 > 
-> 🎓 ['Icke-plan' vs. 'plan' geometri](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [”Icke-plan” kontra ”plan” geometri](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Härledd från matematisk terminologi, refererar icke-plan vs. plan geometri till mätning av avstånd mellan punkter med antingen 'plan' ([Euklidisk](https://wikipedia.org/wiki/Euclidean_geometry)) eller 'icke-plan' (icke-Euklidisk) geometriska metoder. 
+> Icke-plan kontra plan geometri bygger på matematisk terminologi och syftar på hur avstånden mellan punkter mäts med antingen ”plan” ([euklidiska](https://wikipedia.org/wiki/Euclidean_geometry)) eller ”icke-plan” (icke-euklidiska) geometriska metoder. 
 >
-> 'Plan' i detta sammanhang avser Euklidisk geometri (delar av vilken lärs ut som 'plan' geometri), och icke-plan avser icke-Euklidisk geometri. Vad har geometri med maskininlärning att göra? Jo, som två områden som är rotade i matematik måste det finnas ett gemensamt sätt att mäta avstånd mellan punkter i kluster, och det kan göras på ett 'plant' eller 'icke-plant' sätt beroende på datans natur. [Euklidiska avstånd](https://wikipedia.org/wiki/Euclidean_distance) mäts som längden på en linjesegment mellan två punkter. [Icke-Euklidiska avstånd](https://wikipedia.org/wiki/Non-Euclidean_geometry) mäts längs en kurva. Om din data, när den visualiseras, verkar inte existera på en plan yta kan du behöva använda en specialiserad algoritm för att hantera detta.
+>”Plan” syftar här på euklidisk geometri (som delvis lärs ut som ”plangeometri”), medan icke-plan syftar på icke-euklidisk geometri. Vad har geometri med maskininlärning att göra? Jo, eftersom båda fälten har sina rötter i matematiken måste det finnas ett gemensamt sätt att mäta avstånd mellan punkter i kluster. Det kan göras på ett ”plant” eller ”icke-plant” sätt, beroende på datans natur. [Euklidiska avstånd](https://wikipedia.org/wiki/Euclidean_distance) mäts som längden på ett linjesegment mellan två punkter. [Icke-euklidiska avstånd](https://wikipedia.org/wiki/Non-Euclidean_geometry) mäts längs en kurva. Om dina data, när de visualiseras, verkar inte ligga på ett plan kan du behöva använda en specialiserad algoritm för att hantera dem.
 >
-![Flat vs Nonflat Geometry Infographic](../../../../translated_images/sv/flat-nonflat.d1c8c6e2a96110c1.webp)
+![Infografik om plan och icke-plan geometri](../../../../translated_images/sv/flat-nonflat.d1c8c6e2a96110c1.webp)
 > Infografik av [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Avstånd'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [”Avstånd”](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Kluster definieras av deras avståndsmatris, t.ex. avstånden mellan punkterna. Detta avstånd kan mätas på några olika sätt. Euklidiska kluster definieras av medelvärdet av punktvärdena, och innehåller en 'centroid' eller central punkt. Avstånd mäts då som avståndet till den centroiden. Icke-Euklidiska avstånd refererar till 'klustroids', punkten närmast andra punkter. Klustroids kan i sin tur definieras på olika sätt.
+> Kluster definieras av sin avståndsmatris, det vill säga avstånden mellan punkterna. Dessa avstånd kan mätas på flera sätt. Euklidiska kluster definieras av medelvärdet av punktvärdena och innehåller en ”centroid”, eller mittpunkt. Avstånden mäts alltså till denna centroid. Icke-euklidiska avstånd hänvisar till ”klustroider”, den punkt som ligger närmast de andra punkterna. Klustroider kan i sin tur definieras på olika sätt.
 > 
-> 🎓 ['Begränsad'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [”Begränsad”](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Begränsad klustring](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) introducerar 'semi-övervakad' inlärning i denna oövervakade metod. Relationerna mellan punkterna markeras som 'får inte länkas' eller 'måste länkas' så vissa regler tvingas på datasetet.
+> [Begränsad klustring](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) inför ”halvövervakad” inlärning i denna oövervakade metod. Relationerna mellan punkter markeras som ”får inte länkas” eller ”måste länkas”, så att vissa regler tvingas på datamängden.
 >
->Exempel: Om en algoritm släpps lös på en samling oetiketterad eller semi-etiketterad data, kan de kluster den producerar vara av låg kvalitet. I exemplet ovan kan klustren gruppera 'runda musiksaker', 'fyrkantiga musiksaker', 'triangulära saker' och 'kakor'. Om man ger vissa begränsningar eller regler att följa ("föremålet måste vara av plast", "föremålet måste kunna producera musik") kan detta hjälpa algoritmen att göra bättre val.
+>Ett exempel: Om en algoritm släpps lös på en samling omärkta eller delvis märkta data kan klustren den skapar vara av dålig kvalitet. I exemplet ovan kan klustren gruppera ”runda musikprylar”, ”fyrkantiga musikprylar”, ”triangulära saker” och ”kakor”. Om algoritmen får vissa begränsningar eller regler att följa (”föremålet måste vara gjort av plast”, ”föremålet måste kunna spela musik”) kan det hjälpa till att ”begränsa” algoritmen så att den fattar bättre beslut.
 > 
-> 🎓 'Densitet'
+> 🎓 ”Täthet”
 > 
-> Data som är 'brusig' anses vara 'tät'. Avstånden mellan punkterna i varje kluster kan efter undersökning visa sig vara mer eller mindre täta, eller 'trånga' och därför behöver denna data analyseras med passande klustringsmetod. [Denna artikel](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) visar skillnaden mellan att använda K-Means klustring vs. HDBSCAN-algoritmer för att utforska en brusig dataset med ojämn klusterdensitet.
+> Data som är ”brusig” anses vara ”tät”. Närmare granskning kan visa att avstånden mellan punkterna i vart och ett av klustren är mer eller mindre täta, eller ”trånga”. Därför behöver dessa data analyseras med en lämplig klustringsmetod. [Den här artikeln](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) visar skillnaden mellan att använda K-Means-klustring och HDBSCAN-algoritmer för att utforska en brusig datamängd med ojämn klustertäthet.
 
 ## Klustringsalgoritmer
 
-Det finns över 100 klustringsalgoritmer, och deras användning beror på datans natur. Låt oss diskutera några av de största:
+Det finns över 100 klustringsalgoritmer, och vilken som används beror på de aktuella datans natur. Låt oss gå igenom några av de viktigaste:
 
-- **Hierarkisk klustring**. Om ett objekt klassificeras efter dess närhet till ett närliggande objekt, snarare än ett längre bort, bildas kluster baserat på medlemmarnas avstånd till och från andra objekt. Scikit-learns agglomerativa klustring är hierarkisk.
+- **Hierarkisk klustring**. Om ett objekt klassificeras utifrån närheten till ett närliggande objekt i stället för ett objekt längre bort bildas kluster utifrån medlemmarnas avstånd till och från andra objekt. Scikit-learns agglomerativa klustring är hierarkisk.
 
-   ![Hierarchical clustering Infographic](../../../../translated_images/sv/hierarchical.bf59403aa43c8c47.webp)
+   ![Infografik om hierarkisk klustring](../../../../translated_images/sv/hierarchical.bf59403aa43c8c47.webp)
    > Infografik av [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Centroidklustring**. Denna populära algoritm kräver val av 'k', alltså antalet kluster som ska bildas, varefter algoritmen bestämmer en klusters mittpunkt och samlar data runt denna punkt. [K-means klustring](https://wikipedia.org/wiki/K-means_clustering) är en populär variant av centroidklustring. Mittpunkten bestäms av närmsta medelvärde, därav namnet. Det kvadrerade avståndet från klustret minimeras.
+- **Centroidklustring**. Den här populära algoritmen kräver att man väljer ”k”, alltså antalet kluster som ska bildas. Därefter fastställer algoritmen ett klusters mittpunkt och samlar data runt den punkten. [K-means-klustring](https://wikipedia.org/wiki/K-means_clustering) är en populär variant av centroidklustring. Mittpunkten fastställs utifrån närmaste medelvärde, därav namnet. Den kvadrerade distansen från klustret minimeras.
 
-   ![Centroid clustering Infographic](../../../../translated_images/sv/centroid.097fde836cf6c918.webp)
+   ![Infografik om centroidklustring](../../../../translated_images/sv/centroid.097fde836cf6c918.webp)
    > Infografik av [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Distributionsbaserad klustring**. Baserad på statistisk modellering fokuserar distributionsbaserad klustring på att avgöra sannolikheten för att en datapunkt tillhör ett kluster och tilldela den därefter. Gaussiska blandningsmetoder tillhör denna typ.
+- **Distributionsbaserad klustring**. Distributionsbaserad klustring bygger på statistisk modellering och går ut på att fastställa sannolikheten för att en datapunkt tillhör ett kluster och tilldela den därefter. Gaussiska blandningsmetoder hör till denna typ.
 
-- **Densitetsbaserad klustring**. Datapunkter tilldelas kluster baserat på deras densitet, eller deras gruppering runt varandra. Datapunkter långt från gruppen betraktas som uteliggare eller brus. DBSCAN, Mean-shift och OPTICS tillhör denna typ av klustring.
+- **Täthetsbaserad klustring**. Datapunkter tilldelas kluster utifrån sin täthet, eller hur de grupperar sig kring varandra. Datapunkter långt från gruppen betraktas som avvikare eller brus. DBSCAN, Mean-shift och OPTICS hör till denna typ av klustring.
 
-- **Rutbaserad klustring**. För flerdimensionella dataset skapas ett rutnät och datan delas upp mellan rutnätets celler, vilket skapar kluster.
+- **Rutnätsbaserad klustring**. För flerdimensionella datamängder skapas ett rutnät och data delas upp mellan rutnätets celler, vilket skapar kluster.
 
-## Övning – klustra din data
+## Övning – klustra dina data
 
-Klustring som teknik underlättas mycket av bra visualisering, så låt oss börja med att visualisera vår musikdata. Denna övning hjälper oss att avgöra vilken av klustringsmetoderna vi bör använda mest effektivt för denna datas natur.
+Klustring som teknik underlättas mycket av god visualisering, så låt oss börja med att visualisera våra musikdata. Den här övningen hjälper oss att avgöra vilka klustringsmetoder som passar bäst för just dessa data.
 
-1. Öppna filen [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) i denna mapp.
+1. Öppna [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) filen i den här mappen.
 
-1. Importera `Seaborn`-paketet för bra datavisualisering.
+1. Importera `Seaborn` paketet för god datavisualisering.
 
     ```python
     !pip install seaborn
     ```
 
-1. Lägg till låtdata från [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Ladda en dataframe med några data om låtarna. Gör dig redo att utforska denna data genom att importera biblioteken och skriva ut datan:
+1. Lägg till låtdata från [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Läs in en dataframe med information om låtarna. Förbered dig på att utforska data genom att importera biblioteken och skriva ut data:
 
     ```python
     import matplotlib.pyplot as plt
@@ -119,7 +119,7 @@ Klustring som teknik underlättas mycket av bra visualisering, så låt oss bör
     df.head()
     ```
 
-    Kolla på de första raderna av data:
+    Kontrollera de första raderna med data:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -129,7 +129,7 @@ Klustring som teknik underlättas mycket av bra visualisering, så låt oss bör
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Få lite information om dataframe, genom att anropa `info()`:
+1. Hämta lite information om dataframe-objektet genom att anropa `info()`:
 
     ```python
     df.info()
@@ -163,7 +163,7 @@ Klustring som teknik underlättas mycket av bra visualisering, så låt oss bör
     memory usage: 66.4+ KB
     ```
 
-1. Dubbelkolla för null-värden genom att anropa `isnull()` och verifiera att summan är 0:
+1. Kontrollera igen att det inte finns några nullvärden genom att anropa `isnull()` och verifiera att summan är 0:
 
     ```python
     df.isnull().sum()
@@ -191,7 +191,7 @@ Klustring som teknik underlättas mycket av bra visualisering, så låt oss bör
     dtype: int64
     ```
 
-1. Beskriv datan:
+1. Beskriv data:
 
     ```python
     df.describe()
@@ -208,11 +208,11 @@ Klustring som teknik underlättas mycket av bra visualisering, så låt oss bör
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Om vi arbetar med klustring, en osuperviserad metod som inte kräver märkta data, varför visar vi då denna data med etiketter? I datautforskningsfasen är de användbara, men de är inte nödvändiga för att klustringsalgoritmer ska fungera. Du kan precis lika gärna ta bort kolumnrubrikerna och referera till datan via kolumnnummer.
+> 🤔 Om vi arbetar med klustring, en oövervakad metod som inte kräver etiketterade data, varför visar vi då dessa data med etiketter? De är användbara under datautforskningsfasen, men de behövs inte för att klustringsalgoritmerna ska fungera. Du kan lika gärna ta bort kolumnrubrikerna och hänvisa till data med kolumnnummer. 
 
-Titta på de allmänna värdena i datan. Notera att popularitet kan vara '0', vilket visar låtar som inte har någon ranking. Låt oss ta bort dessa strax.
+Titta på datans allmänna värden. Observera att popularity kan vara '0', vilket visar låtar som inte har någon rankning. Vi tar bort dem strax.
 
-1. Använd ett stapeldiagram för att ta reda på de mest populära genrerna:
+1. Använd ett stapeldiagram för att ta reda på de populäraste genrerna:
 
     ```python
     import seaborn as sns
@@ -224,13 +224,13 @@ Titta på de allmänna värdena i datan. Notera att popularitet kan vara '0', vi
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/sv/popular.9c48d84b3386705f.webp)
+    ![populärast](../../../../translated_images/sv/popular.9c48d84b3386705f.webp)
 
-✅ Om du vill se fler toppvärden, ändra top-`[:5]` till ett större värde, eller ta bort det för att se alla.
+✅ Om du vill se fler toppvärden ändrar du top `[:5]` till ett större värde, eller tar bort det för att se alla.
 
-Observera, när toppgenren beskrivs som 'Missing', betyder det att Spotify inte klassificerade den, så låt oss ta bort den.
+Observera att när den främsta genren anges som 'Missing' betyder det att Spotify inte har klassificerat den, så låt oss ta bort den.
 
-1. Ta bort borttappade data genom att filtrera bort den
+1. Ta bort saknade data genom att filtrera bort dem
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -245,11 +245,13 @@ Observera, när toppgenren beskrivs som 'Missing', betyder det att Spotify inte 
 
     ![most popular](../../../../translated_images/sv/all-genres.1d56ef06cefbfcd6.webp)
 
-1. De tre överlägset största genrerna dominerar denna dataset. Låt oss koncentrera oss på `afro dancehall`, `afropop`, och `nigerian pop`, samt filtrera datasetet för att ta bort något med en popularitet på 0 (vilket betyder att det inte klassificerades med en popularitet i datasetet och kan betraktas som brus för våra syften):
+1. De tre främsta genrerna dominerar datasetet med god marginal. Låt oss fokusera på `afro dancehall`, `afropop`, och `nigerian pop`och filtrera dessutom datasetet så att allt med popularitetsvärdet 0 tas bort (vilket betyder att det inte tilldelades något popularitetsvärde i datasetet och därför kan betraktas som brus i vårt sammanhang):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Observera, när toppgenren beskrivs som 'Missing', betyder det att Spotify inte 
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Gör ett snabbt test för att se om datan korrelerar på något särskilt starkt sätt:
+1. Gör ett snabbt test för att se om data korrelerar på något särskilt starkt sätt:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -265,21 +267,21 @@ Observera, när toppgenren beskrivs som 'Missing', betyder det att Spotify inte 
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/sv/correlation.a9356bb798f5eea5.webp)
+    ![korrelationer](../../../../translated_images/sv/correlation.a9356bb798f5eea5.webp)
 
-    Den enda starka korrelationen är mellan `energy` och `loudness`, vilket inte är så förvånande, eftersom hög volym oftast är ganska energiskt. Annars är korrelationerna relativt svaga. Det blir intressant att se vad en klustringsalgoritm kan göra med denna data.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Notera att korrelation innebär inte orsakssamband! Vi har bevis på korrelation men inget bevis på orsakssamband. En [rolig webbplats](https://tylervigen.com/spurious-correlations) har några visualiseringar som betonar denna poäng.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Finns det någon konvergens i detta dataset kring en låts upplevda popularitet och dansbarhet? Ett FacetGrid visar att det finns koncentriska cirklar som ligger i linje, oavsett genre. Kan det vara så att Nigerianska smaker konvergerar vid en viss nivå av dansbarhet för denna genre?
+Finns det någon konvergens i datasetet mellan en låts upplevda popularitet och dansbarhet? Ett FacetGrid visar koncentriska cirklar som ligger i linje med varandra, oavsett genre. Kan det vara så att nigeriansk musiksmak inom den här genren samlas kring en viss nivå av dansbarhet?  
 
-✅ Prova olika datapunkter (energy, loudness, speechiness) och fler eller andra musikgenrer. Vad kan du upptäcka? Ta en titt på tabellen `df.describe()` för att se den allmänna spridningen av datapunkterna.
+✅ Prova olika datapunkter (energi, ljudstyrka, talandel) och fler eller andra musikgenrer. Vad kan du upptäcka? Ta en titt på `df.describe()` tabellen för att se den allmänna spridningen av datapunkterna.
 
-### Övning - datadistribution
+### Övning – datafördelning
 
-Är dessa tre genrer signifikant olika i uppfattningen av deras dansbarhet, baserat på deras popularitet?
+Skiljer sig dessa tre genrer markant åt när det gäller hur deras dansbarhet uppfattas, baserat på populariteten?
 
-1. Undersök våra tre toppgenrer med datadistribution för popularitet och dansbarhet längs givna x- och y-axlar.
+1. Undersök datafördelningen för popularitet och dansbarhet hos våra tre främsta genrer längs en x- och y-axel.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,15 +293,15 @@ Finns det någon konvergens i detta dataset kring en låts upplevda popularitet 
     )
     ```
 
-    Du kan upptäcka koncentriska cirklar runt en allmän konvergenspunkt som visar punkternas fördelning.
+    Du kan se koncentriska cirklar kring en generell konvergenspunkt som visar datapunkternas fördelning.
 
-    > 🎓 Notera att detta exempel använder en KDE-graf (Kernel Density Estimate) som representerar datan med en kontinuerlig sannolikhetstäthetkurva. Detta gör det möjligt för oss att tolka data när vi arbetar med flera fördelningar.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Generellt ligger de tre genrerna löst i linje med varandra vad gäller popularitet och dansbarhet. Att avgöra kluster i denna löst sammanfogade data blir en utmaning:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/sv/distribution.9be11df42356ca95.webp)
 
-1. Skapa ett scatterplot:
+1. Skapa ett spridningsdiagram:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -307,29 +309,29 @@ Finns det någon konvergens i detta dataset kring en låts upplevda popularitet 
        .add_legend()
     ```
 
-    Ett scatterplot med samma axlar visar ett liknande mönster av konvergens
+    Ett spridningsdiagram med samma axlar visar ett liknande konvergensmönster
 
     ![Facetgrid](../../../../translated_images/sv/facetgrid.9b2e65ce707eba1f.webp)
 
-Generellt kan du för klustring använda scatterplots för att visa datakluster, så att behärska denna typ av visualisering är mycket användbart. I nästa lektion kommer vi ta denna filtrerade data och använda k-means klustring för att upptäcka grupper i denna data som verkar överlappa på intressanta sätt.
+I allmänhet kan du använda spridningsdiagram för att visa datakluster vid klustring, så det är mycket användbart att behärska den här typen av visualisering. I nästa lektion använder vi dessa filtrerade data och k-means-klustring för att hitta grupper i datan som verkar överlappa på intressanta sätt.
 
 ---
 
 ## 🚀Utmaning
 
-Som förberedelse för nästa lektion, gör ett diagram över de olika klustringsalgoritmer du kan upptäcka och använda i en produktionsmiljö. Vilka slags problem försöker klustringen lösa?
+Förbered dig inför nästa lektion genom att skapa ett diagram över de olika klustringsalgoritmer som du kan hitta och använda i en produktionsmiljö. Vilka typer av problem försöker klustringen lösa?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Innan du tillämpar klustringsalgoritmer, som vi har lärt oss, är det en bra idé att förstå naturen hos ditt dataset. Läs mer om detta ämne [här](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Som vi har lärt oss är det en god idé att förstå egenskaperna hos ditt dataset innan du tillämpar klustringsalgoritmer. Läs mer om detta ämne [här](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Denna hjälpsamma artikel](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) går igenom de olika sätt som olika klustringsalgoritmer beter sig, givet olika datatyper.
+[Den här användbara artikeln](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) går igenom hur olika klustringsalgoritmer beter sig med olika dataformer.
 
 ## Uppgift
 
-[Forska andra visualiseringar för klustring](assignment.md)
+[Undersök andra visualiseringar för klustring](assignment.md)
 
 ---
 

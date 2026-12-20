@@ -1,44 +1,44 @@
-# K-Means clustering
+# K-Means-clustering
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-In deze les leer je hoe je clusters kunt maken met behulp van Scikit-learn en de Nigeriaanse muziekdataset die je eerder hebt geïmporteerd. We behandelen de basisprincipes van K-Means voor clustering. Onthoud dat, zoals je in de vorige les hebt geleerd, er veel manieren zijn om met clusters te werken en dat de methode die je gebruikt afhankelijk is van je data. We gaan K-Means proberen, omdat dit de meest gebruikte clusteringtechniek is. Laten we beginnen!
+In deze les leer je hoe je clusters maakt met Scikit-learn en de Nigeriaanse muziekdataset die je eerder hebt geïmporteerd. We behandelen de basisbeginselen van K-Means-clustering. Houd er rekening mee dat er, zoals je in de vorige les hebt geleerd, veel manieren zijn om met clusters te werken en dat de methode die je gebruikt afhangt van je gegevens. We proberen K-Means, omdat dit de meestgebruikte clusteringtechniek is. Laten we beginnen!
 
-Termen die je zult leren:
+Termen waarover je meer leert:
 
-- Silhouettescore
-- Elbow-methode
+- Silhouetscore
+- Elleboogmethode
 - Inertie
 - Variantie
 
-## Introductie
+## Inleiding
 
-[K-Means Clustering](https://wikipedia.org/wiki/K-means_clustering) is een methode afkomstig uit het domein van signaalverwerking. Het wordt gebruikt om groepen data te verdelen en te partitioneren in 'k' clusters met behulp van een reeks observaties. Elke observatie werkt om een gegeven datapunt te groeperen bij het dichtstbijzijnde 'gemiddelde', of het middelpunt van een cluster.
+[K-Means-clustering](https://wikipedia.org/wiki/K-means_clustering) is een methode die is afgeleid van het domein van signaalverwerking. Deze wordt gebruikt om groepen gegevens met behulp van een reeks waarnemingen in 'k' clusters te verdelen en op te splitsen. Elke waarneming helpt een bepaald datapunt toe te wijzen aan het dichtstbijzijnde 'gemiddelde', ofwel het middelpunt van een cluster.
 
-De clusters kunnen worden gevisualiseerd als [Voronoi-diagrammen](https://wikipedia.org/wiki/Voronoi_diagram), die een punt (of 'zaad') en de bijbehorende regio bevatten.
+De clusters kunnen worden weergegeven als [Voronoi-diagrammen](https://wikipedia.org/wiki/Voronoi_diagram), die een punt bevatten (of 'zaadpunt') en het bijbehorende gebied. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronoi-diagram](../../../../translated_images/nl/voronoi.1dc1613fb0439b95.webp)
 
-> infographic door [Jen Looper](https://twitter.com/jenlooper)
+> infographic van [Jen Looper](https://twitter.com/jenlooper)
 
-Het K-Means clusteringproces [wordt uitgevoerd in een driestapsproces](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Het K-Means-clusterproces [wordt in drie stappen uitgevoerd](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Het algoritme selecteert een k-aantal middelpuntpunten door te sampelen uit de dataset. Daarna herhaalt het:
-    1. Het wijst elke sample toe aan het dichtstbijzijnde middelpunt.
-    2. Het creëert nieuwe middelpunten door de gemiddelde waarde te nemen van alle samples die aan de vorige middelpunten zijn toegewezen.
-    3. Vervolgens berekent het het verschil tussen de nieuwe en oude middelpunten en herhaalt dit totdat de middelpunten gestabiliseerd zijn.
+1. Het algoritme selecteert k middelpunten door steekproeven uit de dataset te nemen. Daarna doorloopt het de volgende stappen:
+    1. Het wijst elke steekproef toe aan het dichtstbijzijnde zwaartepunt.
+    2. Het maakt nieuwe zwaartepunten door de gemiddelde waarde te nemen van alle steekproeven die aan de eerdere zwaartepunten zijn toegewezen.
+    3. Vervolgens berekent het het verschil tussen de nieuwe en oude zwaartepunten en herhaalt het dit totdat de zwaartepunten zijn gestabiliseerd.
 
-Een nadeel van het gebruik van K-Means is dat je 'k' moet vaststellen, dat wil zeggen het aantal middelpunten. Gelukkig helpt de 'elbow-methode' om een goede startwaarde voor 'k' te schatten. Je zult dit zo proberen.
+Een nadeel van K-Means is dat je 'k', oftewel het aantal zwaartepunten, moet bepalen. Gelukkig helpt de 'elleboogmethode' om een goede beginwaarde voor 'k' te schatten. Je gaat deze zo meteen proberen.
 
-## Vereisten
+## Vereiste voorkennis
 
-Je werkt in het [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) bestand van deze les, dat de data-import en voorlopige schoonmaak bevat die je in de vorige les hebt gedaan.
+In deze les werk je met het bestand [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) dat de gegevensimport en de eerste opschoning bevat die je in de vorige les hebt uitgevoerd.
 
 ## Oefening - voorbereiding
 
-Begin met opnieuw naar de liedjesdata te kijken.
+Bekijk eerst de gegevens over de nummers nog eens.
 
-1. Maak een boxplot door `boxplot()` aan te roepen voor elke kolom:
+1. Maak voor elke kolom een boxplot met `boxplot()` :
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Begin met opnieuw naar de liedjesdata te kijken.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Deze data is een beetje rommelig: door elke kolom als een boxplot te observeren, kun je uitschieters zien.
+    Deze gegevens zijn enigszins ruiserig: als je elke kolom als boxplot bekijkt, zie je uitschieters.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/nl/boxplots.8228c29dabd0f292.webp)
 
-Je zou door de dataset kunnen gaan en deze uitschieters kunnen verwijderen, maar dat zou de data behoorlijk minimaliseren.
+Je zou de dataset kunnen doorlopen en deze uitschieters verwijderen, maar dan zouden er nog maar erg weinig gegevens overblijven.
 
-1. Kies voorlopig welke kolommen je zult gebruiken voor je clusteringoefening. Kies kolommen met vergelijkbare bereiken en codeer de `artist_top_genre` kolom als numerieke data:
+1. Kies voorlopig welke kolommen je voor de clusteringsoefening gaat gebruiken. Kies kolommen met vergelijkbare bereiken en codeer de `artist_top_genre` kolom als numerieke gegevens:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Je zou door de dataset kunnen gaan en deze uitschieters kunnen verwijderen, maar
     y = le.transform(y)
     ```
 
-1. Nu moet je bepalen hoeveel clusters je wilt targeten. Je weet dat er 3 muziekgenres zijn die we uit de dataset hebben gehaald, dus laten we 3 proberen:
+1. Nu moet je kiezen op hoeveel clusters je wilt uitkomen. Je weet dat we drie muziekgenres uit de dataset hebben gehaald, dus laten we het met 3 proberen:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Je zou door de dataset kunnen gaan en deze uitschieters kunnen verwijderen, maar
     y_cluster_kmeans
     ```
 
-Je ziet een array die wordt afgedrukt met voorspelde clusters (0, 1 of 2) voor elke rij van de dataframe.
+Je ziet een array afgedrukt met de voorspelde clusters (0, 1 of 2) voor elke rij van het dataframe.
 
-1. Gebruik deze array om een 'silhouettescore' te berekenen:
+1. Gebruik deze array om een 'silhouetscore' te berekenen:
 
     ```python
     from sklearn import metrics
@@ -128,13 +128,13 @@ Je ziet een array die wordt afgedrukt met voorspelde clusters (0, 1 of 2) voor e
     score
     ```
 
-## Silhouettescore
+## Silhouetscore
 
-Zoek naar een silhouettescore dichter bij 1. Deze score varieert van -1 tot 1, en als de score 1 is, is de cluster dicht en goed gescheiden van andere clusters. Een waarde dicht bij 0 vertegenwoordigt overlappende clusters met samples die erg dicht bij de beslissingsgrens van de naburige clusters liggen. [(Bron)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Streef naar een silhouetscore dichter bij 1. Deze score varieert van -1 tot 1. Bij een score van 1 is het cluster compact en goed gescheiden van andere clusters. Een waarde dicht bij 0 duidt op overlappende clusters, waarbij steekproeven zeer dicht bij de beslissingsgrens van aangrenzende clusters liggen. [(Bron)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Onze score is **.53**, dus precies in het midden. Dit geeft aan dat onze data niet bijzonder geschikt is voor dit type clustering, maar laten we doorgaan.
+Onze score is **.53**, dus precies in het midden. Dit geeft aan dat onze gegevens niet bijzonder geschikt zijn voor dit type clustering, maar laten we doorgaan.
 
-### Oefening - bouw een model
+### Oefening - een model bouwen
 
 1. Importeer `KMeans` en start het clusteringproces.
 
@@ -149,23 +149,23 @@ Onze score is **.53**, dus precies in het midden. Dit geeft aan dat onze data ni
     
     ```
 
-    Er zijn een paar onderdelen die uitleg verdienen.
+    Een paar onderdelen verdienen hier wat uitleg.
 
-    > 🎓 range: Dit zijn de iteraties van het clusteringproces
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Bepaalt willekeurige nummergeneratie voor middelpuntinitialisatie." [Bron](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "within-cluster sums of squares" meet de gemiddelde kwadratische afstand van alle punten binnen een cluster tot het cluster-middelpunt. [Bron](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inertie: K-Means algoritmes proberen middelpunten te kiezen om 'inertie' te minimaliseren, "een maatstaf voor hoe intern coherent clusters zijn." [Bron](https://scikit-learn.org/stable/modules/clustering.html). De waarde wordt bij elke iteratie toegevoegd aan de wcss-variabele.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) kun je de 'k-means++' optimalisatie gebruiken, die "de middelpunten initialiseert om (over het algemeen) ver van elkaar te liggen, wat waarschijnlijk betere resultaten oplevert dan willekeurige initialisatie."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Elbow-methode
+### Elleboogmethode
 
-Eerder vermoedde je dat, omdat je 3 muziekgenres hebt getarget, je 3 clusters zou moeten kiezen. Maar is dat wel zo?
+Eerder vermoedde je dat je 3 clusters moest kiezen, omdat je op 3 muziekgenres mikt. Maar klopt dat?
 
-1. Gebruik de 'elbow-methode' om dit te controleren.
+1. Gebruik de 'elleboogmethode' om dit te controleren.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Eerder vermoedde je dat, omdat je 3 muziekgenres hebt getarget, je 3 clusters zo
     plt.show()
     ```
 
-    Gebruik de `wcss`-variabele die je in de vorige stap hebt gebouwd om een grafiek te maken die laat zien waar de 'knik' in de elleboog zit, wat het optimale aantal clusters aangeeft. Misschien is het **wel** 3!
+    Gebruik de `wcss` variabele die je in de vorige stap hebt gemaakt om een grafiek te maken waarop je kunt zien waar de 'knik' in de elleboog zit. Die geeft het optimale aantal clusters aan. Misschien is het **inderdaad** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/nl/elbow.72676169eed744ff.webp)
 
-## Oefening - toon de clusters
+## Oefening - de clusters weergeven
 
-1. Probeer het proces opnieuw, stel deze keer drie clusters in en toon de clusters als een scatterplot:
+1. Probeer het proces nogmaals, stel dit keer drie clusters in en geef de clusters weer als een spreidingsdiagram:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,22 +207,22 @@ Eerder vermoedde je dat, omdat je 3 muziekgenres hebt getarget, je 3 clusters zo
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    De nauwkeurigheid van dit model is niet erg goed, en de vorm van de clusters geeft je een hint waarom.
+    De nauwkeurigheid van dit model is niet erg goed, en de vorm van de clusters geeft je een aanwijzing waarom. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/nl/clusters.b635354640d8e4fd.webp)
 
-    Deze data is te onevenwichtig, te weinig gecorreleerd en er is te veel variatie tussen de kolomwaarden om goed te clusteren. In feite worden de clusters die zich vormen waarschijnlijk sterk beïnvloed of scheefgetrokken door de drie genrecategorieën die we hierboven hebben gedefinieerd. Dat was een leerproces!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    In de documentatie van Scikit-learn kun je zien dat een model zoals dit, met clusters die niet goed afgebakend zijn, een 'variantie'-probleem heeft:
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infographic van Scikit-learn
+    ![problem models](../../../../translated_images/nl/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Variantie
 
-Variantie wordt gedefinieerd als "het gemiddelde van de kwadratische verschillen ten opzichte van het gemiddelde" [(Bron)](https://www.mathsisfun.com/data/standard-deviation.html). In de context van dit clusteringprobleem verwijst het naar data waarbij de waarden van onze dataset de neiging hebben om te veel af te wijken van het gemiddelde.
+Variantie wordt gedefinieerd als "het gemiddelde van de gekwadrateerde verschillen ten opzichte van het gemiddelde" [(Bron)](https://www.mathsisfun.com/data/standard-deviation.html). In de context van dit clusteringprobleem betekent dit dat de waarden in onze dataset nogal sterk afwijken van het gemiddelde. 
 
-✅ Dit is een goed moment om na te denken over alle manieren waarop je dit probleem zou kunnen oplossen. De data nog wat meer aanpassen? Andere kolommen gebruiken? Een ander algoritme gebruiken? Tip: Probeer [je data te schalen](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) om deze te normaliseren en test andere kolommen.
+✅ Dit is een goed moment om na te denken over alle manieren waarop je dit probleem kunt oplossen. De gegevens nog wat aanpassen? Andere kolommen gebruiken? Een ander algoritme gebruiken? Hint: probeer [je gegevens te schalen](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) om ze te normaliseren en andere kolommen te testen.
 
 > Probeer deze '[variantiecalculator](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' om het concept wat beter te begrijpen.
 
@@ -230,17 +230,17 @@ Variantie wordt gedefinieerd als "het gemiddelde van de kwadratische verschillen
 
 ## 🚀Uitdaging
 
-Besteed wat tijd aan deze notebook en pas parameters aan. Kun je de nauwkeurigheid van het model verbeteren door de data meer te schonen (bijvoorbeeld uitschieters verwijderen)? Je kunt gewichten gebruiken om bepaalde datasamples meer gewicht te geven. Wat kun je nog meer doen om betere clusters te maken?
+Neem de tijd om met de parameters van dit notebook te experimenteren. Kun je de nauwkeurigheid van het model verbeteren door de gegevens verder op te schonen (bijvoorbeeld door uitschieters te verwijderen)? Je kunt gewichten gebruiken om bepaalde gegevenssteekproeven zwaarder mee te laten tellen. Wat kun je nog meer doen om betere clusters te maken?
 
-Tip: Probeer je data te schalen. Er is gecommentarieerde code in de notebook die standaard schaling toevoegt om de datakolommen meer op elkaar te laten lijken qua bereik. Je zult merken dat terwijl de silhouettescore daalt, de 'knik' in de ellebooggrafiek gladder wordt. Dit komt omdat het laten staan van de data zonder schaling ervoor zorgt dat data met minder variatie meer gewicht krijgt. Lees hier meer over dit probleem [hier](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Hint: probeer je gegevens te schalen. In het notebook staat uitgecommentarieerde code die standaardisering toevoegt, zodat de bereiken van de gegevenskolommen meer op elkaar gaan lijken. Je zult merken dat de 'knik' in de ellebooggrafiek minder scherp wordt, terwijl de silhouetscore daalt. Dat komt doordat gegevens die niet zijn geschaald, ervoor zorgen dat gegevens met een kleinere variantie zwaarder meetellen. Lees hier [meer](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na afloop van de les](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Bekijk een K-Means Simulator [zoals deze](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Je kunt deze tool gebruiken om sampledatapunten te visualiseren en de middelpunten te bepalen. Je kunt de willekeurigheid van de data, het aantal clusters en het aantal middelpunten aanpassen. Helpt dit je om een idee te krijgen van hoe de data kan worden gegroepeerd?
+Bekijk een K-Means-simulator [zoals deze](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Met deze tool kun je voorbeeldgegevenspunten visualiseren en hun zwaartepunten bepalen. Je kunt de willekeurigheid van de gegevens, het aantal clusters en het aantal zwaartepunten aanpassen. Helpt dit je te begrijpen hoe de gegevens kunnen worden gegroepeerd?
 
-Bekijk ook [deze hand-out over K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) van Stanford.
+Bekijk ook [dit document over K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) van Stanford.
 
 ## Opdracht
 
@@ -248,5 +248,7 @@ Bekijk ook [deze hand-out over K-Means](https://stanford.edu/~cpiech/cs221/hando
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

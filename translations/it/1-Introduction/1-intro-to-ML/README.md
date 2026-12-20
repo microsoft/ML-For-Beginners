@@ -1,153 +1,153 @@
 # Introduzione al machine learning
 
-## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML per principianti - Introduzione al Machine Learning per principianti](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML per principianti - Introduzione al Machine Learning per principianti")
+[![ML per principianti - Introduzione al machine learning per principianti](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-> 🎥 Clicca sull'immagine sopra per un breve video che descrive questa lezione.
+> 🎥 Fai clic sull’immagine qui sopra per guardare un breve video che illustra questa lezione.
 
-Benvenuto a questo corso sul machine learning classico per principianti! Che tu sia completamente nuovo in questo argomento, o un praticante esperto di ML che vuole ripassare un settore, siamo felici di averti con noi! Vogliamo creare un punto di partenza amichevole per il tuo studio del ML e saremmo felici di valutare, rispondere e incorporare i tuoi [commenti](https://github.com/microsoft/ML-For-Beginners/discussions).
+Benvenuto a questo corso di machine learning classico per principianti! Che tu sia alle prime armi con questo argomento o un professionista esperto di ML che vuole ripassare un ambito specifico, siamo felici di averti con noi! Vogliamo creare un punto di partenza accogliente per il tuo percorso di studio dell’ML e saremo lieti di valutare, rispondere e dare seguito ai tuoi [commenti](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Introduzione al ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduzione al ML")
+[![Introduzione all’ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
 
-> 🎥 Clicca sull'immagine sopra per un video: John Guttag del MIT introduce il machine learning
-
----
-## Iniziare con il machine learning
-
-Prima di iniziare con questo curriculum, devi avere il tuo computer configurato e pronto per eseguire notebook localmente.
-
-- **Configura la tua macchina con questi video**. Usa i seguenti link per imparare [come installare Python](https://youtu.be/CXZYvNRIAKM) nel tuo sistema e [impostare un editor di testo](https://youtu.be/EU8eayHWoZg) per lo sviluppo.
-- **Impara Python**. È anche consigliato avere una conoscenza base di [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), un linguaggio di programmazione utile per i data scientist che usiamo in questo corso.
-- **Impara Node.js e JavaScript**. Usiamo anche JavaScript alcune volte in questo corso nello sviluppo di app web, quindi dovrai avere installati [node](https://nodejs.org) e [npm](https://www.npmjs.com/) e avere a disposizione [Visual Studio Code](https://code.visualstudio.com/) sia per lo sviluppo in Python che in JavaScript.
-- **Crea un account GitHub**. Poiché ci hai trovato qui su [GitHub](https://github.com), potresti già avere un account, ma se no, creane uno e poi fai un fork di questo curriculum per usarlo da te. (Sentiti libero di lasciarci una stella, anche 😊)
-- **Esplora Scikit-learn**. Familiarizza con [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), un insieme di librerie ML che usiamo come riferimento in queste lezioni.
+> 🎥 Fai clic sull’immagine qui sopra per guardare un video in cui John Guttag del MIT introduce il machine learning
 
 ---
-## Cos'è il machine learning?
+## Per iniziare con il machine learning
 
-Il termine 'machine learning' è uno dei termini più popolari e frequentemente usati oggi. C'è una seria possibilità che tu abbia sentito questo termine almeno una volta se hai qualche familiarità con la tecnologia, indipendentemente dal dominio in cui lavori. Le meccaniche del machine learning, tuttavia, sono un mistero per la maggior parte delle persone. Per un principiante di machine learning, l'argomento può a volte sembrare schiacciante. Perciò, è importante capire cosa sia realmente il machine learning e impararlo passo dopo passo, attraverso esempi pratici.
+Prima di iniziare questo programma, devi configurare il computer in modo da poter eseguire i notebook in locale.
+
+- **Configura il computer con questi video**. Usa i seguenti link per scoprire [come installare Python](https://youtu.be/CXZYvNRIAKM) sul tuo sistema e [configurare un editor di testo](https://youtu.be/EU8eayHWoZg) per lo sviluppo.
+- **Impara Python**. È inoltre consigliabile avere una conoscenza di base di [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), un linguaggio di programmazione utile per chi lavora nella scienza dei dati, che useremo in questo corso.
+- **Impara Node.js e JavaScript**. In questo corso useremo JavaScript anche alcune volte per creare app web, quindi dovrai avere installati [node](https://nodejs.org) e [npm](https://www.npmjs.com/) , oltre ad avere a disposizione [Visual Studio Code](https://code.visualstudio.com/) per lo sviluppo sia in Python sia in JavaScript.
+- **Crea un account GitHub**. Dato che ci hai trovato su [GitHub](https://github.com), potresti già avere un account; in caso contrario, creane uno e poi fai un fork di questo programma per usarlo in autonomia. (Se vuoi, puoi anche lasciarci una stellina 😊)
+- **Scopri Scikit-learn**. Familiarizza con [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), una raccolta di librerie ML a cui faremo riferimento in queste lezioni.
 
 ---
-## La curva dell'entusiasmo
+## Che cos’è il machine learning?
 
-![curva hype ml](../../../../translated_images/it/hype.07183d711a17aafe.webp)
+Il termine «machine learning» è oggi uno dei più diffusi e utilizzati. Se hai una certa familiarità con la tecnologia, indipendentemente dal settore in cui lavori, è molto probabile che tu l’abbia già sentito almeno una volta. Il funzionamento del machine learning, tuttavia, rimane un mistero per la maggior parte delle persone. Per chi è alle prime armi, l’argomento può talvolta sembrare difficile da affrontare. È quindi importante capire che cos’è davvero il machine learning e imparare a conoscerlo passo dopo passo, attraverso esempi pratici.
 
-> Google Trends mostra la recente 'curva dell'entusiasmo' del termine 'machine learning'
+---
+## La curva dell’hype
+
+![curva dell’hype dell’ML](../../../../translated_images/it/hype.07183d711a17aafe.webp)
+
+> Google Trends mostra la recente «curva dell’hype» del termine «machine learning»
 
 ---
 ## Un universo misterioso
 
-Viviamo in un universo pieno di affascinanti misteri. Grandi scienziati come Stephen Hawking, Albert Einstein e molti altri hanno dedicato la loro vita alla ricerca di informazioni significative che svelino i misteri del mondo intorno a noi. Questa è la condizione umana dell'apprendimento: un bambino umano impara cose nuove e scopre la struttura del suo mondo anno dopo anno mentre cresce fino all'età adulta.
+Viviamo in un universo pieno di misteri affascinanti. Grandi scienziati come Stephen Hawking, Albert Einstein e molti altri hanno dedicato la loro vita alla ricerca di informazioni significative che svelino i misteri del mondo che ci circonda. Questa è la condizione umana dell’apprendimento: un bambino impara cose nuove e scopre la struttura del proprio mondo, anno dopo anno, mentre cresce fino all’età adulta.
 
 ---
 ## Il cervello del bambino
 
-Il cervello e i sensi di un bambino percepiscono i fatti del loro ambiente e gradualmente imparano i modelli nascosti della vita che aiutano il bambino a creare regole logiche per identificare i modelli appresi. Il processo di apprendimento del cervello umano rende gli esseri umani la creatura vivente più sofisticata di questo mondo. Imparare continuamente scoprendo modelli nascosti e poi innovando su quei modelli ci rende migliori e migliori durante tutta la nostra vita. Questa capacità di apprendimento e la capacità di evoluzione sono legate a un concetto chiamato [plasticità cerebrale](https://www.simplypsychology.org/brain-plasticity.html). In superficie, possiamo tracciare alcune similitudini motivazionali tra il processo di apprendimento del cervello umano e i concetti di machine learning.
+Il cervello e i sensi di un bambino percepiscono ciò che lo circonda e imparano gradualmente gli schemi nascosti della vita, che lo aiutano a formulare regole logiche per riconoscere gli schemi appresi. Il processo di apprendimento del cervello umano rende gli esseri umani le creature viventi più sofisticate del mondo. Imparare continuamente scoprendo schemi nascosti e poi innovando a partire da essi ci permette di migliorare sempre più nel corso della vita. Questa capacità di apprendere e di evolversi è legata a un concetto chiamato [plasticità cerebrale](https://www.simplypsychology.org/brain-plasticity.html). In apparenza, possiamo individuare alcune analogie motivazionali tra il processo di apprendimento del cervello umano e i concetti del machine learning.
 
 ---
 ## Il cervello umano
 
-Il [cervello umano](https://www.livescience.com/29365-human-brain.html) percepisce cose dal mondo reale, elabora le informazioni percepite, prende decisioni razionali e compie determinate azioni basate sulle circostanze. Questo è ciò che chiamiamo comportamento intelligente. Quando programmiamo una versione simile del processo comportamentale intelligente in una macchina, si chiama intelligenza artificiale (AI).
+Il [cervello umano](https://www.livescience.com/29365-human-brain.html) percepisce gli elementi del mondo reale, elabora le informazioni percepite, prende decisioni razionali e compie determinate azioni in base alle circostanze. Questo è ciò che chiamiamo comportamento intelligente. Quando programmiamo in una macchina una riproduzione del processo alla base del comportamento intelligente, parliamo di intelligenza artificiale (IA).
 
 ---
-## Alcuna terminologia
+## Alcuni termini
 
-Sebbene i termini possano essere confusi, il machine learning (ML) è un sottoinsieme importante dell'intelligenza artificiale. **Il ML si occupa di utilizzare algoritmi specializzati per scoprire informazioni significative e trovare modelli nascosti dai dati percepiti per corroborare il processo decisionale razionale**.
-
----
-## AI, ML, Deep Learning
-
-![AI, ML, deep learning, data science](../../../../translated_images/it/ai-ml-ds.537ea441b124ebf6.webp)
-
-> Un diagramma che mostra le relazioni tra AI, ML, deep learning e data science. Infografica di [Jen Looper](https://twitter.com/jenlooper) ispirata da [questa grafica](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+Anche se i termini possono essere confusi, il machine learning (ML) è un importante sottoinsieme dell’intelligenza artificiale. **L’ML consiste nell’utilizzare algoritmi specializzati per ricavare informazioni significative e individuare schemi nascosti nei dati percepiti, così da supportare il processo decisionale razionale**.
 
 ---
-## Concetti da trattare
+## IA, ML e deep learning
 
-In questo curriculum, copriremo solo i concetti fondamentali del machine learning che un principiante deve conoscere. Tratteremo ciò che chiamiamo 'machine learning classico' principalmente usando Scikit-learn, un'ottima libreria usata da molti studenti per apprendere le basi. Per comprendere concetti più ampi di intelligenza artificiale o deep learning, una solida conoscenza fondamentale del machine learning è indispensabile, e quindi vogliamo offrirla qui.
+![IA, ML, deep learning e scienza dei dati](../../../../translated_images/it/ai-ml-ds.537ea441b124ebf6.webp)
+
+> Diagramma che mostra le relazioni tra IA, ML, deep learning e scienza dei dati. Infografica di [Jen Looper](https://twitter.com/jenlooper) ispirata a [questa immagine](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+
+---
+## Concetti da affrontare
+
+In questo programma affronteremo solo i concetti fondamentali del machine learning che chi è alle prime armi deve conoscere. Tratteremo quello che chiamiamo «machine learning classico», principalmente con Scikit-learn, un’eccellente libreria che molti studenti usano per apprendere le basi. Per comprendere concetti più ampi di intelligenza artificiale o di deep learning, è indispensabile avere solide basi di machine learning: per questo vogliamo offrirti qui questa opportunità.
 
 ---
 ## In questo corso imparerai:
 
 - i concetti fondamentali del machine learning
-- la storia del ML
-- ML e equità
-- tecniche ML di regressione
-- tecniche ML di classificazione
-- tecniche ML di clustering
-- tecniche ML di elaborazione del linguaggio naturale
-- tecniche ML di previsione di serie temporali
-- apprendimento per rinforzo
-- applicazioni reali del ML
+- la storia dell’ML
+- l’ML e l’equità
+- le tecniche di regressione nell’ML
+- le tecniche di classificazione nell’ML
+- le tecniche di clustering nell’ML
+- le tecniche di elaborazione del linguaggio naturale nell’ML
+- le tecniche di previsione delle serie temporali nell’ML
+- il reinforcement learning
+- le applicazioni dell’ML nel mondo reale
 
 ---
 ## Cosa non tratteremo
 
-- deep learning
-- reti neurali
-- AI
+- il deep learning
+- le reti neurali
+- l’IA
 
-Per offrire una migliore esperienza di apprendimento, eviteremo le complessità delle reti neurali, del 'deep learning' - costruzione di modelli a molti strati usando reti neurali - e dell'AI, che tratteremo in un curriculum differente. Offriremo anche un prossimo curriculum di data science per focalizzarci su quell'aspetto di questo campo più ampio.
+Per rendere l’apprendimento più efficace, eviteremo le complessità delle reti neurali, del «deep learning» — la creazione di modelli a molti strati mediante reti neurali — e dell’IA, che affronteremo in un altro programma. In futuro offriremo anche un programma di scienza dei dati dedicato a questo aspetto di un campo più ampio.
 
 ---
 ## Perché studiare il machine learning?
 
-Il machine learning, da una prospettiva sistemica, è definito come la creazione di sistemi automatizzati che possono apprendere modelli nascosti dai dati per aiutare a prendere decisioni intelligenti.
+Dal punto di vista dei sistemi, il machine learning è definito come la creazione di sistemi automatizzati in grado di apprendere schemi nascosti dai dati per contribuire a prendere decisioni intelligenti.
 
-Questa motivazione è liberamente ispirata a come il cervello umano impara certe cose basandosi sui dati percepiti dal mondo esterno.
+Questa motivazione trae in parte ispirazione dal modo in cui il cervello umano apprende determinate cose dai dati che percepisce nel mondo esterno.
 
-✅ Pensa per un attimo al motivo per cui un'azienda vorrebbe usare strategie di machine learning piuttosto che creare un motore basato su regole hard-coded.
+✅ Rifletti per un minuto sul perché un’azienda potrebbe voler usare strategie di machine learning invece di creare un motore basato su regole codificate manualmente.
 
 ---
 ## Perché la qualità dei dati è importante
 
-Dati di alta qualità migliorano le prestazioni del modello. Dati scadenti o rumorosi possono portare a previsioni inaccurate, anche usando algoritmi avanzati di machine learning.
+Dati di alta qualità migliorano le prestazioni dei modelli. Dati scadenti o rumorosi possono portare a previsioni imprecise, anche quando si utilizzano algoritmi di machine learning avanzati.
 
 ---
 ## Applicazioni del machine learning
 
-Le applicazioni del machine learning sono ora praticamente ovunque, e sono ubiquitarie come i dati che fluiscono nelle nostre società, generati dai nostri smartphone, dispositivi connessi e altri sistemi. Considerando l'immenso potenziale degli algoritmi di machine learning all'avanguardia, i ricercatori hanno esplorato la loro capacità di risolvere problemi reali multidimensionali e multidisciplinari con ottimi risultati positivi.
+Oggi le applicazioni del machine learning sono pressoché ovunque e sono diffuse quanto i dati che circolano nelle nostre società, generati dai nostri smartphone, dai dispositivi connessi e da altri sistemi. Considerando l’enorme potenziale degli algoritmi di machine learning all’avanguardia, i ricercatori ne hanno esplorato la capacità di risolvere problemi reali multidimensionali e multidisciplinari, ottenendo risultati molto positivi.
 
 ---
 ## Esempi di ML applicato
 
 **Puoi usare il machine learning in molti modi**:
 
-- Per prevedere la probabilità di malattia dalla storia medica o dai referti di un paziente.
-- Per sfruttare i dati meteo per prevedere eventi meteorologici.
-- Per capire il sentimento di un testo.
-- Per rilevare fake news e fermare la diffusione della propaganda.
+- Per prevedere la probabilità di una malattia sulla base della storia clinica o dei referti di un paziente.
+- Per sfruttare i dati meteorologici e prevedere gli eventi atmosferici.
+- Per comprendere il sentimento espresso in un testo.
+- Per individuare le notizie false e fermare la diffusione della propaganda.
 
-Finanza, economia, scienze della terra, esplorazione spaziale, ingegneria biomedica, scienze cognitive e persino campi delle scienze umane hanno adattato il machine learning per risolvere i complessi problemi di elaborazione dati dei loro domini.
+La finanza, l’economia, le scienze della Terra, l’esplorazione spaziale, l’ingegneria biomedica, le scienze cognitive e persino le discipline umanistiche hanno adottato il machine learning per risolvere i complessi problemi dei rispettivi settori, caratterizzati da un intenso trattamento dei dati.
 
 ---
 ## Conclusione
 
-Il machine learning automatizza il processo di scoperta dei modelli trovando intuizioni significative dai dati reali o generati. Si è dimostrato altamente prezioso in ambito aziendale, sanitario e finanziario, tra gli altri.
+Il machine learning automatizza il processo di individuazione degli schemi, ricavando informazioni significative da dati reali o generati. Ha dimostrato di essere molto utile, tra gli altri, in ambito aziendale, sanitario e finanziario.
 
-Nel prossimo futuro, comprendere le basi del machine learning sarà indispensabile per persone di qualsiasi settore a causa della sua diffusione.
+Nel prossimo futuro, data la sua ampia diffusione, conoscere le basi del machine learning sarà indispensabile per chiunque, in qualunque settore.
 
 ---
 # 🚀 Sfida
 
-Disegna, su carta o usando un'app online come [Excalidraw](https://excalidraw.com/), la tua comprensione delle differenze tra AI, ML, deep learning e data science. Aggiungi alcune idee su problemi che ciascuna di queste tecniche è adatta a risolvere.
+Rappresenta con un disegno, su carta o usando un’app online come [Excalidraw](https://excalidraw.com/), ciò che hai capito delle differenze tra IA, ML, deep learning e scienza dei dati. Aggiungi alcuni esempi di problemi che ciascuna di queste tecniche può risolvere efficacemente.
 
-# [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ml/)
+# [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
-# Revisione & Autoapprendimento
+# Ripasso e studio individuale
 
-Per imparare di più su come lavorare con algoritmi ML nel cloud, segui questo [Percorso di apprendimento](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+Per saperne di più su come lavorare con gli algoritmi ML nel cloud, segui questo [percorso di apprendimento](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
 
-Segui un [Percorso di apprendimento](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) sulle basi del ML.
+Segui un [percorso di apprendimento](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) sulle basi dell’ML.
 
 ---
 # Compito
 
-[Inizia subito](assignment.md)
+[Inizia](assignment.md)
 
 ---
 

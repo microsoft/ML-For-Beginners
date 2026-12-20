@@ -1,26 +1,28 @@
 ## Õpetajatele
 
-Kas soovite seda õppekava oma klassiruumis kasutada? Palun võtke vabalt!
+Kas soovite seda õppekava oma klassiruumis kasutada? Võite seda vabalt teha!
 
-Tegelikult saate seda kasutada GitHubi sees, kasutades GitHub Classroomi.
+Tegelikult saate seda kasutada ka otse GitHubis, kasutades GitHub Classroomi.
 
-Selleks tehke selle hoidla fork. Teil tuleb iga õppetunni jaoks luua hoidla, nii et peate iga kausta eraldi hoidlasse eraldama. Nii saab [GitHub Classroom](https://classroom.github.com/classrooms) iga õppetunni eraldi kätte.
+Selleks tehke sellest repositooriumist fork. Iga õppetunni jaoks peate looma eraldi repositooriumi, seega peate iga kausta eraldi repositooriumisse tõstma. Nii saab [GitHub Classroom](https://classroom.github.com/classrooms) iga õppetunni eraldi lisada. 
 
-Need [täielikud juhised](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) annavad teile ülevaate, kuidas oma klassiruum seadistada.
+Need [täielikud juhised](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) annavad teile aimu, kuidas oma klassiruumi seadistada.
 
-## Hoidla kasutamine nii nagu on
+## Repositooriumi kasutamine muutmata kujul
 
-Kui soovite seda hoidlat kasutada nii nagu see praegu on, ilma GitHub Classroomit kasutamata, saab seda ka teha. Peate oma õpilastele selgitama, millise õppetunniga koos töötada.
+Kui soovite kasutada seda repositooriumi praegusel kujul, ilma GitHub Classroomi kasutamata, on see samuti võimalik. Peate oma õpilastega kokku leppima, millise õppetunni nad koos läbivad.
 
-Veebivormis (Zoom, Teams või muu) võite moodustada rühma-tööruume viktoriinide jaoks ning juhendada õpilasi õppimiseks ette valmistuma. Seejärel kutsuge õpilasi viktoriine tegema ja esitama oma vastused kindlal ajal „teemadena“ (issues). Sama võite teha ka ülesannetega, kui soovite, et õpilased teeksid koostööd avalikult.
+Pythoni märkmike puhul paluge õppijatel kasutada Python 3.11 või uuemat versiooni ning paigaldada kursuse paketid repositooriumi juurkaustast käsuga `python -m pip install -r requirements.txt`R-õppetundide puhul paigaldage paketid, mis on loetletud failis `r-packages.txt` käsuga `pak`; [Alustamisjuhend](README.md#getting-started) sisaldab mõlema keskkonna jaoks vajalikke käske. Mõni õppetund vajab ka andmestikku või lisapaketti, mis on loetletud selle õppetunni README-failis.
 
-Kui eelistate privaatsemat vormingut, paluge õpilastel forkida õppekava, õppetunni kaupa, omaenda GitHubi hoidlatesse privaatsetena ja anda teile ligipääs. Seejärel saavad nad viktoriine ja ülesandeid privaatsemalt teha ning esitada need teile teemadena teie klassiruumi hoidlas.
+Veebipõhises õppevormis (Zoom, Teams või mõni muu) võite viktoriinide jaoks moodustada eraldi rühmaruumid ja aidata õpilastel õppimiseks valmistuda. Seejärel kutsuge õpilasi viktoriine tegema ja oma vastuseid kindlal ajal issue'dena esitama. Soovi korral võite sama teha ka ülesannetega, kui soovite, et õpilased töötaksid koostöiselt ja avalikult.
 
-Võimalusi, kuidas seda veebipõhises klassiruumis toimima panna, on palju. Palun andke meile teada, mis teile kõige paremini sobib!
+Kui eelistate privaatsemat õppevormi, paluge õpilastel teha õppekavast õppetundide kaupa fork oma isiklikesse GitHubi repositooriumitesse privaatsete repositooriumitena ja anda teile neile juurdepääs. Seejärel saavad nad viktoriine ja ülesandeid privaatselt lahendada ning esitada need teile oma klassiruumi repositooriumis issue'dena.
 
-## Palun andke oma mõtted teada!
+Veebipõhises klassiruumis saab seda korraldada mitmel viisil. Andke meile teada, mis teile kõige paremini sobib!
 
-Tahame muuta selle õppekava teile ja teie õpilastele sobivaks. Palun andke meile [tagasisidet](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Jagage meiega oma mõtteid!!
+
+Soovime, et see õppekava sobiks teile ja teie õpilastele. Palun andke meile [tagasisidet](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

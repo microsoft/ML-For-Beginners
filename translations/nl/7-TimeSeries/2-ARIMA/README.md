@@ -1,46 +1,46 @@
-# Tijdreeksvoorspelling met ARIMA
+# Tijdreeksvoorspellingen met ARIMA
 
-In de vorige les heb je wat geleerd over tijdreeksvoorspelling en een dataset geladen die de fluctuaties van het elektriciteitsverbruik over een bepaalde periode laat zien.
+In de vorige les heb je iets geleerd over tijdreeksvoorspellingen en een dataset geladen die de schommelingen in de elektrische belasting over een bepaalde periode laat zien.
 
-[![Introductie tot ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introductie tot ARIMA")
+[![Inleiding tot ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Klik op de afbeelding hierboven voor een video: Een korte introductie tot ARIMA-modellen. Het voorbeeld is gedaan in R, maar de concepten zijn universeel.
+> 🎥 Klik op de afbeelding hierboven voor een video: een korte inleiding tot ARIMA-modellen. Het voorbeeld is gemaakt in R, maar de concepten zijn universeel.
 
-## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
-## Introductie
+## Inleiding
 
-In deze les ontdek je een specifieke manier om modellen te bouwen met [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA-modellen zijn bijzonder geschikt om data te modelleren die [niet-stationair](https://wikipedia.org/wiki/Stationary_process) is.
+In deze les ontdek je een specifieke manier om modellen te bouwen met [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA-modellen zijn bijzonder geschikt voor het modelleren van gegevens die [niet-stationair zijn](https://wikipedia.org/wiki/Stationary_process).
 
 ## Algemene concepten
 
-Om met ARIMA te kunnen werken, zijn er enkele concepten die je moet begrijpen:
+Om met ARIMA te kunnen werken, moet je een aantal concepten kennen:
 
-- 🎓 **Stationariteit**. Vanuit een statistisch perspectief verwijst stationariteit naar data waarvan de verdeling niet verandert wanneer deze in de tijd wordt verschoven. Niet-stationaire data vertoont daarentegen fluctuaties door trends die moeten worden getransformeerd om te kunnen worden geanalyseerd. Seizoensgebondenheid kan bijvoorbeeld fluctuaties in data veroorzaken en kan worden geëlimineerd door een proces van 'seizoensverschillen'.
+- 🎓 **Stationariteit**. In een statistische context verwijst stationariteit naar gegevens waarvan de verdeling niet verandert wanneer ze in de tijd worden verschoven. Niet-stationaire gegevens vertonen dus schommelingen als gevolg van trends, die moeten worden getransformeerd om ze te kunnen analyseren. Seizoensinvloeden kunnen bijvoorbeeld schommelingen in gegevens veroorzaken en kunnen worden verwijderd met een proces van 'seizoensdifferentiatie'.
 
-- 🎓 **[Verschillen nemen](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Het nemen van verschillen in data, wederom vanuit een statistisch perspectief, verwijst naar het proces van het transformeren van niet-stationaire data om deze stationair te maken door de niet-constante trend te verwijderen. "Het nemen van verschillen verwijdert de veranderingen in het niveau van een tijdreeks, elimineert trends en seizoensgebondenheid en stabiliseert daardoor het gemiddelde van de tijdreeks." [Paper van Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Differentiatie](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. In een statistische context verwijst het differentiëren van gegevens naar het proces waarbij niet-stationaire gegevens worden getransformeerd zodat ze stationair worden, door de niet-constante trend te verwijderen. "Differentiatie verwijdert veranderingen in het niveau van een tijdreeks, waardoor trend en seizoensinvloeden verdwijnen en het gemiddelde van de tijdreeks stabiel wordt." [Artikel van Shixiong et al.](https://arxiv.org/abs/1904.07632)
 
 ## ARIMA in de context van tijdreeksen
 
-Laten we de onderdelen van ARIMA uitpakken om beter te begrijpen hoe het ons helpt tijdreeksen te modelleren en voorspellingen te maken.
+Laten we de onderdelen van ARIMA nader bekijken om beter te begrijpen hoe het ons helpt tijdreeksen te modelleren en voorspellingen te doen.
 
-- **AR - voor AutoRegressief**. Autoregressieve modellen, zoals de naam al aangeeft, kijken 'terug' in de tijd om eerdere waarden in je data te analyseren en aannames over deze waarden te maken. Deze eerdere waarden worden 'lags' genoemd. Een voorbeeld zou data zijn die de maandelijkse verkoop van potloden toont. De verkoopcijfers van elke maand worden beschouwd als een 'evoluerende variabele' in de dataset. Dit model wordt gebouwd door de "evoluerende variabele van interesse te regresseren op zijn eigen vertraagde (d.w.z. eerdere) waarden." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR - voor autoregressief**. Autoregressieve modellen kijken, zoals de naam al aangeeft, terug in de tijd om eerdere waarden in je gegevens te analyseren en daar aannames over te doen. Deze eerdere waarden worden 'vertragingen' genoemd. Een voorbeeld hiervan zijn gegevens die de maandelijkse verkoop van potloden weergeven. Het totale aantal verkopen van elke maand wordt beschouwd als een 'variabele in ontwikkeling' in de dataset. Dit model wordt opgebouwd doordat de "variabele in ontwikkeling waarin we geïnteresseerd zijn, wordt geregresseerd op haar eigen vertraagde (d.w.z. eerdere) waarden." [Wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - voor Geïntegreerd**. In tegenstelling tot de vergelijkbare 'ARMA'-modellen verwijst de 'I' in ARIMA naar het *[geïntegreerde](https://wikipedia.org/wiki/Order_of_integration)* aspect. De data wordt 'geïntegreerd' wanneer stappen van verschillen nemen worden toegepast om niet-stationariteit te elimineren.
+- **I - voor geïntegreerd**. In tegenstelling tot vergelijkbare 'ARMA'-modellen verwijst de 'I' in ARIMA naar het *[geïntegreerde](https://wikipedia.org/wiki/Order_of_integration)* aspect. De gegevens zijn 'geïntegreerd' wanneer differentiestappen worden toegepast om niet-stationariteit te elimineren.
 
-- **MA - voor Moving Average**. Het [moving-average](https://wikipedia.org/wiki/Moving-average_model)-aspect van dit model verwijst naar de outputvariabele die wordt bepaald door de huidige en eerdere waarden van lags te observeren.
+- **MA - voor voortschrijdend gemiddelde**. Het [voortschrijdend-gemiddelde](https://wikipedia.org/wiki/Moving-average_model) aspect van dit model verwijst naar de uitvoervariabele, die wordt bepaald door de huidige en eerdere waarden van de vertragingen te bekijken.
 
-Kort gezegd: ARIMA wordt gebruikt om een model zo nauwkeurig mogelijk te laten aansluiten bij de speciale vorm van tijdreeksdata.
+Kortom: ARIMA wordt gebruikt om een model zo goed mogelijk te laten aansluiten bij de specifieke vorm van tijdreeksgegevens.
 
 ## Oefening - bouw een ARIMA-model
 
-Open de [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working)-map in deze les en vind het bestand [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb).
+Open de [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) map in deze les en zoek het bestand [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Voer de notebook uit om de `statsmodels` Python-bibliotheek te laden; je hebt deze nodig voor ARIMA-modellen.
+1. Voer het notebook uit om de `statsmodels` Python-bibliotheek te laden; die heb je nodig voor ARIMA-modellen.
 
-1. Laad de benodigde bibliotheken.
+1. Laad de benodigde bibliotheken
 
-1. Laad nu nog enkele andere bibliotheken die nuttig zijn voor het plotten van data:
+1. Laad nu nog enkele bibliotheken die handig zijn om gegevens te visualiseren:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Open de [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-T
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Laad de data uit het bestand `/data/energy.csv` in een Pandas dataframe en bekijk het:
+1. Laad de gegevens uit het `/data/energy.csv` bestand in een Pandas-dataframe en bekijk ze:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Plot alle beschikbare energiedata van januari 2012 tot december 2014. Er zouden geen verrassingen moeten zijn, aangezien we deze data in de vorige les hebben gezien:
+1. Breng alle beschikbare energiegegevens van januari 2012 tot en met december 2014 in kaart. Dit zou geen verrassingen moeten opleveren, want we hebben deze gegevens in de vorige les al gezien:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,20 +79,18 @@ Open de [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-T
     plt.show()
     ```
 
-    Nu gaan we een model bouwen!
+    Laten we nu een model bouwen!
 
 ### Maak trainings- en testdatasets
 
-Nu je data is geladen, kun je deze scheiden in trainings- en testsets. Je traint je model op de trainingsset. Zoals gebruikelijk evalueer je na het trainen de nauwkeurigheid van het model met behulp van de testset. Je moet ervoor zorgen dat de testset een latere periode in de tijd beslaat dan de trainingsset, zodat het model geen informatie uit toekomstige tijdsperioden verkrijgt.
+Splits de uurlijkse metingen op tijd op, zonder ze te schudden. Gebruik eerst de eerdere metingen om te trainen en controleer vervolgens de voorspellingen aan de hand van latere metingen die nog niet beschikbaar waren toen elke voorspelling werd gedaan.
 
-1. Wijs een periode van twee maanden toe van 1 september tot 31 oktober 2014 aan de trainingsset. De testset omvat de periode van twee maanden van 1 november tot 31 december 2014:
+1. Gebruik 1 november tot en met 29 december 2014 voor de training. Houd de laatste 48 uur, 30 en 31 december, apart voor de test:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
-
-    Aangezien deze data het dagelijkse energieverbruik weerspiegelt, is er een sterk seizoensgebonden patroon, maar het verbruik is het meest vergelijkbaar met het verbruik in meer recente dagen.
 
 1. Visualiseer de verschillen:
 
@@ -105,17 +103,13 @@ Nu je data is geladen, kun je deze scheiden in trainings- en testsets. Je traint
     plt.show()
     ```
 
-    ![trainings- en testdata](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![trainings- en testgegevens](../../../../translated_images/nl/train-test.8928d14e5b91fc94.webp)
 
-    Daarom zou het gebruik van een relatief klein tijdsvenster voor het trainen van de data voldoende moeten zijn.
+### Bereid de gegevens voor op de training
 
-    > Opmerking: Aangezien de functie die we gebruiken om het ARIMA-model te passen in-sample validatie gebruikt tijdens het passen, zullen we validatiedata weglaten.
+Vervolgens moet je de gegevens voorbereiden op de training door ze te filteren en te schalen. Filter je dataset zodat alleen de benodigde perioden en kolommen overblijven, en schaal de gegevens zodat ze binnen het interval 0,1 vallen.
 
-### Bereid de data voor op training
-
-Nu moet je de data voorbereiden op training door filtering en schaling van je data uit te voeren. Filter je dataset om alleen de benodigde tijdsperioden en kolommen op te nemen, en schaal de data zodat deze wordt geprojecteerd in het interval 0,1.
-
-1. Filter de originele dataset om alleen de eerder genoemde tijdsperioden per set en alleen de benodigde kolom 'load' plus de datum op te nemen:
+1. Filter de oorspronkelijke dataset zodat deze alleen de eerder genoemde perioden per set bevat en alleen de benodigde kolom 'load' plus de datum:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -125,14 +119,14 @@ Nu moet je de data voorbereiden op training door filtering en schaling van je da
     print('Test data shape: ', test.shape)
     ```
 
-    Je kunt de vorm van de data zien:
+    Je kunt de vorm van de gegevens zien:
 
     ```output
     Training data shape:  (1416, 1)
     Test data shape:  (48, 1)
     ```
 
-1. Schaal de data naar het bereik (0, 1).
+1. Schaal de gegevens naar het bereik (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Nu moet je de data voorbereiden op training door filtering en schaling van je da
     train.head(10)
     ```
 
-1. Visualiseer de originele versus geschaalde data:
+1. Visualiseer de oorspronkelijke en geschaalde gegevens:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,40 +142,40 @@ Nu moet je de data voorbereiden op training door filtering en schaling van je da
     plt.show()
     ```
 
-    ![origineel](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![oorspronkelijke](../../../../translated_images/nl/original.b2b15efe0ce92b87.webp)
 
-    > De originele data
+    > The original data
 
-    ![geschaald](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/nl/scaled.e35258ca5cd3d43f.webp)
 
-    > De geschaalde data
+    > The scaled data
 
-1. Nu je de geschaalde data hebt gekalibreerd, kun je de testdata schalen:
+1. Nu je de gegevens hebt geschaald, kun je de testgegevens schalen:
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### Implementeer ARIMA
+### ARIMA implementeren
 
-Het is tijd om ARIMA te implementeren! Je gaat nu de `statsmodels`-bibliotheek gebruiken die je eerder hebt geïnstalleerd.
+Tijd om ARIMA te implementeren! Je gaat nu de `statsmodels` bibliotheek gebruiken die je eerder hebt geïnstalleerd.
 
-Nu moet je een aantal stappen volgen:
+Nu moet je een aantal stappen volgen
 
-   1. Definieer het model door `SARIMAX()` aan te roepen en de modelparameters door te geven: p-, d- en q-parameters, en P-, D- en Q-parameters.
-   2. Bereid het model voor op de trainingsdata door de functie `fit()` aan te roepen.
-   3. Maak voorspellingen door de functie `forecast()` aan te roepen en het aantal stappen (de `horizon`) te specificeren om te voorspellen.
+   1. Definieer het model door `SARIMAX()` aan te roepen en de modelparameters door te geven: de parameters p, d en q, en de parameters P, D en Q.
+   2. Bereid het model voor op de trainingsgegevens door de functie fit() aan te roepen.
+   3. Doe voorspellingen door de functie `forecast()` aan te roepen en het aantal stappen op te geven (dat je `horizon`) wilt voorspellen.
 
-> 🎓 Waar zijn al deze parameters voor? In een ARIMA-model zijn er 3 parameters die worden gebruikt om de belangrijkste aspecten van een tijdreeks te modelleren: seizoensgebondenheid, trend en ruis. Deze parameters zijn:
+> 🎓 Waar zijn al deze parameters voor? In een ARIMA-model worden 3 parameters gebruikt om de belangrijkste aspecten van een tijdreeks te modelleren: seizoensinvloeden, trend en ruis. Dit zijn de parameters:
 
-`p`: de parameter die verband houdt met het autoregressieve aspect van het model, dat *verleden* waarden incorporeert.
-`d`: de parameter die verband houdt met het geïntegreerde deel van het model, dat de hoeveelheid *verschillen nemen* (🎓 herinner je verschillen nemen 👆?) beïnvloedt die op een tijdreeks wordt toegepast.
-`q`: de parameter die verband houdt met het moving-average deel van het model.
+`p`: de parameter die hoort bij het autoregressieve aspect van het model, dat rekening houdt met *eerdere* waarden.
+`d`: de parameter die hoort bij het geïntegreerde deel van het model en die van invloed is op de hoeveelheid *differentiatie* (🎓 Weet je nog wat differentiatie is? 👆) die op een tijdreeks moet worden toegepast.
+`q`: de parameter die hoort bij het voortschrijdend-gemiddeldegedeelte van het model.
 
-> Opmerking: Als je data een seizoensgebonden aspect heeft - wat bij deze data het geval is - , gebruiken we een seizoensgebonden ARIMA-model (SARIMA). In dat geval moet je een andere set parameters gebruiken: `P`, `D` en `Q`, die dezelfde associaties beschrijven als `p`, `d` en `q`, maar betrekking hebben op de seizoensgebonden componenten van het model.
+> Opmerking: als je gegevens een seizoensgebonden aspect hebben — en dat is hier het geval — gebruiken we een seizoensgebonden ARIMA-model (SARIMA). In dat geval moet je een andere set parameters gebruiken: `P`, `D`, en `Q` die dezelfde verbanden beschrijven als `p`, `d`, en `q`, maar betrekking hebben op de seizoenscomponenten van het model.
 
-1. Begin met het instellen van je gewenste horizonwaarde. Laten we 3 uur proberen:
+1. Begin met het instellen van de gewenste voorspellingshorizon. Laten we 3 uur proberen:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Nu moet je een aantal stappen volgen:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Het selecteren van de beste waarden voor de parameters van een ARIMA-model kan uitdagend zijn, omdat het enigszins subjectief en tijdrovend is. Je kunt overwegen een `auto_arima()`-functie te gebruiken uit de [`pyramid`-bibliotheek](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    De beste waarden voor de parameters van een ARIMA-model kiezen kan lastig zijn, omdat dit enigszins subjectief en tijdrovend is. Je kunt overwegen een `auto_arima()` functie uit de [`pyramid` bibliotheek te gebruiken](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Probeer voorlopig enkele handmatige selecties om een goed model te vinden.
+1. Probeer voorlopig handmatig enkele waarden te kiezen om een goed model te vinden.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Nu moet je een aantal stappen volgen:
     print(results.summary())
     ```
 
-    Een tabel met resultaten wordt afgedrukt.
+    Er wordt een tabel met resultaten weergegeven.
 
 Je hebt je eerste model gebouwd! Nu moeten we een manier vinden om het te evalueren.
 
 ### Evalueer je model
 
-Om je model te evalueren, kun je de zogenaamde `walk forward`-validatie uitvoeren. In de praktijk worden tijdreeksmodellen elke keer opnieuw getraind wanneer nieuwe data beschikbaar komt. Dit stelt het model in staat om de beste voorspelling te maken op elk tijdstip.
+De bovenstaande samenvatting beschrijft een fit op de trainingsgegevens. Gebruik een **voortschrijdende evaluatie**. De onderstaande lus fit een model op de meest recente 720 uurlijkse metingen en voorspelt de volgende drie uur, voordat de belasting voor die uren bekend is.
 
-Begin aan het begin van de tijdreeks met deze techniek, train het model op de trainingsdataset. Maak vervolgens een voorspelling voor de volgende tijdstap. De voorspelling wordt geëvalueerd aan de hand van de bekende waarde. De trainingsset wordt vervolgens uitgebreid met de bekende waarde en het proces wordt herhaald.
+Voeg na elke voorspelling alleen de eerste nieuw waargenomen belasting toe en verwijder de oudste meting. De volgende voorspelling begint één uur later, niet drie uur later. Zo blijft het trainingsvenster even groot, al kost het tijd om het model bij elke stap opnieuw te fitten.
 
-> Opmerking: Je moet het venster van de trainingsset vast houden voor efficiënter trainen, zodat elke keer dat je een nieuwe observatie aan de trainingsset toevoegt, je de observatie uit het begin van de set verwijdert.
-
-Dit proces biedt een robuustere schatting van hoe het model in de praktijk zal presteren. Het komt echter met de rekenkundige kosten van het maken van zoveel modellen. Dit is acceptabel als de data klein is of als het model eenvoudig is, maar kan een probleem zijn op grotere schaal.
-
-Walk-forward validatie is de gouden standaard voor tijdreeksmodel-evaluatie en wordt aanbevolen voor je eigen projecten.
-
-1. Maak eerst een testdatapunt voor elke HORIZON-stap.
+1. Maak eerst voor elke HORIZON-stap een testgegevenspunt.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | belasting | belasting+1 | belasting+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Walk-forward validatie is de gouden standaard voor tijdreeksmodel-evaluatie en w
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    De data wordt horizontaal verschoven volgens het horizonpunt.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Maak voorspellingen op je testdata met behulp van deze schuifvensterbenadering in een lus ter grootte van de testdatalengte:
+1. Doe voorspellingen voor je testgegevens met deze aanpak met een schuivend venster, in een lus die even lang is als de testgegevens:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Walk-forward validatie is de gouden standaard voor tijdreeksmodel-evaluatie en w
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Je kunt het trainen zien gebeuren:
+    Je kunt de training zien plaatsvinden:
 
     ```output
     2014-12-30 00:00:00
@@ -284,7 +272,7 @@ Walk-forward validatie is de gouden standaard voor tijdreeksmodel-evaluatie en w
     3 : predicted = [0.27 0.28 0.32] expected = [0.2739480752014323, 0.26812891674127126, 0.3025962399283795]
     ```
 
-1. Vergelijk de voorspellingen met de daadwerkelijke load:
+1. Vergelijk de voorspellingen met de werkelijke belasting:
 
     ```python
     eval_df = pd.DataFrame(predictions, columns=['t+'+str(t) for t in range(1, HORIZON+1)])
@@ -295,8 +283,8 @@ Walk-forward validatie is de gouden standaard voor tijdreeksmodel-evaluatie en w
     eval_df.head()
     ```
 
-    Output
-    |     |            | timestamp | h   | prediction | actual   |
+    Uitvoer
+    |     |            | tijdstempel | u   | voorspelling | werkelijk   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,19 +292,20 @@ Walk-forward validatie is de gouden standaard voor tijdreeksmodel-evaluatie en w
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Observeer de voorspelling van de uurlijkse data, vergeleken met de daadwerkelijke load. Hoe nauwkeurig is dit?
 
-### Controleer de nauwkeurigheid van je model
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-Controleer de nauwkeurigheid van je model door de gemiddelde absolute procentuele fout (MAPE) over alle voorspellingen te testen.
-> **🧮 Laat me de wiskunde zien**
+### Controleer de nauwkeurigheid van het model
+
+Controleer de nauwkeurigheid van je model door de gemiddelde absolute procentuele fout te testen (MAPE) voor alle voorspellingen.
+
+> **🧮 Toon me de wiskunde**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/nl/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) wordt gebruikt om de nauwkeurigheid van voorspellingen weer te geven als een verhouding, gedefinieerd door de bovenstaande formule. Het verschil tussen de werkelijke waarde en de voorspelde waarde wordt gedeeld door de werkelijke waarde. 
->
-> "De absolute waarde in deze berekening wordt opgeteld voor elk voorspeld tijdstip en gedeeld door het aantal passende punten n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Druk de vergelijking uit in code:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) wordt gebruikt om de voorspellingsnauwkeurigheid weer te geven als een verhouding die wordt gedefinieerd door de bovenstaande formule. Het verschil tussen de werkelijke<sub>t</sub> en voorspelde<sub>t</sub> wordt gedeeld door de werkelijke<sub>t</sub>. "De absolute waarde in deze berekening wordt opgeteld voor elk voorspeld tijdstip en gedeeld door het aantal gefitte punten n." [Wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Schrijf de vergelijking in code uit:
 
     ```python
     if(HORIZON > 1):
@@ -324,15 +313,15 @@ Controleer de nauwkeurigheid van je model door de gemiddelde absolute procentuel
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. Bereken de MAPE van één stap:
+1. Bereken de MAPE voor één stap:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    MAPE van één stap voorspelling:  0.5570581332313952 %
+    MAPE voor éénstapsvoorspelling: 0.5570581332313952 %
 
-1. Print de MAPE van de meerstapsvoorspelling:
+1. Druk de MAPE voor de meerstapsvoorspelling af:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -342,12 +331,12 @@ Controleer de nauwkeurigheid van je model door de gemiddelde absolute procentuel
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Een mooi laag getal is het beste: bedenk dat een voorspelling met een MAPE van 10 een afwijking van 10% heeft.
+    Een lagere MAPE is beter. Probeer als referentie voor elk van de drie uren van elke voorspelling de laatst waargenomen belasting te voorspellen. Vergelijk de fout daarvan met de fout van het model voor dezelfde testuren, één voorspellingshorizon tegelijk.
 
-1. Maar zoals altijd is het makkelijker om dit soort nauwkeurigheidsmetingen visueel te zien, dus laten we het plotten:
+1. Maar zoals altijd is dit soort nauwkeurigheidsmeting makkelijker te zien, dus laten we die visualiseren:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -358,8 +347,8 @@ Controleer de nauwkeurigheid van je model door de gemiddelde absolute procentuel
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -372,21 +361,21 @@ Controleer de nauwkeurigheid van je model door de gemiddelde absolute procentuel
     plt.show()
     ```
 
-    ![een tijdreeksmodel](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![een tijdreeksmodel](../../../../translated_images/nl/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Een zeer mooie grafiek, die een model met goede nauwkeurigheid laat zien. Goed gedaan!
+Waar volgt de voorspelling de belasting nauwkeurig, en waar mist ze een piek?
 
 ---
 
 ## 🚀Uitdaging
 
-Verdiep je in de manieren om de nauwkeurigheid van een tijdreeksmodel te testen. We behandelen MAPE in deze les, maar zijn er andere methoden die je kunt gebruiken? Onderzoek ze en annoteer ze. Een nuttig document is te vinden [hier](https://otexts.com/fpp2/accuracy.html)
+Verdiep je in manieren om de nauwkeurigheid van een tijdreeksmodel te testen. In deze les bespreken we MAPE, maar zijn er andere methoden die je kunt gebruiken? Zoek ze op en beschrijf ze. Een nuttig document vind je [hier](https://otexts.com/fpp2/accuracy.html)
 
-## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na afloop van de les](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Deze les behandelt alleen de basis van tijdreeksvoorspelling met ARIMA. Neem de tijd om je kennis te verdiepen door [deze repository](https://microsoft.github.io/forecasting/) en de verschillende modeltypes te verkennen om andere manieren te leren om tijdreeksmodellen te bouwen.
+Deze les behandelt slechts de basisprincipes van tijdreeksvoorspellingen met ARIMA. Neem de tijd om je kennis te verdiepen door je te verdiepen in [deze repository](https://microsoft.github.io/forecasting/) en de verschillende modeltypen ervan om andere manieren te ontdekken om tijdreeksmodellen te bouwen.
 
 ## Opdracht
 
@@ -394,5 +383,7 @@ Deze les behandelt alleen de basis van tijdreeksvoorspelling met ARIMA. Neem de 
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

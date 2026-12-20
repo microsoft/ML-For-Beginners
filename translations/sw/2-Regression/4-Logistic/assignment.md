@@ -1,16 +1,17 @@
-# Kurudia Baadhi ya Urejeshi
+# Kujaribu tena baadhi ya Regression
 
 ## Maelekezo
 
-Katika somo, ulitumia sehemu ndogo ya data ya malenge. Sasa, rudi kwenye data ya asili na jaribu kutumia yote, ikiwa imefanyiwa usafi na kusawazishwa, ili kujenga mfano wa Logistic Regression.
+Katika somo, ulitumia sehemu ndogo ya data ya maboga. Sasa, rudi kwenye data ya awali na ujaribu kuitumia yote, ikiwa imesafishwa na kusanifishwa, kuunda modeli ya Logistic Regression.
+## Rubriki
 
-## Rubric
-
-| Vigezo   | Bora Zaidi                                                              | Inayotosheleza                                              | Inayohitaji Kuboresha                                      |
-| -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------- |
-|          | Daftari linaonyeshwa na mfano ulioelezwa vizuri na unaofanya kazi vizuri | Daftari linaonyeshwa na mfano unaofanya kazi kwa kiwango cha chini | Daftari linaonyeshwa na mfano usiofanya kazi vizuri au hakuna |
+| Vigezo | Bora kabisa                                                               | Inatosha                                                     | Inahitaji kuboreshwa                                           |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+|          | Daftari limewasilishwa likiwa na modeli iliyofafanuliwa vizuri na inayofanya kazi vizuri | Daftari limewasilishwa likiwa na modeli inayofanya kazi kwa kiwango cha chini | Daftari limewasilishwa likiwa na modeli inayofanya kazi chini ya kiwango au halina modeli |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

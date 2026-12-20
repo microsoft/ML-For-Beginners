@@ -1,31 +1,31 @@
 # Klasterizavimo modeliai mašininiam mokymuisi
 
-Klasterizavimas yra mašininio mokymosi užduotis, kurioje siekiama rasti tarpusavyje panašius objektus ir sugrupuoti juos į grupes, vadinamas klasteriais. Kas skiria klasterizavimą nuo kitų mašininio mokymosi metodų, tai kad procesas vyksta automatiškai, iš tikrųjų, galima sakyti, kad tai priešingybė priežiūriniam mokymuisi.
+Klasterizavimas – mašininio mokymosi užduotis, kurios tikslas yra rasti panašius objektus ir suskirstyti juos į grupes, vadinamas klasteriais. Klasterizavimas nuo kitų mašininio mokymosi metodų skiriasi tuo, kad viskas vyksta automatiškai. Tiesą sakant, galima sakyti, kad tai yra priešingybė prižiūrimajam mokymuisi.
 
-## Regioninė tema: klasterizavimo modeliai Nigerijos auditorijos muzikos skonio analizėje 🎧
+## Regioninė tema: Nigerijos auditorijai patinkančios muzikos klasterizavimo modeliai 🎧
 
-Nigerijos įvairialypė auditorija turi įvairius muzikos skonius. Naudodami duomenis, surinktus iš Spotify (įkvėpti [šio straipsnio](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), pažvelkime į kai kurias Nigerijoje populiarias dainas. Ši duomenų bazė apima duomenis apie įvairių dainų „šokiamumą“, „akustinį lygį“, garsumą, „kalbėjimą“, populiarumą ir energiją. Bus įdomu atrasti šių duomenų modelius!
+Įvairialypės Nigerijos auditorijos muzikiniai pomėgiai taip pat įvairūs. Naudodamiesi iš Spotify surinktais duomenimis (įkvėptais [šio straipsnio](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), pažvelkime į Nigerijoje populiarią muziką. Šiame duomenų rinkinyje pateikiama informacija apie įvairių dainų „šokamumo“ balą, akustiškumą, garsumą, kalbos turinį, populiarumą ir energingumą. Bus įdomu atrasti šių duomenų šablonus!
 
-![Grotuvas](../../../translated_images/lt/turntable.f2b86b13c53302dc.webp)
+![Patefonas](../../../translated_images/lt/turntable.f2b86b13c53302dc.webp)
 
-> Nuotrauka <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcelos Laskoski</a> iš <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Nuotrauka: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> svetainėje <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Šių pamokų serijoje atraskite naujus duomenų analizės būdus, naudodami klasterizavimo technikas. Klasterizavimas ypač naudingas, kai jūsų duomenų rinkinyje trūksta žymių. Jei žymės yra, tada galbūt naudingesnės gali būti klasifikavimo technikos, kurias mokėtės ankstesnėse pamokose. Bet jei norite sugrupuoti nepažymėtus duomenis, klasterizavimas yra puikus būdas atrasti modelius.
+Šioje pamokų serijoje atrasite naujų būdų analizuoti duomenis naudojant klasterizavimo metodus. Klasterizavimas ypač naudingas, kai jūsų duomenų rinkinyje nėra žymų. Jei žymos yra, gali būti naudingiau taikyti klasifikavimo metodus, pavyzdžiui, tuos, kuriuos išmokote ankstesnėse pamokose. Tačiau kai norite grupuoti nepažymėtus duomenis, klasterizavimas yra puikus būdas atrasti šablonus.
 
-> Yra naudingi žemo kodo įrankiai, kurie gali padėti išmokti dirbti su klasterizavimo modeliais. Išbandykite [Azure ML šiai užduočiai](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Yra naudingų mažai kodo reikalaujančių įrankių, kurie gali padėti išmokti dirbti su klasterizavimo modeliais. Išbandykite [Azure ML šiai užduočiai](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Pamokos
 
 1. [Įvadas į klasterizavimą](1-Visualize/README.md)
 2. [K-Means klasterizavimas](2-K-Means/README.md)
 
-## Autoriai
+## Padėkos
 
-Šios pamokos sukurtos su 🎶 pagal [Jen Looper](https://www.twitter.com/jenlooper) už pagalbą dėkingi [Rishit Dagli](https://rishit_dagli/) ir [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Šias pamokas su 🎶 parengė [Jen Looper](https://www.twitter.com/jenlooper) o naudingų pastabų pateikė [Rishit Dagli](https://twitter.com/rishit_dagli) ir [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[Nigerijos dainų](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) duomenų rinkinys gautas iš Kaggle, surinktas iš Spotify.
+Duomenų rinkinys [Nigerijos dainos](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) buvo paimtas iš Kaggle; duomenys surinkti iš Spotify.
 
-Naudingi K-Means pavyzdžiai, kurie padėjo sudaryti šią pamoką, yra šis [gėlės iris tyrimas](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), šis [įvadinis užrašų knygelės pavyzdys](https://www.kaggle.com/prashant111/k-means-clustering-with-python) ir šis [hipotetinis NVO pavyzdys](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Kuriant šią pamoką pravertė šie naudingi K-Means pavyzdžiai: šis [vilkdalgių duomenų rinkinio tyrinėjimas](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), šis [įvadinis bloknotas](https://www.kaggle.com/prashant111/k-means-clustering-with-python)ir hipotetinis nevyriausybinės organizacijos pavyzdys, kurį sukūrė Kaggle naudotojas ankandash, tačiau jis nebepasiekiamas.
 
 ---
 

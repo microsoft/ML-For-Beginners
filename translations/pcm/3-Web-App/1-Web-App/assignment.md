@@ -1,18 +1,18 @@
-# Try anoda model
+# Try another model
 
-## Instructions
+## Wetin to do
 
-Since you don already build one web app wey use trained Regression model, try use one of di models wey you learn for di earlier Regression lesson to do dis web app again. You fit keep di style or design am different to match di pumpkin data. Make sure say you change di inputs to match how your model take train.
+Now wey you don build one web app wit one Regression model wey dem train, use one of the models from one earlier Regression lesson make you build this web app again. You fit keep the same style or design am another way to show the pumpkin data. Make sure say you change the inputs to match the way dem train your model.
 
-## Rubric
+## How dem go mark am
 
-| Criteria                   | Exemplary                                                 | Adequate                                                  | Needs Improvement                      |
+| Wetin dem go check                   | Excellent                                                 | E okay                                                  | E need improvement                      |
 | -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
-| | Di web app dey work well as e suppose and e don deploy for cloud | Di web app get small wahala or e dey show unexpected results | Di web app no dey work well at all |
+| | The web app dey work as expected and dem don deploy am to the cloud | The web app get some faults or dey show results wey nobody expect | The web app no dey work well |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

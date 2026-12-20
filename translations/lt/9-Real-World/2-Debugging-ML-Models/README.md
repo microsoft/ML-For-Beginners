@@ -1,175 +1,174 @@
-# Priedas: Modelio derinimas mašininio mokymosi srityje naudojant Atsakingos AI skydelio komponentus
+# Priedas: modelių derinimas naudojant atsakingo DI informacijos suvestinės komponentus
  
 
-## [Prieš paskaitą testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ml/)
  
 ## Įvadas
 
-Mašininis mokymasis veikia mūsų kasdienį gyvenimą. Dirbtinis intelektas įsilieja į kai kurias svarbiausias sistemas, kurios veikia mus kaip individų ir kaip visuomenę, nuo sveikatos priežiūros, finansų, švietimo iki užimtumo. Pavyzdžiui, sistemos ir modeliai dalyvauja kasdieniniame sprendimų priėmime, tokiose užduotyse kaip sveikatos diagnostika ar sukčiavimo aptikimas. Todėl dirbtinio intelekto pažanga kartu su sparčiu jos diegimu susiduria su kintančiomis visuomenės lūkesčiais ir augančia reglamentacija. Nuolat matome sritis, kuriose AI sistemos nesugeba patenkinti lūkesčius; jos atskleidžia naujus iššūkius; o vyriausybės pradeda reglamentuoti AI sprendimus. Todėl svarbu, kad šie modeliai būtų analizuojami siekiant pateikti sąžiningus, patikimus, įtraukius, skaidrius ir atsakingus rezultatus visiems.
+Mašininis mokymasis daro įtaką mūsų kasdieniam gyvenimui. DI vis dažniau naudojamas kai kuriose svarbiausiose sistemose, darančiose įtaką mums, kaip asmenims, ir visai visuomenei – sveikatos priežiūros, finansų, švietimo ir užimtumo srityse. Pavyzdžiui, sistemos ir modeliai naudojami kasdien priimant sprendimus, pavyzdžiui, diagnozuojant sveikatos sutrikimus ar aptinkant sukčiavimą. Todėl DI pažanga ir spartėjantis jo diegimas susiduria su kintančiais visuomenės lūkesčiais ir vis didesniu reguliavimu. Nuolat matome sričių, kuriose DI sistemos ir toliau nepateisina lūkesčių: jos atskleidžia naujų iššūkių, o vyriausybės pradeda reguliuoti DI sprendimus. Todėl svarbu analizuoti šiuos modelius, kad jie visiems užtikrintų sąžiningus, patikimus, įtraukius, skaidrius ir atskaitingus rezultatus.
 
-Šiame mokymo plane apžvelgsime praktinius įrankius, kuriuos galima naudoti norint įvertinti, ar modelis turi atsakingo AI problemas. Tradicinės mašininio mokymosi derinimo technikos dažniausiai yra grindžiamos kiekybiniais skaičiavimais, tokiais kaip apibendrintas tikslumas arba vidutinė klaidos nuostolio reikšmė. Įsivaizduokite, kas gali nutikti, jei duomenys, kuriais naudojatės kurdami modelius, neapima tam tikrų demografinių grupių, pavyzdžiui, rasės, lyties, politinių pažiūrų ar religijos, arba neproporcingai atstovauja tokias grupes. O kas jei modelio rezultatai yra interpretuojami taip, kad būtų palankūs kai kuriai demografiniai grupei? Tai gali sukelti pernelyg didelį arba nepakankamą šių jautrių požymių grupių atstovavimą, dėl ko kyla sąžiningumo, įtraukimo ar patikimumo problemos. Kitas faktorius yra tas, kad mašininio mokymosi modeliai dažnai laikomi juodosiomis dėžėmis, dėl ko sunku suprasti ir paaiškinti, kas lemia modelio prognozę. Visos šios problemos kyla duomenų mokslininkams ir AI kūrėjams, kai jie neturi tinkamų įrankių modelio derinimui ir sąžiningumo ar patikimumo vertinimui.
+Šioje mokymo programoje apžvelgsime praktinius įrankius, kuriais galima įvertinti, ar modelis kelia atsakingo DI problemų. Tradiciniai mašininio mokymosi derinimo metodai paprastai grindžiami kiekybiniais skaičiavimais, pavyzdžiui, bendru tikslumu arba vidutine paklaida. Įsivaizduokite, kas gali nutikti, jei duomenyse, kuriuos naudojate šiems modeliams kurti, trūksta tam tikrų demografinių grupių, pavyzdžiui, pagal rasę, lytį, politines pažiūras ar religiją, arba tokios grupės yra neproporcingai gausiai atstovaujamos. O kas, jei modelio rezultatas interpretuojamas taip, kad būtų palankus kuriai nors demografinei grupei? Dėl to gali būti per daug arba per mažai atstovaujamos šios jautrių požymių grupės, todėl gali kilti modelio sąžiningumo, įtraukumo ar patikimumo problemų. Kitas veiksnys – mašininio mokymosi modeliai laikomi juodosiomis dėžėmis, todėl sunku suprasti ir paaiškinti, kas lemia modelio prognozę. Su visais šiais iššūkiais susiduria duomenų mokslininkai ir DI kūrėjai, kai neturi tinkamų įrankių modelio sąžiningumui ar patikimumui derinti ir vertinti.
 
-Šioje pamokoje sužinosite apie modelių derinimą naudojant:
+Šioje pamokoje sužinosite, kaip derinti modelius naudojant:
 
-- **Klaidų analizę**: nustatyti, kur jūsų duomenų pasiskirstyme modelis turi didelį klaidų dažnį.
-- **Modelio apžvalgą**: atlikti palyginamąją analizę tarp skirtingų duomenų kohortų, kad būtų atrastos modelio našumo metrikų skirtumai.
-- **Duomenų analizę**: tirti, kur gali būti pernelyg daug arba per mažai tam tikrų duomenų, kas gali iškreipti modelį palankiai nuteikiant prieš vieną demografinę grupę kitos sąskaita.
-- **Požymių svarbą**: suprasti, kokie požymiai lemia modelio prognozes globaliu ar lokaliu lygiu.
+-	**Klaidų analizė**: nustatyti, kuriose jūsų duomenų pasiskirstymo vietose modelio klaidų dažnis yra didelis.
+-	**Modelio apžvalga**: atlikti skirtingų duomenų kohortų lyginamąją analizę ir aptikti modelio našumo metrikų skirtumus.
+-	**Duomenų analizė**: ištirti, ar jūsų duomenys nėra per daug arba per mažai atstovaujami, dėl ko modelis galėtų teikti pirmenybę vienai demografinei grupei, o ne kitai.
+-	**Požymių svarba**: suprasti, kurie požymiai lemia modelio prognozes bendruoju arba konkrečiu atveju.
 
-## Reikalavimai
+## Būtinosios sąlygos
 
-Prieš tęsiant, peržiūrėkite [Atsakingo AI įrankiai kūrėjams](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Prieš tai peržiūrėkite mokomąją medžiagą [Atsakingo DI įrankiai kūrėjams](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif apie Atsakingo AI įrankius](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF apie atsakingo DI įrankius](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Klaidų analizė
 
-Tradicinės modelio darbo rodiklių metrikos, matuojant tikslumą, dažniausiai grindžiamos teisingų ir neteisingų prognozių skaičiavimais. Pavyzdžiui, modelio tikslumas 89 % su klaidos nuostoliu 0,001 gali būti vertinamas kaip geras rezultatas. Klaidos dažnai nėra vienodai pasiskirsčiusios duomenų rinkinyje. Galite turėti 89 % tikslumą, bet sužinoti, kad tam tikrose duomenų srityse modelis nepavyksta net 42 % atvejų. Tokie klaidų pasiskirstymo modeliai tam tikrose duomenų grupėse gali sukelti sąžiningumo arba patikimumo problemas. Svarbu suprasti sritis, kuriose modelis veikia gerai arba blogai. Duomenų sritys, kur modelis turi daug netikslumų, gali būti reikšminga duomenų demografinė grupė.  
+Tradicinės modelio našumo metrikos, naudojamos tikslumui matuoti, dažniausiai skaičiuojamos pagal teisingų ir neteisingų prognozių santykį. Pavyzdžiui, 89 % modelio tikslumas ir 0,001 paklaida gali būti laikomi geru rezultatu. Pagrindiniame duomenų rinkinyje klaidos dažnai pasiskirsto netolygiai. Modelio tikslumas gali siekti 89 %, tačiau galite pastebėti, kad tam tikrose duomenų srityse modelis klysta 42 % atvejų. Tokie nesėkmių dėsningumai tam tikrose duomenų grupėse gali sukelti sąžiningumo ar patikimumo problemų. Labai svarbu suprasti, kuriose srityse modelis veikia gerai, o kuriose – ne. Duomenų sritys, kuriose modelis daro daug netikslumų, gali pasirodyti esančios svarbi demografinė grupė.  
 
-![Analizuokite ir derinkite modelio klaidas](../../../../translated_images/lt/ea-error-distribution.117452e1177c1dd8.webp)
+![Modelio klaidų analizė ir derinimas](../../../../translated_images/lt/ea-error-distribution.117452e1177c1dd8.webp)
 
-Klaidų analizės komponentas Atsakingo AI skydelyje rodo, kaip modelio klaidos pasiskirsčiusios tarp įvairių kohortų medžio vizualizacijoje. Tai naudinga nustatant požymius ar sritis, kuriose duomenų rinkinyje yra didelis klaidų dažnis. Matydami, iš kur daugiausia kyla netikslumai, galite pradėti tirti pagrindines priežastis. Taip pat galite sukurti duomenų kohortas analizės atlikimui. Šios kohortos padeda derinimo procese suprasti, kodėl modelio našumas yra geras vienoje kohortoje, bet klaidingas kitoje.   
+RAI informacijos suvestinės komponentas „Klaidų analizė“ medžio diagrama parodo, kaip modelio nesėkmės pasiskirsto įvairiose kohortose. Tai padeda nustatyti duomenų rinkinio požymius ar sritis, kuriose klaidų dažnis yra didelis. Matydami, iš kur kyla dauguma modelio netikslumų, galite pradėti tirti pagrindinę jų priežastį. Taip pat galite kurti duomenų kohortas analizei atlikti. Šios duomenų kohortos padeda derinimo procese nustatyti, kodėl modelis vienoje kohortoje veikia gerai, o kitoje – klysta.   
 
 ![Klaidų analizė](../../../../translated_images/lt/ea-error-cohort.6886209ea5d438c4.webp)
 
-Vizualiniai indikatoriai medžio žemėlapyje padeda greičiau surasti problemines sritis. Pavyzdžiui, kuo tamsesnė raudonos spalvos atspalvio medžio šaka, tuo didesnis klaidų dažnumas.  
+Vaizdiniai medžio diagramos indikatoriai padeda greičiau nustatyti problemines sritis. Pavyzdžiui, kuo tamsesnė raudona medžio mazgo spalva, tuo didesnis klaidų dažnis.  
 
-Karštinių žemėlapis yra dar viena vizualizavimo galimybė, kuri leidžia vartotojams tirti klaidų dažnį, naudojant vieną arba du požymius ir taip rasti modelio klaidų priežastis visame duomenų rinkinyje ar kohortose.
+Šilumos žemėlapis – dar viena vizualizavimo funkcija, kuria naudotojai gali tirti klaidų dažnį, naudodami vieną arba du požymius, ir nustatyti, kas lemia modelio klaidas visame duomenų rinkinyje arba atskirose kohortose.
 
-![Klaidų analizės karštinių žemėlapis](../../../../translated_images/lt/ea-heatmap.8d27185e28cee383.webp)
+![Klaidų analizės šilumos žemėlapis](../../../../translated_images/lt/ea-heatmap.8d27185e28cee383.webp)
 
-Naudokite klaidų analizę, kai jums reikia:
+Klaidų analizę naudokite, kai reikia:
 
-* Giliai suprasti, kaip modelio klaidos pasiskirsčiusios duomenų rinkinyje ir tarp kelių įvesties bei požymių dimensijų.
-* Išskaidyti bendrą našumo metriką, kad automatiškai būtų atrastos klaidų turinčios kohortos ir būtų galima planuoti tikslingas pataisymo priemones.
+* Išsamiai suprasti, kaip modelio nesėkmės pasiskirsto duomenų rinkinyje ir pagal įvairius įvesties duomenų bei požymių aspektus.
+* Išskaidyti apibendrintas našumo metrikas ir automatiškai aptikti klaidų turinčias kohortas, kad galėtumėte imtis tikslinių jų mažinimo veiksmų.
 
 ## Modelio apžvalga
 
-Norint įvertinti mašininio mokymosi modelio našumą, reikia holistiškai suprasti jo elgseną. Tai galima pasiekti peržiūrint ne tik vieną metriką, pavyzdžiui, klaidų dažnį, tikslumą, atgaminimą, tikslumą ar vidutinę absoliučią klaidą (MAE), ir ieškant skirtumų tarp našumo metrikoje. Viena metrika gali atrodyti puikiai, bet klaidos gali būti atskleistos kitoje. Be to, lyginant šias metrikas tarp viso duomenų rinkinio ar kohortų, galima pamatyti, kur modelis veikia gerai, o kur ne. Tai ypač svarbu matant modelio našumą tarp jautrių ir nejautrių požymių (pvz., paciento rasės, lyties ar amžiaus), kad būtų atskleista galimai nelygi modelio veikla. Pavyzdžiui, jei modelis klaidingesnis kohortoje, kur yra jautrūs požymiai, tai gali atskleisti neteisingumą.
+Norint įvertinti mašininio mokymosi modelio našumą, reikia visapusiškai suprasti jo veikimą. Tai galima padaryti peržiūrint daugiau nei vieną metriką, pavyzdžiui, klaidų dažnį, tikslumą, jautrumą, tikslumą arba MAE (vidutinė absoliutinė paklaida) kad būtų galima nustatyti našumo metrikų skirtumus. Viena našumo metrika gali atrodyti puikiai, tačiau kitoje gali išryškėti netikslumų. Be to, metrikų skirtumų palyginimas visame duomenų rinkinyje arba atskirose kohortose padeda suprasti, kur modelis veikia gerai, o kur – ne. Tai ypač svarbu vertinant modelio našumą pagal jautrius ir nejautrius požymius (pvz., paciento rasę, lytį ar amžių) ir atskleisti galimą modelio neteisingumą. Pavyzdžiui, nustačius, kad modelis dažniau klysta kohortoje, kuriai būdingi jautrūs požymiai, gali paaiškėti galimas modelio neteisingumas.
 
-Atsakingo AI skydelio Modelio apžvalgos komponentas padeda ne tik analizuoti našumo metrikas pagal duomenų kohortas, bet ir suteikia vartotojams galimybę palyginti modelio elgseną tarp skirtingų kohortų.
+RAI informacijos suvestinės komponentas „Modelio apžvalga“ padeda ne tik analizuoti duomenų atvaizdavimo našumo metrikas kohortoje, bet ir leidžia naudotojams palyginti modelio veikimą skirtingose kohortose.
 
-![Duomenų kohortos - modelio apžvalga RAI skydelyje](../../../../translated_images/lt/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
+![Duomenų rinkinio kohortos – modelio apžvalga RAI informacijos suvestinėje](../../../../translated_images/lt/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-Komponento funkcija, leidžianti analizuoti rūšiuojant pagal požymius, leidžia vartotojams susiaurinti duomenų pogrupius pagal tam tikrą požymį ir nustatyti anomalijas detaliau. Pavyzdžiui, skydelyje yra integruotas įdirbis, automatiškai generuojantis kohortas pagal vartotojo pasirinktą požymį (pvz., *"time_in_hospital < 3"* arba *"time_in_hospital >= 7"*). Tai leidžia atskirti tam tikrą požymį iš didesnės grupės ir pažiūrėti, ar jis yra lemiamas veiksnys modelio klaidų prognozėse.
+Šio komponento požymiais pagrįstos analizės funkcija leidžia naudotojams susiaurinti konkretaus požymio duomenų poaibius ir išsamiai nustatyti anomalijas. Pavyzdžiui, informacijos suvestinėje įdiegta funkcija automatiškai generuoja kohortas pagal naudotojo pasirinktą požymį (pvz., *"time_in_hospital < 3"* arba *"time_in_hospital >= 7"*). Taip naudotojas gali išskirti konkretų požymį iš didesnės duomenų grupės ir nustatyti, ar jis yra vienas iš pagrindinių veiksnių, lemiančių klaidingus modelio rezultatus.
 
-![Požymių kohortos - modelio apžvalga RAI skydelyje](../../../../translated_images/lt/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
+![Požymių kohortos – modelio apžvalga RAI informacijos suvestinėje](../../../../translated_images/lt/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Modelio apžvalgos komponentas palaiko dvi skirtumų metrikų klases:
+Komponentas „Modelio apžvalga“ palaiko dviejų klasių skirtumų metrikas:
 
-**Modelio našumo skirtumu**: Ši metrikų grupė apskaičiuoja skirtumus (nuokrypius) pasirinkto našumo rodiklio reikšmėse tarp duomenų pogrupių. Štai keletas pavyzdžių:
+**Modelio našumo skirtumai**: Šios metrikos apskaičiuoja skirtumą (skirtumą) pasirinktos našumo metrikos reikšmėse tarp duomenų poaibių. Štai keli pavyzdžiai:
 
-* Tikslumo skirtumas
-* Klaidos dažnio skirtumas
-* Tikslumo (precision) skirtumas
-* Atgaminimo (recall) skirtumas
-* Vidutinės absoliučios klaidos (MAE) skirtumas
+* Tikslumo rodiklio skirtumas
+* Klaidų dažnio skirtumas
+* Teigiamų prognozių tikslumo skirtumas
+* Jautrumo skirtumas
+* Vidutinės absoliutinės paklaidos skirtumas (MAE)
 
-**Pasirinkimo dažnio skirtumas**: Ši metrika nurodo skirtumą pasirinkimo dažnyje (palankios prognozės) tarp pogrupių. Pavyzdys būtų skirtumas patvirtinant paskolas. Pasirinkimo dažnis reiškia duomenų taškų, priskirtų klasei 1 (dvigubos klasifikacijos atveju) arba paskirstytų pagal prognozes (regresijoje), dalį kiekvienoje klasėje.
+**Atrankos rodiklio skirtumas**: Ši metrika rodo atrankos rodiklio skirtumą (palankioje prognozėje) tarp poaibių. Pavyzdžiui, gali skirtis paskolų patvirtinimo rodikliai. Atrankos rodiklis – tai kiekvienos klasės duomenų taškų, klasifikuojamų kaip 1, dalis (dvejetainėje klasifikacijoje) arba prognozuojamų reikšmių pasiskirstymas (regresijoje).
 
 ## Duomenų analizė
 
-> „Jei ilgai kankinsi duomenis, jie prisipažins bet kam“ – Ronaldas Coase
+> „Jei pakankamai ilgai kankinsite duomenis, jie prisipažins bet ką“ – Ronald Coase
 
-Ši frazė skamba radikaliai, bet tiesa yra ta, kad duomenis galima manipuliuoti, siekiant paremti bet kokias išvadas. Kartais tokia manipuliacija gali būti netyčinė. Kaip žmonės, mes visi turime savo šališkumų, ir dažnai sunku sąmoningai pastebėti, kai įtraukiame šališkumą į duomenis. Užtikrinti sąžiningumą AI ir mašininio mokymosi srityse išlieka sudėtinga užduotis.
+Šis teiginys skamba kraštutinai, tačiau tiesa, kad duomenimis galima manipuliuoti siekiant pagrįsti bet kokią išvadą. Kartais taip nutinka netyčia. Visi mes, žmonės, turime išankstinių nuostatų, ir dažnai sunku sąmoningai pastebėti, kada jas įnešame į duomenis. Sąžiningumo užtikrinimas DI ir mašininiame mokymesi tebėra sudėtingas iššūkis. 
 
-Duomenys yra didelė aklavietė tradicinėms modelio darbo metrikoms. Galite turėti aukštus tikslumo rodiklius, bet tai ne visada atspindi gilesnį duomenų rinkinio šališkumą. Pavyzdžiui, jei darbuotojų duomenų rinkinyje 27 % vyrų užima vykdomąsias pareigas, o 73 % moterų yra toje pačioje pozicijoje, dirbtinio intelekto modelis, mokytas pagal šiuos duomenis, gali pagrinde taikyti savo skelbimus vyrams dėl aukštesnių pareigų. Ši duomenų disbalanso problema iškreipia modelio prognozes, leidžiant joms būti palankia vienam lyčiui. Tai atskleidžia sąžiningumo problemą, kai AI modelyje egzistuoja lyties šališkumas.
+Duomenys yra didelė tradicinių modelio našumo metrikų akloji zona. Tikslumo rodikliai gali būti aukšti, tačiau tai ne visada atspindi pagrindinį duomenų šališkumą, kuris gali būti jūsų duomenų rinkinyje. Pavyzdžiui, jei įmonės darbuotojų duomenų rinkinyje 27 % vadovaujančių pareigų užima moterys, o 73 % – vyrai, pagal šiuos duomenis išmokytas darbo skelbimų DI modelis gali daugiausia taikyti skelbimus vyrams, ieškantiems aukšto lygio pareigų. Šis duomenų disbalansas pakreipė modelio prognozes vienos lyties naudai. Tai atskleidžia sąžiningumo problemą – DI modelyje esantį lyčių šališkumą.  
 
-Duomenų analizės komponentas Atsakingo AI skydelyje padeda identifikuoti sritis, kuriose duomenų rinkinyje yra per didelis arba per mažas tam tikrų grupių atstovavimas. Tai leidžia vartotojams diagnozuoti klaidų ir sąžiningumo problemas, kilusias dėl duomenų disbalanso arba tam tikrų grupių trūkumo. Komponentas suteikia galimybę vizualizuoti duomenų rinkinius pagal prognozuotus ir faktinius rezultatus, klaidų grupes ir konkrečius požymius. Kartais atradus nepakankamai atstovaujamą grupę, galima suprasti, kad modelis blogai mokosi, stebint didelį netikslumų kiekį. Modelis, turintis duomenų šališkumą, yra ne tik sąžiningumo problema, bet ir rodo, kad modelis nėra įtraukiantis ar patikimas.
+RAI informacijos suvestinės komponentas „Duomenų analizė“ padeda nustatyti, kur duomenų rinkinyje grupės yra per daug arba per mažai atstovaujamos. Jis padeda naudotojams diagnozuoti pagrindines klaidų ir sąžiningumo problemų, kurias sukelia duomenų disbalansas arba nepakankamas tam tikros duomenų grupės atstovavimas, priežastis. Taip naudotojai gali vizualizuoti duomenų rinkinius pagal prognozuojamus ir faktinius rezultatus, klaidų grupes ir konkrečius požymius. Kartais aptikus nepakankamai atstovaujamą duomenų grupę taip pat paaiškėja, kad modelis neišmoksta tinkamai, todėl daro daug netikslumų. Duomenų šališkumą turintis modelis kelia ne tik sąžiningumo problemų – jis taip pat nėra įtraukus ar patikimas.
 
-![Duomenų analizės komponentas Atsakingo AI skydelyje](../../../../translated_images/lt/dataanalysis-cover.8d6d0683a70a5c1e.webp)
+![Duomenų analizės komponentas RAI informacijos suvestinėje](../../../../translated_images/lt/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
 
-Naudokite duomenų analizę, kai reikia:
+Duomenų analizę naudokite, kai reikia:
 
-* Tirti duomenų rinkinio statistiką, pasirenkant skirtingus filtrus, kad jūsų duomenys būtų suskirstyti į skirtingas dimensijas (dar vadinamas kohortomis).
-* Suprasti duomenų paskirstymą skirtingose kohortose ir požymių grupėse.
-* Nustatyti, ar jūsų išvados apie sąžiningumą, klaidų analizę ir priežastingumą (gautos iš kitų skydelio komponentų) yra duomenų paskirstymo rezultatas.
-* Nuspręsti, kuriose srityse reikia rinkti daugiau duomenų, kad būtų sumažintos klaidos, kylančios dėl atstovavimo problemų, žymėjimo triukšmo, požymių triukšmo, žymėjimo šališkumo ir panašių veiksnių.
+* Tyrinėti duomenų rinkinio statistiką, pasirenkant įvairius filtrus, kad duomenis galėtumėte išskaidyti pagal skirtingus aspektus (dar vadinamus kohortomis).
+* Suprasti, kaip duomenų rinkinys pasiskirsto pagal skirtingas kohortas ir požymių grupes.
+* Nustatyti, ar jūsų išvados, susijusios su sąžiningumu, klaidų analize ir priežastingumu, (gautos iš kitų informacijos suvestinės komponentų,) yra duomenų rinkinio pasiskirstymo rezultatas.
+* Nuspręsti, kuriose srityse rinkti daugiau duomenų, kad būtų sumažinta klaidų, kylančių dėl atstovavimo problemų, žymų triukšmo, požymių triukšmo, žymų šališkumo ir panašių veiksnių.
 
-## Modelio aiškinamumas
+## Modelio interpretavimas
 
-Mašininio mokymosi modeliai dažnai laikomi juodosiomis dėžėmis. Sunku suprasti, kokie svarbiausi duomenų požymiai lemia modelio prognozę. Svarbu užtikrinti skaidrumą, kodėl modelis daro tam tikrą prognozę. Pvz., jei AI sistema prognozuoja, kad diabetu sergantis pacientas bus vėl priimtas į ligoninę per mažiau nei 30 dienų, ji turi pateikti palaikomus duomenis, kurie lėmė šią prognozę. Turint tokius duomenų indikatorius, skaidrumas padeda klinikams ar ligoninėms priimti gerai informuotus sprendimus. Be to, galimybė paaiškinti, kodėl modelis pateikė prognozę konkrečiam pacientui, užtikrina atsakomybę pagal sveikatos reguliavimą. Naudojant mašininio mokymosi modelius žmonių gyvenime, itin svarbu suprasti ir paaiškinti, kas įtakoja modelio elgseną. Modelio paaiškinamumas ir aiškinamumas padeda atsakyti į klausimus tokiose situacijose kaip:
+Mašininio mokymosi modeliai dažnai yra juodosios dėžės. Gali būti sunku suprasti, kurie pagrindiniai duomenų požymiai lemia modelio prognozę. Svarbu skaidriai paaiškinti, kodėl modelis pateikia tam tikrą prognozę. Pavyzdžiui, jei DI sistema prognozuoja, kad diabetu sergančiam pacientui gresia pakartotinis hospitalizavimas per mažiau nei 30 dienų, ji turėtų pateikti prognozę pagrindžiančius duomenis. Tokie duomenų rodikliai didina skaidrumą ir padeda gydytojams ar ligoninėms priimti pagrįstus sprendimus. Be to, gebėjimas paaiškinti, kodėl modelis pateikė konkretaus paciento prognozę, užtikrina atskaitomybę laikantis sveikatos priežiūros reglamentų. Kai mašininio mokymosi modeliai naudojami taip, kad daro įtaką žmonių gyvenimui, labai svarbu suprasti ir paaiškinti, kas lemia modelio veikimą. Modelio paaiškinamumas ir interpretavimas padeda atsakyti į tokius klausimus:
 
-* Modelio derinimas: kodėl mano modelis padarė šią klaidą? Kaip galiu patobulinti modelį?
-* Žmogaus ir AI bendradarbiavimas: kaip galiu suprasti ir pasitikėti modelio sprendimais?
-* Reguliacinis atitikimas: ar modelis atitinka teisės reikalavimus?
+* Modelio derinimas: kodėl modelis padarė šią klaidą? Kaip galiu patobulinti modelį?
+* Žmogaus ir DI bendradarbiavimas: kaip galiu suprasti modelio sprendimus ir jais pasitikėti?
+* Atitiktis teisės aktams: ar mano modelis atitinka teisinius reikalavimus?
 
-Atsakingo AI skydelio Požymių svarbos komponentas padeda derinti ir išsamiai suprasti, kaip modelis priima sprendimus. Tai taip pat naudinga mašininio mokymosi specialistams ir sprendimų priėmėjams, siekiant paaiškinti ir pateikti įrodymus, kokie požymiai veikia modelio elgseną dėl reguliavimo atitikimo. Toliau vartotojai gali tirti tiek globalius, tiek lokalius paaiškinimus, kad patvirtintų, kokie požymiai lemia modelio prognozę. Globalūs paaiškinimai pateikia svarbiausių požymių, kurie turėjo poveikį modeliui apskritai, sąrašą. Lokalieji paaiškinimai rodo, kurie požymiai nulėmė modelio prognozę konkrečiam atvejui. Lokaliųjų paaiškinimų vertinimas taip pat naudingas derinant ar tikrinant specifinį atvejį, siekiant geriau suprasti ir paaiškinti, kodėl modelis padarė tikslią ar netikslią prognozę.
+RAI informacijos suvestinės komponentas „Požymių svarba“ padeda derinti modelį ir visapusiškai suprasti, kaip jis teikia prognozes. Tai taip pat naudingas įrankis mašininio mokymosi specialistams ir sprendimų priėmėjams, padedantis paaiškinti ir įrodyti, kurie požymiai daro įtaką modelio veikimui, kad būtų laikomasi teisės aktų reikalavimų. Naudotojai gali peržiūrėti bendruosius ir konkretaus atvejo paaiškinimus ir patikrinti, kurie požymiai lemia modelio prognozę. Bendruosiuose paaiškinimuose pateikiami svarbiausi požymiai, turėję įtakos bendroms modelio prognozėms. Konkretaus atvejo paaiškinimuose nurodoma, kurie požymiai lėmė konkretaus atvejo prognozę. Galimybė vertinti konkretaus atvejo paaiškinimus taip pat padeda derinti arba audituoti konkretų atvejį, kad būtų galima geriau suprasti ir interpretuoti, kodėl modelis pateikė teisingą arba neteisingą prognozę. 
 
-![Požymių svarbos komponentas Atsakingo AI skydelyje](../../../../translated_images/lt/9-feature-importance.cd3193b4bba3fd4b.webp)
+![Požymių svarbos komponentas RAI informacijos suvestinėje](../../../../translated_images/lt/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Globalūs paaiškinimai: pavyzdžiui, kokie požymiai veikia bendrą diabeto ligoninės pakartotinio priėmimo modelio elgseną?
-* Lokalieji paaiškinimai: pavyzdžiui, kodėl diabetu sergantis pacientas, vyresnis nei 60 m., turintis ankstesnių hospitalizacijų, buvo prognozuotas būti arba nebūti priimtas vėl per 30 dienų?
+* Bendrieji paaiškinimai: pavyzdžiui, kurie požymiai daro įtaką bendram diabeto atvejų pakartotinio hospitalizavimo modelio veikimui?
+* Konkretaus atvejo paaiškinimai: pavyzdžiui, kodėl buvo prognozuota, kad vyresnis nei 60 metų diabetu sergantis pacientas, anksčiau gulėjęs ligoninėje, bus arba nebus pakartotinai hospitalizuotas per 30 dienų?
 
-Derinant modelio našumą skirtingose kohortose, Požymių svarbos komponentas rodo, kokį poveikį požymis turi tarp kohortų. Tai padeda atskleisti anomalijas, lyginant požymių įtaką modelio klaidingoms prognozėms. Komponentas gali parodyti, kurios požymių reikšmės teigiamai arba neigiamai paveikė modelio rezultatą. Pavyzdžiui, jei modelis padarė netikslią prognozę, komponentas leidžia gilintis ir nustatyti, kurie požymiai ar požymių reikšmės nulėmė prognozę. Toks detalus lygis naudingas ne tik derinimui, bet ir skaidrumui bei atsakomybės užtikrinimui auditavimo metu. Galiausiai, komponentas gali padėti atpažinti sąžiningumo problemas. Pvz., jei jautrus požymis, kaip etninė kilmė ar lytis, yra labai svarbus modelio prognozei, tai gali būti rasinės arba lyties šališkumo ženklas modelyje.
+Derinant modelį ir nagrinėjant jo našumą skirtingose kohortose, „Požymių svarba“ parodo, kokio lygio įtaką požymis daro skirtingose kohortose. Tai padeda aptikti anomalijas lyginant, kokią įtaką požymis turi klaidingoms modelio prognozėms. Komponentas „Požymių svarba“ gali parodyti, kurios požymio reikšmės teigiamai arba neigiamai paveikė modelio rezultatą. Pavyzdžiui, jei modelis pateikė netikslią prognozę, šis komponentas leidžia išsamiau išnagrinėti atvejį ir nustatyti, kurie požymiai arba jų reikšmės lėmė prognozę. Toks detalumo lygis padeda ne tik derinti modelį, bet ir užtikrina skaidrumą bei atskaitomybę audito metu. Galiausiai komponentas gali padėti nustatyti sąžiningumo problemas. Pavyzdžiui, jei jautrus požymis, toks kaip etninė kilmė ar lytis, daro didelę įtaką modelio prognozei, tai gali reikšti, kad modelis yra šališkas rasės ar lyties atžvilgiu.
 
 ![Požymių svarba](../../../../translated_images/lt/9-features-influence.3ead3d3f68a84029.webp)
 
-Naudokite aiškinamumą, kai jums reikia:
+Interpretavimą naudokite, kai reikia:
 
-* Nustatyti, kiek patikimos jūsų AI sistemos prognozės, suprantant, kurie požymiai yra svarbiausi prognozėms.
-* Pradėti modelio derinimą, pirmiausia jį suprantant ir nustatant, ar modelis naudoja sveikus požymius, ar tik klaidingus koreliacijų ryšius.
-* Atpažinti galimus neteisingumo šaltinius, suprantant, ar modelis savo prognozes grindžia jautriais požymiais ar tais, kurie labai susiję su jais.
-* Stiprinti vartotojų pasitikėjimą modelio sprendimais, generuojant lokalius paaiškinimus, kurie iliustruoja jų rezultatus.
-* Atlikti reguliavimo auditą AI sistemai, kad būtų patvirtinti modeliai ir stebimas modelio sprendimų poveikis žmonėms.
+* Nustatyti, kiek patikimos yra jūsų DI sistemos prognozės, suprantant, kurie požymiai joms svarbiausi.
+* Derinti modelį pirmiausia jį suprantant ir nustatant, ar modelis naudoja tinkamus požymius, ar tik klaidingas koreliacijas.
+* Atskleisti galimus neteisingumo šaltinius ir suprasti, ar modelis prognozes grindžia jautriais požymiais, ar su jais glaudžiai susijusiais požymiais.
+* Stiprinti naudotojų pasitikėjimą modelio sprendimais, generuojant konkretaus atvejo paaiškinimus, kurie atskleidžia jų pagrindą.
+* Atlikti DI sistemos atitikties teisės aktams auditą, kad būtų patvirtintas modelių tinkamumas ir stebimas modelio sprendimų poveikis žmonėms.
 
-## Išvados
+## Išvada
 
-Visi Atsakingo AI skydelio komponentai yra praktiški įrankiai, padedantys kurti mašininio mokymosi modelius, kurie yra mažiau žalingi ir patikimesni visuomenei. Tai gerina žmogaus teisių apsaugą nuo grėsmių; diskriminacijos ar tam tikrų grupių pašalinimo iš gyvenimo galimybių; taip pat fizinės ar psichologinės žalos rizikos mažinimą. Tai taip pat leidžia kurti pasitikėjimą modelio sprendimais generuojant lokalius paaiškinimus, kurie iliustruoja jų rezultatus. Kai kurios galimos žalos gali būti klasifikuojamos kaip:
+Visi RAI informacijos suvestinės komponentai yra praktiniai įrankiai, padedantys kurti mašininio mokymosi modelius, kurie daro mažiau žalos ir kuriais visuomenė gali labiau pasitikėti. Jie padeda užkirsti kelią žmogaus teisių pažeidimams, tam tikrų grupių diskriminavimui ar atskyrimui nuo gyvenimo galimybių ir fizinės ar psichologinės žalos rizikai. Jie taip pat padeda stiprinti pasitikėjimą modelio sprendimais, generuojant konkretaus atvejo paaiškinimus, kurie atskleidžia jų pagrindą. Kai kurią galimą žalą galima suskirstyti į šias kategorijas:
 
-- **Paskirstymas**, pavyzdžiui, kai viena lytis ar etninė grupė yra palankesnė už kitą.
-- **Paslaugos kokybė**. Jei mokote duomenis vienai konkrečiai situacijai, bet realybė yra kur kas sudėtingesnė, tai lemia prastą paslaugos kokybę.
-- **Stereotipizavimas**. Susiejiant tam tikrą grupę su iš anksto priskirtais atributais.
+- **Išteklių paskirstymas**, pavyzdžiui, vienai lyčiai ar etninei grupei teikiama pirmenybė kitos atžvilgiu.
+- **Paslaugų kokybė**. Jei modelį apmokote tik vienam konkrečiam scenarijui, o tikrovė yra daug sudėtingesnė, paslauga veiks prastai.
+- **Stereotipų kūrimas**. Tam tikros grupės siejimas su iš anksto priskirtomis savybėmis.
+- **Žeminimas**. Nesąžininga ko nors ar ko nors kritika ir etikečių klijavimas.
+- **Perteklinis arba nepakankamas atstovavimas**. Idėja ta, kad tam tikra grupė nėra matoma tam tikroje profesijoje, o bet kuri paslauga ar funkcija, kuri ir toliau tai skatina, prisideda prie žalos.
 
-- **Niekolinimas**. Neteisingai kritikuoti ir pažymėti ką nors ar ką nors.
-- **Perdėta arba nepakankama atstovavimas**. Idėja yra ta, kad tam tikros grupės tam tikroje profesijoje nematoma, ir bet koks paslaugų ar funkcijų skatinimas, kuris tai palaiko, prisideda prie žalos.
-
-### Azure RAI informacijos suvestinė
+### Azure RAI valdymo skydas
  
-[Azure RAI informacijos suvestinė](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) sukurta naudojant atviro kodo įrankius, parengtus pirmaujančių akademinių institucijų ir organizacijų, įskaitant Microsoft, kurie yra svarbūs duomenų mokslininkams ir DI kūrėjams geriau suprasti modelio elgseną, atrasti ir sumažinti nepageidaujamas problemas DI modeliuose.
+[Azure RAI valdymo skydas](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) sukurtas naudojant atvirojo kodo įrankius, kuriuos sukūrė pirmaujančios akademinės institucijos ir organizacijos, įskaitant „Microsoft“. Šie įrankiai padeda duomenų mokslininkams ir DI kūrėjams geriau suprasti modelių veikimą, aptikti ir sušvelninti nepageidaujamas DI modelių problemas.
 
-- Sužinokite, kaip naudotis skirtingais komponentais, peržiūrėdami RAI informacijos suvestinės [dokumentaciją.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
+- Sužinokite, kaip naudoti įvairius komponentus, peržiūrėję RAI valdymo skydo [dokumentaciją.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Peržiūrėkite kai kuriuos RAI informacijos suvestinės [pavyzdinius užrašų knygeles](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks), skirtus atsakingesnio DI scenarijų derinimui Azure Machine Learning aplinkoje. 
+- Peržiūrėkite keletą RAI valdymo skydo [pavyzdinių užrašinių](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) skirtų atsakingesnio DI scenarijams derinti sistemoje „Azure Machine Learning“. 
   
 ---
 ## 🚀 Iššūkis 
  
-Kad būtų išvengta statistinių ar duomenų šališkumų atsiradimo iš esmės, turėtume: 
+Kad statistinis šališkumas ar duomenų šališkumas neatsirastų nuo pat pradžių, turėtume: 
 
-- turėti skirtingų patirčių ir požiūrių įvairovę sistemų kūrime dirbančių žmonių tarpe 
+- užtikrinti, kad su sistemomis dirbtų įvairios patirties ir požiūrių žmonės 
 - investuoti į duomenų rinkinius, atspindinčius mūsų visuomenės įvairovę 
-- tobulinti geresnius metodus, skirtus šališkumui aptikti ir taisyti, kai jis pasireiškia 
+- kurti geresnius metodus šališkumui aptikti ir pašalinti, kai jis pasireiškia 
 
-Pagalvokite apie realius scenarijus, kur neteisingumas yra akivaizdus modelių kūrime ir naudojime. Ką dar turėtume apsvarstyti? 
+Pagalvokite apie realaus gyvenimo situacijas, kuriose kuriant ir naudojant modelius akivaizdžiai pasireiškia neteisingumas. Į ką dar turėtume atsižvelgti? 
 
-## [Po paskaitos viktorina](https://ff-quizzes.netlify.app/en/ml/)
-## Peržiūra ir savarankiškas mokymasis 
+## [Paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## Apžvalga ir savarankiškas mokymasis 
  
-Šioje pamokoje išmokote kai kurių praktinių atsakingo DI įrankių taikymo mašininio mokymosi srityje.  
+Šioje pamokoje susipažinote su kai kuriomis praktinėmis priemonėmis, padedančiomis įtraukti atsakingąjį DI į mašininį mokymąsi.  
 
-Peržiūrėkite šį seminarą, kad giliau įsigilintumėte į temas: 
+Peržiūrėkite šį praktinį seminarą, kad išsamiau susipažintumėte su šiomis temomis: 
 
-- Atsakingo DI informacijos suvestinė: Viena vieta, skirta atsakingo DI pritaikymui praktikoje, pristato Besmira Nushi ir Mehrnoosh Sameki
+- Atsakingojo DI valdymo skydas: vieno langelio principu veikiantis sprendimas, padedantis praktiškai įgyvendinti atsakingąjį DI. Pranešėjai – Besmira Nushi ir Mehrnoosh Sameki
 
-[![Atsakingo DI informacijos suvestinė: Viena vieta, skirta atsakingo DI pritaikymui praktikoje](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Atsakingo DI informacijos suvestinė: Viena vieta, skirta atsakingo DI pritaikymui praktikoje")
+[![Atsakingojo DI valdymo skydas: vieno langelio principu veikiantis sprendimas, padedantis praktiškai įgyvendinti atsakingąjį DI](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-> 🎥 Spustelėkite paveikslėlį aukščiau, kad peržiūrėtumėte vaizdo įrašą: Atsakingo DI informacijos suvestinė: Viena vieta, skirta atsakingo DI pritaikymui praktikoje, pristato Besmira Nushi ir Mehrnoosh Sameki
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą: „Atsakingojo DI valdymo skydas: vieno langelio principu veikiantis sprendimas, padedantis praktiškai įgyvendinti atsakingąjį DI“. Pranešėjai – Besmira Nushi ir Mehrnoosh Sameki
  
-Naudokite šiuos šaltinius, kad sužinotumėte daugiau apie atsakingą DI ir kaip kurti patikimesnius modelius: 
+Peržiūrėkite šią medžiagą, kad sužinotumėte daugiau apie atsakingąjį DI ir kaip kurti patikimesnius modelius: 
 
-- Microsoft RAI informacijos suvestinės įrankiai mašininio mokymosi modelių derinimui: [Atsakingo DI įrankių ištekliai](https://aka.ms/rai-dashboard)
+- „Microsoft“ atsakingojo DI valdymo skydo įrankiai ML modeliams derinti: [Atsakingojo DI įrankių ištekliai](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
-- Išnagrinėkite Atsakingo DI įrankių rinkinį: [Github](https://github.com/microsoft/responsible-ai-toolbox)
+- Susipažinkite su atsakingojo DI įrankių rinkiniu: [„GitHub“](https://github.com/microsoft/responsible-ai-toolbox)
 
-- Microsoft RAI išteklių centras: [Atsakingo DI ištekliai – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- „Microsoft“ atsakingojo DI išteklių centras: [Atsakingojo DI ištekliai – „Microsoft AI“](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsoft FATE tyrimų grupė: [FATE: Sąžiningumas, Atsakomybė, Skaidrumas ir Etika DI srityje – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- „Microsoft“ FATE tyrimų grupė: [FATE: teisingumas, atskaitomybė, skaidrumas ir etika DI srityje – „Microsoft Research“](https://www.microsoft.com/research/theme/fate/) 
 
 ## Užduotis
 
-[Išnagrinėkite RAI informacijos suvestinę](assignment.md)
+[Susipažinkite su RAI valdymo skydu](assignment.md)
 
 ---
 

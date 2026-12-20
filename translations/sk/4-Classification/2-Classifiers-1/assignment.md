@@ -1,14 +1,16 @@
-# Preskúmajte riešiteľov
+# Preskúmajte riešiče
 ## Pokyny
 
-V tejto lekcii ste sa naučili o rôznych riešiteľoch, ktoré spájajú algoritmy s procesom strojového učenia na vytvorenie presného modelu. Prejdite si riešiteľov uvedených v lekcii a vyberte dvoch. Vlastnými slovami porovnajte a kontrastujte týchto dvoch riešiteľov. Aký typ problému riešia? Ako pracujú s rôznymi dátovými štruktúrami? Prečo by ste si vybrali jedného pred druhým? 
-## Hodnotiace kritériá
+V tejto lekcii ste sa dozvedeli o rôznych riešičoch, ktoré kombinujú algoritmy s procesom strojového učenia na vytvorenie presného modelu. Prejdite si riešiče uvedené v lekcii a vyberte si dva. Vlastnými slovami porovnajte tieto dva riešiče a opíšte, v čom sa líšia. Aké problémy riešia? Ako pracujú s rôznymi dátovými štruktúrami? Prečo by ste si vybrali jeden namiesto druhého? 
+## Hodnotiaca rubrika
 
-| Kritérium | Vynikajúce                                                                                   | Dostatočné                                      | Potrebuje zlepšenie          |
-| --------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------- |
-|           | Predložený je .doc súbor s dvoma odstavcami, každý o jednom riešiteľovi, s premysleným porovnaním. | Predložený je .doc súbor s iba jedným odstavcom | Zadanie je neúplné           |
+| Kritériá | Vynikajúce                                                                                      | Dostatočné                                         | Vyžaduje zlepšenie            |
+| -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
+|          | Je odovzdaný súbor .doc s dvoma odsekmi, po jednom o každom riešiči, ktoré ich premyslene porovnávajú. | Je odovzdaný súbor .doc iba s jedným odsekom. | Zadanie nie je dokončené. |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

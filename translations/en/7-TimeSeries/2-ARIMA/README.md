@@ -83,16 +83,14 @@ Open the [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-
 
 ### Create training and testing datasets
 
-Now your data is loaded, so you can separate it into train and test sets. You'll train your model on the train set. As usual, after the model has finished training, you'll evaluate its accuracy using the test set. You need to ensure that the test set covers a later period in time from the training set to ensure that the model does not gain information from future time periods.
+Split the hourly readings by time, without shuffling them. Start with the earlier readings for training, then check forecasts against later readings that were not yet available when each forecast was made.
 
-1. Allocate a two-month period from September 1 to October 31, 2014 to the training set. The test set will include the two-month period of November 1 to December 31, 2014:
+1. Use November 1 through December 29, 2014 for training. Keep the final 48 hours, December 30 and 31, for testing:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
-
-    Since this data reflects the daily consumption of energy, there is a strong seasonal pattern, but the consumption is most similar to the consumption in more recent days.
 
 1. Visualize the differences:
 
@@ -106,10 +104,6 @@ Now your data is loaded, so you can separate it into train and test sets. You'll
     ```
 
     ![training and testing data](../../../../translated_images/en/train-test.8928d14e5b91fc94.webp)
-
-    Therefore, using a relatively small window of time for training the data should be sufficient.
-
-    > Note: Since the function we use to fit the ARIMA model uses in-sample validation during fitting, we will omit validation data.
 
 ### Prepare the data for training
 
@@ -209,23 +203,17 @@ You've built your first model! Now we need to find a way to evaluate it.
 
 ### Evaluate your model
 
-To evaluate your model, you can perform the so-called `walk forward` validation. In practice, time series models are re-trained each time a new data becomes available. This allows the model to make the best forecast at each time step.
+The summary above describes a fit to the training data. To see how well the model forecasts later hours, use **walk-forward evaluation**. The loop below fits a model to the most recent 720 hourly readings and forecasts the next three hours before seeing any of their loads.
 
-Starting at the beginning of the time series using this technique, train the model on the train data set. Then make a prediction on the next time step. The prediction is evaluated against the known value. The training set is then expanded to include the known value and the process is repeated.
-
-> Note: You should keep the training set window fixed for more efficient training so that every time you add a new observation to the training set, you remove the observation from the beginning of the set.
-
-This process provides a more robust estimation of how the model will perform in practice. However, it comes at the computation cost of creating so many models. This is acceptable if the data is small or if the model is simple, but could be an issue at scale.
-
-Walk-forward validation is the gold standard of time series model evaluation and is recommended for your own projects.
+After each forecast, add only the first newly observed load and drop the oldest reading. The next forecast starts one hour later, not three hours later. This keeps the training window the same size, though refitting at each step takes time.
 
 1. First, create a test data point for each HORIZON step.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
-        test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='h')
+    for t in range(1, HORIZON):
+        test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
@@ -239,7 +227,7 @@ Walk-forward validation is the gold standard of time series model evaluation and
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    The data is shifted horizontally according to its horizon point.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
 1. Make predictions on your test data using this sliding window approach in a loop the size of the test data length:
 
@@ -343,12 +331,12 @@ Check the accuracy of your model by testing its mean absolute percentage error (
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    A nice low number is best: consider that a forecast that has a MAPE of 10 is off by 10%.
+    Lower MAPE is better. As a baseline, try predicting the last observed load for all three hours of each forecast. Compare its error with the model's error for the same test hours, one forecast horizon at a time.
 
 1. But as always, it's easier to see this kind of accuracy measurement visually, so let's plot it:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -359,8 +347,8 @@ Check the accuracy of your model by testing its mean absolute percentage error (
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -375,7 +363,7 @@ Check the accuracy of your model by testing its mean absolute percentage error (
 
     ![a time series model](../../../../translated_images/en/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 A very nice plot, showing a model with good accuracy. Well done!
+Where does the forecast track the load closely, and where does it miss a peak?
 
 ---
 

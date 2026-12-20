@@ -1,17 +1,17 @@
-# Virtuvių klasifikatoriai 1
+# Virtuvės klasifikatoriai 1
 
-Šiame pamokoje naudosite duomenų rinkinį, kurį išsaugojote iš paskutinės pamokos, pilną subalansuotų, švarių duomenų apie virtuves.
+Šioje pamokoje naudosite duomenų rinkinį, išsaugotą ankstesnėje pamokoje. Jame pateikti švarūs, nesubalansuoti duomenys apie virtuves.
 
-Naudosite šį duomenų rinkinį su įvairiais klasifikatoriais, kad _numatytumėte tam tikrą nacionalinę virtuvę pagal ingredientų grupę_. Tai darydami sužinosite daugiau apie kai kuriuos būdus, kaip algoritmai gali būti panaudoti klasifikavimo užduotims.
+Šį duomenų rinkinį naudosite su įvairiais klasifikatoriais, kad _pagal ingredientų grupę nuspėtumėte konkrečios šalies virtuvę_. Tai darydami daugiau sužinosite apie kai kuriuos būdus, kaip algoritmus galima pritaikyti klasifikavimo užduotims.
 
-## [Išankstinis paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
-# Paruošimas
+## [Testas prieš pamoką](https://ff-quizzes.netlify.app/en/ml/quiz/21)
+# Pasiruošimas
 
-Jei baigėte [1-ą pamoką](../1-Introduction/README.md), įsitikinkite, kad šių keturių pamokų metu turite _cleaned_cuisines.csv_ failą pagrindiniame `/data` kataloge.
+Jei atlikote [1 pamoką](../1-Introduction/README.md), įsitikinkite, kad _išvalytas_cuisines.csv_ failas yra šių keturių pamokų šakniniame `/data` aplanke.
 
-## Užduotis - numatyti nacionalinę virtuvę
+## Pratimas – nuspėkite šalies virtuvę
 
-1. Šios pamokos _notebook.ipynb_ aplanke importuokite tą failą kartu su Pandas biblioteka:
+1. Dirbdami šios pamokos _notebook.ipynb_ aplanke, importuokite tą failą kartu su Pandas biblioteka:
 
     ```python
     import pandas as pd
@@ -34,20 +34,21 @@ Jei baigėte [1-ą pamoką](../1-Introduction/README.md), įsitikinkite, kad ši
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Padalinkite X ir y koordinates į du duomenų kadrus treniravimui. `cuisine` gali būti žymių duomenų kadras:
+1. Padalykite X ir y reikšmes į du duomenų rėmelius, skirtus mokymui. `cuisine` gali būti žymų duomenų rėmelis:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    Atrodys taip:
+    Jis atrodys taip:
 
     ```output
     0    indian
@@ -58,14 +59,14 @@ Jei baigėte [1-ą pamoką](../1-Introduction/README.md), įsitikinkite, kad ši
     Name: cuisine, dtype: object
     ```
 
-1. Išmeskite `Unnamed: 0` ir `cuisine` stulpelius, naudodami `drop()`. Likusius duomenis išsaugokite kaip treniruojamus požymius:
+1. Pašalinkite `Unnamed: 0` stulpelį ir `cuisine` stulpelį, iškviesdami `drop()`. Likusius duomenis išsaugokite kaip mokymui skirtas ypatybes:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    Jūsų požymiai atrodo taip:
+    Jūsų ypatybės atrodo taip:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,116 +76,127 @@ Jei baigėte [1-ą pamoką](../1-Introduction/README.md), įsitikinkite, kad ši
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-Dabar jūs pasiruošę treniruoti modelį!
+Dabar galite mokyti savo modelį!
 
 ## Klasifikatoriaus pasirinkimas
 
-Kadangi jūsų duomenys švarūs ir pasiruošę mokymuisi, turite nuspręsti, kurį algoritmą naudoti šiai užduočiai.
+Dabar, kai jūsų duomenys švarūs ir paruošti mokymui, turite nuspręsti, kurį algoritmą naudoti. 
 
-Scikit-learn klasifikaciją priskiria prie Prižiūrimo mokymosi (Supervised Learning), o šioje kategorijoje rasite daug skirtingų būdų klasifikuoti. [Įvairovė](https://scikit-learn.org/stable/supervised_learning.html) iš pirmo žvilgsnio yra ganėtinai didelė. Šie metodai visi apima klasifikavimo technikas:
+Scikit-learn klasifikavimą priskiria prižiūrimajam mokymuisi. Šioje kategorijoje rasite daug klasifikavimo būdų. [Įvairovė](https://scikit-learn.org/stable/supervised_learning.html) iš pirmo žvilgsnio gali gluminti. Visi toliau išvardyti metodai apima klasifikavimo būdus:
 
-- Linijiniai modeliai
-- Atraminiai vektorių mašinos
-- Stochastinis nuolydžio nusileidimas
-- Artimiausių kaimynų metodas
+- Tiesiniai modeliai
+- Atraminio vektoriaus mašinos
+- Stochastinis gradiento nusileidimas
+- Artimiausi kaimynai
 - Gauso procesai
 - Sprendimų medžiai
-- Ansamblio metodai (voting Classifier)
-- Keliaklasiai ir kelių išėjimų algoritmai (multiclass ir multilabel klasifikacija, multiclass-multioutput klasifikacija)
+- Ansamblio metodai (Balsavimo klasifikatorius)
+- Daugiaklasės ir kelių išvesčių algoritmai (daugiaklasis ir daugiažymenis klasifikavimas, daugiaklasis kelių išvesčių klasifikavimas)
 
-> Taip pat galite naudoti [dirbtinius neuroninius tinklus duomenims klasifikuoti](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), tačiau tai ne šios pamokos tema.
+> Taip pat galite naudoti [neuroninius tinklus duomenims klasifikuoti](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), tačiau tai nepatenka į šios pamokos temą.
 
-### Kuri klasifikatorių pasirinkti?
+### Kurį klasifikatorių pasirinkti?
 
-Taigi, kurį klasifikatorių rinktis? Dažnai naudinga išbandyti kelis ir ieškoti geriausio rezultato. Scikit-learn siūlo [šalia šalia palyginimą](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) sukurtame duomenų rinkinyje, palyginant KNeighbors, SVC dviem būdais, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB ir QuadraticDiscrinationAnalysis, rodydami rezultatus vizualiai:
+Taigi, kurį klasifikatorių pasirinkti? Dažnai verta išbandyti kelis ir pažiūrėti, kuris duoda gerą rezultatą. Scikit-learn pateikia [palyginimą greta](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) sugeneruotame duomenų rinkinyje, kuriame lyginami KNeighbors, dviejų tipų SVC, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB ir QuadraticDiscrinationAnalysis, o rezultatai pateikiami grafiškai: 
 
 ![klasifikatorių palyginimas](../../../../translated_images/lt/comparison.edfab56193a85e7f.webp)
-> Grafikai pagal Scikit-learn dokumentaciją
+> Grafikai sugeneruoti pagal Scikit-learn dokumentaciją
 
-> AutoML šią problemą sprendžia efektyviai vykdydamas šiuos palyginimus debesyje ir leydamas išsirinkti geriausią algoritmą jūsų duomenims. Išbandykite [čia](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML šią problemą išsprendžia patogiai: debesyje atlieka šiuos palyginimus ir leidžia pasirinkti jūsų duomenims tinkamiausią algoritmą. Išbandykite [čia](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### Geresnis požiūris
+### Geresnis būdas
 
-Tačiau geresnis būdas nei laužtu būdu spėlioti – sekti mintimis šioje atsisiunčiamoje [ML „Cheat sheet“](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Čia mes atrandame, kad mūsų keliaklasiui problemos sprendimui turime šiuos pasirinkimus:
+Tačiau už spėliojimą geriau vadovautis šiame atsisiunčiamame leidinyje pateiktomis rekomendacijomis: [ML atmintinė](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Joje matyti, kad mūsų daugiaklasei problemai galime rinktis iš kelių variantų:
 
-![keliaklasių problemų cheat sheet](../../../../translated_images/lt/cheatsheet.07a475ea444d2223.webp)
-> Microsoft algoritmų „Cheat sheet“ ištrauka, aprašanti keliaklasių klasifikavimo galimybes
+![daugiaklasių problemų atmintinė](../../../../translated_images/lt/cheatsheet.07a475ea444d2223.webp)
+> „Microsoft“ algoritmų atmintinės skyrius, kuriame išsamiai aprašytos daugiaklasio klasifikavimo galimybės
 
-✅ Atsisiųskite šį lapelį, išspausdinkite ir prikabinkite prie sienos!
+✅ Atsisiųskite šią atmintinę, atsispausdinkite ir pasikabinkite ant sienos!
 
-### Argumentacija
+### Priežasčių analizė
 
-Pažiūrėkime, ar galime pamąstyti apie skirtingus požiūrius atsižvelgiant į turimas sąlygas:
+Pažiūrėkime, ar galime, atsižvelgdami į turimus apribojimus, nuosekliai įvertinti skirtingus būdus:
 
-- **Neuroniniai tinklai yra per sunkūs**. Atsižvelgiant į švarius, bet minimaliai didelius duomenis ir faktą, kad mokymą vykdome vietoje su užrašų knygelėmis, neuroniniai tinklai yra per sunkūs šiai užduočiai.
-- **Nenaudojamas dviejų klasių klasifikatorius**. Mes nenaudojame dviejų klasių klasifikatoriaus, taigi „one-vs-all“ metodas netinka.
-- **Sprendimų medis arba logistinė regresija gali veikti**. Galėtų tikti sprendimų medis arba logistinė regresija keliaklasiams duomenims.
-- **Keliaklasiai stiprinami sprendimų medžiai sprendžia kitokį uždavinį**. Keliakliai stiprinami sprendimų medžiai labiau tinka neparametrinėms užduotims, pvz., reitingų kūrimui, tad mums nėra naudingi.
+- **Neuroniniai tinklai yra pernelyg sudėtingi**. Atsižvelgiant į tai, kad mūsų duomenų rinkinys švarus, bet nedidelis, o mokymą vykdome vietoje per bloknotus, neuroniniai tinklai šiai užduočiai yra pernelyg sudėtingi.
+- **Dvejetainiam klasifikatoriui reikia daugiaklasės strategijos**. Galime taikyti strategiją „vienas prieš likusias“ ir kiekvienai virtuvei apmokyti dvejetainį klasifikatorių, lyginant ją su visomis kitomis.
+- **Galėtų tikti sprendimų medis arba logistinė regresija**. Galėtų tikti sprendimų medis arba logistinė regresija, skirta daugiaklasiams duomenims. 
+- **Daugiaklasiai sustiprinti sprendimų medžiai sprendžia kitą problemą**. Daugiaklasis sustiprintas sprendimų medis labiausiai tinka neparametrinėms užduotims, pavyzdžiui, reitingams sudaryti, todėl mums jis netinka.
 
-### Naudojant Scikit-learn
+### Scikit-learn naudojimas 
 
-Naudosime Scikit-learn duomenų analizei. Tačiau logistinę regresiją Scikit-learn galima naudoti įvairiais būdais. Pažvelkite į [parametrus, kuriuos reikia perduoti](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+Duomenims analizuoti naudosime Scikit-learn. Tačiau Scikit-learn yra daug būdų taikyti logistinę regresiją. Peržiūrėkite [perduodamus parametrus](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-Iš esmės yra du svarbūs parametrai – `multi_class` ir `solver` – kuriuos reikia nurodyti prašant Scikit-learn atlikti logistinę regresiją. `multi_class` nustato tam tikrą elgesį. `solver` nurodo, kurį algoritmą naudoti. Ne visi sprendikliai tinka visiems `multi_class` parinkčių deriniams.
+Turime pasirinkti daugiaklasę strategiją ir `solver` kai prašome Scikit-learn atlikti logistinę regresiją. Sprendiklis nustato, kuris algoritmas naudojamas modeliui pritaikyti. Parametras `multi_class` Scikit-learn 1.5 versijoje buvo paskelbtas nebenaudojamu ir vėliau pašalintas, todėl naudojame `OneVsRestClassifier` norėdami aiškiai pasirinkti strategiją „vienas prieš likusias“.
 
-Pagal dokumentaciją, keliaklasiu atveju, treniravimo algoritmas:
+Dokumentacijoje nurodoma, kad daugiaklasės klasifikacijos atveju mokymo algoritmas:
 
-- **Naudoja one-vs-rest (OvR) schemą**, jei `multi_class` nustatyta į `ovr`
-- **Naudoja kryžminio entropijos nuostolio funkciją**, jei `multi_class` nustatyta į `multinomial`. (Šiuo metu `multinomial` parinktis palaikoma tik su `lbfgs`, `sag`, `saga` ir `newton-cg` sprendikliais.)"
+- **taiko strategiją „vienas prieš likusias“ (OvR) schemą** kai `LogisticRegression` apgaubiamas [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). Taip kiekvienai klasei apmokomas atskiras dvejetainis klasifikatorius, todėl galime naudoti `liblinear` sprendiklį, kuris palaiko tik dvejetainį klasifikavimą.
+- **taiko daugianarės kryžminės entropijos nuostolių funkciją** kai `LogisticRegression` naudojamas tiesiogiai su daugiaklasį klasifikavimą palaikančiu sprendikliu, pavyzdžiui, `lbfgs`, `sag`, `saga`arba `newton-cg`.
 
-> 🎓 Čia „schema“ gali būti arba `ovr` (one-vs-rest), arba „multinomial“. Kadangi logistinė regresija iš esmės skirta dvejetainiaiems klasifikavimo uždaviniams, šios schemos leidžia geriau tvarkyti keliaklasius uždavinius. [šaltinis](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 „schema“ čia gali būti „ovr“ („vienas prieš likusias“) arba „multinomial“. Kadangi logistinė regresija iš tiesų skirta dvejetainiam klasifikavimui, šios schemos leidžia jai geriau apdoroti daugiaklasio klasifikavimo užduotis. [šaltinis](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 „Solver“ apibrėžiamas kaip „algoritmas, naudojamas optimizacijos problemai spręsti“. [šaltinis](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 „Sprendiklis“ apibrėžiamas kaip „optimizavimo uždavinyje naudojamas algoritmas“. [šaltinis](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn pateikia lentelę, kurioje paaiškinama, kaip sprendikliai elgiasi su įvairiais duomenų struktūrų iššūkiais:
+Scikit-learn pateikia šią lentelę, kurioje paaiškinama, kaip sprendikliai sprendžia skirtingų duomenų struktūrų keliamus iššūkius:
 
 ![sprendikliai](../../../../translated_images/lt/solvers.5fc648618529e627.webp)
 
-## Užduotis - padalyti duomenis
+## Pratimas – padalykite duomenis
 
-Galime sutelkti dėmesį į logistinės regresijos naudojimą kaip pirmąjį treniravimo bandymą, kadangi tai ką tik peržiūrėjote ankstesnėje pamokoje.
-Padalinkite duomenis į mokymo ir testavimo grupes, naudodami `train_test_split()`:
+Pirmajam mokymo bandymui galime pasirinkti logistinę regresiją, nes apie ją neseniai mokėtės ankstesnėje pamokoje.
+Padalykite duomenis į mokymo ir testavimo grupes iškviesdami `train_test_split()`, išsaugodami klasių proporcijas naudodami `stratify`. Tada SMOTE taikykite tik mokymo duomenims:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Užduotis - pritaikyti logistinę regresiją
+Niekada neperimkite testavimo rinkinio: jame turi būti tik originalūs receptai, išlaikantys natūralų klasių pasiskirstymą. Taikant SMOTE prieš padalijimą, informacija nuteka tarp mokymo ir testavimo rinkinių, todėl vertinimo balai gali būti dirbtinai padidinti.
 
-Kadangi naudojate keliaklasių atvejį, turite pasirinkti, kokią _schemą_ naudoti ir kokį _sprendiklį_ nustatyti. Naudokite LogisticRegression su keliaklasių nustatymu ir **liblinear** sprendikliu mokymui.
+## Pratimas – taikykite logistinę regresiją
 
-1. Sukurkite logistinę regresiją su multi_class nustatytu į `ovr` ir sprendikliu į `liblinear`:
+Kadangi sprendžiate daugiaklasę užduotį, turite pasirinkti, kurią _schemą_ naudoti ir kurį _sprendiklį_ nustatyti. Apgaubkite LogisticRegression klasę su OneVsRestClassifier ir naudokite **liblinear** sprendiklį mokymui.
+
+1. Sukurkite „vienas prieš likusias“ logistinę regresiją ir nustatykite sprendiklį į `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Išbandykite kitą sprendiklį, pvz. `lbfgs`, kuris dažnai yra numatytasis
+    ✅ Išbandykite kitą sprendiklį, pavyzdžiui, `lbfgs`, kuris dažnai nustatomas kaip numatytasis
 
-    > Atkreipkite dėmesį, kad kai reikia, naudokite Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) funkciją duomenims suplokšti.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    Tikslumas yra geras – virš **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Galite pamatyti, kaip veikia šis modelis, ištestavę vieną duomenų eilutę (#50):
+1. Galite pamatyti šį modelį veikiant, išbandę vieną duomenų eilutę (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Rezultatas išspausdinamas:
+    Rezultatas išvedamas:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
    ✅ Išbandykite kitą eilutės numerį ir patikrinkite rezultatus
-1. Giliau nagrinėjant, galite patikrinti šio spėjimo tikslumą:
+
+1. Panagrinėję išsamiau, galite patikrinti šios prognozės tikslumą:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,52 +208,52 @@ Kadangi naudojate keliaklasių atvejį, turite pasirinkti, kokią _schemą_ naud
     topPrediction.head()
     ```
 
-    Rezultatas atspausdintas - geriausias spėjimas yra Indijos virtuvė, su gera tikimybe:
+    Rezultatas išvedamas – geriausias modelio spėjimas yra korėjietiška virtuvė, ir tikimybė gana didelė:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Ar galite paaiškinti, kodėl modelis yra gana tikras, kad tai yra Indijos virtuvė?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Gaukite daugiau detalių atspausdinę klasifikavimo ataskaitą, kaip darėte regresijos pamokose:
+1. Daugiau informacijos gausite išvedę klasifikavimo ataskaitą, kaip tai darėte regresijos pamokose:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | precizija | išsamumas | F1 įvertis | palaikymas |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | kinų      | 0.72      | 0.71   | 0.72     | 133     |
+    | indų       | 0.92      | 0.95   | 0.94     | 179     |
+    | japonų     | 0.62      | 0.68   | 0.65     | 96      |
+    | korėjiečių       | 0.85      | 0.77   | 0.81     | 240     |
+    | tajų         | 0.70      | 0.77   | 0.73     | 87      |
+    | tikslumas     |           |        | 0.79     | 735     |
+    | makrovidurkis    | 0.76      | 0.78   | 0.77     | 735     |
+    | svertinis vidurkis | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀Iššūkis
 
-Šioje pamokoje naudojote savo išvalytus duomenis, kad sukurtumėte mašininio mokymosi modelį, galintį prognozuoti nacionalinę virtuvę pagal ingredientų rinkinį. Skirkite laiko perskaityti daugybę variantų, kuriuos Scikit-learn siūlo duomenų klasifikavimui. Gilinkitės į 'solver' sąvoką, kad suprastumėte, kas vyksta užkulisiuose.
+Šioje pamokoje išvalytus duomenis panaudojote mašininio mokymosi modeliui sukurti. Jis gali nuspėti nacionalinę virtuvę pagal ingredientų rinkinį. Skirkite laiko susipažinti su daugybe „Scikit-learn“ siūlomų duomenų klasifikavimo parinkčių. Išsamiau panagrinėkite sąvoką „solver“ ir sužinokite, kas vyksta užkulisiuose.
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-Giliau nagrinėkite logistinės regresijos matematiką [šioje pamokoje](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
-## Namų darbai
+Šiek tiek daugiau sužinokite apie logistinę regresiją pagrindžiančią matematiką [šioje pamokoje](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## Užduotis 
 
-[Išstudijuokite solverius](assignment.md)
+[Išnagrinėkite sprendiklius](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritiniais atvejais rekomenduojamas profesionalus žmogaus vertimas. Mes neatsakome už jokius nesusipratimus ar neteisingus interpretavimus, kylant iš šio vertimo naudojimo.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

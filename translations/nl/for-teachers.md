@@ -1,26 +1,28 @@
 ## Voor docenten
 
-Wilt u dit lesmateriaal gebruiken in uw klaslokaal? Voel u vrij!
+Wil je dit curriculum in je klas gebruiken? Voel je vrij!
 
-In feite kunt u het binnen GitHub zelf gebruiken door GitHub Classroom te gebruiken.
+Je kunt het zelfs rechtstreeks binnen GitHub gebruiken met GitHub Classroom.
 
-Om dat te doen, fork dit repo. U moet voor elke les een repo aanmaken, dus u moet elke map in een aparte repo extraheren. Op die manier kan [GitHub Classroom](https://classroom.github.com/classrooms) elke les afzonderlijk oppakken.
+Fork daarvoor deze repo. Je moet voor elke les een repo maken, dus moet je elke map uitpakken naar een afzonderlijke repo. Op die manier, [GitHub Classroom](https://classroom.github.com/classrooms) kan elke les afzonderlijk oppakken. 
 
-Deze [volledige instructies](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) geven u een idee hoe u uw klaslokaal kunt opzetten.
+Deze [volledige instructies](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) geven je een idee van hoe je je klas kunt instellen.
 
-## Het repo gebruiken zoals het is
+## De repo gebruiken zoals die is
 
-Als u dit repo wilt gebruiken zoals het nu is, zonder GitHub Classroom te gebruiken, kan dat ook. U moet met uw studenten communiceren welke les ze samen moeten doorlopen.
+Als je deze repo wilt gebruiken zoals die er nu bij staat, zonder GitHub Classroom, kan dat ook. Je moet dan met je leerlingen afspreken welke les jullie samen gaan doen.
 
-In een online format (Zoom, Teams, of ander) kunt u breakout rooms vormen voor de quizzes, en studenten begeleiden om hen klaar te maken om te leren. Nodig dan studenten uit om de quizzes te maken en hun antwoorden in te dienen als 'issues' op een bepaald tijdstip. U kunt hetzelfde doen met opdrachten, als u wilt dat studenten in de openbaarheid samen aan het werk gaan.
+Vraag cursisten voor Python-notebooks om Python 3.11 of nieuwer te gebruiken en de cursuspackages vanuit de hoofdmap van de repository te installeren met `python -m pip install -r requirements.txt`. Vraag cursisten voor R-lessen om de packages te installeren die worden vermeld in `r-packages.txt` met `pak`; de [gids Aan de slag](README.md#getting-started) bevat de opdrachten voor beide omgevingen. Voor sommige lessen is ook een dataset of extra package nodig die in de README van die les wordt vermeld.
 
-Als u een privater format prefereert, vraag dan uw studenten om het curriculum, les voor les, te forken naar hun eigen GitHub repos als privérepos, en geef u toegang. Dan kunnen ze quizzes en opdrachten privé afronden en naar u indienen via issues op uw klaslokaalrepo.
+In een online omgeving (Zoom, Teams of iets anders) kun je breakoutrooms maken voor de quizzen en leerlingen begeleiden zodat ze klaar zijn om te leren. Nodig leerlingen vervolgens uit om de quizzen te maken en hun antwoorden op een bepaald tijdstip als 'issues' in te dienen. Je kunt hetzelfde doen met opdrachten als je wilt dat leerlingen in het openbaar samenwerken.
 
-Er zijn veel manieren om dit werkend te krijgen in een online klaslokaalformat. Laat ons weten wat het beste voor u werkt!
+Als je de voorkeur geeft aan een meer besloten omgeving, vraag je leerlingen dan om het curriculum les voor les naar hun eigen GitHub-repo's te forken als privérepo's en jou toegang te geven. Vervolgens kunnen ze quizzen en opdrachten privé maken en die via issues indienen bij je klasrepo.
 
-## Laat ons alstublieft uw mening weten!
+Er zijn veel manieren om dit in een online klas te laten werken. Laat ons weten wat voor jou het beste werkt!
 
-We willen dit curriculum voor u en uw studenten laten werken. Geef ons alstublieft [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Deel je mening met ons!!
+
+We willen dat dit curriculum werkt voor jou en je leerlingen. Geef ons [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

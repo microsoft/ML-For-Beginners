@@ -1,26 +1,26 @@
 # Pengenalan kepada peramalan siri masa
 
-Apakah peramalan siri masa? Ia berkaitan dengan meramalkan peristiwa masa depan dengan menganalisis corak masa lalu.
+Apakah itu peramalan siri masa? Ia melibatkan ramalan peristiwa pada masa hadapan dengan menganalisis trend masa lalu.
 
 ## Topik serantau: penggunaan elektrik di seluruh dunia ✨
 
-Dalam dua pelajaran ini, anda akan diperkenalkan kepada peramalan siri masa, satu bidang pembelajaran mesin yang agak kurang dikenali tetapi sangat berharga untuk aplikasi industri dan perniagaan, antara bidang lain. Walaupun rangkaian neural boleh digunakan untuk meningkatkan kegunaan model-model ini, kami akan mengkajinya dalam konteks pembelajaran mesin klasik kerana model membantu meramalkan prestasi masa depan berdasarkan masa lalu.
+Dalam dua pelajaran ini, anda akan diperkenalkan kepada peramalan siri masa, bidang pembelajaran mesin yang agak kurang dikenali tetapi sangat bernilai untuk aplikasi industri dan perniagaan, serta bidang lain. Walaupun rangkaian neural boleh digunakan untuk meningkatkan kegunaan model ini, kita akan mengkajinya dalam konteks pembelajaran mesin klasik, kerana model membantu meramalkan prestasi masa hadapan berdasarkan masa lalu.
 
-Fokus serantau kami adalah penggunaan elektrik di dunia, satu set data menarik untuk mempelajari peramalan penggunaan kuasa masa depan berdasarkan corak beban masa lalu. Anda boleh lihat bagaimana jenis peramalan ini sangat membantu dalam persekitaran perniagaan.
+Fokus serantau kita ialah penggunaan elektrik di seluruh dunia, dengan set data menarik yang boleh digunakan untuk mempelajari cara meramalkan penggunaan tenaga pada masa hadapan berdasarkan corak beban lampau. Anda dapat melihat bagaimana peramalan seperti ini boleh sangat membantu dalam persekitaran perniagaan.
 
-![electric grid](../../../translated_images/ms/electric-grid.0c21d5214db09ffa.webp)
+![grid elektrik](../../../translated_images/ms/electric-grid.0c21d5214db09ffa.webp)
 
-Foto oleh [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) menara elektrik di sebuah jalan di Rajasthan pada [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Foto oleh [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) yang menggambarkan menara elektrik di tepi jalan di Rajasthan pada [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Pelajaran
 
 1. [Pengenalan kepada peramalan siri masa](1-Introduction/README.md)
 2. [Membina model siri masa ARIMA](2-ARIMA/README.md)
-3. [Membina Support Vector Regressor untuk peramalan siri masa](3-SVR/README.md)
+3. [Membina model Support Vector Regressor untuk peramalan siri masa](3-SVR/README.md)
 
-## Kredit
+## Penghargaan
 
-"Pengenalan kepada peramalan siri masa" ditulis dengan ⚡️ oleh [Francesca Lazzeri](https://twitter.com/frlazzeri) dan [Jen Looper](https://twitter.com/jenlooper). Buku nota ini pertama kali muncul dalam talian di [repo "Deep Learning For Time Series" Azure](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) yang asalnya ditulis oleh Francesca Lazzeri. Pelajaran SVR ditulis oleh [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+“Pengenalan kepada peramalan siri masa” ditulis dengan ⚡️ oleh [Francesca Lazzeri](https://twitter.com/frlazzeri) dan [Jen Looper](https://twitter.com/jenlooper). Buku nota ini mula-mula diterbitkan dalam talian di [repositori Azure “Deep Learning For Time Series”](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) yang asalnya ditulis oleh Francesca Lazzeri. Pelajaran SVR ditulis oleh [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

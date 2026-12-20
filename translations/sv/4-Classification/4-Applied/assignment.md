@@ -1,16 +1,18 @@
-# Bygg en rekommendationsmotor
+# Bygg en rekommendationstjänst
 
 ## Instruktioner
 
-Med övningarna i denna lektion vet du nu hur man bygger en webbaserad app med JavaScript som använder Onnx Runtime och en konverterad Onnx-modell. Experimentera med att skapa en ny rekommendationsmotor med data från dessa lektioner eller från andra källor (ge gärna kredit). Du kan till exempel skapa en rekommendationsmotor för husdjur baserat på olika personlighetsdrag, eller en rekommendationsmotor för musikgenrer baserat på en persons humör. Var kreativ!
+Med tanke på övningarna i den här lektionen vet du nu hur man bygger en JavaScript-baserad webbapp med Onnx Runtime och en konverterad Onnx-modell. Experimentera med att bygga en ny rekommendationstjänst med data från de här lektionerna eller från andra källor (ange gärna källan, tack). Du kan till exempel skapa en rekommendationstjänst för husdjur baserad på olika personlighetsdrag eller en tjänst som rekommenderar musikgenrer utifrån en persons humör. Var kreativ!
 
 ## Bedömningskriterier
 
-| Kriterier | Exemplariskt                                                           | Tillräckligt                          | Behöver förbättras                |
-| --------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|           | En webapp och en notebook presenteras, båda väl dokumenterade och fungerande | En av dessa två saknas eller har brister | Båda saknas eller har brister     |
+| Kriterier | Utmärkt                                                              | Godtagbart                              | Behöver förbättras                 |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
+|          | En webbapp och en notebook presenteras, båda väl dokumenterade och fungerande | En av de två saknas eller har brister | Båda saknas eller har brister |
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,17 +1,17 @@
-# Köökide klassifikaatorid 1
+# Rahvusköökide klassifitseerimine 1
 
-Selles õppetükis kasutad andmekogumit, mille salvestasid eelmisest õppetükist, täis tasakaalustatud, puhast infot kõikide köökide kohta.
+Selles õppetunnis kasutad eelmises õppetunnis salvestatud andmestikku, mis sisaldab puhastamata ja tasakaalustamata andmeid köökide kohta.
 
-Sa kasutad seda andmekogumit mitmesuguste klassifikaatoritega, et _ennustada kindlat rahvuskööki koostisosade grupi põhjal_. Selle käigus õpid rohkem meetodite kohta, kuidas algoritme saab kasutada klassifitseerimisülesannetes.
+Kasutad seda andmestikku mitmesuguste klassifitseerijatega, et _ennustada koostisosade rühma põhjal, millise riigi köögiga on tegu_. Seda tehes õpid veel mõnda viisi, kuidas algoritme klassifitseerimisülesannete lahendamiseks kasutada.
 
-## [Loengu eelne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # Ettevalmistus
 
-Eeldades, et oled lõpetanud [Õppetüki 1](../1-Introduction/README.md), veendu, et puhastatud fail _cleaned_cuisines.csv_ on olemas juurkaustas `/data` selleks neljaks õppetükiks.
+Kui oled lõpetanud [1. õppetunni](../1-Introduction/README.md), veendu, et _puhastatud_cuisines.csv_ fail asuks nende nelja õppetunni `/data` juurkaustas.
 
-## Harjutus - rahvusköögi ennustamine
+## Harjutus – ennusta rahvuskööki
 
-1. Töötades selle õppetüki kaustas _notebook.ipynb_, impordi see fail koos Pandas teegiga:
+1. Töötades selle õppetunni _notebook.ipynb_ kaustas, impordi see fail koos Pandase teegiga:
 
     ```python
     import pandas as pd
@@ -19,34 +19,36 @@ Eeldades, et oled lõpetanud [Õppetüki 1](../1-Introduction/README.md), veendu
     cuisines_df.head()
     ```
 
-    Andmed näevad välja sellised:
+    Andmed näevad välja järgmised:
 
-|     | Unnamed: 0 | köök   | mandel | angelika | aniis | aniisi_seeme | õun   | õunabrandy   | aprikoos | armagnac | ... | viski | valge_leib | valge_vein | täistera_nisu_jahu | vein | puit | bataat | pärm  | jogurt | suvikõrvits |
-| --- | ---------- | ------ | ------ | -------- | ----- | ------------ | ----- | ------------ | -------- | -------- | --- | ------ | ---------- | ---------- | ------------------ | ---- | ---- | ------ | ----- | ------ | ----------- |
-| 0   | 0          | india   | 0      | 0        | 0     | 0            | 0     | 0            | 0        | 0        | ... | 0      | 0          | 0          | 0                  | 0    | 0    | 0      | 0     | 0      | 0           |
-| 1   | 1          | india   | 1      | 0        | 0     | 0            | 0     | 0            | 0        | 0        | ... | 0      | 0          | 0          | 0                  | 0    | 0    | 0      | 0     | 0      | 0           |
-| 2   | 2          | india   | 0      | 0        | 0     | 0            | 0     | 0            | 0        | 0        | ... | 0      | 0          | 0          | 0                  | 0    | 0    | 0      | 0     | 0      | 0           |
-| 3   | 3          | india   | 0      | 0        | 0     | 0            | 0     | 0            | 0        | 0        | ... | 0      | 0          | 0          | 0                  | 0    | 0    | 0      | 0     | 0      | 0           |
-| 4   | 4          | india   | 0      | 0        | 0     | 0            | 0     | 0            | 0        | 0        | ... | 0      | 0          | 0          | 0                  | 0    | 0    | 0      | 0     | 1      | 0           |
+|     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
+| --- | ---------- | ------- | ------ | -------- | ----- | ---------- | ----- | ------------ | ------- | -------- | --- | ------- | ----------- | ---------- | ----------------------- | ---- | ---- | --- | ----- | ------ | -------- |
+| 0   | 0          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 0      | 0        |
+| 1   | 1          | indian  | 1      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 0      | 0        |
+| 2   | 2          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 0      | 0        |
+| 3   | 3          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 0      | 0        |
+| 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
+  
 
-1. Nüüd impordi veel mõningaid teeke:
+1. Nüüd impordi veel mõned teegid:
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Jaga X ja y koordinaadid kaheks DataFrame’iks treenimiseks. `küök` võib olla sildi DataFrame:
+1. Jaga X- ja y-koordinaadid treenimiseks kaheks andmeraamistikuks. `cuisine` võib olla siltide andmeraamistik:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    See näeb välja selline:
+    See näeb välja järgmine:
 
     ```output
     0    indian
@@ -57,133 +59,144 @@ Eeldades, et oled lõpetanud [Õppetüki 1](../1-Introduction/README.md), veendu
     Name: cuisine, dtype: object
     ```
 
-1. Eemalda sarjad `Unnamed: 0` ja `küök` `drop()` abil. Salvestage ülejäänud andmed treenimiseks sobivate tunnustena:
+1. Eemalda see `Unnamed: 0` veerg ja `cuisine` veerg, nimetades `drop()`. Salvesta ülejäänud andmed treenitavateks tunnusteks:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    Sinu tunnused näevad välja sellised:
+    Sinu tunnused näevad välja järgmised:
 
-|      | mandel | angelika | aniis | aniisi_seeme | õun | õunabrandy | aprikoos | armagnac | artemisia | artišokk |  ... | viski | valge_leib | valge_vein | täistera_nisu_jahu | vein | puit | bataat | pärm | jogurt | suvikõrvits |
-| ---: | ------: | -------: | -----: | -----------: | ---: | ----------: | --------: | -------: | ---------: | ---------: | ---: | -----: | ---------: | ---------: | -----------------: | ----: | ----: | ------: | ----: | ------: | ----------: |
-|    0 |       0 |        0 |      0 |            0 |   0 |           0 |         0 |        0 |          0 |          0 |  ... |      0 |          0 |          0 |                  0 |    0 |    0 |       0 |     0 |       0 |           0 | 0 |
-|    1 |       1 |        0 |      0 |            0 |   0 |           0 |         0 |        0 |          0 |          0 |  ... |      0 |          0 |          0 |                  0 |    0 |    0 |       0 |     0 |       0 |           0 | 0 |
-|    2 |       0 |        0 |      0 |            0 |   0 |           0 |         0 |        0 |          0 |          0 |  ... |      0 |          0 |          0 |                  0 |    0 |    0 |       0 |     0 |       0 |           0 | 0 |
-|    3 |       0 |        0 |      0 |            0 |   0 |           0 |         0 |        0 |          0 |          0 |  ... |      0 |          0 |          0 |                  0 |    0 |    0 |       0 |     0 |       0 |           0 | 0 |
-|    4 |       0 |        0 |      0 |            0 |   0 |           0 |         0 |        0 |          0 |          0 |  ... |      0 |          0 |          0 |                  0 |    0 |    0 |       0 |     0 |       1 |           0 | 0 |
+|      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
+| ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
+|    0 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
+|    1 |      1 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
+|    2 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
+|    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
+|    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-Nüüd oled valmis oma mudelit treenima!
+Nüüd oled valmis mudelit treenima!
 
-## Klassifikaatori valimine
+## Klassifitseerija valimine
 
-Nüüd, kui sinu andmed on puhtad ja treenimiseks valmis, pead otsustama, millist algoritmi kasutada.
+Nüüd, kui andmed on puhtad ja treenimiseks valmis, pead otsustama, millist algoritmi selle ülesande jaoks kasutada. 
 
-Scikit-learn ühendab klassifikatsioonid Juhendatud Õppimise alla ning selles kategoorias leiad palju võimalusi klassifikatsiooniks. [Valik](https://scikit-learn.org/stable/supervised_learning.html) on esmapilgul üsna segadusttekitav. Järgmised meetodid sisaldavad kõik klassifikatsioonitehnikaid:
+Scikit-learn liigitab klassifitseerimise juhendatud õppe alla ning selles kategoorias leiad palju võimalusi klassifitseerimiseks. [Valik](https://scikit-learn.org/stable/supervised_learning.html) võib esmapilgul olla üsna segadusttekitav. Kõik järgnevad meetodid hõlmavad klassifitseerimistehnikaid:
 
 - Lineaarsed mudelid
 - Tugivektormasinad
-- Stohhastiline gradientlangus
+- Stohhastiline gradiendilangus
 - Lähimad naabrid
 - Gaussi protsessid
 - Otsustuspuud
-- Ansamblimeetodid (hääletuskassifikaator)
-- Multiklasse ja multiväljundiga algoritmid (multiklasse ja multilabel klassifikatsioon, multiklasse-multiväljundiga klassifikatsioon)
+- Ansamblimeetodid (hääletav klassifitseerija)
+- Mitmeklassilised ja mitme väljundiga algoritmid (mitmeklassiline ja mitmesildiline klassifitseerimine, mitmeklassiline mitme väljundiga klassifitseerimine)
 
-> Võid kasutada ka [neurvõrke andmete klassifitseerimiseks](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), kuid see jääb selle õppetüki teemast väljapoole.
+> Andmete klassifitseerimiseks saab kasutada ka [närvivõrke](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), kuid see jääb selle õppetunni käsitlusalast välja.
 
-### Millise klassifikaatori valida?
+### Milline klassifitseerija valida?
 
-Millise klassifikaatori valida? Sageli testitakse ennast läbi erinevate variantide ja otsitakse head tulemust. Scikit-learn pakub [kõrvuti võrdlust](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) loodud andmestikul, võrdeldes KNeighbors, kahte SVC võimalust, GaussianProcessClassifierit, DecisionTreeClassifierit, RandomForestClassifierit, MLPClassifierit, AdaBoostClassifierit, GaussianNB ja QuadraticDiscrinationAnalysist ning kuvades tulemused visuaalselt: 
+Millise klassifitseerija peaksid siis valima? Sageli saab seda proovida, käivitades mitu klassifitseerijat ja otsides head tulemust. Scikit-learn pakub loodud andmestiku põhjal [kõrvutavat võrdlust](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) , kus võrreldakse KNeighborsi, SVC-d kahel viisil, GaussianProcessClassifierit, DecisionTreeClassifierit, RandomForestClassifierit, MLPClassifierit, AdaBoostClassifierit, GaussianNB-d ja QuadraticDiscrinationAnalysist ning kuvatakse tulemused visualiseeritult: 
 
-![klassifikaatorite võrdlus](../../../../translated_images/et/comparison.edfab56193a85e7f.webp)
-> Graafikud on genereeritud Scikit-learn dokumentatsioonis
+![klassifitseerijate võrdlus](../../../../translated_images/et/comparison.edfab56193a85e7f.webp)
+> Scikit-learni dokumentatsiooni põhjal koostatud graafikud
 
-> AutoML lahendab selle probleemi kenasti, käivitades need võrdlused pilves, võimaldades valida parima algoritmi oma andmete jaoks. Proovi seda [siin](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML lahendab selle probleemi elegantselt, tehes need võrdlused pilves ja võimaldades sul valida oma andmete jaoks parima algoritmi. Proovi seda [siin](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
 ### Parem lähenemine
 
-Parem kui lihtsalt meelevaldselt arvata, on järgida mõtteid selle allalaaditava [ML petulehe](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott) põhjal. Siin saame teada, et meie mitmeklassilise probleemi puhul on mitmeid valikuid:
+Pimesi oletamisest parem on aga järgida allalaaditava [masinõppe spikri](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)juhiseid. Nii saame teada, et meie mitmeklassilise probleemi lahendamiseks on mitu võimalust:
 
-![mitmeklassilise probleemi petuleht](../../../../translated_images/et/cheatsheet.07a475ea444d2223.webp)
-> Microsofti algoritmipetulehe osa, mis kirjeldab mitmeklassilise klassifikatsiooni võimalusi
+![mitmeklassiliste probleemide spikker](../../../../translated_images/et/cheatsheet.07a475ea444d2223.webp)
+> Microsofti algoritmispikri osa, kus kirjeldatakse mitmeklassilise klassifitseerimise võimalusi
 
-✅ Laadi see petuleht alla, prindi välja ja kleebi seinale!
+✅ Laadi see spikker alla, prindi välja ja riputa seinale!
 
-### Loogika
+### Arutluskäik
 
-Vaatame, kas suudame loogiliselt läbi mõelda erinevad lähenemised antud piirangute valguses:
+Vaatame, kas suudame olemasolevaid piiranguid arvesse võttes eri lähenemised läbi mõelda:
 
-- **Neurvõrgud on liiga mahukad**. Arvestades meie puhast, kuid minimaalseid andmeid ning asjaolu, et me treenime lokaalselt notebookide kaudu, on neurvõrgud selleks ülesandeks liiga rasked.
-- **Ühe- või kahekordse klassifikaatori puudumine**. Me ei kasuta kaheklassi klassifikaatorit, seega välistatakse one-vs-all.
-- **Otsustuspuu või logistiline regressioon võiks töötada**. Otsustuspuu võiks töötada või logistiline regressioon mitmeklassiliste andmete jaoks.
-- **Mitmeklassilised tugevdussõelad lahendavad teistsuguse probleemi**. Mitmeklassiline tugevdusotsustuspuu sobib rohkem mitteparametrilisteks ülesanneteks, näiteks järjestuse loomiseks, seega see ei ole meile kasulik.
+- **Närvivõrgud on liiga ressursimahukad**. Arvestades meie puhast, kuid väikest andmestikku ning asjaolu, et treenime kohapeal märkmikufailide abil, on närvivõrgud selle ülesande jaoks liiga ressursimahukad.
+- **Kahe klassiga klassifitseerija vajab mitmeklassilist strateegiat**. Saame kasutada üks-ülejäänud-vastu-meetodit, et treenida iga köögi jaoks binaarklassifitseerija, mis eristab seda kõigist ülejäänutest.
+- **Otsustuspuu või logistiline regressioon võib sobida**. Sobida võib otsustuspuu või mitmeklassiliste andmete korral logistiline regressioon. 
+- **Mitmeklassilised võimendatud otsustuspuud lahendavad teistsugust probleemi**. Mitmeklassiline võimendatud otsustuspuu sobib kõige paremini mitteparameetriliste ülesannete jaoks, näiteks järjestuste koostamiseks mõeldud ülesannete jaoks, mistõttu pole sellest meile kasu.
 
-### Scikit-learn kasutamine
+### Scikit-learni kasutamine 
 
-Analüüsime andmeid Scikit-learniga. Siiski on logistilise regressiooni kasutamiseks Scikit-learnis palju viise. Vaata [parameetrite dokumentatsiooni](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
+Kasutame oma andmete analüüsimiseks Scikit-learni. Scikit-learnis saab logistilist regressiooni kasutada aga mitmel moel. Vaata [edasiantavaid parameetreid](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-Põhimõtteliselt on kaks olulist parameetrit - `multi_class` ja `solver` -, mida pead määrama, kui palud Scikit-learnil logistilist regressiooni kasutada. `multi_class` määrab teatud käitumise, `solver` määrab algoritmi. Kõik lahendajad ei sobi kõigi `multi_class` väärtustega.
+Peame valima mitmeklassilise strateegia ja ühe `solver` , kui palume Scikit-learnil teha logistilist regressiooni. Lahendaja määrab, millist algoritmi mudeli sobitamiseks kasutatakse. Parameeter `multi_class` aegus Scikit-learn 1.5 versioonis ja on sellest ajast alates eemaldatud, seega kasutame `OneVsRestClassifier` üks-ülejäänud-vastu-strateegia selgesõnaliseks valimiseks.
 
-Dokumentatsiooni järgi, mitmeklassilises juhul kasutab treening:
+Dokumentatsiooni järgi kasutab treeningalgoritm mitmeklassilisel juhul järgmist:
 
-- **one-vs-rest (OvR) skeemi**, kui `multi_class` on `ovr`
-- **ristentropia kaotust**, kui `multi_class` on `multinomial`. (Praegu toetavad `multinomial` võimalust ainult ‘lbfgs’, ‘sag’, ‘saga’ ja ‘newton-cg’ lahendajad.)"
+- **Kasutab üks-ülejäänud-vastu (OvR-) skeemi** siis, `LogisticRegression` kui see on pakitud objekti [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html)sisse. Nii treenitakse iga klassi jaoks üks binaarklassifitseerija ning saame kasutada `liblinear` lahendajat, mis toetab ainult binaarklassifitseerimist.
+- **Kasutab multinomiaalset ristentroopia kadu** siis, `LogisticRegression` kui seda kasutatakse otse lahendajaga, mis toetab mitmeklassilist klassifitseerimist, näiteks `lbfgs`, `sag`, `saga`või `newton-cg`.
 
-> 🎓 "Skeem" võib olla 'ovr' (üks-võrdne-kõigiga) või 'multinomial'. Kuna logistiline regressioon on mõeldud peamiselt binaarklassifikatsiooniks, võimaldavad need skeemid paremini käsitleda mitmeklassilisi klassifikatsioone. [allikas](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 Siinne „skeem“ võib olla kas „ovr“ (üks-ülejäänud-vastu) või „multinomial“. Kuna logistiline regressioon on tegelikult mõeldud binaarklassifitseerimise toetamiseks, aitavad need skeemid sel mitmeklassiliste klassifitseerimisülesannetega paremini toime tulla. [allikas](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'Solver' on määratletud kui "optimeerimisprobleemis kasutatav algoritm". [allikas](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 „Lahendaja“ on määratletud kui „optimeerimisülesandes kasutatav algoritm“. [allikas](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn pakub selle tabeli, mis selgitab, kuidas erinevad lahendajad käitlevad erinevat tüüpi andmete omadusi:
+Scikit-learn pakub seda tabelit, et selgitada, kuidas lahendajad käsitlevad eri andmestruktuuridega kaasnevaid probleeme:
 
 ![lahendajad](../../../../translated_images/et/solvers.5fc648618529e627.webp)
 
-## Harjutus - andmete jagamine
+## Harjutus – jaga andmed osadeks
 
-Võime keskenduda logistilisele regressioonile oma esimeses treeningukatsetuses, sest sa just õppisid seda eelnevas õppetükis.
-Jaga andmed treening- ja testkomplektideks, kasutades `train_test_split()`:
+Esimeses treeningkatses võime keskenduda logistilisele regressioonile, sest õppisid selle kohta hiljuti ühes varasemas õppetunnis.
+Jaga andmed treening- ja testrühmadesse, kutsudes välja `train_test_split()`, säilitades klasside proportsioonid parameetriga `stratify`. Seejärel rakenda SMOTE-i ainult treeningandmetele:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Harjutus - logistilise regressiooni rakendamine
+Ära tasakaalusta testandmestikku uuesti: see peaks sisaldama ainult algupäraseid retsepte nende loomuliku klassijaotusega. SMOTE-i rakendamine enne andmete jagamist lekitab teavet treening- ja testandmestiku vahel ning võib hindamistulemusi kunstlikult suurendada.
 
-Kuna kasutad mitmeklassilist juhtumit, pead valima, millist _skeemi_ kasutada ja millise _lahendaja_ seada. Kasuta LogisticRegressioni mitmeklassilise seade ja lahendajaga **liblinear** treenimiseks.
+## Harjutus – rakenda logistilist regressiooni
 
-1. Loo logistiline regressioon seadistusega multi_class = `ovr` ja lahendajaga `liblinear`:
+Kuna kasutad mitmeklassilist lähenemist, pead valima, millist _skeemi_ kasutada ja millise _lahendaja_ määrata. Paki LogisticRegression klassi OneVsRestClassifier sisse ja kasuta treenimiseks **liblinear-** lahendajat.
+
+1. Loo üks-ülejäänud-vastu-logistiline regressioon, mille lahendajaks on määratud `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Proovi ka teist lahendajat nagu `lbfgs`, mis on sageli vaikimisi seatud
+    ✅ Proovi mõnda teist lahendajat, näiteks `lbfgs`, mis on sageli vaikimisi määratud
 
-    > Märkus, kasuta Pandas `ravel` funktsiooni andmete tasandamiseks, kui vaja.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    Täpsus on hea, üle **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Sa saad seda mudelit toimimas näha, testides ühe rea (#50) andmeid:
+1. Seda mudelit saad tegevuses näha, kui testid üht andmerida (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Tulemus trükitakse välja:
+    Tulemus väljastatakse:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Proovi teist rea numbrit ja vaata tulemusi
-1. Süvenedes võite kontrollida selle prognoosi täpsust:
+   ✅ Proovi mõnda teist rea numbrit ja vaata tulemusi
+
+1. Süvenedes saad kontrollida selle ennustuse täpsust:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -195,52 +208,52 @@ Kuna kasutad mitmeklassilist juhtumit, pead valima, millist _skeemi_ kasutada ja
     topPrediction.head()
     ```
 
-    Tulemused prinditakse välja - India köök on selle parim aimdus, hea tõenäosusega:
+    Tulemus väljastatakse – mudeli parim oletus on Korea köök, üsna suure tõenäosusega:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Kas saate seletada, miks mudel on üsna kindel, et tegemist on India köögiga?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Saage täpsemat teavet, trükkides välja klassifikatsiooniraporti, nagu tegite regressioonitundides:
+1. Lisateabe saamiseks väljasta klassifitseerimisraport, nagu tegid regressiooni õppetundides:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | täpsus | saagis | F1-skoor | tugi |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | hiina      | 0.72      | 0.71   | 0.72     | 133     |
+    | india       | 0.92      | 0.95   | 0.94     | 179     |
+    | jaapani     | 0.62      | 0.68   | 0.65     | 96      |
+    | korea       | 0.85      | 0.77   | 0.81     | 240     |
+    | tai         | 0.70      | 0.77   | 0.73     | 87      |
+    | täpsus     |           |        | 0.79     | 735     |
+    | makrokeskmine    | 0.76      | 0.78   | 0.77     | 735     |
+    | kaalutud keskmine | 0.80      | 0.79   | 0.79     | 735     |
 
-## 🚀Väljakutse
+## 🚀 Väljakutse
 
-Selles õppetükis kasutasite oma puhastatud andmeid masinaõppemudeli loomiseks, mis suudab prognoosida riiklikku kööki koostisosade põhjal. Võtke aega, et lugeda läbi Scikit-learni pakutavad arvukad võimalused andmete klassifitseerimiseks. Süvenege rohkem 'lahendaja' (solver) mõistetesse, et mõista, mis toimub kaadri taga.
+Selles õppetunnis kasutasid puhastatud andmeid masinõppemudeli loomiseks, mis suudab koostisosade loendi põhjal ennustada rahvuskööki. Võta aega, et tutvuda paljude võimalustega, mida Scikit-learn andmete klassifitseerimiseks pakub. Uuri põhjalikumalt mõistet „lahendaja“, et mõista, mis kulisside taga toimub.
 
-## [Loengu järel võistlus](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## Kordamine & Iseteadmine
+## Ülevaade ja iseseisev õpe
 
-Süvenege natuke rohkem logistilise regressiooni matemaatikasse [selles õppetükis](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
-## Kodutöö
+Uuri logistilise regressiooni matemaatilist tausta veidi põhjalikumalt [selles õppetunnis](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## Ülesanne 
 
-[Õppige lahendajaid](assignment.md)
+[Tutvu lahendajatega](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:  
-See dokument on tõlgitud kasutades tehisintellekti tõlkimisteenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun pidage meeles, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument oma algkeeles tuleks pidada autoriteetseks allikaks. Kriitilise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei võta vastutust selle tõlke kasutamisest tingitud arusaamatuste ega valesti mõistmiste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

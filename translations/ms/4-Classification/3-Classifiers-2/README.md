@@ -1,44 +1,44 @@
-# Pengelas masakan 2
+# Pengelas Masakan 2
 
-Dalam pelajaran pengelasan kedua ini, anda akan meneroka lebih banyak cara untuk mengelas data berangka. Anda juga akan mempelajari kesan pemilihan satu pengelas berbanding yang lain.
+Dalam pelajaran pengelasan kedua ini, anda akan meneroka lebih banyak cara untuk mengelaskan data berangka. Anda juga akan mempelajari kesan pemilihan satu pengelas berbanding pengelas yang lain.
 
-## [Kuiz pra-ceramah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz prapelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
 ### Prasyarat
 
-Kami menganggap anda telah menyelesaikan pelajaran sebelum ini dan mempunyai set data yang telah dibersihkan dalam folder `data` anda yang dipanggil _cleaned_cuisines.csv_ di akar folder 4 pelajaran ini.
+Kami mengandaikan bahawa anda telah menyelesaikan pelajaran sebelumnya dan mempunyai set data yang telah dibersihkan dalam `data` folder bernama _cleaned_cuisines.csv_ di akar folder 4 pelajaran ini.
 
 ### Persediaan
 
-Kami telah memuatkan fail _notebook.ipynb_ anda dengan set data yang dibersihkan dan telah membahagikannya kepada dataframe X dan y, sedia untuk proses pembinaan model.
+Kami telah memuatkan fail _notebook.ipynb_ anda dengan set data yang telah dibersihkan dan membahagikannya kepada bingkai data X dan y, sedia untuk proses pembinaan model.
 
 ## Peta pengelasan
 
-Sebelum ini, anda telah belajar tentang pelbagai pilihan yang anda ada apabila mengelaskan data menggunakan helaian cheat Microsoft. Scikit-learn menawarkan helaian cheat yang serupa, tetapi lebih terperinci yang boleh membantu mempersempitkan lagi estimator anda (istilah lain untuk pengelas):
+Sebelum ini, anda telah mempelajari pelbagai pilihan yang tersedia untuk mengelaskan data menggunakan helaian contekan Microsoft. Scikit-learn menawarkan helaian contekan yang serupa tetapi lebih terperinci, yang dapat membantu mempersempit pilihan penganggar anda (istilah lain bagi pengelas):
 
-![Peta ML dari Scikit-learn](../../../../translated_images/ms/map.e963a6a51349425a.webp)
-> Tip: [lawati peta ini secara dalam talian](https://scikit-learn.org/stable/tutorial/machine_learning_map/) dan klik sepanjang laluan untuk membaca dokumentasi.
+![Peta ML daripada Scikit-learn](../../../../translated_images/ms/map.e963a6a51349425a.webp)
+> Petua: [lawati peta ini dalam talian](https://scikit-learn.org/stable/tutorial/machine_learning_map/) dan klik sepanjang laluan untuk membaca dokumentasi.
 
-### Pelan
+### Rancangannya
 
-Peta ini sangat berguna setelah anda memahami data anda dengan jelas, kerana anda boleh ‘berjalan’ sepanjang laluan untuk membuat keputusan:
+Peta ini sangat berguna setelah anda memahami data anda dengan jelas, kerana anda boleh 'menelusuri' laluannya untuk membuat keputusan:
 
 - Kami mempunyai >50 sampel
-- Kami ingin meramalkan kategori
-- Kami mempunyai data yang dilabel
+- Kami mahu meramalkan kategori
+- Kami mempunyai data berlabel
 - Kami mempunyai kurang daripada 100K sampel
 - ✨ Kami boleh memilih Linear SVC
-- Jika itu tidak berfungsi, kerana kami mempunyai data berangka
-    - Kami boleh cuba ✨ KNeighbors Classifier
-      - Jika itu tidak berfungsi, cuba ✨ SVC dan ✨ Ensemble Classifiers
+- Jika itu tidak berjaya, memandangkan kami mempunyai data berangka
+    - Kami boleh mencuba ✨ Pengelas KNeighbors 
+      - Jika itu tidak berjaya, cuba ✨ SVC dan ✨ Pengelas Ensemble
 
-Ini adalah laluan yang sangat berguna untuk diikuti.
+Ini laluan yang sangat berguna untuk diikuti.
 
 ## Latihan - bahagikan data
 
-Mengikuti laluan ini, kita harus mulakan dengan mengimport beberapa perpustakaan yang diperlukan.
+Mengikuti laluan ini, kita patut bermula dengan mengimport beberapa pustaka untuk digunakan.
 
-1. Import perpustakaan yang diperlukan:
+1. Import pustaka yang diperlukan:
 
     ```python
     from sklearn.neighbors import KNeighborsClassifier
@@ -53,22 +53,29 @@ Mengikuti laluan ini, kita harus mulakan dengan mengimport beberapa perpustakaan
 1. Bahagikan data latihan dan ujian anda:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
+
+Kekalkan set ujian tanpa pensampelan semula supaya set itu hanya mengandungi resipi asal dengan taburan kelas semula jadinya. SMOTE mesti dijalankan selepas pembahagian, pada data latihan sahaja, bagi mengelakkan kebocoran maklumat ke dalam penilaian. Hasil di bawah ialah contoh; skor mungkin berbeza mengikut versi pustaka dan rawakan pengelas.
 
 ## Pengelas Linear SVC
 
-Support-Vector clustering (SVC) adalah salah satu jenis dalam keluarga mesin Support-Vector teknik ML (ketahui lebih lanjut tentang ini di bawah). Dalam kaedah ini, anda boleh memilih ‘kernel’ untuk menentukan bagaimana mengelompokkan label. Parameter ‘C’ merujuk kepada ‘regularisasi’ yang mengawal pengaruh parameter. Kernel boleh menjadi salah satu daripada [beberapa](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); di sini kami menetapkannya kepada ‘linear’ untuk memastikan kami memanfaatkan Linear SVC. Kebarangkalian lalai adalah ‘false’; di sini kami tetapkan kepada ‘true’ untuk mengumpul anggaran kebarangkalian. Kami tetapkan random state kepada ‘0’ untuk mengocak data supaya mendapat kebarangkalian.
+Pengelompokan Support-Vector (SVC) ialah subjenis dalam keluarga teknik ML Support-Vector machines (ketahui lebih lanjut tentang perkara ini di bawah). Dalam kaedah ini, anda boleh memilih 'kernel' untuk menentukan cara label dikelompokkan. Parameter 'C' merujuk kepada 'regularization', yang mengawal pengaruh parameter. Kernel boleh terdiri daripada [beberapa pilihan](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); di sini kami menetapkannya kepada 'linear' untuk memastikan kami menggunakan Linear SVC. Tetapan lalai Probability ialah 'false'; di sini kami menetapkannya kepada 'true' untuk mendapatkan anggaran kebarangkalian. Kami menetapkan keadaan rawak kepada '0' untuk mengocok data dan mendapatkan kebarangkalian.
 
 ### Latihan - gunakan Linear SVC
 
-Mula dengan mencipta satu senarai pengelas. Anda akan menambah secara berperingkat kepada senarai ini semasa kita menguji.
+Mulakan dengan mencipta tatasusunan pengelas. Anda akan menambahkannya secara berperingkat pada tatasusunan ini semasa kita menguji. 
 
-1. Mula dengan Linear SVC:
+1. Mulakan dengan Linear SVC:
 
     ```python
     C = 10
-    # Buat penyaing yang berbeza.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
@@ -84,159 +91,159 @@ Mula dengan mencipta satu senarai pengelas. Anda akan menambah secara berperingk
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
-    Keputusannya agak baik:
+    Hasilnya agak baik:
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ## Pengelas K-Neighbors
 
-K-Neighbors adalah sebahagian daripada keluarga ‘neighbors’ dalam kaedah ML, yang boleh digunakan untuk pembelajaran terkawal dan tidak terkawal. Dalam kaedah ini, bilangan titik telah ditetapkan dan data dikumpulkan di sekitar titik-titik ini supaya label yang digeneralisasi boleh diramalkan untuk data tersebut.
+K-Neighbors tergolong dalam keluarga kaedah ML "neighbors", yang boleh digunakan untuk pembelajaran terselia dan tidak terselia. Dalam kaedah ini, bilangan titik yang telah ditetapkan diwujudkan dan data dikumpulkan di sekitar titik-titik ini supaya label umum dapat diramalkan untuk data tersebut.
 
 ### Latihan - gunakan pengelas K-Neighbors
 
-Pengelas sebelum ini baik dan berfungsi dengan baik dengan data, tetapi mungkin kita boleh dapat ketepatan yang lebih baik. Cuba pengelas K-Neighbors.
+Pengelas sebelumnya bagus dan berfungsi dengan baik pada data, tetapi mungkin kita boleh memperoleh ketepatan yang lebih baik. Cuba pengelas K-Neighbors.
 
-1. Tambah satu baris ke senarai pengelas anda (tambah koma selepas item Linear SVC):
+1. Tambah satu baris pada tatasusunan pengelas anda (tambahkan koma selepas item Linear SVC):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
     ```
 
-    Keputusannya sedikit lebih buruk:
+    Hasilnya sedikit lebih buruk:
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
-    ✅ Pelajari tentang [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
+    ✅ Ketahui tentang [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
 ## Pengelas Support Vector
 
-Pengelas Support-Vector adalah sebahagian daripada keluarga [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) kaedah ML yang digunakan untuk tugasan pengelasan dan regresi. SVM "memetakan contoh latihan ke titik dalam ruang" untuk memaksimumkan jarak antara dua kategori. Data seterusnya dipetakan ke dalam ruang ini supaya kategori mereka boleh diramalkan.
+Pengelas Support-Vector ialah sebahagian daripada keluarga [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) kaedah ML yang digunakan untuk tugas pengelasan dan regresi. SVM "memetakan contoh latihan kepada titik dalam ruang" untuk memaksimumkan jarak antara dua kategori. Data seterusnya dipetakan ke dalam ruang ini supaya kategorinya dapat diramalkan.
 
 ### Latihan - gunakan Pengelas Support Vector
 
-Mari cuba untuk ketepatan yang sedikit lebih baik dengan Pengelas Support Vector.
+Mari cuba tingkatkan sedikit ketepatan dengan Pengelas Support Vector.
 
-1. Tambah koma selepas item K-Neighbors, dan kemudian tambah baris ini:
+1. Tambahkan koma selepas item K-Neighbors, kemudian tambahkan baris ini:
 
     ```python
     'SVC': SVC(),
     ```
 
-    Keputusannya sangat baik!
+    Hasilnya agak baik!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
-    ✅ Pelajari tentang [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
+    ✅ Ketahui tentang [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
 
-## Pengelas Ensembel
+## Pengelas Ensemble
 
-Mari ikuti laluan hingga ke penghujung, walaupun ujian sebelum ini sudah cukup baik. Mari cuba beberapa ‘Pengelas Ensembel’, khususnya Random Forest dan AdaBoost:
+Mari ikuti laluan hingga ke penghujung, walaupun ujian sebelumnya agak baik. Mari cuba beberapa 'Pengelas Ensemble', khususnya Random Forest dan AdaBoost:
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-Keputusannya sangat baik, terutamanya untuk Random Forest:
+Hasilnya membolehkan kita membandingkan Random Forest dan AdaBoost pada resipi ujian asal yang sama:
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
-✅ Pelajari tentang [Pengelas Ensembel](https://scikit-learn.org/stable/modules/ensemble.html)
+✅ Ketahui tentang [Pengelas Ensemble](https://scikit-learn.org/stable/modules/ensemble.html)
 
-Kaedah Pembelajaran Mesin ini "menggabungkan ramalan beberapa estimator asas" untuk meningkatkan kualiti model. Dalam contoh kami, kami menggunakan Random Trees dan AdaBoost.
+Kaedah Pembelajaran Mesin ini "menggabungkan ramalan beberapa penganggar asas" untuk meningkatkan kualiti model. Dalam contoh kami, kami menggunakan Random Trees dan AdaBoost. 
 
-- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), kaedah purata, membina ‘hutan’ ‘pokok keputusan’ yang dipenuhi dengan rawak untuk mengelakkan overfitting. Parameter n_estimators ditetapkan kepada bilangan pokok.
+- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), iaitu kaedah pemurataan, membina 'hutan' 'pepohon keputusan' yang diselitkan unsur rawak untuk mengelakkan pemadanan berlebihan. Parameter n_estimators ditetapkan kepada bilangan pepohon.
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) menyesuaikan satu pengelas kepada set data dan kemudian menyesuaikan salinan pengelas itu kepada set data yang sama. Ia menumpukan pada berat bagi item yang salah diklasifikasikan dan melaraskan keserasian untuk pengelas seterusnya untuk membetulkan.
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) memadankan pengelas dengan set data, kemudian memadankan salinan pengelas itu dengan set data yang sama. Kaedah ini menumpukan pada pemberat item yang dikelaskan dengan salah dan melaraskan pemadanan untuk pengelas seterusnya supaya kesilapan itu diperbetulkan.
 
 ---
 
-## 🚀Cabaran
+## 🚀 Cabaran
 
-Setiap teknik ini mempunyai banyak parameter yang boleh anda laraskan. Selidiki parameter lalai setiap satu dan fikirkan apa maksud melaraskan parameter ini untuk kualiti model.
+Setiap teknik ini mempunyai banyak parameter yang boleh anda laraskan. Kaji parameter lalai bagi setiap teknik dan fikirkan kesan pelarasan parameter tersebut terhadap kualiti model.
 
-## [Kuiz pasca-ceramah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz pascapelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
-## Semakan & Pembelajaran Sendiri
+## Ulasan & Pembelajaran Kendiri
 
-Terdapat banyak jargon dalam pelajaran ini, jadi ambil masa untuk menyemak [senarai ini](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) istilah berguna!
+Terdapat banyak jargon dalam pelajaran ini, jadi luangkan masa sebentar untuk menyemak [senarai ini](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) istilah berguna!
 
-## Tugasan
+## Tugasan 
 
-[Parameter play](assignment.md)
+[Percubaan parameter](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber utama yang sahih. Untuk maklumat penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

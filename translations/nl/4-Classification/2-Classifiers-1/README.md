@@ -1,17 +1,17 @@
-# Cuisine classifiers 1
+# Classificatoren voor keukens 1
 
-In deze les ga je de dataset gebruiken die je hebt opgeslagen van de vorige les, vol met evenwichtige, schone data over keukens.
+In deze les gebruik je de dataset die je in de vorige les hebt opgeslagen, vol schone, ongebalanceerde gegevens over keukens.
 
-Je zult deze dataset gebruiken met verschillende classifiers om _een bepaalde nationale keuken te voorspellen op basis van een groep ingrediënten_. Terwijl je dit doet, leer je meer over enkele manieren waarop algoritmen kunnen worden ingezet voor classificatietaken.
+Je gebruikt deze dataset met verschillende classificatoren om _een bepaalde nationale keuken te voorspellen op basis van een groep ingrediënten_. Daarbij leer je meer over enkele manieren waarop algoritmen kunnen worden ingezet voor classificatietaken.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # Voorbereiding
 
-Als je [Les 1](../1-Introduction/README.md) hebt afgerond, zorg er dan voor dat er een _cleaned_cuisines.csv_ bestand bestaat in de hoofdmap `/data` voor deze vier lessen.
+Als je [Les 1](../1-Introduction/README.md)hebt afgerond, zorg er dan voor dat er een _opgeschoond_cuisines.csv_ bestand bestaat in de hoofdmap `/data` voor deze vier lessen.
 
-## Oefening - voorspel een nationale keuken
+## Oefening - een nationale keuken voorspellen
 
-1. Werk in deze les in de _notebook.ipynb_-map en importeer dat bestand samen met de Pandas-bibliotheek:
+1. Werk in de map _notebook.ipynb_ van deze les en importeer dat bestand samen met de Pandas-bibliotheek:
 
     ```python
     import pandas as pd
@@ -19,7 +19,7 @@ Als je [Les 1](../1-Introduction/README.md) hebt afgerond, zorg er dan voor dat 
     cuisines_df.head()
     ```
 
-    De data ziet er zo uit:
+    De gegevens zien er als volgt uit:
 
 |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
 | --- | ---------- | ------- | ------ | -------- | ----- | ---------- | ----- | ------------ | ------- | -------- | --- | ------- | ----------- | ---------- | ----------------------- | ---- | ---- | --- | ----- | ------ | -------- |
@@ -34,20 +34,21 @@ Als je [Les 1](../1-Introduction/README.md) hebt afgerond, zorg er dan voor dat 
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Verdeel de X- en y-coördinaten in twee dataframes voor training. `cuisine` kan het labels-dataframe zijn:
+1. Verdeel de X- en y-coördinaten over twee dataframes voor de training. `cuisine` kan het labels-dataframe zijn:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    Het zal er zo uitzien:
+    Het ziet er als volgt uit:
 
     ```output
     0    indian
@@ -58,14 +59,14 @@ Als je [Les 1](../1-Introduction/README.md) hebt afgerond, zorg er dan voor dat 
     Name: cuisine, dtype: object
     ```
 
-1. Verwijder die `Unnamed: 0` kolom en de `cuisine` kolom door `drop()` aan te roepen. Bewaar de rest van de data als trainbare features:
+1. Verwijder die `Unnamed: 0` kolom en de `cuisine` kolom en noem `drop()`. Sla de rest van de gegevens op als trainbare kenmerken:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    Je features zien er zo uit:
+    Je kenmerken zien er als volgt uit:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,116 +76,127 @@ Als je [Les 1](../1-Introduction/README.md) hebt afgerond, zorg er dan voor dat 
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-Je bent nu klaar om je model te trainen!
+Nu ben je klaar om je model te trainen!
 
-## Kies je classifier
+## Je classificator kiezen
 
-Nu je data schoon en klaar is voor training, moet je beslissen welk algoritme je voor de klus gaat gebruiken.
+Nu je gegevens schoon zijn en klaar voor de training, moet je beslissen welk algoritme je hiervoor gebruikt. 
 
-Scikit-learn groepeert classificatie onder Supervised Learning, en in die categorie vind je vele manieren om te classificeren. [De variëteit](https://scikit-learn.org/stable/supervised_learning.html) kan in het begin nogal verwarrend zijn. De volgende methoden bevatten allemaal classificatietechnieken:
+Scikit-learn groepeert classificatie onder Supervised Learning. In die categorie vind je veel manieren om te classificeren. [De verscheidenheid](https://scikit-learn.org/stable/supervised_learning.html) kan op het eerste gezicht nogal overweldigend zijn. De volgende methoden bevatten allemaal classificatietechnieken:
 
 - Lineaire modellen
 - Support Vector Machines
-- Stochastische Gradient Descent
-- Dichtstbijzijnde buren
-- Gaussian Processes
-- Beslissingsbomen
-- Ensemble-methoden (voting Classifier)
-- Multiclass en multioutput algoritmes (multiclass en multilabel classificatie, multiclass-multioutput classificatie)
+- Stochastic Gradient Descent
+- Naaste buren
+- Gaussiaanse processen
+- Beslisbomen
+- Ensemble-methoden (Voting Classifier)
+- Multiclass- en multioutput-algoritmen (multiclass- en multilabelclassificatie, multiclass-multioutputclassificatie)
 
-> Je kunt ook [neurale netwerken gebruiken om data te classificeren](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), maar dat valt buiten de reikwijdte van deze les.
+> Je kunt ook [neurale netwerken gebruiken om gegevens te classificeren](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), maar dat valt buiten het bereik van deze les.
 
-### Welke classifier te kiezen?
+### Welke classificator kies je?
 
-Dus, welke classifier moet je kiezen? Vaak is het doorlopen van meerdere en zoeken naar een goed resultaat een manier om te testen. Scikit-learn biedt een [side-by-side vergelijking](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) op een gemaakte dataset, waarbij KNeighbors, SVC op twee manieren, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB en QuadraticDiscrinationAnalysis worden vergeleken, met de resultaten visueel weergegeven:
+Welke classificator moet je dus kiezen? Vaak kun je dit testen door er verschillende uit te proberen en naar een goed resultaat te zoeken. Scikit-learn biedt een [vergelijking naast elkaar](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) op basis van een gemaakte dataset, waarbij KNeighbors, SVC op twee manieren, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB en QuadraticDiscrinationAnalysis worden vergeleken en de resultaten worden gevisualiseerd: 
 
-![comparison of classifiers](../../../../translated_images/nl/comparison.edfab56193a85e7f.webp)
-> Grafieken gegenereerd op de documentatie van Scikit-learn
+![vergelijking van classificatoren](../../../../translated_images/nl/comparison.edfab56193a85e7f.webp)
+> Grafieken gegenereerd op basis van de documentatie van Scikit-learn
 
-> AutoML lost dit probleem netjes op door deze vergelijkingen in de cloud uit te voeren, waardoor je het beste algoritme voor je data kunt kiezen. Probeer het [hier](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML lost dit probleem handig op door deze vergelijkingen in de cloud uit te voeren, zodat je het beste algoritme voor je gegevens kunt kiezen. Probeer het [hier](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### Een betere benadering
+### Een betere aanpak
 
-Een betere manier dan wild raden, is echter om de ideeën op dit downloadbare [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott) te volgen. Hier ontdekken we dat we bij ons multiclass-probleem enkele keuzes hebben:
+Een betere manier dan lukraak raden is echter om de ideeën op dit downloadbare [spiekbriefje voor ML](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)te volgen. Hier zien we dat we voor ons multiclass-probleem een aantal opties hebben:
 
-![cheatsheet for multiclass problems](../../../../translated_images/nl/cheatsheet.07a475ea444d2223.webp)
-> Een gedeelte van Microsoft's Algorithm Cheat Sheet, met details over multiclass classificatie-opties
+![spiekbriefje voor multiclass-problemen](../../../../translated_images/nl/cheatsheet.07a475ea444d2223.webp)
+> Een gedeelte uit het Algorithm Cheat Sheet van Microsoft, met opties voor multiclassclassificatie
 
-✅ Download deze cheat sheet, print hem uit en hang hem op je muur!
+✅ Download dit spiekbriefje, print het uit en hang het aan de muur!
 
-### Redenering
+### Redeneren
 
-Laten we eens kijken of we met redeneren tot verschillende benaderingen kunnen komen, gezien de beperkingen die we hebben:
+Laten we eens kijken of we met de beperkingen die we hebben verschillende aanpakken kunnen beredeneren:
 
-- **Neurale netwerken zijn te zwaar**. Gezien onze schone, maar minimale dataset, en het feit dat we lokaal via notebooks trainen, zijn neurale netwerken te zwaar voor deze taak.
-- **Geen tweeklassen-classifier**. We gebruiken geen tweeklassen-classifier, dus one-vs-all valt af.
-- **Beslissingsboom of logistische regressie kan werken**. Een beslissingsboom kan werken, of logistische regressie voor multiclass data.
-- **Multiclass Boosted Decision Trees lossen een ander probleem op**. De multiclass boosted decision tree is het meest geschikt voor niet-parametrische taken, bijvoorbeeld taken die rankings bouwen, dus is niet bruikbaar voor ons.
+- **Neurale netwerken zijn te zwaar**. Gezien onze schone maar kleine dataset en het feit dat we de training lokaal via notebooks uitvoeren, zijn neurale netwerken te zwaar voor deze taak.
+- **Een tweeklassenclassificator heeft een multiclass-strategie nodig**. We kunnen one-vs-rest gebruiken om voor elke keuken een binaire classificator te trainen die deze afzet tegen alle andere.
+- **Een beslisboom of logistische regressie kan werken**. Een beslisboom kan werken, net als logistische regressie voor multiclass-gegevens. 
+- **Multiclass boosted decision trees lossen een ander probleem op**. De multiclass boosted decision tree is vooral geschikt voor niet-parametrische taken, bijvoorbeeld taken die zijn ontworpen om rangschikkingen op te stellen, en is daarom niet bruikbaar voor ons.
 
-### Gebruik van Scikit-learn
+### Scikit-learn gebruiken 
 
-We gaan Scikit-learn gebruiken om onze data te analyseren. Er zijn echter veel manieren om logistische regressie in Scikit-learn te gebruiken. Bekijk de [parameters die je moet meegeven](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+We gebruiken Scikit-learn om onze gegevens te analyseren. Er zijn echter veel manieren om logistische regressie in Scikit-learn te gebruiken. Bekijk de [parameters die je moet meegeven](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-In wezen zijn er twee belangrijke parameters - `multi_class` en `solver` - die we moeten specificeren wanneer we Scikit-learn om logistische regressie vragen. De waarde van `multi_class` bepaalt een bepaald gedrag. De waarde van `solver` bepaalt welk algoritme wordt gebruikt. Niet alle solvers kunnen gecombineerd worden met alle `multi_class` waarden.
+We moeten een multiclass-strategie en een `solver` kiezen wanneer we Scikit-learn vragen logistische regressie uit te voeren. De solver bepaalt welk algoritme wordt gebruikt om het model te fitten. De `multi_class` parameter is verouderd verklaard in Scikit-learn 1.5 en is sindsdien verwijderd, dus gebruiken we `OneVsRestClassifier` om de one-vs-rest-strategie expliciet te selecteren.
 
-Volgens de docs gebruikt het trainingsalgoritme in het multiclass-geval:
+Volgens de documentatie doet het trainingsalgoritme in het multiclass-geval het volgende:
 
-- **Het one-vs-rest (OvR) schema**, als de `multi_class` optie is ingesteld op `ovr`
-- **De cross-entropy verliesfunctie**, als de `multi_class` optie is ingesteld op `multinomial`. (Momenteel wordt de `multinomial` optie alleen ondersteund door de ‘lbfgs’, ‘sag’, ‘saga’ en ‘newton-cg’ solvers.)"
+- **Gebruikt het one-vs-rest- (OvR-) schema** wanneer `LogisticRegression` wordt omhuld door [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). Dit traint één binaire classificator per klasse en stelt ons in staat de `liblinear` solver te gebruiken, die alleen binaire classificatie ondersteunt.
+- **Gebruikt de multinomiale cross-entropieverliesfunctie** wanneer `LogisticRegression` rechtstreeks wordt gebruikt met een solver die multiclassclassificatie ondersteunt, zoals `lbfgs`, `sag`, `saga`, of `newton-cg`.
 
-> 🎓 Het 'schema' hier kan 'ovr' (one-vs-rest) of 'multinomial' zijn. Omdat logistische regressie eigenlijk is ontworpen voor binaire classificatie, stellen deze schema's het beter in staat om multiclass-classificatieproblemen aan te pakken. [bron](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 Het 'schema' kan hier 'ovr' (one-vs-rest) of 'multinomial' zijn. Omdat logistische regressie eigenlijk is ontworpen voor binaire classificatie, helpen deze schema's om multiclass-classificatietaken beter af te handelen. [bron](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 De 'solver' wordt gedefinieerd als "het algoritme dat wordt gebruikt in het optimalisatieprobleem". [bron](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 De 'solver' wordt gedefinieerd als "het algoritme dat moet worden gebruikt bij het optimalisatieprobleem". [bron](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn biedt deze tabel om uit te leggen hoe solvers verschillende uitdagingen van verschillende soorten datastructuren aanpakken:
+Scikit-learn biedt deze tabel om uit te leggen hoe solvers omgaan met de verschillende uitdagingen die verschillende soorten gegevensstructuren met zich meebrengen:
 
 ![solvers](../../../../translated_images/nl/solvers.5fc648618529e627.webp)
 
-## Oefening - split de data
+## Oefening - de gegevens splitsen
 
-We kunnen ons richten op logistische regressie voor onze eerste trainingsexperiment omdat je daar onlangs over hebt geleerd in een vorige les.
-Splits je data in trainings- en testgroepen door `train_test_split()` aan te roepen:
+We kunnen ons voor de eerste trainingsproef richten op logistische regressie, omdat je daar in een eerdere les onlangs over hebt geleerd.
+Splits je gegevens in trainings- en testgroepen door `train_test_split()`aan te roepen, waarbij de verhoudingen tussen de klassen behouden blijven met `stratify`. Pas SMOTE vervolgens alleen toe op de trainingsgegevens:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Oefening - pas logistische regressie toe
+Resample de testset nooit: deze mag alleen oorspronkelijke recepten met hun natuurlijke klassendistributie bevatten. Als je SMOTE toepast vóór het splitsen, lekt er informatie tussen de trainings- en testsets en kunnen de evaluatiescores kunstmatig hoger uitvallen.
 
-Omdat je de multiclass-variant gebruikt, moet je kiezen welk _schema_ je gebruikt en welke _solver_ je instelt. Gebruik LogisticRegression met een multiclass-instelling en de **liblinear** solver om te trainen.
+## Oefening - logistische regressie toepassen
 
-1. Maak een logistische regressie met multi_class ingesteld op `ovr` en de solver op `liblinear`:
+Omdat je met het multiclass-geval werkt, moet je kiezen welk _schema_ je gebruikt en welke _solver_ je instelt. Omhul LogisticRegression in OneVsRestClassifier en gebruik de **liblinear** solver om te trainen.
+
+1. Maak een one-vs-rest-logistische regressie met de solver ingesteld op `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Probeer een andere solver zoals `lbfgs`, die vaak als standaard is ingesteld
+    ✅ Probeer een andere solver, zoals `lbfgs`, die vaak als standaard is ingesteld.
 
-    > Let op: gebruik de Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) functie om je data af te vlakken wanneer nodig.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    De nauwkeurigheid is goed, ruim boven de **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Je kunt dit model in actie zien door één regel data te testen (#50):
+1. Je kunt dit model in actie zien door één gegevensrij te testen (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Het resultaat wordt afgedrukt:
+    Het resultaat wordt weergegeven:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Probeer een ander rij-nummer en controleer de resultaten
-1. Dieper graven, je kunt de nauwkeurigheid van deze voorspelling controleren:
+   ✅ Probeer een ander rijnummer en controleer de resultaten
+
+1. Je kunt dieper graven en de nauwkeurigheid van deze voorspelling controleren:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,43 +208,43 @@ Omdat je de multiclass-variant gebruikt, moet je kiezen welk _schema_ je gebruik
     topPrediction.head()
     ```
 
-    Het resultaat wordt afgedrukt - Indiase keuken is de beste gok, met een goede waarschijnlijkheid:
+    Het resultaat wordt weergegeven: Koreaans is de beste schatting, met een hoge waarschijnlijkheid:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Kun je uitleggen waarom het model er vrij zeker van is dat dit een Indiase keuken is?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Krijg meer detail door een classificatierapport af te drukken, zoals je deed in de regressielessen:
+1. Geef meer details weer door een classificatierapport af te drukken, zoals je in de regressielessen hebt gedaan:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | precisie | recall | f1-score | ondersteuning |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | Chinees      | 0.72      | 0.71   | 0.72     | 133     |
+    | Indiaas       | 0.92      | 0.95   | 0.94     | 179     |
+    | Japans     | 0.62      | 0.68   | 0.65     | 96      |
+    | Koreaans       | 0.85      | 0.77   | 0.81     | 240     |
+    | Thais         | 0.70      | 0.77   | 0.73     | 87      |
+    | nauwkeurigheid     |           |        | 0.79     | 735     |
+    | macro gemiddelde    | 0.76      | 0.78   | 0.77     | 735     |
+    | gewogen gemiddelde | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀Uitdaging
 
-In deze les heb je je opgeschoonde data gebruikt om een machine learning-model te bouwen dat een nationale keuken kan voorspellen op basis van een reeks ingrediënten. Neem de tijd om de vele opties die Scikit-learn biedt om data te classificeren door te lezen. Duik dieper in het concept van 'solver' om te begrijpen wat er achter de schermen gebeurt.
+In deze les heb je je opgeschoonde gegevens gebruikt om een machinelearningmodel te bouwen dat een nationale keuken kan voorspellen op basis van een reeks ingrediënten. Neem de tijd om de vele opties te bekijken die Scikit-learn biedt om gegevens te classificeren. Verdiep je in het concept 'solver' om te begrijpen wat er achter de schermen gebeurt.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## Review & Zelfstudie
+## Herhalen en zelfstudie
 
 Verdiep je wat meer in de wiskunde achter logistische regressie in [deze les](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
 ## Opdracht 
@@ -242,6 +254,6 @@ Verdiep je wat meer in de wiskunde achter logistische regressie in [deze les](ht
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet als de gezaghebbende bron worden beschouwd. Voor belangrijke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

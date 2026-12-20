@@ -1,26 +1,26 @@
-# Idősoros előrejelzés bevezetése
+# Bevezetés az idősor-előrejelzésbe
 
-Mi az idősoros előrejelzés? Azt jelenti, hogy a múltbeli trendek elemzésével jósoljuk meg a jövőbeli eseményeket.
+Mi az az idősor-előrejelzés? A múlt trendjeinek elemzésével a jövőbeli eseményeket próbáljuk megjósolni.
 
-## Regionális téma: világszerte az elektromos áram felhasználása ✨
+## Regionális téma: a világ villamosenergia-fogyasztása ✨
 
-Ebben a két leckében megismerkedsz az idősoros előrejelzéssel, amely a gépi tanulás egy kevésbé ismert, de rendkívül értékes területe az ipar és az üzleti alkalmazások számára, többek között. Bár neurális hálózatokat is lehet használni ezen modellek hasznosságának növelésére, mi klasszikus gépi tanulási kontextusban fogjuk tanulmányozni őket, mivel a modellek a múlt alapján segítenek előrejelezni a jövőbeli teljesítményt.
+Ebben a két leckében megismerkedhetsz az idősor-előrejelzéssel, a gépi tanulás egy kevésbé ismert, de az ipari és üzleti alkalmazásokban – többek között – rendkívül értékes területével. Bár a neurális hálózatokkal továbbfejleszthetők ezek a modellek, mi a klasszikus gépi tanulás keretében tanulmányozzuk őket: a modellek a múltbeli adatok alapján segítenek a jövőbeli teljesítmény előrejelzésében.
 
-Regionális fókuszunk a világ elektromos áram felhasználása, egy érdekes adatállomány, amely segít megtanulni, hogyan lehet a múltbeli terhelési minták alapján előrejelezni a jövőbeli áramfogyasztást. Láthatod, hogy az ilyen típusú előrejelzés milyen rendkívül hasznos lehet egy üzleti környezetben.
+Regionális fókuszunk a világ villamosenergia-fogyasztása. Ez egy érdekes adathalmaz, amelyből megtanulható, hogyan jelezhető előre a jövőbeli energiafogyasztás a korábbi terhelési minták alapján. Láthatod, hogy ez a fajta előrejelzés mennyire hasznos lehet üzleti környezetben.
 
-![electric grid](../../../translated_images/hu/electric-grid.0c21d5214db09ffa.webp)
+![elektromos hálózat](../../../translated_images/hu/electric-grid.0c21d5214db09ffa.webp)
 
-Fotó: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) az elektromos tornyokról Rajasthan egy útján az [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) oldalán
+A fotó készítője: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) az indiai Rajasthan egyik útja mentén álló villanyoszlopokról, a következő oldalon: [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Leckék
 
-1. [Bevezetés az idősoros előrejelzésbe](1-Introduction/README.md)
-2. [ARIMA idősoros modellek építése](2-ARIMA/README.md)
-3. [Support Vector Regressor építése idősoros előrejelzéshez](3-SVR/README.md)
+1. [Bevezetés az idősor-előrejelzésbe](1-Introduction/README.md)
+2. [ARIMA-idősormodellek készítése](2-ARIMA/README.md)
+3. [Support Vector Regressor készítése idősor-előrejelzéshez](3-SVR/README.md)
 
-## Közreműködők
+## Köszönetnyilvánítás
 
-Az "Idősoros előrejelzés bevezetése" ⚡️-val készült [Francesca Lazzeri](https://twitter.com/frlazzeri) és [Jen Looper](https://twitter.com/jenlooper) közreműködésével. A jegyzetek először az [Azure "Deep Learning For Time Series" repójában](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) jelentek meg, melyet eredetileg Francesca Lazzeri írt. Az SVR leckét [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD) jegyzi.
+A „Bevezetés az idősor-előrejelzésbe” című leckét ⚡️ közreműködésével írta: [Francesca Lazzeri](https://twitter.com/frlazzeri) és [Jen Looper](https://twitter.com/jenlooper). A jegyzetfüzetek először az interneten, a következő helyen jelentek meg: [Azure „Deep Learning For Time Series” repó](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) , amelynek eredeti szerzője Francesca Lazzeri. Az SVR-leckét [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

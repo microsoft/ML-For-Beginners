@@ -1,26 +1,28 @@
-## Kwa Walimu
+## Kwa Waelimishaji
 
-Je, ungependa kutumia mtaala huu darasani kwako? Tafadhali jisikie huru!
+Je, ungependa kutumia mtaala huu darasani kwako? Jisikie huru!
 
 Kwa kweli, unaweza kuutumia ndani ya GitHub yenyewe kwa kutumia GitHub Classroom.
 
-Ili kufanya hivyo, changia repo hii. Utahitaji kuunda repo kwa kila somo, kwa hivyo utahitaji kutoa kila folda kuwa repo tofauti. Kwa njia hiyo, [GitHub Classroom](https://classroom.github.com/classrooms) inaweza kuchukua kila somo tofauti.
+Ili kufanya hivyo, fork repo hii. Utahitaji kuunda repo kwa kila somo, kwa hiyo utahitaji kutoa kila folda na kuiweka katika repo tofauti. Kwa njia hiyo, [GitHub Classroom](https://classroom.github.com/classrooms) inaweza kupata kila somo kivyake. 
 
-Hizi [maelekezo kamili](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) zitakupa wazo jinsi ya kuandaa darasa lako.
+Maelekezo haya [kamili](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) yatakupa wazo la jinsi ya kusanidi darasa lako.
 
 ## Kutumia repo kama ilivyo
 
-Ikiwa ungependa kutumia repo hii kama ilivyo sasa, bila kutumia GitHub Classroom, hilo pia linaweza kufanywa. Utahitaji kuwasiliana na wanafunzi wako ni somo gani la kufanyia kazi pamoja.
+Kama ungependa kutumia repo hii jinsi ilivyo sasa, bila kutumia GitHub Classroom, hilo pia linawezekana. Utahitaji kuwaeleza wanafunzi wako ni somo gani wafanye pamoja.
 
-Katika muundo wa mtandaoni (Zoom, Teams, au mwingine) unaweza kuunda vyumba vya kujadili kwa ajili ya maswali ya mtihani, na kuwa mshauri wa wanafunzi kuwasaidia kujiandaa kujifunza. Kisha waalike wanafunzi kuchukua maswali ya mtihani na kuwasilisha majibu yao kama 'masuala' kwa wakati fulani. Unaweza pia kufanya hivyo kwa kazi za nyumbani, ikiwa unataka wanafunzi wafanye kazi pamoja waziwazi.
+Kwa daftari za Python, waambie wanafunzi watumie Python 3.11 au toleo jipya zaidi na wasakinishe vifurushi vya kozi kutoka kwenye mzizi wa hazina kwa kutumia `python -m pip install -r requirements.txt`. Kwa masomo ya R, sakinisha vifurushi vilivyoorodheshwa kwenye `r-packages.txt` kwa kutumia `pak`; mwongozo wa [Getting Started](README.md#getting-started) unajumuisha amri za mazingira yote mawili. Baadhi ya masomo pia yanahitaji seti ya data au kifurushi cha ziada kilichoorodheshwa kwenye README ya somo hilo.
 
-Ikiwa unapendelea muundo wa kibinafsi zaidi, waambie wanafunzi wako wauchanganue mtaala, somo kwa somo, kwa GitHub repos zao binafsi, na wakupe ufikiaji. Kisha wanaweza kumaliza maswali ya mtihani na kazi binafsi na kuyawasilisha kwako kupitia masuala kwenye repo yako ya darasa.
+Katika muundo wa mtandaoni ((Zoom, Teams au nyinginezo)) unaweza kuunda vyumba vidogo kwa ajili ya maswali ya jaribio, na kuwashauri wanafunzi ili kuwasaidia kujiandaa kujifunza. Kisha waalike wanafunzi wajibu maswali ya jaribio na wawasilishe majibu yao kama 'issues' kwa wakati maalum. Unaweza kufanya vivyo hivyo na kazi za nyumbani, ikiwa unataka wanafunzi washirikiane hadharani.
 
-Kuna njia nyingi za kufanya hili lifanye kazi katika muundo wa darasa la mtandaoni. Tafadhali tujulishe nini kinakufaa zaidi!
+Ikiwa unapendelea muundo wa faragha zaidi, waambie wanafunzi wako wafanye fork ya mtaala, somo baada ya somo, kwenye repo zao za GitHub kama repo za faragha, na wakuruhusu kuzifikia. Kisha wanaweza kukamilisha maswali ya jaribio na kazi za nyumbani kwa faragha na kuziwasilisha kwako kupitia issues kwenye repo ya darasa lako.
 
-## Tafadhali tupa maoni yako!
+Kuna njia nyingi za kufanya hili lifanye kazi katika muundo wa darasa la mtandaoni. Tafadhali tujulishe kinachokufaa zaidi!
 
-Tunataka kufanya mtaala huu ufanye kazi kwa ajili yako na wanafunzi wako. Tafadhali tupa [maoni](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Tafadhali tupe maoni yako!!
+
+Tunataka mtaala huu uwafae wewe na wanafunzi wako. Tafadhali tupe [maoni](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

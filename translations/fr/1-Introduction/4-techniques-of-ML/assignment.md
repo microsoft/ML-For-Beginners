@@ -1,16 +1,18 @@
-# Interviewer un data scientist
+# Interrogez un scientifique des données
 
-## Instructions
+## Consignes
 
-Dans votre entreprise, dans un groupe d'utilisateurs, ou parmi vos amis ou camarades d'études, discutez avec quelqu'un qui travaille professionnellement en tant que data scientist. Rédigez un court article (500 mots) sur leurs occupations quotidiennes. Sont-ils des spécialistes ou travaillent-ils en mode 'full stack' ?
+Dans votre entreprise, au sein d’un groupe d’utilisateurs, ou parmi vos amis ou camarades d’études, discutez avec une personne qui travaille professionnellement comme scientifique des données. Rédigez un court essai (500 mots) sur ses activités quotidiennes. Cette personne est-elle spécialiste ou travaille-t-elle sur toute la pile technologique ?
 
-## Rubrique
+## Barème
 
-| Critères | Exemplaire                                                                           | Adéquat                                                           | À améliorer           |
+| Critères | Excellent                                                                            | Satisfaisant                                                           | À améliorer     |
 | -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
-|          | Un essai de la longueur correcte, avec des sources attribuées, présenté sous forme de fichier .doc | L'essai est mal attribué ou plus court que la longueur requise     | Aucun essai n'est présenté |
+|          | Un essai de la longueur requise, avec des sources citées, est remis sous forme de fichier .doc | Les sources de l’essai sont mal citées ou sa longueur est inférieure à celle requise | Aucun essai n’est remis |
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

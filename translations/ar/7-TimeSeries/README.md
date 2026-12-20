@@ -1,26 +1,26 @@
-# مقدمة في التنبؤ بالسلاسل الزمنية
+# مقدمة إلى التنبؤ بالسلاسل الزمنية
 
-ما هو التنبؤ بالسلاسل الزمنية؟ يتعلق الأمر بتوقع الأحداث المستقبلية من خلال تحليل اتجاهات الماضي.
+ما التنبؤ بالسلاسل الزمنية؟ إنه يتعلق بالتنبؤ بالأحداث المستقبلية عبر تحليل اتجاهات الماضي.
 
-## موضوع إقليمي: استخدام الكهرباء في جميع أنحاء العالم ✨
+## موضوع إقليمي: استهلاك الكهرباء حول العالم ✨
 
-في هذين الدرسين، سيتم تعريفك على التنبؤ بالسلاسل الزمنية، وهو مجال أقل شهرة إلى حد ما في التعلم الآلي ولكنه ذو قيمة كبيرة لتطبيقات الصناعة والأعمال، من بين مجالات أخرى. وعلى الرغم من أنه يمكن استخدام الشبكات العصبية لتعزيز فائدة هذه النماذج، إلا أننا سندرسها في سياق التعلم الآلي الكلاسيكي حيث تساعد النماذج في التنبؤ بالأداء المستقبلي بناءً على الماضي.
+في هذين الدرسين، ستتعرّف إلى التنبؤ بالسلاسل الزمنية، وهو مجال أقل شهرة إلى حد ما في تعلّم الآلة، لكنه مع ذلك ذو قيمة كبيرة للغاية في تطبيقات الصناعة والأعمال، من بين مجالات أخرى. وعلى الرغم من إمكانية استخدام الشبكات العصبية لتعزيز فاعلية هذه النماذج، فسندرسها في سياق تعلّم الآلة التقليدي، إذ تساعد النماذج على التنبؤ بالأداء المستقبلي استنادًا إلى الماضي.
 
-تركيزنا الإقليمي هو استخدام الكهرباء في العالم، وهو مجموعة بيانات مثيرة للاهتمام لتعلم التنبؤ باستخدام الطاقة المستقبلية بناءً على أنماط الحِمل السابقة. يمكنك أن ترى كيف يمكن أن يكون هذا النوع من التنبؤ مفيدًا للغاية في بيئة الأعمال.
+ينصبّ تركيزنا الإقليمي على استهلاك الكهرباء في العالم، وهي مجموعة بيانات مثيرة للاهتمام للتعلّم عن التنبؤ باستهلاك الطاقة مستقبلًا استنادًا إلى أنماط الأحمال السابقة. ويمكنك أن ترى كيف يكون هذا النوع من التنبؤ مفيدًا للغاية في بيئة الأعمال.
 
-![electric grid](../../../translated_images/ar/electric-grid.0c21d5214db09ffa.webp)
+![شبكة الكهرباء](../../../translated_images/ar/electric-grid.0c21d5214db09ffa.webp)
 
-صورة بواسطة [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) لأبراج كهربائية على طريق في راجستان على [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+الصورة بواسطة [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) لأبراج كهربائية على طريق في راجستان، على [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## الدروس
 
-1. [مقدمة في التنبؤ بالسلاسل الزمنية](1-Introduction/README.md)
-2. [بناء نماذج ARIMA للسلاسل الزمنية](2-ARIMA/README.md)
-3. [بناء نموذج الانحدار بدعم المتجهات للتنبؤ بالسلاسل الزمنية](3-SVR/README.md)
+1. [مقدمة إلى التنبؤ بالسلاسل الزمنية](1-Introduction/README.md)
+2. [إنشاء نماذج السلاسل الزمنية ARIMA](2-ARIMA/README.md)
+3. [إنشاء نموذج انحدار آلة متجهات الدعم للتنبؤ بالسلاسل الزمنية](3-SVR/README.md)
 
-## الشكر
+## الاعتمادات
 
-"مقدمة في التنبؤ بالسلاسل الزمنية" كتبت بواسطة ⚡️ من قبل [Francesca Lazzeri](https://twitter.com/frlazzeri) و [Jen Looper](https://twitter.com/jenlooper). ظهرت دفاتر الملاحظات لأول مرة عبر الإنترنت في [مستودع أزور "التعلم العميق للسلاسل الزمنية"](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) والتي كتبت في الأصل من قبل Francesca Lazzeri. درس SVR كتب بواسطة [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+كُتبت «مقدمة إلى التنبؤ بالسلاسل الزمنية» بمساهمة ⚡️ من [Francesca Lazzeri](https://twitter.com/frlazzeri) و [Jen Looper](https://twitter.com/jenlooper). ظهرت دفاتر الملاحظات لأول مرة على الإنترنت في [مستودع Azure «التعلّم العميق للسلاسل الزمنية»](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) الذي كتبته Francesca Lazzeri في الأصل. وكتب درس SVR بواسطة [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

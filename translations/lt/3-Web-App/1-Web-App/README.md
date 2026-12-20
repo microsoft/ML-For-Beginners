@@ -1,58 +1,58 @@
-# Sukurkite internetinę programą, naudojančią ML modelį
+# Sukurkite žiniatinklio programą, naudojančią ML modelį
 
-Šioje pamokoje treniruosite ML modelį su duomenų rinkiniu, kuris yra tiesiog neįtikėtinas: _NSO stebėjimai per pastarąjį šimtmetį_, gauti iš NUFORC duomenų bazės.
+Šioje pamokoje išmokysite ML modelį naudodami ne iš šio pasaulio duomenų rinkinį: _per pastarąjį šimtmetį pastebėtus NSO_, duomenys gauti iš NUFORC duomenų bazės.
 
-Jūs išmoksite:
+Išmoksite:
 
-- Kaip „užkonservuoti“ (pickle) treniruotą modelį
-- Kaip naudoti tą modelį Flask programoje
+- Kaip „supakuoti“ išmokytą modelį naudojant pickle
+- Kaip naudoti šį modelį „Flask“ programoje
 
-Mes ir toliau naudosime užrašų knygeles duomenims valyti ir modeliams treniruoti, tačiau galite žengti dar vieną žingsnį toliau, tyrinėdami, kaip naudoti modelį „laukinėje gamtoje“, kitaip tariant, internetinėje programoje.
+Toliau naudosime bloknotus duomenims išvalyti ir modeliui išmokyti, tačiau galite žengti dar vieną žingsnį ir išbandyti modelį, taip sakant, „laukinėje aplinkoje“ – žiniatinklio programoje.
 
-Norėdami tai padaryti, turite sukurti internetinę programą naudodami Flask.
+Tam reikia sukurti žiniatinklio programą naudojant „Flask“.
 
-## [Prieš paskaitą – testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
 ## Programos kūrimas
 
-Yra keletas būdų, kaip sukurti internetines programas, kurios naudoja mašininio mokymosi modelius. Jūsų interneto architektūra gali turėti įtakos tam, kaip modelis yra treniruojamas. Įsivaizduokite, kad dirbate įmonėje, kur duomenų mokslininkų grupė sukūrė modelį, kurį jie nori, kad jūs panaudotumėte programoje.
+Yra keletas būdų kurti žiniatinklio programas, naudojančias mašininio mokymosi modelius. Jūsų žiniatinklio architektūra gali turėti įtakos tam, kaip išmokomas modelis. Įsivaizduokite, kad dirbate įmonėje, kurioje duomenų mokslo grupė išmokė modelį, kurį norima naudoti jūsų programoje.
 
-### Svarstymai
+### Į ką atsižvelgti
 
-Yra daug klausimų, kuriuos reikia užduoti:
+Turite užduoti daug klausimų:
 
-- **Ar tai internetinė programa ar mobilioji programa?** Jei kuriate mobiliąją programą arba norite naudoti modelį IoT kontekste, galite naudoti [TensorFlow Lite](https://www.tensorflow.org/lite/) ir modelį integruoti į Android arba iOS programą.
-- **Kur bus laikomas modelis?** Debesyje ar vietoje?
+- **Ar tai žiniatinklio, ar mobilioji programa?** Jei kuriate mobiliąją programą arba norite naudoti modelį daiktų interneto aplinkoje, galite naudoti [TensorFlow Lite](https://www.tensorflow.org/lite/) ir naudoti modelį „Android“ arba „iOS“ programoje.
+- **Kur bus modelis?** Debesyje ar vietoje?
 - **Darbas neprisijungus.** Ar programa turi veikti neprisijungus?
-- **Kokia technologija buvo naudojama modelio treniravimui?** Pasirinkta technologija gali turėti įtakos įrankiams, kuriuos reikia naudoti.
-    - **Naudojant TensorFlow.** Jei treniruojate modelį naudodami TensorFlow, pavyzdžiui, ši ekosistema suteikia galimybę konvertuoti TensorFlow modelį naudoti internetinėje programoje naudojant [TensorFlow.js](https://www.tensorflow.org/js/).
-    - **Naudojant PyTorch.** Jei kuriate modelį naudodami biblioteką, tokią kaip [PyTorch](https://pytorch.org/), turite galimybę eksportuoti jį [ONNX](https://onnx.ai/) (Open Neural Network Exchange) formatu, kad galėtumėte naudoti JavaScript internetinėse programose, kurios naudoja [Onnx Runtime](https://www.onnxruntime.ai/). Ši galimybė bus nagrinėjama būsimoje pamokoje, skirtoje Scikit-learn treniruotam modeliui.
-    - **Naudojant Lobe.ai arba Azure Custom Vision.** Jei naudojate ML SaaS (programinė įranga kaip paslauga) sistemą, tokią kaip [Lobe.ai](https://lobe.ai/) arba [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott), šio tipo programinė įranga suteikia galimybes eksportuoti modelį įvairioms platformoms, įskaitant API kūrimą, kurį galima užklausyti debesyje jūsų internetinėje programoje.
+- **Kokia technologija buvo naudojama modeliui išmokyti?** Pasirinkta technologija gali turėti įtakos įrankiams, kuriuos turėsite naudoti.
+    - **„TensorFlow“ naudojimas.** Pavyzdžiui, jei mokote modelį naudodami „TensorFlow“, ši ekosistema suteikia galimybę konvertuoti „TensorFlow“ modelį ir naudoti jį žiniatinklio programoje pasitelkus [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **„PyTorch“ naudojimas.** Jei kuriate modelį naudodami tokią biblioteką kaip [PyTorch](https://pytorch.org/), galite jį eksportuoti [ONNX](https://onnx.ai/) („Open Neural Network Exchange“) formatu ir naudoti „JavaScript“ žiniatinklio programose, kurios gali naudoti [„Onnx Runtime“](https://www.onnxruntime.ai/). Šią parinktį aptarsime būsimoje pamokoje, kurioje naudosime su „Scikit-learn“ išmokytą modelį.
+    - **„Lobe.ai“ arba „Azure Custom Vision“ naudojimas.** Jei naudojate ML SaaS (programinės įrangos kaip paslaugos) sistemą, pavyzdžiui, [Lobe.ai](https://lobe.ai/) arba [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) modeliui išmokyti, tokio tipo programinė įranga suteikia galimybę eksportuoti modelį į daugelį platformų, įskaitant specialiai pritaikytos API, į kurią jūsų internetinė programa galėtų siųsti užklausas debesyje, kūrimą.
 
-Taip pat turite galimybę sukurti visą Flask internetinę programą, kuri galėtų pati treniruoti modelį interneto naršyklėje. Tai taip pat galima padaryti naudojant TensorFlow.js JavaScript kontekste.
+Taip pat galite sukurti visą „Flask“ žiniatinklio programą, kuri pati galėtų išmokyti modelį žiniatinklio naršyklėje. Tai taip pat galima atlikti naudojant „TensorFlow.js“ „JavaScript“ aplinkoje.
 
-Mūsų tikslams, kadangi dirbome su Python pagrindu sukurtomis užrašų knygelėmis, panagrinėkime žingsnius, kuriuos reikia atlikti norint eksportuoti treniruotą modelį iš tokios užrašų knygelės į formatą, kurį gali perskaityti Python sukurta internetinė programa.
+Kadangi dirbome su „Python“ pagrįstais bloknotais, panagrinėkime, kokius veiksmus reikia atlikti norint eksportuoti išmokytą modelį iš tokio bloknoto į formatą, kurį galėtų skaityti „Python“ sukurta žiniatinklio programa.
 
 ## Įrankiai
 
-Šiai užduočiai jums reikės dviejų įrankių: Flask ir Pickle, abu veikia su Python.
+Šiai užduočiai atlikti reikia dviejų įrankių: „Flask“ ir „Pickle“; abu veikia su „Python“.
 
-✅ Kas yra [Flask](https://palletsprojects.com/p/flask/)? Flask kūrėjai apibūdina kaip „mikro-framework“, kuris suteikia pagrindines interneto sistemų funkcijas naudojant Python ir šablonų variklį interneto puslapiams kurti. Pažvelkite į [šį mokymosi modulį](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott), kad galėtumėte praktikuotis kurdami su Flask.
+✅ Kas yra [Flask](https://palletsprojects.com/p/flask/)? Kūrėjų apibūdinama kaip „mikrostruktūra“, „Flask“ suteikia pagrindines žiniatinklio struktūrų funkcijas, naudojant „Python“ ir šablonų variklį žiniatinklio puslapiams kurti. Peržiūrėkite [šį „Learn“ modulį](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) ir pasipraktikuokite kurti su „Flask“.
 
-✅ Kas yra [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 yra Python modulis, kuris serializuoja ir de-serializuoja Python objektų struktūrą. Kai „užkonservuojate“ modelį, jūs serializuojate arba „išlyginate“ jo struktūrą, kad galėtumėte naudoti internete. Būkite atsargūs: Pickle nėra iš esmės saugus, todėl būkite atsargūs, jei jums siūloma „iškonservuoti“ failą. „Užkonservuotas“ failas turi `.pkl` plėtinį.
+✅ Kas yra [Pickle](https://docs.python.org/3/library/pickle.html)? „Pickle“ 🥒 yra „Python“ modulis, kuris serializuoja ir deserializuoja „Python“ objektų struktūrą. Kai modelį „supakuojate“ naudodami pickle, serializuojate arba supaprastinate jo struktūrą, kad galėtumėte jį naudoti žiniatinklyje. Būkite atsargūs: pickle iš esmės nėra saugus, todėl elkitės apdairiai, jei būsite paraginti „išpakuoti“ failą. Supakuoto failo plėtinys yra `.pkl`.
 
-## Užduotis – išvalykite savo duomenis
+## Praktinė užduotis – išvalykite duomenis
 
-Šioje pamokoje naudosite duomenis apie 80,000 NSO stebėjimų, surinktų [NUFORC](https://nuforc.org) (Nacionalinis NSO pranešimų centras). Šiuose duomenyse yra įdomių NSO stebėjimų aprašymų, pavyzdžiui:
+Šioje pamokoje naudosite 80 000 NSO pastebėjimų duomenis, kuriuos surinko [NUFORC](https://nuforc.org) (Nacionalinis NSO pranešimų centras). Šiuose duomenyse pateikta įdomių NSO pastebėjimų aprašymų, pavyzdžiui:
 
-- **Ilgas aprašymo pavyzdys.** „Vyras išlenda iš šviesos spindulio, kuris šviečia ant žolėtos pievos naktį, ir bėga link Texas Instruments automobilių stovėjimo aikštelės“.
-- **Trumpas aprašymo pavyzdys.** „Šviesos mus vijosi“.
+- **Ilgo aprašymo pavyzdys.** „Naktį iš šviesos spindulio, apšvietusio žole apaugusį lauką, išnyra vyras ir bėga link „Texas Instruments“ automobilių stovėjimo aikštelės.“
+- **Trumpo aprašymo pavyzdys.** „šviesos mus vijosi.“
 
-[ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) skaičiuoklėje yra stulpeliai apie `miestą`, `valstiją` ir `šalį`, kurioje įvyko stebėjimas, objekto `formą` bei jo `platumą` ir `ilgumą`.
+Skaičiuoklėje [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) yra stulpelių apie `city`, `state` ir `country` pastebėjimo vietą, objekto `shape` ir jo `latitude` bei `longitude`.
 
-Tuščioje [užrašų knygelėje](../../../../3-Web-App/1-Web-App/notebook.ipynb), pridėtoje prie šios pamokos:
+Tuščiame [bloknote](notebook.ipynb) iš šios pamokos:
 
-1. importuokite `pandas`, `matplotlib` ir `numpy`, kaip tai darėte ankstesnėse pamokose, ir importuokite NSO skaičiuoklę. Galite peržiūrėti pavyzdinį duomenų rinkinį:
+1. importuokite `pandas`, `matplotlib`ir `numpy` kaip darėte ankstesnėse pamokose, ir importuokite NSO skaičiuoklę. Galite peržiūrėti duomenų rinkinio pavyzdį:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ Tuščioje [užrašų knygelėje](../../../../3-Web-App/1-Web-App/notebook.ipynb
     ufos.head()
     ```
 
-1. Konvertuokite NSO duomenis į mažą duomenų rėmelį su naujais pavadinimais. Patikrinkite unikalius `Šalis` lauko reikšmes.
+1. Konvertuokite NSO duomenis į nedidelį duomenų kadrą su naujais pavadinimais. Patikrinkite unikalias reikšmes laukelyje `Country` .
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,19 +70,19 @@ Tuščioje [užrašų knygelėje](../../../../3-Web-App/1-Web-App/notebook.ipynb
     ufos.Country.unique()
     ```
 
-1. Dabar galite sumažinti duomenų kiekį, su kuriuo reikia dirbti, pašalindami bet kokias tuščias reikšmes ir importuodami tik stebėjimus, kurie truko nuo 1 iki 60 sekundžių:
+1. Dabar galite sumažinti duomenų kiekį, kurį turėsime apdoroti: pašalinkite visas nulines reikšmes ir importuokite tik 1–60 sekundžių trukusius pastebėjimus:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
     ufos.info()
     ```
 
-1. Importuokite Scikit-learn bibliotekos `LabelEncoder`, kad konvertuotumėte tekstines šalių reikšmes į skaičius:
+1. Importuokite „Scikit-learn“ `LabelEncoder` biblioteką, kad šalių tekstines reikšmes konvertuotumėte į skaičius:
 
-    ✅ LabelEncoder koduoja duomenis abėcėlės tvarka
+    ✅ „LabelEncoder“ užkoduoja duomenis abėcėlės tvarka
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -103,11 +103,11 @@ Tuščioje [užrašų knygelėje](../../../../3-Web-App/1-Web-App/notebook.ipynb
     24	3.0		3		51.783333	-0.783333
     ```
 
-## Užduotis – sukurkite savo modelį
+## Praktinė užduotis – sukurkite modelį
 
-Dabar galite pasiruošti treniruoti modelį, padalindami duomenis į treniravimo ir testavimo grupes.
+Dabar galite pasiruošti mokyti modelį, padalydami duomenis į mokymo ir testavimo grupes.
 
-1. Pasirinkite tris funkcijas, kurias norite treniruoti kaip savo X vektorių, o y vektorius bus `Šalis`. Jūs norite įvesti `Sekundės`, `Platuma` ir `Ilguma` ir gauti šalies ID, kurį grąžinsite.
+1. Pasirinkite tris požymius, pagal kuriuos mokysite modelį, kaip savo X vektorių, o y vektorius bus `Country`. Norite galėti įvesti `Seconds`, `Latitude` ir `Longitude` bei gauti šalies ID.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -120,12 +120,12 @@ Dabar galite pasiruošti treniruoti modelį, padalindami duomenis į treniravimo
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
     ```
 
-1. Treniruokite savo modelį naudodami logistinę regresiją:
+1. Išmokykite modelį naudodami logistinę regresiją:
 
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -134,32 +134,38 @@ Dabar galite pasiruošti treniruoti modelį, padalindami duomenis į treniravimo
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-Tikslumas nėra blogas **(apie 95%)**, nenuostabu, nes `Šalis` ir `Platuma/Ilguma` koreliuoja.
+Tikslumas neblogas **(apie 95 %)**, kaip ir galima tikėtis, nes `Country` ir `Latitude/Longitude` yra susiję.
 
-Sukurtas modelis nėra labai revoliucinis, nes turėtumėte sugebėti nustatyti `Šalį` pagal jos `Platuma` ir `Ilguma`, tačiau tai yra gera praktika treniruoti modelį iš neapdorotų duomenų, kuriuos išvalėte, eksportavote ir tada naudojote šį modelį internetinėje programoje.
+Sukurtas modelis nėra itin novatoriškas, nes turėtumėte galėti nustatyti `Country` pagal jo `Latitude` ir `Longitude`, tačiau tai gera praktinė užduotis: išmokyti modelį naudojant neapdorotus duomenis, kuriuos išvalėte ir eksportavote, o tada panaudoti šį modelį žiniatinklio programoje.
 
-## Užduotis – „užkonservuokite“ savo modelį
+## Praktinė užduotis – „supakuokite“ modelį naudodami pickle
 
-Dabar laikas _užkonservuoti_ savo modelį! Tai galite padaryti keliose kodo eilutėse. Kai modelis bus _užkonservuotas_, įkelkite jį ir išbandykite su pavyzdiniu duomenų masyvu, kuriame yra reikšmės sekundėms, platumai ir ilgumai.
+Dabar atėjo laikas _supakuoti naudojant pickle_ savo modelį! Tai galite padaryti keliomis kodo eilutėmis. Kai jis bus _supakuotas_, įkelkite supakuotą modelį ir patikrinkite jį naudodami pavyzdinį duomenų masyvą, kuriame pateiktos sekundžių, platumos ir ilgumos reikšmės,
 
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
-Modelis grąžina **'3'**, kuris yra JK šalies kodas. Neįtikėtina! 👽
+Modelis grąžina **'3'**, tai Jungtinės Karalystės šalies kodas. Neįtikėtina 👽! 👽
 
-## Užduotis – sukurkite Flask programą
+Įkelkite tik tokį pickle failą, kurį sukūrėte patys arba gavote iš patikimo šaltinio: įkeliant pickle failą gali būti vykdomas „Python“ kodas. Modelį mokykite ir išsaugokite toje pačioje „Python“ aplinkoje, kurią naudojate su „Flask“, kad bibliotekų versijos sutaptų.
 
-Dabar galite sukurti Flask programą, kuri iškviečia jūsų modelį ir grąžina panašius rezultatus, tačiau vizualiai patrauklesniu būdu.
+> **Tai laikykite vietine mokomąja demonstracija.** Programa nustato `debug=False`, tačiau „Flask“ integruotasis kūrimo serveris vis tiek skirtas vietinei praktikai, o ne produkcinei aplinkai. Neviešinkite jo kaip viešosios paslaugos; diegdami vadovaukitės [„Flask“ rekomendacijomis dėl produkcinės aplinkos](https://flask.palletsprojects.com/en/stable/deploying/).
 
-1. Pradėkite sukurdami aplanką **web-app** šalia _notebook.ipynb_ failo, kur yra jūsų _ufo-model.pkl_ failas.
+## Praktinė užduotis – sukurkite „Flask“ programą
 
-1. Tame aplanke sukurkite dar tris aplankus: **static**, su aplanku **css** viduje, ir **templates**. Dabar turėtumėte turėti šiuos failus ir katalogus:
+Dabar galite sukurti „Flask“ programą, kuri iškvies jūsų modelį ir grąžins panašius rezultatus, tik patrauklesniu vaizdiniu formatu.
+
+1. Pradėkite sukurdami aplanką, pavadintą **web-app** šalia _notebook.ipynb_ failo, kuriame yra jūsų _ufo-model.pkl_ failas.
+
+1. Tame aplanke sukurkite dar tris aplankus: **static**, su aplanku **css** jame ir **templates**. Dabar turėtumėte turėti šiuos failus ir katalogus:
 
     ```output
     web-app/
@@ -170,9 +176,13 @@ Dabar galite sukurti Flask programą, kuri iškviečia jūsų modelį ir grąži
     ufo-model.pkl
     ```
 
-    ✅ Žiūrėkite sprendimų aplanką, kad pamatytumėte baigtos programos vaizdą
+    ✅ Užbaigtos programos peržiūrą rasite sprendimo aplanke
 
-1. Pirmasis failas, kurį reikia sukurti _web-app_ aplanke, yra **requirements.txt** failas. Kaip _package.json_ JavaScript programoje, šis failas nurodo priklausomybes, kurių reikia programai. Į **requirements.txt** pridėkite eilutes:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. Pirmasis failas, kurį reikia sukurti _web-app_ aplanke, yra **requirements.txt** failas. Kaip ir _package.json_ „JavaScript“ programoje, šiame faile išvardijamos programai reikalingos priklausomybės. Faile **requirements.txt** įrašykite šias eilutes:
 
     ```text
     scikit-learn
@@ -181,25 +191,25 @@ Dabar galite sukurti Flask programą, kuri iškviečia jūsų modelį ir grąži
     flask
     ```
 
-1. Dabar paleiskite šį failą, naršydami į _web-app_:
+1. Dabar paleiskite šį failą, pereidami į katalogą _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. Savo terminale įveskite `pip install`, kad įdiegtumėte bibliotėkas, nurodytas _requirements.txt_:
+1. Terminale įveskite `pip install`, kad įdiegtumėte bibliotekas, išvardytas faile _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Dabar esate pasiruošę sukurti dar tris failus, kad užbaigtumėte programą:
+1. Dabar galite sukurti dar tris failus, reikalingus programai užbaigti:
 
     1. Sukurkite **app.py** šakniniame kataloge.
-    2. Sukurkite **index.html** _templates_ kataloge.
-    3. Sukurkite **styles.css** _static/css_ kataloge.
+    2. Sukurkite **index.html** kataloge _templates_ .
+    3. Sukurkite **styles.css** kataloge _static/css_ .
 
-1. Sukurkite _styles.css_ failą su keliais stiliais:
+1. Papildykite _styles.css_ failą keliais stiliais:
 
     ```css
     body {
@@ -233,7 +243,7 @@ Dabar galite sukurti Flask programą, kuri iškviečia jūsų modelį ir grąži
     }
     ```
 
-1. Toliau sukurkite _index.html_ failą:
+1. Tada papildykite _index.html_ failą:
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +262,9 @@ Dabar galite sukurti Flask programą, kuri iškviečia jūsų modelį ir grąži
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +278,30 @@ Dabar galite sukurti Flask programą, kuri iškviečia jūsų modelį ir grąži
     </html>
     ```
 
-    Pažvelkite į šablonų sintaksę šiame faile. Atkreipkite dėmesį į „ūsų“ sintaksę aplink kintamuosius, kuriuos pateiks programa, pvz., prognozės tekstą: `{{}}`. Taip pat yra forma, kuri siunčia prognozę į `/predict` maršrutą.
+    Peržiūrėkite šio failo šablonų sintaksę. Atkreipkite dėmesį į „ūsinių skliaustų“ sintaksę aplink kintamuosius, kuriuos pateiks programa, pavyzdžiui, prognozės tekstą: `{{}}`. Taip pat yra forma, kuri pateikia prognozės duomenis į `/predict` maršrutą.
 
-    Galiausiai esate pasiruošę sukurti Python failą, kuris valdo modelio naudojimą ir prognozių rodymą:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. Į `app.py` pridėkite:
+1. Faile `app.py` pridėkite:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +311,29 @@ Dabar galite sukurti Flask programą, kuri iškviečia jūsų modelį ir grąži
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,39 +346,42 @@ Dabar galite sukurti Flask programą, kuri iškviečia jūsų modelį ir grąži
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Patarimas: kai pridedate [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) paleisdami internetinę programą naudodami Flask, bet kokie pakeitimai, kuriuos atliksite savo programoje, bus iškart matomi be poreikio iš naujo paleisti serverį. Atsargiai! Neįjunkite šio režimo gamybinėje programoje.
+    > 💡 Patarimas: šiuo atveju išjunkite derinimo režimą. „Flask“ integruotasis serveris skirtas mokymuisi vietoje, o ne prieglobai produkcinėje aplinkoje.
 
-Jei paleisite `python app.py` arba `python3 app.py`, jūsų interneto serveris paleidžiamas vietoje, ir galite užpildyti trumpą formą, kad gautumėte atsakymą į savo degantį klausimą apie tai, kur buvo pastebėti NSO!
+Jei paleisite `python app.py` arba `python3 app.py` – žiniatinklio serveris paleidžiamas vietoje ir galite užpildyti trumpą formą, kad gautumėte atsakymą į jums rūpimą klausimą apie tai, kur buvo pastebėti NSO!
 
-Prieš tai padarydami, pažvelkite į `app.py` dalis:
+Prieš tai darydami peržiūrėkite dalis faile `app.py`:
 
 1. Pirmiausia įkeliamos priklausomybės ir paleidžiama programa.
 1. Tada importuojamas modelis.
-1. Tada pagrindiniame maršrute pateikiamas index.html.
+1. Galiausiai pradiniame maršrute atvaizduojamas index.html.
 
-Maršrute `/predict`, kai forma pateikiama, vyksta keli dalykai:
+Maršrute `/predict` atliekami keli veiksmai, kai pateikiama forma:
 
-1. Formos kintamieji surenkami ir konvertuojami į numpy masyvą. Jie siunčiami į modelį, ir grąžinama prognozė.
-2. Šalys, kurias norime rodyti, paverčiamos į skaitomą tekstą iš jų prognozuoto šalies kodo, ir ta reikšmė grąžinama į index.html, kad būtų pateikta šablone.
+1. Programa patikrina, ar formoje yra tiksliai po vieną reikšmę kiekvienam įvardytam laukui. Sekundžių reikšmė turi būti nuo 1 iki 60, kaip ir mokymo duomenyse; platuma turi būti nuo -90 iki 90 laipsnių, o ilguma – nuo -180 iki 180 laipsnių. Dešimtainės reikšmės priimamos. Jei reikšmių trūksta, jos yra perteklinės, pasikartojančios, neskaitinės, nebaigtinės arba nepatenka į leistiną intervalą, forma grąžinama su paaiškinimu ir HTTP būsena `400` (neteisinga užklausa).
+1. Tinkamos reikšmės įrašomos į vienos eilutės DataFrame su tokiais pačiais stulpelių pavadinimais ir ta pačia tvarka kaip mokymo duomenyse: `Seconds`, `Latitude`, `Longitude`. Pateiktų formos laukų tvarka požymių reikšmės nekeičia.
+2. Norimos parodyti šalys pateikiamos kaip skaitomas tekstas, gautas iš prognozuoto šalies kodo, o ši reikšmė grąžinama į index.html ir atvaizduojama šablone.
 
-Naudoti modelį tokiu būdu, su Flask ir užkonservuotu modeliu, yra gana paprasta. Sunkiausia yra suprasti, kokios formos duomenys turi būti siunčiami į modelį, kad gautumėte prognozę. Tai visiškai priklauso nuo to, kaip modelis buvo treniruotas. Šis modelis turi tris duomenų taškus, kuriuos reikia įvesti, kad gautumėte prognozę.
+Taip naudoti modelį su „Flask“ ir supakuotu pickle modeliu gana paprasta. Sunkiausia suprasti, kokios formos duomenis reikia pateikti modeliui, kad gautumėte prognozę. Tai priklauso nuo to, kaip modelis buvo mokomas. Šiam modeliui prognozei gauti reikia pateikti tris duomenų taškus.
 
-Profesinėje aplinkoje galite matyti, kaip svarbu gerai komunikuoti tarp žmonių, kurie treniruoja modelį, ir tų, kurie jį naudoja internetinėje ar mobiliojoje programoje. Mūsų atveju tai tik vienas žmogus – jūs!
+Norėdami patikrinti užbaigtą pavyzdį, paleiskite `python -m unittest discover -s solution/web-app -p test_app.py -v` iš šios pamokos katalogo. Testai vykdo sprendimo bloknoto „Python“ kodo langelius laikinoje kopijoje, sugeneruoja savo modelį ir tikrina tinkamas prognozes, laukų tvarką, netinkamas įvestis, modelio vietą ir derinimo nustatymą. Jie neperrašo jūsų modelio ar bloknoto.
+
+Profesinėje aplinkoje matyti, kad būtinas geras bendravimas tarp modelį mokančių žmonių ir tų, kurie jį naudoja žiniatinklio ar mobiliojoje programoje. Mūsų atveju tai vienas žmogus – jūs!
 
 ---
 
 ## 🚀 Iššūkis
 
-Užuot dirbę užrašų knygelėje ir importavę modelį į Flask programą, galite treniruoti modelį tiesiogiai Flask programoje! Pabandykite konvertuoti savo Python kodą užrašų knygelėje, galbūt po to, kai jūsų duomenys yra išvalyti, kad treniruotumėte modelį tiesiogiai programoje maršrute, vadinamame `train`. Kokie yra šio metodo privalumai ir trūkumai?
+Užuot dirbę užrašinėje ir importavę modelį į Flask programą, galite apmokyti modelį tiesiog Flask programoje! Pabandykite konvertuoti savo Python kodą užrašinėje, galbūt išvalę duomenis, kad apmokytumėte modelį pačioje programoje maršrute, pavadintame `train`. Kokie yra šio metodo privalumai ir trūkumai?
 
-## [Po paskaitos – testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Paskaitos pabaigos testas](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Yra daug būdų, kaip sukurti internetinę programą, kuri naudoja ML modelius. Sudarykite sąrašą būdų, kaip galite naudoti JavaScript arba Python, kad sukurtumėte internetinę programą, kuri naudoja mašininį mokymąsi. Apsvarstykite architektūrą: ar modelis turėtų likti programoje, ar gyventi debesyje? Jei pastarasis, kaip jį pasiektumėte? Nubraižykite architektūrinį modelį taikomos ML internetinės sprendimo.
+Yra daug būdų sukurti žiniatinklio programą, naudojančią ML modelius. Sudarykite sąrašą būdų, kaip galėtumėte naudoti JavaScript arba Python žiniatinklio programai, išnaudojančiai mašininį mokymąsi, kurti. Apsvarstykite architektūrą: ar modelis turėtų likti programoje, ar veikti debesijoje? Jei pastaruoju atveju – kaip jį pasiektumėte? Nubraižykite taikomojo mašininio mokymosi žiniatinklio sprendimo architektūros modelį.
 
 ## Užduotis
 
@@ -346,5 +389,7 @@ Yra daug būdų, kaip sukurti internetinę programą, kuri naudoja ML modelius. 
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

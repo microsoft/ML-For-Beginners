@@ -1,46 +1,46 @@
 # Tarefas e técnicas comuns de processamento de linguagem natural
 
-Para a maioria das tarefas de *processamento de linguagem natural*, o texto a ser processado deve ser dividido, examinado e os resultados armazenados ou cruzados com regras e conjuntos de dados. Essas tarefas permitem que o programador derive o _significado_, a _intenção_ ou apenas a _frequência_ de termos e palavras em um texto.
+Para a maioria das *tarefas de processamento de linguagem natural* a ser processado, o texto precisa ser dividido, examinado e ter os resultados armazenados ou cruzados com regras e conjuntos de dados. Essas tarefas permitem que o programador deduza o _significado_ ou a _intenção_ ou apenas a _frequência_ de termos e palavras em um texto.
 
-## [Quiz pré-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Vamos explorar técnicas comuns usadas no processamento de texto. Combinadas com aprendizado de máquina, essas técnicas ajudam a analisar grandes volumes de texto de forma eficiente. Antes de aplicar ML a essas tarefas, no entanto, vamos entender os problemas enfrentados por um especialista em PLN.
+Vamos descobrir técnicas comuns usadas no processamento de texto. Combinadas ao aprendizado de máquina, essas técnicas ajudam você a analisar grandes volumes de texto com eficiência. No entanto, antes de aplicar o aprendizado de máquina a essas tarefas, vamos entender os problemas encontrados por um especialista em PLN.
 
-## Tarefas comuns em PLN
+## Tarefas comuns de PLN
 
-Existem diferentes maneiras de analisar um texto com o qual você está trabalhando. Há tarefas que você pode realizar e, por meio delas, é possível compreender o texto e tirar conclusões. Normalmente, essas tarefas são realizadas em sequência.
+Há diferentes maneiras de analisar um texto com o qual você está trabalhando. Existem tarefas que você pode realizar e, por meio delas, é possível compreender o texto e tirar conclusões. Geralmente, essas tarefas são realizadas em sequência.
 
 ### Tokenização
 
-Provavelmente, a primeira coisa que a maioria dos algoritmos de PLN precisa fazer é dividir o texto em tokens, ou palavras. Embora isso pareça simples, lidar com pontuação e delimitadores de palavras e frases em diferentes idiomas pode ser complicado. Pode ser necessário usar vários métodos para determinar as demarcações.
+Provavelmente, a primeira coisa que a maioria dos algoritmos de PLN precisa fazer é dividir o texto em tokens, ou palavras. Embora isso pareça simples, levar em conta a pontuação e os delimitadores de palavras e frases de diferentes idiomas pode ser complicado. Talvez seja necessário usar vários métodos para determinar as separações.
 
-![tokenization](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Tokenizando uma frase de **Orgulho e Preconceito**. Infográfico por [Jen Looper](https://twitter.com/jenlooper)
+![tokenização](../../../../translated_images/pt-BR/tokenization.1641a160c66cd2d9.webp)
+> Tokenização de uma frase de **Orgulho e Preconceito**. Infográfico por [Jen Looper](https://twitter.com/jenlooper)
 
 ### Embeddings
 
-[Word embeddings](https://wikipedia.org/wiki/Word_embedding) são uma maneira de converter seus dados textuais em valores numéricos. Os embeddings são feitos de forma que palavras com significados semelhantes ou usadas juntas fiquem agrupadas.
+[Embeddings de palavras](https://wikipedia.org/wiki/Word_embedding) são uma maneira de converter seus dados de texto em números. Os embeddings são gerados de modo que palavras com significados semelhantes ou usadas em conjunto fiquem agrupadas.
 
-![word embeddings](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "Tenho o maior respeito pelos seus nervos, eles são meus velhos amigos." - Word embeddings para uma frase de **Orgulho e Preconceito**. Infográfico por [Jen Looper](https://twitter.com/jenlooper)
+![embeddings de palavras](../../../../translated_images/pt-BR/embedding.2cf8953c4b3101d1.webp)
+> “Tenho o maior respeito pelos seus nervos; eles são meus velhos amigos.” — Embeddings de palavras de uma frase de **Orgulho e Preconceito**. Infográfico por [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Experimente [esta ferramenta interessante](https://projector.tensorflow.org/) para explorar word embeddings. Clicar em uma palavra mostra clusters de palavras semelhantes: 'brinquedo' agrupa-se com 'disney', 'lego', 'playstation' e 'console'.
+✅ Experimente [esta ferramenta interessante](https://projector.tensorflow.org/) para explorar embeddings de palavras. Ao clicar em uma palavra, são exibidos grupos de palavras semelhantes: “toy” fica agrupada com “disney”, “lego”, “playstation” e “console”.
 
-### Parsing e Marcação de Partes do Discurso
+### Análise sintática e etiquetagem morfossintática
 
-Cada palavra que foi tokenizada pode ser marcada como uma parte do discurso - um substantivo, verbo ou adjetivo. A frase `a rápida raposa vermelha pulou sobre o cachorro marrom preguiçoso` pode ser marcada como raposa = substantivo, pulou = verbo.
+Toda palavra que foi tokenizada pode receber uma etiqueta de classe gramatical — substantivo, verbo ou adjetivo. A frase `the quick red fox jumped over the lazy brown dog` pode receber as etiquetas morfossintáticas fox = substantivo, jumped = verbo.
 
-![parsing](../../../../6-NLP/2-Tasks/images/parse.png)
+![análise sintática](../../../../translated_images/pt-BR/parse.d0c5bbe1106eae8f.webp)
 
-> Fazendo parsing de uma frase de **Orgulho e Preconceito**. Infográfico por [Jen Looper](https://twitter.com/jenlooper)
+> Análise sintática de uma frase de **Orgulho e Preconceito**. Infográfico por [Jen Looper](https://twitter.com/jenlooper)
 
-Parsing é reconhecer quais palavras estão relacionadas umas às outras em uma frase - por exemplo, `a rápida raposa vermelha pulou` é uma sequência de adjetivo-substantivo-verbo que é separada da sequência `cachorro marrom preguiçoso`.
+A análise sintática identifica quais palavras estão relacionadas entre si em uma frase — por exemplo, `the quick red fox jumped` é uma sequência de adjetivo-substantivo-verbo, diferente da sequência `lazy brown dog` .  
 
-### Frequência de Palavras e Frases
+### Frequências de palavras e frases
 
-Um procedimento útil ao analisar um grande corpo de texto é construir um dicionário de cada palavra ou frase de interesse e com que frequência ela aparece. A frase `a rápida raposa vermelha pulou sobre o cachorro marrom preguiçoso` tem uma frequência de 2 para a palavra "a".
+Um procedimento útil ao analisar um grande conjunto de textos é criar um dicionário com cada palavra ou frase de interesse e a frequência com que aparece. A frase `the quick red fox jumped over the lazy brown dog` tem frequência de palavra igual a 2 para o artigo “the”.
 
-Vamos observar um exemplo de texto onde contamos a frequência das palavras. O poema The Winners de Rudyard Kipling contém o seguinte verso:
+Vamos ver um exemplo de texto em que contamos a frequência das palavras. O poema The Winners, de Rudyard Kipling, contém o seguinte verso:
 
 ```output
 What the moral? Who rides may read.
@@ -51,80 +51,82 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Como as frequências de frases podem ser sensíveis ou não a maiúsculas e minúsculas, conforme necessário, a frase `um amigo` tem uma frequência de 2, `o` tem uma frequência de 6 e `viaja` tem uma frequência de 2.
+Como as frequências de frases podem ignorar ou diferenciar maiúsculas e minúsculas, conforme necessário, a frase `a friend` tem frequência igual a 2 e `the` tem frequência igual a 6, e `travels` tem frequência igual a 2.
 
-### N-grams
+### N-gramas
 
-Um texto pode ser dividido em sequências de palavras de um comprimento definido, uma única palavra (unigrama), duas palavras (bigrama), três palavras (trigrama) ou qualquer número de palavras (n-gramas).
+Um texto pode ser dividido em sequências de palavras de tamanho fixo: uma palavra (unigrama), duas palavras (bigrama), três palavras (trigrama) ou qualquer quantidade de palavras (n-grama).
 
-Por exemplo, `a rápida raposa vermelha pulou sobre o cachorro marrom preguiçoso` com um n-grama de 2 produz os seguintes n-gramas:
+Por exemplo, `the quick red fox jumped over the lazy brown dog` com uma pontuação de n-grama igual a 2, produz os seguintes n-gramas:
 
-1. a rápida  
-2. rápida raposa  
-3. raposa vermelha  
-4. vermelha pulou  
-5. pulou sobre  
-6. sobre o  
-7. o cachorro  
-8. cachorro marrom  
-9. marrom preguiçoso  
+1. a rápida 
+2. rápida raposa 
+3. raposa vermelha
+4. vermelha saltou 
+5. saltou sobre 
+6. sobre o 
+7. o preguiçoso 
+8. preguiçoso cachorro 
+9. cachorro marrom
 
-Pode ser mais fácil visualizar isso como uma janela deslizante sobre a frase. Aqui está para n-gramas de 3 palavras, o n-grama está em negrito em cada frase:
+Talvez seja mais fácil visualizar isso como uma caixa deslizante sobre a frase. Veja aqui os n-gramas de 3 palavras, com o n-grama em negrito em cada frase:
 
-1.   <u>**a rápida raposa**</u> vermelha pulou sobre o cachorro marrom preguiçoso  
-2.   a **<u>rápida raposa vermelha</u>** pulou sobre o cachorro marrom preguiçoso  
-3.   a rápida **<u>raposa vermelha pulou</u>** sobre o cachorro marrom preguiçoso  
-4.   a rápida raposa **<u>vermelha pulou sobre</u>** o cachorro marrom preguiçoso  
-5.   a rápida raposa vermelha **<u>pulou sobre o</u>** cachorro marrom preguiçoso  
-6.   a rápida raposa vermelha pulou **<u>sobre o cachorro</u>** marrom preguiçoso  
-7.   a rápida raposa vermelha pulou sobre <u>**o cachorro marrom**</u> preguiçoso  
-8.   a rápida raposa vermelha pulou sobre o **<u>cachorro marrom preguiçoso</u>**  
+1.   <u>**a rápida raposa**</u> vermelha saltou sobre o preguiçoso cachorro marrom
+2.   a **<u>rápida raposa vermelha</u>** saltou sobre o preguiçoso cachorro marrom
+3.   a rápida **<u>raposa vermelha saltou</u>** sobre o preguiçoso cachorro marrom
+4.   a rápida raposa **<u>vermelha saltou sobre</u>** o preguiçoso cachorro marrom
+5.   a rápida raposa vermelha **<u>saltou sobre o</u>** preguiçoso cachorro marrom
+6.   a rápida raposa vermelha saltou **<u>sobre o preguiçoso</u>** cachorro marrom
+7.   a rápida raposa vermelha saltou sobre <u>**o preguiçoso cachorro**</u> marrom
+8.   a rápida raposa vermelha saltou sobre o **<u>preguiçoso cachorro marrom</u>**
 
-![n-grams sliding window](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![janela deslizante de n-gramas](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> Valor de N-grama de 3: Infográfico por [Jen Looper](https://twitter.com/jenlooper)
+> Valor de n-grama 3: infográfico por [Jen Looper](https://twitter.com/jenlooper)
 
-### Extração de Frases Nominais
+### Extração de sintagmas nominais
 
-Na maioria das frases, há um substantivo que é o sujeito ou objeto da frase. Em inglês, muitas vezes é identificável por ter 'a', 'an' ou 'the' antes dele. Identificar o sujeito ou objeto de uma frase extraindo a 'frase nominal' é uma tarefa comum em PLN ao tentar entender o significado de uma frase.
+Na maioria das frases, há um substantivo que é o sujeito ou o objeto da frase. Em inglês, muitas vezes é possível identificá-lo porque vem precedido de “a”, “an” ou “the”. Identificar o sujeito ou o objeto de uma frase por meio da “extração do sintagma nominal” é uma tarefa comum em PLN quando se tenta compreender o significado de uma frase.
 
-✅ Na frase "Não consigo fixar a hora, ou o local, ou o olhar ou as palavras, que lançaram a base. Faz muito tempo. Eu já estava no meio antes de perceber que tinha começado.", você consegue identificar as frases nominais?
+✅ Na frase “Não consigo me lembrar da hora, nem do lugar, nem do olhar ou das palavras que lançaram os alicerces. Faz tanto tempo. Eu já estava no meio de tudo antes de perceber que havia começado.”, você consegue identificar os sintagmas nominais?
 
-Na frase `a rápida raposa vermelha pulou sobre o cachorro marrom preguiçoso`, há 2 frases nominais: **rápida raposa vermelha** e **cachorro marrom preguiçoso**.
+Na frase `the quick red fox jumped over the lazy brown dog` há 2 sintagmas nominais: **raposa vermelha rápida** e **cachorro marrom preguiçoso**.
 
-### Análise de Sentimento
+### Análise de sentimentos
 
-Uma frase ou texto pode ser analisado para determinar o sentimento, ou quão *positivo* ou *negativo* ele é. O sentimento é medido em *polaridade* e *objetividade/subjetividade*. A polaridade é medida de -1.0 a 1.0 (negativo a positivo) e de 0.0 a 1.0 (mais objetivo a mais subjetivo).
+Uma frase ou texto pode ser analisado para determinar o sentimento, ou seja, o quanto é *positivo* ou *negativo* . O sentimento é medido pela *polaridade* e pela *objetividade/subjetividade*. A polaridade é medida de -1,0 a 1,0 (de negativo a positivo) e de 0,0 a 1,0 (de mais objetivo a mais subjetivo).
 
-✅ Mais tarde, você aprenderá que existem diferentes maneiras de determinar o sentimento usando aprendizado de máquina, mas uma delas é ter uma lista de palavras e frases categorizadas como positivas ou negativas por um especialista humano e aplicar esse modelo ao texto para calcular uma pontuação de polaridade. Você consegue ver como isso funcionaria em algumas circunstâncias e menos em outras?
+✅ Mais adiante, você aprenderá que existem diferentes maneiras de determinar o sentimento usando aprendizado de máquina. Uma delas é usar uma lista de palavras e frases classificadas como positivas ou negativas por um especialista humano e aplicar esse modelo ao texto para calcular uma pontuação de polaridade. Você consegue perceber em quais circunstâncias isso funcionaria bem e em quais funcionaria menos?
+
+As ferramentas de PLN aprendem padrões com o texto usado para treiná-las, por isso podem funcionar de maneira diferente entre idiomas, dialetos e contextos culturais. Uma pontuação de sentimento pode não detectar sarcasmo, expressões idiomáticas, negações ou o contexto da conversa. Considere a pontuação uma pista a investigar, não um julgamento sobre uma pessoa.
 
 ### Flexão
 
-A flexão permite que você pegue uma palavra e obtenha sua forma singular ou plural.
+A flexão permite obter o singular ou o plural de uma palavra.
 
 ### Lematização
 
-Um *lema* é a raiz ou palavra-base para um conjunto de palavras, por exemplo, *voou*, *voa*, *voando* têm como lema o verbo *voar*.
+Um *lema* é a forma básica ou entrada de dicionário de um conjunto de palavras; por exemplo, *voou*, *voa*, *voando* têm como lema o verbo *voar*.
 
-Também existem bancos de dados úteis disponíveis para pesquisadores de PLN, notavelmente:
+Também existem bancos de dados úteis para quem pesquisa PLN, entre eles:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) é um banco de dados de palavras, sinônimos, antônimos e muitos outros detalhes para cada palavra em vários idiomas. É incrivelmente útil ao tentar construir tradutores, verificadores ortográficos ou ferramentas de linguagem de qualquer tipo.
+[WordNet](https://wordnet.princeton.edu/) é um banco de dados de palavras, sinônimos, antônimos e muitos outros detalhes de cada palavra em diversos idiomas. É extremamente útil para criar traduções, corretores ortográficos ou ferramentas linguísticas de qualquer tipo.
 
 ## Bibliotecas de PLN
 
-Felizmente, você não precisa construir todas essas técnicas sozinho, pois existem excelentes bibliotecas Python disponíveis que tornam o PLN muito mais acessível para desenvolvedores que não são especializados em processamento de linguagem natural ou aprendizado de máquina. As próximas lições incluem mais exemplos dessas bibliotecas, mas aqui você aprenderá alguns exemplos úteis para ajudá-lo na próxima tarefa.
+Felizmente, você não precisa criar todas essas técnicas por conta própria, pois há excelentes bibliotecas Python disponíveis que as tornam muito mais acessíveis a desenvolvedores sem especialização em processamento de linguagem natural ou aprendizado de máquina. As próximas lições incluem mais exemplos dessas bibliotecas, mas aqui você aprenderá alguns exemplos úteis para ajudar na próxima tarefa.
 
-### Exercício - usando a biblioteca `TextBlob`
+### Exercício — usando a biblioteca `TextBlob` library
 
-Vamos usar uma biblioteca chamada TextBlob, pois ela contém APIs úteis para lidar com esses tipos de tarefas. TextBlob "se apoia nos ombros gigantes do [NLTK](https://nltk.org) e do [pattern](https://github.com/clips/pattern), e funciona bem com ambos." Ela possui uma quantidade considerável de ML embutida em sua API.
+Vamos usar uma biblioteca chamada TextBlob, que oferece APIs úteis para realizar esse tipo de tarefa. O TextBlob “se apoia nos ombros de gigantes: [NLTK](https://nltk.org) e [pattern](https://github.com/clips/pattern), e funciona bem com ambas”. Sua API incorpora uma quantidade considerável de aprendizado de máquina.
 
-> Nota: Um [Guia Rápido](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) útil está disponível para TextBlob e é recomendado para desenvolvedores Python experientes.
+> Observação: há um guia útil de [início rápido](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) disponível para o TextBlob, recomendado para desenvolvedores Python experientes 
 
-Ao tentar identificar *frases nominais*, o TextBlob oferece várias opções de extratores para encontrá-las.
+Ao tentar identificar *sintagmas nominais*, o TextBlob oferece várias opções de extratores para encontrar sintagmas nominais. 
 
-1. Dê uma olhada no `ConllExtractor`.
+1. Confira `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -138,24 +140,24 @@ Ao tentar identificar *frases nominais*, o TextBlob oferece várias opções de 
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > O que está acontecendo aqui? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) é "Um extrator de frases nominais que usa chunk parsing treinado com o corpus de treinamento ConLL-2000." ConLL-2000 refere-se à Conferência de 2000 sobre Aprendizado Computacional de Linguagem Natural. Cada ano, a conferência hospedava um workshop para resolver um problema desafiador de PLN, e em 2000 foi o chunking de frases nominais. Um modelo foi treinado no Wall Street Journal, com "as seções 15-18 como dados de treinamento (211727 tokens) e a seção 20 como dados de teste (47377 tokens)". Você pode conferir os procedimentos usados [aqui](https://www.clips.uantwerpen.be/conll2000/chunking/) e os [resultados](https://ifarm.nl/erikt/research/np-chunking.html).
+    > O que está acontecendo aqui? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) é “um extrator de sintagmas nominais que usa análise de constituintes treinada com o corpus de treinamento ConLL-2000”. ConLL-2000 se refere à Conferência de 2000 sobre Aprendizado Computacional de Linguagem Natural. Todos os anos, a conferência promovia um workshop para abordar um problema difícil de PLN e, em 2000, o tema foi a identificação de sintagmas nominais. Um modelo foi treinado com o Wall Street Journal, usando “as seções 15 a 18 como dados de treinamento (211.727 tokens) e a seção 20 como dados de teste (47.377 tokens)”. Você pode ler o [artigo da tarefa compartilhada](https://aclanthology.org/W00-0726/) e os [resultados](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Desafio - melhorando seu bot com PLN
+### Desafio — aprimorando seu bot com PLN
 
-Na lição anterior, você construiu um bot de perguntas e respostas muito simples. Agora, você tornará Marvin um pouco mais simpático analisando sua entrada para detectar o sentimento e imprimindo uma resposta correspondente. Você também precisará identificar uma `noun_phrase` e perguntar sobre ela.
+Na lição anterior, você criou um bot de perguntas e respostas bem simples. Agora, você vai deixar Marvin um pouco mais empático, analisando o sentimento da entrada do usuário e imprimindo uma resposta correspondente. Você também precisará identificar um `noun_phrase` e perguntar sobre ele.
 
-Seus passos para construir um bot conversacional melhor:
+Etapas para criar um bot de conversa melhor:
 
-1. Imprima instruções orientando o usuário sobre como interagir com o bot.  
-2. Inicie o loop:  
-   1. Aceite a entrada do usuário.  
-   2. Se o usuário pedir para sair, encerre.  
-   3. Processe a entrada do usuário e determine a resposta de sentimento apropriada.  
-   4. Se uma frase nominal for detectada no sentimento, pluralize-a e peça mais informações sobre esse tópico.  
-   5. Imprima a resposta.  
-3. Volte ao passo 2.  
+1. Imprima instruções que orientem o usuário sobre como interagir com o bot
+2. Inicie um loop 
+   1. Aceite a entrada do usuário
+   2. Se o usuário pedir para sair, encerre o loop
+   3. Processe a entrada do usuário e determine uma resposta apropriada ao sentimento
+   4. Se um sintagma nominal for detectado no texto, passe-o para o plural e peça mais informações sobre esse assunto
+   5. Imprima a resposta
+3. volte à etapa 2
 
-Aqui está o trecho de código para determinar o sentimento usando TextBlob. Observe que há apenas quatro *gradientes* de resposta de sentimento (você pode adicionar mais, se quiser):
+Veja aqui um trecho de código para determinar o sentimento usando TextBlob. Observe que há apenas quatro *níveis* de resposta ao sentimento (mas você pode adicionar mais, se quiser):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Aqui está um exemplo de saída para guiá-lo (a entrada do usuário está nas linhas que começam com >):
+Veja aqui um exemplo de saída para orientar você (a entrada do usuário aparece nas linhas que começam com >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Uma possível solução para a tarefa está [aqui](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py).
+Uma possível solução para a tarefa é [aqui](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
-✅ Verificação de Conhecimento
+✅ Verificação de conhecimentos
 
-1. Você acha que as respostas simpáticas poderiam 'enganar' alguém a pensar que o bot realmente os entende?  
-2. Identificar a frase nominal torna o bot mais 'crível'?  
-3. Por que extrair uma 'frase nominal' de uma frase seria algo útil?  
+1. Você acha que as respostas empáticas poderiam “enganar” alguém, fazendo essa pessoa pensar que o bot realmente a entendeu?
+2. Identificar o sintagma nominal deixa o bot mais “convincente”?
+3. Por que seria útil extrair um “sintagma nominal” de uma frase?
 
 ---
 
-Implemente o bot na verificação de conhecimento anterior e teste-o com um amigo. Ele consegue enganá-lo? Você consegue tornar seu bot mais 'crível'?
+Implemente o bot da verificação de conhecimentos anterior e teste-o com uma pessoa amiga. Ele consegue enganá-la? Você consegue deixar seu bot mais “convincente”?
 
 ## 🚀Desafio
 
-Escolha uma tarefa na verificação de conhecimento anterior e tente implementá-la. Teste o bot com um amigo. Ele consegue enganá-lo? Você consegue tornar seu bot mais 'crível'?
+Escolha uma tarefa da verificação de conhecimentos anterior e tente implementá-la. Teste o bot com uma pessoa amiga. Ele consegue enganá-la? Você consegue deixar seu bot mais “convincente”?
 
-## [Quiz pós-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Revisão e Autoestudo
+## Revisão e estudo individual
 
-Nas próximas lições, você aprenderá mais sobre análise de sentimento. Pesquise essa técnica interessante em artigos como os do [KDNuggets](https://www.kdnuggets.com/tag/nlp).
+Nas próximas lições, você aprenderá mais sobre análise de sentimentos. Pesquise essa técnica interessante em artigos como estes, no [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
-## Tarefa
+## Tarefa 
 
 [Faça um bot responder](assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

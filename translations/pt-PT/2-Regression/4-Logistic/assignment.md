@@ -1,16 +1,17 @@
-# Repetir uma Regressão
+# Repetir uma regressão
 
 ## Instruções
 
-Na aula, utilizaste um subconjunto dos dados de abóbora. Agora, volta aos dados originais e tenta usar todos eles, limpos e padronizados, para construir um modelo de Regressão Logística.
+Na aula, utilizou um subconjunto dos dados das abóboras. Agora, volte aos dados originais e tente utilizar todos, depois de limpos e normalizados, para criar um modelo de Regressão Logística.
+## Grelha de avaliação
 
-## Rubrica
-
-| Critério  | Exemplar                                                               | Adequado                                                     | Necessita Melhorias                                         |
-| --------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
-|           | Um notebook é apresentado com um modelo bem explicado e com bom desempenho | Um notebook é apresentado com um modelo que tem desempenho mínimo | Um notebook é apresentado com um modelo de baixo desempenho ou nenhum |
+| Critérios | Excelente                                                               | Adequado                                                     | A necessitar de melhorias                                           |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+|          | É apresentado um notebook com um modelo bem explicado e com bom desempenho | É apresentado um notebook com um modelo com um desempenho mínimo | É apresentado um notebook com um modelo com desempenho abaixo do esperado ou sem modelo |
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

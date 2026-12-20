@@ -1,144 +1,153 @@
-# Postscript: Machine learning for real world
+# Postscript: Machine learning for real-life use
 
-![Summary of machine learning in the real world in a sketchnote](../../../../translated_images/pcm/ml-realworld.26ee274671615577.webp)
-> Sketchnote by [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-For dis curriculum, you don learn plenty ways to prepare data for training and create machine learning models. You don build different types of models like regression, clustering, classification, natural language processing, and time series models. Congrats! Now, you fit dey wonder wetin all dis work mean... wetin be the real world use for dis models?
+![Summary of machine learning for real-life use in a sketchnote](../../../../translated_images/pcm/ml-realworld.26ee274671615577.webp)
+> Sketchnote wey [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Even though AI dey get plenty attention for industry, wey dey use deep learning, classical machine learning models still get plenty value. You fit even dey use some of dem today! For dis lesson, you go see how eight different industries and areas dey use dis kind models to make their applications better, smarter, and more useful for people.
+For this curriculum, you don learn plenty ways to prepare data for training and create machine learning models. You build one set of classic regression, clustering, classification, natural language processing, and time series models. Congratulations! Now, you fit dey wonder wetin all this one dey for... wetin be the real-life ways we fit use these models?
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+Even though AI don attract plenty interest for industry, and e usually dey use deep learning, classical machine learning models still get useful applications. You fit even dey use some of these applications today! For this lesson, you go explore how eight different industries and areas of expertise dey use these kinds of models to make their applications work better, more reliable, smarter, and more useful to users.
+
+## [Quiz before lesson](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Finance
 
-Finance sector get plenty ways wey machine learning fit help. Many problems for dis area fit be modeled and solved with ML.
+Finance sector get plenty chances to use machine learning. Plenty problems for this area fit use ML models to solve am.
 
 ### Credit card fraud detection
 
-We don learn about [k-means clustering](../../5-Clustering/2-K-Means/README.md) before for dis course, but how e fit help solve credit card fraud wahala?
+We learn about [k-means clustering](../../5-Clustering/2-K-Means/README.md) earlier for the course, but how dem fit use am solve problems wey concern credit card fraud?
 
-K-means clustering dey useful for one fraud detection method wey dem dey call **outlier detection**. Outliers na things wey no dey normal for data, and dem fit show us if credit card dey used normally or if something strange dey happen. As dem show for one paper wey dey below, you fit use k-means clustering to sort credit card data and put each transaction for cluster based on how e be outlier. Then, you fit check the riskiest clusters to know which one be fraud and which one be legit.
-[Reference](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+k-means clustering dey useful for one credit card fraud detection method wey dem dey call **outlier detection**. Outliers, or differences from the usual observations in one set of data, fit show us whether person dey use credit card normally or whether something unusual dey happen. As the paper wey link below show, you fit sort credit card data with k-means clustering algorithm and put each transaction for one cluster based on how much e look like outlier. Then, you fit check the clusters wey get the most risk for fraudulent and legitimate transactions.
+[Reference](https://ijariie.com/manuscript/4783)
 
 ### Wealth management
 
-For wealth management, person or company dey handle investments for their clients. Their work na to make sure wealth dey grow for long-term, so dem need to choose investments wey go perform well.
+For wealth management, one person or company dey manage investments for their clients. Their work na to protect and grow wealth for long term, so e important to choose investments wey go perform well.
 
-One way to check how investment dey perform na through statistical regression. [Linear regression](../../2-Regression/1-Tools/README.md) dey useful to understand how fund dey perform compared to benchmark. You fit also know if regression results dey statistically important or how e go affect client investments. You fit even expand analysis with multiple regression to add more risk factors. For example of how e dey work for specific fund, check dis paper below.
+One way to check how one particular investment dey perform na through statistical regression. [Linear regression](../../2-Regression/1-Tools/README.md) na useful tool to understand how one fund dey perform compared with some benchmark. We fit also work out whether the regression results get statistical significance, or how much dem fit affect client investments. You fit even expand your analysis more with multiple regression, where dem fit consider extra risk factors. To see example of how this one fit work for one specific fund, check the paper below wey dey evaluate fund performance with regression.
 [Reference](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Education
 
-Education sector na another area wey ML fit work well. Problems like detecting cheating for tests or essays and managing bias for correction process dey interesting.
+Education sector too na one very interesting area wey fit use ML. E get interesting problems to solve, like detecting cheating for tests or essays, or managing bias—whether person intend am or not—for marking.
 
 ### Predicting student behavior
 
-[Coursera](https://coursera.com), wey be online course provider, get one tech blog wey dem dey talk about engineering decisions. For one case study, dem use regression line to check if low NPS (Net Promoter Score) rating dey connect with course retention or drop-off.
+[Coursera](https://www.coursera.org/), one online provider of open courses, get one very good tech blog wey dem dey discuss plenty engineering decisions. For this case study, dem draw one regression line to try check whether low NPS (Net Promoter Score) rating get any connection with whether students continue or stop the course.
 [Reference](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
-### Mitigating bias
+### Reducing bias
 
-[Grammarly](https://grammarly.com), wey be writing assistant, dey use advanced [natural language processing systems](../../6-NLP/README.md) for their products. For their tech blog, dem talk about how dem handle gender bias for machine learning, wey you don learn for our [fairness lesson](../../1-Introduction/3-fairness/README.md).
+[Grammarly](https://grammarly.com), one writing assistant wey dey check spelling and grammar errors, dey use advanced [natural language processing systems](../../6-NLP/README.md) for all their products. Dem publish one interesting case study for their tech blog about how dem handle gender bias for machine learning, wey you learn about for our [introductory fairness lesson](../../1-Introduction/3-fairness/README.md).
 [Reference](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
 ## 👜 Retail
 
-Retail sector fit benefit well from ML, from improving customer journey to managing inventory better.
+Retail sector fit surely benefit from ML, from creating better customer experience to stocking goods in the best way.
 
-### Personalizing the customer journey
+### Personalizing the customer experience
 
-Wayfair, wey dey sell home goods like furniture, dey use ML and NLP to help customers find wetin dem need. For one article, their engineers explain how dem use entity extraction, classifier training, asset and opinion extraction, and sentiment tagging for customer reviews. Dis na example of how NLP dey work for online retail.
+For Wayfair, one company wey dey sell home goods like furniture, e very important to help customers find the right products for their taste and needs. For this article, engineers from the company explain how dem dey use ML and NLP to "show customers the right results". One thing wey stand out be say, dem build their Query Intent Engine to use entity extraction, classifier training, asset and opinion extraction, and sentiment tagging on customer reviews. This na classic example of how NLP dey work for online retail.
 [Reference](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
 ### Inventory management
 
-Companies like [StitchFix](https://stitchfix.com), wey dey ship clothes to people, dey use ML for recommendations and inventory management. Their data scientists dey work with merchandising teams to predict wetin go be successful clothing wey no exist yet. Dem dey use genetic algorithm for dis.
+Innovative, fast-moving companies like [StitchFix](https://stitchfix.com), one service wey dey send clothes to customers, dey depend plenty on ML for recommendations and inventory management. Their styling teams dey work together with their merchandising teams. In fact: "one of our data scientists experiment with genetic algorithm and use am for clothes to predict which kind of clothing fit succeed, even though e never dey exist today. We carry am go the merchandise team and now dem fit use am as tool."
 [Reference](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
 ## 🏥 Health Care
 
-Health care sector fit use ML to improve research and solve logistic problems like patient readmission or disease spread.
+Health care sector fit use ML to improve research work and also solve logistics problems, like patients coming back to hospital or stopping diseases from spreading.
 
 ### Managing clinical trials
 
-Toxicity for clinical trials na big problem for drug makers. For one study, dem use random forest to create [classifier](../../4-Classification/README.md) wey fit separate drug groups.
+Toxicity for clinical trials na big worry for drug makers. How much toxicity people fit accept? For this study, analysis of different clinical trial methods lead to one new way to predict the chances of clinical trial results. In particular, dem fit use random forest to produce one [classifier](../../4-Classification/README.md) wey fit tell the difference between groups of drugs.
 [Reference](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
-### Hospital readmission management
+### Managing hospital readmissions
 
-Hospital care dey expensive, especially when patients dey readmit. One paper talk about company wey dey use ML to predict readmission potential with [clustering](../../5-Clustering/README.md) algorithms. Dis clusters dey help analysts find groups of readmissions wey get common cause.
+Hospital care dey cost plenty, especially when patients need to come back again. This paper talk about one company wey dey use ML to predict the chance of readmission with [clustering](../../5-Clustering/README.md) algorithms. These clusters dey help analysts "find groups of readmissions wey fit get the same cause".
 [Reference](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
 ### Disease management
 
-Pandemic don show how ML fit help stop disease spread. For one article, dem use ARIMA, logistic curves, linear regression, and SARIMA to calculate virus spread rate and predict deaths, recoveries, and confirmed cases.
-[Reference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+During COVID-19 pandemic, researchers compare SIR, linear regression, logistic-function, and ARIMA models to predict cases.
+[Reference](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
 ## 🌲 Ecology and Green Tech
 
-Nature and ecology get sensitive systems wey need accurate measurement and action, like forest fire or animal population drop.
+Nature and ecology get plenty sensitive systems where animals and nature dey affect each other. E important to measure these systems correctly and take the right action if something happen, like forest fire or drop in animal population.
 
 ### Forest management
 
-You don learn about [Reinforcement Learning](../../8-Reinforcement/README.md) before. E dey useful for predicting nature patterns like forest fires. For Canada, researchers use RL to model wildfire dynamics from satellite images. Dem use "spatially spreading process (SSP)" to track fire movement.
+You learn about [Reinforcement Learning](../../8-Reinforcement/README.md) for previous lessons. E fit really help when you dey try predict patterns for nature. In particular, person fit use am track ecological problems like forest fires and how invasive species dey spread. For Canada, one group of researchers use Reinforcement Learning to build forest wildfire dynamics models from satellite images. With one innovative "spatially spreading process (SSP)", dem picture forest fire as "the agent for any cell inside the landscape." "The actions wey fire fit take from one location at any time include spreading north, south, east, or west, or not spreading.
+
+This method turn the usual RL setup upside down because the dynamics of the Markov Decision Process wey dey involved (MDP) na known function for how wildfire dey spread immediately." Read more about the classic algorithms wey this group use for the link below.
 [Reference](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
-### Motion sensing of animals
+### Tracking animal movement
 
-Deep learning dey help track animal movements visually, but classical ML still dey useful for preprocessing data. For one paper, dem monitor sheep postures with classifier algorithms. You fit see ROC curve for page 335.
+Even though deep learning don cause big change for how people dey track animal movement visually (you fit build your own [polar bear tracker](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) here), classic ML still get place for this work.
+
+Sensors for tracking farm animal movement and IoT dey use this kind visual processing, but more basic ML techniques dey useful to prepare data before processing. For example, for this paper, dem monitor and analyze sheep postures with different classifier algorithms. You fit recognize the ROC curve for page 335.
 [Reference](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
 ### ⚡️ Energy Management
-
-For our [time series forecasting](../../7-TimeSeries/README.md) lessons, we talk about smart parking meters. One article explain how clustering, regression, and time series forecasting help predict future energy use for Ireland with smart metering.
-[Reference](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+  
+For our lessons about [time series forecasting](../../7-TimeSeries/README.md), we talk about smart parking meters as a way for town to make money by understanding supply and demand. This article explain in detail how clustering, regression, and time series forecasting join together to help predict future energy use for Ireland, using data from smart meters.
+[Reference](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Insurance
 
-Insurance sector dey use ML to build and optimize financial models.
+Insurance sector na another area wey dey use ML to build and improve useful financial and actuarial models. 
 
 ### Volatility Management
 
-MetLife, wey dey provide life insurance, dey use ML to analyze and reduce volatility for their financial models. For one article, you go see binary and ordinal classification visualizations, plus forecasting visualizations.
-[Reference](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+MetLife, one life insurance provider, dey open about how dem analyze and reduce volatility for their financial models. For this article, you go see binary and ordinal classification visualizations. You go also discover forecasting visualizations.
+[Reference](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (saved copy)
 
 ## 🎨 Arts, Culture, and Literature
 
-For arts, like journalism, ML fit help solve problems like detecting fake news wey dey influence people opinion. Museums fit also use ML for cataloging artifacts and resource planning.
+For arts, for example journalism, plenty interesting problems dey. Detecting fake news na big problem because people don prove say e dey influence people opinion and even bring down democracies. Museums fit also benefit from ML, from finding connections between artifacts to planning resources.
 
 ### Fake news detection
 
-Detecting fake news na big problem for media today. For one article, researchers suggest system wey combine ML techniques like Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD), and Logistic Regression (LR) to stop fake news spread.
+Detecting fake news don turn cat-and-mouse game for today media. For this article, researchers suggest say dem fit test one system wey combine several ML techniques wey we don study and deploy the best model: "This system dey use natural language processing to extract features from the data, then dem dey use these features to train machine learning classifiers like Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD), and Logistic Regression(LR)."
 [Reference](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
+
+This article show how combining different ML areas fit produce interesting results wey fit help stop fake news from spreading and causing real harm; for this case, the reason na rumors about COVID treatments wey cause mob violence.
 
 ### Museum ML
 
-Museums dey use AI to catalog and digitize collections. Projects like [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) dey help unlock collections like Vatican Archives. For business side, Art Institute of Chicago dey use ML to predict audience interest and attendance for exhibitions.
+Museums dey near the start of AI revolution, where cataloging and digitizing collections and finding connections between artifacts dey become easier as technology dey improve. Projects like [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) dey help open up the secrets of collections wey people no fit access easily, like Vatican Archives. But museums fit also benefit from ML models for their business side.
+
+For example, Art Institute of Chicago build models to predict wetin audiences like and when dem go attend exhibitions. The aim na to create visitor experiences wey fit each person and work well every time dem visit the museum. "During fiscal 2017, the model predict attendance and admissions with accuracy within 1 percent, Andrew Simnick, senior vice president for the Art Institute, talk."
 [Reference](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
 ## 🏷 Marketing
 
 ### Customer segmentation
 
-Effective marketing dey target customers differently based on groupings. One article explain how Clustering algorithms dey help for differentiated marketing to improve brand recognition, reach more customers, and make more money.
-[Reference](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+The best marketing strategies dey target customers in different ways based on different groups. Cluster analysis fit help identify customer groups for more targeted marketing. Learn more for this [overview of cluster analysis in marketing](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Challenge
 
-Find another sector wey dey benefit from techniques wey you don learn for dis curriculum, and check how e dey use ML.
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+Identify another sector wey fit benefit from some of the techniques you learn for this curriculum, and find out how e dey use ML.
+
+## [Quiz after lesson](https://ff-quizzes.netlify.app/en/ml/quiz/50)
 
 ## Review & Self Study
 
-Wayfair data science team get plenty interestin videos wey dem show how dem dey use ML for dia company. E go make sense if you [check am out](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+The Wayfair data science team get some interesting videos about how dem dey use ML for their company. E worth am to [take a look](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Assignment
 
-[A ML scavenger hunt](assignment.md)
+[ML scavenger hunt](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say transleshion wey machine do fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di main source. For important mata, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

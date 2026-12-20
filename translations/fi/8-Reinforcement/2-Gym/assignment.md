@@ -1,12 +1,14 @@
-# Kouluta Mountain Car
+# Harjoittele Mountain Car -ympäristössä
 
-[OpenAI Gym](http://gym.openai.com) on suunniteltu siten, että kaikki ympäristöt tarjoavat saman API:n - eli samat metodit `reset`, `step` ja `render`, sekä samat abstraktiot **toimintatilasta** ja **havaintotilasta**. Näin ollen pitäisi olla mahdollista soveltaa samoja vahvistusoppimisalgoritmeja eri ympäristöihin vähäisin koodimuutoksin.
+[Gymnasium](https://gymnasium.farama.org/) on suunniteltu siten, että kaikki ympäristöt tarjoavat saman API:n eli samat metodit `reset`, `step` ja `render`, sekä samat abstraktiot **toiminta-avaruus** ja **havaintoavaruus**. Erityisesti `reset()` palauttaa `(observation, info)`, `step(action)` palauttaa `(observation, reward, terminated, truncated, info)`, ja renderöinti määritetään parametrilla `render_mode` kutsuttaessa `gym.make(...)`. Näin ollen samoja vahvistusoppimisalgoritmeja pitäisi voida mukauttaa eri ympäristöihin pienin koodimuutoksin.
 
 ## Mountain Car -ympäristö
 
-[Mountain Car -ympäristö](https://gym.openai.com/envs/MountainCar-v0/) sisältää auton, joka on jumissa laaksossa:
+[Mountain Car -ympäristö](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) sisältää laaksoon jumiin jääneen auton:
 
-Tavoitteena on päästä ulos laaksosta ja napata lippu tekemällä jokaisella askeleella yksi seuraavista toimista:
+<img src="../../../../translated_images/fi/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
+
+Tavoitteena on päästä pois laaksosta ja saavuttaa lippu tekemällä kullakin askeleella jokin seuraavista toimista:
 
 | Arvo | Merkitys |
 |---|---|
@@ -14,35 +16,34 @@ Tavoitteena on päästä ulos laaksosta ja napata lippu tekemällä jokaisella a
 | 1 | Älä kiihdytä |
 | 2 | Kiihdytä oikealle |
 
-Tämän ongelman päätemppu on kuitenkin se, että auton moottori ei ole tarpeeksi voimakas kiivetäkseen vuoren huipulle yhdellä kerralla. Siksi ainoa tapa onnistua on ajaa edestakaisin keräten vauhtia.
+Tämän ongelman juju on kuitenkin siinä, ettei auton moottori ole tarpeeksi tehokas, jotta auto pääsisi vuoren huipulle yhdellä yrityksellä. Siksi ainoa tapa onnistua on ajaa edestakaisin vauhdin keräämiseksi.
 
-Havaintotila koostuu vain kahdesta arvosta:
+Havaintoavaruus koostuu vain kahdesta arvosta:
 
-| Num | Havainto       | Min   | Max   |
-|-----|---------------|-------|-------|
-|  0  | Auton sijainti | -1.2  | 0.6   |
-|  1  | Auton nopeus   | -0.07 | 0.07  |
+| Nro | Havainto  | Min | Maks. |
+|-----|--------------|-----|-----|
+|  0  | Auton sijainti | -1.2| 0.6 |
+|  1  | Auton nopeus | -0.07 | 0.07 |
 
-Mountain Car -ympäristön palkkiojärjestelmä on melko haastava:
+Mountain Carin palkkiojärjestelmä on melko hankala:
 
- * Palkkio 0 annetaan, jos agentti saavuttaa lipun (sijainti = 0.5) vuoren huipulla.
- * Palkkio -1 annetaan, jos agentin sijainti on alle 0.5.
+ * Agentti saa palkkion `-1` jokaisella aika-askeleella jakson päättymiseen asti, mikä kannustaa sitä saavuttamaan lipun mahdollisimman vähillä askelilla (rekisteröity palkkiokynnys on `-110`).
 
-Episodi päättyy, jos auton sijainti on yli 0.5 tai episodin pituus ylittää 200.
-
+Jakso päättyy, kun auto saavuttaa lipun sijainnissa `>= 0.5` (`terminated=True`), tai kun 200 askeleen aikaraja tulee vastaan (`truncated=True`).
 ## Ohjeet
 
-Sovella vahvistusoppimisalgoritmiamme ratkaistaksesi Mountain Car -ongelman. Aloita olemassa olevasta [notebook.ipynb](../../../../8-Reinforcement/2-Gym/notebook.ipynb) -koodista, korvaa uusi ympäristö, muuta tilan diskretisointifunktioita ja yritä saada olemassa oleva algoritmi toimimaan vähäisin koodimuutoksin. Optimoi tulos säätämällä hyperparametreja.
+Mukauta vahvistusoppimisalgoritmiamme ratkaisemaan Mountain Car -ongelma. Aloita olemassa olevasta [notebook.ipynb](notebook.ipynb) koodista, vaihda ympäristö, muuta tilan diskretointifunktioita ja yritä saada olemassa oleva algoritmi oppimaan mahdollisimman pienin koodimuutoksin. Optimoi tulosta säätämällä hyperparametreja.
 
-> **Huom**: Hyperparametrien säätöä tarvitaan todennäköisesti, jotta algoritmi konvergoituu.
+> **Huomautus**: Hyperparametrien säätäminen on todennäköisesti tarpeen, jotta algoritmi konvergoi. 
+## Arviointiperusteet
 
-## Arviointikriteerit
-
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-|          | Q-Learning -algoritmi on onnistuneesti sovitettu CartPole-esimerkistä vähäisin koodimuutoksin, ja se pystyy ratkaisemaan lipun nappaamisen alle 200 askeleessa. | Uusi Q-Learning -algoritmi on otettu käyttöön Internetistä, mutta se on hyvin dokumentoitu; tai olemassa oleva algoritmi on sovitettu, mutta ei saavuta toivottuja tuloksia. | Opiskelija ei ole onnistunut soveltamaan mitään algoritmia, mutta on tehnyt merkittäviä edistysaskeleita ratkaisun suuntaan (toteuttanut tilan diskretisoinnin, Q-Table -tietorakenteen jne.). |
+| Kriteerit | Erinomainen | Tyydyttävä | Parannettavaa |
+| -------- | --------- | -------- | ----------------- |
+|          | Q-Learning-algoritmi on mukautettu onnistuneesti CartPole-esimerkistä mahdollisimman pienin koodimuutoksin, ja sillä pystytään ratkaisemaan lipun saavuttamisen ongelma alle 200 askeleessa. | Internetistä on otettu käyttöön uusi Q-Learning-algoritmi, joka on kuitenkin dokumentoitu hyvin; tai olemassa olevaa algoritmia on mukautettu, mutta se ei saavuta haluttuja tuloksia | Opiskelija ei onnistunut ottamaan mitään algoritmia käyttöön, mutta on edennyt merkittävästi kohti ratkaisua (toteuttanut tilan diskretoinnin, Q-Table-tietorakenteen jne.) |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

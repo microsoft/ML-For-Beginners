@@ -1,121 +1,121 @@
-# Aloita Pythonilla ja Scikit-learnilla regressiomallien kanssa
+# Aloita Pythonin ja Scikit-learnin käytöllä regressiomalleissa
 
 ![Yhteenveto regressioista sketchnotessa](../../../../translated_images/fi/ml-regression.4e4f70e3b3ed446e.webp)
 
-> Sketchnote tekijältä [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Sketchnoten tekijä [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Ennakkokysely ennen luentoa](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennen oppituntia -visa](https://ff-quizzes.netlify.app/en/ml/quiz/9)
 
-> ### [Tämä oppitunti on saatavilla myös R:llä!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
+> ### [Tämä oppitunti on saatavilla R-kielellä!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
 
 ## Johdanto
 
-Näissä neljässä oppitunnissa tutustut regressiomallien rakentamiseen. Keskustelemme pian, mihin niitä käytetään. Mutta ennen kuin aloitat, varmista, että sinulla on oikeat työkalut prosessin aloittamista varten!
+Näissä neljässä oppitunnissa opit rakentamaan regressiomalleja. Kerromme pian, mihin niitä käytetään. Varmista kuitenkin ennen mitään muuta, että käytössäsi ovat oikeat työkalut prosessin aloittamiseen!
 
 Tässä oppitunnissa opit:
 
-- Konfiguroimaan tietokoneesi paikallisia koneoppimistehtäviä varten.
-- Työskentelemään Jupyter Notebookien kanssa.
-- Käyttämään Scikit-learnia, mukaan lukien asennuksen.
-- Tutustumaan lineaariseen regressioon käytännön harjoituksen avulla.
+- Määrittämään tietokoneesi paikallisia koneoppimistehtäviä varten.
+- Käyttämään Jupyter Notebooksia.
+- Käyttämään Scikit-learniä ja asentamaan sen.
+- Tutustumaan lineaariseen regressioon käytännön harjoituksessa.
 
-## Asennukset ja asetukset
+## Asennukset ja määritykset
 
-[![Koneoppiminen aloittelijoille - Valmistele työkalut koneoppimismallien rakentamiseen](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "Koneoppiminen aloittelijoille - Valmistele työkalut koneoppimismallien rakentamiseen")
+[![ML for beginners - Määritä työkalusi valmiiksi koneoppimismallien rakentamista varten](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML for beginners -Setup your tools ready to build Machine Learning models")
 
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi lyhyen videon tietokoneesi konfiguroimisesta koneoppimiseen.
+> 🎥 Katso yllä olevasta kuvasta lyhyt video, jossa käydään läpi tietokoneen määrittäminen ML:ää varten.
 
-1. **Asenna Python**. Varmista, että [Python](https://www.python.org/downloads/) on asennettu tietokoneellesi. Käytät Pythonia monissa datatieteen ja koneoppimisen tehtävissä. Useimmissa tietokonejärjestelmissä on Python-asennus valmiina. Saatavilla on myös hyödyllisiä [Python-koodipaketteja](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott), jotka helpottavat asennusta joillekin käyttäjille.
+1. **Asenna Python**. Varmista, että [Python](https://www.python.org/downloads/) on asennettu tietokoneellesi. Käytät Pythonia monissa datatieteen ja koneoppimisen tehtävissä. Useimmissa tietokoneissa on jo Python-asennus. Saat vaiheittaiset asennusohjeet seuraamalla [Visual Studio Coden Python-opasta](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   Joissain tapauksissa Pythonin eri versioita tarvitaan eri tehtäviin, joten on hyödyllistä työskennellä [virtuaaliympäristössä](https://docs.python.org/3/library/venv.html).
+   Jotkin Pythonin käyttötavat vaativat kuitenkin tietyn ohjelmistoversion, kun taas toiset edellyttävät eri versiota. Siksi kannattaa työskennellä [virtuaaliympäristössä](https://docs.python.org/3/library/venv.html).
 
-2. **Asenna Visual Studio Code**. Varmista, että sinulla on Visual Studio Code asennettuna. Noudata näitä ohjeita [Visual Studio Coden asentamiseen](https://code.visualstudio.com/) perustason asennukseen. Käytät Pythonia tässä kurssissa Visual Studio Codessa, joten saatat haluta kerrata, kuinka [konfiguroida Visual Studio Code](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) Python-kehitykseen.
+2. **Asenna Visual Studio Code**. Varmista, että Visual Studio Code on asennettu tietokoneellesi. Noudata näitä ohjeita [Visual Studio Coden asentamiseen](https://code.visualstudio.com/) perusasennusta varten. Käytät tällä kurssilla Pythonia Visual Studio Codessa, joten saatat haluta oppia [käyttämään Pythonia Visual Studio Codessa](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   > Harjoittele Pythonin käyttöä tämän [Learn-moduulikokoelman](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott) avulla
+   > Tutustu Pythoniin tämän kokoelman avulla [oppimismoduulit](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
    >
-   > [![Pythonin asentaminen Visual Studio Codeen](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Pythonin asentaminen Visual Studio Codeen")
+   > [![Pythonin määrittäminen Visual Studio Codessa](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Setup Python with Visual Studio Code")
    >
-   > 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi videon Pythonin käytöstä VS Codessa.
+   > 🎥 Katso yllä olevasta kuvasta video Pythonin käyttämisestä VS Codessa.
 
-3. **Asenna Scikit-learn** seuraamalla [näitä ohjeita](https://scikit-learn.org/stable/install.html). Koska tarvitset Python 3:n, on suositeltavaa käyttää virtuaaliympäristöä. Huomaa, että jos asennat kirjastoa M1 Macille, yllä olevan linkin sivulla on erikoisohjeita.
+3. **Asenna Scikit-learn**, noudattamalla [näitä ohjeita](https://scikit-learn.org/stable/install.html). Koska sinun on varmistettava, että käytät Python 3:a, suosittelemme virtuaaliympäristön käyttöä. Huomaa, että jos asennat tämän kirjaston M1 Maciin, yllä linkitetyllä sivulla on erilliset ohjeet.
 
-1. **Asenna Jupyter Notebook**. Sinun tulee [asenna Jupyter-paketti](https://pypi.org/project/jupyter/).
+1. **Asenna Jupyter Notebook**. Sinun on [asennettava Jupyter-paketti](https://pypi.org/project/jupyter/).
 
-## Koneoppimisen kirjoitusalustasi
+## ML-kehitysympäristösi
 
-Käytät **notebookeja** kirjoittaaksesi Python-koodia ja luodaksesi koneoppimismalleja. Tämän tyyppinen tiedosto on yleinen työkalu datatieteilijöille, ja sen tunnistaa tiedostopäätteestä `.ipynb`.
+Aiot käyttää **muistikirjoja** Python-koodisi kehittämiseen ja koneoppimismallien luomiseen. Tämä tiedostotyyppi on datatieteilijöiden yleisesti käyttämä työkalu, ja sen tunnistaa tiedostopäätteestä `.ipynb`.
 
-Notebookit ovat interaktiivinen ympäristö, jossa kehittäjä voi sekä koodata että lisätä muistiinpanoja ja kirjoittaa dokumentaatiota koodin ympärille, mikä on erittäin hyödyllistä kokeellisissa tai tutkimuspainotteisissa projekteissa.
+Muistikirjat ovat vuorovaikutteinen ympäristö, jossa kehittäjä voi sekä kirjoittaa koodia että lisätä siihen muistiinpanoja ja dokumentaatiota. Tämä on hyödyllistä kokeellisissa tai tutkimuspainotteisissa projekteissa.
 
-[![Koneoppiminen aloittelijoille - Jupyter Notebookien perustaminen regressiomallien aloittamiseksi](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "Koneoppiminen aloittelijoille - Jupyter Notebookien perustaminen regressiomallien aloittamiseksi")
+[![ML for beginners - Jupyter Notebooksin määrittäminen regressiomallien rakentamisen aloittamista varten](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML for beginners - Set up Jupyter Notebooks to start building regression models")
 
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi lyhyen videon tämän harjoituksen tekemisestä.
+> 🎥 Katso yllä olevasta kuvasta lyhyt video, jossa käydään läpi tämä harjoitus.
 
-### Harjoitus – työskentely notebookin kanssa
+### Harjoitus – työskentele muistikirjan kanssa
 
-Tässä kansiossa löydät tiedoston _notebook.ipynb_.
+Tästä kansiosta löydät tiedoston _notebook.ipynb_.
 
 1. Avaa _notebook.ipynb_ Visual Studio Codessa.
 
-   Jupyter-palvelin käynnistyy Python 3+:lla. Löydät notebookista alueita, joita voi `ajaa`, eli koodinpätkiä. Voit ajaa koodilohkon valitsemalla toistopainikkeen näköisen kuvakkeen.
+   Jupyter-palvelin käynnistyy Python 3+:lla. Muistikirjassa on alueita, joita voit `run`, koodinpätkiä. Voit suorittaa koodilohkon valitsemalla kuvakkeen, joka näyttää toistopainikkeelta.
 
-1. Valitse `md`-kuvake ja lisää hieman markdownia sekä seuraava teksti **# Tervetuloa notebookiisi**.
+1. Valitse `md` kuvake, lisää hieman Markdownia ja kirjoita seuraava teksti **# Tervetuloa muistikirjaasi**.
 
-   Lisää seuraavaksi hieman Python-koodia.
+   Lisää seuraavaksi Python-koodia.
 
-1. Kirjoita koodilohkoon **print('hello notebook')**.
-1. Paina nuolta ajaaksesi koodin.
+1. Kirjoita **print('hello notebook')** koodilohkoon.
+1. Suorita koodi valitsemalla nuoli.
 
-   Näet tulostetun lauseen:
+   Näet tulostetun lausekkeen:
 
     ```output
     hello notebook
     ```
 
-![VS Code avattuna notebookin kanssa](../../../../translated_images/fi/notebook.4a3ee31f396b8832.webp)
+![VS Code, jossa muistikirja on avoinna](../../../../translated_images/fi/notebook.4a3ee31f396b8832.webp)
 
-Voit yhdistellä koodiasi kommenttien kanssa dokumentoidaksesi notebookisi itse.
+Voit lomittaa koodiin kommentteja, jotta muistikirja dokumentoi itse itsensä.
 
-✅ Mieti hetki, kuinka erilainen web-kehittäjän työympäristö on verrattuna datatieteilijän työympäristöön.
+✅ Pohdi hetki, miten verkkokehittäjän työympäristö eroaa datatieteilijän työympäristöstä.
 
-## Käyttövalmis Scikit-learnin kanssa
+## Scikit-learnin käytön aloittaminen
 
-Nyt kun Python on asetettu paikalliseen ympäristöösi ja olet tottunut Jupyter Notebookeihin, tutustutaan yhtä mukavasti Scikit-learniin (lausutaan `sci` kuten `science`). Scikit-learn tarjoaa [laajan API:n](https://scikit-learn.org/stable/modules/classes.html#api-ref) ML-tehtävien suorittamiseen.
+Nyt kun Python on määritetty paikallisessa ympäristössäsi ja Jupyter Notebooks on tullut tutuksi, tutustutaan yhtä perusteellisesti Scikit-learniin (lausutaan `sci` kuten `science`). Scikit-learn tarjoaa [kattavan API:n](https://scikit-learn.org/stable/modules/classes.html#api-ref) ML-tehtävien suorittamiseen.
 
-Heidän [verkkosivustonsa](https://scikit-learn.org/stable/getting_started.html) mukaan "Scikit-learn on avoimen lähdekoodin koneoppimiskirjasto, joka tukee valvottua ja valvomatonta oppimista. Se tarjoaa myös erilaisia työkaluja mallien sovittamiseen, datan esikäsittelyyn, mallin valintaan ja arviointiin sekä monia muita hyödyllisiä toimintoja."
+Sen [verkkosivuston](https://scikit-learn.org/stable/getting_started.html)mukaan: ”Scikit-learn on avoimen lähdekoodin koneoppimiskirjasto, joka tukee ohjattua ja ohjaamatonta oppimista. Se tarjoaa myös monenlaisia työkaluja mallien sovittamiseen, datan esikäsittelyyn, mallien valintaan ja arviointiin sekä monia muita apuvälineitä.”
 
-Tässä kurssissa käytät Scikit-learnia ja muita työkaluja koneoppimismallien rakentamiseen suorittamaan niin sanottuja perinteisiä koneoppimistehtäviä. Olemme tarkoituksella jättäneet neuroverkot ja syväoppimisen pois, sillä ne käsitellään paremmin tulevassa 'AI for Beginners' -opetussuunnitelmassamme.
+Tällä kurssilla käytät Scikit-learniä ja muita työkaluja koneoppimismallien rakentamiseen niin sanottuja perinteisen koneoppimisen tehtäviä varten. Olemme jättäneet neuroverkot ja syväoppimisen tarkoituksella käsittelemättä, sillä niihin perehdytään paremmin tulevalla AI for Beginners -opintokokonaisuudellamme.
 
-Scikit-learnilla mallien rakentaminen ja arviointi on vaivatonta. Se keskittyy pääasiassa numeerisen datan käyttöön ja sisältää valmiita dataset-paketteja oppimistyökaluksi. Mukana on myös valmiita malleja opiskelijoiden kokeiltavaksi. Tutustutaan prosessiin, jossa ladataan valmiiksi pakattua dataa ja käytetään sisäänrakennettua estimator-mallia luomaan ensimmäinen koneoppimismalli Scikit-learnilla perusdatan avulla.
+Scikit-learnin avulla mallien rakentaminen ja niiden arviointi käyttöä varten on helppoa. Se keskittyy ensisijaisesti numeerisen datan käyttöön ja sisältää useita valmiita tietojoukkoja oppimisen tueksi. Mukana on myös valmiita malleja opiskelijoiden kokeiltaviksi. Tutustutaan valmiiksi paketoidun datan lataamiseen ja sisäänrakennetun estimaattorin käyttöön ensimmäisen ML-mallisi luomiseksi Scikit-learnillä yksinkertaisen datan avulla.
 
-## Harjoitus – ensimmäinen Scikit-learn notebookisi
+## Harjoitus – ensimmäinen Scikit-learn-muistikirjasi
 
-> Tämä opastus perustuu [lineaarisen regression esimerkkiin](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) Scikit-learnin sivustolla.
+> Tämä opas sai innoituksensa [lineaarisen regression esimerkistä](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) Scikit-learnin verkkosivustolla.
 
 
-[![Koneoppiminen aloittelijoille - Ensimmäinen lineaarisen regression projektisi Pythonilla](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "Koneoppiminen aloittelijoille - Ensimmäinen lineaarisen regression projektisi Pythonilla")
+[![ML for beginners - Ensimmäinen lineaarisen regression projektisi Pythonilla](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML for beginners - Your First Linear Regression Project in Python")
 
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi lyhyen videon tämän harjoituksen suorittamisesta.
+> 🎥 Katso yllä olevasta kuvasta lyhyt video, jossa käydään läpi tämä harjoitus.
 
-_notebook.ipynb_-tiedostossa, joka liittyy tähän oppituntiin, tyhjennä kaikki solut painamalla roskakorikuvaketta.
+Tähän oppituntiin liittyvässä _notebook.ipynb_ -tiedostossa tyhjennä kaikki solut napsauttamalla roskakorikuvaketta.
 
-Tässä osiossa työskentelet pienen diabetestadatasetin kanssa, joka on rakennettu oppimistarkoitukseen Scikit-learniin. Kuvittele, että haluat testata hoitoa diabeetikoille. Koneoppimismallit voivat auttaa sinua määrittämään, mitkä potilaat reagoisivat hoitoon paremmin muuttujien yhdistelmien perusteella. Jopa hyvin yksinkertainen regressiomalli, kun se visualisoidaan, voi näyttää tietoa muuttujista, jotka auttaisivat järjestämään teoreettisia kliinisiä kokeita.
+Tässä osiossa käytät pientä diabetesta käsittelevää tietojoukkoa, joka sisältyy Scikit-learniin oppimistarkoituksiin. Kuvittele, että haluaisit testata hoitoa diabetesta sairastaville potilaille. Koneoppimismallit voisivat auttaa sinua selvittämään muuttujien yhdistelmien perusteella, ketkä potilaat todennäköisesti hyötyisivät hoidosta eniten. Jopa hyvin yksinkertainen regressiomalli saattaisi visualisoituna paljastaa muuttujista tietoa, jonka avulla voisit suunnitella teoreettisia kliinisiä kokeita.
 
-✅ Regressiomenetelmiä on monenlaisia, ja valinta riippuu siitä, mitä haluat ennustaa. Jos haluat ennustaa henkilön todennäköisen pituuden tietyn iän perusteella, käytät lineaarista regressiota, koska etsit **numeerista arvoa**. Jos taas haluat selvittää, onko ruokavalio vegaaninen vai ei, etsinnässä on **luokkajako**, jolloin käytät logistista regressiota. Opit lisää logistisesta regressiosta myöhemmin. Mieti hetki, millaisia kysymyksiä voit esittää datalle, ja kumpi näistä menetelmistä olisi sopivampi.
+✅ Regressiomenetelmiä on monenlaisia, ja menetelmän valinta riippuu siitä, mitä haluat selvittää. Jos haluat ennustaa tietynikäisen ihmisen todennäköisen pituuden, käyttäisit lineaarista regressiota, koska etsit **numeerista arvoa**. Jos taas haluat selvittää, pitäisikö jokin ruokalaji luokitella vegaaniseksi vai ei, etsit **luokan määrittämistä** ja käyttäisit siis logistista regressiota. Opit logistisesta regressiosta lisää myöhemmin. Pohdi hieman, millaisia kysymyksiä voisit esittää datasta ja mikä näistä menetelmistä sopisi niihin parhaiten.
 
-Aloitetaan tehtävästä.
+Aloitetaan tehtävä.
 
-### Kirjastojen tuonti
+### Kirjastojen tuominen
 
-Tätä tehtävää varten tuomme muutamia kirjastoja:
+Tässä tehtävässä tuomme käyttöön joitakin kirjastoja:
 
-- **matplotlib**. Se on hyödyllinen [kuvaustyökalu](https://matplotlib.org/), ja käytämme sitä viivadiagrammin luomiseen.
-- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) on hyödyllinen kirjasto numeerisen datan käsittelyyn Pythonilla.
-- **sklearn**. Tämä on [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) kirjasto.
+- **matplotlib**. Se on hyödyllinen [kuvaajatyökalu](https://matplotlib.org/) ja käytämme sitä viivakuvaajan luomiseen.
+- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) on hyödyllinen kirjasto numeerisen datan käsittelyyn Pythonissa.
+- **sklearn**. Tämä on [Scikit-learn-](https://scikit-learn.org/stable/user_guide.html) kirjasto.
 
-Tuo joitakin kirjastoja tehtäviesi tueksi.
+Tuo tehtäviäsi varten tarvittavat kirjastot.
 
-1. Lisää importit kirjoittamalla seuraava koodi:
+1. Lisää tuontilausekkeet kirjoittamalla seuraava koodi:
 
    ```python
    import matplotlib.pyplot as plt
@@ -123,26 +123,26 @@ Tuo joitakin kirjastoja tehtäviesi tueksi.
    from sklearn import datasets, linear_model, model_selection
    ```
 
-   Yllä tuot `matplotlibin`, `numpyn` sekä tuot `datasets`, `linear_model` ja `model_selection` `sklearnista`. `model_selection` käytetään datan jakamiseen harjoitus- ja testijoukkoihin.
+   Yllä tuot käyttöön `matplotlib`, `numpy` ja tuot käyttöön `datasets`, `linear_model` sekä `model_selection` kirjastosta `sklearn`. `model_selection` käytetään datan jakamiseen opetus- ja testijoukkoihin.
 
-### Diabetestietoja sisältävä dataset
+### Diabetes-tietojoukko
 
-Sisäänrakennettu [diabetes-dataset](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) sisältää 442 näytettä diabetesta koskevista tiedoista 10 ominaisuusmuuttujalla, joista osa on:
+Sisäänrakennettu [diabetes-tietojoukko](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) sisältää 442 diabetekseen liittyvää datanäytettä ja 10 piirremuuttujaa, joista osa on:
 
 - age: ikä vuosina
 - bmi: painoindeksi
 - bp: keskimääräinen verenpaine
-- s1 tc: T-soluja (eräs valkosolu)
+- s1 tc: T-solut (eräs valkosolutyyppi)
 
-✅ Tämä dataset sisältää sukupuolen 'sex' ominaisuutena, joka on tärkeä muuttuja diabetes-tutkimuksessa. Monissa lääketieteellisissä datasetissä on tällainen binääriluokitus. Mieti hetki, miten tällaiset luokittelut voivat sulkea osan väestöstä hoitojen ulkopuolelle.
+✅ Tämä tietojoukko sisältää sukupuolen piirreominaisuutena, joka on tärkeä diabetestutkimuksessa. Monet lääketieteelliset tietojoukot sisältävät tällaisen kaksiluokkaisen muuttujan. Pohdi, miten tämänkaltaiset luokittelut saattavat sulkea tiettyjä väestöryhmiä hoitojen ulkopuolelle.
 
 Lataa nyt X- ja y-data.
 
-> 🎓 Muista, että kyseessä on valvottu oppiminen, ja siksi tarvitsemme nimetyn 'y'-kohteen.
+> 🎓 Muista, että kyseessä on ohjattu oppiminen, joten tarvitsemme nimetyn y-kohteen.
 
-Uudessa koodisolussa lataa diabetes-dataset kutsumalla `load_diabetes()`. Parametri `return_X_y=True` kertoo, että `X` on datamatriisi ja `y` regressiotavoite.
+Lataa diabetes-tietojoukko uuteen koodisoluun kutsumalla `load_diabetes()`. Syöte `return_X_y=True` ilmaisee, että `X` on datamatriisi ja `y` on regression kohde.
 
-1. Lisää muutama print-komento näyttämään datamatriisin muoto ja ensimmäinen alkio:
+1. Lisää muutama tulostuskomento, joilla näytät datamatriisin muodon ja sen ensimmäisen alkion:
 
     ```python
     X, y = datasets.load_diabetes(return_X_y=True)
@@ -150,9 +150,9 @@ Uudessa koodisolussa lataa diabetes-dataset kutsumalla `load_diabetes()`. Parame
     print(X[0])
     ```
 
-    Palautettavana on tuple. Teet sen, että kaksi ensimmäistä tuple-arvoa annetaan `X` ja `y`:lle vastaavasti. Lue lisää [tuplista](https://wikipedia.org/wiki/Tuple).
+    Vastauksena saat tuplen. Määrität tuplen kaksi ensimmäistä arvoa muuttujille `X` ja `y` tässä järjestyksessä. Lue lisää [tupleista](https://wikipedia.org/wiki/Tuple).
 
-    Näet, että tässä datassa on 442 kohdetta, jotka on muotoiltu kymmenen elementin taulukoiksi:
+    You can see that this data has 442 items shaped in arrays of 10 elements:
 
     ```text
     (442, 10)
@@ -160,9 +160,9 @@ Uudessa koodisolussa lataa diabetes-dataset kutsumalla `load_diabetes()`. Parame
     -0.04340085 -0.00259226  0.01990842 -0.01764613]
     ```
 
-    ✅ Mieti hetki, mikä suhde datalla ja regressiotavoitteella on. Lineaarinen regressio ennustaa suhdetta ominaisuus X:n ja tavoitemuuttujan y:n välillä. Löydätkö [tavoitteen](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) diabetes-datasetin dokumentaatiosta? Mitä tämä dataset havainnollistaa tavoitteen perusteella?
+    ✅ Pohdi datan ja regression kohteen välistä suhdetta. Lineaarinen regressio ennustaa piirremuuttujan X ja kohdemuuttujan y välisiä suhteita. Löydätkö [kohteen](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) diabetes-tietojoukolle dokumentaatiosta? Mitä tämä tietojoukko havainnollistaa kyseisen kohteen perusteella?
 
-2. Valitse datasetista osa piirtämistä varten valitsemalla datasetin 3. sarake. Voit tehdä sen käyttämällä `:` operaattoria valitaksesi kaikki rivit, ja sitten sarakkeen valintaa indeksillä (2). Voit myös muotoilla datan 2D-taulukoksi (vaaditaan piirtämiseen) käyttämällä `reshape(n_rows, n_columns)`. Jos parametri on -1, kyseinen ulottuvuus lasketaan automaattisesti.
+2. Valitse seuraavaksi tästä tietojoukosta osa piirrettäväksi valitsemalla tietojoukon kolmas sarake. Voit tehdä tämän käyttämällä `:` operaattoria kaikkien rivien valitsemiseen ja valitsemalla sitten kolmannen sarakkeen indeksillä (2). Voit myös muotoilla datan uudelleen kaksiulotteiseksi taulukoksi, kuten piirtämistä varten tarvitaan, käyttämällä `reshape(n_rows, n_columns)`. Jos jokin parametreista on -1, vastaava ulottuvuus lasketaan automaattisesti.
 
    ```python
    X = X[:, 2]
@@ -171,28 +171,28 @@ Uudessa koodisolussa lataa diabetes-dataset kutsumalla `load_diabetes()`. Parame
 
    ✅ Tulosta data milloin tahansa tarkistaaksesi sen muodon.
 
-3. Nyt kun sinulla on data valmiina piirtämistä varten, voit kokeilla, voisiko kone auttaa erottamaan järkevän jakokohdan datasetin arvoille. Tätä varten sinun täytyy jakaa data (X) ja tavoite (y) testaus- ja koulutusjoukkoihin. Scikit-learnissa tämä onnistuu helposti; voit jakaa testidatan tietystä pisteestä.
+3. Nyt kun data on valmiina piirrettäväksi, voit selvittää, pystyykö kone löytämään tämän tietojoukon lukujen välille järkevän jaon. Tätä varten sinun on jaettava sekä data (X) että kohde (y) testi- ja opetusjoukkoihin. Scikit-learn tarjoaa tähän helpon tavan: voit jakaa testidatan tietystä kohdasta.
 
    ```python
    X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.33)
    ```
 
-4. Nyt olet valmis kouluttamaan mallin! Lataa lineaarisen regression malli ja kouluta se X- ja y-harjoitusjoukoilla käyttäen `model.fit()`:
+4. Nyt olet valmis opettamaan mallisi! Lataa lineaarisen regression malli ja opeta se X- ja y-opetusjoukoilla käyttämällä funktiota `model.fit()`:
 
     ```python
     model = linear_model.LinearRegression()
     model.fit(X_train, y_train)
     ```
 
-    ✅ `model.fit()` on funktio, jota näet monissa ML-kirjastoissa, kuten TensorFlow.
+    ✅ `model.fit()` on funktio, jonka löydät monista ML-kirjastoista, kuten TensorFlow’sta
 
-5. Tee sitten ennuste testidatalla käyttämällä `predict()`-funktiota. Tätä käytetään piirtämään viiva dataryhmien välille.
+5. Luo sitten ennuste testidatan avulla käyttämällä funktiota `predict()`. Tätä käytetään viivan piirtämiseen dataryhmien väliin
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-6. Nyt on aika näyttää data kaaviossa. Matplotlib on tätä varten erittäin käyttökelpoinen työkalu. Luo hajontakaavio kaikista X:n ja y:n testidatoista, ja käytä ennustetta piirtämään viiva mallin datajoukkojen väliin sopivimpaan kohtaan.
+6. Nyt on aika esittää data kuvaajassa. Matplotlib on erittäin hyödyllinen työkalu tähän tehtävään. Luo hajontakaavio kaikesta X- ja y-testidatasta ja piirrä ennusteen avulla viiva sopivimpaan kohtaan mallin dataryhmien väliin.
 
     ```python
     plt.scatter(X_test, y_test,  color='black')
@@ -203,27 +203,27 @@ Uudessa koodisolussa lataa diabetes-dataset kutsumalla `load_diabetes()`. Parame
     plt.show()
     ```
 
-   ![hajontakaavio diabetesa koskevista datapisteistä](../../../../translated_images/fi/scatterplot.ad8b356bcbb33be6.webp)
+   ![hajontakaavio, jossa on diabetekseen liittyviä datapisteitä](../../../../translated_images/fi/scatterplot.ad8b356bcbb33be6.webp)
 
-   ✅ Mieti hetki, mitä tässä tapahtuu. Suora viiva kulkee monien pienten pisteiden läpi, mutta mitä se tarkalleen tekee? Näetkö, miten tällä viivalla voi ennustaa, mihin uusi, näkemätön datapiste sijoittuu kuvaajan y-akselin suhteen? Yritä pukea käytännön merkitys tälle mallille sanoiksi.
+   ✅ Pohdi hieman, mitä tässä tapahtuu. Monien pienten datapisteiden läpi kulkee suora viiva, mutta mitä se tarkalleen ottaen tekee? Näetkö, miten viivan avulla voi ennustaa, mihin uusi, ennennäkemätön datapiste sijoittuisi kuvaajan y-akseliin nähden? Yritä pukea sanoiksi, mihin tätä mallia voisi käytännössä käyttää.
 
-Onnittelut, olet rakentanut ensimmäisen lineaarisen regressiomallisi, luonut sillä ennusteen ja näyttänyt sen kaaviossa!
+Onnittelut! Rakensit ensimmäisen lineaarisen regressiomallisi, loit sen avulla ennusteen ja esitit sen kuvaajassa!
 
 ---
 ## 🚀Haaste
 
-Piirrä jokin toinen muuttuja tästä datasetista. Vihje: muokkaa tätä riviä: `X = X[:,2]`. Mitä tämän datasetin tavoite kertoo sinulle diabeteksen etenemisestä sairautena?
-## [Jälkikysely luennon jälkeen](https://ff-quizzes.netlify.app/en/ml/)
+Piirrä tästä tietojoukosta jokin toinen muuttuja. Vihje: muokkaa tätä riviä: `X = X[:,2]`. Mitä voit tämän tietojoukon kohteen perusteella selvittää diabeteksen etenemisestä sairautena?
+## [Oppitunnin jälkeinen visa](https://ff-quizzes.netlify.app/en/ml/quiz/10)
 
 ## Kertaus ja itsenäinen opiskelu
 
-Tässä opastuksessa työskentelit yksinkertaisen lineaarisen regression kanssa, etkä yksimuuttujaisen tai monimuuttujaisen regressioon kanssa. Lue hieman näiden menetelmien eroista tai katso [tämä video](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
+Tässä oppaassa käytit yksinkertaista lineaarista regressiota etkä yksi- tai monimuuttujaista lineaarista regressiota. Lue hieman näiden menetelmien eroista tai katso [tämä video](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
 
-Lue lisää regressiokäsitteestä ja pohdi, millaisiin kysymyksiin tällä tekniikalla voidaan vastata. Ota tämä [opas](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) syventääksesi ymmärrystäsi.
+Lue lisää regressiosta ja pohdi, millaisiin kysymyksiin tällä menetelmällä voidaan vastata. Tutustu tähän [oppaaseen](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) syventääksesi ymmärrystäsi.
 
 ## Tehtävä
 
-[Eri aineisto](assignment.md)
+[Erilainen tietojoukko](assignment.md)
 
 ---
 

@@ -1,115 +1,115 @@
-# Introdução ao clustering
+# Introdução ao agrupamento
 
-Clustering é um tipo de [Aprendizado Não Supervisionado](https://wikipedia.org/wiki/Unsupervised_learning) que presume que um conjunto de dados não está rotulado ou que suas entradas não estão associadas a saídas predefinidas. Ele utiliza vários algoritmos para organizar dados não rotulados e fornecer agrupamentos de acordo com os padrões que identifica nos dados.
+O agrupamento é um tipo de [aprendizado não supervisionado](https://wikipedia.org/wiki/Unsupervised_learning) que pressupõe que um conjunto de dados não tenha rótulos ou que suas entradas não estejam associadas a resultados predefinidos. Ele usa vários algoritmos para examinar dados sem rótulos e agrupá-los de acordo com os padrões identificados nos dados. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You, do PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Clique na imagem acima para um vídeo. Enquanto você estuda aprendizado de máquina com clustering, aproveite algumas faixas de Dance Hall nigeriano - esta é uma música muito bem avaliada de 2014 do PSquare.
+> 🎥 Clique na imagem acima para assistir a um vídeo. Enquanto estuda aprendizado de máquina com agrupamento, curta algumas faixas de dancehall nigeriano — esta é uma música muito bem avaliada, lançada em 2014 pelo PSquare.
 
-## [Questionário pré-palestra](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Introdução
 
-[Clustering](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) é muito útil para exploração de dados. Vamos ver se ele pode ajudar a descobrir tendências e padrões na forma como o público nigeriano consome música.
+[O agrupamento](https://doi.org/10.1007/978-0-387-30164-8_124) é muito útil para explorar dados. Vamos ver se ele pode ajudar a descobrir tendências e padrões no modo como o público nigeriano consome música.
 
-✅ Reserve um minuto para pensar sobre as utilizações do clustering. Na vida real, clustering acontece sempre que você tem uma pilha de roupas para lavar e precisa separar as roupas dos membros da sua família 🧦👕👖🩲. Em ciência de dados, clustering ocorre ao tentar analisar as preferências de um usuário, ou determinar as características de qualquer conjunto de dados não rotulado. Clustering, de certa forma, ajuda a dar sentido ao caos, como uma gaveta de meias.
+✅ Reserve um minuto para pensar nos usos do agrupamento. Na vida real, fazemos agrupamentos sempre que temos uma pilha de roupas para lavar e precisamos separar as roupas dos membros da família 🧦👕👖🩲. Na ciência de dados, fazemos agrupamentos ao tentar analisar as preferências de um usuário ou determinar as características de qualquer conjunto de dados sem rótulos. De certa forma, o agrupamento ajuda a dar sentido ao caos, como uma gaveta de meias.
 
-[![Introdução ao ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introdução ao Clustering")
+[![Introdução ao aprendizado de máquina](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Clique na imagem acima para um vídeo: John Guttag do MIT apresenta clustering
+> 🎥 Clique na imagem acima para assistir a um vídeo: John Guttag, do MIT, apresenta o agrupamento
 
-Em um ambiente profissional, clustering pode ser usado para determinar coisas como segmentação de mercado, determinando que faixas etárias compram quais itens, por exemplo. Outro uso seria a detecção de anomalias, talvez para identificar fraudes em um conjunto de dados de transações de cartão de crédito. Ou você pode usar clustering para identificar tumores em um conjunto de exames médicos.
+Em um contexto profissional, o agrupamento pode ser usado para determinar, por exemplo, a segmentação de mercado ou quais faixas etárias compram quais produtos. Outro uso seria a detecção de anomalias, talvez para detectar fraudes em um conjunto de dados de transações com cartão de crédito. Ou você pode usar o agrupamento para identificar tumores em um lote de exames médicos. 
 
-✅ Pense um minuto em como você pode ter encontrado clustering 'no mundo real', em um ambiente bancário, de comércio eletrônico ou de negócios.
+✅ Pense por um minuto em como você pode ter encontrado o agrupamento “na prática”, em um contexto bancário, de comércio eletrônico ou empresarial.
 
-> 🎓 Curiosamente, a análise de clusters originou-se nos campos da Antropologia e Psicologia na década de 1930. Você consegue imaginar como ela poderia ter sido usada?
+> 🎓 Curiosamente, a análise de agrupamentos surgiu nos campos da Antropologia e da Psicologia, na década de 1930. Você consegue imaginar como ela poderia ter sido usada?
 
-Alternativamente, você poderia usá-lo para agrupar resultados de busca - por links de compras, imagens ou avaliações, por exemplo. Clustering é útil quando você tem um grande conjunto de dados que quer reduzir e sobre o qual deseja realizar uma análise mais detalhada, assim a técnica pode ser usada para conhecer os dados antes da construção de outros modelos.
+Outra possibilidade é usá-lo para agrupar resultados de pesquisa — por links de compras, imagens ou avaliações, por exemplo. O agrupamento é útil quando você tem um conjunto de dados grande que deseja reduzir e no qual quer fazer uma análise mais detalhada. Assim, essa técnica pode ser usada para aprender sobre os dados antes de criar outros modelos.
 
-✅ Uma vez que seus dados estejam organizados em clusters, você os atribui um Id do cluster, e esta técnica pode ser útil na preservação da privacidade de um conjunto de dados; você pode, ao invés disso, referir-se a um ponto de dados pelo seu Id do cluster, em vez de por dados mais reveladores e identificáveis. Você consegue pensar em outras razões pelas quais você se referiria a um Id do cluster ao invés de outros elementos do cluster para identificá-lo?
+✅ Depois que seus dados estiverem organizados em grupos, atribua um ID de grupo a cada um. Essa técnica pode ser útil para preservar a privacidade de um conjunto de dados: você pode se referir a um ponto de dados pelo ID do grupo, em vez de usar dados de identificação mais reveladores. Você consegue pensar em outros motivos para se referir a um ID de grupo, em vez de a outros elementos do grupo, para identificá-lo?
 
-Aprofunde seu entendimento sobre técnicas de clustering neste [módulo Learn](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
-## Começando com clustering
+Aprofunde seus conhecimentos sobre técnicas de agrupamento neste [módulo de aprendizagem](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Primeiros passos com agrupamento
 
-[Scikit-learn oferece uma grande variedade](https://scikit-learn.org/stable/modules/clustering.html) de métodos para realizar clustering. O tipo que você escolher dependerá do seu caso de uso. De acordo com a documentação, cada método possui diversos benefícios. Aqui está uma tabela simplificada dos métodos suportados pelo Scikit-learn e seus casos de uso apropriados:
+[O Scikit-learn oferece uma grande variedade](https://scikit-learn.org/stable/modules/clustering.html) de métodos para realizar agrupamentos. O tipo escolhido dependerá do seu caso de uso. Segundo a documentação, cada método tem vários benefícios. Veja uma tabela simplificada dos métodos compatíveis com o Scikit-learn e seus casos de uso apropriados:
 
-| Nome do método              | Caso de uso                                                            |
-| :------------------------- | :--------------------------------------------------------------------- |
-| K-Means                    | uso geral, indutivo                                                    |
-| Affinity propagation       | muitos clusters desiguais, indutivo                                   |
-| Mean-shift                 | muitos clusters desiguais, indutivo                                   |
-| Spectral clustering        | poucos clusters uniformes, transdutivo                                |
-| Ward hierarchical clustering| muitos clusters restritos, transdutivo                               |
-| Agglomerative clustering   | muitos, restritos, distâncias não euclidianas, transdutivo            |
-| DBSCAN                     | geometria não plana, clusters desiguais, transdutivo                  |
-| OPTICS                     | geometria não plana, clusters desiguais com densidade variável, transdutivo |
-| Gaussian mixtures          | geometria plana, indutivo                                             |
-| BIRCH                      | grande conjunto de dados com outliers, indutivo                       |
+| Nome do método                  | Caso de uso                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | uso geral, indutivo                                             |
+| Propagação de afinidade         | muitos grupos desiguais, indutivo                                       |
+| Mean-shift                   | muitos grupos desiguais, indutivo                                       |
+| Agrupamento espectral          | poucos grupos iguais, transdutivo                                       |
+| Agrupamento hierárquico de Ward | muitos grupos com restrições, transdutivo                               |
+| Agrupamento aglomerativo     | muitos grupos com restrições, distâncias não euclidianas, transdutivo               |
+| DBSCAN                       | geometria não plana, grupos desiguais, transdutivo                       |
+| OPTICS                       | geometria não plana, grupos desiguais com densidade variável, transdutivo |
+| Misturas gaussianas            | geometria plana, indutivo                                               |
+| BIRCH                        | conjunto de dados grande com valores atípicos, indutivo                                 |
 
-> 🎓 Como criamos clusters está muito relacionado a como agrupamos os pontos de dados em grupos. Vamos desvendar um pouco do vocabulário:
+> 🎓 A maneira como criamos grupos tem muito a ver com a forma como reunimos os pontos de dados. Vamos entender alguns termos:
 >
-> 🎓 ['Transdutivo' vs. 'indutivo'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [“Transdutivo” vs. “indutivo”](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Inferência transdutiva é derivada de casos de treinamento observados que são mapeados para casos de teste específicos. Inferência indutiva é derivada de casos de treinamento que são mapeados para regras gerais que só então são aplicadas a casos de teste.
+> A inferência transdutiva é derivada de exemplos de treinamento observados que correspondem a exemplos de teste específicos. A inferência indutiva é derivada de exemplos de treinamento que levam a regras gerais, aplicadas somente depois aos exemplos de teste. 
 > 
-> Um exemplo: Imagine que você tem um conjunto de dados parcialmente rotulado. Algumas coisas são 'discos', algumas 'cds' e algumas estão em branco. Sua tarefa é fornecer etiquetas para os campos em branco. Se você optar por uma abordagem indutiva, treinaria um modelo procurando por 'discos' e 'cds', e aplicaria essas etiquetas aos dados não rotulados. Essa abordagem terá dificuldade em classificar coisas que na verdade são 'fitas cassete'. Uma abordagem transdutiva, por outro lado, lida com esses dados desconhecidos de forma mais eficaz, pois trabalha agrupando itens similares juntos e depois aplica uma etiqueta ao grupo. Nesse caso, os clusters poderiam refletir 'coisas musicais redondas' e 'coisas musicais quadradas'.
+> Um exemplo: imagine que você tenha um conjunto de dados com rótulos apenas parciais. Alguns itens são “discos de vinil”, outros são “CDs” e alguns estão em branco. Sua tarefa é atribuir rótulos aos itens em branco. Se escolher uma abordagem indutiva, você treinará um modelo para identificar “discos de vinil” e “CDs” e aplicará esses rótulos aos dados sem rótulos. Essa abordagem terá dificuldade para classificar itens que na verdade são “fitas cassete”. Já uma abordagem transdutiva lida melhor com esses dados desconhecidos, pois agrupa itens semelhantes e depois atribui um rótulo a cada grupo. Nesse caso, os grupos poderiam representar “objetos musicais redondos” e “objetos musicais quadrados”. 
 > 
-> 🎓 ['Geometria não plana' vs. 'plana'](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [Geometria “não plana” vs. “plana”](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Derivado da terminologia matemática, geometria não plana vs. plana refere-se à medida de distâncias entre pontos por métodos geométricos 'plano' ([Euclidiana](https://wikipedia.org/wiki/Euclidean_geometry)) ou 'não plano' (não euclidiana).
+> Derivada da terminologia matemática, a distinção entre geometria não plana e plana se refere à medição de distâncias entre pontos por métodos “planos” ([euclidianos](https://wikipedia.org/wiki/Euclidean_geometry)) ou “não planos” (não euclidianos) de geometria. 
 >
->'Plano' neste contexto refere-se à geometria Euclidiana (partes da qual são ensinadas como geometria 'plana'), e não plano refere-se à geometria não Euclidiana. O que geometria tem a ver com aprendizado de máquina? Bem, como dois campos que têm raízes na matemática, deve haver uma forma comum de medir distâncias entre pontos em clusters, e isso pode ser feito de forma 'plana' ou 'não plana', dependendo da natureza dos dados. [Distâncias Euclidianas](https://wikipedia.org/wiki/Euclidean_distance) são medidas como o comprimento de um segmento de linha entre dois pontos. [Distâncias não Euclidianas](https://wikipedia.org/wiki/Non-Euclidean_geometry) são medidas ao longo de uma curva. Se seus dados, visualizados, parecem não existir em um plano, talvez seja necessário usar um algoritmo especializado para lidar com eles.
+>“Plana”, nesse contexto, refere-se à geometria euclidiana (cujas partes são ensinadas como geometria “plana”), e não plana refere-se à geometria não euclidiana. O que a geometria tem a ver com aprendizado de máquina? Como os dois campos têm raízes na matemática, deve haver uma maneira comum de medir distâncias entre pontos em grupos. Isso pode ser feito de forma “plana” ou “não plana”, dependendo da natureza dos dados. [As distâncias euclidianas](https://wikipedia.org/wiki/Euclidean_distance) são medidas pelo comprimento do segmento de reta entre dois pontos. [As distâncias não euclidianas](https://wikipedia.org/wiki/Non-Euclidean_geometry) são medidas ao longo de uma curva. Se, ao visualizar seus dados, parecer que eles não estão em um plano, talvez seja necessário usar um algoritmo especializado para lidar com eles.
 >
-![Infográfico Geometria Plana vs Não Plana](../../../../translated_images/pt-BR/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infográfico por [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Infográfico sobre geometria plana e não plana](../../../../translated_images/pt-BR/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infográfico de [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Distâncias'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [“Distâncias”](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Clusters são definidos pela sua matriz de distâncias, ou seja, as distâncias entre pontos. Essa distância pode ser medida de algumas maneiras. Clusters Euclidianos são definidos pela média dos valores dos pontos e contêm um 'centróide' ou ponto central. As distâncias são então medidas pela distância até esse centróide. Distâncias não Euclidianas referem-se a 'clustroides', o ponto mais próximo de outros pontos. Clustroides, por sua vez, podem ser definidos de diversas maneiras.
+> Os grupos são definidos por sua matriz de distâncias, ou seja, pelas distâncias entre os pontos. Essa distância pode ser medida de algumas maneiras. Os grupos euclidianos são definidos pela média dos valores dos pontos e contêm um “centroide”, ou ponto central. Assim, as distâncias são medidas até esse centroide. As distâncias não euclidianas referem-se a “clustroides”, os pontos mais próximos dos demais pontos. Os clustroides, por sua vez, podem ser definidos de várias maneiras.
 > 
-> 🎓 ['Restringido'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [“Com restrições”](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Clustering restrito](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) introduz aprendizado 'semi-supervisionado' neste método não supervisionado. As relações entre pontos são sinalizadas como 'não podem ser vinculadas' ou 'devem ser vinculadas', de modo que algumas regras são impostas ao conjunto de dados.
+> [O agrupamento com restrições](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) introduz o aprendizado “semissupervisionado” nesse método não supervisionado. As relações entre os pontos são marcadas como “não podem ser vinculados” ou “devem ser vinculados”, impondo algumas regras ao conjunto de dados.
 >
->Um exemplo: se um algoritmo é liberado para um lote de dados não rotulados ou semi-rotulados, os clusters que produz podem ser de qualidade ruim. No exemplo acima, os clusters poderiam agrupar 'coisas musicais redondas' e 'coisas musicais quadradas', 'coisas triangulares' e 'biscoitos'. Se fornecidas algumas restrições ou regras a seguir ("o item deve ser feito de plástico", "o item precisa ser capaz de produzir música") isso pode ajudar a 'constranger' o algoritmo a fazer escolhas melhores.
+>Um exemplo: se um algoritmo for aplicado livremente a um lote de dados sem rótulos ou com rótulos parciais, os grupos produzidos podem ser de baixa qualidade. No exemplo acima, os grupos poderiam reunir “objetos musicais redondos”, “objetos musicais quadrados”, “objetos triangulares” e “biscoitos”. Se forem definidas algumas restrições ou regras a seguir (“o item precisa ser feito de plástico”, “o item precisa ser capaz de produzir música”) isso pode ajudar a “restringir” o algoritmo para que ele faça escolhas melhores.
 > 
-> 🎓 'Densidade'
+> 🎓 “Densidade”
 > 
-> Dados que são 'ruidosos' são considerados 'densos'. As distâncias entre pontos em cada um de seus clusters podem provar, ao serem examinadas, ser mais ou menos densas, ou 'aglomeradas' e, assim, esses dados precisam ser analisados com o método de clustering apropriado. [Este artigo](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) demonstra a diferença entre usar K-Means clustering versus os algoritmos HDBSCAN para explorar um conjunto de dados ruidoso com densidade desigual dos clusters.
+> Dados com “ruído” são considerados “densos”. Ao examinar as distâncias entre os pontos de cada grupo, pode-se constatar que eles têm densidades variadas, ou são mais ou menos “aglomerados”. Por isso, esses dados precisam ser analisados com o método de agrupamento apropriado. [Este artigo](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) demonstra a diferença entre usar os algoritmos de agrupamento K-Means e HDBSCAN para explorar um conjunto de dados ruidoso com densidades desiguais entre os grupos.
 
-## Algoritmos de clustering
+## Algoritmos de agrupamento
 
-Existem mais de 100 algoritmos de clustering, e seu uso depende da natureza dos dados em questão. Vamos discutir alguns dos principais:
+Existem mais de 100 algoritmos de agrupamento, e seu uso depende da natureza dos dados disponíveis. Vamos falar sobre alguns dos principais:
 
-- **Clustering hierárquico**. Se um objeto é classificado pela sua proximidade a outro objeto próximo, em vez de um mais distante, os clusters são formados com base na distância de seus membros para e de outros objetos. O clustering aglomerativo do Scikit-learn é hierárquico.
+- **Agrupamento hierárquico**. Quando um objeto é classificado pela proximidade a outro objeto próximo, em vez de a um objeto mais distante, os grupos são formados com base nas distâncias entre seus membros e os outros objetos. O agrupamento aglomerativo do Scikit-learn é hierárquico.
 
-   ![Infográfico Clustering Hierárquico](../../../../translated_images/pt-BR/hierarchical.bf59403aa43c8c47.webp)
-   > Infográfico por [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infográfico sobre agrupamento hierárquico](../../../../translated_images/pt-BR/hierarchical.bf59403aa43c8c47.webp)
+   > Infográfico de [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Clustering de centróide**. Esse algoritmo popular requer a escolha de 'k', ou o número de clusters a serem formados, após o qual o algoritmo determina o ponto central de um cluster e agrupa dados em torno desse ponto. [K-means clustering](https://wikipedia.org/wiki/K-means_clustering) é uma versão popular de clustering de centróide. O centro é determinado pela média mais próxima, daí o nome. A distância quadrática do cluster é minimizada.
+- **Agrupamento por centroide**. Esse algoritmo popular exige que se escolha “k”, ou seja, o número de grupos a formar. Em seguida, o algoritmo determina o ponto central de um grupo e reúne os dados em torno desse ponto. [O agrupamento K-means](https://wikipedia.org/wiki/K-means_clustering) é uma versão popular do agrupamento por centroide. O centro é determinado pela média mais próxima — daí o nome. A distância quadrática do grupo é minimizada.
 
-   ![Infográfico Clustering de Centróide](../../../../translated_images/pt-BR/centroid.097fde836cf6c918.webp)
-   > Infográfico por [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infográfico sobre agrupamento por centroide](../../../../translated_images/pt-BR/centroid.097fde836cf6c918.webp)
+   > Infográfico de [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Clustering baseado em distribuição**. Baseado em modelagem estatística, clustering baseado em distribuição centra-se em determinar a probabilidade de um ponto de dados pertencer a um cluster e atribuí-lo de acordo. Métodos de mistura Gaussiana pertencem a este tipo.
+- **Agrupamento baseado em distribuição**. Com base em modelagem estatística, o agrupamento baseado em distribuição determina a probabilidade de um ponto de dados pertencer a um grupo e o atribui de acordo com essa probabilidade. Os métodos de mistura gaussiana pertencem a esse tipo.
 
-- **Clustering baseado em densidade**. Pontos de dados são atribuídos a clusters com base na densidade, ou seja, seu agrupamento uns aos outros. Pontos de dados longe do grupo são considerados outliers ou ruído. DBSCAN, Mean-shift e OPTICS pertencem a esse tipo de clustering.
+- **Agrupamento baseado em densidade**. Os pontos de dados são atribuídos a grupos com base em sua densidade, ou seja, em como se agrupam uns em torno dos outros. Pontos de dados distantes do grupo são considerados valores atípicos ou ruído. DBSCAN, Mean-shift e OPTICS pertencem a esse tipo de agrupamento.
 
-- **Clustering baseado em grade**. Para conjuntos de dados multidimensionais, uma grade é criada e os dados são divididos entre as células da grade, criando clusters.
+- **Agrupamento baseado em grade**. Para conjuntos de dados multidimensionais, cria-se uma grade e os dados são distribuídos pelas células da grade, formando assim os grupos.
 
-## Exercício - agrupe seus dados
+## Exercício — agrupe seus dados
 
-Clustering como técnica é muito beneficiado por uma boa visualização, então vamos começar visualizando nossos dados musicais. Este exercício nos ajudará a decidir qual dos métodos de clustering devemos usar mais efetivamente para a natureza destes dados.
+O agrupamento se beneficia muito de uma visualização adequada. Então, vamos começar visualizando nossos dados musicais. Este exercício nos ajudará a decidir quais métodos de agrupamento são mais adequados à natureza desses dados.
 
-1. Abra o arquivo [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) nesta pasta.
+1. Abra o [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) arquivo nesta pasta.
 
-1. Importe o pacote `Seaborn` para uma boa visualização de dados.
+1. Importe o `Seaborn` pacote para visualizar dados de forma eficiente.
 
     ```python
     !pip install seaborn
     ```
 
-1. Anexe os dados das músicas do arquivo [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Carregue um dataframe com alguns dados sobre as músicas. Prepare-se para explorar esses dados importando as bibliotecas e exibindo os dados:
+1. Acrescente os dados das músicas de [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Carregue em um dataframe alguns dados sobre as músicas. Prepare-se para explorar esses dados importando as bibliotecas e exibindo os dados:
 
     ```python
     import matplotlib.pyplot as plt
@@ -129,7 +129,7 @@ Clustering como técnica é muito beneficiado por uma boa visualização, então
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Obtenha algumas informações sobre o dataframe, chamando `info()`:
+1. Obtenha algumas informações sobre o dataframe chamando `info()`:
 
     ```python
     df.info()
@@ -163,13 +163,13 @@ Clustering como técnica é muito beneficiado por uma boa visualização, então
     memory usage: 66.4+ KB
     ```
 
-1. Verifique novamente se há valores nulos, chamando `isnull()` e verificando se a soma é 0:
+1. Confira se há valores nulos chamando `isnull()` e verificando se a soma é 0:
 
     ```python
     df.isnull().sum()
     ```
 
-    Tudo parece bom:
+    Tudo certo:
 
     ```output
     name                0
@@ -197,20 +197,20 @@ Clustering como técnica é muito beneficiado por uma boa visualização, então
     df.describe()
     ```
 
-    |       | release_date | length      | popularity | danceability | acousticness | energy   | instrumentalness | liveness | loudness  | speechiness | tempo      | time_signature |
+    |       | release_date | comprimento      | popularidade | dançabilidade | acústica | energia   | instrumentalidade | vivacidade | intensidade sonora  | conteúdo de fala | andamento      | time_signature |
     | ----- | ------------ | ----------- | ---------- | ------------ | ------------ | -------- | ---------------- | -------- | --------- | ----------- | ---------- | -------------- |
-    | count | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
-    | mean  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
-    | std   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
-    | min   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
+    | contagem | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
+    | média  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
+    | desvio padrão   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
+    | mínimo   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
     | 25%   | 2014         | 199305      | 0          | 0.681        | 0.089525     | 0.669    | 0                | 0.07565  | -6.29875  | 0.0591      | 102.96125  | 4              |
     | 50%   | 2016         | 218509      | 13         | 0.761        | 0.2205       | 0.7845   | 0.000004         | 0.1035   | -4.5585   | 0.09795     | 112.7145   | 4              |
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
-    | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
+    | máximo   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Se estamos trabalhando com clustering, um método não supervisionado que não requer dados rotulados, por que estamos mostrando esses dados com rótulos? Na fase de exploração dos dados, eles são úteis, mas não são necessários para o funcionamento dos algoritmos de clustering. Você poderia muito bem remover os cabeçalhos das colunas e se referir aos dados pelo número da coluna.
+> 🤔 Se estamos trabalhando com clustering, um método não supervisionado que não exige dados rotulados, por que estamos exibindo estes dados com rótulos? Na fase de exploração dos dados, eles são úteis, mas não são necessários para que os algoritmos de clustering funcionem. Você poderia simplesmente remover os cabeçalhos das colunas e se referir aos dados pelo número da coluna. 
 
-Observe os valores gerais dos dados. Note que a popularidade pode ser '0', o que indica músicas que não têm classificação. Vamos removê-las em breve.
+Observe os valores gerais dos dados. Note que a popularidade pode ser '0', o que indica músicas sem classificação. Vamos removê-las em breve.
 
 1. Use um gráfico de barras para descobrir os gêneros mais populares:
 
@@ -226,9 +226,9 @@ Observe os valores gerais dos dados. Note que a popularidade pode ser '0', o que
 
     ![mais populares](../../../../translated_images/pt-BR/popular.9c48d84b3386705f.webp)
 
-✅ Se você quiser ver mais valores principais, mude o top `[:5]` para um valor maior, ou remova-o para ver todos.
+✅ Se quiser ver mais valores entre os principais, altere o `[:5]` para um valor maior ou remova-o para ver todos.
 
-Observe que, quando o gênero principal é descrito como 'Missing', isso significa que o Spotify não o classificou, então vamos nos livrar dele.
+Observe que, quando o gênero principal aparece como 'Missing', isso significa que o Spotify não o classificou. Então, vamos removê-lo.
 
 1. Remova os dados ausentes filtrando-os
 
@@ -241,15 +241,17 @@ Observe que, quando o gênero principal é descrito como 'Missing', isso signifi
     plt.title('Top genres',color = 'blue')
     ```
 
-    Agora verifique novamente os gêneros:
+    Agora confira novamente os gêneros:
 
-    ![mais populares](../../../../translated_images/pt-BR/all-genres.1d56ef06cefbfcd6.webp)
+    ![most popular](../../../../translated_images/pt-BR/all-genres.1d56ef06cefbfcd6.webp)
 
-1. De longe, os três principais gêneros dominam este conjunto de dados. Vamos nos concentrar em `afro dancehall`, `afropop` e `nigerian pop`, além disso, filtre o conjunto de dados para remover qualquer coisa com valor de popularidade 0 (significando que não foi classificada com popularidade no conjunto de dados e pode ser considerada ruído para nossos propósitos):
+1. De longe, os três principais gêneros dominam este conjunto de dados. Vamos nos concentrar em `afro dancehall`, `afropop`e `nigerian pop`e também filtrar o conjunto de dados para remover tudo o que tiver valor de popularidade igual a 0 (ou seja, não recebeu uma classificação de popularidade no conjunto de dados e pode ser considerado ruído para os nossos propósitos):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Observe que, quando o gênero principal é descrito como 'Missing', isso signifi
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Faça um teste rápido para ver se os dados se correlacionam de alguma maneira particularmente forte:
+1. Faça um teste rápido para ver se os dados apresentam alguma correlação particularmente forte:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -267,19 +269,19 @@ Observe que, quando o gênero principal é descrito como 'Missing', isso signifi
 
     ![correlações](../../../../translated_images/pt-BR/correlation.a9356bb798f5eea5.webp)
 
-    A única correlação forte é entre `energy` e `loudness`, o que não é surpreendente, dado que música alta costuma ser bem energética. Caso contrário, as correlações são relativamente fracas. Será interessante ver o que um algoritmo de clustering pode fazer com esses dados.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Note que correlação não implica causalidade! Temos prova de correlação, mas nenhuma prova de causalidade. Um [site divertido](https://tylervigen.com/spurious-correlations) tem alguns visuais que enfatizam esse ponto.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Há alguma convergência neste conjunto de dados entre a popularidade percebida de uma música e sua dançabilidade? Um FacetGrid mostra que existem círculos concêntricos que se alinham, independentemente do gênero. Pode ser que gostos nigerianos convirjam para um certo nível de dançabilidade para esse gênero?
+Há alguma convergência neste conjunto de dados entre a popularidade percebida de uma música e sua dançabilidade? Um FacetGrid mostra círculos concêntricos alinhados, independentemente do gênero. Será que as preferências nigerianas convergem para um determinado nível de dançabilidade nesse gênero?  
 
-✅ Experimente diferentes pontos de dados (energia, volume, fala) e mais ou diferentes gêneros musicais. O que você pode descobrir? Dê uma olhada na tabela `df.describe()` para ver a dispersão geral dos pontos de dados.
+✅ Experimente diferentes pontos de dados (energia, intensidade sonora, conteúdo de fala) e outros ou diferentes gêneros musicais. O que você consegue descobrir? Consulte a `df.describe()` tabela para ver a distribuição geral dos pontos de dados.
 
 ### Exercício - distribuição dos dados
 
-Esses três gêneros são significativamente diferentes na percepção de sua dançabilidade, com base em sua popularidade?
+Esses três gêneros são significativamente diferentes quanto à percepção de sua dançabilidade, com base na popularidade?
 
-1. Examine a distribuição dos dados dos nossos três gêneros principais para popularidade e dançabilidade ao longo de um eixo x e y fornecido.
+1. Examine a distribuição de popularidade e dançabilidade dos dados dos nossos três principais gêneros, considerando determinados eixos x e y.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,13 +293,13 @@ Esses três gêneros são significativamente diferentes na percepção de sua da
     )
     ```
 
-    Você pode descobrir círculos concêntricos ao redor de um ponto geral de convergência, mostrando a distribuição dos pontos.
+    Você pode identificar círculos concêntricos em torno de um ponto geral de convergência, que mostram a distribuição dos pontos.
 
-    > 🎓 Note que este exemplo usa um gráfico KDE (Estimativa de Densidade de Kernel) que representa os dados usando uma curva contínua de densidade de probabilidade. Isso nos permite interpretar os dados ao trabalhar com múltiplas distribuições.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Em geral, os três gêneros se alinham vagamente em termos de popularidade e dançabilidade. Determinar clusters nesses dados vagamente alinhados será um desafio:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
-    ![distribuição](../../../../translated_images/pt-BR/distribution.9be11df42356ca95.webp)
+    ![distribution](../../../../translated_images/pt-BR/distribution.9be11df42356ca95.webp)
 
 1. Crie um gráfico de dispersão:
 
@@ -307,25 +309,25 @@ Esses três gêneros são significativamente diferentes na percepção de sua da
        .add_legend()
     ```
 
-    Um gráfico de dispersão dos mesmos eixos mostra um padrão semelhante de convergência
+    Um gráfico de dispersão com os mesmos eixos mostra um padrão de convergência semelhante
 
     ![Facetgrid](../../../../translated_images/pt-BR/facetgrid.9b2e65ce707eba1f.webp)
 
-Em geral, para clustering, você pode usar gráficos de dispersão para mostrar clusters de dados, por isso dominar esse tipo de visualização é muito útil. Na próxima lição, vamos pegar esses dados filtrados e usar o clustering k-means para descobrir grupos nesses dados que parecem se sobrepor de formas interessantes.
+Em geral, no clustering, você pode usar gráficos de dispersão para mostrar grupos de dados; por isso, dominar esse tipo de visualização é muito útil. Na próxima lição, usaremos esses dados filtrados e o clustering k-means para descobrir grupos que parecem se sobrepor de maneiras interessantes.
 
 ---
 
 ## 🚀Desafio
 
-Em preparação para a próxima lição, faça um gráfico sobre os vários algoritmos de clustering que você possa descobrir e usar em um ambiente de produção. Que tipos de problemas o clustering tenta resolver?
+Para se preparar para a próxima lição, crie um gráfico sobre os vários algoritmos de clustering que você poderá encontrar e usar em um ambiente de produção. Que tipos de problemas o clustering busca resolver?
 
-## [Quiz pós-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Revisão & Autoestudo
+## Revisão e estudo individual
 
-Antes de aplicar algoritmos de clustering, como aprendemos, é uma boa ideia entender a natureza do seu conjunto de dados. Leia mais sobre esse assunto [aqui](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Como aprendemos, antes de aplicar algoritmos de clustering, é uma boa ideia entender a natureza do seu conjunto de dados. Leia mais sobre esse tema [aqui](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Este artigo útil](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) orienta você sobre as diferentes formas como vários algoritmos de clustering se comportam, dados diferentes formatos de dados.
+[Este artigo útil](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) apresenta diferentes maneiras como vários algoritmos de clustering se comportam diante de diferentes formatos de dados.
 
 ## Tarefa
 

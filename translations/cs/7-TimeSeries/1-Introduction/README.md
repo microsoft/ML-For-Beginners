@@ -1,60 +1,60 @@
-# Úvod do předpovědi časových řad
+# Úvod do prognózování časových řad
 
-![Shrnutí časových řad ve sketchnote](../../../../sketchnotes/ml-timeseries.png)
+![Shrnutí časových řad ve sketchnote](../../../../translated_images/cs/ml-timeseries.fb98d25f1013fc0c.webp)
 
-> Sketchnote od [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Sketchnote od [Tomomi Imury](https://www.twitter.com/girlie_mac)
 
-V této lekci a následující se naučíte něco o předpovědi časových řad, zajímavé a cenné části repertoáru vědce v oblasti strojového učení, která je méně známá než jiné tématy. Předpověď časových řad je něco jako „křišťálová koule“: na základě minulého výkonu proměnné, jako je cena, můžete předpovědět její budoucí potenciální hodnotu.
+V této lekci a v následující se dozvíte něco o prognózování časových řad, zajímavé a užitečné oblasti, která patří do výbavy odborníka na strojové učení, ale není tak známá jako jiná témata. Prognózování časových řad je něco jako „křišťálová koule“: na základě minulého vývoje proměnné, například ceny, můžete předpovědět její potenciální budoucí hodnotu.
 
-[![Úvod do předpovědi časových řad](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Úvod do předpovědi časových řad")
+[![Úvod do prognózování časových řad](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
-> 🎥 Klikněte na obrázek výše pro video o předpovědi časových řad
+> 🎥 Kliknutím na obrázek výše spustíte video o prognózování časových řad
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-Je to užitečné a zajímavé pole s reálnou hodnotou pro podnikání, vzhledem k jeho přímé aplikaci na problémy s cenami, inventářem a otázkami dodavatelského řetězce. Zatímco techniky hlubokého učení se začaly používat k získání lepších poznatků pro přesnější předpovědi budoucího výkonu, předpověď časových řad zůstává polem, které je stále velmi ovlivněno klasickými technikami strojového učení.
+Jde o užitečnou a zajímavou oblast, která má skutečný přínos pro podnikání díky přímému využití při řešení problémů s cenotvorbou, zásobami a dodavatelským řetězcem. Ačkoli se techniky hlubokého učení začaly používat k získávání dalších poznatků a přesnějšímu předpovídání budoucího vývoje, prognózování časových řad stále do značné míry vychází z klasických technik strojového učení.
 
-> Užitečný učební plán časových řad od Penn State najdete [zde](https://online.stat.psu.edu/stat510/lesson/1)
+> Užitečné studijní materiály Penn State o časových řadách najdete [zde](https://online.stat.psu.edu/stat510/Lesson01)
 
 ## Úvod
 
-Představte si, že spravujete řadu chytrých parkovacích automatů, které poskytují data o tom, jak často a jak dlouho jsou používány v průběhu času.
+Představte si, že spravujete soustavu chytrých parkovacích automatů, které poskytují údaje o tom, jak často a jak dlouho se používají.
 
-> Co kdybyste mohli na základě minulého výkonu automatu předpovědět jeho budoucí hodnotu podle zákonů nabídky a poptávky?
+> Co kdybyste na základě minulého vývoje automatu dokázali podle zákonů nabídky a poptávky předpovědět jeho budoucí hodnotu?
 
-Přesné předpovězení, kdy jednat, abyste dosáhli svého cíle, je výzva, kterou by mohla řešit předpověď časových řad. Nebylo by to příjemné pro lidi, kdyby byli účtováni více v rušných časech, když hledají parkovací místo, ale byl by to jistý způsob, jak generovat příjmy na čištění ulic!
+Přesně předpovědět, kdy zasáhnout, abyste dosáhli svého cíle, je výzva, kterou lze řešit pomocí prognózování časových řad. Lidé by nebyli nadšení, kdyby museli platit více v době špičky, když hledají parkovací místo, ale byl by to spolehlivý způsob, jak získat prostředky na čištění ulic!
 
-Pojďme prozkoumat některé typy algoritmů časových řad a začít notebook pro čištění a přípravu dat. Data, která budete analyzovat, pocházejí ze soutěže GEFCom2014 o předpovědi. Obsahují 3 roky hodinových hodnot elektrické zátěže a teploty mezi lety 2012 a 2014. Na základě historických vzorců elektrické zátěže a teploty můžete předpovědět budoucí hodnoty elektrické zátěže.
+Podívejme se na některé typy algoritmů pro časové řady a začněme pracovat v notebooku, kde data vyčistíme a připravíme. Data, která budete analyzovat, pocházejí ze soutěže GEFCom2014 v oblasti prognózování. Obsahují hodinové hodnoty spotřeby elektřiny a teploty za tři roky, od roku 2012 do roku 2014. Na základě historických vzorců spotřeby elektřiny a teploty můžete předpovídat budoucí hodnoty spotřeby elektřiny.
 
-V tomto příkladu se naučíte, jak předpovědět jeden časový krok dopředu, pouze pomocí historických dat o zátěži. Než však začnete, je užitečné pochopit, co se děje v pozadí.
+V této lekci vykreslíte historickou spotřebu, nikoli předpověď. Pro jednoduchou předpověď na jednu hodinu dopředu byste jako předpověď spotřeby v příští hodině mohli použít spotřebu v této hodině. Tím získáte **výchozí hodnotu**: jednoduchou předpověď, se kterou lze model porovnat.
 
 ## Některé definice
 
-Když narazíte na termín „časové řady“, je důležité pochopit jeho použití v několika různých kontextech.
+Při setkání s pojmem „časová řada“ je třeba rozumět jeho použití v několika různých souvislostech.
 
-🎓 **Časové řady**
+🎓 **Časová řada**
 
-V matematice jsou „časové řady řadou datových bodů indexovaných (nebo seřazených nebo graficky znázorněných) v časovém pořadí. Nejčastěji jsou časové řady sekvencí zaznamenanou v pravidelných časových intervalech.“ Příkladem časových řad je denní závěrečná hodnota [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Použití grafů časových řad a statistického modelování se často objevuje v zpracování signálů, předpovědi počasí, předpovědi zemětřesení a dalších oblastech, kde se události vyskytují a datové body lze znázornit v čase.
+V matematice je „časová řada posloupnost datových bodů uspořádaných podle času (nebo uvedených či zobrazených v grafu) . Časová řada je nejčastěji posloupnost po sobě jdoucích údajů zaznamenaných v pravidelných časových intervalech.“ Příkladem časové řady je denní závěrečná hodnota indexu [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Grafy časových řad a statistické modelování se často používají při zpracování signálů, předpovědi počasí, předpovídání zemětřesení a v dalších oborech, kde dochází k událostem a datové body lze zaznamenávat v čase.
 
 🎓 **Analýza časových řad**
 
-Analýza časových řad je analýza výše zmíněných dat časových řad. Data časových řad mohou mít různé formy, včetně „přerušených časových řad“, které detekují vzorce ve vývoji časových řad před a po přerušující události. Typ analýzy potřebné pro časové řady závisí na povaze dat. Data časových řad samotná mohou mít formu číselných nebo znakových sérií.
+Analýza časových řad je analýza výše zmíněných dat časových řad. Data časových řad mohou mít různé podoby, například „přerušené časové řady“, které zachycují vývoj vzorců časové řady před přerušující událostí a po ní. Typ analýzy potřebný pro časovou řadu závisí na povaze dat. Samotná data časových řad mohou mít podobu posloupností čísel nebo znaků.
 
-Analýza se provádí pomocí různých metod, včetně frekvenčního a časového doménového zpracování, lineárních a nelineárních metod a dalších. [Zjistěte více](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) o mnoha způsobech analýzy tohoto typu dat.
+Prováděná analýza využívá různé metody, například metody ve frekvenční a časové oblasti, lineární i nelineární metody a další. [Zjistěte více](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) o mnoha způsobech analýzy tohoto typu dat.
 
-🎓 **Předpověď časových řad**
+🎓 **Prognózování časových řad**
 
-Předpověď časových řad je použití modelu k předpovědi budoucích hodnot na základě vzorců zobrazených dříve shromážděnými daty, jak se vyskytovala v minulosti. Zatímco je možné použít regresní modely k prozkoumání dat časových řad, s časovými indexy jako x proměnnými na grafu, taková data se nejlépe analyzují pomocí speciálních typů modelů.
+Prognózování časových řad spočívá v použití modelu k předpovídání budoucích hodnot na základě vzorců, které vykazovala data shromážděná v minulosti. K průzkumu dat časových řad lze sice použít regresní modely s časovými indexy jako proměnnými x v grafu, tato data se však nejlépe analyzují pomocí speciálních typů modelů.
 
-Data časových řad jsou seznamem uspořádaných pozorování, na rozdíl od dat, která lze analyzovat pomocí lineární regrese. Nejčastějším modelem je ARIMA, což je zkratka pro „Autoregressive Integrated Moving Average“.
+Data časových řad tvoří uspořádaný seznam pozorování, na rozdíl od dat, která lze analyzovat lineární regresí. Nejběžnějším modelem je ARIMA, což je zkratka pro „autoregresní integrovaný klouzavý průměr“.
 
-[ARIMA modely](https://online.stat.psu.edu/stat510/lesson/1/1.1) „spojují současnou hodnotu série s minulými hodnotami a minulými chybami předpovědi.“ Jsou nejvhodnější pro analýzu dat v časové doméně, kde jsou data uspořádána v čase.
+[Modely ARIMA](https://online.stat.psu.edu/stat510/Lesson01) „vyjadřují současnou hodnotu řady pomocí jejích minulých hodnot a minulých chyb předpovědí.“ Nejvhodnější jsou pro analýzu dat v časové oblasti, kde jsou data uspořádána v čase.
 
-> Existuje několik typů ARIMA modelů, o kterých se můžete dozvědět [zde](https://people.duke.edu/~rnau/411arim.htm) a které se dotknete v příští lekci.
+> Existuje několik typů modelů ARIMA, o kterých se můžete dozvědět [zde](https://people.duke.edu/~rnau/411arim.htm) a kterým se budete věnovat v příští lekci.
 
-V příští lekci vytvoříte ARIMA model pomocí [Jednorozměrných časových řad](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), které se zaměřují na jednu proměnnou, která mění svou hodnotu v čase. Příkladem tohoto typu dat je [tento dataset](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm), který zaznamenává měsíční koncentraci CO2 na observatoři Mauna Loa:
+V příští lekci sestavíte model ARIMA pomocí [univariační časové řady](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), která sleduje jednu proměnnou, jejíž hodnota se v čase mění. Příkladem tohoto typu dat je [tato datová sada](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) , která zaznamenává měsíční koncentraci CO₂ na observatoři Mauna Loa:
 
-|  CO2   | YearMonth | Year  | Month |
+|  CO₂   | RokMěsíc | Rok  | Měsíc |
 | :----: | :-------: | :---: | :---: |
 | 330.62 |  1975.04  | 1975  |   1   |
 | 331.40 |  1975.13  | 1975  |   2   |
@@ -69,51 +69,51 @@ V příští lekci vytvoříte ARIMA model pomocí [Jednorozměrných časových
 | 329.25 |  1975.88  | 1975  |  11   |
 | 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Identifikujte proměnnou, která se v tomto datasetu mění v čase.
+✅ Určete proměnnou, která se v této datové sadě mění v čase
 
-## Charakteristiky dat časových řad, které je třeba zvážit
+## Vlastnosti časových řad, které je třeba zvážit
 
-Když se podíváte na data časových řad, můžete si všimnout, že mají [určité charakteristiky](https://online.stat.psu.edu/stat510/lesson/1/1.1), které je třeba vzít v úvahu a zmírnit, abyste lépe pochopili jejich vzorce. Pokud považujete data časových řad za potenciální „signál“, který chcete analyzovat, tyto charakteristiky lze považovat za „šum“. Často budete muset tento „šum“ snížit kompenzací některých z těchto charakteristik pomocí statistických technik.
+Při pohledu na data časových řad si můžete všimnout, že mají [určité vlastnosti](https://online.stat.psu.edu/stat510/Lesson01) které je třeba zohlednit a jejich vliv zmírnit, abyste lépe porozuměli vzorcům v datech. Pokud data časových řad chápete jako potenciální „signál“, který chcete analyzovat, lze tyto vlastnosti považovat za „šum“. Často je třeba tento „šum“ omezit tím, že některé z těchto vlastností vykompenzujete pomocí statistických metod.
 
-Zde jsou některé koncepty, které byste měli znát, abyste mohli pracovat s časovými řadami:
+Zde jsou některé pojmy, které byste měli znát, abyste mohli pracovat s časovými řadami:
 
 🎓 **Trendy**
 
-Trendy jsou definovány jako měřitelné nárůsty a poklesy v čase. [Zjistěte více](https://machinelearningmastery.com/time-series-trends-in-python). V kontextu časových řad jde o to, jak používat a případně odstraňovat trendy z vašich časových řad.
+Trendy jsou měřitelné změny, tedy nárůsty a poklesy v čase. [Přečtěte si více](https://machinelearningmastery.com/time-series-trends-in-python). V souvislosti s časovými řadami jde o to, jak trendy používat a v případě potřeby je z časové řady odstranit.
 
 🎓 **[Sezónnost](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Sezónnost je definována jako periodické výkyvy, například nákupní horečky během svátků, které mohou ovlivnit prodeje. [Podívejte se](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm), jak různé typy grafů zobrazují sezónnost v datech.
+Sezónnost jsou pravidelné výkyvy, například zvýšený nákupní ruch o svátcích, který může ovlivnit prodej. [Podívejte se](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) na to, jak různé typy grafů znázorňují sezónnost v datech.
 
 🎓 **Odlehlé hodnoty**
 
-Odlehlé hodnoty jsou daleko od standardní datové variance.
+Odlehlé hodnoty se výrazně odchylují od běžného rozptylu dat.
 
 🎓 **Dlouhodobý cyklus**
 
-Nezávisle na sezónnosti mohou data vykazovat dlouhodobý cyklus, například ekonomický pokles, který trvá déle než rok.
+Nezávisle na sezónnosti mohou data vykazovat dlouhodobý cyklus, například hospodářský pokles trvající déle než rok.
 
-🎓 **Konstantní variance**
+🎓 **Konstantní rozptyl**
 
-V průběhu času některá data vykazují konstantní výkyvy, například spotřeba energie během dne a noci.
+Některá data v čase vykazují stálé kolísání, například spotřeba energie ve dne a v noci.
 
 🎓 **Náhlé změny**
 
-Data mohou vykazovat náhlou změnu, která může vyžadovat další analýzu. Například náhlé uzavření podniků kvůli COVIDu způsobilo změny v datech.
+V datech se může objevit náhlá změna, která vyžaduje další analýzu. Například náhlé uzavření podniků kvůli covidu způsobilo změny v datech.
 
-✅ Zde je [ukázkový graf časových řad](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) zobrazující denní útraty za herní měnu během několika let. Dokážete v těchto datech identifikovat některé z výše uvedených charakteristik?
+✅ Zde je [ukázkový graf časové řady](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) znázorňující denní útratu herní měny v průběhu několika let. Dokážete v těchto datech určit některou z výše uvedených vlastností?
 
-![Útraty za herní měnu](../../../../7-TimeSeries/1-Introduction/images/currency.png)
+![Útrata herní měny](../../../../translated_images/cs/currency.e7429812bfc8c608.webp)
 
-## Cvičení - začínáme s daty o spotřebě energie
+## Cvičení – začínáme s daty o spotřebě elektřiny
 
-Začněme vytvářet model časových řad pro předpověď budoucí spotřeby energie na základě minulých hodnot.
+Podívejme se na vzorce v historické spotřebě elektřiny, které by nám mohly pomoci předpovědět budoucí spotřebu.
 
-> Data v tomto příkladu pocházejí ze soutěže GEFCom2014 o předpovědi. Obsahují 3 roky hodinových hodnot elektrické zátěže a teploty mezi lety 2012 a 2014.
+> Data v tomto příkladu pocházejí ze soutěže GEFCom2014 v oblasti prognózování. Obsahují hodinové hodnoty spotřeby elektřiny a teploty za tři roky, od roku 2012 do roku 2014.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli a Rob J. Hyndman, "Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond", International Journal of Forecasting, vol.32, no.3, pp 896-913, červenec-září, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli a Rob J. Hyndman, „Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond“, International Journal of Forecasting, roč. 32, č. 3, s. 896–913, červenec–září 2016.
 
-1. Ve složce `working` této lekce otevřete soubor _notebook.ipynb_. Začněte přidáním knihoven, které vám pomohou načíst a vizualizovat data:
+1. Ve `working` složce této lekce otevřete _notebook.ipynb_ soubor. Začněte přidáním knihoven, které vám pomohou načíst a vizualizovat data
 
     ```python
     import os
@@ -122,9 +122,9 @@ Začněme vytvářet model časových řad pro předpověď budoucí spotřeby e
     %matplotlib inline
     ```
 
-    Poznámka: Používáte soubory ze zahrnuté složky `common`, které nastavují vaše prostředí a zajišťují stahování dat.
+    Poznámka: používáte soubory z přiložené `common` složky, které nastaví vaše prostředí a zajistí stažení dat.
 
-2. Dále prozkoumejte data jako dataframe pomocí `load_data()` a `head()`:
+2. Dále si prohlédněte data jako dataframe pomocí volání `load_data()` a `head()`:
 
     ```python
     data_dir = './data'
@@ -132,7 +132,7 @@ Začněme vytvářet model časových řad pro předpověď budoucí spotřeby e
     energy.head()
     ```
 
-    Můžete vidět, že existují dva sloupce reprezentující datum a zátěž:
+    Vidíte, že jsou zde dva sloupce představující datum a spotřebu:
 
     |                     |  load  |
     | :-----------------: | :----: |
@@ -142,7 +142,7 @@ Začněme vytvářet model časových řad pro předpověď budoucí spotřeby e
     | 2012-01-01 03:00:00 | 2402.0 |
     | 2012-01-01 04:00:00 | 2403.0 |
 
-3. Nyní vykreslete data pomocí `plot()`:
+3. Nyní data vykreslete voláním `plot()`:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -151,9 +151,9 @@ Začněme vytvářet model časových řad pro předpověď budoucí spotřeby e
     plt.show()
     ```
 
-    ![graf energie](../../../../7-TimeSeries/1-Introduction/images/energy-plot.png)
+    ![graf spotřeby energie](../../../../translated_images/cs/energy-plot.5fdac3f397a910bc.webp)
 
-4. Nyní vykreslete první týden července 2014 zadáním jako vstup do `energy` ve formátu `[od data]: [do data]`:
+4. Nyní vykreslete první týden července 2014 tak, že jej předáte jako vstup do `energy` ve `[from date]: [to date]` vzorci:
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -162,23 +162,23 @@ Začněme vytvářet model časových řad pro předpověď budoucí spotřeby e
     plt.show()
     ```
 
-    ![červenec](../../../../7-TimeSeries/1-Introduction/images/july-2014.png)
+    ![červenec](../../../../translated_images/cs/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Krásný graf! Podívejte se na tyto grafy a zkuste určit některé z výše uvedených charakteristik. Co můžeme usoudit z vizualizace dat?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-V příští lekci vytvoříte ARIMA model pro vytvoření předpovědí.
+V příští lekci vytvoříte model ARIMA pro tvorbu předpovědí.
 
 ---
 
-## 🚀Výzva
+## 🚀 Výzva
 
-Vytvořte seznam všech odvětví a oblastí zkoumání, které by mohly těžit z předpovědi časových řad. Dokážete si představit aplikaci těchto technik v umění? V ekonometrice? Ekologii? Maloobchodu? Průmyslu? Financích? Kde ještě?
+Sepište všechna odvětví a oblasti výzkumu, která vás napadnou a kterým by prognózování časových řad mohlo prospět. Napadá vás využití těchto technik v umění? V ekonometrice? Ekologii? Maloobchodu? Průmyslu? Financích? Kde jinde?
 
-## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/quiz/42)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Ačkoli je zde nebudeme pokrývat, neuronové sítě se někdy používají k vylepšení klasických metod předpovědi časových řad. Přečtěte si o nich více [v tomto článku](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
+Ačkoli se jim zde nebudeme věnovat, neuronové sítě se někdy používají ke zdokonalení klasických metod prognózování časových řad. Přečtěte si o nich více [v tomto článku](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
 
 ## Zadání
 
@@ -186,5 +186,7 @@ Ačkoli je zde nebudeme pokrývat, neuronové sítě se někdy používají k vy
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

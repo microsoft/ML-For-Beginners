@@ -1,117 +1,117 @@
-# Teknikker inden for maskinlæring
+# Maskinlæringsteknikker
 
-Processen med at bygge, bruge og vedligeholde maskinlæringsmodeller og de data, de bruger, er en meget anderledes proces end mange andre udviklingsarbejdsflows. I denne lektion vil vi afmystificere processen og skitsere de vigtigste teknikker, du skal kende. Du vil:
+Processen med at udvikle, bruge og vedligeholde maskinlæringsmodeller og de data, de bruger, adskiller sig markant fra mange andre udviklingsarbejdsgange. I denne lektion afmystificerer vi processen og gennemgår de vigtigste teknikker, du skal kende. Du vil:
 
-- Forstå processerne, der ligger til grund for maskinlæring på et overordnet niveau.
-- Udforske grundlæggende begreber som 'modeller', 'forudsigelser' og 'træningsdata'.
+- Få en grundlæggende forståelse af processerne bag maskinlæring.
+- Udforske grundbegreber som 'modeller', 'forudsigelser' og 'træningsdata'.
 
-## [Quiz før forelæsning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/7)
 
-[![ML for beginners - Techniques of Machine Learning](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
+[![ML for begyndere – maskinlæringsteknikker](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
 
-> 🎥 Klik på billedet ovenfor for en kort video, der gennemgår denne lektion.
+> 🎥 Klik på billedet ovenfor for at se en kort video, der gennemgår denne lektion.
 
 ## Introduktion
 
-På et højt niveau består håndværket ved oprettelse af maskinlæringsprocesser (ML) af en række trin:
+På et overordnet plan består håndværket i at skabe maskinlæringsprocesser ((ML)) af en række trin:
 
-1. **Beslut dig for spørgsmålet**. De fleste ML-processer starter med at stille et spørgsmål, som ikke kan besvares af et simpelt betinget program eller en regelbaseret motor. Disse spørgsmål drejer sig ofte om forudsigelser baseret på en samling data.
-2. **Indsaml og forbered data**. For at kunne besvare dit spørgsmål har du brug for data. Kvaliteten og nogle gange også mængden af dine data vil afgøre, hvor godt du kan besvare dit oprindelige spørgsmål. Visualisering af data er en vigtig del af denne fase. Denne fase inkluderer også opdeling af data i en trænings- og testgruppe til at bygge en model.
-3. **Vælg en træningsmetode**. Afhængig af dit spørgsmål og karakteren af dine data skal du vælge, hvordan du vil træne en model for bedst at afspejle dine data og lave nøjagtige forudsigelser. Dette er den del af din ML-proces, der kræver specifik ekspertise og ofte en betydelig mængde eksperimenter.
-4. **Træn modellen**. Med dine træningsdata bruger du forskellige algoritmer til at træne en model til at genkende mønstre i dataene. Modellen kan benytte interne vægte, som kan justeres for at favorisere visse dele af dataene frem for andre for at bygge en bedre model.
-5. **Evaluér modellen**. Du bruger data, som modellen ikke har set før (dine testdata) fra dit samlede datasæt for at se, hvordan modellen præsterer.
-6. **Parametertuning**. Baseret på modellens præstation kan du gentage processen ved at bruge forskellige parametre eller variable, som styrer algoritmernes adfærd, der træner modellen.
-7. **Forudsig**. Brug nye input til at teste din modells nøjagtighed.
+1. **Beslut, hvilket spørgsmål du vil stille**. De fleste ML-processer starter med et spørgsmål, der ikke kan besvares med et simpelt program med betingelser eller en regelbaseret motor. Disse spørgsmål handler ofte om forudsigelser baseret på en samling data.
+2. **Indsaml og klargør data**. For at kunne besvare dit spørgsmål skal du bruge data. Kvaliteten og nogle gange mængden af dine data afgør, hvor godt du kan besvare dit oprindelige spørgsmål. Visualisering af data er en vigtig del af denne fase. Fasen omfatter også opdeling af dataene i en træningsgruppe og en testgruppe, som bruges til at bygge en model.
+3. **Vælg en træningsmetode**. Afhængigt af dit spørgsmål og dine datas karakter skal du vælge, hvordan du vil træne en model, så den bedst muligt afspejler dine data og kan lave præcise forudsigelser ud fra dem. Dette er den del af din ML-proces, der kræver særlig ekspertise og ofte en betydelig mængde eksperimentering.
+4. **Træn modellen**. Med dine træningsdata bruger du forskellige algoritmer til at træne en model i at genkende mønstre i dataene. Modellen kan udnytte interne vægte, der kan justeres, så bestemte dele af dataene vægtes højere end andre, hvilket bidrager til at skabe en bedre model.
+5. **Evaluer modellen**. Du bruger data, modellen aldrig har set før (dine testdata) fra den indsamlede datamængde for at se, hvordan modellen klarer sig.
+6. **Justering af parametre**. Ud fra modellens ydeevne kan du gentage processen med forskellige parametre eller variabler, der styrer, hvordan algoritmerne, som bruges til at træne modellen, opfører sig.
+7. **Lav forudsigelser**. Brug nye input til at teste modellens nøjagtighed.
 
-## Hvilket spørgsmål man skal stille
+## Hvilket spørgsmål skal du stille?
 
-Computere er særligt dygtige til at opdage skjulte mønstre i data. Denne egenskab er meget nyttig for forskere, som har spørgsmål om et givet domæne, som ikke let kan besvares ved at oprette en betingelsesbaseret regelsystem. Givet en aktuaropgave kan en dataforsker for eksempel konstruere håndlavede regler omkring dødeligheden for rygere kontra ikke-rygere.
+Computere er særligt gode til at finde skjulte mønstre i data. Denne evne er meget nyttig for forskere, der har spørgsmål om et bestemt område, som ikke nemt kan besvares ved at oprette en regelmotor baseret på betingelser. En dataforsker kunne for eksempel ud fra en aktuarmæssig opgave udarbejde regler for dødeligheden blandt rygere sammenlignet med ikke-rygere.
 
-Når mange andre variable bringes ind i ligningen, kan en ML-model imidlertid vise sig mere effektiv til at forudsige fremtidige dødelighedsrater baseret på tidligere sygehistorik. Et mere positivt eksempel kan være at lave vejrudsigter for april måned på et givet sted baseret på data, der inkluderer breddegrad, længdegrad, klimaforandringer, nærhed til havet, jetstrømmenes mønstre og mere.
+Når mange andre variabler inddrages, kan en ML-model imidlertid vise sig at være mere effektiv til at forudsige fremtidige dødelighedsrater på grundlag af tidligere helbredsoplysninger. Et mere muntert eksempel kunne være at forudsige vejret for april måned et bestemt sted ud fra data om breddegrad, længdegrad, klimaforandringer, afstand til havet, jetstrømmens mønstre med mere.
 
-✅ Dette [slide deck](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) om vejrmæssige modeller giver et historisk perspektiv på brug af ML i vejr-analyse.
+✅ Dette [diasæt](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) om vejrmodeller giver et historisk perspektiv på brugen af ML i vejranalyse.  
 
-## Opgaver før modellering
+## Opgaver før modelbygningen
 
-Før du går i gang med at bygge din model, er der flere opgaver, du skal gennemføre. For at teste dit spørgsmål og danne en hypotese baseret på en modells forudsigelser, skal du identificere og konfigurere flere elementer.
+Før du begynder at bygge din model, er der flere opgaver, du skal udføre. For at teste dit spørgsmål og opstille en hypotese baseret på en models forudsigelser skal du identificere og konfigurere flere elementer.
 
 ### Data
 
-For at kunne besvare dit spørgsmål med en vis sikkerhed har du brug for en god mængde data af den rette type. Der er to ting, du skal gøre på dette tidspunkt:
+For at kunne besvare dit spørgsmål med en vis sikkerhed skal du bruge en tilstrækkelig mængde data af den rette type. På dette trin skal du gøre to ting:
 
-- **Indsaml data**. Med tanke på den tidligere lektion om fairness i dataanalyse, skal du indsamle dine data med omhu. Vær opmærksom på kilderne til disse data, eventuelle iboende skævheder og dokumentér oprindelsen.
-- **Forbered data**. Der er flere trin i dataforberedelsesprocessen. Du kan have behov for at samle data og normalisere dem, hvis de kommer fra forskellige kilder. Du kan forbedre datakvaliteten og -mængden gennem forskellige metoder som konvertering af tekststrenge til tal (som vi gør i [Clustering](../../5-Clustering/1-Visualize/README.md)). Du kan også generere nye data baseret på de originale (som vi gør i [Classification](../../4-Classification/1-Introduction/README.md)). Du kan rense og redigere dataene (som vi vil gøre før [Web App](../../3-Web-App/README.md)-lektionen). Endelig kan du også have behov for at tilfældiggøre og blande dataene, afhængigt af dine træningsteknikker.
+- **Indsaml data**. Husk den foregående lektion om retfærdighed i dataanalyse, og indsaml dine data omhyggeligt. Vær opmærksom på datakilderne, eventuelle iboende skævheder, og dokumentér dataenes oprindelse.
+- **Klargør data**. Der er flere trin i processen med at klargøre data. Du skal måske samle dataene og normalisere dem, hvis de kommer fra forskellige kilder. Du kan forbedre dataenes kvalitet og mængde på forskellige måder, f.eks. ved at konvertere strenge til tal (som vi gør i [Klyngedannelse](../../5-Clustering/1-Visualize/README.md)). Du kan også generere nye data på grundlag af de oprindelige (som vi gør i [Klassifikation](../../4-Classification/1-Introduction/README.md)). Du kan rense og redigere dataene (som vi gør inden [Webappen](../../3-Web-App/README.md) -lektionen). Afhængigt af dine træningsteknikker skal du måske også gøre dataene tilfældige og blande dem.
 
-✅ Efter at have indsamlet og behandlet dine data, tag et øjeblik til at se, om deres form vil gøre det muligt for dig at adressere dit tiltænkte spørgsmål. Det kan være, at dataene ikke klarer sig godt i din givne opgave, som vi opdager i vores [Clustering](../../5-Clustering/1-Visualize/README.md)-lektioner!
+✅ Når du har indsamlet og behandlet dine data, så brug et øjeblik på at undersøge, om deres struktur gør det muligt at besvare det tilsigtede spørgsmål. Det kan vise sig, at dataene ikke egner sig godt til den pågældende opgave, som vi opdager i vores [Klyngedannelse](../../5-Clustering/1-Visualize/README.md) -lektioner!
 
-### Features og mål
+### Egenskaber og målvariabel
 
-En [feature](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) er en målbar egenskab ved dine data. I mange datasæt udtrykkes det som en kolonneoverskrift som 'dato', 'størrelse' eller 'farve'. Din feature-variabel, som oftest repræsenteres som `X` i kode, repræsenterer inputvariablen, der bruges til at træne en model.
+En [egenskab](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) er en målbar egenskab ved dine data. I mange datasæt vises den som en kolonneoverskrift, f.eks. 'dato', 'størrelse' eller 'farve'. Din egenskabsvariabel, som normalt repræsenteres som `X` i kode, er den inputvariabel, der bruges til at træne en model.
 
-Et mål er noget, du prøver at forudsige. Mål, som oftest repræsenteres som `y` i kode, repræsenterer svaret på det spørgsmål, du forsøger at stille til dine data: i december, hvilken **farve** græskar vil være billigst? i San Francisco, hvilke nabolag vil have den bedste ejendoms-**pris**? Nogle gange kaldes mål også for et label-attribut.
+En målvariabel er det, du forsøger at forudsige. Målvariablen, som normalt repræsenteres som `y` i kode, angiver svaret på det spørgsmål, du forsøger at stille til dine data: Hvilke græskar bliver billigst i december? Hvilke kvarterer i San Francisco får de bedste ejendoms- **pris** er? **pris**? Nogle gange kaldes målvariablen også en labelattribut.
 
-### Valg af din feature-variabel
+### Valg af egenskabsvariabel
 
-🎓 **Feature Selection og Feature Extraction** Hvordan ved du, hvilken variabel du skal vælge, når du bygger en model? Du går sandsynligvis igennem en proces med feature selection eller feature extraction for at vælge de rigtige variable til den mest præsterende model. Det er dog ikke det samme: "Feature extraction skaber nye features ud fra funktioner af de oprindelige features, mens feature selection returnerer et underudvalg af features." ([kilde](https://wikipedia.org/wiki/Feature_selection))
+🎓 **Valg og udtræk af egenskaber** Hvordan ved du, hvilken variabel du skal vælge, når du bygger en model? Du vil sandsynligvis gennemgå en proces med valg eller udtræk af egenskaber for at finde de rette variabler til den bedst mulige model. Det er dog ikke det samme: "Udtræk af egenskaber skaber nye egenskaber ud fra funktioner af de oprindelige egenskaber, mens valg af egenskaber returnerer et delmængde af egenskaberne." ([kilde](https://wikipedia.org/wiki/Feature_selection))
 
 ### Visualisér dine data
 
-En vigtig del af dataforskerens værktøjskasse er evnen til at visualisere data ved hjælp af flere fremragende biblioteker som Seaborn eller MatPlotLib. At repræsentere dine data visuelt kan give dig mulighed for at opdage skjulte sammenhænge, som du kan udnytte. Dine visualiseringer kan også hjælpe dig med at opdage skævhed eller ubalancerede data (som vi opdager i [Classification](../../4-Classification/2-Classifiers-1/README.md)).
+En vigtig del af en dataforskers værktøjskasse er muligheden for at visualisere data ved hjælp af flere fremragende biblioteker, såsom Seaborn eller MatPlotLib. En visuel fremstilling af dine data kan hjælpe dig med at finde skjulte korrelationer, som du kan udnytte. Visualiseringerne kan også hjælpe dig med at opdage skævheder eller ubalancerede data (som vi opdager i [Klassifikation](../../4-Classification/2-Classifiers-1/README.md)).
 
-### Del dit datasæt
+### Opdel dit datasæt
 
-Inden træning skal du opdele dit datasæt i to eller flere dele af ulige størrelse, som stadig repræsenterer dataene godt.
+Før træningen skal du opdele datasættet i to eller flere dele af forskellig størrelse, som stadig repræsenterer dataene godt.
 
-- **Træning**. Denne del af datasættet bruges til at træne din model. Denne del udgør størstedelen af det oprindelige datasæt.
-- **Test**. Et testdatasæt er en uafhængig gruppe af data, ofte udtaget fra det oprindelige datasæt, som du bruger til at bekræfte bygningens models præstation.
-- **Validering**. Et valideringssæt er en mindre uafhængig gruppe af eksempler, som du bruger til at finjustere modellens hyperparametre eller arkitektur for at forbedre modellen. Afhængigt af størrelsen på dine data og spørgsmålet, du stiller, behøver du måske ikke bygge dette tredje sæt (som vi noterer i [Time Series Forecasting](../../7-TimeSeries/1-Introduction/README.md)).
+- **Træning**. Denne del af datasættet tilpasses modellen for at træne den. Dette sæt udgør størstedelen af det oprindelige datasæt.
+- **Test**. Et testdatasæt er en uafhængig gruppe data, ofte indsamlet fra de oprindelige data, som du bruger til at bekræfte den byggede models ydeevne.
+- **Validering**. Et valideringssæt er en mindre, uafhængig gruppe eksempler, som du bruger til at justere modellens hyperparametre eller arkitektur for at forbedre modellen. Afhængigt af dine datas størrelse og det spørgsmål, du stiller, behøver du måske ikke at oprette dette tredje sæt (som vi bemærker i [Tidsserieprognoser](../../7-TimeSeries/1-Introduction/README.md)).
 
-## Bygning af en model
+## Byg en model
 
-Ved hjælp af dine træningsdata er dit mål at bygge en model eller en statistisk repræsentation af dine data ved hjælp af forskellige algoritmer til at **træne** den. Træning af en model udsætter den for data og tillader den at lave antagelser om opfattede mønstre, den opdager, validerer og accepterer eller afviser.
+Ved hjælp af dine træningsdata er målet at bygge en model, eller en statistisk repræsentation af dine data, med forskellige algoritmer for at **træne** den. Når en model trænes, eksponeres den for data, så den kan danne antagelser om de mønstre, den ser ud til at finde, validere dem og acceptere eller afvise dem.
 
-### Beslut dig for en træningsmetode
+### Vælg en træningsmetode
 
-Afhængigt af dit spørgsmål og karakteren af dine data vælger du en metode til at træne den. Hvis du går igennem [Scikit-learn's dokumentation](https://scikit-learn.org/stable/user_guide.html) - som vi bruger i dette kursus - kan du udforske mange måder at træne en model på. Afhængigt af din erfaring kan du være nødt til at prøve flere forskellige metoder for at bygge den bedste model. Du vil sandsynligvis gennemgå en proces, hvor dataforskere evaluerer en modells præstation ved at fodre den med uanset data, tjekke for nøjagtighed, bias og andre problemstillinger, der nedbryder kvalitet, og vælge den mest passende træningsmetode til den givne opgave.
+Afhængigt af dit spørgsmål og dine datas karakter vælger du en metode til at træne modellen. Ved at gennemgå [Scikit-learns dokumentation](https://scikit-learn.org/stable/user_guide.html) – som vi bruger på dette kursus – kan du udforske mange måder at træne en model på. Afhængigt af din erfaring skal du måske prøve flere forskellige metoder for at bygge den bedste model. Du vil sandsynligvis gennemgå en proces, hvor dataforskere vurderer en models ydeevne ved at tilføre den data, den ikke har set før, kontrollere nøjagtighed, skævhed og andre problemer, der forringer kvaliteten, og vælge den mest passende træningsmetode til opgaven.
 
 ### Træn en model
 
-Bevæbnet med dine træningsdata er du klar til at 'fitte' den for at skabe en model. Du vil bemærke, at du i mange ML-biblioteker finder koden 'model.fit' - det er på dette tidspunkt, at du sender din feature-variabel som en værdiarray (normalt 'X') og en målvariabel (normalt 'y').
+Når du har dine træningsdata, er du klar til at 'tilpasse' dem for at skabe en model. Du vil bemærke, at mange ML-biblioteker indeholder koden 'model.fit' – det er på dette tidspunkt, du sender din egenskabsvariabel ind som en matrix af værdier (normalt 'X') og en målvariabel (normalt 'y').
 
-### Evaluér modellen
+### Evaluer modellen
 
-Når træningsprocessen er færdig (det kan tage mange iterationer, eller 'epochs', at træne en stor model), vil du kunne evaluere modellens kvalitet ved at bruge testdata til at måle dens præstation. Disse data er en delmængde af de oprindelige data, som modellen ikke tidligere har analyseret. Du kan udskrive en tabel med metrikker om modellens kvalitet.
+Når træningsprocessen er fuldført (det kan kræve mange gentagelser eller 'epoker' at træne en stor model), kan du evaluere modellens kvalitet ved at bruge testdata til at måle dens ydeevne. Disse data er en delmængde af de oprindelige data, som modellen ikke tidligere har analyseret. Du kan udskrive en tabel med målinger af modellens kvalitet.
 
-🎓 **Model fitting**
+🎓 **Tilpasning af modellen**
 
-I forbindelse med maskinlæring refererer model fitting til nøjagtigheden af modellens underliggende funktion, mens den forsøger at analysere data, den ikke er bekendt med.
+Inden for maskinlæring henviser tilpasning af en model til, hvor præcist modellens underliggende funktion analyserer data, den ikke kender.
 
-🎓 **Underfitting** og **overfitting** er almindelige problemer, der reducerer modellens kvalitet, fordi modellen enten passer ikke godt nok eller for godt. Det får modellen til at lave forudsigelser, som enten er for tæt forbundet med eller for løst forbundet med træningsdataene. En overfit model forudsiger træningsdata for godt, fordi den har lært detaljerne og støjen i dataene for godt. En underfit model er ikke præcis, da den hverken kan analysere sine træningsdata korrekt eller data, den ikke har 'set' endnu.
+🎓 **Undertilpasning** og **overtilpasning** er almindelige problemer, der forringer modellens kvalitet, fordi modellen enten tilpasses for lidt eller for meget. Det får modellen til at lave forudsigelser, der enten ligger for tæt på eller for langt fra træningsdataene. En overtilpasset model forudsiger træningsdataene alt for godt, fordi den har lært dataenes detaljer og støj for godt. En undertilpasset model er upræcis, fordi den hverken kan analysere træningsdataene eller data, den endnu ikke har 'set', nøjagtigt.
 
-![overfitting model](../../../../translated_images/da/overfitting.1c132d92bfd93cb6.webp)
+![overtilpasset model](../../../../translated_images/da/overfitting.1c132d92bfd93cb6.webp)
 > Infografik af [Jen Looper](https://twitter.com/jenlooper)
 
-## Parametertuning
+## Justering af parametre
 
-Når din indledende træning er færdig, kan du se på modellens kvalitet og overveje at forbedre den ved at justere dens 'hyperparametre'. Læs mere om processen [i dokumentationen](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
+Når den indledende træning er fuldført, skal du undersøge modellens kvalitet og overveje at forbedre den ved at justere dens 'hyperparametre'. Læs mere om processen [i dokumentationen](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
 
 ## Forudsigelse
 
-Dette er øjeblikket, hvor du kan bruge helt nye data til at teste din modells nøjagtighed. I en 'anvendt' ML-sammenhæng, hvor du bygger webressourcer til at bruge modellen i produktion, kan denne proces involvere at indsamle brugerinput (for eksempel et tryk på en knap) for at sætte en variabel og sende den til modellen for inferens eller evaluering.
+Nu kan du bruge helt nye data til at teste modellens nøjagtighed. I en 'anvendt' ML-sammenhæng, hvor du bygger webelementer, der bruger modellen i produktion, kan processen indebære indsamling af brugerinput (f.eks. et tryk på en knap) for at angive en variabel og sende den til modellen til inferens eller evaluering.
 
-I disse lektioner vil du opdage, hvordan du bruger disse trin til at forberede, bygge, teste, evaluere og forudsige – alle gestusserne af en dataforsker og mere, efterhånden som du skrider frem i din rejse mod at blive en 'full stack' ML-ingeniør.
+I disse lektioner lærer du at bruge disse trin til at klargøre, bygge, teste, evaluere og lave forudsigelser – alle en dataforskers arbejdsopgaver og mere til – mens du fortsætter din rejse mod at blive ML-ingeniør med kompetencer inden for hele stakken.
 
 ---
 
 ## 🚀Udfordring
 
-Tegn et flowdiagram, der afspejler trinnene for en ML-udøver. Hvor ser du dig selv lige nu i processen? Hvor forudser du, at du vil finde vanskeligheder? Hvad virker let for dig?
+Tegn et rutediagram, der viser trinene i en ML-praktikers arbejde. Hvor i processen befinder du dig lige nu? Hvor tror du, du vil støde på vanskeligheder? Hvad virker nemt for dig?
 
-## [Quiz efter forelæsning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/8)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Søg online efter interviews med dataforskere, der diskuterer deres daglige arbejde. Her er [et](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
+Søg online efter interviews med dataforskere, der fortæller om deres daglige arbejde. Her er [ét](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
 
 ## Opgave
 
@@ -120,6 +120,6 @@ Søg online efter interviews med dataforskere, der diskuterer deres daglige arbe
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

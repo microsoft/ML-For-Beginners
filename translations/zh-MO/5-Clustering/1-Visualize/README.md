@@ -1,116 +1,115 @@
-# 叢集分析簡介
+# 聚類簡介
 
-叢集分析是一種假設資料集沒有標籤或其輸入未與預定義輸出相匹配的[無監督學習](https://wikipedia.org/wiki/Unsupervised_learning)。它使用各種演算法來篩選未標記的資料，並根據資料中辨識出的模式提供分組。
+聚類是一種 [非監督式學習](https://wikipedia.org/wiki/Unsupervised_learning) ，它假設資料集沒有標籤，或輸入資料與預先定義的輸出資料並不匹配。聚類會使用各種演算法分析未標記的資料，並根據從資料中辨識出的模式進行分組。 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![PSquare 的《No One Like You》](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 點擊上方圖片觀看影片。在您學習使用叢集進行機器學習時，享受一些奈及利亞舞廳曲目 — 這是 PSquare 於 2014 年的高評價歌曲。
+> 🎥 點擊上方圖片觀看影片。學習機器學習中的聚類時，不妨欣賞一些尼日利亞舞廳音樂——這是 PSquare 於 2014 年推出的一首高評價歌曲。
 
-## [課前測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### 簡介
 
-[叢集分析](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) 對於資料探索非常有用。讓我們看看它是否能幫助發掘奈及利亞觀眾聽音樂的趨勢和模式。
+[聚類](https://doi.org/10.1007/978-0-387-30164-8_124) 對探索資料非常有用。看看它能否幫助我們發現尼日利亞聽眾消費音樂的趨勢和模式。
 
-✅ 花一分鐘思考叢集分析的用途。在現實生活中，叢集分析就像當你有一堆待整理的衣物，得為家人的衣服分類🧦👕👖🩲。在資料科學中，叢集分析出現在嘗試分析使用者喜好或決定任何未標籤資料集的特徵時。某種程度上，叢集分析幫助整理混亂，像整理襪子抽屜一樣。
+✅ 花一分鐘想想聚類的用途。日常生活中，當你面對一堆待洗衣物，需要把家人的衣服分類時 🧦👕👖🩲，就會用到聚類。在數據科學中，分析使用者偏好，或判斷任何未標記資料集的特徵時，也會用到聚類。某程度上，聚類有助理清混亂，就像整理襪子抽屜一樣。
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![機器學習簡介](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 點擊上方圖片觀看影片：MIT 的 John Guttag 介紹叢集分析
+> 🎥 點擊上方圖片觀看影片：MIT 的 John Guttag 介紹聚類
 
-在專業環境中，叢集可用於決定像市場細分，例如判斷不同年齡層購買哪些商品。另一種用途是異常檢測，可能用於從信用卡交易資料中偵測詐騙。您也可以使用叢集分析判定醫學掃描中的腫瘤。
+在專業環境中，聚類可用於判斷市場細分情況，例如了解哪些年齡組別會購買哪些商品。另一種用途是異常偵測，例如從信用卡交易資料集中偵測欺詐。你也可以使用聚類，從一批醫學掃描圖像中找出腫瘤。 
 
-✅ 想想您可能在哪些銀行、電子商務或商業情境中遇過叢集分析。
+✅ 花一分鐘想想，你可能曾在哪些實際情境中接觸過聚類，例如銀行、電子商務或商業環境。
 
-> 🎓 有趣的是，叢集分析起源於 1930 年代的人類學和心理學領域。您能想像它當時是如何被使用的嗎？
+> 🎓 有趣的是，聚類分析起源於 1930 年代的人類學和心理學領域。你能想像當時人們會如何使用它嗎？
 
-另外，您也可以用來分群搜尋結果 — 例如依購物連結、圖片或評論分組。當您擁有龐大資料集，想要降低維度並對其進行更細緻分析時，叢集分析十分有用，因此該技術可以在建構其他模型前，用於了解資料。
+你也可以用聚類來整理搜尋結果，例如按購物連結、圖片或評論分類。當你有大型資料集，想要縮減資料並進行更深入細緻的分析時，聚類就很有用。因此，在建立其他模型之前，可以先用這種技術了解資料。
 
-✅ 將資料組織成叢集後，您會賦予其叢集 ID。這技術在保護資料集隱私時很有用；您可以用叢集 ID 來指代資料點，而不是用更具揭露性的可識別資料。您能想到其他為何會用叢集 ID 來識別叢集，而非其他元素的理由嗎？
+✅ 將資料整理成群集後，你會為它指定一個群集 ID。若要保護資料集的私隱，這種技術也很有用；你可以改為用群集 ID 指代某個資料點，而非使用更容易識別身分的資料。你能想到其他原因，解釋為何要用群集 ID，而不是群集中的其他元素來識別它嗎？
 
-透過此 [學習模組](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott) 深入瞭解叢集技術。
+透過這個課程模組，進一步了解聚類技術： [學習模組](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## 聚類入門
 
-## 叢集分析入門
+[Scikit-learn 提供大量](https://scikit-learn.org/stable/modules/clustering.html) 聚類方法。你選用的方法取決於使用情境。根據說明文件，每種方法都有不同優點。以下是 Scikit-learn 支援的方法及其適用情境的簡化表格：
 
-[Scikit-learn 提供多種](https://scikit-learn.org/stable/modules/clustering.html)進行叢集分析的方法。您選擇的類型將取決於您的使用案例。根據文件，每種方法都有不同的好處。以下是一個簡化的 Scikit-learn 支援方法及其適用案例的表格：
-
-| 方法名稱                      | 使用場景                                                               |
+| 方法名稱                  | 使用情境                                                               |
 | :--------------------------- | :--------------------------------------------------------------------- |
-| K-Means                      | 一般用途，歸納式                                                       |
-| 親和力傳播 (Affinity propagation) | 多個、不均等叢集，歸納式                                               |
-| 均值漂移 (Mean-shift)         | 多個、不均等叢集，歸納式                                               |
-| 光譜叢集 (Spectral clustering) | 少量、均等叢集，傳導式                                                 |
-| Ward 階層式叢集              | 多個、受限叢集，傳導式                                                 |
-| 凝聚叢集 (Agglomerative clustering) | 多個、受限、非歐幾里得距離，傳導式                                     |
-| DBSCAN                       | 非平面幾何、不均整叢集，傳導式                                         |
-| OPTICS                       | 非平面幾何、多密度不均整叢集，傳導式                                   |
-| 高斯混合 (Gaussian mixtures)  | 平面幾何，歸納式                                                       |
-| BIRCH                        | 大型資料集含異常值，歸納式                                             |
+| K-Means                      | 一般用途、歸納式                                             |
+| 親和力傳播         | 多個、不均勻的群集、歸納式                                       |
+| Mean-shift                   | 多個、不均勻的群集、歸納式                                       |
+| 譜聚類          | 少量、均勻的群集、轉導式                                       |
+| Ward 階層式聚類 | 多個、受約束的群集、轉導式                               |
+| 凝聚式聚類     | 多個、受約束、非歐幾里得距離、轉導式               |
+| DBSCAN                       | 非平坦幾何形狀、不均勻的群集、轉導式                       |
+| OPTICS                       | 非平坦幾何形狀、密度不一的群集、轉導式 |
+| 高斯混合模型            | 平坦幾何形狀、歸納式                                               |
+| BIRCH                        | 含離群值的大型資料集、歸納式                                 |
 
-> 🎓 我們如何創建叢集與如何將資料點組成群組息息相關。讓我們解釋一些詞彙：
+> 🎓 群集的建立方式，與我們如何將資料點集合並分組有很大關係。讓我們來了解一些術語：
 >
-> 🎓 [‘傳導式’ vs. ‘歸納式’](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [「轉導式」與「歸納式」](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> 傳導推理是從觀察到的訓練案例直接映射到特定測試案例。歸納推理則是從訓練案例推導一般規則，然後將規則應用於測試案例。
+> 轉導式推論是根據觀察到的訓練案例推導而來，並對應至特定測試案例。歸納式推論則是根據訓練案例推導一般規則，然後才將這些規則應用於測試案例。 
 > 
-> 例如：假設您有一個資料集只有部分標註。某些是“黑膠唱片”，某些是“CD”，有些沒標。您的工作是給沒標的資料打標。採用歸納法，您會訓練出一個模型來尋找“黑膠唱片”和“CD”，並將這些標籤套用到未標記資料上。這種方法會難以辨認“卡帶”。傳導法則較有效，因為它透過將相似物品群聚再將標籤賦予群集。在這個案例中，叢集可能會反映“圓形樂器”和“方形樂器”等群組。
+> 舉例來說：想像你有一個只標記了部分資料的資料集。有些項目是「黑膠唱片」，有些是「CD」，有些則是空白。你的工作是為空白項目加上標籤。如果採用歸納式方法，你會訓練模型辨認「黑膠唱片」和「CD」，再將這些標籤套用至未標記資料。這種方法難以將實際上的「卡式帶」分類。相較之下，轉導式方法能更有效處理這些未知資料，因為它會先將相似項目分組，再為群組加上標籤。在這種情況下，群集可能代表「圓形的音樂物品」和「方形的音樂物品」。 
 > 
-> 🎓 [‘非平面’ vs. ‘平面’幾何](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [「非平坦」與「平坦」幾何形狀](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> 取自數學術語，非平面與平面幾何指的是透過“平面”（[歐幾里得](https://wikipedia.org/wiki/Euclidean_geometry)）或“非平面”（非歐幾里得）幾何方法測量點間距離。
+> 「非平坦」與「平坦」幾何形狀源自數學術語，指的是以「平坦」的 ([歐幾里得](https://wikipedia.org/wiki/Euclidean_geometry)) 或「非平坦」的 (非歐幾里得) 幾何方法來量度點與點之間的距離。 
 >
-> 這裡的“平面”指的是歐幾里得幾何（部分一樣是“平面”幾何），而非平面指非歐幾里得幾何。幾何與機器學習相關的原因是，它們都根植於數學，必須有共通方式來測量叢集中點間距離，而這可用平面或非平面方式決定，視資料性質而定。[歐幾里得距離](https://wikipedia.org/wiki/Euclidean_distance) 是測量兩點間線段長度。[非歐幾里得距離](https://wikipedia.org/wiki/Non-Euclidean_geometry) 是沿曲線測量。若您的視覺化資料似乎不在平面上，您可能需要用專門演算法處理它。
+>這裡的「平坦」指歐幾里得幾何 (其中部分內容會以「平面」幾何教授)；而「非平坦」則指非歐幾里得幾何。幾何與機器學習有甚麼關係？這兩個領域都以數學為基礎，因此必定有共同的方法來量度群集中各點之間的距離。視乎資料的性質，可以用「平坦」或「非平坦」的方式量度。 [歐幾里得距離](https://wikipedia.org/wiki/Euclidean_distance) 是兩點之間線段的長度。 [非歐幾里得距離](https://wikipedia.org/wiki/Non-Euclidean_geometry) 則沿曲線量度。如果將資料視覺化後，發現它似乎不在平面上，你可能需要使用專門的演算法來處理。
 >
-![Flat vs Nonflat Geometry Infographic](../../../../translated_images/zh-MO/flat-nonflat.d1c8c6e2a96110c1.webp)
-> 圖解由 [Dasani Madipalli](https://twitter.com/dasani_decoded) 提供
+![平坦與非平坦幾何資訊圖](../../../../translated_images/zh-MO/flat-nonflat.d1c8c6e2a96110c1.webp)
+> 資訊圖由 [Dasani Madipalli 製作](https://twitter.com/dasani_decoded)
 > 
-> 🎓 [‘距離’](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [「距離」](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> 叢集定義依其距離矩陣，例如點之間的距離。這距離可有多種測量方式。歐幾里得叢集以點值的平均數來定義，包含“質心”或中心點。距離即為每點到質心的距離。非歐幾里得距離則指“叢集中心點”（clustroid），即與其他點距離最接近的點，而clustroid可用不同方式定義。
+> 群集由其距離矩陣定義，例如各點之間的距離。距離可以用幾種方式量度。歐幾里得群集以點值的平均值定義，並包含一個「質心」或中心點。因此，距離是以到該質心的距離量度。非歐幾里得距離則涉及「群集中心點」（clustroid），也就是最接近其他點的點。群集中心點也有多種定義方式。
 > 
-> 🎓 [‘受限’](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [「受約束」](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [受限叢集](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) 將“半監督”學習引入此無監督方法。點與點之間關係被標記為“不可連結”或“必須連結”，對資料集施加規則。
+> [受約束聚類](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) 將「半監督式」學習引入這種非監督式方法。各點之間的關係會標記為「不能連結」或「必須連結」，從而為資料集施加一些規則。
 >
-> 例如：若演算法被放開在無標或半標資料上，產生的叢集質量可能不佳。以上例，叢集可能會分組“圓形音樂物品”、“方形音樂物品”、“三角物品”及“餅乾”。若給予限制或規則（如“物品必須為塑膠材質”、“物品需能產生音樂”），有助於‘受限’演算法作出更好選擇。
+>舉例來說：如果讓演算法自由處理一批未標記或部分標記的資料，所產生的群集可能品質欠佳。在上面的例子中，群集可能會將資料分為「圓形的音樂物品」、「方形的音樂物品」、「三角形物品」和「餅乾」。如果提供一些限制或規則，要求演算法遵守 (「物品必須由塑膠製成」、「物品必須能夠發出音樂」) 就能幫助「限制」演算法，讓它作出更好的選擇。
 > 
-> 🎓 密度
+> 🎓「密度」
 > 
-> “嘈雜”資料被視為“密集”。叢集中各點間距離受密度影響可能較為稠密或擁擠，故需用適當叢集方法分析。[這篇文章](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) 比較使用 K-Means 與 HDBSCAN 演算法探討有不均密度的嘈雜資料集的差異。
+> 「嘈雜」的資料會被視為「密集」。檢視各群集中的點與點之間的距離後，可能會發現資料密度有高有低，也就是有些地方更「擁擠」，因此需要使用合適的聚類方法來分析這些資料。 [這篇文章](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) 說明了使用 K-Means 聚類與 HDBSCAN 演算法探索群集密度不均的嘈雜資料集時，兩者有何分別。
 
-## 叢集演算法
+## 聚類演算法
 
-叢集演算法有超過 100 種，其使用依賴於資料特性。我們來介紹幾種主要的：
+聚類演算法超過 100 種，如何使用取決於手頭資料的性質。讓我們討論幾種主要方法：
 
-- <strong>階層式叢集</strong>。若物件以與鄰近物件的距離分類，而非較遠物件，則根據成員與其他物件的距離形成叢集。Scikit-learn 的凝聚叢集即為階層式。
+- <strong>階層式聚類</strong>. 如果物件是根據與附近物件的接近程度，而不是與較遠物件的接近程度來分類，群集便會根據成員彼此之間的距離形成。Scikit-learn 的凝聚式聚類屬於階層式聚類。
 
-   ![Hierarchical clustering Infographic](../../../../translated_images/zh-MO/hierarchical.bf59403aa43c8c47.webp)
-   > 圖解由 [Dasani Madipalli](https://twitter.com/dasani_decoded) 提供
+   ![階層式聚類資訊圖](../../../../translated_images/zh-MO/hierarchical.bf59403aa43c8c47.webp)
+   > 資訊圖由 [Dasani Madipalli 製作](https://twitter.com/dasani_decoded)
 
-- <strong>質心叢集</strong>。此流行演算法需選擇“k”，即要形成的叢集數，之後演算法決定叢集中心點並將資料聚集於此。 [K-means 叢集](https://wikipedia.org/wiki/K-means_clustering) 是質心叢集的流行版本。中心由最近的平均數決定，因此名稱。使叢集平方距離最小化。
+- <strong>質心聚類</strong>. 這種熱門演算法需要選定「k」，即要形成的群集數量。之後，演算法會找出群集的中心點，並將周邊資料聚集起來。 [K-means 聚類](https://wikipedia.org/wiki/K-means_clustering) 是常見的質心聚類方法。中心點由最近的平均值決定，因此得名。群集內的平方距離會被最小化。
 
-   ![Centroid clustering Infographic](../../../../translated_images/zh-MO/centroid.097fde836cf6c918.webp)
-   > 圖解由 [Dasani Madipalli](https://twitter.com/dasani_decoded) 提供
+   ![質心聚類資訊圖](../../../../translated_images/zh-MO/centroid.097fde836cf6c918.webp)
+   > 資訊圖由 [Dasani Madipalli 製作](https://twitter.com/dasani_decoded)
 
-- <strong>分布式叢集</strong>。基於統計模型，此叢集法側重於決定資料點屬於叢集的機率，並相應指派。高斯混合方法屬於此類。
+- <strong>分佈式聚類</strong>. 分佈式聚類以統計建模為基礎，著重判斷某個資料點屬於某個群集的機率，並據此進行分類。高斯混合方法便屬於這一類。
 
-- <strong>密度式叢集</strong>。資料點依其密度或彼此分佈群組指派至叢集。遠離群組的資料點視為離群值或雜訊。DBSCAN、均值漂移和 OPTICS 屬此類。
+- <strong>密度式聚類</strong>. 資料點會根據密度，或彼此聚集的情況分配至不同群集。遠離群組的資料點會被視為離群值或雜訊。DBSCAN、Mean-shift 和 OPTICS 都屬於這類聚類方法。
 
-- <strong>格狀叢集</strong>。針對多維資料集創建格狀，資料依格格劃分進而形成叢集。
+- <strong>網格式聚類</strong>. 對於多維資料集，會先建立網格，再將資料分配到網格的各個儲存格中，從而形成群集。
 
-## 練習 - 叢集您的資料
+## 練習——將資料分群
 
-叢集分析技術在視覺化時特別有幫助，現在開始視覺化我們的音樂資料。這練習將協助我們決定針對此資料最有效的叢集方法。
+適當的視覺化能大大提升聚類技術的效果，因此讓我們開始將音樂資料視覺化。這項練習會幫助我們判斷，哪種聚類方法最適合這些資料的特性。
 
-1. 開啟此資料夾內的 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) 檔案。
+1. 開啟此資料夾中的 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) 檔案。
 
-1. 匯入 `Seaborn` 套件以便良好資料視覺化。
+1. 匯入 `Seaborn` 套件，以便進行良好的資料視覺化。
 
     ```python
     !pip install seaborn
     ```
 
-1. 附加 [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv) 中的歌曲資料。載入一些關於歌曲的資料框（dataframe）。準備透過匯入圖書館並列印資料來探索它：
+1. 從 [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv)匯入歌曲資料。載入包含歌曲資料的資料框。匯入程式庫並輸出資料，為探索資料做好準備：
 
     ```python
     import matplotlib.pyplot as plt
@@ -120,7 +119,7 @@
     df.head()
     ```
 
-    查看前幾行資料：
+    查看資料的首幾行：
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -130,13 +129,13 @@
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. 獲取 dataframe 的一些資訊，呼叫 `info()`：
+1. 取得一些有關資料框的資訊，呼叫 `info()`:
 
     ```python
     df.info()
     ```
 
-   輸出看起來像這樣：
+   輸出結果如下：
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -164,13 +163,13 @@
     memory usage: 66.4+ KB
     ```
 
-1. 透過呼叫 `isnull()` 並驗證總和為 0 來再次檢查是否有缺失值：
+1. 透過呼叫再次檢查是否有空值 `isnull()` 並確認總和為 0：
 
     ```python
     df.isnull().sum()
     ```
 
-    情況良好：
+    看來不錯：
 
     ```output
     name                0
@@ -192,26 +191,26 @@
     dtype: int64
     ```
 
-1. 描述資料：
+1. 描述數據：
 
     ```python
     df.describe()
     ```
 
-    |       | release_date | length      | popularity | danceability | acousticness | energy   | instrumentalness | liveness | loudness  | speechiness | tempo      | time_signature |
+    |       | release_date | 長度      | 受歡迎程度 | 舞蹈性 | 原聲度 | 能量   | 純器樂度 | 現場感 | 響度  | 語音性 | 速度      | time_signature |
     | ----- | ------------ | ----------- | ---------- | ------------ | ------------ | -------- | ---------------- | -------- | --------- | ----------- | ---------- | -------------- |
-    | count | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
-    | mean  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
-    | std   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
-    | min   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
+    | 計數 | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
+    | 平均值  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
+    | 標準差   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
+    | 最小值   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
     | 25%   | 2014         | 199305      | 0          | 0.681        | 0.089525     | 0.669    | 0                | 0.07565  | -6.29875  | 0.0591      | 102.96125  | 4              |
     | 50%   | 2016         | 218509      | 13         | 0.761        | 0.2205       | 0.7845   | 0.000004         | 0.1035   | -4.5585   | 0.09795     | 112.7145   | 4              |
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
-    | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
+    | 最大值   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 如果我們正在使用叢集分析，一種無監督且不需要標籤資料的方法，為什麼要顯示帶標籤的資料？在資料探索階段，它們很有用，但叢集演算法本身並不需要這些標籤。你也可以直接移除欄位名稱，並以欄位編號來引用資料。
+> 🤔 如果我們正在使用聚類這種不需要已標記數據的非監督式方法，為甚麼要以標籤顯示這些數據？在數據探索階段，標籤很有用，但聚類演算法並不需要它們也能運作。你也可以移除欄標題，改用欄編號來識別數據。 
 
-觀察資料的一般數值。注意 popularity 可以是 '0'，代表歌曲沒有排名。稍後讓我們先移除這些。
+看看數據的大致數值。請注意，受歡迎程度可以是「0」，代表歌曲沒有排名。我們稍後會將這些歌曲移除。
 
 1. 使用條形圖找出最受歡迎的音樂類型：
 
@@ -225,13 +224,13 @@
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/zh-MO/popular.9c48d84b3386705f.webp)
+    ![最受歡迎](../../../../translated_images/zh-MO/popular.9c48d84b3386705f.webp)
 
-✅ 如果你想看更多熱門值，請將上方的 `[:5]` 改成更大的數字，或者移除它來查看全部。
+✅ 如果想查看更多排名靠前的項目，請將 top `[:5]` 改成較大的值，或移除它以查看全部。
 
-注意：當熱門類型顯示為 'Missing'，代表 Spotify 沒有給它分類，因此我們將剔除這些。
+請注意，若排名第一的音樂類型標示為「Missing」，表示 Spotify 並未為它分類，因此我們將它移除。
 
-1. 移除缺失資料，透過篩選掉
+1. 篩選並移除缺失數據
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -242,15 +241,17 @@
     plt.title('Top genres',color = 'blue')
     ```
 
-    現在重新檢查類型：
+    現在再次檢查音樂類型：
 
     ![most popular](../../../../translated_images/zh-MO/all-genres.1d56ef06cefbfcd6.webp)
 
-1. 截至目前，前三名音樂類型主導這份資料集。我們將專注於 `afro dancehall`、`afropop` 和 `nigerian pop`，並進一步篩選資料，移除 popularity 為 0 的資料（意即在資料集中未被分類為有排名的歌曲，可視為噪音）：
+1. 排名前三的音樂類型在這個數據集中遠遠佔據主導地位。我們集中分析 `afro dancehall`, `afropop`和 `nigerian pop`，並進一步篩選數據集，移除受歡迎程度為 0 的項目 (這表示它們在數據集中沒有受歡迎程度分類；就我們的用途而言，可視為雜訊):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -258,7 +259,7 @@
     plt.title('Top genres',color = 'blue')
     ```
 
-1. 快速檢測資料是否有特別強的相關性：
+1. 快速測試一下，看看數據之間是否存在特別強的相關性：
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -266,21 +267,21 @@
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/zh-MO/correlation.a9356bb798f5eea5.webp)
+    ![相關性](../../../../translated_images/zh-MO/correlation.a9356bb798f5eea5.webp)
 
-    唯一明顯相關的是 `energy` 和 `loudness`，這並不令人意外，因為音量大的音樂通常充滿活力。其餘的相關性則較弱。看看叢集演算法如何處理這些資料會很有趣。
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 請注意，相關性不代表因果關係！我們有相關性的證據，但沒有因果的證明。這個[有趣的網站](https://tylervigen.com/spurious-correlations)有許多視覺範例強調這點。
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-在這份資料中，歌曲的受歡迎度與舞蹈感是否呈現任何收斂趨勢？FacetGrid 展示了無論類型如何，皆有同心圓排列的情況。難道尼日利亞音樂品味在舞蹈感上達到某個共識層次？
+在這個數據集中，歌曲的感知受歡迎程度與舞蹈性是否有任何趨同現象？FacetGrid 顯示有一些同心圓排列在一起，而且不受音樂類型影響。對這種音樂類型而言，尼日利亞人的品味是否會在某個舞蹈性水平上趨於一致？  
 
-✅ 嘗試不同的資料點（energy、loudness、speechiness）及更多或不同的音樂類型。你能發現什麼？請查看 `df.describe()` 表格了解資料點的一般分布。
+✅ 試試不同的數據點 (energy、loudness、speechiness) 以及更多或不同的音樂類型。你能發現甚麼？看看 `df.describe()` 表格，了解數據點的大致分佈。
 
-### 練習 - 資料分布
+### 練習 — 數據分佈
 
-這三種音樂類型在其受歡迎度的舞蹈感認知上是否有顯著差異？
+根據受歡迎程度，這三種音樂類型在舞蹈性的感知上是否有顯著差異？
 
-1. 檢視前三大類型在受歡迎度及舞蹈感的資料分布，分別以 x 與 y 軸表示。
+1. 查看排名前三的音樂類型在受歡迎程度和舞蹈性上的數據分佈，並以指定的 x 軸和 y 軸呈現。
 
     ```python
     sns.set_theme(style="ticks")
@@ -292,15 +293,15 @@
     )
     ```
 
-    你會發現圍繞一個一般共識點的同心圓，顯示點的分布。
+    你可以在大致的趨同點周圍看到同心圓，呈現數據點的分佈。
 
-    > 🎓 請注意，此範例以 KDE（核密度估計）圖呈現資料，使用連續機率密度曲線表示。這允許我們處理多重分布的資料。
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    總體來說，這三個類型在受歡迎度及舞蹈感上的分布是鬆散對齊的。在這種鬆散對齊的資料中辨識叢集將會是挑戰：
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/zh-MO/distribution.9be11df42356ca95.webp)
 
-1. 建立散點圖：
+1. 建立散佈圖：
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -308,29 +309,29 @@
        .add_legend()
     ```
 
-    同軸的散點圖展現相似的收斂圖樣
+    以相同座標軸繪製的散佈圖呈現出類似的趨同模式
 
     ![Facetgrid](../../../../translated_images/zh-MO/facetgrid.9b2e65ce707eba1f.webp)
 
-一般而言，叢集分析可以使用散點圖來顯示資料群，所以掌握此類視覺化非常實用。下一節課，我們將使用這份篩選後的資料，透過 k-means 叢集演算法找出看來有趣重疊群組。
+一般而言，在聚類中，你可以使用散佈圖呈現數據群集，因此熟練掌握這類視覺化方式非常有用。在下一課，我們會使用這些經過篩選的數據，透過 k-means 聚類找出其中以有趣方式重疊的群組。
 
 ---
 
 ## 🚀挑戰
 
-為準備下一節課，畫一張圖表說明你可能會發現並用於生產環境中的各種叢集演算法。叢集嘗試解決的是什麼樣的問題？
+為下一課作準備，請製作一張圖表，介紹你可能會在正式環境中發現和使用的各種聚類演算法。聚類要解決的是哪類問題？
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
 ## 複習與自學
 
-在你應用叢集演算法之前，正如我們學到的，了解資料集的性質是個好主意。請參考更多相關內容[這裡](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+正如我們所學，在套用聚類演算法之前，先了解數據集的特性是個好主意。請在 [此處](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[這篇有用的文章](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/)帶你了解不同叢集演算法在不同資料形狀下的表現差異。
+[這篇實用文章](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) 會逐步介紹在不同數據形狀下，各種聚類演算法的不同表現方式。
 
 ## 作業
 
-[研究其他叢集視覺化方法](assignment.md)
+[研究其他用於聚類的視覺化方式](assignment.md)
 
 ---
 

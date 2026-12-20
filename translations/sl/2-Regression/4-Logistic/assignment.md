@@ -1,16 +1,17 @@
-# Ponovno preizkušanje regresije
+# Ponovitev regresije
 
 ## Navodila
 
-V lekciji ste uporabili podmnožico podatkov o bučah. Zdaj se vrnite k originalnim podatkom in poskusite uporabiti vse, očiščene in standardizirane, za izdelavo modela logistične regresije.
+V lekciji ste uporabili podmnožico podatkov o bučah. Zdaj se vrnite k izvirnim podatkom in poskusite uporabiti vse podatke, očiščene in standardizirane, za izdelavo modela logistične regresije.
+## Merila ocenjevanja
 
-## Merila
-
-| Merila   | Odlično                                                                  | Zadostno                                                    | Potrebne izboljšave                                         |
-| -------- | ----------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------- |
-|          | Predstavljen je zvezek z dobro razloženim in dobro delujočim modelom    | Predstavljen je zvezek z modelom, ki deluje minimalno       | Predstavljen je zvezek s slabo delujočim modelom ali brez njega |
+| Merila | Odlično                                                               | Zadovoljivo                                                     | Potrebne so izboljšave                                           |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+|          | Predstavljen je zvezek z dobro pojasnjenim in uspešnim modelom | Predstavljen je zvezek z modelom, ki dosega minimalno uspešnost | Predstavljen je zvezek z neuspešnim modelom ali brez njega |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

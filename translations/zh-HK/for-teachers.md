@@ -1,26 +1,28 @@
-## 給教育工作者
+## 致教育工作者
 
-你想在你的課堂中使用這個課程嗎？請隨意使用！
+想在課堂上使用這套課程嗎？歡迎使用!
 
-事實上，你可以直接在 GitHub 上使用它，透過 GitHub Classroom 來操作。
+事實上，你可以透過 GitHub Classroom，直接在 GitHub 上使用這套課程。
 
-為此，請分叉這個倉庫。你需要為每一課建立一個倉庫，所以你需要將每個資料夾拆分成獨立的倉庫。這樣， [GitHub Classroom](https://classroom.github.com/classrooms) 才能分別捕捉每一課。 
+要這樣做，請 fork 這個儲存庫。你需要為每一課建立一個儲存庫，因此需要將每個資料夾抽出，放到獨立的儲存庫中。這樣一來， [GitHub Classroom](https://classroom.github.com/classrooms) 就可以分別載入每一課。 
 
-這些 [完整說明](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) 會讓你了解如何設置你的課堂。
+這些 [完整指引](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) 會讓你了解如何設定課堂。
 
-## 直接使用此倉庫
+## 原樣使用儲存庫
 
-如果你想直接使用目前這個倉庫，而不使用 GitHub Classroom，也是可行的。你需要跟學生溝通一起完成哪一課。
+如果你想按目前的原貌使用這個儲存庫，而不使用 GitHub Classroom，也可以。你需要告訴學生要一起學習哪一課。
 
-在線上方式（Zoom、Teams 或其他）中，你可以為小測驗設立分組討論室，並指導學生準備學習。然後邀請學生在指定時間完成測驗並以「issue」提交答案。如果你希望學生公開協作完成作業，也可以採用同樣的方式。
+對於 Python 筆記本，請學員使用 Python 3.11 或更新版本，並在儲存庫根目錄安裝課程套件，使用 `python -m pip install -r requirements.txt`。至於 R 課程，請安裝 `r-packages.txt` 中列出的套件，並使用 `pak`；而 [入門指南](README.md#getting-started) 則包含兩種環境的指令。有些課程亦需要該課程 README 中列出的資料集或額外套件。
 
-如果你偏好較私密的形式，請學生將課程逐課分叉到他們自己的私人 GitHub 倉庫，並給你存取權限。然後他們可以私下完成測驗和作業，並透過你的課堂倉庫的 issue 提交給你。
+在線上教學模式下 (Zoom、Teams 或其他平台) 你可以在測驗時安排分組討論室，並指導學生，幫助他們做好學習準備。然後邀請學生參加測驗，並在指定時間以「issues」形式提交答案。若想讓學生公開協作完成作業，也可以用同樣方式處理。
 
-有很多方法讓線上課堂能順利進行。請告訴我們何種方式對你最有效！
+如果你偏好較私密的形式，可以請學生逐課 fork 課程內容，並將每課存放在自己的 GitHub 儲存庫中，設為私人儲存庫，再授予你存取權限。然後他們便可私下完成測驗和作業，並透過你課堂儲存庫上的 issues 提交給你。
 
-## 請給我們你的意見！
+在線上課堂中，實現這一點有很多方法。請告訴我們哪種方式最適合你!
 
-我們希望這個課程能對你和你的學生有幫助。請給我們 [反饋](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u)。
+## 請分享你的想法!
+
+我們希望這套課程能切合你和學生的需要。請提供 [意見](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

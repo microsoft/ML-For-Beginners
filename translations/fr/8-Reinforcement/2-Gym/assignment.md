@@ -1,12 +1,14 @@
-# Entraîner une voiture de montagne
+# Entraîner Mountain Car
 
-[OpenAI Gym](http://gym.openai.com) a été conçu de manière à ce que tous les environnements fournissent la même API - c'est-à-dire les mêmes méthodes `reset`, `step` et `render`, ainsi que les mêmes abstractions de **espace d'action** et **espace d'observation**. Ainsi, il devrait être possible d'adapter les mêmes algorithmes d'apprentissage par renforcement à différents environnements avec des modifications minimales du code.
+[Gymnasium](https://gymnasium.farama.org/) a été conçu de manière à ce que tous les environnements fournissent la même API, c’est-à-dire les mêmes méthodes `reset`, `step` et `render`, ainsi que les mêmes abstractions de **espace d’action** et **espace d’observation**. Plus précisément, `reset()` renvoie `(observation, info)`, `step(action)` renvoie `(observation, reward, terminated, truncated, info)`, et le rendu est configuré via `render_mode` lors de l’appel de `gym.make(...)`. Il devrait donc être possible d’adapter les mêmes algorithmes d’apprentissage par renforcement à différents environnements en apportant un minimum de modifications au code.
 
-## Un environnement de voiture de montagne
+## Un environnement Mountain Car
 
-[L'environnement de voiture de montagne](https://gym.openai.com/envs/MountainCar-v0/) contient une voiture coincée dans une vallée :
+[Environnement Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) contient une voiture coincée dans une vallée :
 
-L'objectif est de sortir de la vallée et de capturer le drapeau, en effectuant à chaque étape l'une des actions suivantes :
+<img src="../../../../translated_images/fr/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
+
+L’objectif est de sortir de la vallée et d’atteindre le drapeau en effectuant à chaque étape l’une des actions suivantes :
 
 | Valeur | Signification |
 |---|---|
@@ -14,35 +16,34 @@ L'objectif est de sortir de la vallée et de capturer le drapeau, en effectuant 
 | 1 | Ne pas accélérer |
 | 2 | Accélérer vers la droite |
 
-Le principal défi de ce problème est cependant que le moteur de la voiture n'est pas assez puissant pour gravir la montagne en un seul passage. Par conséquent, la seule façon de réussir est de faire des allers-retours pour accumuler de l'élan.
+La principale difficulté de ce problème est toutefois que le moteur de la voiture n’est pas assez puissant pour gravir la montagne en une seule fois. La seule façon de réussir est donc d’aller et venir afin de prendre de l’élan.
 
-L'espace d'observation se compose de seulement deux valeurs :
+L’espace d’observation se compose de seulement deux valeurs :
 
-| Num | Observation  | Min | Max |
+| Nº | Observation  | Min | Max |
 |-----|--------------|-----|-----|
 |  0  | Position de la voiture | -1.2| 0.6 |
 |  1  | Vitesse de la voiture | -0.07 | 0.07 |
 
-Le système de récompense pour la voiture de montagne est assez complexe :
+Le système de récompense de Mountain Car est assez délicat :
 
- * Une récompense de 0 est attribuée si l'agent atteint le drapeau (position = 0.5) au sommet de la montagne.
- * Une récompense de -1 est attribuée si la position de l'agent est inférieure à 0.5.
+ * L’agent reçoit une récompense de `-1` à chaque pas de temps jusqu’à la fin de l’épisode, ce qui l’encourage à atteindre le drapeau en un minimum d’étapes (le seuil de récompense enregistré est de `-110`).
 
-L'épisode se termine si la position de la voiture dépasse 0.5, ou si la durée de l'épisode dépasse 200 étapes.
-
+L’épisode se termine lorsque la voiture atteint le drapeau à la position `>= 0.5` (`terminated=True`), ou lorsque la limite de 200 étapes est atteinte (`truncated=True`).
 ## Instructions
 
-Adaptez notre algorithme d'apprentissage par renforcement pour résoudre le problème de la voiture de montagne. Commencez avec le code existant dans [notebook.ipynb](notebook.ipynb), substituez le nouvel environnement, modifiez les fonctions de discrétisation de l'état, et essayez de faire en sorte que l'algorithme existant s'entraîne avec des modifications minimales du code. Optimisez le résultat en ajustant les hyperparamètres.
+Adaptez notre algorithme d’apprentissage par renforcement pour résoudre le problème de Mountain Car. Commencez par le code existant [notebook.ipynb](notebook.ipynb) code, remplacez l’environnement, modifiez les fonctions de discrétisation des états et essayez d’entraîner l’algorithme existant en apportant le moins de modifications possible au code. Optimisez le résultat en ajustant les hyperparamètres.
 
-> **Note** : L'ajustement des hyperparamètres sera probablement nécessaire pour que l'algorithme converge.
+> **Remarque**: Un ajustement des hyperparamètres sera probablement nécessaire pour que l’algorithme converge. 
+## Barème
 
-## Critères d'évaluation
-
-| Critères | Exemplaire | Adéquat | À améliorer |
+| Critères | Excellent | Adéquat | À améliorer |
 | -------- | --------- | -------- | ----------------- |
-|          | L'algorithme Q-Learning est adapté avec succès à partir de l'exemple CartPole, avec des modifications minimales du code, et parvient à résoudre le problème de capture du drapeau en moins de 200 étapes. | Un nouvel algorithme Q-Learning a été adopté à partir d'Internet, mais est bien documenté ; ou l'algorithme existant a été adopté, mais n'atteint pas les résultats souhaités. | L'étudiant n'a pas réussi à adopter un algorithme, mais a fait des progrès substantiels vers la solution (implémentation de la discrétisation de l'état, structure de données Q-Table, etc.). |
+|          | L’algorithme Q-Learning est adapté avec succès à partir de l’exemple CartPole, avec un minimum de modifications au code, et permet de résoudre le problème en atteignant le drapeau en moins de 200 étapes. | Un nouvel algorithme Q-Learning provenant d’Internet a été adopté et est bien documenté ; ou l’algorithme existant a été adapté, mais n’atteint pas les résultats souhaités | L’étudiant n’a pas réussi à adapter un algorithme, mais a fait des progrès substantiels vers la solution (a mis en œuvre la discrétisation des états, la structure de données Q-Table, etc.) |
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de faire appel à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

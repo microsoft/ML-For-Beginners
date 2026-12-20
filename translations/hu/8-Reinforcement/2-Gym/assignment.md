@@ -1,48 +1,49 @@
-# Hegyi Autó Tanítása
+# A Mountain Car betanítása
 
-[OpenAI Gym](http://gym.openai.com) úgy lett kialakítva, hogy minden környezet ugyanazt az API-t biztosítsa - azaz ugyanazokat a `reset`, `step` és `render` metódusokat, valamint az **akciótér** és **megfigyelési tér** azonos absztrakcióit. Ezért lehetségesnek kell lennie, hogy ugyanazokat a megerősítéses tanulási algoritmusokat minimális kódmódosítással különböző környezetekhez igazítsuk.
+[A Gymnasium](https://gymnasium.farama.org/) úgy lett kialakítva, hogy minden környezet ugyanazt az API-t biztosítsa – vagyis ugyanazokat a metódusokat `reset`, `step` és `render`, valamint ugyanazokat az absztrakciókat az **akciótér** és a **megfigyelési tér**. Pontosabban, `reset()` a `(observation, info)`, `step(action)` a `(observation, reward, terminated, truncated, info)`értéket ad vissza, a megjelenítés pedig a `render_mode` meghívásakor `gym.make(...)`segítségével állítható be. Így ugyanazok a megerősítéses tanulási algoritmusok minimális kódmódosítással különböző környezetekhez igazíthatók.
 
-## A Hegyi Autó Környezet
+## Mountain Car környezet
 
-A [Hegyi Autó környezet](https://gym.openai.com/envs/MountainCar-v0/) egy völgyben ragadt autót tartalmaz:
+[Mountain Car környezet](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) egy völgyben rekedt autót tartalmaz:
 
-A cél az, hogy kijussunk a völgyből és megszerezzük a zászlót, az alábbi akciók egyikének végrehajtásával minden lépésben:
+<img src="../../../../translated_images/hu/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
+
+A cél a völgyből való kijutás és a zászló megszerzése; ehhez minden lépésben az alábbi műveletek egyikét kell végrehajtani:
 
 | Érték | Jelentés |
 |---|---|
-| 0 | Balra gyorsítás |
-| 1 | Nem gyorsít |
-| 2 | Jobbra gyorsítás |
+| 0 | Gyorsítás balra |
+| 1 | Nincs gyorsítás |
+| 2 | Gyorsítás jobbra |
 
-A probléma fő trükkje azonban az, hogy az autó motorja nem elég erős ahhoz, hogy egyetlen menetben felmásszon a hegyre. Ezért az egyetlen módja a sikernek az, hogy oda-vissza vezetünk, hogy lendületet gyűjtsünk.
+A feladat legfőbb nehézsége azonban az, hogy az autó motorja nem elég erős ahhoz, hogy egyetlen nekifutásból feljusson a hegyre. Ezért csak úgy lehet célba érni, ha az autó előre-hátra haladva lendületet vesz.
 
 A megfigyelési tér mindössze két értékből áll:
 
-| Szám | Megfigyelés  | Min | Max |
+| Sorszám | Megfigyelés  | Minimum | Maximum |
 |-----|--------------|-----|-----|
-|  0  | Autó pozíció | -1.2| 0.6 |
-|  1  | Autó sebesség | -0.07 | 0.07 |
+|  0  | Az autó pozíciója | -1.2| 0.6 |
+|  1  | Az autó sebessége | -0.07 | 0.07 |
 
-A jutalmazási rendszer a hegyi autó esetében meglehetősen trükkös:
+A Mountain Car jutalmazási rendszere meglehetősen trükkös:
 
- * 0 jutalom jár, ha az ügynök elérte a zászlót (pozíció = 0.5) a hegy tetején.
- * -1 jutalom jár, ha az ügynök pozíciója kevesebb, mint 0.5.
+ * Az ügynök `-1` jutalmat kap minden időlépésben az epizód végéig, ami arra ösztönzi, hogy a lehető legkevesebb lépésben érje el a zászlót (a regisztrált jutalomküszöb `-110`).
 
-Az epizód véget ér, ha az autó pozíciója több mint 0.5, vagy ha az epizód hossza meghaladja a 200-at.
+Az epizód akkor ér véget, amikor az autó eléri a zászlót a következő pozícióban: `>= 0.5` (`terminated=True`), vagy amikor lejár a 200 lépéses időkorlát (`truncated=True`).
+## Utasítások
 
-## Útmutató
+Igazítsd a megerősítéses tanulási algoritmusunkat a Mountain Car feladat megoldásához. Indulj ki a meglévő [notebook.ipynb](notebook.ipynb) kódból, cseréld le a környezetet, módosítsd az állapotok diszkretizálására szolgáló függvényeket, és próbáld meg az algoritmust minimális kódmódosításokkal betanítani. Az eredmény optimalizálásához állítsd be a hiperparamétereket.
 
-Igazítsd a megerősítéses tanulási algoritmusunkat a hegyi autó probléma megoldásához. Kezdd a meglévő [notebook.ipynb](../../../../8-Reinforcement/2-Gym/notebook.ipynb) kóddal, cseréld ki az új környezetet, módosítsd az állapot diszkretizációs függvényeket, és próbáld meg a meglévő algoritmust minimális kódmódosítással betanítani. Optimalizáld az eredményt a hiperparaméterek beállításával.
+> **Megjegyzés**: Az algoritmus konvergálásához valószínűleg szükség lesz a hiperparaméterek beállítására. 
+## Értékelési szempontok
 
-> **Megjegyzés**: Valószínűleg szükség lesz a hiperparaméterek beállítására, hogy az algoritmus konvergáljon.
-
-## Értékelési Kritériumok
-
-| Kritérium | Kiváló | Megfelelő | Fejlesztésre szorul |
-| --------- | ------- | --------- | ------------------- |
-|          | A Q-Learning algoritmus sikeresen adaptálva lett a CartPole példából, minimális kódmódosítással, és képes megoldani a zászló megszerzésének problémáját 200 lépés alatt. | Egy új Q-Learning algoritmus lett átvéve az internetről, de jól dokumentált; vagy a meglévő algoritmus lett adaptálva, de nem érte el a kívánt eredményeket. | A hallgató nem tudott sikeresen adaptálni semmilyen algoritmust, de jelentős lépéseket tett a megoldás felé (megvalósította az állapot diszkretizációt, Q-Table adatstruktúrát stb.). |
+| Kritériumok | Kiváló | Megfelelő | Fejlesztendő |
+| -------- | --------- | -------- | ----------------- |
+|          | A Q-Learning algoritmust sikeresen, minimális kódmódosításokkal adaptálták a CartPole-példából, és az algoritmus 200 lépésen belül képes megszerezni a zászlót. | Az internetről átvett új Q-Learning algoritmus dokumentációja megfelelő; vagy a meglévő algoritmust adaptálták, de az nem éri el a kívánt eredményt | A hallgató nem tudott sikeresen adaptálni egyetlen algoritmust sem, de jelentős lépéseket tett a megoldás felé (megvalósította az állapotok diszkretizálását, a Q-tábla adatszerkezetét stb.) |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

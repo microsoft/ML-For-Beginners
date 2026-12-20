@@ -1,6 +1,4 @@
-Alla sketchnotes för läroplanen kan laddas ner här.
-
-🖨 För utskrift i hög upplösning finns TIFF-versionerna tillgängliga på [detta repo](https://github.com/girliemac/a-picture-is-worth-a-1000-words/tree/main/ml/tiff).
+Läroplanens sketchnotes finns tillgängliga i [konstnärens sketchnote-arkiv om maskininlärning](https://github.com/girliemac/a-picture-is-worth-a-1000-words/tree/main/ml).
 
 🎨 Skapad av: [Tomomi Imura](https://github.com/girliemac) (Twitter: [@girlie_mac](https://twitter.com/girlie_mac))
 
@@ -8,5 +6,7 @@ Alla sketchnotes för läroplanen kan laddas ner här.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

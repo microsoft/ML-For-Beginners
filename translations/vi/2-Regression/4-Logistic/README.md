@@ -1,75 +1,77 @@
-# Hồi quy Logistic để dự đoán danh mục
+# Hồi quy logistic để dự đoán các nhóm
 
-![Infographic về hồi quy Logistic và hồi quy tuyến tính](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infographic về hồi quy logistic và hồi quy tuyến tính](../../../../translated_images/vi/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Quiz trước bài học](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra trước bài học](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Bài học này có sẵn bằng R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Bài học này có phiên bản R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Giới thiệu
 
-Trong bài học cuối cùng về Hồi quy, một trong những kỹ thuật _cổ điển_ cơ bản của ML, chúng ta sẽ tìm hiểu về Hồi quy Logistic. Bạn sẽ sử dụng kỹ thuật này để khám phá các mẫu nhằm dự đoán các danh mục nhị phân. Kẹo này có phải là sô-cô-la hay không? Bệnh này có lây hay không? Khách hàng này có chọn sản phẩm này hay không?
+Trong bài học cuối cùng này về Hồi quy, một trong những kỹ thuật _kinh điển_ cơ bản của học máy, chúng ta sẽ tìm hiểu về Hồi quy logistic. Bạn có thể dùng kỹ thuật này để khám phá các mẫu nhằm dự đoán các nhóm nhị phân. Viên kẹo này có phải sô-cô-la không? Căn bệnh này có lây không? Khách hàng này có chọn sản phẩm này không? 
 
-Trong bài học này, bạn sẽ học:
+Trong bài học này, bạn sẽ tìm hiểu:
 
-- Một thư viện mới để trực quan hóa dữ liệu
+- Một thư viện trực quan hóa dữ liệu mới
 - Các kỹ thuật hồi quy logistic
 
-✅ Nâng cao hiểu biết của bạn về cách làm việc với loại hồi quy này trong [Learn module](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Tìm hiểu sâu hơn về cách làm việc với loại hồi quy này trong [mô-đun học tập](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## Điều kiện tiên quyết
 
-Sau khi làm việc với dữ liệu về bí ngô, chúng ta đã đủ quen thuộc để nhận ra rằng có một danh mục nhị phân mà chúng ta có thể làm việc: `Color`.
+Sau khi làm việc với dữ liệu bí ngô, giờ đây chúng ta đã đủ quen thuộc để nhận ra có một nhóm nhị phân mà ta có thể sử dụng: `Color`.
 
-Hãy xây dựng một mô hình hồi quy logistic để dự đoán rằng, dựa trên một số biến, _màu sắc của một quả bí ngô cụ thể có khả năng là gì_ (cam 🎃 hoặc trắng 👻).
+Hãy xây dựng một mô hình hồi quy logistic để dự đoán, dựa trên một số biến, _màu sắc có khả năng có của một quả bí ngô_ (màu cam 🎃 hay màu trắng 👻).
 
-> Tại sao chúng ta lại nói về phân loại nhị phân trong một bài học về hồi quy? Chỉ vì sự tiện lợi về ngôn ngữ, vì hồi quy logistic thực chất là [một phương pháp phân loại](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), mặc dù dựa trên tuyến tính. Tìm hiểu về các cách khác để phân loại dữ liệu trong nhóm bài học tiếp theo.
+> Tại sao chúng ta lại nói về phân loại nhị phân trong một nhóm bài học về hồi quy? Chỉ vì thuận tiện về mặt ngôn từ; hồi quy logistic [thực chất là một phương pháp phân loại](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), dù dựa trên mô hình tuyến tính. Hãy tìm hiểu các cách phân loại dữ liệu khác trong nhóm bài học tiếp theo.
 
 ## Xác định câu hỏi
 
-Đối với mục đích của chúng ta, chúng ta sẽ biểu thị điều này dưới dạng nhị phân: 'Trắng' hoặc 'Không Trắng'. Cũng có một danh mục 'có sọc' trong tập dữ liệu của chúng ta nhưng có rất ít trường hợp, vì vậy chúng ta sẽ không sử dụng nó. Nó sẽ biến mất khi chúng ta loại bỏ các giá trị null khỏi tập dữ liệu.
+Với mục đích của chúng ta, ta sẽ biểu diễn điều này dưới dạng nhị phân: “Trắng” hoặc “Không trắng”. Trong tập dữ liệu còn có nhóm “sọc”, nhưng số lượng rất ít nên ta sẽ không dùng nhóm này. Dù sao thì nhóm đó cũng biến mất khi ta loại bỏ các giá trị null khỏi tập dữ liệu.
 
-> 🎃 Thực tế thú vị, đôi khi chúng ta gọi bí ngô trắng là bí ngô 'ma'. Chúng không dễ khắc hình, vì vậy chúng không phổ biến như bí ngô cam nhưng trông rất thú vị! Vì vậy, chúng ta cũng có thể diễn đạt lại câu hỏi của mình là: 'Ma' hoặc 'Không Ma'. 👻
+> 🎃 Thông tin thú vị: đôi khi chúng ta gọi bí ngô trắng là bí ngô “ma”. Chúng không dễ để khoét tạo hình, vì vậy không phổ biến bằng bí ngô màu cam, nhưng trông rất bắt mắt! Vậy chúng ta cũng có thể diễn đạt lại câu hỏi như sau: “Ma” hay “Không phải ma”. 👻
 
-## Về hồi quy logistic
+## Giới thiệu về hồi quy logistic
 
-Hồi quy logistic khác với hồi quy tuyến tính, mà bạn đã học trước đó, ở một số điểm quan trọng.
+Hồi quy logistic khác hồi quy tuyến tính mà bạn đã học trước đây ở một vài điểm quan trọng.
 
-[![ML cho người mới bắt đầu - Hiểu về hồi quy Logistic trong phân loại dữ liệu](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML cho người mới bắt đầu - Hiểu về hồi quy Logistic trong phân loại dữ liệu")
+[![Học máy cho người mới bắt đầu - Tìm hiểu về hồi quy logistic trong phân loại bằng học máy](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Nhấp vào hình ảnh trên để xem video ngắn về hồi quy logistic.
+> 🎥 Nhấp vào hình trên để xem video tổng quan ngắn về hồi quy logistic.
 
 ### Phân loại nhị phân
 
-Hồi quy logistic không cung cấp các tính năng giống như hồi quy tuyến tính. Phương pháp trước đưa ra dự đoán về một danh mục nhị phân ("trắng hoặc không trắng") trong khi phương pháp sau có khả năng dự đoán các giá trị liên tục, ví dụ như dựa trên nguồn gốc của bí ngô và thời gian thu hoạch, _giá của nó sẽ tăng bao nhiêu_.
+Hồi quy logistic không có những tính năng giống như hồi quy tuyến tính. Phương pháp thứ nhất đưa ra dự đoán về một nhóm nhị phân (“trắng hoặc không trắng”) trong khi phương pháp thứ hai có thể dự đoán các giá trị liên tục, chẳng hạn như dựa vào nơi xuất xứ và thời điểm thu hoạch của quả bí ngô, _giá của nó sẽ tăng bao nhiêu_.
 
-![Mô hình phân loại bí ngô](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
-> Infographic bởi [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Mô hình phân loại bí ngô](../../../../translated_images/vi/pumpkin-classifier.562771f104ad5436.webp)
+> Infographic của [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Các phân loại khác
+### Các kiểu phân loại khác
 
-Có các loại hồi quy logistic khác, bao gồm đa danh mục và thứ tự:
+Có những kiểu hồi quy logistic khác, bao gồm hồi quy đa thức và hồi quy thứ bậc:
 
-- **Đa danh mục**, liên quan đến việc có nhiều hơn một danh mục - "Cam, Trắng, và Có Sọc".
-- **Thứ tự**, liên quan đến các danh mục có thứ tự, hữu ích nếu chúng ta muốn sắp xếp kết quả một cách logic, như bí ngô của chúng ta được sắp xếp theo một số kích thước hữu hạn (mini, nhỏ, vừa, lớn, rất lớn, cực lớn).
+- **Đa thức**, bao gồm nhiều hơn một nhóm — “Cam, Trắng và Sọc”.
+- **Thứ bậc**, bao gồm các nhóm có thứ tự; hữu ích nếu chúng ta muốn sắp xếp các kết quả theo một trật tự hợp lý, chẳng hạn như bí ngô được xếp theo một số kích cỡ nhất định (mini,sm,med,lg,xl,xxl).
 
-![Hồi quy đa danh mục vs hồi quy thứ tự](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Hồi quy đa thức và hồi quy thứ bậc](../../../../translated_images/vi/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Các biến KHÔNG cần phải tương quan
+### Các biến KHÔNG CẦN phải tương quan
 
-Bạn còn nhớ hồi quy tuyến tính hoạt động tốt hơn với các biến tương quan không? Hồi quy logistic thì ngược lại - các biến không cần phải liên kết. Điều này phù hợp với dữ liệu này, vốn có các mối tương quan khá yếu.
+Bạn còn nhớ hồi quy tuyến tính hoạt động tốt hơn khi các biến tương quan mạnh không? Hồi quy logistic thì ngược lại — các biến không cần phải tương quan với nhau. Điều đó phù hợp với dữ liệu này, vốn có tương quan khá yếu.
 
 ### Bạn cần nhiều dữ liệu sạch
 
-Hồi quy logistic sẽ cho kết quả chính xác hơn nếu bạn sử dụng nhiều dữ liệu; tập dữ liệu nhỏ của chúng ta không phải là tối ưu cho nhiệm vụ này, vì vậy hãy ghi nhớ điều đó.
+Hồi quy logistic sẽ cho kết quả chính xác hơn nếu bạn dùng nhiều dữ liệu hơn; tập dữ liệu nhỏ của chúng ta không tối ưu cho tác vụ này, vì vậy hãy ghi nhớ điều đó.
 
-[![ML cho người mới bắt đầu - Phân tích và chuẩn bị dữ liệu cho hồi quy Logistic](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML cho người mới bắt đầu - Phân tích và chuẩn bị dữ liệu cho hồi quy Logistic")
+[![Học máy cho người mới bắt đầu - Phân tích và chuẩn bị dữ liệu cho hồi quy logistic](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-✅ Hãy suy nghĩ về các loại dữ liệu phù hợp với hồi quy logistic.
+> 🎥 Nhấp vào hình trên để xem video tổng quan ngắn về cách chuẩn bị dữ liệu cho hồi quy tuyến tính
+
+✅ Hãy suy nghĩ về những loại dữ liệu phù hợp để áp dụng hồi quy logistic
 
 ## Bài tập - làm sạch dữ liệu
 
-Đầu tiên, làm sạch dữ liệu một chút, loại bỏ các giá trị null và chỉ chọn một số cột:
+Trước tiên, hãy làm sạch dữ liệu một chút bằng cách loại bỏ các giá trị null và chỉ chọn một số cột:
 
 1. Thêm đoạn mã sau:
 
@@ -78,7 +80,7 @@ Hồi quy logistic sẽ cho kết quả chính xác hơn nếu bạn sử dụng
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
     Bạn luôn có thể xem qua dataframe mới của mình:
@@ -87,13 +89,13 @@ Hồi quy logistic sẽ cho kết quả chính xác hơn nếu bạn sử dụng
     pumpkins.info
     ```
 
-### Trực quan hóa - biểu đồ danh mục
+### Trực quan hóa - biểu đồ phân loại
 
-Đến giờ bạn đã tải lên [notebook khởi đầu](../../../../2-Regression/4-Logistic/notebook.ipynb) với dữ liệu bí ngô một lần nữa và làm sạch nó để giữ lại một tập dữ liệu chứa một vài biến, bao gồm `Color`. Hãy trực quan hóa dataframe trong notebook bằng một thư viện khác: [Seaborn](https://seaborn.pydata.org/index.html), được xây dựng trên Matplotlib mà chúng ta đã sử dụng trước đó.
+Đến đây, bạn đã tải [notebook khởi đầu](./notebook.ipynb) với dữ liệu bí ngô một lần nữa và làm sạch dữ liệu để giữ lại một tập dữ liệu có một vài biến, trong đó có `Color`. Hãy trực quan hóa dataframe trong notebook bằng một thư viện khác: [Seaborn](https://seaborn.pydata.org/index.html), được xây dựng dựa trên Matplotlib mà chúng ta đã dùng trước đó. 
 
-Seaborn cung cấp một số cách thú vị để trực quan hóa dữ liệu của bạn. Ví dụ, bạn có thể so sánh phân phối dữ liệu cho mỗi `Variety` và `Color` trong một biểu đồ danh mục.
+Seaborn cung cấp một số cách trực quan hóa dữ liệu khá tiện lợi. Ví dụ: bạn có thể so sánh phân phối dữ liệu cho từng `Variety` và `Color` trong biểu đồ phân loại.
 
-1. Tạo biểu đồ như vậy bằng cách sử dụng hàm `catplot`, sử dụng dữ liệu bí ngô `pumpkins`, và chỉ định ánh xạ màu cho mỗi danh mục bí ngô (cam hoặc trắng):
+1. Tạo biểu đồ như vậy bằng cách sử dụng hàm `catplot` , với dữ liệu bí ngô của chúng ta `pumpkins`, đồng thời chỉ định ánh xạ màu cho từng nhóm bí ngô (màu cam hoặc màu trắng):
 
     ```python
     import seaborn as sns
@@ -109,18 +111,18 @@ Seaborn cung cấp một số cách thú vị để trực quan hóa dữ liệu
     )
     ```
 
-    ![Lưới dữ liệu được trực quan hóa](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Lưới dữ liệu được trực quan hóa](../../../../translated_images/vi/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Bằng cách quan sát dữ liệu, bạn có thể thấy cách dữ liệu `Color` liên quan đến `Variety`.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Dựa trên biểu đồ danh mục này, bạn có thể hình dung những khám phá thú vị nào?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
 ### Tiền xử lý dữ liệu: mã hóa đặc trưng và nhãn
-Tập dữ liệu bí ngô của chúng ta chứa các giá trị chuỗi cho tất cả các cột. Làm việc với dữ liệu danh mục rất trực quan đối với con người nhưng không phải đối với máy móc. Các thuật toán học máy hoạt động tốt với các con số. Đó là lý do tại sao mã hóa là một bước rất quan trọng trong giai đoạn tiền xử lý dữ liệu, vì nó cho phép chúng ta chuyển đổi dữ liệu danh mục thành dữ liệu số mà không mất thông tin. Mã hóa tốt dẫn đến việc xây dựng một mô hình tốt.
+Tập dữ liệu bí ngô của chúng ta chứa các giá trị chuỗi trong tất cả các cột. Con người có thể hiểu dữ liệu phân loại một cách trực quan, nhưng máy móc thì không. Các thuật toán học máy hoạt động tốt với số. Đó là lý do mã hóa là một bước rất quan trọng trong giai đoạn tiền xử lý dữ liệu, vì nó cho phép chuyển dữ liệu phân loại thành dữ liệu số mà không làm mất thông tin. Mã hóa tốt giúp xây dựng mô hình tốt.
 
-Đối với mã hóa đặc trưng, có hai loại mã hóa chính:
+Có hai loại bộ mã hóa chính cho đặc trưng:
 
-1. Mã hóa thứ tự: phù hợp với các biến thứ tự, là các biến danh mục mà dữ liệu của chúng tuân theo một thứ tự logic, như cột `Item Size` trong tập dữ liệu của chúng ta. Nó tạo ra một ánh xạ sao cho mỗi danh mục được biểu thị bằng một số, là thứ tự của danh mục trong cột.
+1. Bộ mã hóa thứ bậc: phù hợp với các biến thứ bậc, tức là các biến phân loại có dữ liệu tuân theo một thứ tự hợp lý, như cột `Item Size` trong tập dữ liệu của chúng ta. Bộ mã hóa này tạo ánh xạ để biểu diễn mỗi nhóm bằng một số, tương ứng với thứ tự của nhóm trong cột.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -130,7 +132,7 @@ Tập dữ liệu bí ngô của chúng ta chứa các giá trị chuỗi cho t�
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Mã hóa danh mục: phù hợp với các biến danh mục, là các biến danh mục mà dữ liệu của chúng không tuân theo một thứ tự logic, như tất cả các đặc trưng khác ngoài `Item Size` trong tập dữ liệu của chúng ta. Đây là một mã hóa one-hot, nghĩa là mỗi danh mục được biểu thị bằng một cột nhị phân: biến được mã hóa bằng 1 nếu bí ngô thuộc về Variety đó và 0 nếu không.
+2. Bộ mã hóa phân loại: phù hợp với các biến định danh, tức là các biến phân loại có dữ liệu không tuân theo một thứ tự hợp lý, như tất cả các đặc trưng khác với `Item Size` trong tập dữ liệu của chúng ta. Đây là mã hóa one-hot, nghĩa là mỗi nhóm được biểu diễn bằng một cột nhị phân: biến được mã hóa bằng 1 nếu quả bí ngô thuộc nhóm Variety đó và bằng 0 trong trường hợp ngược lại.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -138,7 +140,7 @@ Tập dữ liệu bí ngô của chúng ta chứa các giá trị chuỗi cho t�
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-Sau đó, `ColumnTransformer` được sử dụng để kết hợp nhiều bộ mã hóa thành một bước duy nhất và áp dụng chúng cho các cột thích hợp.
+Sau đó, `ColumnTransformer` được dùng để kết hợp nhiều bộ mã hóa thành một bước duy nhất và áp dụng chúng cho các cột phù hợp.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -151,7 +153,7 @@ Sau đó, `ColumnTransformer` được sử dụng để kết hợp nhiều b�
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-Mặt khác, để mã hóa nhãn, chúng ta sử dụng lớp `LabelEncoder` của scikit-learn, là một lớp tiện ích để giúp chuẩn hóa nhãn sao cho chúng chỉ chứa các giá trị từ 0 đến n_classes-1 (ở đây là 0 và 1).
+Mặt khác, để mã hóa nhãn, chúng ta sử dụng lớp `LabelEncoder` của scikit-learn, một lớp tiện ích giúp chuẩn hóa nhãn để chúng chỉ chứa các giá trị từ 0 đến n_classes-1 (ở đây là 0 và 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -159,17 +161,17 @@ Mặt khác, để mã hóa nhãn, chúng ta sử dụng lớp `LabelEncoder` c�
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-Khi chúng ta đã mã hóa các đặc trưng và nhãn, chúng ta có thể hợp nhất chúng thành một dataframe mới `encoded_pumpkins`.
+Sau khi mã hóa các đặc trưng và nhãn, chúng ta có thể gộp chúng vào một dataframe mới `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ Những lợi ích của việc sử dụng mã hóa thứ tự cho cột `Item Size` là gì?
+✅ Ưu điểm của việc sử dụng bộ mã hóa thứ bậc cho cột `Item Size` là gì?
 
 ### Phân tích mối quan hệ giữa các biến
 
-Bây giờ chúng ta đã tiền xử lý dữ liệu, chúng ta có thể phân tích mối quan hệ giữa các đặc trưng và nhãn để hiểu rõ hơn về khả năng dự đoán nhãn của mô hình dựa trên các đặc trưng.
-Cách tốt nhất để thực hiện loại phân tích này là vẽ biểu đồ dữ liệu. Chúng ta sẽ sử dụng lại hàm `catplot` của Seaborn để trực quan hóa mối quan hệ giữa `Item Size`, `Variety` và `Color` trong một biểu đồ danh mục. Để vẽ biểu đồ dữ liệu tốt hơn, chúng ta sẽ sử dụng cột `Item Size` đã được mã hóa và cột `Variety` chưa được mã hóa.
+Giờ đây, khi đã tiền xử lý dữ liệu, chúng ta có thể phân tích mối quan hệ giữa các đặc trưng và nhãn để hình dung mô hình có thể dự đoán nhãn từ các đặc trưng tốt đến mức nào.
+Cách tốt nhất để thực hiện kiểu phân tích này là vẽ biểu đồ dữ liệu. Một lần nữa, chúng ta sẽ dùng hàm `catplot` của Seaborn để trực quan hóa mối quan hệ giữa `Item Size`,  `Variety` và `Color` trong biểu đồ phân loại. Để biểu diễn dữ liệu tốt hơn, chúng ta sẽ dùng cột `Item Size` đã mã hóa và cột `Variety` chưa mã hóa.
 
 ```python
     palette = {
@@ -188,15 +190,15 @@ Cách tốt nhất để thực hiện loại phân tích này là vẽ biểu �
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![Biểu đồ danh mục của dữ liệu được trực quan hóa](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+![Biểu đồ catplot của dữ liệu được trực quan hóa](../../../../translated_images/vi/pumpkins_catplot_2.87a354447880b388.webp)
 
-### Sử dụng biểu đồ swarm
+### Dùng biểu đồ swarm
 
-Vì `Color` là một danh mục nhị phân (Trắng hoặc Không), nó cần 'một [cách tiếp cận chuyên biệt](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) để trực quan hóa'. Có những cách khác để trực quan hóa mối quan hệ của danh mục này với các biến khác.
+Vì Color là một nhóm nhị phân (Trắng hoặc Không), nên cần có “một [cách tiếp cận chuyên biệt](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) để trực quan hóa”. Có những cách khác để trực quan hóa mối quan hệ giữa nhóm này với các biến khác. 
 
-Bạn có thể trực quan hóa các biến cạnh nhau bằng các biểu đồ của Seaborn.
+Bạn có thể trực quan hóa các biến cạnh nhau bằng biểu đồ Seaborn.
 
-1. Thử sử dụng biểu đồ 'swarm' để hiển thị phân phối các giá trị:
+1. Hãy thử biểu đồ “swarm” để thể hiện phân phối các giá trị:
 
     ```python
     palette = {
@@ -206,27 +208,28 @@ Bạn có thể trực quan hóa các biến cạnh nhau bằng các biểu đ�
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Một swarm của dữ liệu được trực quan hóa](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Một swarm dữ liệu được trực quan hóa](../../../../translated_images/vi/swarm_2.efeacfca536c2b57.webp)
 
-**Lưu ý**: đoạn mã trên có thể tạo ra cảnh báo, vì Seaborn không thể biểu diễn số lượng điểm dữ liệu lớn như vậy trong biểu đồ swarm. Một giải pháp khả thi là giảm kích thước của điểm đánh dấu bằng cách sử dụng tham số 'size'. Tuy nhiên, hãy lưu ý rằng điều này ảnh hưởng đến khả năng đọc của biểu đồ.
+**Lưu ý**: đoạn mã trên có thể tạo ra cảnh báo vì seaborn không thể biểu diễn quá nhiều điểm dữ liệu như vậy trong biểu đồ swarm. Một giải pháp có thể là giảm kích thước dấu điểm bằng cách dùng tham số 'size'. Tuy nhiên, hãy lưu ý rằng việc này ảnh hưởng đến độ dễ đọc của biểu đồ.
 
-> **🧮 Hiển thị Toán học**
+
+> **🧮 Giải thích toán học**
 >
-> Hồi quy logistic dựa trên khái niệm 'xác suất tối đa' sử dụng [hàm sigmoid](https://wikipedia.org/wiki/Sigmoid_function). Một 'Hàm Sigmoid' trên biểu đồ trông giống như hình chữ 'S'. Nó lấy một giá trị và ánh xạ nó vào khoảng từ 0 đến 1. Đường cong của nó cũng được gọi là 'đường cong logistic'. Công thức của nó trông như thế này:
+> Hồi quy logistic dựa trên khái niệm “hợp lý cực đại”, sử dụng [các hàm sigmoid](https://wikipedia.org/wiki/Sigmoid_function). “Hàm sigmoid” trên biểu đồ có hình dạng giống chữ “S”. Hàm này nhận một giá trị và ánh xạ nó thành một giá trị trong khoảng từ 0 đến 1. Đường cong của nó còn được gọi là “đường cong logistic”. Công thức của hàm như sau:
 >
-> ![hàm logistic](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![hàm logistic](../../../../translated_images/vi/sigmoid.8b7ba9d095c789cf.webp)
 >
-> trong đó điểm giữa của sigmoid nằm ở điểm 0 của x, L là giá trị tối đa của đường cong, và k là độ dốc của đường cong. Nếu kết quả của hàm lớn hơn 0.5, nhãn được xét sẽ được gán vào lớp '1' của lựa chọn nhị phân. Nếu không, nó sẽ được phân loại là '0'.
+> trong đó điểm giữa của sigmoid nằm tại điểm x = 0, L là giá trị cực đại của đường cong và k là độ dốc của đường cong. Nếu kết quả của hàm lớn hơn 0,5, nhãn đang xét sẽ được xếp vào lớp “1” trong lựa chọn nhị phân. Nếu không, nhãn sẽ được phân loại là “0”.
 
-## Xây dựng mô hình của bạn
+## Xây dựng mô hình
 
-Xây dựng một mô hình để tìm các phân loại nhị phân này khá đơn giản trong Scikit-learn.
+Việc xây dựng mô hình để tìm các phân loại nhị phân này trong Scikit-learn đơn giản đến bất ngờ.
 
-[![ML cho người mới bắt đầu - Hồi quy Logistic để phân loại dữ liệu](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML cho người mới bắt đầu - Hồi quy Logistic để phân loại dữ liệu")
+[![Học máy cho người mới bắt đầu - Hồi quy logistic để phân loại dữ liệu](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Nhấp vào hình ảnh trên để xem video ngắn về xây dựng mô hình hồi quy tuyến tính.
+> 🎥 Nhấp vào hình trên để xem video tổng quan ngắn về cách xây dựng mô hình hồi quy tuyến tính
 
-1. Chọn các biến bạn muốn sử dụng trong mô hình phân loại của mình và chia tập huấn luyện và tập kiểm tra bằng cách gọi `train_test_split()`:
+1. Chọn các biến bạn muốn dùng trong mô hình phân loại, rồi chia tập huấn luyện và tập kiểm tra bằng cách gọi `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -238,7 +241,7 @@ Xây dựng một mô hình để tìm các phân loại nhị phân này khá �
     
     ```
 
-2. Bây giờ bạn có thể huấn luyện mô hình của mình bằng cách gọi `fit()` với dữ liệu huấn luyện và in kết quả của nó:
+2. Bây giờ bạn có thể huấn luyện mô hình bằng cách gọi `fit()` với dữ liệu huấn luyện và in kết quả của nó:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -253,7 +256,7 @@ Xây dựng một mô hình để tìm các phân loại nhị phân này khá �
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Xem qua bảng điểm của mô hình của bạn. Không tệ, xét rằng bạn chỉ có khoảng 1000 hàng dữ liệu:
+    Hãy xem bảng điểm của mô hình. Kết quả không tệ, nếu xét đến việc bạn chỉ có khoảng 1000 hàng dữ liệu:
 
     ```output
                        precision    recall  f1-score   support
@@ -274,74 +277,75 @@ Xây dựng một mô hình để tìm các phân loại nhị phân này khá �
         F1-score:  0.7457627118644068
     ```
 
-## Hiểu rõ hơn qua ma trận nhầm lẫn
+## Hiểu rõ hơn bằng ma trận nhầm lẫn
 
-Mặc dù bạn có thể nhận được báo cáo bảng điểm [thuật ngữ](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) bằng cách in các mục trên, bạn có thể hiểu mô hình của mình dễ dàng hơn bằng cách sử dụng [ma trận nhầm lẫn](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) để giúp chúng ta hiểu cách mô hình đang hoạt động.
+Mặc dù bạn có thể lấy báo cáo bảng điểm [thuật ngữ](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) bằng cách in các mục ở trên, bạn có thể hiểu mô hình dễ hơn khi dùng [ma trận nhầm lẫn](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) để giúp chúng ta hiểu mô hình hoạt động như thế nào.
 
-> 🎓 Một '[ma trận nhầm lẫn](https://wikipedia.org/wiki/Confusion_matrix)' (hoặc 'ma trận lỗi') là một bảng biểu thị các giá trị dương và âm thực sự so với sai của mô hình, từ đó đánh giá độ chính xác của dự đoán.
+> 🎓 “[ma trận nhầm lẫn](https://wikipedia.org/wiki/Confusion_matrix)' (hay “ma trận lỗi”) là một bảng thể hiện các kết quả dương tính và âm tính thật và giả của mô hình, qua đó đánh giá độ chính xác của các dự đoán.
 
-1. Để sử dụng ma trận nhầm lẫn, gọi `confusion_matrix()`:
+1. Để dùng các chỉ số nhầm lẫn, hãy gọi `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Xem qua ma trận nhầm lẫn của mô hình của bạn:
+    Hãy xem ma trận nhầm lẫn của mô hình:
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-Trong Scikit-learn, các hàng (trục 0) là nhãn thực tế và các cột (trục 1) là nhãn dự đoán.
+Trong Scikit-learn, các hàng của ma trận nhầm lẫn (trục 0) là nhãn thực tế, còn các cột (trục 1) là nhãn được dự đoán.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
-|   0   |  TN   |  FP   |
-|   1   |  FN   |  TP   |
+|   0   |  Âm tính thật (TN)   |  Dương tính giả (FP)   |
+|   1   |  Âm tính giả (FN)   |  Dương tính thật (TP)   |
 
-Chuyện gì đang xảy ra ở đây? Giả sử mô hình của chúng ta được yêu cầu phân loại bí ngô giữa hai danh mục nhị phân, danh mục 'trắng' và danh mục 'không trắng'.
+Điều gì đang xảy ra ở đây? Giả sử mô hình được yêu cầu phân loại bí ngô thành hai nhóm nhị phân: nhóm “trắng” và nhóm “không trắng”.
 
-- Nếu mô hình của bạn dự đoán một quả bí ngô là không trắng và thực tế nó thuộc danh mục 'không trắng', chúng ta gọi đó là âm tính thực sự, được biểu thị bằng số ở góc trên bên trái.
-- Nếu mô hình của bạn dự đoán một quả bí ngô là trắng và thực tế nó thuộc danh mục 'không trắng', chúng ta gọi đó là âm tính sai, được biểu thị bằng số ở góc dưới bên trái.
-- Nếu mô hình của bạn dự đoán một quả bí ngô là không trắng và thực tế nó thuộc danh mục 'trắng', chúng ta gọi đó là dương tính sai, được biểu thị bằng số ở góc trên bên phải.
-- Nếu mô hình của bạn dự đoán một quả bí ngô là trắng và thực tế nó thuộc danh mục 'trắng', chúng ta gọi đó là dương tính thực sự, được biểu thị bằng số ở góc dưới bên phải.
+- Nếu mô hình dự đoán một quả bí ngô là không trắng và trên thực tế nó thuộc nhóm “không trắng”, ta gọi đó là âm tính thật, được biểu thị bằng số ở góc trên bên trái.
+- Nếu mô hình dự đoán một quả bí ngô là trắng nhưng trên thực tế nó thuộc nhóm “không trắng”, ta gọi đó là âm tính giả, được biểu thị bằng số ở góc dưới bên trái. 
+- Nếu mô hình dự đoán một quả bí ngô là không trắng nhưng trên thực tế nó thuộc nhóm “trắng”, ta gọi đó là dương tính giả, được biểu thị bằng số ở góc trên bên phải. 
+- Nếu mô hình dự đoán một quả bí ngô là trắng và trên thực tế nó thuộc nhóm “trắng”, ta gọi đó là dương tính thật, được biểu thị bằng số ở góc dưới bên phải.
 
-Như bạn có thể đoán, sẽ tốt hơn nếu có số lượng dương tính thực sự và âm tính thực sự lớn hơn, và số lượng dương tính sai và âm tính sai nhỏ hơn, điều này cho thấy mô hình hoạt động tốt hơn.
-Làm thế nào ma trận nhầm lẫn liên quan đến độ chính xác và độ hồi tưởng? Hãy nhớ rằng báo cáo phân loại được in ở trên đã hiển thị độ chính xác (0.85) và độ hồi tưởng (0.67).
+Có lẽ bạn đã đoán ra rằng tốt nhất là có nhiều kết quả dương tính thật và âm tính thật hơn, đồng thời có ít kết quả dương tính giả và âm tính giả hơn; điều đó cho thấy mô hình hoạt động tốt hơn.
+
+Ma trận nhầm lẫn liên quan thế nào đến độ chính xác và độ thu hồi? Hãy nhớ rằng báo cáo phân loại được in ở trên cho biết độ chính xác (0.85) và độ thu hồi (0.67).
 
 Độ chính xác = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-Độ hồi tưởng = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
+Độ thu hồi = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ Hỏi: Theo ma trận nhầm lẫn, mô hình hoạt động như thế nào? Trả lời: Không tệ; có một số lượng lớn các giá trị âm đúng nhưng cũng có một vài giá trị âm sai.
+✅ H: Theo ma trận nhầm lẫn, mô hình hoạt động thế nào? Đ: Không tệ; có khá nhiều âm tính thật nhưng cũng có một vài âm tính giả. 
 
-Hãy cùng xem lại các thuật ngữ mà chúng ta đã thấy trước đó với sự trợ giúp của việc ánh xạ TP/TN và FP/FN trong ma trận nhầm lẫn:
+Hãy xem lại các thuật ngữ đã gặp trước đó với sự trợ giúp của cách ma trận nhầm lẫn ánh xạ TP/TN và FP/FN:
 
-🎓 Độ chính xác: TP/(TP + FP) Phần trăm các trường hợp liên quan trong số các trường hợp được truy xuất (ví dụ: các nhãn được gán đúng)
+🎓 Độ chính xác: TP/(TP + FP) Tỷ lệ các trường hợp phù hợp trong số những trường hợp được truy xuất (ví dụ: những nhãn nào được gán nhãn chính xác)
 
-🎓 Độ hồi tưởng: TP/(TP + FN) Phần trăm các trường hợp liên quan được truy xuất, bất kể có được gán đúng hay không
+🎓 Độ thu hồi: TP/(TP + FN) Tỷ lệ các trường hợp phù hợp được truy xuất, bất kể chúng có được gán nhãn chính xác hay không
 
-🎓 f1-score: (2 * độ chính xác * độ hồi tưởng)/(độ chính xác + độ hồi tưởng) Trung bình có trọng số của độ chính xác và độ hồi tưởng, với giá trị tốt nhất là 1 và tệ nhất là 0
+🎓 Điểm F1: (2 * độ chính xác * độ thu hồi)/(độ chính xác + độ thu hồi) Trung bình có trọng số của độ chính xác và độ thu hồi; giá trị tốt nhất là 1 và tệ nhất là 0
 
-🎓 Support: Số lần xuất hiện của mỗi nhãn được truy xuất
+🎓 Mức hỗ trợ: Số lần xuất hiện của mỗi nhãn được truy xuất
 
-🎓 Độ chính xác: (TP + TN)/(TP + TN + FP + FN) Phần trăm các nhãn được dự đoán chính xác cho một mẫu.
+🎓 Độ chính xác tổng thể: (TP + TN)/(TP + TN + FP + FN) Tỷ lệ phần trăm nhãn được dự đoán chính xác cho một mẫu.
 
-🎓 Macro Avg: Tính toán trung bình không trọng số của các chỉ số cho mỗi nhãn, không tính đến sự mất cân bằng nhãn.
+🎓 Trung bình vĩ mô: Tính các chỉ số trung bình không trọng số cho từng nhãn, không tính đến sự mất cân bằng giữa các nhãn.
 
-🎓 Weighted Avg: Tính toán trung bình có trọng số của các chỉ số cho mỗi nhãn, tính đến sự mất cân bằng nhãn bằng cách trọng số theo số lượng hỗ trợ (số trường hợp đúng cho mỗi nhãn).
+🎓 Trung bình có trọng số: Tính các chỉ số trung bình cho từng nhãn, có tính đến sự mất cân bằng giữa các nhãn bằng cách lấy mức hỗ trợ làm trọng số (số lượng trường hợp thực tế của mỗi nhãn).
 
-✅ Bạn có thể nghĩ đến chỉ số nào cần theo dõi nếu bạn muốn mô hình của mình giảm số lượng giá trị âm sai?
+✅ Bạn nghĩ nên theo dõi chỉ số nào nếu muốn mô hình giảm số lượng âm tính giả?
 
 ## Trực quan hóa đường cong ROC của mô hình này
 
-[![ML cho người mới bắt đầu - Phân tích hiệu suất hồi quy logistic với đường cong ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML cho người mới bắt đầu - Phân tích hiệu suất hồi quy logistic với đường cong ROC")
+[![Học máy cho người mới bắt đầu - Phân tích hiệu suất hồi quy logistic bằng đường cong ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 Nhấp vào hình ảnh trên để xem video ngắn về đường cong ROC
+> 🎥 Nhấp vào hình ảnh phía trên để xem video tổng quan ngắn về đường cong ROC
 
-Hãy thực hiện một hình ảnh hóa nữa để xem cái gọi là 'ROC' curve:
+Hãy tạo thêm một hình ảnh trực quan để xem đường cong được gọi là “ROC”:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -361,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Sử dụng Matplotlib, vẽ [Đặc tính Hoạt động Nhận diện](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) hoặc ROC của mô hình. Đường cong ROC thường được sử dụng để có cái nhìn về đầu ra của một bộ phân loại theo các giá trị đúng và sai. "Đường cong ROC thường có tỷ lệ đúng trên trục Y và tỷ lệ sai trên trục X." Do đó, độ dốc của đường cong và khoảng cách giữa đường trung điểm và đường cong rất quan trọng: bạn muốn một đường cong nhanh chóng đi lên và vượt qua đường. Trong trường hợp của chúng ta, có các giá trị sai ban đầu, sau đó đường cong đi lên và vượt qua đúng cách:
+Dùng Matplotlib để vẽ [Đặc tính hoạt động của bộ thu](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) hay ROC của mô hình. Đường cong ROC thường được dùng để xem đầu ra của bộ phân loại xét theo số lượng dương tính thật và dương tính giả. “Đường cong ROC thường biểu thị tỷ lệ dương tính thật trên trục Y và tỷ lệ dương tính giả trên trục X.” Vì vậy, độ dốc của đường cong và khoảng cách giữa đường trung điểm với đường cong rất quan trọng: bạn muốn đường cong nhanh chóng đi lên và vượt qua đường này. Trong trường hợp của chúng ta, ban đầu có các dương tính giả, sau đó đường cong đi lên và vượt qua đường này một cách phù hợp:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/vi/ROC_2.777f20cdfc4988ca.webp)
 
-Cuối cùng, sử dụng API [`roc_auc_score`](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) của Scikit-learn để tính toán 'Diện tích Dưới Đường Cong' (AUC):
+Cuối cùng, dùng [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) của Scikit-learn để tính “Diện tích dưới đường cong” thực tế (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Kết quả là `0.9749908725812341`. Vì AUC dao động từ 0 đến 1, bạn muốn một điểm số lớn, vì một mô hình dự đoán chính xác 100% sẽ có AUC là 1; trong trường hợp này, mô hình _khá tốt_.
+Kết quả là `0.9749908725812341`. Vì AUC nằm trong khoảng từ 0 đến 1, bạn muốn đạt điểm số cao, bởi một mô hình dự đoán chính xác 100% sẽ có AUC bằng 1; trong trường hợp này, mô hình _khá tốt_. 
 
-Trong các bài học tương lai về phân loại, bạn sẽ học cách lặp lại để cải thiện điểm số của mô hình. Nhưng hiện tại, chúc mừng bạn! Bạn đã hoàn thành các bài học về hồi quy này!
+Trong các bài học tương lai về phân loại, bạn sẽ học cách lặp lại quy trình để cải thiện điểm số của mô hình. Nhưng hiện tại, xin chúc mừng! Bạn đã hoàn thành các bài học về hồi quy này!
 
 ---
 ## 🚀Thử thách
 
-Có rất nhiều điều để khám phá về hồi quy logistic! Nhưng cách tốt nhất để học là thử nghiệm. Tìm một tập dữ liệu phù hợp với loại phân tích này và xây dựng một mô hình với nó. Bạn học được gì? mẹo: thử [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) để tìm các tập dữ liệu thú vị.
+Còn rất nhiều điều cần khám phá về hồi quy logistic! Nhưng cách học tốt nhất là thử nghiệm. Hãy tìm một tập dữ liệu phù hợp với kiểu phân tích này và xây dựng mô hình bằng tập dữ liệu đó. Bạn học được điều gì? Gợi ý: thử [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) để tìm các tập dữ liệu thú vị.
 
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+## [Câu đố sau bài giảng](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
 ## Ôn tập & Tự học
 
-Đọc vài trang đầu của [bài viết này từ Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) về một số ứng dụng thực tế của hồi quy logistic. Hãy suy nghĩ về các nhiệm vụ phù hợp hơn với một loại hồi quy hoặc loại khác mà chúng ta đã học cho đến nay. Điều gì sẽ hoạt động tốt nhất?
+Đọc vài trang đầu của [bài báo này của Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) về một số ứng dụng thực tế của hồi quy logistic. Hãy suy nghĩ về những tác vụ phù hợp hơn với một trong hai loại hồi quy mà chúng ta đã học đến thời điểm này. Loại nào sẽ hiệu quả nhất?
 
-## Bài tập
+## Bài tập 
 
-[Thử lại hồi quy này](assignment.md)
+[Thử lại phần hồi quy này](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,105 +1,105 @@
-# Panimula sa natural language processing
+# Panimula sa pagproseso ng natural na wika
 
-Ang araling ito ay tumatalakay sa maikling kasaysayan at mahahalagang konsepto ng *natural language processing*, isang subfield ng *computational linguistics*.
+Saklaw ng araling ito ang maikling kasaysayan at mahahalagang konsepto ng *pagproseso ng natural na wika*, isang sublarangan ng *computational linguistics*.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Panimula
 
-Ang NLP, na karaniwang tawag dito, ay isa sa mga pinakakilalang larangan kung saan ang machine learning ay ginamit at inilapat sa production software.
+Ang NLP, gaya ng karaniwang tawag dito, ay isa sa mga pinakakilalang larangan kung saan inilapat at ginamit ang machine learning sa mga software na ginagamit sa produksyon.
 
-✅ Maiisip mo ba ang software na ginagamit mo araw-araw na marahil ay may kasamang NLP? Paano ang mga word processing programs o mobile apps na regular mong ginagamit?
+✅ May naiisip ka bang software na ginagamit mo araw-araw na malamang ay may naka-embed na NLP? Paano naman ang mga word processing program o mobile app na regular mong ginagamit?
 
 Matututuhan mo ang tungkol sa:
 
-- **Ang ideya ng mga wika**. Paano nabuo ang mga wika at ano ang mga pangunahing larangan ng pag-aaral.
-- **Mga depinisyon at konsepto**. Malalaman mo rin ang mga depinisyon at konsepto kung paano pinoproseso ng mga computer ang teksto, kabilang ang parsing, grammar, at pagtukoy sa mga pangngalan at pandiwa. May ilang coding tasks sa araling ito, at ilang mahahalagang konsepto ang ipakikilala na matututuhan mong i-code sa mga susunod na aralin.
+- **Ang konsepto ng mga wika**. Kung paano umunlad ang mga wika at kung ano ang mga pangunahing larangan ng pag-aaral.
+- **Mga kahulugan at konsepto**. Matututuhan mo rin ang mga kahulugan at konsepto tungkol sa kung paano nagpoproseso ng teksto ang mga computer, kabilang ang parsing, grammar, at pagtukoy sa mga pangngalan at pandiwa. May ilang gawaing pagko-code sa araling ito, at ipinapakilala rito ang ilang mahahalagang konsepto na matututuhan mong i-code sa mga susunod na aralin.
 
 ## Computational linguistics
 
-Ang computational linguistics ay isang larangan ng pananaliksik at pag-unlad sa loob ng maraming dekada na nag-aaral kung paano maaaring magtrabaho ang mga computer sa mga wika, at kahit na maunawaan, maisalin, at makipag-usap gamit ang mga wika. Ang natural language processing (NLP) ay isang kaugnay na larangan na nakatuon sa kung paano maaaring iproseso ng mga computer ang 'natural', o mga wika ng tao.
+Ang computational linguistics ay isang larangan ng pananaliksik at pagpapaunlad na umiral nang maraming dekada. Pinag-aaralan nito kung paano makagagawa, at maging makauunawa, makapagsasalin at makapagtalastasan gamit ang mga wika ang mga computer. Ang pagproseso ng natural na wika (NLP) ay isang kaugnay na larangan na nakatuon sa kung paano nagpoproseso ang mga computer ng mga “natural,” o pantao, na wika.
 
-### Halimbawa - phone dictation
+### Halimbawa - pagdidikta sa telepono
 
-Kung minsan kang nagdikta sa iyong telepono sa halip na mag-type o nagtanong sa isang virtual assistant, ang iyong pagsasalita ay na-convert sa text form at pagkatapos ay pinroseso o *parsed* mula sa wikang iyong ginamit. Ang mga natukoy na keyword ay pagkatapos pinroseso sa isang format na maiintindihan at magagamit ng telepono o assistant.
+Kung nagdikta ka na sa telepono mo sa halip na mag-type, o nagtanong sa virtual assistant, ginawang teksto ang iyong pananalita at pagkatapos ay pinroseso o *sinuri sa pamamagitan ng parsing* mula sa wikang ginamit mo sa pagsasalita. Pagkatapos, pinroseso ang mga natukoy na keyword at ginawang format na mauunawaan at magagamit ng telepono o assistant.
 
-![comprehension](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
-> Ang tunay na linguistic comprehension ay mahirap! Larawan ni [Jen Looper](https://twitter.com/jenlooper)
+![pag-unawa](../../../../translated_images/tl/comprehension.619708fc5959b0f6.webp)
+> Mahirap ang tunay na pag-unawa sa wika! Larawan ni [Jen Looper](https://twitter.com/jenlooper)
 
 ### Paano nagiging posible ang teknolohiyang ito?
 
-Nagiging posible ito dahil may isang tao na nagsulat ng computer program para gawin ito. Ilang dekada na ang nakalipas, hinulaan ng ilang science fiction writers na ang mga tao ay kadalasang magsasalita sa kanilang mga computer, at ang mga computer ay palaging maiintindihan nang eksakto ang kanilang ibig sabihin. Sa kasamaang-palad, lumabas na mas mahirap ang problemang ito kaysa sa inaakala ng marami, at bagama't mas nauunawaan na ito ngayon, may mga malalaking hamon pa rin sa pagkamit ng 'perpektong' natural language processing pagdating sa pag-unawa sa kahulugan ng isang pangungusap. Ito ay partikular na mahirap pagdating sa pag-unawa sa humor o pagtukoy sa emosyon tulad ng sarcasm sa isang pangungusap.
+Posible ito dahil may sumulat ng programang pang-computer para gawin ito. Ilang dekada na ang nakalipas, hinulaan ng ilang manunulat ng science fiction na kadalasan ay makikipag-usap ang mga tao sa kanilang mga computer, at laging eksaktong mauunawaan ng mga computer ang ibig nilang sabihin. Sa kasamaang-palad, naging mas mahirap pala itong lutasin kaysa inakala ng marami. Bagama't mas nauunawaan na ito ngayon, may malalaking hamon pa rin sa pagkamit ng “perpektong” pagproseso ng natural na wika pagdating sa pag-unawa sa kahulugan ng isang pangungusap. Lalo itong mahirap kapag kailangang unawain ang katatawanan o tukuyin ang mga emosyong gaya ng panunuya sa isang pangungusap.
 
-Sa puntong ito, maaaring naaalala mo ang mga klase sa paaralan kung saan tinatalakay ng guro ang mga bahagi ng grammar sa isang pangungusap. Sa ilang bansa, ang mga mag-aaral ay tinuturuan ng grammar at linguistics bilang isang dedikadong asignatura, ngunit sa marami, ang mga paksang ito ay kasama bilang bahagi ng pag-aaral ng isang wika: alinman sa iyong unang wika sa primary school (pag-aaral na magbasa at magsulat) at marahil isang pangalawang wika sa post-primary o high school. Huwag mag-alala kung hindi ka eksperto sa pagkakaiba ng mga pangngalan mula sa mga pandiwa o mga pang-abay mula sa mga pang-uri!
+Maaaring naaalala mo sa puntong ito ang mga klase sa paaralan kung saan itinuro ng guro ang mga bahagi ng pananalita sa isang pangungusap. Sa ilang bansa, itinuturo sa mga mag-aaral ang grammar at lingguwistika bilang hiwalay na asignatura, ngunit sa marami pang iba, bahagi ang mga paksang ito ng pag-aaral ng wika: maaaring unang wika mo ito sa elementarya (pag-aaral bumasa at sumulat) at marahil ay pangalawang wika sa junior o senior high school. Huwag mag-alala kung hindi ka eksperto sa pagkakaiba ng mga pangngalan at pandiwa o pang-abay at pang-uri!
 
-Kung nahihirapan ka sa pagkakaiba ng *simple present* at *present progressive*, hindi ka nag-iisa. Ito ay isang hamon para sa maraming tao, kahit na mga katutubong nagsasalita ng isang wika. Ang magandang balita ay ang mga computer ay talagang mahusay sa paglalapat ng mga pormal na tuntunin, at matututuhan mong magsulat ng code na maaaring *mag-parse* ng isang pangungusap na kasinghusay ng isang tao. Ang mas malaking hamon na susuriin mo sa kalaunan ay ang pag-unawa sa *kahulugan* at *sentiment* ng isang pangungusap.
+Kung nahihirapan kang unawain ang pagkakaiba ng *simple present* at *present progressive*, hindi ka nag-iisa. Mahirap ito para sa maraming tao, maging sa mga katutubong tagapagsalita ng isang wika. Ang magandang balita, mahusay ang mga computer sa pagpapatupad ng mga pormal na tuntunin, at matututuhan mong sumulat ng code na kayang *mag-parse* ng pangungusap gaya ng isang tao. Ang mas malaking hamong susuriin mo sa dakong huli ay ang pag-unawa sa *kahulugan*, at *damdamin*, ng isang pangungusap.
 
-## Mga Kinakailangan
+## Mga paunang kailangan
 
-Para sa araling ito, ang pangunahing kinakailangan ay ang kakayahang magbasa at maunawaan ang wika ng araling ito. Walang mga math problems o equations na kailangang lutasin. Bagama't isinulat ng orihinal na may-akda ang araling ito sa Ingles, ito ay isinalin din sa ibang mga wika, kaya maaaring binabasa mo ang isang salin. May mga halimbawa kung saan ginagamit ang iba't ibang wika (upang ihambing ang iba't ibang grammar rules ng iba't ibang wika). Ang mga ito ay *hindi* isinalin, ngunit ang paliwanag na teksto ay isinalin, kaya dapat malinaw ang kahulugan.
+Ang pangunahing paunang kailangan para sa araling ito ay marunong kang bumasa at umunawa sa wikang ginamit dito. Walang mga suliranin o ekwasyong pangmatematika na kailangang lutasin. Bagama't isinulat ng orihinal na may-akda ang araling ito sa Ingles, isinalin din ito sa iba pang mga wika, kaya maaaring salin ang binabasa mo. May mga halimbawang gumagamit ng iba't ibang wika (upang paghambingin ang magkakaibang tuntunin sa grammar ng mga wika). Hindi *isinalin ang mga ito* , ngunit isinalin ang paliwanag, kaya dapat ay malinaw ang kahulugan.
 
-Para sa mga coding tasks, gagamit ka ng Python at ang mga halimbawa ay gumagamit ng Python 3.8.
+Para sa mga gawaing pagko-code, gagamit ka ng Python at Python 3.8 ang ginagamit sa mga halimbawa.
 
-Sa seksyong ito, kakailanganin mo, at gagamitin:
+Sa seksiyong ito, kakailanganin at gagamitin mo ang:
 
-- **Pag-unawa sa Python 3**. Pag-unawa sa programming language sa Python 3, ang araling ito ay gumagamit ng input, loops, file reading, arrays.
-- **Visual Studio Code + extension**. Gagamitin natin ang Visual Studio Code at ang Python extension nito. Maaari ka ring gumamit ng Python IDE na iyong pinili.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) ay isang pinasimpleng text processing library para sa Python. Sundin ang mga tagubilin sa TextBlob site upang i-install ito sa iyong sistema (i-install din ang corpora, tulad ng ipinakita sa ibaba):
+- **Pag-unawa sa Python 3**.  Pag-unawa sa programming language na Python 3. Ginagamit sa araling ito ang input, mga loop, pagbabasa ng file, at mga array.
+- **Visual Studio Code + extension**. Gagamitin natin ang Visual Studio Code at ang Python extension nito. Maaari ka ring gumamit ng Python IDE na gusto mo.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) ay isang pinasimpleng library para sa pagproseso ng teksto sa Python. Sundin ang mga tagubilin sa site ng TextBlob para i-install ito sa iyong system (at i-install din ang corpora, gaya ng ipinapakita sa ibaba):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Tip: Maaari mong patakbuhin ang Python nang direkta sa mga VS Code environment. Tingnan ang [docs](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) para sa karagdagang impormasyon.
+> 💡 Tip: Maaari kang direktang magpatakbo ng Python sa mga kapaligiran ng VS Code. Tingnan ang [dokumentasyon](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) para sa higit pang impormasyon.
 
 ## Pakikipag-usap sa mga makina
 
-Ang kasaysayan ng pagsubok na gawing maunawaan ng mga computer ang wika ng tao ay bumalik sa mga dekada, at isa sa mga unang siyentipiko na isinasaalang-alang ang natural language processing ay si *Alan Turing*.
+Ilang dekada na ang pagtatangkang turuan ang mga computer na umunawa ng wika ng tao, at isa sa mga unang siyentistang nag-isip tungkol sa pagproseso ng natural na wika ay si *Alan Turing*.
 
-### Ang 'Turing test'
+### Ang “Turing test”
 
-Noong nagsasaliksik si Turing tungkol sa *artificial intelligence* noong 1950's, isinasaalang-alang niya kung maaaring ibigay ang isang conversational test sa isang tao at computer (sa pamamagitan ng typed correspondence) kung saan ang tao sa pag-uusap ay hindi sigurado kung nakikipag-usap siya sa isa pang tao o sa isang computer.
+Noong nagsasaliksik si Turing tungkol sa *artificial intelligence* noong dekada 1950, pinag-isipan niya kung maaaring sumailalim sa isang pagsusulit sa pakikipag-usap ang isang tao at isang computer (sa pamamagitan ng palitan ng mga nakasulat na mensahe) kung saan hindi tiyak ang taong nakikipag-usap kung tao o computer ang kausap niya.
 
-Kung, pagkatapos ng isang tiyak na haba ng pag-uusap, hindi matukoy ng tao na ang mga sagot ay mula sa isang computer o hindi, maaari bang sabihin na ang computer ay *nag-iisip*?
+Kung hindi matukoy ng tao, matapos ang isang takdang tagal ng pag-uusap, kung mula sa computer ang mga sagot o hindi, masasabi bang *nag-iisip*?
 
-### Ang inspirasyon - 'the imitation game'
+### Ang pinagmulan - “the imitation game”
 
-Ang ideya para dito ay nagmula sa isang party game na tinatawag na *The Imitation Game* kung saan ang isang interrogator ay nag-iisa sa isang silid at may tungkuling tukuyin kung alin sa dalawang tao (sa ibang silid) ang lalaki at babae. Ang interrogator ay maaaring magpadala ng mga tanong, at kailangang mag-isip ng mga tanong kung saan ang mga sagot sa sulat ay magbubunyag ng kasarian ng misteryosong tao. Siyempre, ang mga manlalaro sa kabilang silid ay sinusubukang linlangin ang interrogator sa pamamagitan ng pagsagot sa mga tanong sa paraang nakakalito o nakakalito, habang nagbibigay din ng impresyon ng pagsagot nang tapat.
+Nagmula ang ideyang ito sa isang larong pampartihan na tinatawag na *The Imitation Game* kung saan mag-isa sa isang silid ang tagapagtanong at kailangang tukuyin kung alin sa dalawang tao (na nasa ibang silid) ang lalaki at babae. Maaaring magpadala ng mga tala ang tagapagtanong at kailangan niyang mag-isip ng mga tanong na maglalantad sa kasarian ng taong sinusuri batay sa mga nakasulat na sagot. Siyempre, sinusubukan ng mga manlalaro sa kabilang silid na linlangin ang tagapagtanong sa pamamagitan ng pagsagot sa paraang magliligaw o guguló sa kanya, habang nagpapanggap ding tapat na sumasagot.
 
-### Pagbuo ng Eliza
+### Pagbuo kay Eliza
 
-Noong 1960's, isang siyentipiko mula sa MIT na si *Joseph Weizenbaum* ang bumuo ng [*Eliza*](https://wikipedia.org/wiki/ELIZA), isang computer 'therapist' na nagtatanong sa tao at nagbibigay ng impresyon na nauunawaan ang kanilang mga sagot. Gayunpaman, bagama't kayang i-parse ni Eliza ang isang pangungusap at tukuyin ang ilang grammatical constructs at keywords upang makapagbigay ng makatwirang sagot, hindi masasabi na *naiintindihan* nito ang pangungusap. Kung si Eliza ay binigyan ng isang pangungusap na sumusunod sa format na "**Ako ay** <u>malungkot</u>", maaaring ayusin nito at palitan ang mga salita sa pangungusap upang mabuo ang sagot na "Gaano katagal ka nang **malungkot**?"
+Noong dekada 1960, isang siyentista sa MIT na nagngangalang *Joseph Weizenbaum* ang bumuo kay [*Eliza*](https://wikipedia.org/wiki/ELIZA), isang “therapist” na computer na nagtatanong sa tao at nagbibigay ng impresyong nauunawaan nito ang mga sagot. Gayunman, bagama't nakapagpa-parse si Eliza ng pangungusap at nakakakilala ng ilang estruktura ng grammar at keyword upang makapagbigay ng makatwirang sagot, hindi masasabing *nauunawaan nito* ang pangungusap. Kung bibigyan si Eliza ng pangungusap na sumusunod sa format na "**Ako ay** <u>malungkot</u>,” maaari nitong baguhin ang ayos at palitan ang mga salita sa pangungusap upang mabuo ang sagot na “Gaano katagal ka nang **naging** <u>malungkot</u>". 
 
-Ito ay nagbibigay ng impresyon na naiintindihan ni Eliza ang pahayag at nagtatanong ng follow-up na tanong, samantalang sa katotohanan, binabago lamang nito ang tense at nagdaragdag ng ilang salita. Kung si Eliza ay hindi makakilala ng isang keyword na mayroon itong sagot para sa, magbibigay ito ng random na sagot na maaaring magamit sa maraming iba't ibang pahayag. Madaling maloko si Eliza, halimbawa kung ang isang user ay sumulat "**Ikaw ay** isang <u>bisikleta</u>", maaaring tumugon ito ng "Gaano katagal ako naging **bisikleta**?", sa halip na isang mas makatwirang sagot.
+Nagbigay ito ng impresyong naunawaan ni Eliza ang pahayag at nagtanong ito ng karugtong, samantalang sa realidad, binago lamang nito ang panahunan at nagdagdag ng ilang salita. Kung hindi matukoy ni Eliza ang keyword na may nakahanda itong sagot, sa halip ay magbibigay ito ng random na sagot na maaaring umangkop sa maraming iba't ibang pahayag. Madali itong malinlang; halimbawa, kung isulat ng isang user ang "**Ikaw ay** isang <u>bisikleta</u>,” maaari itong sumagot ng “Gaano katagal na akong **naging** isang <u>bisikleta</u>?” sa halip na magbigay ng mas makatwirang sagot.
 
-[![Chatting with Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
+[![Pakikipag-usap kay Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 I-click ang larawan sa itaas para sa isang video tungkol sa orihinal na ELIZA program
+> 🎥 I-click ang larawan sa itaas para manood ng video tungkol sa orihinal na ELIZA program
 
-> Note: Maaari mong basahin ang orihinal na paglalarawan ng [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) na inilathala noong 1966 kung mayroon kang ACM account. Bilang alternatibo, basahin ang tungkol kay Eliza sa [wikipedia](https://wikipedia.org/wiki/ELIZA)
+> Paalala: Mababasa mo ang orihinal na paglalarawan tungkol kay [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) na inilathala noong 1966 kung mayroon kang ACM account. Bilang alternatibo, magbasa tungkol kay Eliza sa [Wikipedia](https://wikipedia.org/wiki/ELIZA)
 
-## Ehersisyo - pag-code ng isang simpleng conversational bot
+## Ehersisyo - pag-code ng isang payak na bot na nakikipag-usap
 
-Ang isang conversational bot, tulad ni Eliza, ay isang program na humihikayat ng input mula sa user at tila nauunawaan at tumutugon nang matalino. Hindi tulad ni Eliza, ang ating bot ay walang maraming rules na nagbibigay ng impresyon ng isang intelligent na pag-uusap. Sa halip, ang ating bot ay magkakaroon lamang ng isang kakayahan, ang panatilihin ang pag-uusap gamit ang random na mga sagot na maaaring gumana sa halos anumang simpleng pag-uusap.
+Ang bot na nakikipag-usap, gaya ni Eliza, ay isang programang humihingi ng input mula sa user at tila nakauunawa at matalinong sumasagot. Di-gaya ni Eliza, hindi magkakaroon ang bot natin ng maraming tuntuning magbibigay rito ng impresyong nakikipag-usap ito nang matalino. Sa halip, iisa lamang ang kakayahan ng bot natin: ipagpatuloy ang usapan gamit ang mga random na sagot na maaaring gumana sa halos anumang payak na pag-uusap.
 
 ### Ang plano
 
-Ang iyong mga hakbang sa paggawa ng conversational bot:
+Ang mga hakbang sa pagbuo ng bot na nakikipag-usap:
 
-1. Mag-print ng mga tagubilin na nagpapayo sa user kung paano makipag-ugnayan sa bot
-2. Simulan ang isang loop
+1. Magpakita ng mga tagubilin kung paano makikipag-ugnayan ang user sa bot
+2. Magsimula ng loop
    1. Tanggapin ang input ng user
-   2. Kung hiniling ng user na mag-exit, mag-exit
-   3. Iproseso ang input ng user at tukuyin ang sagot (sa kasong ito, ang sagot ay isang random na pagpipilian mula sa listahan ng mga posibleng generic na sagot)
-   4. I-print ang sagot
-3. Bumalik sa hakbang 2
+   2. Kung hiniling ng user na lumabas, lumabas
+   3. Iproseso ang input ng user at tukuyin ang sagot (sa kasong ito, random na pipiliin ang sagot mula sa listahan ng mga posibleng pangkalahatang sagot)
+   4. Ipakita ang sagot
+3. bumalik sa hakbang 2
 
 ### Pagbuo ng bot
 
-Gawin natin ang bot. Magsisimula tayo sa pagde-define ng ilang phrases.
+Gumawa na tayo ng bot. Magsisimula tayo sa pagtukoy ng ilang parirala.
 
-1. Gumawa ng bot sa Python gamit ang mga sumusunod na random na sagot:
+1. Ikaw mismo ang gumawa ng bot na ito sa Python gamit ang mga sumusunod na random na sagot:
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Gawin natin ang bot. Magsisimula tayo sa pagde-define ng ilang phrases.
                         "Did you catch the game last night?"]
     ```
 
-    Narito ang ilang sample output bilang gabay (ang input ng user ay nasa mga linya na nagsisimula sa `>`):
+    Narito ang ilang halimbawang output na gagabay sa iyo (nasa mga linyang nagsisimula sa ang input ng user `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,38 +133,40 @@ Gawin natin ang bot. Magsisimula tayo sa pagde-define ng ilang phrases.
     It was nice talking to you, goodbye!
     ```
 
-    Ang isang posibleng solusyon sa task ay [dito](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    Isang posibleng solusyon sa gawain ay [narito](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Huminto at pag-isipan
+    ✅ Stop and consider
 
-    1. Sa tingin mo ba ang random na mga sagot ay 'malilinlang' ang isang tao na isipin na ang bot ay talagang naiintindihan sila?
-    2. Anong mga tampok ang kakailanganin ng bot upang maging mas epektibo?
-    3. Kung ang isang bot ay talagang 'naiintindihan' ang kahulugan ng isang pangungusap, kakailanganin ba nitong 'alalahanin' ang kahulugan ng mga nakaraang pangungusap sa isang pag-uusap?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
-## 🚀Hamunin
+## 🚀Hamon
 
-Pumili ng isa sa mga "huminto at pag-isipan" na elemento sa itaas at subukang i-implement ito sa code o magsulat ng solusyon sa papel gamit ang pseudocode.
+Pumili ng isa sa mga bahaging “huminto at pag-isipan” sa itaas at subukang ipatupad ito sa code o isulat ang solusyon sa papel gamit ang pseudocode.
 
-Sa susunod na aralin, matututuhan mo ang tungkol sa iba't ibang mga diskarte sa pag-parse ng natural language at machine learning.
+Sa susunod na aralin, matututuhan mo ang ilan pang paraan ng pag-parse ng natural na wika at machine learning.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Tingnan ang mga sanggunian sa ibaba bilang karagdagang pagkakataon sa pagbabasa.
+Tingnan ang mga sanggunian sa ibaba bilang karagdagang babasahin.
 
 ### Mga Sanggunian
 
-1. Schubert, Lenhart, "Computational Linguistics", *The Stanford Encyclopedia of Philosophy* (Spring 2020 Edition), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "About WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
+1. Schubert, Lenhart, “Computational Linguistics,” *The Stanford Encyclopedia of Philosophy* (Edisyon ng Spring 2020), Edward N. Zalta (patn.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Princeton University “About WordNet.” [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
 
-## Takdang Aralin 
+## Takdang-Aralin 
 
 [Maghanap ng bot](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

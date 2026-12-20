@@ -1,16 +1,17 @@
-# Bazı Regresyonları Yeniden Deneme
+# Regresyonu Yeniden Denemek
 
 ## Talimatlar
 
-Ders sırasında kabak verilerinin bir alt kümesini kullandınız. Şimdi, orijinal verilere geri dönün ve tüm verileri, temizlenmiş ve standartlaştırılmış şekilde kullanarak bir Lojistik Regresyon modeli oluşturmaya çalışın.
-
+Derste balkabağı verilerinin bir alt kümesini kullandınız. Şimdi özgün verilere dönün ve bunların temizlenmiş ve standartlaştırılmış tamamını kullanarak bir Lojistik Regresyon modeli oluşturmaya çalışın.
 ## Değerlendirme Ölçütleri
 
-| Kriter   | Örnek Niteliğinde                                                     | Yeterli                                                      | Geliştirmeye İhtiyaç Var                                    |
-| -------- | --------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
-|          | İyi açıklanmış ve iyi performans gösteren bir model içeren bir notebook sunulur | Minimum performans gösteren bir model içeren bir notebook sunulur | Düşük performans gösteren bir model veya hiç model içermeyen bir notebook sunulur |
+| Ölçütler | Üstün                                                               | Yeterli                                                     | Geliştirilmeli                                           |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+|          | İyi açıklanmış ve başarılı performans gösteren bir modelin sunulduğu bir not defteri | Asgari düzeyde performans gösteren bir modelin sunulduğu bir not defteri | Düşük performans gösteren bir modelin ya da hiç modelin sunulmadığı bir not defteri |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

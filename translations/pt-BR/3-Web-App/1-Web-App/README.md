@@ -1,58 +1,58 @@
-# Construa um Aplicativo Web para Usar um Modelo de ML
+# Crie um aplicativo Web para usar um modelo de ML
 
-Nesta lição, você irá treinar um modelo de ML em um conjunto de dados que é fora deste mundo: _avistamentos de OVNIs ao longo do último século_, obtidos do banco de dados do NUFORC.
+Nesta lição, você treinará um modelo de ML com um conjunto de dados de outro mundo: _avistamentos de OVNIs ao longo do último século_, obtidos do banco de dados do NUFORC.
 
 Você aprenderá:
 
-- Como 'pickle' um modelo treinado
+- Como “serializar com pickle” um modelo treinado
 - Como usar esse modelo em um aplicativo Flask
 
-Continuaremos utilizando notebooks para limpar os dados e treinar nosso modelo, mas você pode levar o processo um passo adiante explorando o uso de um modelo "na prática", por assim dizer: em um aplicativo web.
+Continuaremos usando notebooks para limpar dados e treinar nosso modelo, mas você pode ir além e explorar como usar um modelo “no mundo real”, por assim dizer: em um aplicativo Web.
 
-Para fazer isso, você precisa construir um aplicativo web usando Flask.
+Para isso, você precisa criar um aplicativo Web usando Flask.
 
-## [Quiz pré-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
-## Construindo um aplicativo
+## Criando um aplicativo
 
-Existem várias maneiras de construir aplicativos web para consumir modelos de aprendizado de máquina. Sua arquitetura web pode influenciar a forma como seu modelo é treinado. Imagine que você está trabalhando em uma empresa onde o grupo de ciência de dados treinou um modelo que eles querem que você use em um aplicativo.
+Há várias maneiras de criar aplicativos Web que usam modelos de aprendizado de máquina. A arquitetura da Web pode influenciar a forma como o modelo é treinado. Imagine que você trabalha em uma empresa na qual o grupo de ciência de dados treinou um modelo que quer que você use em um aplicativo.
 
 ### Considerações
 
 Há muitas perguntas que você precisa fazer:
 
-- **É um aplicativo web ou um aplicativo móvel?** Se você está construindo um aplicativo móvel ou precisa usar o modelo em um contexto de IoT, você pode usar [TensorFlow Lite](https://www.tensorflow.org/lite/) e utilizar o modelo em um aplicativo Android ou iOS.
-- **Onde o modelo ficará armazenado?** Na nuvem ou localmente?
+- **É um aplicativo Web ou móvel?** Se você estiver criando um aplicativo móvel ou precisar usar o modelo em um contexto de IoT, poderá usar [TensorFlow Lite](https://www.tensorflow.org/lite/) e usar o modelo em um aplicativo Android ou iOS.
+- **Onde o modelo ficará?** Na nuvem ou localmente?
 - **Suporte offline.** O aplicativo precisa funcionar offline?
-- **Qual tecnologia foi usada para treinar o modelo?** A tecnologia escolhida pode influenciar as ferramentas que você precisa usar.
-    - **Usando TensorFlow.** Se você está treinando um modelo usando TensorFlow, por exemplo, esse ecossistema oferece a capacidade de converter um modelo TensorFlow para uso em um aplicativo web usando [TensorFlow.js](https://www.tensorflow.org/js/).
-    - **Usando PyTorch.** Se você está construindo um modelo usando uma biblioteca como [PyTorch](https://pytorch.org/), você tem a opção de exportá-lo no formato [ONNX](https://onnx.ai/) (Open Neural Network Exchange) para uso em aplicativos web JavaScript que podem usar o [Onnx Runtime](https://www.onnxruntime.ai/). Essa opção será explorada em uma lição futura para um modelo treinado com Scikit-learn.
-    - **Usando Lobe.ai ou Azure Custom Vision.** Se você está usando um sistema de ML SaaS (Software como Serviço) como [Lobe.ai](https://lobe.ai/) ou [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) para treinar um modelo, esse tipo de software oferece maneiras de exportar o modelo para várias plataformas, incluindo a construção de uma API personalizada para ser consultada na nuvem pelo seu aplicativo online.
+- **Que tecnologia foi usada para treinar o modelo?** A tecnologia escolhida pode influenciar as ferramentas que você precisará usar.
+    - **Usando TensorFlow.** Se você estiver treinando um modelo usando TensorFlow, por exemplo, esse ecossistema permite converter um modelo do TensorFlow para uso em um aplicativo Web com [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **Usando PyTorch.** Se estiver criando um modelo usando uma biblioteca como [PyTorch](https://pytorch.org/), você terá a opção de exportá-lo no formato [ONNX](https://onnx.ai/) (Open Neural Network Exchange) para uso em aplicativos Web JavaScript que possam usar o [Onnx Runtime](https://www.onnxruntime.ai/). Essa opção será explorada em uma lição futura para um modelo treinado com Scikit-learn.
+    - **Usando Lobe.ai ou Azure Custom Vision.** Se você estiver usando um sistema de ML SaaS (Software como Serviço) como [Lobe.ai](https://lobe.ai/) ou [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) para treinar um modelo, esse tipo de software oferece maneiras de exportar o modelo para várias plataformas, inclusive criando uma API personalizada que seu aplicativo online pode consultar na nuvem.
 
-Você também tem a oportunidade de construir um aplicativo web Flask completo que seria capaz de treinar o modelo diretamente em um navegador web. Isso também pode ser feito usando TensorFlow.js em um contexto JavaScript.
+Você também pode criar um aplicativo Flask completo capaz de treinar o próprio modelo em um navegador. Isso também pode ser feito com TensorFlow.js em um contexto JavaScript.
 
-Para nossos propósitos, já que estamos trabalhando com notebooks baseados em Python, vamos explorar os passos necessários para exportar um modelo treinado de um notebook para um formato legível por um aplicativo web construído em Python.
+Para nossos propósitos, como temos trabalhado com notebooks baseados em Python, vamos explorar as etapas necessárias para exportar um modelo treinado a partir de um notebook para um formato legível por um aplicativo Web criado em Python.
 
-## Ferramenta
+## Ferramentas
 
 Para esta tarefa, você precisa de duas ferramentas: Flask e Pickle, ambas executadas em Python.
 
-✅ O que é [Flask](https://palletsprojects.com/p/flask/)? Definido como um 'micro-framework' por seus criadores, Flask fornece os recursos básicos de frameworks web usando Python e um mecanismo de templates para construir páginas web. Confira [este módulo de aprendizado](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) para praticar a construção com Flask.
+✅ O que é [Flask](https://palletsprojects.com/p/flask/)? Definido por seus criadores como um “microframework”, o Flask oferece os recursos básicos de frameworks Web usando Python e um mecanismo de templates para criar páginas Web. Confira [este módulo do Learn](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) para praticar a criação de aplicativos com Flask.
 
-✅ O que é [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 é um módulo Python que serializa e desserializa uma estrutura de objeto Python. Quando você 'pickle' um modelo, você serializa ou achata sua estrutura para uso na web. Cuidado: pickle não é intrinsecamente seguro, então tenha cuidado se for solicitado a 'despickle' um arquivo. Um arquivo pickled tem o sufixo `.pkl`.
+✅ O que é [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 é um módulo Python que serializa e desserializa a estrutura de objetos do Python. Ao “serializar com pickle” um modelo, você serializa ou achata sua estrutura para uso na Web. Tenha cuidado: o pickle não é intrinsecamente seguro; portanto, tenha cuidado se receber uma solicitação para “desserializar com pickle” um arquivo. Um arquivo serializado com pickle tem o sufixo `.pkl`.
 
-## Exercício - limpe seus dados
+## Exercício: limpe seus dados
 
-Nesta lição, você usará dados de 80.000 avistamentos de OVNIs, coletados pelo [NUFORC](https://nuforc.org) (Centro Nacional de Relatórios de OVNIs). Esses dados têm algumas descrições interessantes de avistamentos de OVNIs, por exemplo:
+Nesta lição, você usará dados de 80.000 avistamentos de OVNIs, coletados pelo [NUFORC](https://nuforc.org) (The National UFO Reporting Center). Esses dados contêm descrições interessantes de avistamentos de OVNIs, por exemplo:
 
-- **Descrição longa de exemplo.** "Um homem emerge de um feixe de luz que brilha em um campo gramado à noite e corre em direção ao estacionamento da Texas Instruments".
-- **Descrição curta de exemplo.** "as luzes nos perseguiram".
+- **Descrição longa de exemplo.** “Um homem surge de um feixe de luz que ilumina um campo gramado à noite e corre em direção ao estacionamento da Texas Instruments”.
+- **Descrição curta de exemplo.** “as luzes nos perseguiram”.
 
-A planilha [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) inclui colunas sobre a `cidade`, `estado` e `país` onde o avistamento ocorreu, o `formato` do objeto e sua `latitude` e `longitude`.
+A planilha [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) inclui colunas sobre a `city`, `state` e `country` localização do avistamento, a `shape` e a `latitude` do objeto `longitude`.
 
-No [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) em branco incluído nesta lição:
+No [notebook](notebook.ipynb) em branco incluído nesta lição:
 
-1. Importe `pandas`, `matplotlib` e `numpy` como você fez em lições anteriores e importe a planilha de OVNIs. Você pode dar uma olhada em um conjunto de dados de amostra:
+1. importe `pandas`, `matplotlib`, e `numpy` como você fez nas lições anteriores, e importe a planilha de OVNIs. Você pode conferir um conjunto de dados de exemplo:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ No [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) em branco incluíd
     ufos.head()
     ```
 
-1. Converta os dados de OVNIs para um pequeno dataframe com títulos novos. Verifique os valores únicos no campo `Country`.
+1. Converta os dados de OVNIs em um pequeno dataframe com novos títulos. Confira os valores exclusivos no campo `Country` .
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,10 +70,10 @@ No [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) em branco incluíd
     ufos.Country.unique()
     ```
 
-1. Agora, você pode reduzir a quantidade de dados com que precisamos lidar, descartando quaisquer valores nulos e importando apenas avistamentos entre 1-60 segundos:
+1. Agora, você pode reduzir a quantidade de dados com que precisamos lidar removendo quaisquer valores nulos e importando apenas avistamentos com duração entre 1 e 60 segundos:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
@@ -82,7 +82,7 @@ No [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) em branco incluíd
 
 1. Importe a biblioteca `LabelEncoder` do Scikit-learn para converter os valores de texto dos países em números:
 
-    ✅ LabelEncoder codifica dados alfabeticamente
+    ✅ LabelEncoder codifica os dados em ordem alfabética
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -92,7 +92,7 @@ No [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) em branco incluíd
     ufos.head()
     ```
 
-    Seus dados devem se parecer com isto:
+    Seus dados devem ficar assim:
 
     ```output
     	Seconds	Country	Latitude	Longitude
@@ -103,11 +103,11 @@ No [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) em branco incluíd
     24	3.0		3		51.783333	-0.783333
     ```
 
-## Exercício - construa seu modelo
+## Exercício: crie seu modelo
 
-Agora você pode se preparar para treinar um modelo dividindo os dados em grupos de treinamento e teste.
+Agora, você pode se preparar para treinar um modelo dividindo os dados em grupos de treinamento e teste.
 
-1. Selecione as três características que você deseja treinar como seu vetor X, e o vetor y será o `Country`. Você quer ser capaz de inserir `Seconds`, `Latitude` e `Longitude` e obter um id de país como retorno.
+1. Selecione os três recursos com os quais deseja treinar como seu vetor X, e o vetor y será o `Country`. Você quer poder informar `Seconds`, `Latitude` e `Longitude` e obter um ID de país como resultado.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -125,7 +125,7 @@ Agora você pode se preparar para treinar um modelo dividindo os dados em grupos
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -134,32 +134,38 @@ Agora você pode se preparar para treinar um modelo dividindo os dados em grupos
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-A precisão não é ruim **(cerca de 95%)**, o que não é surpreendente, já que `Country` e `Latitude/Longitude` estão correlacionados.
+A precisão não é ruim **(cerca de 95%)**, como era de se esperar, já que `Country` e `Latitude/Longitude` são correlacionados.
 
-O modelo que você criou não é muito revolucionário, já que você deveria ser capaz de inferir um `Country` a partir de sua `Latitude` e `Longitude`, mas é um bom exercício para tentar treinar a partir de dados brutos que você limpou, exportou e depois usou esse modelo em um aplicativo web.
+O modelo que você criou não é muito revolucionário, pois deveria ser possível inferir um `Country` a partir de sua `Latitude` e `Longitude`, mas é um bom exercício tentar treinar um modelo com dados brutos que você limpou e exportou e, em seguida, usar esse modelo em um aplicativo Web.
 
-## Exercício - 'pickle' seu modelo
+## Exercício: “serialize com pickle” seu modelo
 
-Agora é hora de _pickle_ seu modelo! Você pode fazer isso em algumas linhas de código. Uma vez que ele esteja _pickled_, carregue seu modelo pickled e teste-o contra um array de dados de amostra contendo valores para segundos, latitude e longitude.
+Agora, é hora de _serializar com pickle_ seu modelo! Você pode fazer isso com algumas linhas de código. Depois que ele estiver _serializado com pickle_, carregue o modelo serializado com pickle e teste-o com uma matriz de dados de exemplo contendo valores de segundos, latitude e longitude,
 
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
-O modelo retorna **'3'**, que é o código do país para o Reino Unido. Incrível! 👽
+O modelo retorna **'3'**, que é o código de país do Reino Unido. Que loucura! 👽
 
-## Exercício - construa um aplicativo Flask
+Carregue apenas um arquivo pickle que você mesmo criou ou obteve de uma fonte confiável: carregar um pickle pode executar código Python. Treine e salve o modelo no mesmo ambiente Python que você usa para o Flask, para que as versões das bibliotecas correspondam.
 
-Agora você pode construir um aplicativo Flask para chamar seu modelo e retornar resultados semelhantes, mas de uma maneira mais visualmente agradável.
+> **Mantenha este exemplo como uma demonstração local de aprendizado.** O aplicativo define `debug=False`, mas o servidor de desenvolvimento integrado do Flask ainda se destina à prática local, não à produção. Não o exponha como um serviço público; para implantação, siga as [orientações de produção do Flask](https://flask.palletsprojects.com/en/stable/deploying/).
 
-1. Comece criando uma pasta chamada **web-app** ao lado do arquivo _notebook.ipynb_ onde seu arquivo _ufo-model.pkl_ está localizado.
+## Exercício: crie um aplicativo Flask
 
-1. Nessa pasta, crie mais três pastas: **static**, com uma pasta **css** dentro dela, e **templates**. Você deve ter os seguintes arquivos e diretórios:
+Agora você pode criar um aplicativo Flask para chamar seu modelo e retornar resultados semelhantes, mas de uma forma visualmente mais agradável.
+
+1. Comece criando uma pasta chamada **web-app** ao lado do arquivo _notebook.ipynb_ onde está o arquivo _ufo-model.pkl_ .
+
+1. Nessa pasta, crie mais três pastas: **static**, com uma pasta **css** dentro dela, e **templates**. Agora você deve ter os seguintes arquivos e diretórios:
 
     ```output
     web-app/
@@ -170,9 +176,13 @@ Agora você pode construir um aplicativo Flask para chamar seu modelo e retornar
     ufo-model.pkl
     ```
 
-    ✅ Consulte a pasta de solução para ver o aplicativo finalizado
+    ✅ Consulte a pasta da solução para ver como ficou o aplicativo concluído
 
-1. O primeiro arquivo a ser criado na pasta _web-app_ é o arquivo **requirements.txt**. Como o _package.json_ em um aplicativo JavaScript, este arquivo lista as dependências necessárias para o aplicativo. No **requirements.txt** adicione as linhas:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. O primeiro arquivo a criar na pasta _web-app_ é o arquivo **requirements.txt** . Assim como _package.json_ em um aplicativo JavaScript, esse arquivo lista as dependências necessárias para o aplicativo. Em **requirements.txt** , adicione as linhas:
 
     ```text
     scikit-learn
@@ -181,23 +191,23 @@ Agora você pode construir um aplicativo Flask para chamar seu modelo e retornar
     flask
     ```
 
-1. Agora, execute este arquivo navegando até _web-app_:
+1. Agora, execute este arquivo acessando _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. No seu terminal, digite `pip install` para instalar as bibliotecas listadas no _requirements.txt_:
+1. No terminal, digite `pip install`, para instalar as bibliotecas listadas em _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Agora, você está pronto para criar mais três arquivos para finalizar o aplicativo:
+1. Agora, você está pronto para criar mais três arquivos e concluir o aplicativo:
 
     1. Crie **app.py** na raiz.
-    2. Crie **index.html** no diretório _templates_.
-    3. Crie **styles.css** no diretório _static/css_.
+    2. Crie **index.html** no diretório _templates_ .
+    3. Crie **styles.css** no diretório _static/css_ .
 
 1. Desenvolva o arquivo _styles.css_ com alguns estilos:
 
@@ -233,7 +243,7 @@ Agora você pode construir um aplicativo Flask para chamar seu modelo e retornar
     }
     ```
 
-1. Em seguida, desenvolva o arquivo _index.html_:
+1. Em seguida, desenvolva o arquivo _index.html_ :
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +262,9 @@ Agora você pode construir um aplicativo Flask para chamar seu modelo e retornar
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +278,30 @@ Agora você pode construir um aplicativo Flask para chamar seu modelo e retornar
     </html>
     ```
 
-    Observe o uso de templates neste arquivo. Note a sintaxe 'mustache' ao redor das variáveis que serão fornecidas pelo aplicativo, como o texto de previsão: `{{}}`. Há também um formulário que envia uma previsão para a rota `/predict`.
+    Confira os templates neste arquivo. Observe a sintaxe “mustache” em torno das variáveis que serão fornecidas pelo aplicativo, como o texto da previsão: `{{}}`. Também há um formulário que envia uma previsão para a rota `/predict` .
 
-    Finalmente, você está pronto para construir o arquivo Python que dirige o consumo do modelo e a exibição das previsões:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. No `app.py` adicione:
+1. Em `app.py` , adicione:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +311,29 @@ Agora você pode construir um aplicativo Flask para chamar seu modelo e retornar
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,39 +346,42 @@ Agora você pode construir um aplicativo Flask para chamar seu modelo e retornar
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Dica: quando você adiciona [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) ao executar o aplicativo web usando Flask, quaisquer alterações feitas no seu aplicativo serão refletidas imediatamente sem a necessidade de reiniciar o servidor. Atenção! Não habilite este modo em um aplicativo de produção.
+    > 💡 Dica: mantenha o modo de depuração desativado neste exemplo. O servidor integrado do Flask é para aprendizado local, não para hospedagem em produção.
 
-Se você executar `python app.py` ou `python3 app.py` - seu servidor web será iniciado localmente, e você poderá preencher um formulário curto para obter uma resposta à sua pergunta sobre onde os OVNIs foram avistados!
+Se você executar `python app.py` ou `python3 app.py` - seu servidor Web será iniciado localmente, e você poderá preencher um formulário curto para obter uma resposta à sua pergunta urgente sobre onde foram avistados OVNIs!
 
-Antes de fazer isso, dê uma olhada nas partes do `app.py`:
+Antes de fazer isso, confira as partes de `app.py`:
 
 1. Primeiro, as dependências são carregadas e o aplicativo é iniciado.
 1. Em seguida, o modelo é importado.
-1. Depois, o index.html é renderizado na rota inicial.
+1. Depois, index.html é renderizado na rota inicial.
 
-Na rota `/predict`, várias coisas acontecem quando o formulário é enviado:
+Na rota `/predict` , várias coisas acontecem quando o formulário é enviado:
 
-1. As variáveis do formulário são coletadas e convertidas em um array numpy. Elas são então enviadas ao modelo e uma previsão é retornada.
-2. Os países que queremos exibir são re-renderizados como texto legível a partir de seu código de país previsto, e esse valor é enviado de volta ao index.html para ser renderizado no template.
+1. O aplicativo verifica se o formulário contém exatamente um valor para cada campo nomeado. Os segundos devem estar entre 1 e 60, de acordo com os dados de treinamento; a latitude deve estar entre -90 e 90 graus, e a longitude, entre -180 e 180 graus. Valores decimais são aceitos. Valores ausentes, extras, repetidos, não numéricos, não finitos ou fora do intervalo fazem com que o formulário seja exibido novamente com uma explicação e o status HTTP `400` (solicitação inválida).
+1. Os valores válidos são colocados em um DataFrame de uma linha com os mesmos nomes e a mesma ordem de colunas dos dados de treinamento: `Seconds`, `Latitude`, `Longitude`. A ordem dos campos enviados no formulário não altera o significado dos recursos.
+2. Os países que queremos exibir são renderizados novamente como texto legível a partir do código de país previsto, e esse valor é enviado de volta para index.html para ser renderizado no template.
 
-Usar um modelo dessa forma, com Flask e um modelo pickled, é relativamente simples. O mais difícil é entender qual é o formato dos dados que devem ser enviados ao modelo para obter uma previsão. Isso depende de como o modelo foi treinado. Este modelo requer três pontos de dados para ser inserido e obter uma previsão.
+Usar um modelo dessa forma, com Flask e um modelo serializado com pickle, é relativamente simples. O mais difícil é entender o formato dos dados que devem ser enviados ao modelo para obter uma previsão. Isso depende totalmente de como o modelo foi treinado. Neste caso, três pontos de dados precisam ser informados para obter uma previsão.
 
-Em um ambiente profissional, você pode ver como é importante ter uma boa comunicação entre as pessoas que treinam o modelo e aquelas que o consomem em um aplicativo web ou móvel. No nosso caso, é apenas uma pessoa: você!
+Para conferir o exemplo concluído, execute `python -m unittest discover -s solution/web-app -p test_app.py -v` a partir do diretório desta lição. Os testes executam as células Python do notebook da solução em uma cópia temporária, geram seu próprio modelo e verificam previsões válidas, ordenação dos campos, entradas inválidas, localização do modelo e configuração de depuração. Eles não substituem seu modelo nem o notebook.
+
+Em um ambiente profissional, você pode ver como uma boa comunicação é necessária entre as pessoas que treinam o modelo e aquelas que o usam em um aplicativo Web ou móvel. No nosso caso, há apenas uma pessoa: você!
 
 ---
 
 ## 🚀 Desafio
 
-Em vez de trabalhar em um notebook e importar o modelo para o aplicativo Flask, você poderia treinar o modelo diretamente dentro do aplicativo Flask! Tente converter seu código Python no notebook, talvez após limpar seus dados, para treinar o modelo dentro do aplicativo em uma rota chamada `train`. Quais são os prós e contras de seguir esse método?
+Em vez de trabalhar em um notebook e importar o modelo para o app Flask, você poderia treinar o modelo diretamente no app Flask! Tente converter seu código Python no notebook, talvez depois que seus dados estejam limpos, para treinar o modelo dentro do app em uma rota chamada `train`. Quais são os prós e contras de seguir esse método?
 
-## [Quiz pós-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
-## Revisão e Autoestudo
+## Revisão e estudo autônomo
 
-Existem muitas maneiras de construir um aplicativo web para consumir modelos de ML. Faça uma lista das maneiras que você poderia usar JavaScript ou Python para construir um aplicativo web que aproveite o aprendizado de máquina. Considere a arquitetura: o modelo deve permanecer no aplicativo ou viver na nuvem? Se for o último caso, como você o acessaria? Desenhe um modelo arquitetural para uma solução de ML aplicada em um aplicativo web.
+Há muitas maneiras de criar um app web que use modelos de ML. Faça uma lista das maneiras como você poderia usar JavaScript ou Python para criar um app web que aproveite o aprendizado de máquina. Considere a arquitetura: o modelo deve permanecer no app ou ficar na nuvem? Se ficar na nuvem, como você o acessaria? Esboce um modelo de arquitetura para uma solução web de ML aplicada.
 
 ## Tarefa
 
@@ -346,5 +389,7 @@ Existem muitas maneiras de construir um aplicativo web para consumir modelos de 
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

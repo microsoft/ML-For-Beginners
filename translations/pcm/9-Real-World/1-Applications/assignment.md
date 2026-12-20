@@ -1,20 +1,20 @@
-# ML Scavenger Hunt
+# One ML Scavenger Hunt
 
-## Instructions
+## How You Go Do Am
 
-For dis lesson, you don learn about many real-life example wey dem solve wit classical ML. Even though deep learning, new techniques and tools for AI, and using neural networks don help make tools for dis sectors faster, classical ML wey use di techniques for dis curriculum still get plenty value.
+For dis lesson, you learn about plenty real-life problems wey people solve wit classical ML. Even though deep learning, new AI techniques and tools, and neural networks don help speed up di development of tools for dese sectors, classic ML wey use di techniques for dis curriculum still get plenty value.
 
-For dis assignment, imagine say you dey participate for one hackathon. Use wetin you don learn for di curriculum to suggest one solution wey go use classical ML solve one problem for one of di sectors wey dem talk about for dis lesson. Create one presentation wey go explain how you go take implement your idea. You go get extra points if you fit gather sample data and build one ML model to support your concept!
+For dis assignment, imagine say you dey take part for one hackathon. Use wetin you learn for di curriculum to suggest one solution wey use classic ML to solve one problem for any of di sectors wey dis lesson talk about. Create one presentation to explain how you go put your idea to work. You go get extra points if you fit gather sample data and build one ML model to support your idea!
 
-## Rubric
+## Marking Guide
 
-| Criteria | Exemplary                                                           | Adequate                                          | Needs Improvement      |
+| Criteria | Excellent                                                           | Good Enough                                          | Needs Improvement      |
 | -------- | ------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
-|          | PowerPoint presentation dey show - extra points if you build model  | Presentation dey basic, no dey innovative         | Work no complete       |
+|          | Dem present one PowerPoint presentation — extra points if dem build one model | Dem present one basic presentation wey no get new ideas | Di work no complete |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am correct, abeg make you sabi say AI transle-shon fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

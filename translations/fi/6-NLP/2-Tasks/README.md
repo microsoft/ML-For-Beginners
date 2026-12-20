@@ -1,46 +1,46 @@
 # Yleisiä luonnollisen kielen käsittelyn tehtäviä ja tekniikoita
 
-Useimmissa *luonnollisen kielen käsittelyn* tehtävissä käsiteltävä teksti täytyy pilkkoa, tutkia ja tallentaa tulokset tai verrata niitä sääntöihin ja tietokantoihin. Näiden tehtävien avulla ohjelmoija voi selvittää tekstin _merkityksen_, _tarkoituksen_ tai pelkästään _sanojen ja termien esiintymistiheyden_.
+Useimmissa *luonnollisen kielen käsittelyn* tehtävissä käsiteltävä teksti on pilkottava osiin ja tutkittava, ja tulokset on tallennettava tai linkitettävä sääntöihin ja tietojoukkoihin. Näiden tehtävien avulla ohjelmoija voi johtaa _merkityksen_ tai _tarkoituksen_ tai pelkän _esiintymistiheyden_ tekstin termeistä ja sanoista.
 
-## [Esiluennon kysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Tutustutaan yleisiin tekniikoihin, joita käytetään tekstin käsittelyssä. Yhdistettynä koneoppimiseen nämä tekniikat auttavat analysoimaan suuria tekstimääriä tehokkaasti. Ennen kuin sovellamme koneoppimista näihin tehtäviin, on tärkeää ymmärtää ongelmat, joita NLP-asiantuntija kohtaa.
+Tutustutaan tekstinkäsittelyssä käytettyihin yleisiin tekniikoihin. Yhdessä koneoppimisen kanssa nämä tekniikat auttavat analysoimaan suuria tekstimääriä tehokkaasti. Ennen kuin sovellamme koneoppimista näihin tehtäviin, tutustutaan kuitenkin ongelmiin, joita luonnollisen kielen käsittelyn asiantuntija kohtaa.
 
-## NLP:n yleiset tehtävät
+## Luonnollisen kielen käsittelyn yleisiä tehtäviä
 
-Tekstin analysointiin on monia eri tapoja. On olemassa tehtäviä, joita voit suorittaa, ja näiden tehtävien avulla voit ymmärtää tekstiä ja tehdä johtopäätöksiä. Yleensä nämä tehtävät suoritetaan tietyssä järjestyksessä.
+Käsittelemääsi tekstiä voi analysoida monin eri tavoin. Tekstille voi tehdä erilaisia tehtäviä, joiden avulla tekstistä voi muodostaa käsityksen ja tehdä johtopäätöksiä. Tavallisesti nämä tehtävät suoritetaan tietyssä järjestyksessä.
 
 ### Tokenisointi
 
-Todennäköisesti ensimmäinen asia, jonka useimmat NLP-algoritmit tekevät, on tekstin jakaminen tokeneiksi eli sanoiksi. Vaikka tämä kuulostaa yksinkertaiselta, välimerkkien ja eri kielten sanan- ja lauseenrajoittimien huomioiminen voi tehdä siitä haastavaa. Saatat joutua käyttämään erilaisia menetelmiä rajojen määrittämiseksi.
+Useimpien luonnollisen kielen käsittelyn algoritmien on luultavasti ensin jaettava teksti tokeneiksi eli sanoiksi. Tämä saattaa kuulostaa yksinkertaiselta, mutta välimerkkien sekä eri kielten sana- ja lauserajojen huomioon ottaminen voi tehdä siitä hankalaa. Rajojen määrittämiseen saattaa joutua käyttämään erilaisia menetelmiä.
 
-![tokenisointi](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Tokenisointi lauseesta **Ylpeys ja ennakkoluulo**. Infografiikka: [Jen Looper](https://twitter.com/jenlooper)
+![tokenisointi](../../../../translated_images/fi/tokenization.1641a160c66cd2d9.webp)
+> Lauseen tokenisointi teoksesta **Ylpeys ja ennakkoluulo**. Infografiikan tekijä: [Jen Looper](https://twitter.com/jenlooper)
 
-### Upotukset
+### Sana upotuksina
 
-[Sana-upotukset](https://wikipedia.org/wiki/Word_embedding) ovat tapa muuttaa tekstidata numeeriseen muotoon. Upotukset tehdään siten, että samankaltaista merkitystä omaavat tai yhdessä käytetyt sanat ryhmittyvät yhteen.
+[Sana upotukset](https://wikipedia.org/wiki/Word_embedding) ovat tapa muuntaa tekstidata numeeriseen muotoon. Upotukset toteutetaan niin, että merkitykseltään samankaltaiset sanat tai yhdessä käytetyt sanat ryhmittyvät yhteen.
 
-![sana-upotukset](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "Kunnioitan suuresti hermojasi, ne ovat vanhoja ystäviäni." - Sana-upotukset lauseesta **Ylpeys ja ennakkoluulo**. Infografiikka: [Jen Looper](https://twitter.com/jenlooper)
+![sana upotukset](../../../../translated_images/fi/embedding.2cf8953c4b3101d1.webp)
+> ”Kunnioitan suuresti hermojanne, ne ovat vanhoja ystäviäni.” – Lauseen sana upotukset teoksesta **Ylpeys ja ennakkoluulo**. Infografiikan tekijä: [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Kokeile [tätä mielenkiintoista työkalua](https://projector.tensorflow.org/) tutkiaksesi sana-upotuksia. Klikkaamalla yhtä sanaa näet samankaltaisten sanojen ryhmiä: 'toy' ryhmittyy sanojen 'disney', 'lego', 'playstation' ja 'console' kanssa.
+✅ Kokeile [tätä mielenkiintoista työkalua](https://projector.tensorflow.org/) ja kokeile sana upotuksia. Kun napsautat sanaa, näet samankaltaisten sanojen ryhmiä: ’lelu’ ryhmittyy yhteen sanojen ’Disney’, ’Lego’, ’PlayStation’ ja ’pelikonsoli’ kanssa.
 
 ### Jäsennys ja sanaluokkien tunnistus
 
-Jokainen tokenisoitu sana voidaan merkitä sanaluokaksi, kuten substantiiviksi, verbiksi tai adjektiiviksi. Lause `the quick red fox jumped over the lazy brown dog` voidaan merkitä sanaluokittain esimerkiksi fox = substantiivi, jumped = verbi.
+Jokaiselle tokenisoidulle sanalle voidaan määrittää sanaluokka – substantiivi, verbi tai adjektiivi. Lause `the quick red fox jumped over the lazy brown dog` voitaisiin merkitä sanaluokilla niin, että fox = substantiivi ja jumped = verbi.
 
-![jäsennys](../../../../6-NLP/2-Tasks/images/parse.png)
+![jäsennys](../../../../translated_images/fi/parse.d0c5bbe1106eae8f.webp)
 
-> Lauseen jäsennys **Ylpeys ja ennakkoluulo**. Infografiikka: [Jen Looper](https://twitter.com/jenlooper)
+> Lauseen jäsennys teoksesta **Ylpeys ja ennakkoluulo**. Infografiikan tekijä: [Jen Looper](https://twitter.com/jenlooper)
 
-Jäsennys tarkoittaa sanojen välisten suhteiden tunnistamista lauseessa – esimerkiksi `the quick red fox jumped` on adjektiivi-substantiivi-verbi-sekvenssi, joka on erillinen `lazy brown dog` -sekvenssistä.
+Jäsennys tarkoittaa sen tunnistamista, mitkä sanat liittyvät toisiinsa lauseessa – esimerkiksi `the quick red fox jumped` on adjektiivi-substantiivi-verbi-jono, joka eroaa `lazy brown dog` jonosta.  
 
-### Sanojen ja fraasien esiintymistiheys
+### Sanojen ja ilmausten esiintymistiheydet
 
-Kun analysoidaan suurta tekstimassaa, on hyödyllistä rakentaa sanakirja, joka sisältää kaikki kiinnostavat sanat tai fraasit ja niiden esiintymistiheyden. Lauseessa `the quick red fox jumped over the lazy brown dog` sanan the esiintymistiheys on 2.
+Hyödyllinen menetelmä suurten tekstimäärien analysoinnissa on muodostaa sanakirja kaikista kiinnostavista sanoista ja ilmauksista sekä niiden esiintymismääristä. Ilmauksen `the quick red fox jumped over the lazy brown dog` sanan esiintymistiheys sanalle ”the” on 2.
 
-Tarkastellaan esimerkkitekstiä, jossa lasketaan sanojen esiintymistiheys. Rudyard Kiplingin runo The Winners sisältää seuraavan säkeen:
+Katsotaan esimerkkitekstiä, jossa laskemme sanojen esiintymistiheyksiä. Rudyard Kiplingin runo The Winners sisältää seuraavan säkeistön:
 
 ```output
 What the moral? Who rides may read.
@@ -51,80 +51,82 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Koska fraasien esiintymistiheys voi olla kirjainkoolle herkkä tai herkkä, fraasin `a friend` esiintymistiheys on 2, `the` esiintymistiheys on 6 ja `travels` esiintymistiheys on 2.
+Koska ilmausten esiintymistiheyksiä voidaan tarpeen mukaan laskea kirjainkoosta riippumatta tai kirjainkoko huomioon ottaen, ilmauksen `a friend` esiintymistiheys on 2 ja ilmauksen `the` esiintymistiheys on 6, ja ilmauksen `travels` esiintymistiheys on 2.
 
 ### N-grammit
 
-Teksti voidaan jakaa tietyn pituisiksi sanasekvensseiksi: yksi sana (unigrammi), kaksi sanaa (bigrammi), kolme sanaa (trigrammi) tai mikä tahansa määrä sanoja (n-grammi).
+Tekstin voi jakaa tietynpituisiksi sanajaksoiksi: yksittäinen sana on (unigrammi), kaksi sanaa ovat (bigrammeja), kolme sanaa ovat (trigrammeja) ja mikä tahansa määrä sanoja muodostaa (n-grammeja).
 
-Esimerkiksi lause `the quick red fox jumped over the lazy brown dog` n-grammiarvolla 2 tuottaa seuraavat n-grammit:
+Esimerkiksi `the quick red fox jumped over the lazy brown dog` tuottaa n-grammipistemäärällä 2 seuraavat n-grammit:
 
-1. the quick 
-2. quick red 
-3. red fox
-4. fox jumped 
-5. jumped over 
-6. over the 
-7. the lazy 
-8. lazy brown 
-9. brown dog
+1. nopea punainen 
+2. punainen kettu 
+3. kettu hyppäsi
+4. hyppäsi yli 
+5. yli laiskan 
+6. laiskan ruskean 
+7. ruskean koiran 
+8. koira 
+9. koira
 
-Tätä voi olla helpompi visualisoida liukuvana laatikkona lauseen päällä. Tässä esimerkki 3 sanan n-grammeista, n-grammi on lihavoitu jokaisessa lauseessa:
+Tämän voi ehkä helpommin hahmottaa liukuvana laatikkona, joka kulkee lauseen yli. Tässä esimerkissä n-grammit ovat kolmen sanan pituisia; kunkin lauseen n-grammi on lihavoitu:
 
-1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
-2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
-3.   the quick **<u>red fox jumped</u>** over the lazy brown dog
-4.   the quick red **<u>fox jumped over</u>** the lazy brown dog
-5.   the quick red fox **<u>jumped over the</u>** lazy brown dog
-6.   the quick red fox jumped **<u>over the lazy</u>** brown dog
-7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
-8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
+1.   <u>**nopea punainen kettu**</u> hyppäsi laiskan ruskean koiran yli
+2.   nopea **<u>punainen kettu hyppäsi</u>** laiskan ruskean koiran yli
+3.   nopea punainen **<u>kettu hyppäsi laiskan</u>** ruskean koiran yli
+4.   nopea punainen kettu **<u>hyppäsi laiskan ruskean</u>** koiran yli
+5.   nopea punainen kettu hyppäsi **<u>laiskan ruskean koiran</u>** yli
+6.   nopea punainen kettu hyppäsi laiskan **<u>ruskean koiran yli</u>** koira
+7.   nopea punainen kettu hyppäsi laiskan ruskean <u>**koiran yli**</u> koira
+8.   nopea punainen kettu hyppäsi laiskan ruskean koiran **<u>yli</u>**
 
-![n-grammit liukuva ikkuna](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![N-grammien liukuva ikkuna](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-grammiarvo 3: Infografiikka: [Jen Looper](https://twitter.com/jenlooper)
+> N-grammin pituus 3: infografiikan tekijä: [Jen Looper](https://twitter.com/jenlooper)
 
-### Substantiivifraasien tunnistus
+### Substantiivilausekkeiden poiminta
 
-Useimmissa lauseissa on substantiivi, joka toimii subjektina tai objektina. Englannissa sen voi usein tunnistaa sanoista 'a', 'an' tai 'the', jotka edeltävät sitä. Subjektin tai objektin tunnistaminen lauseesta 'substantiivifraasin tunnistamisella' on yleinen tehtävä NLP:ssä, kun pyritään ymmärtämään lauseen merkitystä.
+Useimmissa lauseissa on substantiivi, joka toimii lauseen subjektina tai objektina. Englannissa substantiivin edellä on usein artikkeli ’a’, ’an’ tai ’the’. Lauseen subjektin tai objektin tunnistaminen poimimalla substantiivilauseke on yleinen luonnollisen kielen käsittelyn tehtävä, kun pyritään ymmärtämään lauseen merkitystä.
 
-✅ Lauseessa "I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun." voitko tunnistaa substantiivifraasit?
+✅ Pystytkö tunnistamaan substantiivilausekkeet lauseesta ”En pysty tarkasti määrittämään hetkeä, paikkaa, ilmettä tai sanoja, jotka loivat perustan. Siitä on liian kauan. Olin jo mukana ennen kuin tajusin aloittaneeni.”?
 
-Lauseessa `the quick red fox jumped over the lazy brown dog` on 2 substantiivifraasia: **quick red fox** ja **lazy brown dog**.
+Lauseessa `the quick red fox jumped over the lazy brown dog` on kaksi substantiivilauseketta: **nopea punainen kettu** ja **laiska ruskea koira**.
 
-### Tunteiden analysointi
+### Sentimenttianalyysi
 
-Lause tai teksti voidaan analysoida sen tunnesävyn perusteella, eli kuinka *positiivinen* tai *negatiivinen* se on. Tunnesävyä mitataan *polariteetilla* ja *objektiivisuudella/subjektiivisuudella*. Polariteetti mitataan välillä -1.0–1.0 (negatiivisesta positiiviseen) ja 0.0–1.0 (objektiivisimmasta subjektiivisimpaan).
+Lauseesta tai tekstistä voidaan analysoida tunnetta eli sitä, kuinka *myönteinen* tai *kielteinen* se on. Tunnetta mitataan sen *polariteetin* ja *objektiivisuuden/subjektiivisuuden*. Polariteetti mitataan asteikolla −1,0–1,0 (kielteisestä myönteiseen) ja objektiivisuus asteikolla 0,0–1,0 (objektiivisimmasta subjektiivisimpaan).
 
-✅ Myöhemmin opit, että tunnesävyn määrittämiseen on erilaisia tapoja koneoppimisen avulla, mutta yksi tapa on käyttää listaa sanoista ja fraaseista, jotka ihmisen asiantuntija on luokitellut positiivisiksi tai negatiivisiksi, ja soveltaa tätä mallia tekstiin polariteettipisteen laskemiseksi. Näetkö, miten tämä toimisi joissakin tilanteissa ja vähemmän hyvin toisissa?
+✅ Opit myöhemmin, että tunteita voidaan määrittää koneoppimisen avulla monella tavalla. Yksi tapa on käyttää ihmisen laatimaa listaa myönteisiksi tai kielteisiksi luokitelluista sanoista ja ilmauksista ja soveltaa tätä mallia tekstiin polariteettipisteen laskemiseksi. Ymmärrätkö, miksi tämä voisi toimia joissakin tilanteissa mutta huonommin toisissa?
+
+Luonnollisen kielen käsittelyn työkalut oppivat toimintamalleja niistä teksteistä, joiden avulla ne on rakennettu. Siksi ne voivat toimia eri tavoin eri kielissä, murteissa ja kulttuurisissa yhteyksissä. Tunnepiste ei välttämättä tunnista sarkasmia, idiomeja, kieltoja tai keskustelun laajempaa asiayhteyttä. Suhtaudu pisteeseen vihjeenä, jota kannattaa tutkia, älä ihmistä koskevana arviona.
 
 ### Taivutus
 
-Taivutus mahdollistaa sanan muuttamisen yksikkö- tai monikkomuotoon.
+Taivutuksen avulla sanasta voidaan muodostaa sen yksikkö- tai monikkomuoto.
 
-### Lemmatisaatio
+### Lemmatointi
 
-*Lemma* on sanan perusmuoto tai kantasana, esimerkiksi *flew*, *flies*, *flying* ovat verbin *fly* lemma.
+San *lemma* on sanajoukon perusmuoto eli hakusana. Esimerkiksi sanat *flew*, *flies*, *flying* ovat verbin *fly*.
 
-NLP-tutkijalle on myös saatavilla hyödyllisiä tietokantoja, kuten:
+lemmaan kuuluvia muotoja. Luonnollisen kielen käsittelyn tutkijoille on saatavilla myös hyödyllisiä tietokantoja, erityisesti:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) on tietokanta, joka sisältää sanoja, synonyymejä, antonyymejä ja monia muita yksityiskohtia eri kielten sanoista. Se on erittäin hyödyllinen, kun pyritään rakentamaan käännöksiä, oikeinkirjoituksen tarkistimia tai minkä tahansa tyyppisiä kielityökaluja.
+[WordNet](https://wordnet.princeton.edu/) on tietokanta, joka sisältää eri kielten sanoja, synonyymejä, antonyymejä ja paljon muita tietoja. Se on erittäin hyödyllinen käännösten, oikolukuohjelmien ja kaikenlaisten kielityökalujen rakentamisessa.
 
-## NLP-kirjastot
+## Luonnollisen kielen käsittelyn kirjastot
 
-Onneksi sinun ei tarvitse rakentaa kaikkia näitä tekniikoita itse, sillä saatavilla on erinomaisia Python-kirjastoja, jotka tekevät NLP:stä paljon helpommin lähestyttävää kehittäjille, jotka eivät ole erikoistuneet luonnollisen kielen käsittelyyn tai koneoppimiseen. Seuraavissa oppitunneissa on lisää esimerkkejä näistä, mutta tässä opit joitakin hyödyllisiä esimerkkejä seuraavaa tehtävää varten.
+Onneksi näitä tekniikoita ei tarvitse rakentaa itse, sillä saatavilla on erinomaisia Python-kirjastoja, jotka helpottavat niiden käyttöä myös kehittäjille, jotka eivät ole erikoistuneet luonnollisen kielen käsittelyyn tai koneoppimiseen. Seuraavilla oppitunneilla tutustutaan näihin kirjastoihin tarkemmin, mutta tässä opit hyödyllisiä esimerkkejä seuraavaa tehtävää varten.
 
-### Harjoitus - `TextBlob`-kirjaston käyttö
+### Harjoitus – käytä `TextBlob` kirjastoa
 
-Käytetään kirjastoa nimeltä TextBlob, sillä se sisältää hyödyllisiä API-rajapintoja näiden tehtävien käsittelyyn. TextBlob "perustuu [NLTK](https://nltk.org)- ja [pattern](https://github.com/clips/pattern)-kirjastojen vahvuuksiin ja toimii hyvin molempien kanssa." Sen API sisältää huomattavan määrän koneoppimista.
+Käytetään TextBlob-nimistä kirjastoa, sillä se sisältää hyödyllisiä ohjelmointirajapintoja näiden tehtävien suorittamiseen. TextBlob ”nojaa jättiläisten harteille: [NLTK](https://nltk.org) ja [pattern](https://github.com/clips/pattern), ja toimii hyvin niiden kanssa.” Sen ohjelmointirajapintaan sisältyy runsaasti koneoppimista.
 
-> Huom: Hyödyllinen [Quick Start](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) -opas on saatavilla TextBlobille, ja sitä suositellaan kokeneille Python-kehittäjille.
+> Huomautus: TextBlobille on saatavilla hyödyllinen [pika-aloitusopas](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) , jota suositellaan kokeneille Python-kehittäjille 
 
-Kun yritetään tunnistaa *substantiivifraaseja*, TextBlob tarjoaa useita vaihtoehtoja fraasien tunnistamiseen.
+Kun yrität tunnistaa *substantiivilausekkeita*, TextBlob tarjoaa useita vaihtoehtoja substantiivilausekkeiden poimintaan. 
 
-1. Tutustu `ConllExtractor`-luokkaan.
+1. Tutustu seuraavaan: `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -138,24 +140,24 @@ Kun yritetään tunnistaa *substantiivifraaseja*, TextBlob tarjoaa useita vaihto
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Mitä tässä tapahtuu? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) on "substantiivifraasien tunnistaja, joka käyttää chunk-jäsennystä, joka on koulutettu ConLL-2000-koulutusdatalla." ConLL-2000 viittaa vuoden 2000 Computational Natural Language Learning -konferenssiin. Jokaisena vuonna konferenssi järjesti työpajan, jossa käsiteltiin haastavaa NLP-ongelmaa, ja vuonna 2000 se oli substantiivifraasien tunnistus. Malli koulutettiin Wall Street Journalin datalla, jossa "osat 15-18 toimivat koulutusdatana (211727 tokenia) ja osa 20 testidatana (47377 tokenia)". Voit tutustua käytettyihin menetelmiin [täällä](https://www.clips.uantwerpen.be/conll2000/chunking/) ja [tuloksiin](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Mitä tässä tapahtuu? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) on ”substantiivilausekkeiden poimija, joka käyttää ConLL-2000-harjoitusaineistolla opetettua lohk jäsennystä.” ConLL-2000 viittaa vuoden 2000 konferenssiin Computational Natural Language Learning. Konferenssissa järjestettiin vuosittain työpaja, jossa käsiteltiin haastavaa luonnollisen kielen käsittelyn ongelmaa. Vuonna 2000 aiheena oli substantiivilausekkeiden lohkojen tunnistaminen. Malli opetettiin Wall Street Journalin aineistolla, jossa ”osioita 15–18 käytettiin opetusaineistona (211727 tokenia) ja osiota 20 testiaineistona (47377 tokenia)”. Voit lukea [yhteistehtävän artikkelin](https://aclanthology.org/W00-0726/) ja [tulokset](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Haaste - paranna bottiasi NLP:n avulla
+### Haaste – paranna bottiasi luonnollisen kielen käsittelyn avulla
 
-Edellisessä oppitunnissa rakensit hyvin yksinkertaisen kysymys-vastausbotin. Nyt teet Marvinista hieman empaattisemman analysoimalla syötteesi tunnesävyn ja tulostamalla vastauksen, joka vastaa tunnesävyä. Sinun täytyy myös tunnistaa `substantiivifraasi` ja kysyä siitä lisää.
+Edellisellä oppitunnilla rakensit hyvin yksinkertaisen kysymys-vastausbotin. Nyt saat Marvinin vaikuttamaan hieman empaattisemmalta analysoimalla käyttäjän viestin tunnetta ja tulostamalla sitä vastaavan vastauksen. Sinun on myös tunnistettava `noun_phrase` ja kysyttävä siitä.
 
-Askeleet paremman keskustelubotin rakentamiseksi:
+Näin rakennat paremman keskustelubotin:
 
-1. Tulosta ohjeet, jotka neuvovat käyttäjää, miten botin kanssa voi keskustella
+1. Tulosta ohjeet, joissa neuvotaan käyttäjää keskustelemaan botin kanssa
 2. Aloita silmukka 
-   1. Hyväksy käyttäjän syöte
-   2. Jos käyttäjä haluaa lopettaa, lopeta
-   3. Käsittele käyttäjän syöte ja määritä sopiva tunnesävyn vastaus
-   4. Jos tunnesävyssä havaitaan substantiivifraasi, monikkomuotoile se ja kysy lisää aiheesta
+   1. Vastaanota käyttäjän syöte
+   2. Jos käyttäjä haluaa lopettaa, poistu
+   3. Käsittele käyttäjän syöte ja määritä sopiva tunnetta vastaava vastaus
+   4. Jos tunnetta ilmaisevasta tekstistä löytyy substantiivilauseke, muuta se monikkoon ja pyydä käyttäjältä lisätietoja aiheesta
    5. Tulosta vastaus
-3. Palaa kohtaan 2
+3. palaa silmukan alkuun eli kohtaan 2
 
-Tässä on koodinpätkä tunnesävyn määrittämiseksi TextBlobin avulla. Huomaa, että tunnesävyn vastauksia on vain neljä *sävyä* (voit lisätä enemmän, jos haluat):
+Tässä on koodiesimerkki tunteen määrittämiseen TextBlobilla. Huomaa, että siinä on vain neljä *voimakkuustasoa* tunnetta vastaavalle vastaukselle (mutta voit lisätä niitä halutessasi):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Tässä on esimerkkitulostus ohjeeksi (käyttäjän syöte alkaa rivillä, jossa on >):
+Tässä on esimerkkituloste, joka auttaa sinua (käyttäjän syöte näkyy riveillä, jotka alkavat merkillä >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Yksi mahdollinen ratkaisu tehtävään löytyy [täältä](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+Yksi mahdollinen ratkaisu tehtävään on [tässä](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
-✅ Tietotesti
+✅ Tietovisa
 
-1. Uskotko, että empaattiset vastaukset voisivat 'huijata' jonkun ajattelemaan, että botti todella ymmärtää heitä?
-2. Tekevätkö substantiivifraasin tunnistaminen botista 'uskottavamman'?
-3. Miksi substantiivifraasin tunnistaminen lauseesta olisi hyödyllistä?
+1. Luuletko, että empaattiset vastaukset saisivat jonkun luulemaan, että botti todella ymmärsi häntä?
+2. Tekisikö substantiivilausekkeen tunnistaminen botista uskottavamman?
+3. Miksi substantiivilausekkeen poimiminen lauseesta voisi olla hyödyllistä?
 
 ---
 
-Toteuta botti edellisessä tietotestissä ja testaa sitä ystävälläsi. Voiko se huijata heitä? Voitko tehdä botista 'uskottavamman'?
+Toteuta botti edellisen tietovisan tehtävässä ja testaa sitä ystävälläsi. Voiko botti huijata häntä? Saatko tehtyä botistasi uskottavamman?
 
-## 🚀Haaste
+## 🚀 Haaste
 
-Valitse tehtävä edellisestä tietotestistä ja yritä toteuttaa se. Testaa bottia ystävälläsi. Voiko se huijata heitä? Voitko tehdä botista 'uskottavamman'?
+Valitse jokin edellisen tietovisan tehtävistä ja yritä toteuttaa se. Testaa bottia ystävälläsi. Voiko botti huijata häntä? Saatko tehtyä botistasi uskottavamman?
 
-## [Jälkiluennon kysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Oppitunnin jälkeinen kysely](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
 ## Kertaus ja itseopiskelu
 
-Seuraavissa oppitunneissa opit lisää tunnesävyn analysoinnista. Tutki tätä mielenkiintoista tekniikkaa esimerkiksi [KDNuggets](https://www.kdnuggets.com/tag/nlp)-artikkeleista.
+Seuraavilla oppitunneilla opit lisää sentimenttianalyysistä. Tutustu tähän kiinnostavaan tekniikkaan esimerkiksi seuraavissa artikkeleissa: [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## Tehtävä 
 
-[Saata botti keskustelemaan](assignment.md)
+[Laita botti vastaamaan](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,121 +1,121 @@
 # Kom igång med Python och Scikit-learn för regressionsmodeller
 
-![Sammanfattning av regressioner i en sketchnote](../../../../translated_images/sv/ml-regression.4e4f70e3b3ed446e.webp)
+![Sammanfattning av regressioner i en sketchnot](../../../../translated_images/sv/ml-regression.4e4f70e3b3ed446e.webp)
 
-> Sketchnote av [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Sketchnot av [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Förquiz innan lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Förhandsquiz](https://ff-quizzes.netlify.app/en/ml/quiz/9)
 
-> ### [Den här lektionen finns också på R!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
+> ### [Den här lektionen finns tillgänglig i R!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
 
 ## Introduktion
 
-I dessa fyra lektioner kommer du att upptäcka hur man bygger regressionsmodeller. Vi diskuterar vad dessa används till inom kort. Men innan du gör något, säkerställ att du har rätt verktyg på plats för att starta processen!
+I de här fyra lektionerna får du upptäcka hur du bygger regressionsmodeller. Vi ska strax prata om vad de används till. Men innan du gör något behöver du se till att du har rätt verktyg på plats för att komma igång!
 
-I denna lektion kommer du att lära dig hur du:
+I den här lektionen får du lära dig att:
 
-- Konfigurerar din dator för lokala maskininlärningsuppgifter.
-- Arbetar med Jupyter Notebooks.
-- Använder Scikit-learn, inklusive installation.
-- Utforskar linjär regression med en praktisk övning.
+- Konfigurera datorn för lokala maskininlärningsuppgifter.
+- Arbeta med Jupyter Notebooks.
+- Använda Scikit-learn, inklusive installation.
+- Utforska linjär regression med en praktisk övning.
 
-## Installationer och konfigurationer
+## Installation och konfiguration
 
-[![ML för nybörjare - Ställ in dina verktyg redo att bygga maskininlärningsmodeller](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML för nybörjare - Ställ in dina verktyg redo att bygga maskininlärningsmodeller")
+[![ML för nybörjare – förbered dina verktyg för att bygga maskininlärningsmodeller](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML for beginners -Setup your tools ready to build Machine Learning models")
 
-> 🎥 Klicka på bilden ovan för en kort video som går igenom att konfigurera din dator för ML.
+> 🎥 Klicka på bilden ovan för en kort video som går igenom hur du konfigurerar datorn för ML.
 
-1. **Installera Python**. Se till att [Python](https://www.python.org/downloads/) är installerat på din dator. Du kommer att använda Python för många data science- och maskininlärningsuppgifter. De flesta datasystem har redan en Python-installation. Det finns också användbara [Python Coding Packs](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott) tillgängliga för att förenkla installationen för vissa användare.
+1. **Installera Python**. Se till att [Python](https://www.python.org/downloads/) är installerat på datorn. Du kommer att använda Python för många uppgifter inom datavetenskap och maskininlärning. De flesta datorsystem har redan Python installerat. Följ den här guiden för att få hjälp med installationen: [Python-handledning för Visual Studio Code](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   Vissa användningar av Python kräver dock en version av mjukvaran medan andra kräver en annan version. Av den anledningen är det bra att arbeta inom en [virtuell miljö](https://docs.python.org/3/library/venv.html).
+   Vissa användningsområden för Python kräver dock en viss version av programvaran, medan andra kräver en annan version. Därför är det praktiskt att arbeta i en [virtuell miljö](https://docs.python.org/3/library/venv.html).
 
-2. **Installera Visual Studio Code**. Kontrollera att du har Visual Studio Code installerat på din dator. Följ dessa instruktioner för att [installera Visual Studio Code](https://code.visualstudio.com/) för en grundläggande installation. Du kommer att använda Python i Visual Studio Code i denna kurs, så du kanske vill fräscha upp dina kunskaper om hur man [konfigurerar Visual Studio Code](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) för Python-utveckling.
+2. **Installera Visual Studio Code**. Se till att Visual Studio Code är installerat på datorn. Följ de här anvisningarna för att [installera Visual Studio Code](https://code.visualstudio.com/) med grundinställningarna. I den här kursen ska du använda Python i Visual Studio Code, så du kanske vill lära dig att [använda Python i Visual Studio Code](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   > Bli bekväm med Python genom att gå igenom denna samling av [Lär-moduler](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
+   > Bekanta dig med Python genom att gå igenom den här samlingen av [utbildningsmoduler](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
    >
-   > [![Ställ in Python med Visual Studio Code](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Ställ in Python med Visual Studio Code")
+   > [![Konfigurera Python med Visual Studio Code](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Setup Python with Visual Studio Code")
    >
-   > 🎥 Klicka på bilden ovan för en video: använda Python i VS Code.
+   > 🎥 Klicka på bilden ovan för en video om hur du använder Python i VS Code.
 
-3. **Installera Scikit-learn** genom att följa [dessa instruktioner](https://scikit-learn.org/stable/install.html). Eftersom du måste säkerställa att du använder Python 3, rekommenderas det att du använder en virtuell miljö. Observera att om du installerar detta bibliotek på en M1 Mac finns det speciella instruktioner på sidan som länkas ovan.
+3. **Installera Scikit-learn**, genom att följa [de här anvisningarna](https://scikit-learn.org/stable/install.html). Eftersom du behöver använda Python 3 rekommenderar vi att du använder en virtuell miljö. Observera att det finns särskilda anvisningar på sidan ovan om du installerar det här biblioteket på en M1 Mac.
 
 1. **Installera Jupyter Notebook**. Du behöver [installera Jupyter-paketet](https://pypi.org/project/jupyter/).
 
 ## Din ML-utvecklingsmiljö
 
-Du kommer att använda **notebooks** för att utveckla din Python-kod och skapa maskininlärningsmodeller. Denna typ av fil är ett vanligt verktyg för dataforskare och de kan identifieras på deras suffix eller filändelse `.ipynb`.
+Du kommer att använda **anteckningsböcker** för att utveckla Python-kod och skapa maskininlärningsmodeller. Den här typen av fil är ett vanligt verktyg för dataforskare och känns igen på sitt suffix eller filnamnstillägg `.ipynb`.
 
-Notebooks är en interaktiv miljö som tillåter utvecklaren att både koda och lägga till anteckningar och skriva dokumentation kring koden vilket är mycket hjälpsamt för experimentella eller forskningsorienterade projekt.
+Anteckningsböcker är en interaktiv miljö där utvecklaren både kan skriva kod och lägga till anteckningar och dokumentation kring koden, vilket är till stor hjälp i experimentella projekt och forskningsprojekt.
 
-[![ML för nybörjare - Ställ in Jupyter Notebooks för att börja bygga regressionsmodeller](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML för nybörjare - Ställ in Jupyter Notebooks för att börja bygga regressionsmodeller")
+[![ML för nybörjare – konfigurera Jupyter Notebooks för att börja bygga regressionsmodeller](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML for beginners - Set up Jupyter Notebooks to start building regression models")
 
-> 🎥 Klicka på bilden ovan för en kort video som går igenom denna övning.
+> 🎥 Klicka på bilden ovan för en kort video som går igenom den här övningen.
 
-### Övning - arbeta med en notebook
+### Övning – arbeta med en anteckningsbok
 
-I denna mapp hittar du filen _notebook.ipynb_.
+I den här mappen hittar du filen _notebook.ipynb_.
 
 1. Öppna _notebook.ipynb_ i Visual Studio Code.
 
-   En Jupyter-server startar med Python 3+ igång. Du kommer att hitta områden i notebooken som kan `köras`, kodavsnitt. Du kan köra ett kodblock genom att välja ikonen som ser ut som en play-knapp.
+   En Jupyter-server startas med Python 3 eller senare. I anteckningsboken finns områden som kan vara `run`, kodstycken. Du kan köra ett kodblock genom att välja ikonen som ser ut som en uppspelningsknapp.
 
-1. Välj `md`-ikonen och lägg till lite markdown och följande text **# Välkommen till din notebook**.
+1. Välj `md` ikonen och lägg till lite Markdown och sedan följande text **# Välkommen till din anteckningsbok**.
 
-   Nästa steg, lägg till lite Python-kod.
+   Lägg sedan till lite Python-kod.
 
 1. Skriv **print('hello notebook')** i kodblocket.
 1. Välj pilen för att köra koden.
 
-   Du bör se det utskrivna uttalandet:
+   Du bör se den utskrivna texten:
 
     ```output
     hello notebook
     ```
 
-![VS Code med en notebook öppen](../../../../translated_images/sv/notebook.4a3ee31f396b8832.webp)
+![VS Code med en öppen anteckningsbok](../../../../translated_images/sv/notebook.4a3ee31f396b8832.webp)
 
-Du kan väva in din kod med kommentarer för att själv dokumentera notebooken.
+Du kan varva koden med kommentarer för att dokumentera anteckningsboken.
 
-✅ Tänk en stund på hur annorlunda en webbutvecklares arbetsmiljö är jämfört med en dataforskares.
+✅ Fundera en stund på hur en webbutvecklares arbetsmiljö skiljer sig från en dataforskares.
 
 ## Kom igång med Scikit-learn
 
-Nu när Python är installerat i din lokala miljö och du är bekväm med Jupyter Notebooks, låt oss bli lika bekväma med Scikit-learn (uttalas `sci` som i `science`). Scikit-learn erbjuder ett [omfattande API](https://scikit-learn.org/stable/modules/classes.html#api-ref) som hjälper dig att utföra ML-uppgifter.
+Nu när Python är installerat i din lokala miljö och du känner dig bekväm med Jupyter Notebooks är det dags att bekanta dig lika väl med Scikit-learn (uttalas `sci` som `science`). Scikit-learn tillhandahåller ett [omfattande API](https://scikit-learn.org/stable/modules/classes.html#api-ref) som hjälper dig att utföra ML-uppgifter.
 
-Enligt deras [webbplats](https://scikit-learn.org/stable/getting_started.html), "Scikit-learn är ett öppen källkods-maskininlärningsbibliotek som stöder övervakad och oövervakad inlärning. Det tillhandahåller också olika verktyg för modellpassning, datarensning, modellurval och utvärdering samt många andra verktyg."
+Enligt deras [webbplats](https://scikit-learn.org/stable/getting_started.html): ”Scikit-learn är ett bibliotek för maskininlärning med öppen källkod som stöder både övervakad och oövervakad inlärning. Det tillhandahåller också olika verktyg för modellpassning, förbehandling av data, modellval och utvärdering samt många andra verktyg.”
 
-I denna kurs kommer du att använda Scikit-learn och andra verktyg för att bygga maskininlärningsmodeller för att utföra vad vi kallar 'traditionella maskininlärningsuppgifter'. Vi har medvetet undvikit neurala nätverk och djupinlärning, eftersom de behandlas bättre i vår kommande kurs 'AI för nybörjare'.
+I den här kursen använder du Scikit-learn och andra verktyg för att bygga maskininlärningsmodeller för uppgifter inom det vi kallar ”traditionell maskininlärning”. Vi har medvetet valt bort neurala nätverk och djupinlärning, eftersom de passar bättre i vår kommande kursplan ”AI för nybörjare”.
 
-Scikit-learn gör det enkelt att bygga modeller och utvärdera dem för användning. Den är främst inriktad på att använda numeriska data och innehåller flera färdiga datamängder för användning som inlärningsverktyg. Den inkluderar också förbyggda modeller för studenter att prova. Låt oss utforska processen att ladda förpackade data och använda en inbyggd estimator för att skapa din första ML-modell med Scikit-learn med viss grundläggande data.
+Med Scikit-learn är det enkelt att bygga modeller och utvärdera dem inför användning. Biblioteket fokuserar främst på användning av numeriska data och innehåller flera färdiga datamängder som kan användas som läromedel. Det innehåller också förbyggda modeller som studenter kan prova. Låt oss utforska hur man läser in paketerade data och använder en inbyggd estimator för att skapa din första ML-modell med Scikit-learn och några enkla data.
 
-## Övning - din första Scikit-learn notebook
+## Övning – din första Scikit-learn-anteckningsbok
 
-> Denna tutorial är inspirerad av [exemplet för linjär regression](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) på Scikit-learns webbplats.
+> Den här handledningen inspirerades av [exemplet på linjär regression](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) på Scikit-learns webbplats.
 
 
-[![ML för nybörjare - Ditt första linjära regressionsprojekt i Python](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML för nybörjare - Ditt första linjära regressionsprojekt i Python")
+[![ML för nybörjare – ditt första projekt med linjär regression i Python](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML for beginners - Your First Linear Regression Project in Python")
 
-> 🎥 Klicka på bilden ovan för en kort video som går igenom denna övning.
+> 🎥 Klicka på bilden ovan för en kort video som går igenom den här övningen.
 
-I filen _notebook.ipynb_ som hör till denna lektion, rensa alla celler genom att trycka på 'papperskorgs'-ikonen.
+I filen _notebook.ipynb_ som hör till den här lektionen tar du bort alla celler genom att klicka på ikonen med papperskorgen.
 
-I detta avsnitt kommer du att arbeta med en liten dataset om diabetes som är inbyggd i Scikit-learn för lärande ändamål. Föreställ dig att du ville testa en behandling för diabetiker. Maskininlärningsmodeller kan hjälpa dig att avgöra vilka patienter som skulle svara bättre på behandlingen baserat på kombinationer av variabler. Även en mycket grundläggande regressionsmodell, när den visualiseras, kan visa information om variabler som hjälper dig att organisera dina teoretiska kliniska studier.
+I det här avsnittet arbetar du med en liten datamängd om diabetes som ingår i Scikit-learn i utbildningssyfte. Tänk dig att du vill testa en behandling för patienter med diabetes. Maskininlärningsmodeller kan hjälpa dig att avgöra vilka patienter som skulle svara bättre på behandlingen, utifrån olika kombinationer av variabler. Även en mycket enkel regressionsmodell kan, när den visualiseras, visa information om variabler som skulle hjälpa dig att planera dina teoretiska kliniska prövningar.
 
-✅ Det finns många typer av regressionsmetoder, och vilken du väljer beror på vilken fråga du vill besvara. Om du vill förutspå en sannolik längd för en person i en given ålder använder du linjär regression eftersom du söker ett **numeriskt värde**. Om du är intresserad av att upptäcka om en typ av kök ska klassas som veganskt eller inte, söker du en **kategori-klassificering**, så du skulle använda logistisk regression. Du kommer att lära dig mer om logistisk regression senare. Fundera lite på vilka frågor du kan ställa om data och vilken av dessa metoder som skulle vara lämpligare.
+✅ Det finns många typer av regressionsmetoder, och vilken du väljer beror på vilket svar du söker. Om du vill förutsäga den sannolika längden hos en person i en viss ålder använder du linjär regression, eftersom du söker efter ett **numeriskt värde**. Om du vill ta reda på om en viss typ av maträtt ska betraktas som vegansk eller inte letar du efter en **kategoritilldelning** och då använder du logistisk regression. Du får lära dig mer om logistisk regression senare. Fundera lite på vilka frågor du kan ställa om data och vilken av de här metoderna som skulle passa bäst.
 
-Låt oss börja med denna uppgift.
+Nu sätter vi igång med uppgiften.
 
 ### Importera bibliotek
 
-För denna uppgift kommer vi att importera några bibliotek:
+För den här uppgiften importerar vi några bibliotek:
 
-- **matplotlib**. Det är ett användbart [grafverktyg](https://matplotlib.org/) som vi kommer att använda för att skapa ett linjediagram.
-- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) är ett användbart bibliotek för att hantera numeriska data i Python.
-- **sklearn**. Det här är [Scikit-learn](https://scikit-learn.org/stable/user_guide.html)-biblioteket.
+- **matplotlib**. Det är ett användbart [verktyg för diagram](https://matplotlib.org/) som vi använder för att skapa ett linjediagram.
+- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) är ett användbart bibliotek för hantering av numeriska data i Python.
+- **sklearn**. Det här är [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) -biblioteket.
 
-Importera några bibliotek för att underlätta dina uppgifter.
+Importera några bibliotek som hjälper dig med uppgifterna.
 
-1. Lägg till imports genom att skriva följande kod:
+1. Lägg till importer genom att skriva följande kod:
 
    ```python
    import matplotlib.pyplot as plt
@@ -125,24 +125,24 @@ Importera några bibliotek för att underlätta dina uppgifter.
 
    Ovan importerar du `matplotlib`, `numpy` och du importerar `datasets`, `linear_model` och `model_selection` från `sklearn`. `model_selection` används för att dela upp data i tränings- och testuppsättningar.
 
-### Diabetes-datasetet
+### Diabetesdatamängden
 
-Det inbyggda [diabetes-datasetet](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) innehåller 442 datapunkter om diabetes med 10 egenskapsvariabler, varav några är:
+Den inbyggda [diabetesdatamängden](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) innehåller 442 dataexempel om diabetes med 10 egenskapsvariabler, däribland:
 
 - age: ålder i år
-- bmi: kroppsmassindex
+- bmi: kroppsmasseindex
 - bp: genomsnittligt blodtryck
 - s1 tc: T-celler (en typ av vita blodkroppar)
 
-✅ Detta dataset inkluderar begreppet 'sex' som en egenskapsvariabel som är viktig för forskning kring diabetes. Många medicinska dataset använder denna typ av binär klassifikation. Fundera lite på hur kategoriseringar som denna kan utesluta vissa delar av en befolkning från behandlingar.
+✅ Den här datamängden innehåller ”kön” som en egenskapsvariabel som är viktig för diabetesforskning. Många medicinska datamängder innehåller den här typen av binär klassificering. Fundera på hur sådana kategoriseringar kan utesluta vissa delar av befolkningen från behandlingar.
 
-Ladda nu upp X- och y-data.
+Läs nu in data för X och y.
 
-> 🎓 Kom ihåg, detta är övervakad inlärning och vi behöver ett namngivet mål 'y'.
+> 🎓 Kom ihåg att det här är övervakad inlärning och att vi behöver ett namngivet mål, ”y”.
 
-I en ny kodcell, ladda diabetes-datasetet genom att anropa `load_diabetes()`. Argumentet `return_X_y=True` signalerar att `X` kommer att vara en datamatris och `y` kommer att vara regressionsmålet.
+Läs in diabetesdatamängden i en ny kodcell genom att anropa `load_diabetes()`. Indata `return_X_y=True` anger att `X` är en datamatris och att `y` är regressionsmålet.
 
-1. Lägg till några print-kommandon för att visa formen på datamatrisen och dess första element:
+1. Lägg till några utskriftskommandon för att visa datamatrisens form och dess första element:
 
     ```python
     X, y = datasets.load_diabetes(return_X_y=True)
@@ -150,9 +150,9 @@ I en ny kodcell, ladda diabetes-datasetet genom att anropa `load_diabetes()`. Ar
     print(X[0])
     ```
 
-    Det du får tillbaka som svar är en tuple. Vad du gör är att tilldela de två första värdena i tuplen till `X` respektive `y`. Läs mer [om tupler](https://wikipedia.org/wiki/Tuple).
+    Det du får tillbaka är en tupel. Du tilldelar de två första värdena i tupeln till `X` respektive `y` . Läs mer [om tupler](https://wikipedia.org/wiki/Tuple).
 
-    Du kan se att denna data har 442 objekt formade i arrayer med 10 element:
+    You can see that this data has 442 items shaped in arrays of 10 elements:
 
     ```text
     (442, 10)
@@ -160,39 +160,39 @@ I en ny kodcell, ladda diabetes-datasetet genom att anropa `load_diabetes()`. Ar
     -0.04340085 -0.00259226  0.01990842 -0.01764613]
     ```
 
-    ✅ Fundera lite på relationen mellan data och regressionsmålet. Linjär regression förutspår relationer mellan egenskapen X och målet y. Kan du hitta [målet](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) för diabetes-datasetet i dokumentationen? Vad demonstrerar detta dataset, givet målet?
+    ✅ Fundera lite på sambandet mellan data och regressionsmålet. Linjär regression förutsäger samband mellan egenskapen X och målvariabeln y. Kan du hitta [målet](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) för diabetesdatamängden i dokumentationen? Vad visar den här datamängden med tanke på det målet?
 
-2. Välj sedan en del av detta dataset att plotta genom att välja den 3:e kolumnen i datasetet. Du kan göra detta genom att använda `:` operatorn för att välja alla rader, och sedan välja den 3:e kolumnen med index (2). Du kan också omforma datat till en 2D-array – som krävs för plotten – genom att använda `reshape(rader, kolumner)`. Om en av parametrarna är -1 beräknas motsvarande dimension automatiskt.
+2. Välj sedan en del av den här datamängden att rita upp genom att välja datamängdens tredje kolumn. Det kan du göra med hjälp av `:` operatorn för att välja alla rader och sedan välja den tredje kolumnen med indexet (2). Du kan också omforma data till en 2D-matris – vilket krävs för att rita upp dem – med hjälp av `reshape(n_rows, n_columns)`. Om en av parametrarna är -1 beräknas motsvarande dimension automatiskt.
 
    ```python
    X = X[:, 2]
    X = X.reshape((-1,1))
    ```
 
-   ✅ Skriv ut datat när som helst för att kontrollera dess form.
+   ✅ Skriv ut data när som helst för att kontrollera dess form.
 
-3. Nu när du har data redo för plot, kan du se om en maskin kan hjälpa till att bestämma en logisk uppdelning mellan talen i detta dataset. För detta behöver du dela upp både data (X) och målet (y) i test- och träningsuppsättningar. Scikit-learn har ett enkelt sätt att göra detta; du kan dela upp din testdata vid en given punkt.
+3. Nu när du har data som kan ritas upp kan du se om en maskin kan hjälpa till att hitta en logisk uppdelning mellan talen i datamängden. För att göra det behöver du dela upp både (X) och målet (y) i test- och träningsuppsättningar. Scikit-learn har ett enkelt sätt att göra det på; du kan dela upp testdata vid en angiven punkt.
 
    ```python
    X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.33)
    ```
 
-4. Nu är du redo att träna din modell! Ladda in den linjära regressionsmodellen och träna den med dina X- och y-träningsmängder med `model.fit()`:
+4. Nu är du redo att träna modellen! Läs in den linjära regressionsmodellen och träna den med dina X- och y-träningsuppsättningar med hjälp av `model.fit()`:
 
     ```python
     model = linear_model.LinearRegression()
     model.fit(X_train, y_train)
     ```
 
-    ✅ `model.fit()` är en funktion som du kommer att se i många ML-bibliotek som TensorFlow
+    ✅ `model.fit()` är en funktion som du hittar i många ML-bibliotek, till exempel TensorFlow
 
-5. Skapa sedan en förutsägelse med testdatat, med funktionen `predict()`. Denna används för att rita linjen mellan datagrupperna.
+5. Skapa sedan en förutsägelse med testdata med hjälp av funktionen `predict()`. Den används för att rita linjen mellan datagrupperna
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-6. Nu är det dags att visa datat i ett diagram. Matplotlib är ett mycket användbart verktyg för denna uppgift. Skapa ett scatterplot av all X och y testdata, och använd förutsägelsen för att rita en linje på den mest lämpliga platsen mellan modellens datagrupperingar.
+6. Nu är det dags att visa data i ett diagram. Matplotlib är ett mycket användbart verktyg för den här uppgiften. Skapa ett spridningsdiagram med alla X- och y-testdata och använd förutsägelsen för att rita en linje på den lämpligaste platsen mellan modellens datagrupper.
 
     ```python
     plt.scatter(X_test, y_test,  color='black')
@@ -203,27 +203,27 @@ I en ny kodcell, ladda diabetes-datasetet genom att anropa `load_diabetes()`. Ar
     plt.show()
     ```
 
-   ![ett scatterplot som visar datapunkter om diabetes](../../../../translated_images/sv/scatterplot.ad8b356bcbb33be6.webp)
+   ![ett spridningsdiagram med datapunkter om diabetes](../../../../translated_images/sv/scatterplot.ad8b356bcbb33be6.webp)
 
-   ✅ Fundera på vad som händer här. En rak linje går genom många små datapunkter, men vad gör den egentligen? Kan du se hur du ska kunna använda denna linje för att förutsäga var en ny, osedd datapunkt bör placeras i förhållande till plotens y-axel? Försök sätta ord på den praktiska användningen av denna modell.
+   ✅ Fundera lite på vad som händer här. En rak linje går genom många små datapunkter, men vad gör den egentligen? Ser du hur du kan använda linjen för att förutsäga var en ny, tidigare osedd datapunkt bör hamna i förhållande till diagrammets y-axel? Försök att beskriva den praktiska nyttan med den här modellen med egna ord.
 
-Grattis, du har byggt din första linjära regressionsmodell, skapat en förutsägelse med den och visat den i ett diagram!
+Grattis! Du har byggt din första linjära regressionsmodell, skapat en förutsägelse med den och visat resultatet i ett diagram!
 
 ---
 ## 🚀Utmaning
 
-Plotta en annan variabel från detta dataset. Tips: redigera denna rad: `X = X[:,2]`. Givet detta datasets mål, vad kan du upptäcka om diabetes som sjukdoms progression?
-## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/)
+Rita upp en annan variabel från den här datamängden. Tips: redigera den här raden: `X = X[:,2]`. Vad kan du upptäcka om hur diabetes utvecklas som sjukdom utifrån målet för den här datamängden?
+## [Efterhandsquiz](https://ff-quizzes.netlify.app/en/ml/quiz/10)
 
-## Genomgång & Självstudier
+## Repetition och självstudier
 
-I denna tutorial arbetade du med enkel linjär regression, snarare än univariat eller multipel linjär regression. Läs lite om skillnaderna mellan dessa metoder, eller titta på [den här videon](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
+I den här handledningen arbetade du med enkel linjär regression i stället för univariat eller multipel linjär regression. Läs lite om skillnaderna mellan de här metoderna eller titta på [den här videon](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
 
-Läs mer om begreppet regression och fundera på vilka typer av frågor som kan besvaras med denna teknik. Ta denna [handledning](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) för att fördjupa din förståelse.
+Läs mer om begreppet regression och fundera på vilka typer av frågor som kan besvaras med den här tekniken. Ta den här [handledning](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) för att fördjupa din förståelse.
 
 ## Uppgift
 
-[En annan dataset](assignment.md)
+[En annan datauppsättning](assignment.md)
 
 ---
 

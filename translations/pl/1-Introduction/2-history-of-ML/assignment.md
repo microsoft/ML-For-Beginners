@@ -2,15 +2,17 @@
 
 ## Instrukcje
 
-Korzystając z [tego repozytorium](https://github.com/Digital-Humanities-Toolkit/timeline-builder), stwórz oś czasu dotyczącą jakiegoś aspektu historii algorytmów, matematyki, statystyki, AI lub ML, albo ich kombinacji. Możesz skupić się na jednej osobie, jednym pomyśle lub długim okresie rozwoju myśli. Pamiętaj, aby dodać elementy multimedialne.
+Korzystając z [tego repozytorium](https://github.com/Digital-Humanities-Toolkit/timeline-builder), utwórz oś czasu przedstawiającą wybrany aspekt historii algorytmów, matematyki, statystyki, AI lub ML albo ich połączenie. Możesz skupić się na jednej osobie, jednej idei lub długim okresie rozwoju myśli. Pamiętaj o dodaniu elementów multimedialnych.
 
 ## Kryteria oceny
 
-| Kryterium | Wzorowe                                          | Wystarczające                          | Wymaga poprawy                                                  |
-| --------- | ------------------------------------------------ | --------------------------------------- | --------------------------------------------------------------- |
-|           | Opublikowana oś czasu jest dostępna jako strona GitHub | Kod jest niekompletny i nieopublikowany | Oś czasu jest niekompletna, słabo zbadana i nieopublikowana     |
+| Kryteria | Wzorowo                                         | Wystarczająco                                | Wymaga poprawy                                                |
+| -------- | ------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+|          | Wdrożona oś czasu jest dostępna jako strona GitHub | Kod jest niekompletny i nie został wdrożony | Oś czasu jest niekompletna, słabo opracowana i nie została wdrożona |
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

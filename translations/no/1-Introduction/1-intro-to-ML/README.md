@@ -1,148 +1,148 @@
 # Introduksjon til maskinlæring
 
-## [Quiz før forelesning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før forelesningen](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML for beginners - Introduction to Machine Learning for Beginners](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
+[![Maskinlæring for nybegynnere – introduksjon til maskinlæring for nybegynnere](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-> 🎥 Klikk på bildet ovenfor for en kort video som går gjennom denne leksjonen.
+> 🎥 Klikk på bildet ovenfor for å se en kort video der denne leksjonen gjennomgås.
 
-Velkommen til dette kurset om klassisk maskinlæring for nybegynnere! Enten du er helt ny på dette området, eller en erfaren ML-praktiker som ønsker å friske opp kunnskapen, er vi glade for at du vil bli med oss! Vi ønsker å skape et vennlig utgangspunkt for din ML-studier og vil gjerne evaluere, svare på, og inkorporere din [tilbakemelding](https://github.com/microsoft/ML-For-Beginners/discussions).
+Velkommen til dette kurset i klassisk maskinlæring for nybegynnere! Enten du er helt ny på dette området eller en erfaren ML-utøver som ønsker å friske opp kunnskapen, er vi glade for at du blir med! Vi vil skape et inkluderende utgangspunkt for studiene dine i ML, og tar gjerne imot tilbakemeldingene dine, svarer på dem og innarbeider dem [tilbakemelding](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Introduction to ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
+[![Introduksjon til ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
 
-> 🎥 Klikk på bildet ovenfor for en video: MITs John Guttag introduserer maskinlæring
+> 🎥 Klikk på bildet ovenfor for å se en video der John Guttag fra MIT introduserer maskinlæring
 
 ---
-## Komme i gang med maskinlæring
+## Kom i gang med maskinlæring
 
-Før du starter med dette pensumet, må du ha datamaskinen din satt opp og klar til å kjøre notebooks lokalt.
+Før du begynner på dette læreplanopplegget, må du sette opp datamaskinen slik at du kan kjøre notatbøker lokalt.
 
-- **Konfigurer maskinen din med disse videoene**. Bruk følgende lenker for å lære [hvordan installere Python](https://youtu.be/CXZYvNRIAKM) på systemet ditt og [sette opp en teksteditor](https://youtu.be/EU8eayHWoZg) for utvikling.
-- **Lær Python**. Det anbefales også å ha en grunnleggende forståelse av [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), et programmeringsspråk som er nyttig for dataforskere, og som vi bruker i dette kurset.
-- **Lær Node.js og JavaScript**. Vi bruker også JavaScript noen ganger i dette kurset når vi bygger webapper, så du må ha [node](https://nodejs.org) og [npm](https://www.npmjs.com/) installert, samt [Visual Studio Code](https://code.visualstudio.com/) tilgjengelig for både Python- og JavaScript-utvikling.
-- **Opprett en GitHub-konto**. Siden du fant oss her på [GitHub](https://github.com), har du kanskje allerede en konto, men hvis ikke, opprett en og fork dette pensumet for å bruke det selv. (Gi oss gjerne en stjerne også 😊)
-- **Utforsk Scikit-learn**. Gjør deg kjent med [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), et sett med ML-biblioteker som vi refererer til i disse leksjonene.
+- **Sett opp maskinen din med disse videoene**. Bruk følgende lenker for å lære [hvordan du installerer Python](https://youtu.be/CXZYvNRIAKM) på systemet ditt og [setter opp et tekstredigeringsprogram](https://youtu.be/EU8eayHWoZg) til utvikling.
+- **Lær Python**. Det anbefales også at du har en grunnleggende forståelse av [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), et programmeringsspråk som er nyttig for dataforskere, og som vi bruker i dette kurset.
+- **Lær Node.js og JavaScript**. Vi bruker også JavaScript noen ganger i dette kurset når vi bygger nettapper, så du må ha [node](https://nodejs.org) og [npm](https://www.npmjs.com/) installert, og [Visual Studio Code](https://code.visualstudio.com/) tilgjengelig for utvikling med både Python og JavaScript.
+- **Opprett en GitHub-konto**. Siden du fant oss her på [GitHub](https://github.com), har du kanskje allerede en konto. Hvis ikke, oppretter du en og lager deretter en fork av dette læreplanopplegget, slik at du kan bruke det selv. (Gi oss gjerne også en stjerne 😊)
+- **Utforsk Scikit-learn**. Gjør deg kjent med [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), et sett med ML-biblioteker som vi viser til i disse leksjonene.
 
 ---
 ## Hva er maskinlæring?
 
-Begrepet 'maskinlæring' er et av de mest populære og ofte brukte uttrykkene i dag. Det er ganske sannsynlig at du har hørt dette begrepet minst én gang hvis du har en viss kjennskap til teknologi, uansett hvilket felt du jobber innenfor. Mekanikken bak maskinlæring er imidlertid et mysterium for de fleste. For en nybegynner kan temaet noen ganger føles overveldende. Derfor er det viktig å forstå hva maskinlæring faktisk er, og lære det steg for steg gjennom praktiske eksempler.
+Begrepet «maskinlæring» er et av dagens mest populære og mest brukte begreper. Hvis du kjenner til teknologi på noen måte, uansett hvilket område du jobber innenfor, er det ganske sannsynlig at du har hørt dette begrepet minst én gang. Mekanismene bak maskinlæring er imidlertid et mysterium for de fleste. For en nybegynner innen maskinlæring kan emnet noen ganger virke overveldende. Derfor er det viktig å forstå hva maskinlæring faktisk er, og å lære om det trinn for trinn gjennom praktiske eksempler.
 
 ---
-## Hype-kurven
+## Hypekurven
 
-![ml hype curve](../../../../translated_images/no/hype.07183d711a17aafe.webp)
+![hypekurve for ML](../../../../translated_images/no/hype.07183d711a17aafe.webp)
 
-> Google Trends viser den nylige 'hype-kurven' for begrepet 'maskinlæring'
+> Google Trends viser den nylige «hypekurven» for begrepet «maskinlæring»
 
 ---
 ## Et mystisk univers
 
-Vi lever i et univers fullt av fascinerende mysterier. Store forskere som Stephen Hawking, Albert Einstein og mange flere har viet livene sine til å lete etter meningsfull informasjon som avdekker mysteriene i verden rundt oss. Dette er menneskets natur når det gjelder læring: et menneskebarn lærer nye ting og avdekker strukturen i sin verden år for år mens det vokser opp til voksen alder.
+Vi lever i et univers fullt av fascinerende mysterier. Store forskere som Stephen Hawking, Albert Einstein og mange andre har viet livet sitt til å lete etter meningsfull informasjon som avdekker mysteriene i verden rundt oss. Dette er en del av det å være menneske: Et menneskebarn lærer nye ting og avdekker strukturen i sin egen verden år for år, etter hvert som det vokser opp.
 
 ---
 ## Barnets hjerne
 
-Et barns hjerne og sanser oppfatter fakta om omgivelsene og lærer gradvis de skjulte mønstrene i livet, noe som hjelper barnet å lage logiske regler for å identifisere lærte mønstre. Læreprosessen i den menneskelige hjernen gjør mennesker til de mest sofistikerte levende skapningene i denne verden. Å lære kontinuerlig ved å oppdage skjulte mønstre og deretter innovere på dem gjør at vi kan forbedre oss selv gjennom hele livet. Denne læreevnen og utviklende kapasiteten er knyttet til et begrep kalt [hjerneplastisitet](https://www.simplypsychology.org/brain-plasticity.html). Overfladisk kan vi trekke noen motiverende likheter mellom menneskehjernens læringsprosess og begrepene i maskinlæring.
+Et barns hjerne og sanser oppfatter omgivelsene og lærer gradvis livets skjulte mønstre. Dette hjelper barnet med å utforme logiske regler for å identifisere mønstre det har lært. Læringsprosessen i menneskehjernen gjør mennesket til den mest avanserte levende skapningen på jorden. Ved stadig å lære gjennom å oppdage skjulte mønstre og deretter finne nye måter å bruke dem på, kan vi bli stadig bedre gjennom hele livet. Denne læringsevnen og evnen til utvikling henger sammen med et begrep som kalles [hjernens plastisitet](https://www.simplypsychology.org/brain-plasticity.html). Ved første øyekast kan vi trekke noen motiverende paralleller mellom læringsprosessen i menneskehjernen og begrepene innen maskinlæring.
 
 ---
-## Den menneskelige hjernen
+## Menneskehjernen
 
-[Den menneskelige hjernen](https://www.livescience.com/29365-human-brain.html) oppfatter ting fra virkeligheten, prosesserer den oppfattede informasjonen, tar rasjonelle beslutninger og utfører visse handlinger basert på omstendighetene. Dette kaller vi å opptre intelligent. Når vi programmerer en kopi av den intelligente atferdsprosessen til en maskin, kalles det kunstig intelligens (AI).
-
----
-## Noe terminologi
-
-Selv om begrepene kan forveksles, er maskinlæring (ML) en viktig underkategori av kunstig intelligens. **ML handler om å bruke spesialiserte algoritmer for å avdekke meningsfull informasjon og finne skjulte mønstre i oppfattet data for å støtte den rasjonelle beslutningsprosessen**.
+Den [menneskelige hjernen](https://www.livescience.com/29365-human-brain.html) oppfatter ting fra den virkelige verden, behandler informasjonen den oppfatter, tar rasjonelle beslutninger og utfører bestemte handlinger ut fra omstendighetene. Dette kaller vi intelligent atferd. Når vi programmerer en maskin til å etterligne denne intelligente atferdsprosessen, kalles det kunstig intelligens (KI).
 
 ---
-## AI, ML, dyp læring
+## Noen begreper
 
-![AI, ML, deep learning, data science](../../../../translated_images/no/ai-ml-ds.537ea441b124ebf6.webp)
-
-> Et diagram som viser forholdet mellom AI, ML, dyp læring og datavitenskap. Infografikk av [Jen Looper](https://twitter.com/jenlooper) inspirert av [denne grafikken](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+Selv om begrepene kan forveksles, er maskinlæring (ML) en viktig delmengde av kunstig intelligens. **ML handler om å bruke spesialiserte algoritmer til å hente ut meningsfull informasjon og finne skjulte mønstre i data som er samlet inn, for å underbygge den rasjonelle beslutningsprosessen**.
 
 ---
-## Begreper som skal dekkes
+## KI, ML, dyp læring
 
-I dette pensumet skal vi dekke bare kjernebegrepene i maskinlæring som en nybegynner må kjenne til. Vi dekker det vi kaller 'klassisk maskinlæring' primært ved bruk av Scikit-learn, et utmerket bibliotek som mange studenter bruker for å lære det grunnleggende. For å forstå bredere begreper innen kunstig intelligens eller dyp læring, er det helt nødvendig med en sterk grunnleggende kunnskap i maskinlæring, og det ønsker vi å tilby her.
+![KI, ML, dyp læring, datavitenskap](../../../../translated_images/no/ai-ml-ds.537ea441b124ebf6.webp)
+
+> Et diagram som viser sammenhengen mellom KI, ML, dyp læring og datavitenskap. Infografikk av [Jen Looper](https://twitter.com/jenlooper) inspirert av [denne illustrasjonen](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## I dette kurset vil du lære:
+## Begreper vi skal gå gjennom
 
-- kjernebegrepene i maskinlæring
-- historien til ML
+I dette læreplanopplegget skal vi bare gå gjennom de grunnleggende begrepene innen maskinlæring som nybegynnere må kjenne til. Vi tar for oss det vi kaller «klassisk maskinlæring», hovedsakelig ved hjelp av Scikit-learn, et utmerket bibliotek som mange studenter bruker for å lære det grunnleggende. For å forstå bredere begreper innen kunstig intelligens eller dyp læring er et solid grunnlag i maskinlæring helt avgjørende, og derfor ønsker vi å tilby dette her.
+
+---
+## I dette kurset lærer du om:
+
+- grunnleggende begreper innen maskinlæring
+- MLs historie
 - ML og rettferdighet
-- regresjonsmetoder i ML
-- klassifiseringsmetoder i ML
-- klyngemetoder i ML
-- naturlig språkbearbeiding i ML
-- tidsserieprognoser i ML
+- ML-teknikker for regresjon
+- ML-teknikker for klassifisering
+- ML-teknikker for klyngedannelse
+- ML-teknikker for naturlig språkbehandling
+- ML-teknikker for tidsserieprognoser
 - forsterkende læring
-- virkelige anvendelser av ML
+- praktiske bruksområder for ML
 
 ---
-## Hva vi ikke vil dekke
+## Dette går vi ikke gjennom
 
 - dyp læring
 - nevrale nettverk
-- AI
+- KI
 
-For å gi en bedre læringsopplevelse vil vi unngå kompleksiteten i nevrale nettverk, 'dyp læring' – flerlags modellbygging ved bruk av nevrale nettverk – og AI, som vi vil diskutere i et annet pensum. Vi vil også tilby et kommende datavitenskaps-pensum for å fokusere på det aspektet av dette større feltet.
+For å gjøre læringen bedre skal vi unngå kompleksiteten ved nevrale nettverk, «dyp læring» – bygging av modeller med mange lag ved hjelp av nevrale nettverk – og KI, som vi tar for oss i et annet læreplanopplegg. Vi kommer også til å tilby et læreplanopplegg om datavitenskap, som fokuserer på denne delen av det større fagfeltet.
 
 ---
 ## Hvorfor studere maskinlæring?
 
-Maskinlæring, sett fra et systemperspektiv, defineres som skapelsen av automatiserte systemer som kan lære skjulte mønstre fra data for å hjelpe til med å ta intelligente beslutninger.
+Fra et systemperspektiv defineres maskinlæring som utvikling av automatiserte systemer som kan lære skjulte mønstre fra data for å bidra til intelligente beslutninger.
 
-Denne motivasjonen er løst inspirert av hvordan den menneskelige hjernen lærer visse ting basert på data den oppfatter fra den ytre verden.
+Denne motivasjonen er løst inspirert av hvordan menneskehjernen lærer enkelte ting basert på dataene den oppfatter fra omverdenen.
 
-✅ Tenk et øyeblikk på hvorfor en bedrift ville prøve å bruke maskinlæringsstrategier i stedet for å lage en regler-basert motor med hardkodede regler.
+✅ Tenk et øyeblikk på hvorfor en bedrift kan ønske å bruke maskinlæringsstrategier i stedet for å lage en motor med hardkodede regler.
 
 ---
 ## Hvorfor datakvalitet er viktig
 
-Data av høy kvalitet forbedrer modellens ytelse. Dårlige eller støyende data kan føre til unøyaktige prediksjoner, selv når man bruker avanserte maskinlæringsalgoritmer.
+Data av høy kvalitet forbedrer modellens ytelse. Dårlige eller støyfulle data kan føre til unøyaktige prediksjoner, selv når avanserte maskinlæringsalgoritmer brukes.
 
 ---
-## Anvendelser av maskinlæring
+## Bruksområder for maskinlæring
 
-Anvendelser av maskinlæring finnes nå nesten overalt, og er like allestedsnærværende som dataene som flyter rundt i samfunnet vårt, generert av smarttelefoner, tilkoblede enheter og andre systemer. Med tanke på det enorme potensialet til moderne maskinlæringsalgoritmer, har forskere utforsket deres evne til å løse multidimensjonale og flerfaglige virkelige problemer med gode, positive resultater.
+Maskinlæring brukes nå nesten overalt, og er like utbredt som dataene som strømmer rundt i samfunnet vårt og genereres av smarttelefonene våre, tilkoblede enheter og andre systemer. Forskere har utforsket potensialet til toppmoderne maskinlæringsalgoritmer for å løse virkelige problemer på tvers av flere dimensjoner og fagområder, med svært gode resultater.
 
 ---
 ## Eksempler på anvendt ML
 
 **Du kan bruke maskinlæring på mange måter**:
 
-- For å forutsi sannsynligheten for sykdom basert på en pasients medisinske historie eller rapporter.
-- For å bruke værdata til å forutsi værhendelser.
-- For å forstå sentimentet i en tekst.
-- For å oppdage falske nyheter for å stoppe spredning av propaganda.
+- Til å forutsi sannsynligheten for sykdom ut fra en pasients sykehistorie eller journaler.
+- Til å bruke værdata for å forutsi værhendelser.
+- Til å forstå meningsinnholdet i en tekst.
+- Til å oppdage falske nyheter og stanse spredningen av propaganda.
 
-Finans, økonomi, jordvitenskap, romforskning, biomedisinsk ingeniørfag, kognitiv vitenskap og til og med humaniora har tilpasset maskinlæring for å løse de utfordrende, datatunge problemene i sine felter.
+Finans, økonomi, geovitenskap, romforskning, biomedisinsk ingeniørvitenskap, kognitiv vitenskap og til og med humanistiske fag har tatt i bruk maskinlæring for å løse krevende problemer innenfor sine fagområder, som innebærer omfattende databehandling.
 
 ---
 ## Konklusjon
 
-Maskinlæring automatiserer prosessen med å oppdage mønstre ved å finne meningsfulle innsikter fra virkelige eller genererte data. Det har vist seg å være svært verdifullt innen virksomhet, helse og finans, blant annet.
+Maskinlæring automatiserer prosessen med å oppdage mønstre ved å hente ut meningsfull innsikt fra data fra den virkelige verden eller genererte data. Teknologien har vist seg å være svært verdifull innen blant annet næringsliv, helse og finans.
 
-I nær fremtid vil det være nødvendig for folk i alle felt å forstå det grunnleggende om maskinlæring på grunn av den brede adopsjonen.
+I nær fremtid blir det nødvendig for folk innen alle fagområder å forstå det grunnleggende innen maskinlæring, siden teknologien tas i bruk stadig flere steder.
 
 ---
 # 🚀 Utfordring
 
-Skissér, på papir eller ved bruk av en nettapp som [Excalidraw](https://excalidraw.com/), din forståelse av forskjellene mellom AI, ML, dyp læring og datavitenskap. Legg til noen tanker om hvilke problemer hver av disse teknikkene er gode til å løse.
+Lag en skisse, på papir eller ved hjelp av en nettapp som [Excalidraw](https://excalidraw.com/), av hvordan du forstår forskjellene mellom KI, ML, dyp læring og datavitenskap. Legg til noen ideer om hvilke problemer hver av disse teknikkene egner seg godt til å løse.
 
-# [Quiz etter forelesning](https://ff-quizzes.netlify.app/en/ml/)
+# [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
-# Gjennomgang & Selvstudium
+# Gjennomgang og selvstudium
 
-For å lære mer om hvordan du kan jobbe med ML-algoritmer i skyen, følg denne [læringsveien](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+Hvis du vil lære mer om hvordan du kan arbeide med ML-algoritmer i skyen, følger du denne [læringsstien](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
 
-Ta en [læringsvei](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) om det grunnleggende i ML.
+Ta en [læringssti](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) om det grunnleggende innen ML.
 
 ---
 # Oppgave

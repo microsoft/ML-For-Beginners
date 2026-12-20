@@ -1,26 +1,26 @@
-# Johdanto aikasarjaennustukseen
+# Johdanto aikasarjojen ennustamiseen
 
-Mitä on aikasarjaennustus? Se tarkoittaa tulevien tapahtumien ennustamista menneiden trendien analysoinnin avulla.
+Mitä aikasarjojen ennustaminen on? Siinä ennustetaan tulevia tapahtumia analysoimalla menneisyyden trendejä.
 
-## Alueellinen aihe: maailmanlaajuinen sähköntarve ✨
+## Alueellinen aihe: sähkönkulutus maailmanlaajuisesti ✨
 
-Näissä kahdessa oppitunnissa tutustut aikasarjaennustukseen, koneoppimisen hieman vähemmän tunnettuun alueeseen, joka on silti erittäin arvokas teollisuuden ja liiketoiminnan sovelluksissa muiden alojen ohella. Vaikka neuroverkkoja voidaan käyttää näiden mallien hyödyllisyyden parantamiseen, opiskelemme niitä klassisen koneoppimisen yhteydessä, sillä mallit auttavat ennustamaan tulevaa suorituskykyä menneen perusteella.
+Näissä kahdessa oppitunnissa tutustut aikasarjojen ennustamiseen, hieman vähemmän tunnettuun koneoppimisen osa-alueeseen, joka on kuitenkin erittäin arvokas muun muassa teollisuuden ja yritystoiminnan sovelluksissa. Neuroverkkoja voidaan käyttää näiden mallien hyödyllisyyden parantamiseen, mutta tässä perehdymme niihin klassisen koneoppimisen näkökulmasta: mallit auttavat ennustamaan tulevaa suorituskykyä menneisyyden perusteella.
 
-Alueellinen fokuksemme on maailman sähkönkulutus, mielenkiintoinen aineisto, jonka avulla opit ennustamaan tulevaa sähkönkäyttöä menneen kuorman perusteella. Näet, kuinka tällainen ennustaminen voi olla erittäin hyödyllistä liiketoimintaympäristössä.
+Alueellisena painopisteenämme on sähkönkulutus eri puolilla maailmaa. Aineisto on kiinnostava tapa oppia ennustamaan tulevaa sähkönkulutusta aiempien kuormitusmallien perusteella. Näet, miten tällaisesta ennustamisesta voi olla huomattavasti hyötyä liiketoimintaympäristössä.
 
-![electric grid](../../../translated_images/fi/electric-grid.0c21d5214db09ffa.webp)
+![sähköverkko](../../../translated_images/fi/electric-grid.0c21d5214db09ffa.webp)
 
-Kuva: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) sähkölinjoista tiellä Rajasthanissa [Unsplashissa](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Kuvaaja [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) sähköpylväistä Rajasthanissa kulkevan tien varrella, julkaistu palvelussa [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Oppitunnit
 
-1. [Johdanto aikasarjaennustukseen](1-Introduction/README.md)
+1. [Johdanto aikasarjojen ennustamiseen](1-Introduction/README.md)
 2. [ARIMA-aikasarjamallien rakentaminen](2-ARIMA/README.md)
-3. [Support Vector Regression rakentaminen aikasarjaennustukseen](3-SVR/README.md)
+3. [Tukivektoriregressorin rakentaminen aikasarjojen ennustamiseen](3-SVR/README.md)
 
-## Tekijät
+## Tekijätiedot
 
-"Johdanto aikasarjaennustukseen" on kirjoitettu ⚡️ [Francesca Lazzerin](https://twitter.com/frlazzeri) ja [Jen Looperin](https://twitter.com/jenlooper) toimesta. Muistikirjat julkaistiin ensimmäistä kertaa verkossa [Azuren "Deep Learning For Time Series" -repossa](https://github.com/Azure/DeepLearningForTimeSeriesForecasting), jonka Francesca Lazzeri alun perin kirjoitti. SVR-oppitunnin kirjoitti [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+Oppitunnin ”Johdanto aikasarjojen ennustamiseen” kirjoitti ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) ja [Jen Looper](https://twitter.com/jenlooper). Oppituntien muistikirjat julkaistiin alun perin verkossa repositoriossa [Azure "Deep Learning For Time Series" -repositorio](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) , jonka Francesca Lazzeri kirjoitti alun perin. SVR-oppitunnin kirjoitti [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

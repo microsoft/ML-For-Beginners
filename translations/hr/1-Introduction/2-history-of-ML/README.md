@@ -1,153 +1,153 @@
 # Povijest strojnog učenja
 
-![Sažetak povijesti strojnog učenja u sketchnote formatu](../../../../translated_images/hr/ml-history.a1bdfd4ce1f464d9.webp)
-> Sketchnote autora [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Sažetak povijesti strojnog učenja u obliku sketchnotea](../../../../translated_images/hr/ml-history.a1bdfd4ce1f464d9.webp)
+> Sketchnote izradila [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Kviza prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije lekcije](https://ff-quizzes.netlify.app/en/ml/quiz/3)
 
 ---
 
-[![ML za početnike - Povijest strojnog učenja](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML za početnike - Povijest strojnog učenja")
+[![Strojno učenje za početnike – povijest strojnog učenja](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML for beginners - History of Machine Learning")
 
-> 🎥 Kliknite na gornju sliku za kratak video kroz ovu lekciju.
+> 🎥 Kliknite gornju sliku za kratak video koji obrađuje ovu lekciju.
 
-U ovoj lekciji proći ćemo glavne prekretnice u povijesti strojnog učenja i umjetne inteligencije.
+U ovoj ćemo lekciji proći kroz glavne prekretnice u povijesti strojnog učenja i umjetne inteligencije.
 
-Povijest umjetne inteligencije (AI) kao područja isprepletena je s poviješću strojnog učenja, jer su algoritmi i računalni napretci koji podupiru ML doprinijeli razvoju AI. Korisno je zapamtiti da su, iako su ova područja kao zasebna polja počela dobivati oblik u 1950-ima, važna [algoritamska, statistička, matematička, računalna i tehnička otkrića](https://wikipedia.org/wiki/Timeline_of_machine_learning) prethodila i preklapala se s tim razdobljem. Zapravo, ljudi razmišljaju o ovim pitanjima već [stotinama godina](https://wikipedia.org/wiki/History_of_artificial_intelligence): ovaj članak raspravlja o povijesnim intelektualnim temeljnim idejama o 'mašini koja razmišlja.'
+Povijest umjetne inteligencije (UI) kao područje isprepletena je s poviješću strojnog učenja jer su algoritmi i računalni napredak koji su temelj strojnog učenja pridonijeli razvoju umjetne inteligencije. Korisno je imati na umu da su se, premda su se ta područja kao zasebna područja istraživanja počela oblikovati 1950-ih, važna [algoritamska, statistička, matematička, računalna i tehnička otkrića](https://wikipedia.org/wiki/Timeline_of_machine_learning) prethodila tom razdoblju i vremenski se preklapala s njim. Zapravo, ljudi razmišljaju o tim pitanjima već [stotinama godina](https://wikipedia.org/wiki/History_of_artificial_intelligence): ovaj članak razmatra povijesne intelektualne temelje ideje o „stroju koji misli”.
 
 ---
 ## Značajna otkrića
 
-- 1763, 1812 [Bayesov teorem](https://wikipedia.org/wiki/Bayes%27_theorem) i njegovi prethodnici. Ovaj teorem i njegova primjena temelje inferenciju, opisujući vjerojatnost da se događaj dogodi na temelju prethodnog znanja.
-- 1805 [Teorija najmanjih kvadrata](https://wikipedia.org/wiki/Least_squares) francuskog matematičara Adriena-Marie Legendrea. Ova teorija, o kojoj ćete učiti u našoj jedinici o regresiji, pomaže u prilagodbi podataka.
-- 1913 [Markovljevi lanci](https://wikipedia.org/wiki/Markov_chain), nazvani po ruskom matematičaru Andreyu Markovu, koriste se za opisivanje niza mogućih događaja temeljenih na prethodnom stanju.
-- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) je vrsta linearnog klasifikatora kojeg je izumio američki psiholog Frank Rosenblatt i koji je temelj napretka u dubokom učenju.
+- 1763, 1812 [Bayesov teorem](https://wikipedia.org/wiki/Bayes%27_theorem) i njegove preteče. Taj teorem i njegove primjene temelj su zaključivanja te opisuju vjerojatnost da će se neki događaj dogoditi na temelju prethodnog znanja.
+- 1805 [Teorija najmanjih kvadrata](https://wikipedia.org/wiki/Least_squares) francuskog matematičara Adriena-Marieja Legendrea. Ova teorija, o kojoj ćete učiti u našoj cjelini o regresiji, pomaže pri prilagodbi podataka.
+- 1913 [Markovljevi lanci](https://wikipedia.org/wiki/Markov_chain), nazvani po ruskom matematičaru Andreju Markovu, služe za opisivanje niza mogućih događaja na temelju prethodnog stanja.
+- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) vrsta je linearnog klasifikatora koji je izumio američki psiholog Frank Rosenblatt i koji je temelj napretka u dubokom učenju.
 
 ---
 
-- 1967 [Najbliži susjed](https://wikipedia.org/wiki/Nearest_neighbor) je algoritam izvorno dizajniran za mapiranje ruta. U kontekstu ML-a koristi se za otkrivanje obrazaca.
-- 1970 [Unazadno širenje pogreške (Backpropagation)](https://wikipedia.org/wiki/Backpropagation) koristi se za treniranje [feedforward neuronskih mreža](https://wikipedia.org/wiki/Feedforward_neural_network).
-- 1982 [Rekurentne neuronske mreže](https://wikipedia.org/wiki/Recurrent_neural_network) su umjetne neuronske mreže izvedene iz feedforward mreža koje stvaraju vremenske grafove.
+- 1967 [Metoda najbližeg susjeda](https://wikipedia.org/wiki/Nearest_neighbor) algoritam je izvorno osmišljen za mapiranje ruta. U kontekstu strojnog učenja koristi se za otkrivanje obrazaca.
+- 1970 [Povratno prostiranje](https://wikipedia.org/wiki/Backpropagation) koristi se za treniranje [neuronskih mreža unaprijednog prostiranja](https://wikipedia.org/wiki/Feedforward_neural_network).
+- 1982 [Rekurentne neuronske mreže](https://wikipedia.org/wiki/Recurrent_neural_network) umjetne su neuronske mreže izvedene iz neuronskih mreža unaprijednog prostiranja koje stvaraju vremenske grafove.
 
-✅ Malo istražite. Koji drugi datumi vam se čine ključnima u povijesti ML i AI?
-
----
-## 1950: Strojevi koji razmišljaju
-
-Alan Turing, zaista iznimna osoba koja je [2019. godine birana od javnosti](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) za najvećeg znanstvenika 20. stoljeća, zaslužan je za postavljanje temelja koncepta 'stroja koji može razmišljati.' Suočio se s skepticima i svojom potrebom za empirijskim dokazima ovog koncepta djelomično stvarajući [Turingov test](https://www.bbc.com/news/technology-18475646), koji ćete istražiti u našim NLP lekcijama.
+✅ Malo istražite. Koji se još datumi ističu kao prekretnice u povijesti strojnog učenja i umjetne inteligencije?
 
 ---
-## 1956: Dartmouth ljetni istraživački projekt
+## 1950.: strojevi koji misle
 
-"Dartmouth ljetni istraživački projekt o umjetnoj inteligenciji bio je presudan događaj za umjetnu inteligenciju kao polje," i ovdje je skovan termin 'umjetna inteligencija' ([izvor](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
-
-> Svaki aspekt učenja ili bilo koja druga značajka inteligencije može se načelno tako precizno opisati da se može napraviti stroj koji to može simulirati.
+Alanu Turingu, doista izvanrednoj osobi koja je proglašena [glasovima javnosti 2019.](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) najvećim znanstvenikom 20. stoljeća, pripisuje se doprinos postavljanju temelja koncepta „stroja koji može misliti”. Suočio se s protivnicima te s vlastitom potrebom za empirijskim dokazima tog koncepta, djelomično tako što je osmislio [Turingov test](https://www.bbc.com/news/technology-18475646), o kojem ćete učiti u našim lekcijama o obradi prirodnog jezika.
 
 ---
+## 1956.: Ljetni istraživački projekt u Dartmouthu
 
-Glavni istraživač, profesor matematike John McCarthy, nadao se "nastaviti na osnovi pretpostavke da se svaki aspekt učenja ili bilo koja druga značajka inteligencije načelno može tako precizno opisati da se može napraviti stroj koji to može simulirati." Među sudionicima je bio i Marvin Minsky, još jedna svjetla osoba u ovom polju.
+„Ljetni istraživački projekt o umjetnoj inteligenciji u Dartmouthu bio je ključan događaj za umjetnu inteligenciju kao područje”, a upravo je ondje skovan izraz „umjetna inteligencija” ([izvor](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
 
-Radionica se pripisuje za pokretanje i poticanje nekoliko rasprava uključujući "uspon simboličkih metoda, sustava usmjerenih na ograničena područja (rani stručni sustavi) te deduktivnih sustava nasuprot induktivnim sustavima." ([izvor](https://wikipedia.org/wiki/Dartmouth_workshop)).
-
----
-## 1956 - 1974: "Zlatna godina"
-
-Od 1950-ih do sredine 70-ih optimizam je bio velik u nadi da AI može riješiti mnoge probleme. Godine 1967. Marvin Minsky je samouvjereno izjavio da će "unutar jedne generacije ... problem stvaranja 'umjetne inteligencije' biti značajno riješen." (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
-
-Istraživanje obrade prirodnog jezika je napredovalo, pretrage su se usavršile i postale moćnije, a stvoren je koncept 'mikrosvjetova', gdje su jednostavni zadaci obavljani pomoću uputa običnim jezikom.
+> Svaki aspekt učenja ili bilo koja druga značajka inteligencije načelno se može opisati dovoljno precizno da se stroj može napraviti tako da ga simulira.
 
 ---
 
-Istraživanja su bila dobro financirana od strane državnih agencija, ostvareni su napreci u računanju i algoritmima, a izrađeni su prototipovi inteligentnih strojeva. Neki od tih strojeva su:
+Glavni istraživač, profesor matematike John McCarthy, nadao se „poći od pretpostavke da se svaki aspekt učenja ili bilo koja druga značajka inteligencije načelno može opisati dovoljno precizno da se stroj može napraviti tako da ga simulira”. Među sudionicima je bio i drugi uglednik u tom području, Marvin Minsky.
 
-* [Shakey robot](https://wikipedia.org/wiki/Shakey_the_robot), koji je mogao manevrirati i odlučivati kako pametno obavljati zadatke.
+Radionici se pripisuje pokretanje i poticanje nekoliko rasprava, uključujući „uspon simboličkih metoda, sustave usmjerene na ograničena područja (rane ekspertne sustave)te deduktivne nasuprot induktivnim sustavima”. ([izvor](https://wikipedia.org/wiki/Dartmouth_workshop)).
+
+---
+## 1956. – 1974.: „Zlatne godine”
+
+Od 1950-ih do sredine 1970-ih vladali su veliki optimizam i nada da bi umjetna inteligencija mogla riješiti mnoge probleme. Godine 1967. Marvin Minsky samouvjereno je izjavio: „U roku od jedne generacije ... problem stvaranja ‘umjetne inteligencije’ bit će uvelike riješen.” (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
+
+Istraživanje obrade prirodnog jezika doživjelo je procvat, pretraživanje je unaprijeđeno i postalo snažnije, a nastao je i koncept „mikrosvjetova”, u kojima su se jednostavni zadaci izvršavali pomoću uputa na običnom jeziku.
+
+---
+
+Vladine agencije dobro su financirale istraživanja, postignut je napredak u računalstvu i algoritmima, a izgrađeni su i prototipovi inteligentnih strojeva. Neki od tih strojeva bili su:
+
+* [robot Shakey](https://wikipedia.org/wiki/Shakey_the_robot), koji se mogao kretati i „inteligentno” odlučivati kako obaviti zadatke.
 
     ![Shakey, inteligentni robot](../../../../translated_images/hr/shakey.4dc17819c447c05b.webp)
-    > Shakey 1972.
+    > Shakey 1972. godine
 
 ---
 
-* Eliza, rani 'chatterbot', mogla je razgovarati s ljudima i služila kao primitivni 'terapeut'. Više o Elizi ćete naučiti u NLP lekcijama.
+* Eliza, rani „chatbot”, mogla je razgovarati s ljudima i ponašati se poput primitivnog „terapeuta”. O Elizi ćete naučiti više u lekcijama o obradi prirodnog jezika.
 
     ![Eliza, bot](../../../../translated_images/hr/eliza.84397454cda9559b.webp)
-    > Verzija Elize, chatbot
+    > Jedna inačica Elize, chatbot
 
 ---
 
-* "Blocks world" bila je mikro-svijet u kojem su se blokovi mogli slagati i sortirati, a eksperimentiralo se u podučavanju strojeva donošenju odluka. Napreci ostvareni uz biblioteke poput [SHRDLU](https://wikipedia.org/wiki/SHRDLU) pomogli su u razvoju jezične obrade.
+* „Svijet blokova” bio je primjer mikrosvijeta u kojem su se blokovi mogli slagati i razvrstavati, a mogli su se provoditi i eksperimenti s učenjem strojeva da donose odluke. Napredak ostvaren pomoću biblioteka poput [SHRDLU](https://wikipedia.org/wiki/SHRDLU) pomogao je unaprijediti obradu jezika.
 
-    [![blocks world with SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
+    [![Svijet blokova sa SHRDLU-om](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
 
-    > 🎥 Kliknite na gornju sliku za video: Blocks world with SHRDLU
-
----
-## 1974 - 1980: "Zima AI-a"
-
-Do sredine 1970-ih postalo je jasno da je složenost stvaranja 'inteligentnih strojeva' bila podcijenjena, a obećanja, s obzirom na dostupnu računalnu snagu, preuveličana. Financiranje je presušilo i povjerenje u polje je oslabilo. Neki problemi koji su utjecali na povjerenje bili su:
----
-- **Ograničenja**. Računalna snaga je bila premala.
-- **Kombinacijski eksplozija**. Broj parametara koje je trebalo trenirati rastao je eksponencijalno kako su računala morala rješavati više zadataka, bez paralelnog razvoja računalne snage i sposobnosti.
-- **Nedostatak podataka**. Nedostatak podataka otežavao je proces testiranja, razvoja i usavršavanja algoritama.
-- **Postavljamo li prava pitanja?**. Sama pitanja koja su postavljana počela su se dovoditi u pitanje. Istraživači su dobili kritike zbog svojih pristupa:
-  - Turingovi testovi su dovedeni u pitanje, između ostalog, teorijom 'kineske sobe' koja tvrdi da "programiranje digitalnog računala može izgledati kao da razumije jezik, ali ne može proizvesti stvarno razumijevanje." ([izvor](https://plato.stanford.edu/entries/chinese-room/))
-  - Etičnost uvođenja umjetnih inteligencija poput "terapeuta" ELIZE u društvo je izazvana.
+    > 🎥 Kliknite gornju sliku za video: svijet blokova sa SHRDLU-om
 
 ---
+## 1974. – 1980.: „Zima umjetne inteligencije”
 
-U isto vrijeme, različite škole mišljenja o AI počele su se formirati. Utvrđena je dihotomija između ["nereda" i "uredne AI"](https://wikipedia.org/wiki/Neats_and_scruffies) praksi. _Neredni_ laboratoriji prilagođavali su programe satima dok nisu postigli željene rezultate. _Uredni_ laboratoriji su se "fokusirali na logiku i formalno rješavanje problema". ELIZA i SHRDLU bili su poznati _neredni_ sustavi. Tijekom 1980-ih, s potrebom da ML sustavi postanu reproducibilni, _uredni_ pristup je postupno preuzeo primat jer su njegovi rezultati jasniji za objašnjenje.
+Do sredine 1970-ih postalo je jasno da je složenost izrade „inteligentnih strojeva” bila podcijenjena te da su njihova obećanja, s obzirom na dostupnu računalnu snagu, bila pretjerana. Financiranje je presušilo, a povjerenje u to područje oslabilo. Neki od problema koji su utjecali na povjerenje bili su:
+---
+- **Ograničenja**. Računalna snaga bila je premala.
+- **Kombinatorna eksplozija**. Broj parametara koje je trebalo trenirati eksponencijalno je rastao kako se od računala tražilo sve više, bez usporednog razvoja računalne snage i mogućnosti.
+- **Nedostatak podataka**. Nedostajalo je podataka, što je otežavalo testiranje, razvoj i usavršavanje algoritama.
+- **Postavljamo li prava pitanja?**. Počelo se propitivati i sama pitanja koja su se postavljala. Istraživači su se počeli suočavati s kritikama svojih pristupa:
+  - Turingovi testovi dovedeni su u pitanje, među ostalim i teorijom „kineske sobe”, prema kojoj „programiranje digitalnog računala može stvoriti dojam da ono razumije jezik, ali ne može proizvesti stvarno razumijevanje”. ([izvor](https://plato.stanford.edu/entries/chinese-room/))
+  - Dovedena je u pitanje etičnost uvođenja umjetnih inteligencija poput „terapeuta” ELIZA-e u društvo.
 
 ---
-## 1980-te Ekspertni sustavi
 
-Kako je polje raslo, jasnoća koristi za poslovanje postala je vidljivija, a u 1980-ima i širenje 'ekspertnih sustava'. "Ekspertni sustavi bili su među prvima uistinu uspješnim oblicima softvera umjetne inteligencije (AI)." ([izvor](https://wikipedia.org/wiki/Expert_system)).
-
-Ovaj tip sustava zapravo je _hibridan_, dijelom se sastoji od pravila koja definiraju poslovne zahtjeve i inferencijskog motora koji koristi sustav pravila za izvođenje novih zaključaka.
-
-U to je vrijeme također porasla pažnja prema neuronskim mrežama.
+Istodobno su se počele oblikovati različite škole mišljenja o umjetnoj inteligenciji. Uspostavila se dihotomija između pristupa [„neuredne” i „uredne” umjetne inteligencije](https://wikipedia.org/wiki/Neats_and_scruffies) . _Neuredni_ laboratoriji satima su ugađali programe dok nisu postigli željene rezultate. _Uredni_ laboratoriji „usredotočili su se na logiku i formalno rješavanje problema”. ELIZA i SHRDLU bili su poznati _neuredni_ sustavi. Osamdesetih godina, kad se pojavila potražnja za ponovljivim sustavima strojnog učenja, _uredni_ pristup postupno je prevladao jer se njegovi rezultati lakše objašnjavaju.
 
 ---
-## 1987 - 1993: AI 'zatišje'
+## 1980-e: ekspertni sustavi
 
-Proširenje specijaliziranog hardvera za ekspertne sustave imalo je nesretan učinak prevelike specijalizacije. Rastuća popularnost osobnih računala natjecala se s ovim velikim, specijaliziranim, centraliziranim sustavima. Demokracija računarstva započela je i otvorila put za modernu eksploziju velikih podataka.
+Kako se to područje razvijalo, postajale su jasnije njegove koristi za poslovanje, a tijekom 1980-ih širili su se i „ekspertni sustavi”. „Ekspertni sustavi bili su među prvim uistinu uspješnim oblicima računalnog programa umjetne inteligencije (UI) .” ([izvor](https://wikipedia.org/wiki/Expert_system)).
+
+Ova vrsta sustava zapravo je _hibridna_, te se djelomično sastoji od mehanizma pravila koji određuje poslovne zahtjeve i mehanizma zaključivanja koji koristi sustav pravila za izvođenje novih činjenica.
+
+U tom se razdoblju sve više pozornosti posvećivalo i neuronskim mrežama.
+
+---
+## 1987. – 1993.: „Zatišje” u umjetnoj inteligenciji
+
+Širenje specijaliziranog hardvera za ekspertne sustave imalo je neželjenu posljedicu: taj je hardver postao previše specijaliziran. Uspon osobnih računala također se natjecao s tim velikim, specijaliziranim i centraliziranim sustavima. Računalstvo je postalo dostupno široj javnosti, što je naposljetku utrlo put modernoj eksploziji velikih količina podataka.
 
 ---
 ## 1993 - 2011
 
-Ovo je razdoblje donijelo novu eru za ML i AI da mogu riješiti neke probleme koji su ranije nastali zbog nedostatka podataka i računalne snage. Količina podataka počela je brzo rasti i postati široko dostupna, za bolje i za gore, posebno s pojavom pametnih telefona oko 2007. Računalna snaga rasla je eksponencijalno, a algoritmi su se zajedno razvijali. Polje je počelo stjecati zrelost dok su se slobodni dani prošlosti počeli oblikovati u pravu disciplinu.
+U tom je razdoblju započela nova era u kojoj su strojno učenje i umjetna inteligencija mogli riješiti neke probleme koji su ranije nastali zbog nedostatka podataka i računalne snage. Količina podataka počela je brzo rasti i postajati sve dostupnija, i u dobrom i u lošem smislu, osobito pojavom pametnog telefona oko 2007. Računalna snaga eksponencijalno je rasla, a algoritmi su se razvijali usporedno s njom. To se područje počelo sazrijevati, dok se nekadašnja slobodnija praksa postupno oblikovala u pravu disciplinu.
 
 ---
-## Sada
+## Danas
 
-Danas strojno učenje i AI dodiruju gotovo svaki dio naših života. Ovo razdoblje zahtijeva pažljivo razumijevanje rizika i potencijalnih učinaka ovih algoritama na ljudske živote. Kako je rekao Brad Smith iz Microsofta, "Informacijska tehnologija postavlja pitanja koja se tiču temeljnih ljudskih prava poput privatnosti i slobode izražavanja. Ta pitanja povećavaju odgovornost tehnoloških kompanija koje stvaraju te proizvode. Po našem mišljenju, također zahtijevaju promišljenu državnu regulaciju i razvoj normi o prihvatljivoj uporabi" ([izvor](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
+Danas strojno učenje i umjetna inteligencija utječu na gotovo svaki dio našeg života. Ovo razdoblje zahtijeva pažljivo razumijevanje rizika i mogućih učinaka tih algoritama na ljudske živote. Kao što je izjavio Brad Smith iz Microsofta: „Informacijska tehnologija otvara pitanja koja zadiru u samu srž temeljnih zaštita ljudskih prava, poput privatnosti i slobode izražavanja. Ta pitanja povećavaju odgovornost tehnoloških tvrtki koje stvaraju te proizvode. Smatramo i da zahtijevaju promišljenu državnu regulaciju te razvoj normi o prihvatljivim načinima uporabe.” ([izvor](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
 
 ---
 
-Još uvijek ostaje za vidjeti što budućnost donosi, ali važno je razumjeti ove računalne sustave i softver i algoritme koje pokreću. Nadamo se da će vam ovaj kurikulum pomoći da steknete bolje razumijevanje kako biste mogli sami odlučiti.
+Tek će se vidjeti što budućnost donosi, no važno je razumjeti te računalne sustave, kao i softver i algoritme koji se u njima izvršavaju. Nadamo se da će vam ovaj kurikul pomoći da steknete bolje razumijevanje kako biste mogli sami odlučiti.
 
-[![Povijest dubokog učenja](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "Povijest dubokog učenja")
-> 🎥 Kliknite na gornju sliku za video: Yann LeCun raspravlja o povijesti dubokog učenja u ovom predavanju
+[![Povijest dubokog učenja](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "The history of deep learning")
+> 🎥 Kliknite gornju sliku za video: Yann LeCun govori o povijesti dubokog učenja u ovom predavanju
 
 ---
 ## 🚀Izazov
 
-Zaronite u jedan od ovih povijesnih trenutaka i saznajte više o ljudima iza njih. Postoje fascinantni likovi, a nijedno znanstveno otkriće nikada nije nastalo u kulturnom vakuumu. Što otkrivate?
+Pobliže istražite jedan od ovih povijesnih trenutaka i saznajte više o ljudima koji su sudjelovali u njima. Riječ je o fascinantnim osobama, a nijedno znanstveno otkriće nije nastalo u kulturnom vakuumu. Što ćete otkriti?
 
-## [Kviza nakon predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon lekcije](https://ff-quizzes.netlify.app/en/ml/quiz/4)
 
 ---
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Evo stavki koje treba pogledati i poslušati:
+Ovo su sadržaji koje možete pogledati i poslušati:
 
-[Podcast u kojem Amy Boyd raspravlja o evoluciji AI](http://runasradio.com/Shows/Show/739)
+[Ovaj podcast u kojem Amy Boyd govori o razvoju umjetne inteligencije](http://runasradio.com/Shows/Show/739)
 
-[![Povijest AI-a od Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "Povijest AI-a od Amy Boyd")
+[![Povijest umjetne inteligencije, Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "The history of AI by Amy Boyd")
 
 ---
 
 ## Zadatak
 
-[Napravite vremensku crtu](assignment.md)
+[Izradite vremensku crtu](assignment.md)
 
 ---
 

@@ -1,46 +1,46 @@
-# Looduslike keelte töötlemise (NLP) levinud ülesanded ja tehnikad
+# Levinud loomuliku keele töötlemise ülesanded ja tehnikad
 
-Enamiku *looduslike keelte töötlemise* ülesannete puhul tuleb töödeldav tekst jagada osadeks, analüüsida ja tulemused salvestada või reeglite ja andmekogumitega võrrelda. Need ülesanded võimaldavad programmeerijal tuletada teksti _tähendust_, _eesmärki_ või lihtsalt _sõnade ja terminite sagedust_.
+Enamiku *loomuliku keele töötlemise* ülesannete puhul tuleb töödeldav tekst osadeks jagada, seda uurida ning tulemused salvestada või reeglite ja andmekogumitega ristviidata. Need ülesanded võimaldavad programmeerijal tuletada _tähenduse_ või _kavatsuse_ või üksnes _sageduse_ tekstis esinevate terminite ja sõnade sageduse.
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Tutvume levinud tehnikatega, mida kasutatakse teksti töötlemisel. Koos masinõppega aitavad need tehnikad analüüsida suuri tekstimahte tõhusalt. Enne ML-i rakendamist nendele ülesannetele on aga oluline mõista probleeme, millega NLP spetsialistid kokku puutuvad.
+Tutvume teksti töötlemisel kasutatavate levinud tehnikatega. Koos masinõppega aitavad need tehnikad suuri tekstikoguseid tõhusalt analüüsida. Enne ML-i rakendamist nendele ülesannetele tutvume aga probleemidega, millega NLP spetsialist kokku puutub.
 
-## NLP-le omased ülesanded
+## NLP levinud ülesanded
 
-Teksti analüüsimiseks on erinevaid viise. On mitmeid ülesandeid, mida saab täita, ja nende abil on võimalik tekstist aru saada ning järeldusi teha. Tavaliselt viiakse need ülesanded läbi kindlas järjekorras.
+Töödeldava teksti analüüsimiseks on erinevaid võimalusi. On ülesandeid, mida saad täita, ja nende kaudu saad tekstist paremini aru ning teha järeldusi. Tavaliselt täidad neid ülesandeid kindlas järjestuses.
 
 ### Tokeniseerimine
 
-Esimene asi, mida enamik NLP algoritme teeb, on teksti jagamine tokeniteks ehk sõnadeks. Kuigi see kõlab lihtsana, võib kirjavahemärkide ja erinevate keelte sõna- ja lausepiiride arvestamine olla keeruline. Võib olla vaja kasutada erinevaid meetodeid, et määrata piire.
+Tõenäoliselt peavad enamik NLP-algoritme kõigepealt jagama teksti tokeniteks ehk sõnadeks. See näib lihtne, kuid kirjavahemärkide ning eri keelte sõna- ja lauseeraldajatega arvestamine võib selle keeruliseks muuta. Piiride määramiseks võib olla vaja kasutada mitmesuguseid meetodeid.
 
 ![tokeniseerimine](../../../../translated_images/et/tokenization.1641a160c66cd2d9.webp)
-> Lause tokeniseerimine **Uhkus ja eelarvamus** raamatust. Infograafika: [Jen Looper](https://twitter.com/jenlooper)
+> Lausest tokeniseerimine teosest **Uhkus ja eelarvamus**. Infograafika autor [Jen Looper](https://twitter.com/jenlooper)
 
-### Embeddings
+### Sõnavektorid
 
-[Sõna embeddings](https://wikipedia.org/wiki/Word_embedding) on viis, kuidas tekstandmeid numbriliselt esitada. Embeddings tehakse nii, et sarnase tähendusega või koos kasutatavad sõnad grupeeritakse.
+[Sõnavektorid](https://wikipedia.org/wiki/Word_embedding) on viis tekstandmete arvuliseks teisendamiseks. Sõnavektorid koostatakse nii, et sarnase tähendusega või sageli koos kasutatavad sõnad koonduvad kokku.
 
-![sõna embeddings](../../../../translated_images/et/embedding.2cf8953c4b3101d1.webp)
-> "Mul on teie närvide vastu suurim austus, nad on minu vanad sõbrad." - Sõna embeddings lausele **Uhkus ja eelarvamus** raamatust. Infograafika: [Jen Looper](https://twitter.com/jenlooper)
+![sõnavektorid](../../../../translated_images/et/embedding.2cf8953c4b3101d1.webp)
+> „Ma pean teie närvidest väga lugu, need on mu vanad sõbrad.” – Lausest koostatud sõnavektorid teosest **Uhkus ja eelarvamus**. Infograafika autor [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Proovi [seda huvitavat tööriista](https://projector.tensorflow.org/), et katsetada sõna embeddings. Klõpsates ühel sõnal, näed sarnaste sõnade klastreid: 'mänguasi' grupeerub 'disney', 'lego', 'playstation' ja 'konsooliga'.
+✅ Proovi [seda huvitavat tööriista](https://projector.tensorflow.org/) sõnavektoritega katsetamiseks. Sõnal klõpsates kuvatakse sarnaste sõnade rühmad: „toy” koondub sõnadega „disney”, „lego”, „playstation” ja „console”.
 
-### Parssimine ja sõnaliigi määramine
+### Süntaktiline analüüs ja sõnaliikide märgendamine
 
-Iga tokeniseeritud sõna saab määrata sõnaliigi järgi - nimisõna, tegusõna või omadussõna. Näiteks lause `kiire punane rebane hüppas üle laisa pruuni koera` võib olla POS märgistatud järgmiselt: rebane = nimisõna, hüppas = tegusõna.
+Iga tokeniseeritud sõna saab märgendada sõnaliigina – nimi-, tegu- või omadussõnana. Lause `the quick red fox jumped over the lazy brown dog` võib saada sõnaliigimärgised: fox = nimisõna, jumped = tegusõna.
 
-![parssimine](../../../../translated_images/et/parse.d0c5bbe1106eae8f.webp)
+![süntaktiline analüüs](../../../../translated_images/et/parse.d0c5bbe1106eae8f.webp)
 
-> Lause parssimine **Uhkus ja eelarvamus** raamatust. Infograafika: [Jen Looper](https://twitter.com/jenlooper)
+> Lause süntaktiline analüüs teosest **Uhkus ja eelarvamus**. Infograafika autor [Jen Looper](https://twitter.com/jenlooper)
 
-Parssimine tähendab sõnadevaheliste seoste tuvastamist lauses - näiteks `kiire punane rebane hüppas` on omadussõna-nimisõna-tegusõna järjestus, mis on eraldiseisev `laisa pruuni koera` järjestusest.
+Süntaktiline analüüs tuvastab, millised sõnad on lauses omavahel seotud – näiteks `the quick red fox jumped` on omadussõna-nimisõna-tegusõna jada, mis erineb `lazy brown dog` jadast.  
 
 ### Sõnade ja fraaside sagedused
 
-Kasulik protseduur suure tekstimahu analüüsimisel on koostada sõnade või huvipakkuvate fraaside sõnastik ja määrata, kui sageli need esinevad. Näiteks fraasis `kiire punane rebane hüppas üle laisa pruuni koera` on sõna "the" sagedus 2.
+Suure tekstikogumi analüüsimisel on kasulik koostada sõnastik kõigist huvipakkuvatest sõnadest või fraasidest ning märkida, kui sageli need esinevad. Fraasi `the quick red fox jumped over the lazy brown dog` sõnasagedus on „the” puhul 2.
 
-Vaatame näidet, kus loendame sõnade sagedust. Rudyard Kiplingi luuletus "Võitjad" sisaldab järgmist salmi:
+Vaatame näiteteksti, kus loendame sõnade sagedust. Rudyard Kiplingi luuletus „The Winners” sisaldab järgmist salmi:
 
 ```output
 What the moral? Who rides may read.
@@ -51,76 +51,82 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Fraaside sagedused võivad olla tõstutundlikud või mitte, vastavalt vajadusele. Näiteks fraasi `a friend` sagedus on 2, `the` sagedus on 6 ja `travels` sagedus on 2.
+Kuna fraaside sageduste arvestamisel saab vajaduse korral eirata tõstutundlikkust või seda arvesse võtta, on fraasi `a friend` sagedus 2 ja `the` sagedus 6 ning `travels` sagedus 2.
 
 ### N-grammid
 
-Teksti saab jagada kindla pikkusega sõnade järjestusteks: üks sõna (unigramm), kaks sõna (bigramm), kolm sõna (trigramm) või mistahes arv sõnu (n-gramm).
+Teksti saab jagada kindla pikkusega sõnajärjenditeks: üks sõna on (unigramm), kaks sõna (bigramm), kolm sõna (trigramm) või mis tahes arv sõnu (n-gramm).
 
-Näiteks fraas `kiire punane rebane hüppas üle laisa pruuni koera` n-grammi pikkusega 2 annab järgmised n-grammid:
+Näiteks `the quick red fox jumped over the lazy brown dog` annab n-grammi skooriga 2 järgmised n-grammid:
 
-1. kiire punane  
-2. punane rebane  
-3. rebane hüppas  
-4. hüppas üle  
-5. üle laisa  
-6. laisa pruun  
-7. pruun koer  
+1. the quick 
+2. quick red 
+3. red fox
+4. fox jumped 
+5. jumped over 
+6. over the 
+7. the lazy 
+8. lazy brown 
+9. brown dog
 
-Seda võib olla lihtsam visualiseerida kui libisevat kasti üle lause. Siin on see 3-sõnaliste n-grammide jaoks, n-gramm on igas lauses rasvases kirjas:
+Seda võib olla lihtsam kujutleda lausest üle libiseva kastina. Siin on näide kolme sõnaga n-grammidest: n-gramm on igas lauses paksus kirjas:
 
-1.   <u>**kiire punane rebane**</u> hüppas üle laisa pruuni koera  
-2.   kiire **<u>punane rebane hüppas</u>** üle laisa pruuni koera  
-3.   kiire punane **<u>rebane hüppas üle</u>** laisa pruuni koera  
-4.   kiire punane rebane **<u>hüppas üle laisa</u>** pruuni koera  
-5.   kiire punane rebane hüppas **<u>üle laisa pruuni</u>** koera  
-6.   kiire punane rebane hüppas üle <u>**laisa pruuni koera**</u>  
+1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
+2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
+3.   the quick **<u>red fox jumped</u>** over the lazy brown dog
+4.   the quick red **<u>fox jumped over</u>** the lazy brown dog
+5.   the quick red fox **<u>jumped over the</u>** lazy brown dog
+6.   the quick red fox jumped **<u>over the lazy</u>** brown dog
+7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
+8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
 ![n-grammide libisev aken](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-grammi väärtus 3: Infograafika: [Jen Looper](https://twitter.com/jenlooper)
+> N-grammi väärtus 3: infograafika autor [Jen Looper](https://twitter.com/jenlooper)
 
-### Nimisõnafraaside tuvastamine
+### Nimisõnafraasi eraldamine
 
-Enamikus lausetes on nimisõna, mis on lause subjekt või objekt. Inglise keeles on see sageli tuvastatav sõnade 'a', 'an' või 'the' järgi, mis sellele eelnevad. Subjekti või objekti tuvastamine lauses nimisõnafraasi tuvastamise kaudu on NLP-s levinud ülesanne, kui püütakse lause tähendust mõista.
+Enamikus lausetes on nimisõna, mis on lause alus või sihitis. Inglise keeles tunneb selle sageli ära sellele eelnevate artiklite „a”, „an” või „the” järgi. Lause aluse või sihitise tuvastamine nimisõnafraasi eraldamise teel on NLP-s levinud ülesanne, kui püütakse lause tähendust mõista.
 
-✅ Lauses "Ma ei suuda määrata aega, kohta, pilku ega sõnu, mis panid aluse. See oli liiga ammu. Ma olin keskel, enne kui aru sain, et olin alustanud." Kas suudad tuvastada nimisõnafraasid?
+✅ Kas suudad lauses „I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.” nimisõnafraasid tuvastada?
 
-Lauses `kiire punane rebane hüppas üle laisa pruuni koera` on 2 nimisõnafraasi: **kiire punane rebane** ja **laisa pruun koer**.
+Lauses `the quick red fox jumped over the lazy brown dog` on 2 nimisõnafraasi: **quick red fox** ja **lazy brown dog**.
 
-### Sentimendi analüüs
+### Sentimentanalüüs
 
-Lause või tekst võib olla analüüsitud sentimendi ehk selle *positiivsuse* või *negatiivsuse* osas. Sentimenti mõõdetakse *polariteedi* ja *objektiivsuse/subjektiivsuse* järgi. Polariteeti mõõdetakse vahemikus -1.0 kuni 1.0 (negatiivne kuni positiivne) ja 0.0 kuni 1.0 (kõige objektiivsem kuni kõige subjektiivsem).
+Lauset või teksti saab analüüsida sentimenti ehk seda, kui *positiivne* või *negatiivne* see on. Sentimenti mõõdetakse *polaarsuse* ja *objektiivsuse/subjektiivsuse*. Polaarsust mõõdetakse vahemikus -1,0 kuni 1,0 (negatiivsest positiivseni) ja vahemikus 0,0 kuni 1,0 (kõige objektiivsemast kõige subjektiivsemaks).
 
-✅ Hiljem õpid, et sentimendi määramiseks on erinevaid viise masinõppe abil, kuid üks viis on kasutada sõnade ja fraaside loendit, mis on inimese eksperdi poolt kategoriseeritud positiivseks või negatiivseks, ning rakendada seda mudelit tekstile, et arvutada polariteedi skoor. Kas näed, kuidas see mõnes olukorras toimiks ja teistes mitte?
+✅ Hiljem saad teada, et masinõppe abil sentimenti määramiseks on erinevaid viise. Üks võimalus on koostada inimspetsialisti märgendatud positiivsete ja negatiivsete sõnade ning fraaside loend ja rakendada seda mudelit tekstile polaarsusskoori arvutamiseks. Kas mõistad, miks see mõnes olukorras toimib ja teises halvemini?
 
-### Käänamine
+NLP-tööriistad õpivad mustreid tekstidest, mille põhjal need on loodud, seega võivad need eri keelte, murrete ja kultuurikontekstide puhul erinevalt toimida. Sentimendiskoor ei pruugi tabada irooniat, idioome, eitust ega vestluse konteksti. Käsitle skoori vihjena, mida edasi uurida, mitte hinnanguna inimese kohta.
 
-Käänamine võimaldab võtta sõna ja tuvastada selle ainsuse või mitmuse vormi.
+### Sõnamuutmine
+
+Sõnamuutmine võimaldab võtta sõna ja leida selle ainsuse või mitmuse vormi.
 
 ### Lemmatiseerimine
 
-*Lemma* on sõnade kogumi juur- või põhisõna, näiteks *lendas*, *lendavad*, *lendamine* on lemma *lendama*.
+Sõna *lemma* on sõnade rühma tüvi ehk märksõna, näiteks *flew*, *flies*, *flying* lemma on tegusõna *fly*.
 
-Samuti on NLP uurijatele saadaval kasulikud andmebaasid, näiteks:
+NLP-uurijale on saadaval ka kasulikke andmebaase, eelkõige:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) on andmebaas, mis sisaldab sõnu, sünonüüme, antonüüme ja palju muid detaile iga sõna kohta erinevates keeltes. See on äärmiselt kasulik tõlgete, õigekirjakontrollide või mis tahes keele tööriistade loomisel.
+[WordNet](https://wordnet.princeton.edu/) on andmebaas, mis sisaldab paljude eri keelte sõnu, sünonüüme, antonüüme ja palju muud teavet iga sõna kohta. See on väga kasulik tõlgete, õigekirjakontrollide ja mis tahes tüüpi keeletööriistade loomisel.
 
 ## NLP teegid
 
-Õnneks ei pea kõiki neid tehnikaid ise looma, sest olemas on suurepärased Python teegid, mis muudavad NLP ja masinõppe arendamise palju kättesaadavamaks arendajatele, kes pole spetsialiseerunud. Järgmistes tundides on rohkem näiteid, kuid siin õpid mõningaid kasulikke näiteid, mis aitavad sind järgmise ülesande juures.
+Õnneks ei pea sa kõiki neid tehnikaid ise rakendama, sest saadaval on suurepärased Pythoni teegid, mis muudavad need palju kättesaadavamaks ka arendajatele, kes pole spetsialiseerunud loomuliku keele töötlemisele ega masinõppele. Järgmised õppetunnid sisaldavad nende kohta rohkem näiteid, kuid siin õpid kasulikke näiteid, mis aitavad järgmise ülesandega toime tulla.
 
-### Harjutus - `TextBlob` teegi kasutamine
+### Harjutus – teegi `TextBlob` kasutamine
 
-Kasutame teeki nimega TextBlob, kuna see sisaldab kasulikke API-sid nende ülesannete lahendamiseks. TextBlob "tugineb [NLTK](https://nltk.org) ja [pattern](https://github.com/clips/pattern) teekidele ning töötab hästi mõlemaga." Selle API-s on palju ML-i sisseehitatud.
+Kasutame teeki TextBlob, sest see sisaldab kasulikke API-sid sedalaadi ülesannete lahendamiseks. TextBlob „toetub hiiglaste õlgadele: [NLTK](https://nltk.org) ja [pattern](https://github.com/clips/pattern)ning töötab mõlemaga hästi.” Selle API-sse on põimitud märkimisväärne hulk masinõpet.
 
-> Märkus: Kasulik [Kiirstardi juhend](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) on saadaval TextBlob jaoks ja seda soovitatakse kogenud Python arendajatele.
+> Märkus: TextBlobi jaoks on saadaval kasulik [kiirjuhend](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) , mida soovitatakse kogenud Pythoni arendajatele 
 
-Kui püüad tuvastada *nimisõnafraase*, pakub TextBlob mitmeid valikuid fraaside tuvastamiseks.
+Kui püüad tuvastada *nimisõnafraase*, pakub TextBlob nimisõnafraaside leidmiseks mitut eraldajat. 
 
-1. Vaata `ConllExtractor`-it.
+1. Vaata `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -134,24 +140,24 @@ Kui püüad tuvastada *nimisõnafraase*, pakub TextBlob mitmeid valikuid fraasid
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Mis siin toimub? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) on "Nimisõnafraaside tuvastaja, mis kasutab chunk-parsimist, treenitud ConLL-2000 treeningkorpusega." ConLL-2000 viitab 2000. aasta looduslike keelte õppimise konverentsile. Igal aastal korraldas konverents töötoa, et lahendada keerulist NLP probleemi, ja 2000. aastal oli selleks nimisõnafraaside tuvastamine. Mudel treeniti Wall Street Journali andmetel, kasutades "sektsioone 15-18 treeningandmetena (211727 tokenit) ja sektsiooni 20 testandmetena (47377 tokenit)". Protseduure saab vaadata [siin](https://www.clips.uantwerpen.be/conll2000/chunking/) ja [tulemusi](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Mis siin toimub? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) on „nimisõnafraaside eraldaja, mis kasutab ConLL-2000 õppekorpuse põhjal treenitud fraasistruktuuri analüüsi.” ConLL-2000 viitab 2000. aasta arvutusliku loomuliku keele õppimise konverentsile. Igal aastal korraldas konverents töötuba mõne keerulise NLP-probleemi lahendamiseks ning 2000. aastal oli selleks nimisõnafraaside eraldamine. Mudel treeniti ajalehe Wall Street Journal põhjal, kasutades „jaotisi 15–18 treeningandmetena (211727 tokenit) ja jaotist 20 testandmetena (47377 tokenit)”. Saad lugeda [ühisülesande artiklit](https://aclanthology.org/W00-0726/) ja [tulemusi](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Väljakutse - oma boti täiustamine NLP abil
+### Väljakutse – täienda oma vestlusrobotit NLP abil
 
-Eelmises tunnis ehitasid väga lihtsa küsimuste ja vastuste boti. Nüüd teed Marvinist veidi kaastundlikuma, analüüsides sisendit sentimendi osas ja printides vastuse, mis vastab sentimendile. Samuti pead tuvastama `nimisõnafraasi` ja küsima selle kohta rohkem.
+Eelmises õppetunnis ehitasid väga lihtsa küsimuste ja vastuste vestlusroboti. Nüüd muudad Marvini veidi empaatilisemaks, analüüsides kasutaja sisendi sentimenti ja kuvades sellele vastava vastuse. Samuti pead tuvastama `noun_phrase` ning selle kohta küsima.
 
-Sinu sammud parema vestlusboti loomiseks:
+Parema vestlusroboti loomise etapid:
 
-1. Prindi juhised, kuidas kasutaja saab botiga suhelda  
-2. Alusta tsüklit  
-   1. Võta kasutaja sisend  
-   2. Kui kasutaja soovib väljuda, siis lõpeta  
-   3. Töötle kasutaja sisend ja määra sobiv sentimendi vastus  
-   4. Kui sentimendis tuvastatakse nimisõnafraas, muuda see mitmusesse ja küsi selle teema kohta rohkem  
-   5. Prindi vastus  
-3. Tagasi sammu 2 juurde  
+1. Kuva juhised selle kohta, kuidas kasutaja peaks robotiga suhtlema
+2. Alusta tsüklit 
+   1. Võta vastu kasutaja sisend
+   2. Kui kasutaja soovib väljuda, siis välju
+   3. Töötle kasutaja sisendit ja määra sobiv sentimenti väljendav vastus
+   4. Kui sentimenti väljendavas sisendis tuvastatakse nimisõnafraas, muuda see mitmusesse ja küsi selle teema kohta lisateavet
+   5. Kuva vastus
+3. mine tagasi 2. sammu juurde
 
-Siin on koodilõik sentimendi määramiseks TextBlob abil. Märka, et on ainult neli *sentimendi vastuse gradienti* (võid lisada rohkem, kui soovid):
+Siin on koodinäide sentimenti määramiseks TextBlobi abil. Pane tähele, et olemas on ainult neli *astet* sentimenti väljendava vastuse jaoks (soovi korral võid neid rohkem lisada):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -164,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Siin on näidisväljund, mis juhendab sind (kasutaja sisend on ridadel, mis algavad >):
+Siin on juhiseks mõned näidisväljundid (kasutaja sisend on ridadel, mis algavad märgiga >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,29 +193,31 @@ It was nice talking to you, goodbye!
 
 ✅ Teadmiste kontroll
 
-1. Kas arvad, et kaastundlikud vastused võiksid kedagi 'petta', et bot tegelikult mõistab neid?  
-2. Kas nimisõnafraasi tuvastamine muudab boti 'usutavamaks'?  
-3. Miks võiks nimisõnafraasi tuvastamine lauses olla kasulik?  
+1. Kas arvad, et empaatilised vastused võiksid panna kellegi uskuma, et robot mõistab teda tegelikult?
+2. Kas nimisõnafraasi tuvastamine muudab roboti usutavamaks?
+3. Miks võiks nimisõnafraasi eraldamine lausest kasulik olla?
 
 ---
 
-Rakenda eelnevas teadmiste kontrollis olev bot ja testi seda sõbraga. Kas see suudab neid petta? Kas suudad muuta oma boti 'usutavamaks'?
+Rakenda robot eelmises teadmiste kontrollis ja katseta seda sõbra peal. Kas robot suudab teda ära petta? Kas saad muuta oma roboti usutavamaks?
 
 ## 🚀Väljakutse
 
-Võta ülesanne eelnevast teadmiste kontrollist ja proovi seda rakendada. Testi boti sõbraga. Kas see suudab neid petta? Kas suudad muuta oma boti 'usutavamaks'?
+Võta eelmise teadmiste kontrolli ülesanne ja proovi seda rakendada. Katseta robotit sõbra peal. Kas see suudab teda ära petta? Kas saad muuta oma roboti usutavamaks?
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-Järgmistes tundides õpid rohkem sentimendi analüüsist. Uuri seda huvitavat tehnikat artiklitest, näiteks [KDNuggets](https://www.kdnuggets.com/tag/nlp).
+Järgmistes õppetundides õpid sentimentanalüüsi kohta rohkem. Uuri seda huvitavat tehnikat näiteks järgmistes artiklites: [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## Ülesanne 
 
-[Tee bot, mis vastab](assignment.md)
+[Pane vestlusrobot vastama](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamisest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

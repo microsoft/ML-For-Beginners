@@ -1,109 +1,124 @@
 # Preklad a analýza sentimentu pomocou ML
 
-V predchádzajúcich lekciách ste sa naučili, ako vytvoriť základného bota pomocou knižnice `TextBlob`, ktorá využíva strojové učenie na vykonávanie základných úloh spracovania prirodzeného jazyka, ako je extrakcia podstatných fráz. Ďalšou dôležitou výzvou v oblasti počítačovej lingvistiky je presný _preklad_ vety z jedného hovoreného alebo písaného jazyka do druhého.
+V predchádzajúcich lekciách ste sa naučili vytvoriť základného bota pomocou `TextBlob`, knižnice, ktorá na pozadí využíva ML na vykonávanie základných úloh NLP, ako je extrakcia menných fráz. Ďalšou dôležitou výzvou výpočtovej lingvistiky je presný _preklad_ vety z jedného hovoreného alebo písaného jazyka do druhého.
 
-## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Preklad je veľmi náročný problém, ktorý je ešte zložitejší vzhľadom na to, že existujú tisíce jazykov, z ktorých každý môže mať veľmi odlišné gramatické pravidlá. Jedným z prístupov je konvertovať formálne gramatické pravidlá jedného jazyka, napríklad angličtiny, do štruktúry nezávislej od jazyka a potom ich preložiť späť do iného jazyka. Tento prístup zahŕňa nasledujúce kroky:
+Preklad je veľmi náročná úloha, ktorú ešte sťažuje skutočnosť, že existujú tisíce jazykov a každý z nich môže mať veľmi odlišné gramatické pravidlá. Jedným z prístupov je previesť formálne gramatické pravidlá jedného jazyka, napríklad angličtiny, na štruktúru nezávislú od konkrétneho jazyka a potom ju preložiť tak, že sa prevedie späť do iného jazyka. Tento prístup zahŕňa nasledujúce kroky:
 
-1. **Identifikácia**. Identifikujte alebo označte slová v vstupnom jazyku ako podstatné mená, slovesá atď.
+1. **Identifikácia**. Identifikujte alebo označte slová vo vstupnom jazyku ako podstatné mená, slovesá atď.
 2. **Vytvorenie prekladu**. Vytvorte priamy preklad každého slova vo formáte cieľového jazyka.
 
-### Príklad vety, angličtina do írčiny
+### Príklad vety: z angličtiny do írčiny
 
-V angličtine je veta _I feel happy_ tri slová v poradí:
+V „angličtine“ má veta _Cítim sa šťastne_ tri slová v tomto poradí:
 
-- **podmet** (I)
-- **sloveso** (feel)
-- **prídavné meno** (happy)
+- **podmet** (ja)
+- **sloveso** (cítim)
+- **prídavné meno** (šťastný)
 
-Avšak v írskom jazyku má tá istá veta úplne odlišnú gramatickú štruktúru – emócie ako "*šťastný*" alebo "*smutný*" sa vyjadrujú ako niečo, čo je *na vás*.
+V „írčine“ má však tá istá veta veľmi odlišnú gramatickú štruktúru – emócie ako "*šťastný*" alebo "*smutný*" sa vyjadrujú ako niečo, čo je *na* tebe.
 
-Anglická fráza `I feel happy` by sa v írčine preložila ako `Tá athas orm`. Doslovný preklad by bol `Šťastie je na mne`.
+Anglická fráza `I feel happy` sa v írčine povie `Tá athas orm`. Doslovný *doslovný* preklad by znel `Happy is upon me`.
 
-Írsky hovoriaci, ktorý prekladá do angličtiny, by povedal `I feel happy`, nie `Happy is upon me`, pretože chápe význam vety, aj keď sú slová a štruktúra vety odlišné.
+Írsky hovoriaci, ktorý prekladá do angličtiny, by povedal `I feel happy`, nie `Happy is upon me`, pretože rozumie významu vety, aj keď sú slová a štruktúra vety odlišné.
 
-Formálne poradie vety v írčine je:
+Formálne poradie slov vo vete v írčine je:
 
 - **sloveso** (Tá alebo je)
-- **prídavné meno** (athas alebo šťastný)
-- **podmet** (orm alebo na mne)
+- **prídavné meno** (athas, čiže šťastný)
+- **podmet** (orm, čiže na mne)
 
 ## Preklad
 
-Naivný prekladový program by mohol prekladať iba slová, ignorujúc štruktúru vety.
+Jednoduchý prekladový program by mohol prekladať iba slová a ignorovať štruktúru vety.
 
-✅ Ak ste sa ako dospelý naučili druhý (alebo tretí či viac) jazyk, možno ste začali tým, že ste premýšľali vo svojom rodnom jazyku, prekladali koncept slovo po slove vo svojej hlave do druhého jazyka a potom vyslovili svoj preklad. Toto je podobné tomu, čo robia naivné prekladové počítačové programy. Je dôležité prekonať túto fázu, aby ste dosiahli plynulosť!
+✅ Ak ste sa ako dospelí naučili druhý (alebo tretí či ďalší jazyk) možno ste najprv premýšľali vo svojom rodnom jazyku, v duchu prekladali jednotlivé slová pojmu do druhého jazyka a potom vyslovili svoj preklad. Podobne fungujú jednoduché počítačové prekladové programy. Aby ste dosiahli plynulosť, je dôležité prekonať túto fázu.!
 
-Naivný preklad vedie k zlým (a niekedy vtipným) nesprávnym prekladom: `I feel happy` sa doslovne preloží ako `Mise bhraitheann athas` v írčine. To znamená (doslovne) `ja cítim šťastie` a nie je to platná írska veta. Aj keď angličtina a írčina sú jazyky hovorené na dvoch blízko susediacich ostrovoch, sú to veľmi odlišné jazyky s rôznymi gramatickými štruktúrami.
+Jednoduchý preklad vedie k zlým (a niekedy aj veselým) chybným prekladom: `I feel happy` sa doslovne prekladá ako `Mise bhraitheann athas` v írčine. To znamená (doslovne) `me feel happy` a nejde o platnú írsku vetu. Hoci sa angličtina a írčina používajú na dvoch susedných ostrovoch, sú to veľmi odlišné jazyky s odlišnou gramatickou štruktúrou.
 
-> Môžete si pozrieť niektoré videá o írskych jazykových tradíciách, ako napríklad [toto](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Môžete si pozrieť niekoľko videí o írskych jazykových tradíciách, napríklad [toto](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
 ### Prístupy strojového učenia
 
-Doteraz ste sa naučili o prístupe formálnych pravidiel k spracovaniu prirodzeného jazyka. Ďalším prístupom je ignorovať význam slov a _namiesto toho použiť strojové učenie na detekciu vzorcov_. Toto môže fungovať pri preklade, ak máte veľa textov (*korpus*) alebo textov (*korpora*) v pôvodnom a cieľovom jazyku.
+Doteraz ste sa oboznámili s prístupom k spracovaniu prirodzeného jazyka založeným na formálnych pravidlách. Ďalším prístupom je ignorovať význam slov a _namiesto toho pomocou strojového učenia rozpoznávať vzory_. Tento prístup môže fungovať pri preklade, ak máte veľké množstvo textov (a *korpus*) alebo texty (*korpusy*) v zdrojovom aj cieľovom jazyku.
 
-Napríklad, vezmite si prípad *Pýcha a predsudok*, známeho anglického románu napísaného Jane Austenovou v roku 1813. Ak si pozriete knihu v angličtine a ľudský preklad knihy do *francúzštiny*, mohli by ste detekovať frázy v jednom, ktoré sú _idiomaticky_ preložené do druhého. To si vyskúšate za chvíľu.
+Zvážte napríklad prípad románu *Pýcha a predsudok*, známeho anglického románu, ktorý Jane Austenová napísala v roku 1813. Ak si porovnáte anglickú knihu s jej ľudským prekladom do *francúzštiny*, môžete nájsť frázy, ktoré sú v jednom jazyku _idiomaticky_ preložené do druhého. O chvíľu si to vyskúšate.
 
-Napríklad, keď sa anglická fráza `I have no money` doslovne preloží do francúzštiny, môže sa stať `Je n'ai pas de monnaie`. "Monnaie" je zradný francúzsky 'falošný príbuzný', pretože 'money' a 'monnaie' nie sú synonymá. Lepší preklad, ktorý by mohol urobiť človek, by bol `Je n'ai pas d'argent`, pretože lepšie vyjadruje význam, že nemáte peniaze (skôr než 'drobné', čo je význam 'monnaie').
+Ak sa napríklad anglická fráza ako `I have no money` doslovne preloží do francúzštiny, môže vzniknúť `Je n'ai pas de monnaie`. „Monnaie“ je zradné francúzske „falošné príbuzné slovo“, pretože „money“ a „monnaie“ nie sú synonymá. Lepší preklad, ktorý by mohol vytvoriť človek, by znel `Je n'ai pas d'argent`, pretože lepšie vystihuje význam, že nemáte žiadne peniaze (namiesto „drobné“, čo je význam slova „monnaie“).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/sk/monnaie.606c5fa8369d5c3b.webp)
 
 > Obrázok od [Jen Looper](https://twitter.com/jenlooper)
 
-Ak má model strojového učenia dostatok ľudských prekladov na vytvorenie modelu, môže zlepšiť presnosť prekladov identifikovaním bežných vzorcov v textoch, ktoré už predtým preložili odborní ľudskí hovoriaci oboch jazykov.
+Ak má model ML k dispozícii dostatok ľudských prekladov na vytvorenie modelu, môže zvýšiť presnosť prekladov tým, že rozpozná bežné vzory v textoch, ktoré už predtým preložili odborníci hovoriaci oboma jazykmi.
 
-### Cvičenie - preklad
+### Voliteľné cvičenie – strojový preklad
 
-Môžete použiť `TextBlob` na preklad viet. Vyskúšajte slávnu prvú vetu z **Pýcha a predsudok**:
+`TextBlob.translate()` bola odstránená v TextBlob 0.18.0. Nižšie uvedené miestne cvičenia zamerané na sentiment používajú `TextBlob` a nevyžadujú prekladovú službu. Ak chcete preskúmať strojový preklad, môžete voliteľne použiť `GoogleTranslator` z knižnice `deep-translator` .
+
+Živý preklad je voliteľný. Ak máte prístup na internet a služba Google Translate je dostupná, nainštalujte knižnice do aktívneho prostredia Pythonu:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Vyskúšajte slávnu úvodnú vetu románu **Pýcha a predsudok**. Spustením tohto príkladu sa veta odošle do externej prekladovej služby Google, preto používajte iba tento publikovaný text Jane Austenovej, nikdy nie osobné, súkromné ani citlivé texty:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` odvádza celkom dobrú prácu pri preklade: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate môže vytvoriť napríklad takýto preklad: „C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!“. Ide o ilustračnú ukážku, nie o výstup z vášho aktuálneho spustenia; presný výstup sa môže meniť podľa aktualizácií služby.
 
-Dá sa povedať, že preklad od TextBlob je oveľa presnejší ako francúzsky preklad knihy z roku 1932 od V. Leconte a Ch. Pressoir:
+Porovnajte ho s francúzskym prekladom knihy z roku 1932, ktorý vytvorili V. Leconte a Ch. Pressoir:
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+„C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles.“
 
-V tomto prípade preklad informovaný strojovým učením odvádza lepšiu prácu ako ľudský prekladateľ, ktorý zbytočne vkladá slová do úst pôvodného autora pre "jasnosť".
+Verzia z roku 1932 obsahuje podrobnosti, ktoré v pôvodnej vete nie sú. Pomocou ukážok zvážte, ako môžu voľby pri preklade ovplyvniť význam a kontext; strojový ani ľudský preklad nie je vždy lepší.
 
-> Čo sa tu deje? A prečo je TextBlob taký dobrý v preklade? Nuž, v zákulisí používa Google Translate, sofistikovanú AI schopnú analyzovať milióny fráz na predpovedanie najlepších reťazcov pre danú úlohu. Nič manuálne sa tu nedeje a na používanie `blob.translate` potrebujete internetové pripojenie.
+> Čo sa tu deje? Na pozadí `GoogleTranslator` využíva Google Translate, pokročilú AI, ktorá dokáže analyzovať milióny fráz a predpovedať najvhodnejšie formulácie pre danú úlohu. Tento príklad vyžaduje internetové pripojenie, ale nie kľúč API. Text sa odošle externej službe, preto nepoužívajte citlivé ani súkromné texty. Dostupnosť služby a limity počtu požiadaviek môžu ovplyvniť toto cvičenie.
 
-✅ Vyskúšajte niekoľko ďalších viet. Ktorý preklad je lepší, strojové učenie alebo ľudský preklad? V ktorých prípadoch?
+Ak nemáte prístup k službe Google Translate alebo je nedostupná či obmedzená limitom požiadaviek, preskočte živý príklad a použite dve ukážky vyššie. Nemusíte vedieť po francúzsky ani inštalovať knižnicu: anglická veta hovorí, že sa od bohatého slobodného muža očakáva, že bude chcieť manželku. Text z roku 1932 ďalej opisuje, ako ho susedia považujú za možného manžela svojich dcér. Tento kontext vám pomôže diskutovať o význame, ale samotná dĺžka neukazuje presnosť ani tón. Potom sa zamyslite nad týmto:
+
+- Ktoré myšlienky z anglickej vety sa objavujú v každej ukážke? Aká ďalšia myšlienka sa objavuje v texte z roku 1932?
+- Ako tento doplnený kontext ovplyvňuje význam a presnosť? Čo si môžete všimnúť na dĺžke a formulácii? Ktoré úsudky o presnom význame alebo tóne by si vyžadovali znalosť francúzštiny?
+- Čo si môžete všimnúť na dĺžke a formulácii? Ktoré úsudky o presnom význame alebo tóne by si vyžadovali znalosť francúzštiny?
+- Zlepšuje doplnenie podrobností automaticky kvalitu prekladu? Prečo áno alebo prečo nie?
+
+✅ Ak je živý preklad dostupný, vyskúšajte ďalšie vety. Porovnajte výsledky s poskytnutými ukážkami a diskutujte o tom, kedy môžu byť užitočné rôzne prekladové riešenia.
 
 ## Analýza sentimentu
 
-Ďalšou oblasťou, kde strojové učenie môže veľmi dobre fungovať, je analýza sentimentu. Ne-ML prístup k sentimentu je identifikovať slová a frázy, ktoré sú 'pozitívne' a 'negatívne'. Potom, vzhľadom na nový text, vypočítať celkovú hodnotu pozitívnych, negatívnych a neutrálnych slov na identifikáciu celkového sentimentu. 
+Ďalšou oblasťou, v ktorej môže strojové učenie veľmi dobre fungovať, je analýza sentimentu. Prístup k sentimentu bez ML spočíva v identifikácii slov a fráz, ktoré sú „pozitívne“ a „negatívne“. Potom sa pri novom texte spočíta celková hodnota pozitívnych, negatívnych a neutrálnych slov, aby sa určil celkový sentiment. 
 
-Tento prístup sa dá ľahko oklamať, ako ste mohli vidieť v úlohe Marvin - veta `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` je sarkastická, negatívna veta, ale jednoduchý algoritmus detekuje 'great', 'wonderful', 'glad' ako pozitívne a 'waste', 'lost' a 'dark' ako negatívne. Celkový sentiment je ovplyvnený týmito protichodnými slovami.
+Tento prístup sa dá ľahko oklamať, ako ste možno videli v úlohe Marvin – veta `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` vyjadruje sarkastický, negatívny sentiment, ale jednoduchý algoritmus označí slová „skvelý“, „úžasný“ a „rád“ ako pozitívne a slová „plytvanie“, „stratil“ a „temný“ ako negatívne. Celkové hodnotenie sentimentu ovplyvňujú tieto protichodné slová.
 
-✅ Zastavte sa na chvíľu a zamyslite sa nad tým, ako ako ľudskí hovoriaci vyjadrujeme sarkazmus. Intonácia hlasu hrá veľkú úlohu. Skúste povedať frázu "Well, that film was awesome" rôznymi spôsobmi, aby ste zistili, ako váš hlas vyjadruje význam.
+✅ Na chvíľu sa zastavte a zamyslite sa nad tým, ako ľudia vyjadrujú sarkazmus. Veľkú úlohu zohráva intonácia. Skúste rôznymi spôsobmi povedať vetu „No, ten film bol úžasný“ a zistite, ako hlasom vyjadrujete význam.
 
 ### Prístupy ML
 
-Prístup ML by bol manuálne zhromaždiť negatívne a pozitívne texty - tweety, alebo recenzie filmov, alebo čokoľvek, kde človek dal skóre *a* písomný názor. Potom sa môžu aplikovať techniky NLP na názory a skóre, aby sa objavili vzorce (napr. pozitívne recenzie filmov majú tendenciu obsahovať frázu 'Oscar worthy' viac ako negatívne recenzie filmov, alebo pozitívne recenzie reštaurácií hovoria 'gourmet' oveľa viac ako 'disgusting').
+Prístup ML by spočíval v manuálnom zhromaždení pozitívnych a negatívnych textov – príspevkov na Twitteri, filmových recenzií alebo čohokoľvek, čo človek ohodnotil *a* písomne vyjadril svoj názor. Potom možno na názory a hodnotenia použiť techniky NLP, aby sa odhalili vzory (napríklad pozitívne filmové recenzie často obsahujú frázu „hodný Oscara“ častejšie než negatívne recenzie alebo pozitívne recenzie reštaurácií oveľa častejšie používajú slovo „gurmánsky“ než „nechutný“).
 
-> ⚖️ **Príklad**: Ak by ste pracovali v kancelárii politika a diskutoval by sa nejaký nový zákon, voliči by mohli písať do kancelárie e-maily podporujúce alebo e-maily proti konkrétnemu novému zákonu. Povedzme, že by ste mali za úlohu čítať e-maily a triediť ich do 2 hromád, *za* a *proti*. Ak by bolo veľa e-mailov, mohli by ste byť zahltení pokusom prečítať ich všetky. Nebolo by pekné, keby bot mohol prečítať všetky za vás, pochopiť ich a povedať vám, do ktorej hromady patrí každý e-mail? 
+> ⚖️ **Príklad**: Predstavte si, že pracujete v kancelárii politika a prerokúva sa nový zákon. Občania môžu kancelárii posielať e-maily, v ktorých zákon podporujú alebo sa stavajú proti nemu. Povedzme, že máte za úlohu prečítať e-maily a rozdeliť ich do dvoch skupín: *za* a *proti*. Ak by e-mailov bolo veľa, ich čítanie by vás mohlo zahltiť. Nebolo by skvelé, keby ich za vás bot dokázal všetky prečítať, porozumieť im a povedať vám, do ktorej skupiny patrí každý e-mail? 
 > 
-> Jedným zo spôsobov, ako to dosiahnuť, je použiť strojové učenie. Model by ste trénovali s časťou e-mailov *proti* a časťou e-mailov *za*. Model by mal tendenciu spájať frázy a slová so stranou proti a stranou za, *ale nerozumel by žiadnemu obsahu*, iba že určité slová a vzorce sa pravdepodobnejšie objavia v e-mailoch *proti* alebo *za*. Mohli by ste ho otestovať s niektorými e-mailmi, ktoré ste nepoužili na trénovanie modelu, a zistiť, či dospel k rovnakému záveru ako vy. Potom, keď by ste boli spokojní s presnosťou modelu, mohli by ste spracovať budúce e-maily bez toho, aby ste museli čítať každý jeden.
+> Jedným zo spôsobov, ako to dosiahnuť, je použiť strojové učenie. Model by ste natrénovali na časti *e-mailov proti návrhu* a na časti *e-mailov za návrh* . Model by si spájal frázy a slová so skupinou „proti“ a skupinou „za“, *ale obsahu by nerozumel*, vedel by iba to, že určité slová a vzory sa s väčšou pravdepodobnosťou objavujú v *e-maile proti návrhu* alebo v *e-maile za návrh* . Mohli by ste ho otestovať na e-mailoch, ktoré ste pri trénovaní modelu nepoužili, a zistiť, či dospel k rovnakému záveru ako vy. Keď budete spokojní s presnosťou modelu, môžete pomocou neho spracovávať budúce e-maily bez toho, aby ste museli čítať každý z nich.
 
-✅ Znie tento proces ako procesy, ktoré ste použili v predchádzajúcich lekciách?
+✅ Pripomína vám tento postup procesy, ktoré ste používali v predchádzajúcich lekciách?
 
-## Cvičenie - sentimentálne vety
+## Cvičenie – vety so sentimentom
 
-Sentiment sa meria pomocou *polarizácie* od -1 do 1, pričom -1 je najnegatívnejší sentiment a 1 je najpozitívnejší. Sentiment sa tiež meria pomocou skóre od 0 do 1 pre objektivitu (0) a subjektivitu (1).
+Sentiment sa meria pomocou hodnoty *polarity* od -1 do 1, pričom -1 predstavuje najnegatívnejší sentiment a 1 najpozitívnejší. Objektivita sa meria aj skóre od 0 do 1 (0) a subjektivita (1).
 
-Pozrite sa znova na *Pýcha a predsudok* od Jane Austenovej. Text je dostupný tu na [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Ukážka nižšie zobrazuje krátky program, ktorý analyzuje sentiment prvej a poslednej vety z knihy a zobrazí jej polarizáciu sentimentu a skóre subjektivity/objektivity.
+Znovu sa pozrite na román Jane Austenovej *Pýcha a predsudok*. Text je dostupný tu na stránke [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Ukážka nižšie znázorňuje krátky program, ktorý analyzuje sentiment prvej a poslednej vety knihy a zobrazuje jeho polaritu a subjektivitu sentimentu/skóre objektivity.
 
-Mali by ste použiť knižnicu `TextBlob` (opísanú vyššie) na určenie `sentimentu` (nemusíte písať vlastný kalkulátor sentimentu) v nasledujúcej úlohe.
+Toto cvičenie sa spúšťa lokálne pomocou TextBlob, ktorý je zahrnutý v [požiadavkách kurzu](../../../../requirements.txt). Ak robíte iba toto cvičenie, nainštalujte ho `python -m pip install textblob` do aktívneho prostredia. Nepotrebujete stiahnuť knihu ani `deep-translator` vypočítať skóre týchto dvoch viet.
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Vidíte nasledujúci výstup:
+Prečítajte si hodnoty `polarity` a `subjectivity` vypísané vedľa každej vety. Ktorú vetu TextBlob hodnotí ako pozitívnejšiu? Porovnajte jeho výber so svojím výkladom slov *dobrý osud* a *najsrdečnejšia vďaka*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## Výzva – skontrolujte polaritu sentimentu
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
+Vašou úlohou je pomocou polarity sentimentu zistiť, či má román *Pýcha a predsudok* viac úplne pozitívnych viet než úplne negatívnych. V tejto úlohe môžete predpokladať, že skóre polarity 1 alebo -1 znamená úplne pozitívny, respektíve negatívny sentiment.
 
-## Výzva - skontrolujte polarizáciu sentimentu
+**Postup:**
 
-Vašou úlohou je určiť, pomocou polarizácie sentimentu, či má *Pýcha a predsudok* viac absolútne pozitívnych viet ako absolútne negatívnych. Pre túto úlohu môžete predpokladať, že polarizačné skóre 1 alebo -1 je absolútne pozitívne alebo negatívne.
+1. Vyberte **Plain Text UTF-8** na stránke knihy [Project Gutenberg](https://www.gutenberg.org/ebooks/1342). Uložte ju ako `pride.txt` vedľa zápisníka, ktorý budete spúšťať. Odstráňte metadáta zo začiatku a konca a ponechajte iba text knihy. Pri tomto cvičení s celou knihou potrebuje TextBlob aj anglický tokenizátor viet z NLTK: spustite `python -m nltk.downloader punkt_tab` raz v aktívnom prostredí.
+2. Otvorte súbor v Pythone a načítajte jeho obsah ako reťazec
+3. Vytvorte TextBlob pomocou reťazca obsahujúceho knihu
+4. V cykle analyzujte každú vetu v knihe
+   1. Ak je polarita 1 alebo -1, uložte vetu do poľa alebo zoznamu pozitívnych či negatívnych správ
+5. Na konci vypíšte všetky pozitívne a negatívne vety (osobitne) a uveďte počet viet v každej skupine.
 
-**Kroky:**
-
-1. Stiahnite si [kópiu Pýcha a predsudok](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) z Project Gutenberg ako .txt súbor. Odstráňte metadáta na začiatku a konci súboru, ponechajte iba pôvodný text
-2. Otvorte súbor v Pythone a extrahujte obsah ako reťazec
-3. Vytvorte TextBlob pomocou reťazca knihy
-4. Analyzujte každú vetu v knihe v cykle
-   1. Ak je polarizácia 1 alebo -1, uložte vetu do poľa alebo zoznamu pozitívnych alebo negatívnych správ
-5. Na konci vytlačte všetky pozitívne vety a negatívne vety (samostatne) a ich počet.
-
-Tu je ukážka [riešenia](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
+Tu je vzorové [riešenie](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
 ✅ Kontrola vedomostí
 
-1. Sentiment je založený na slovách použitých vo vete, ale rozumie kód *slovám*?
-2. Myslíte si, že polarizácia sentimentu je presná, alebo inými slovami, *súhlasíte* s hodnotami?
-   1. Konkrétne, súhlasíte alebo nesúhlasíte s absolútnou **pozitívnou** polarizáciou nasledujúcich viet?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. Sentiment sa určuje na základe slov použitých vo vete, ale kód týmto slovám *rozumie* ?
+2. Myslíte si, že polarita sentimentu je presná? Inými slovami, *súhlasíte* s týmito skóre?
+   1. Konkrétne, súhlasíte s tým, že nasledujúce vety majú absolútne **pozitívnu** polaritu, alebo s tým nesúhlasíte?
+      * „Akého skvelého otca máte, dievčatá!,“ povedala, keď sa dvere zavreli.
+      * „Vaše hodnotenie pána Darcyho sa skončilo, predpokladám,“ povedala slečna Bingleyová; „a prosím, aký je výsledok?“ „Som úplne presvedčená, že pán Darcy nemá nijakú chybu.“
+      * Ako úžasne sa takéto veci stávajú!
+      * Mimoriadne neznášam takéto veci.
+      * Charlotte je, trúfam si povedať, skvelá manažérka.
+      * „To je naozaj nádherné.!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. Nasledujúce 3 vety boli ohodnotené absolútne pozitívnym sentimentom, ale pri bližšom čítaní to nie sú pozitívne vety. Prečo si analýza sentimentu myslela, že sú pozitívne?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Súhlasíte alebo nesúhlasíte s absolútnou **negatívnou** polarizáciou nasledujúcich viet?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. Nasledujúce 3 vety boli ohodnotené ako jednoznačne pozitívne, ale pri pozornom čítaní nejde o pozitívne vety. Prečo analýza sentimentu usúdila, že sú pozitívne?
+      * Budem šťastná, keď sa skončí jeho pobyt v Netherfielde!” „Kiežby som ti mohla povedať čokoľvek, čo by ťa potešilo,“ odpovedala Elizabeth; „ale je to úplne mimo mojich možností.
+      * Keby som ťa len mohla vidieť šťastnú!
+      * Naše trápenie, drahá Lizzy, je veľmi veľké.
+   3. Súhlasíte alebo nesúhlasíte s jednoznačne **negatívnou** polaritou nasledujúcich viet?
+      - Všetkým je jeho pýcha odporná.
+      - „Rada by som vedela, ako sa správa medzi cudzími.“ „To sa teda dozviete – ale pripravte sa na niečo veľmi hrozné.
+      - To čakanie bolo pre Elizabethino citové rozpoloženie hrozné.
+      - Bolo by to hrozné!
 
-✅ Každý nadšenec Jane Austenovej pochopí, že často používa svoje knihy na kritiku absurdnejších aspektov anglickej regentskej spoločnosti. Elizabeth Bennettová, hlavná postava v *Pýcha a predsudok*, je bystrá pozorovateľka spoločnosti (ako autorka) a jej jazyk je často veľmi nuansovaný. Dokonca aj pán Darcy (milostný záujem v príbehu) poznamenáva Elizabethin hravý a škádlivý spôsob používania jazyka: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
-
----
-
-## 🚀Výzva
-
-Dokážete urobiť Marvina ešte lepším extrahovaním ďalších vlastností z používateľského vstupu?
-
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/)
-
-## Prehľad a samostatné štúdium
-Existuje mnoho spôsobov, ako extrahovať sentiment z textu. Zamyslite sa nad obchodnými aplikáciami, ktoré by mohli využiť túto techniku. Premýšľajte o tom, ako sa to môže pokaziť. Prečítajte si viac o sofistikovaných systémoch pripravených pre podniky, ktoré analyzujú sentiment, ako napríklad [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Otestujte niektoré z viet z knihy Pýcha a predsudok uvedených vyššie a zistite, či dokáže rozpoznať jemné nuansy.
-
-## Zadanie
-
-[Poetická licencia](assignment.md)
+✅ Každý fanúšik Jane Austenovej vie, že vo svojich knihách často kritizuje smiešnejšie stránky anglickej spoločnosti v období regentstva. Elizabeth Bennettová, hlavná postava v *Pýcha a predsudok*, je bystrou pozorovateľkou spoločnosti (podobne ako autorka) a jej jazyk je často plný jemných nuáns. Dokonca aj pán Darcy (muž, ktorý je v príbehu jej milostným záujmom) si všíma Elizabethino hravé a podpichovačné používanie jazyka: „Poznám vás dosť dlho na to, aby som vedel, že vás veľmi baví občas vyjadrovať názory, ktoré v skutočnosti nie sú vaše.“
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+## 🚀 Výzva
+
+Dokážete Marvina ešte vylepšiť tým, že zo vstupu používateľa získate ďalšie príznaky?
+
+## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/quiz/36)
+
+## Opakovanie a samostatné štúdium
+
+Existuje mnoho spôsobov, ako odhadnúť sentiment textu. Zamyslite sa nad obchodnými aplikáciami, ktoré by mohli túto techniku využívať, a nad tým, ako by mohli zlyhať. Znovu si prejdite *Pýchu a predsudok* príklady vyššie: aký kontext alebo nuansu prehliadne skóre založené na slovách?
+
+## Zadanie 
+
+[Básnická licencia](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

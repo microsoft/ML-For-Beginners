@@ -1,24 +1,24 @@
-# Sentiment analysis gamit ang mga review ng hotel
+# Pagsusuri ng sentimyento gamit ang mga review ng hotel
 
-Ngayon na napag-aralan mo nang mabuti ang dataset, oras na para i-filter ang mga column at gamitin ang mga teknik ng NLP sa dataset upang makakuha ng mga bagong insight tungkol sa mga hotel.
+Ngayong nasuri mo na nang detalyado ang dataset, panahon nang salain ang mga column at gamitin ang mga teknik ng NLP sa dataset upang makakuha ng mga bagong pananaw tungkol sa mga hotel.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Mga Operasyon sa Pag-filter at Sentiment Analysis
+### Mga Operasyon sa Pagsasala at Pagsusuri ng Sentimyento
 
-Tulad ng napansin mo, may ilang isyu ang dataset. Ang ilang mga column ay puno ng walang kwentang impormasyon, ang iba naman ay tila mali. Kung tama man ang mga ito, hindi malinaw kung paano ito kinalkula, at ang mga sagot ay hindi maaaring independiyenteng ma-verify gamit ang sarili mong mga kalkulasyon.
+Malamang na napansin mo na may ilang problema ang dataset. May mga column na puno ng walang-silbing impormasyon, samantalang tila mali naman ang iba. Kung tama ang mga ito, hindi malinaw kung paano kinuwenta ang mga ito, at hindi mabeberipika nang hiwalay ang mga sagot gamit ang sarili mong mga kalkulasyon.
 
-## Ehersisyo: Karagdagang pagproseso ng data
+## Ehersisyo: kaunti pang pagproseso ng datos
 
-Linisin ang data nang kaunti pa. Magdagdag ng mga column na magiging kapaki-pakinabang sa hinaharap, baguhin ang mga halaga sa ibang mga column, at tuluyang tanggalin ang ilang mga column.
+Linisin pa nang kaunti ang datos. Magdagdag ng mga column na magiging kapaki-pakinabang sa susunod, baguhin ang mga value sa iba pang column, at ganap na alisin ang ilang column.
 
 1. Paunang pagproseso ng mga column
 
-   1. Tanggalin ang `lat` at `lng`
+   1. Alisin ang `lat` at `lng`
 
-   2. Palitan ang mga halaga ng `Hotel_Address` gamit ang mga sumusunod na halaga (kung ang address ay naglalaman ng pangalan ng lungsod at bansa, palitan ito ng lungsod at bansa lamang).
+   2. Palitan ang `Hotel_Address` mga value ng mga sumusunod na value (kung magkapareho ang pangalan ng lungsod at bansa sa address, palitan ito ng pangalan lamang ng lungsod at bansa).
 
-      Narito ang mga lungsod at bansa sa dataset:
+      Ito lamang ang mga lungsod at bansang nasa dataset:
 
       Amsterdam, Netherlands
 
@@ -53,7 +53,7 @@ Linisin ang data nang kaunti pa. Magdagdag ng mga column na magiging kapaki-paki
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Ngayon maaari kang mag-query ng data sa antas ng bansa:
+      Maaari ka na ngayong mag-query ng datos ayon sa bansa:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -68,57 +68,57 @@ Linisin ang data nang kaunti pa. Magdagdag ng mga column na magiging kapaki-paki
       | Paris, France          |    458     |
       | Vienna, Austria        |    158     |
 
-2. Proseso ng mga column ng Hotel Meta-review
+2. Iproseso ang mga column ng meta-review ng hotel
 
-  1. Tanggalin ang `Additional_Number_of_Scoring`
+  1. Alisin ang `Additional_Number_of_Scoring`
 
-  1. Palitan ang `Total_Number_of_Reviews` gamit ang kabuuang bilang ng mga review para sa hotel na aktwal na nasa dataset 
+  1. Palitan ang `Total_Number_of_Reviews` ng kabuuang bilang ng mga review para sa hotel na iyon na aktuwal na nasa dataset 
 
-  1. Palitan ang `Average_Score` gamit ang sarili nating kalkuladong score
+  1. Palitan ang `Average_Score` ng sarili nating kinuwentang marka
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Proseso ng mga column ng review
+3. Iproseso ang mga column ng review
 
-   1. Tanggalin ang `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` at `days_since_review`
+   1. Alisin ang `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` at `days_since_review`
 
-   2. Panatilihin ang `Reviewer_Score`, `Negative_Review`, at `Positive_Review` sa kanilang kasalukuyang anyo,
+   2. Panatilihin ang `Reviewer_Score`, `Negative_Review`, at `Positive_Review` gaya ng mga ito,
      
-   3. Panatilihin ang `Tags` pansamantala
+   3. Panatilihin ang `Tags` sa ngayon
 
-     - Magkakaroon tayo ng karagdagang mga operasyon sa pag-filter sa mga tag sa susunod na seksyon at pagkatapos ay tatanggalin ang mga tag
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Proseso ng mga column ng reviewer
+4. Iproseso ang mga column ng reviewer
 
-  1. Tanggalin ang `Total_Number_of_Reviews_Reviewer_Has_Given`
+  1. Alisin ang `Total_Number_of_Reviews_Reviewer_Has_Given`
   
   2. Panatilihin ang `Reviewer_Nationality`
 
-### Mga column ng Tag
+### Mga column ng tag
 
-Ang column na `Tag` ay may problema dahil ito ay isang listahan (sa anyong text) na nakaimbak sa column. Sa kasamaang palad, ang pagkakasunod-sunod at bilang ng mga sub-seksyon sa column na ito ay hindi palaging pareho. Mahirap para sa tao na tukuyin ang tamang mga parirala na dapat pagtuunan ng pansin, dahil mayroong 515,000 na mga row, at 1427 na mga hotel, at bawat isa ay may bahagyang magkakaibang mga opsyon na maaaring piliin ng reviewer. Dito nagiging kapaki-pakinabang ang NLP. Maaari mong i-scan ang teksto at hanapin ang mga pinakakaraniwang parirala, at bilangin ang mga ito.
+Ang `Tag` column ay may problema dahil isa itong listahan (na nasa anyong teksto) na nakaimbak sa column. Sa kasamaang-palad, hindi palaging pare-pareho ang pagkakasunod-sunod at bilang ng mga subseksiyon sa column na ito. Mahirap para sa isang tao na matukoy ang mga tamang pariralang dapat pagtuunan ng pansin, dahil may 515,000 row at 1427 hotel, at bahagyang magkakaiba ang mga opsiyong mapagpipilian ng reviewer para sa bawat isa. Dito namumukod-tangi ang NLP. Maaari mong suriin ang teksto, hanapin ang mga pinakakaraniwang parirala, at bilangin ang mga ito.
 
-Sa kasamaang palad, hindi tayo interesado sa mga salitang mag-isa, kundi sa mga parirala na binubuo ng maraming salita (hal. *Business trip*). Ang pagpapatakbo ng isang algorithm para sa pamamahagi ng dalas ng mga parirala sa ganitong kalaking data (6762646 na mga salita) ay maaaring tumagal ng napakahabang oras, ngunit nang hindi tinitingnan ang data, tila ito ay isang kinakailangang gastusin. Dito nagiging kapaki-pakinabang ang exploratory data analysis, dahil nakita mo ang sample ng mga tag tulad ng `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']`, maaari kang magsimulang magtanong kung posible bang lubos na bawasan ang pagproseso na kailangan mong gawin. Sa kabutihang palad, posible ito - ngunit kailangan mo munang sundin ang ilang hakbang upang matukoy ang mga tag na mahalaga.
+Sa kasamaang-palad, hindi mga iisang salita ang interesado tayo kundi mga pariralang binubuo ng maraming salita (hal. *Biyahe para sa negosyo*). Maaaring tumagal nang napakatagal ang pagpapatakbo ng algorithm na nagbibilang ng dalas ng mga pariralang maraming salita sa napakaraming datos na iyon (6,762,646 na salita) ngunit kung hindi susuriin ang datos, iisipin mong kailangan talaga ang gastos na ito. Dito nakatutulong ang eksploratory data analysis, dahil nakakita ka na ng mga halimbawang tag gaya ng `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , maaari mong itanong kung posibleng lubos na bawasan ang kailangang pagproseso. Mabuti na lang at posible ito—pero kailangan mo munang sundin ang ilang hakbang upang matukoy kung aling mga tag ang mahalaga.
 
-### Pag-filter ng mga tag
+### Pagsasala ng mga tag
 
-Tandaan na ang layunin ng dataset ay magdagdag ng sentiment at mga column na makakatulong sa iyo na pumili ng pinakamahusay na hotel (para sa iyong sarili o marahil sa isang kliyente na nag-aatas sa iyo na gumawa ng hotel recommendation bot). Kailangan mong tanungin ang iyong sarili kung ang mga tag ay kapaki-pakinabang o hindi sa panghuling dataset. Narito ang isang interpretasyon (kung kailangan mo ang dataset para sa ibang mga layunin, maaaring manatili/matanggal ang iba't ibang mga tag):
+Tandaan na layunin ng dataset na magdagdag ng sentimyento at mga column na tutulong sa iyong pumili ng pinakamagandang hotel (para sa iyong sarili o, marahil, para sa isang kliyenteng nag-atas sa iyo na gumawa ng bot na magrerekomenda ng hotel). Kailangan mong tanungin ang sarili mo kung kapaki-pakinabang ba o hindi ang mga tag sa pinal na dataset. Narito ang isang interpretasyon (kung kailangan mo ang dataset para sa ibang layunin, maaaring manatili roon ang ibang mga tag/o hindi isama sa pagpili):
 
-1. Ang uri ng biyahe ay mahalaga, at dapat manatili
-2. Ang uri ng grupo ng bisita ay mahalaga, at dapat manatili
-3. Ang uri ng kwarto, suite, o studio na tinuluyan ng bisita ay hindi mahalaga (lahat ng hotel ay may halos parehong mga kwarto)
-4. Ang device na ginamit sa pagsusumite ng review ay hindi mahalaga
-5. Ang bilang ng mga gabi na tinuluyan ng reviewer *maaaring* mahalaga kung iugnay mo ang mas mahabang pananatili sa mas mataas na kasiyahan sa hotel, ngunit malabo ito, at marahil hindi mahalaga
+1. Mahalaga ang uri ng biyahe, kaya dapat itong panatilihin
+2. Mahalaga ang uri ng grupong panauhin, kaya dapat itong panatilihin
+3. Hindi mahalaga ang uri ng kuwarto, suite, o studio na tinuluyan ng bisita (dahil halos magkakapareho ang mga kuwarto sa lahat ng hotel)
+4. Hindi mahalaga kung anong device ang ginamit sa pagpapadala ng review
+5. Ang bilang ng gabing tinuluyan ng reviewer *ay maaaring* mahalaga kung ipagpapalagay mong mas gusto nila ang hotel dahil mas matagal silang nanatili roon, pero pilit ang ganitong palagay at malamang na hindi ito mahalaga
 
-Sa kabuuan, **panatilihin ang 2 uri ng mga tag at tanggalin ang iba pa**.
+Sa kabuuan, **panatilihin ang 2 uri ng tag at alisin ang iba pa**.
 
-Una, ayaw mong bilangin ang mga tag hangga't hindi sila nasa mas maayos na format, kaya nangangahulugan ito ng pag-aalis ng mga square bracket at mga quote. Maaari mong gawin ito sa iba't ibang paraan, ngunit gusto mo ang pinakamabilis dahil maaaring tumagal ng mahabang oras ang pagproseso ng maraming data. Sa kabutihang palad, may madaling paraan ang pandas para gawin ang bawat isa sa mga hakbang na ito.
+Una, hindi mo gustong bilangin ang mga tag hangga't wala pa ang mga ito sa mas maayos na format, kaya kailangang alisin ang mga square bracket at panipi. May ilang paraan para gawin ito, pero gusto mo ang pinakamabilis na paraan dahil maaaring matagal magproseso ng napakaraming datos. Mabuti na lang at may madaling paraan ang pandas para gawin ang bawat hakbang.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,13 +127,13 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Ang bawat tag ay nagiging ganito: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
+Magiging ganito ang bawat tag: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Susunod, makakakita tayo ng problema. Ang ilang mga review, o mga row, ay may 5 column, ang iba ay may 3, ang iba naman ay may 6. Ito ay resulta ng kung paano nilikha ang dataset, at mahirap ayusin. Gusto mong makakuha ng frequency count ng bawat parirala, ngunit ang mga ito ay nasa iba't ibang pagkakasunod-sunod sa bawat review, kaya maaaring mali ang bilang, at maaaring hindi ma-assign sa isang hotel ang tag na nararapat dito.
+Susunod, may matutuklasan tayong problema. May ilang review o row na may 5 column, ang iba ay 3, at ang iba naman ay 6. Bunga ito ng paraan ng pagbuo sa dataset, at mahirap itong ayusin. Gusto mong bilangin ang dalas ng bawat parirala, pero magkakaiba ang pagkakasunod-sunod ng mga ito sa bawat review, kaya maaaring hindi tama ang bilang at maaaring hindi maiugnay sa isang hotel ang tag na nararapat dito.
 
-Sa halip, gagamitin mo ang iba't ibang pagkakasunod-sunod sa iyong kalamangan, dahil ang bawat tag ay multi-word ngunit hiwalay din ng isang comma! Ang pinakasimpleng paraan para gawin ito ay lumikha ng 6 na pansamantalang column kung saan ang bawat tag ay ipapasok sa column na tumutugma sa pagkakasunod-sunod nito sa tag. Pagkatapos ay maaari mong pagsamahin ang 6 na column sa isang malaking column at patakbuhin ang `value_counts()` method sa resulting column. Kapag na-print mo ito, makikita mo na mayroong 2428 natatanging mga tag. Narito ang isang maliit na sample:
+Sa halip, gagamitin mo sa kapakinabangan natin ang magkakaibang pagkakasunod-sunod, dahil binubuo ng maraming salita ang bawat tag at pinaghihiwalay din ang mga ito ng kuwit! Ang pinakasimpleng paraan para gawin ito ay gumawa ng 6 na pansamantalang column at ilagay ang bawat tag sa column na tumutugma sa pagkakasunod-sunod nito sa tag. Pagkatapos, maaari mong pagsamahin ang 6 na column sa iisang malaking column at patakbuhin ang `value_counts()` method sa kinalabasang column. Kapag inilimbag mo iyon, makikita mong may 2428 natatanging tag. Narito ang isang maliit na halimbawa:
 
-| Tag                            | Count  |
+| Tag                            | Bilang  |
 | ------------------------------ | ------ |
 | Leisure trip                   | 417778 |
 | Submitted from a mobile device | 307640 |
@@ -158,13 +158,13 @@ Sa halip, gagamitin mo ang iba't ibang pagkakasunod-sunod sa iyong kalamangan, d
 | Superior Double or Twin Room   | 13570  |
 | 2 rooms                        | 12393  |
 
-Ang ilan sa mga karaniwang tag tulad ng `Submitted from a mobile device` ay walang silbi sa atin, kaya maaaring matalinong tanggalin ang mga ito bago bilangin ang paglitaw ng parirala, ngunit ito ay napakabilis na operasyon kaya maaari mo silang iwanan at huwag pansinin.
+Walang pakinabang sa atin ang ilang karaniwang tag gaya ng `Submitted from a mobile device` kaya maaaring mainam na alisin ang mga ito bago bilangin ang paglitaw ng mga parirala, pero napakabilis lang ng operasyong ito kaya maaari mo ring panatilihin ang mga ito at huwag na lang pansinin.
 
-### Pagtanggal ng mga tag ng haba ng pananatili
+### Pag-aalis ng mga tag para sa haba ng pananatili
 
-Ang pagtanggal ng mga tag na ito ay hakbang 1, binabawasan nito ang kabuuang bilang ng mga tag na dapat isaalang-alang. Tandaan na hindi mo sila tinatanggal mula sa dataset, kundi pinipili lamang na huwag isama ang mga ito bilang mga halaga na bibilangin/panatilihin sa dataset ng mga review.
+Unang hakbang ang pag-aalis sa mga tag na ito; bahagya nitong binabawasan ang kabuuang bilang ng mga tag na kailangang isaalang-alang. Tandaan na hindi mo inaalis ang mga ito sa dataset, kundi pinipili mo lamang na huwag isaalang-alang ang mga ito bilang mga value na bibilangin at/panatilihin sa dataset ng mga review.
 
-| Length of stay   | Count  |
+| Haba ng pananatili   | Bilang  |
 | ---------------- | ------ |
 | Stayed 1 night   | 193645 |
 | Stayed  2 nights | 133937 |
@@ -177,9 +177,9 @@ Ang pagtanggal ng mga tag na ito ay hakbang 1, binabawasan nito ang kabuuang bil
 | Stayed 9 nights  | 1293   |
 | ...              | ...    |
 
-Mayroong napakaraming uri ng mga kwarto, suite, studio, apartment, at iba pa. Lahat ng mga ito ay halos pareho ang ibig sabihin at hindi mahalaga sa iyo, kaya tanggalin ang mga ito mula sa konsiderasyon.
+Napakaraming uri ng kuwarto, suite, studio, apartment, at iba pa. Halos magkakapareho ang ibig sabihin ng mga ito at hindi mahalaga sa iyo, kaya alisin ang mga ito sa mga isasaalang-alang.
 
-| Type of room                  | Count |
+| Uri ng kuwarto                  | Bilang |
 | ----------------------------- | ----- |
 | Double Room                   | 35207 |
 | Standard  Double Room         | 32248 |
@@ -190,22 +190,22 @@ Mayroong napakaraming uri ng mga kwarto, suite, studio, apartment, at iba pa. La
 | Classic Double Room           | 16989 |
 | Superior  Double or Twin Room | 13570 |
 
-Sa wakas, at ito ay kahanga-hanga (dahil hindi ito nangangailangan ng masyadong maraming pagproseso), maiiwan ka sa mga sumusunod na *kapaki-pakinabang* na mga tag:
+Sa wakas, at nakakatuwa ito, (dahil hindi gaanong pagproseso ang kinailangan), ang matitira sa iyo ay ang mga sumusunod na *kapaki-pakinabang na* tag:
 
-| Tag                                           | Count  |
+| Tag                                           | Bilang  |
 | --------------------------------------------- | ------ |
 | Leisure trip                                  | 417778 |
 | Couple                                        | 252294 |
 | Solo  traveler                                | 108545 |
 | Business trip                                 | 82939  |
-| Group (combined with Travellers with friends) | 67535  |
+| Group (na pinagsama sa Travellers with friends) | 67535  |
 | Family with young children                    | 61015  |
 | Family  with older children                   | 26349  |
 | With a  pet                                   | 1405   |
 
-Maaari mong sabihin na ang `Travellers with friends` ay halos pareho sa `Group`, at makatarungan na pagsamahin ang dalawa tulad ng nasa itaas. Ang code para sa pagtukoy ng tamang mga tag ay nasa [the Tags notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Maaari mong ipangatwiran na ang `Travellers with friends` ay kapareho ng `Group` o halos kapareho nito, at makatuwirang pagsamahin ang dalawa gaya ng nasa itaas. Ang code para matukoy ang mga tamang tag ay nasa [notebook na Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Ang huling hakbang ay lumikha ng mga bagong column para sa bawat isa sa mga tag na ito. Pagkatapos, para sa bawat review row, kung ang column na `Tag` ay tumutugma sa isa sa mga bagong column, magdagdag ng 1, kung hindi, magdagdag ng 0. Ang resulta ay magiging bilang ng kung ilang reviewer ang pumili sa hotel na ito (sa kabuuan) para sa, halimbawa, negosyo kumpara sa leisure, o para magdala ng alagang hayop, at ito ay kapaki-pakinabang na impormasyon kapag nagrerekomenda ng hotel.
+Ang huling hakbang ay gumawa ng mga bagong column para sa bawat isa sa mga tag na ito. Pagkatapos, para sa bawat row ng review, kung tumutugma ang `Tag` column sa isa sa mga bagong column, maglagay ng 1; kung hindi, maglagay ng 0. Ang magiging resulta ay bilang ng mga reviewer na pumili sa hotel na ito (sa kabuuan) halimbawa, para sa negosyo kumpara sa paglilibang, o para sa pagdadala ng alagang hayop. Kapaki-pakinabang ang impormasyong ito kapag nagrerekomenda ng hotel.
 
 ```python
 # Process the Tags into new columns
@@ -225,23 +225,23 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ### I-save ang iyong file
 
-Sa wakas, i-save ang dataset sa kasalukuyang anyo nito gamit ang bagong pangalan.
+Panghuli, i-save ang dataset sa kasalukuyang anyo nito gamit ang bagong pangalan.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
 df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 ```
 
-## Mga Operasyon sa Sentiment Analysis
+## Mga Operasyon sa Pagsusuri ng Sentimyento
 
-Sa huling seksyon na ito, mag-a-apply ka ng sentiment analysis sa mga column ng review at i-save ang mga resulta sa dataset.
+Sa huling bahaging ito, ilalapat mo ang pagsusuri ng sentimyento sa mga column ng review at ise-save ang mga resulta sa isang dataset.
 
-## Ehersisyo: I-load at i-save ang na-filter na data
+## Ehersisyo: i-load at i-save ang nasalang datos
 
-Tandaan na ngayon ay ilo-load mo ang na-filter na dataset na na-save sa nakaraang seksyon, **hindi** ang orihinal na dataset.
+Tandaan na ngayon ay nilo-load mo ang nasalang dataset na na-save sa nakaraang bahagi, **hindi** ang orihinal na dataset.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Pagtanggal ng mga stop word
+### Pag-aalis ng mga salitang pantigil
 
-Kung magpapatakbo ka ng Sentiment Analysis sa mga column ng Negative at Positive review, maaaring tumagal ito ng mahabang oras. Sa pagsubok gamit ang isang makapangyarihang test laptop na may mabilis na CPU, tumagal ito ng 12 - 14 minuto depende sa kung aling sentiment library ang ginamit. Ito ay isang (relatibong) mahabang oras, kaya sulit na imbestigahan kung maaari itong mapabilis. 
+Kung magsasagawa ka ng pagsusuri ng sentimyento sa mga column ng negatibo at positibong review, maaaring matagalan ito. Nang subukan ito sa isang makapangyarihang test laptop na may mabilis na CPU, umabot nang 12–14 minuto depende sa ginamit na sentiment library. Medyo (matagal) iyon, kaya sulit alamin kung mapabibilis ito. 
 
-Ang pagtanggal ng mga stop word, o mga karaniwang salitang Ingles na hindi nagbabago sa sentiment ng isang pangungusap, ang unang hakbang. Sa pamamagitan ng pagtanggal ng mga ito, ang sentiment analysis ay dapat tumakbo nang mas mabilis, ngunit hindi magiging mas mababa ang accuracy (dahil ang mga stop word ay hindi nakakaapekto sa sentiment, ngunit pinapabagal nila ang analysis). 
+Ang unang hakbang ay alisin ang mga salitang pantigil, o karaniwang salitang Ingles na hindi nagbabago sa sentimyento ng pangungusap. Sa pag-aalis sa mga ito, dapat na mas mabilis tumakbo ang pagsusuri ng sentimyento nang hindi nababawasan ang katumpakan (dahil hindi nakaaapekto sa sentimyento ang mga salitang pantigil, pero nagpapabagal ang mga ito sa pagsusuri). 
 
-Ang pinakamahabang negative review ay may 395 na salita, ngunit pagkatapos tanggalin ang mga stop word, ito ay naging 195 na salita.
+May 395 salita ang pinakamahabang negatibong review, pero 195 na lang ito matapos alisin ang mga salitang pantigil.
 
-Ang pagtanggal ng mga stop word ay isang mabilis na operasyon din, ang pagtanggal ng mga stop word mula sa 2 review column sa mahigit 515,000 na mga row ay tumagal ng 3.3 segundo sa test device. Maaaring tumagal ito ng bahagyang mas matagal o mas mabilis para sa iyo depende sa bilis ng CPU ng iyong device, RAM, kung mayroon kang SSD o wala, at ilang iba pang mga salik. Ang relatibong ikli ng operasyon ay nangangahulugan na kung mapapabilis nito ang sentiment analysis, sulit itong gawin.
+Mabilis ding operasyon ang pag-aalis ng mga salitang pantigil: 3.3 segundo ang kinailangan upang alisin ang mga ito sa 2 column ng review sa 515,000 row gamit ang test device. Maaaring mas kaunti o mas maraming oras ang kailangan depende sa bilis ng CPU ng iyong device, RAM, kung may SSD ka o wala, at iba pang salik. Dahil maikli lang ang operasyon, sulit itong gawin kung mapabibilis nito ang pagsusuri ng sentimyento.
 
 ```python
 from nltk.corpus import stopwords
@@ -292,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Pagganap ng sentiment analysis
+### Pagsasagawa ng pagsusuri ng sentimyento
 
-Ngayon ay dapat mong kalkulahin ang sentiment analysis para sa parehong negative at positive review column, at i-store ang resulta sa 2 bagong column. Ang pagsubok ng sentiment ay ihahambing ito sa score ng reviewer para sa parehong review. Halimbawa, kung ang sentiment ay nag-iisip na ang negative review ay may sentiment na 1 (sobrang positibong sentiment) at ang positive review sentiment ay 1, ngunit binigyan ng reviewer ang hotel ng pinakamababang score na posible, maaaring hindi tumutugma ang review text sa score, o maaaring hindi nakilala ng sentiment analyser ang sentiment nang tama. Dapat mong asahan na ang ilang sentiment scores ay ganap na mali, at madalas na maipapaliwanag ito, halimbawa, ang review ay maaaring sobrang sarcastic "Siyempre NAGUSTUHAN ko ang pagtulog sa kwarto na walang heating" at iniisip ng sentiment analyser na positibo ang sentiment, kahit na alam ng tao na ito ay sarcasm.
-NLTK ay nagbibigay ng iba't ibang sentiment analyzers na maaaring pag-aralan, at maaari mong palitan ang mga ito upang makita kung mas tumpak o hindi ang sentiment analysis. Ang VADER sentiment analysis ang ginamit dito.
+Dapat mo na ngayong kalkulahin ang pagsusuri ng sentimyento para sa mga column ng negatibo at positibong review, at itala ang resulta sa 2 bagong column. Ihahambing ang resulta ng pagsusuri ng sentimyento sa marka ng reviewer para sa mismong review. Halimbawa, kung ayon sa pagsusuri, ang sentimyento ng negatibong review ay 1 (napakapositibong sentimyento) at 1 ang sentimyento ng positibong review, pero pinakamababang posibleng marka ang ibinigay ng reviewer sa hotel, maaaring hindi tugma ang teksto ng review sa marka, o maaaring hindi natukoy nang tama ng sentiment analyser ang sentimyento. Asahan mong may ilang marka ng sentimyento na lubos na mali, at kadalasan ay may maipapaliwanag dito. Halimbawa, maaaring lubhang mapanuyang-puri ang review: "Siyempre, gustung-gusto ko ang pagtulog sa kwartong walang pampainit" at isipin ng sentiment analyser na positibo ang sentimyento, kahit alam ng taong babasa rito na sarkastiko ito. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Isang Simpleng Rule-based Model para sa Sentiment Analysis ng Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, Hunyo 2014.
+Nagbibigay ang NLTK ng iba't ibang sentiment analyser na maaari mong pag-aralan; maaari mong palitan ang mga ito at tingnan kung mas tama o hindi ang resulta ng sentimyento. Dito ginagamit ang pagsusuri ng sentimyento ng VADER.
+
+> Hutto, C.J. at Gilbert, E.E. (2014). VADER: Isang Matipid na Modelong Nakabatay sa mga Tuntunin para sa Pagsusuri ng Sentimyento sa Teksto ng Social Media. Ikawalong Pandaigdigang Kumperensya sa mga Weblog at Social Media (ICWSM-14). Ann Arbor, MI, Hunyo 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Sa iyong programa, kapag handa ka nang kalkulahin ang sentiment, maaari mo itong i-apply sa bawat review tulad ng sumusunod:
+Kapag handa ka nang magkalkula ng sentimyento sa susunod na bahagi ng iyong programa, maaari mo itong ilapat sa bawat review gaya ng sumusunod:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Tumatagal ito ng humigit-kumulang 120 segundo sa aking computer, ngunit mag-iiba ito depende sa bawat computer. Kung nais mong i-print ang mga resulta at tingnan kung tumutugma ang sentiment sa review:
+Tumatagal ito nang humigit-kumulang 120 segundo sa computer ko, pero mag-iiba ito sa bawat computer. Kung gusto mong i-print ang mga resulta at tingnan kung tumutugma ang sentimyento sa review:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Ang huling bagay na dapat gawin sa file bago ito gamitin sa challenge ay ang i-save ito! Dapat mo ring isaalang-alang ang pag-aayos ng lahat ng iyong bagong columns upang mas madali itong gamitin (para sa tao, ito ay isang cosmetic na pagbabago).
+Ang pinakahuling dapat gawin sa file bago ito gamitin sa hamon ay i-save ito! Dapat mo ring pag-isipang isaayos muli ang lahat ng bago mong column para madali itong gamitin (ng isang tao; kosmetikong pagbabago lamang ito).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Dapat mong patakbuhin ang buong code para sa [analysis notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (pagkatapos mong patakbuhin ang [filtering notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) upang makabuo ng Hotel_Reviews_Filtered.csv file).
+Dapat mong patakbuhin ang buong code para sa [notebook ng pagsusuri](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (pagkatapos mong patakbuhin ang [notebook mo para sa pag-filter](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) upang buuin ang Hotel_Reviews_Filtered.csv file).
 
-Para sa pagsusuri, ang mga hakbang ay:
+Bilang pagbabalik-aral, ito ang mga hakbang:
 
-1. Ang orihinal na dataset file **Hotel_Reviews.csv** ay sinuri sa nakaraang aralin gamit ang [explorer notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Ang Hotel_Reviews.csv ay na-filter gamit ang [filtering notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) na nagresulta sa **Hotel_Reviews_Filtered.csv**
-3. Ang Hotel_Reviews_Filtered.csv ay na-proseso gamit ang [sentiment analysis notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) na nagresulta sa **Hotel_Reviews_NLP.csv**
+1. File ng orihinal na dataset **Hotel_Reviews.csv** ay sinuri sa nakaraang aralin gamit ang [notebook ng paggalugad](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv ay sinala gamit ang [notebook ng pag-filter](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) na nagresulta sa **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv ay pinroseso gamit ang [notebook ng pagsusuri ng sentimyento](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) na nagresulta sa **Hotel_Reviews_NLP.csv**
 4. Gamitin ang Hotel_Reviews_NLP.csv sa NLP Challenge sa ibaba
 
 ### Konklusyon
 
-Sa simula, mayroon kang dataset na may mga columns at data ngunit hindi lahat ay maaaring ma-verify o magamit. Sinuri mo ang data, tinanggal ang hindi mo kailangan, binago ang mga tags sa mas kapaki-pakinabang na anyo, kinalkula ang sarili mong mga average, nagdagdag ng ilang sentiment columns, at sana, natutunan mo ang mga kawili-wiling bagay tungkol sa pagproseso ng natural na teksto.
+Noong nagsimula ka, mayroon kang dataset na may mga column at datos, pero hindi lahat ng ito ay mabeberipika o magagamit. Sinaliksik mo ang datos, inalis ang hindi mo kailangan, ginawang kapaki-pakinabang ang mga tag, kinalkula ang sarili mong mga average, nagdagdag ng ilang column ng sentimyento at sana ay may natutuhan kang mga kawili-wiling bagay tungkol sa pagproseso ng natural na teksto.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Hamon
 
-Ngayon na na-analyze mo na ang dataset para sa sentiment, subukan mong gamitin ang mga estratehiyang natutunan mo sa kurikulum na ito (clustering, marahil?) upang tukuyin ang mga pattern sa paligid ng sentiment.
+Ngayong nasuri mo na ang sentimyento ng dataset mo, tingnan kung magagamit mo ang mga estratehiyang natutuhan mo sa kurikulum na ito (marahil ay clustering?) upang matukoy ang mga padron sa sentimyento. 
 
-## Pagsusuri at Pag-aaral sa Sarili
+## Pagrepaso at Sariling Pag-aaral
 
-Kunin ang [Learn module na ito](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) upang matuto pa at gumamit ng iba't ibang tools para suriin ang sentiment sa teksto.
-
-## Takdang Aralin
+Kunin ang [modyul na ito sa Learn](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) upang matuto pa at gumamit ng iba't ibang tool sa pagsusuri ng sentimyento sa teksto.
+## Takdang-Aralin 
 
 [Subukan ang ibang dataset](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

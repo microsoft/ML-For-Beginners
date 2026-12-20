@@ -1,16 +1,17 @@
 # Isang bagong ARIMA model
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Ngayon na nakagawa ka na ng isang ARIMA model, gumawa ng bago gamit ang sariwang datos (subukan ang isa sa [mga dataset mula sa Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Lagyan ng anotasyon ang iyong trabaho sa isang notebook, i-visualize ang datos at ang iyong modelo, at subukan ang katumpakan nito gamit ang MAPE.
+Ngayong nakabuo ka na ng ARIMA model, bumuo ng bago gamit ang bagong data (subukan ang isa sa [mga dataset na ito mula sa Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html). I-annotate ang iyong gawain sa isang notebook, ilarawan sa biswal ang data at ang iyong modelo, at subukan ang katumpakan nito gamit ang MAPE.
+## Rubrik
 
-## Rubric
-
-| Pamantayan | Natatangi                                                                                                         | Katanggap-tanggap                                       | Kailangan ng Pagpapabuti          |
-| ---------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------- |
-|            | Isang notebook ang ipinakita na may bagong ARIMA model na ginawa, nasubukan, at ipinaliwanag gamit ang mga visualizations at nakasaad ang katumpakan. | Ang notebook na ipinakita ay walang anotasyon o may mga bug | Isang hindi kumpletong notebook ang ipinakita |
+| Pamantayan | Napakahusay                                                                                                           | Katamtaman                                                 | Nangangailangan ng pagpapabuti                   |
+| -------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
+|          | May iniharap na notebook na naglalaman ng bagong ARIMA model na binuo, sinubukan, at ipinaliwanag gamit ang mga biswalisasyon, kasama ang nakasaad na katumpakan nito. | Hindi nilagyan ng anotasyon ang iniharap na notebook o naglalaman ito ng mga bug | May iniharap na hindi kumpletong notebook |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

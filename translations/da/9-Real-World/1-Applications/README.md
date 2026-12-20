@@ -1,150 +1,153 @@
-# Postscript: Maskinlæring i den virkelige verden
+# Efterskrift: Maskinlæring i den virkelige verden
 
-![Oversigt over maskinlæring i den virkelige verden i en sketchnote](../../../../sketchnotes/ml-realworld.png)
+
+![Sammenfatning af maskinlæring i den virkelige verden i en sketchnote](../../../../translated_images/da/ml-realworld.26ee274671615577.webp)
 > Sketchnote af [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-I dette pensum har du lært mange måder at forberede data til træning og skabe maskinlæringsmodeller. Du har bygget en række klassiske modeller inden for regression, klyngedannelse, klassifikation, naturlig sprogbehandling og tidsserier. Tillykke! Nu undrer du dig måske over, hvad det hele skal bruges til... hvad er de virkelige anvendelser af disse modeller?
+I dette pensum har du lært mange måder at forberede data til træning og skabe maskinlæringsmodeller på. Du har bygget en række klassiske modeller til regression, klyngedannelse, klassifikation, naturlig sprogbehandling og tidsserier. Tillykke! Nu spekulerer du måske på, hvad det hele skal bruges til ... Hvilke anvendelser har disse modeller i den virkelige verden?
 
-Selvom AI, som ofte benytter dyb læring, har vakt stor interesse i industrien, er der stadig værdifulde anvendelser for klassiske maskinlæringsmodeller. Du bruger måske allerede nogle af disse anvendelser i dag! I denne lektion vil du udforske, hvordan otte forskellige industrier og fagområder bruger disse typer modeller til at gøre deres applikationer mere effektive, pålidelige, intelligente og værdifulde for brugerne.
+Selvom AI, som typisk udnytter deep learning, har vakt stor interesse i branchen, findes der stadig værdifulde anvendelser af klassiske maskinlæringsmodeller. Du bruger måske allerede nogle af dem i dag! I denne lektion undersøger du, hvordan otte forskellige brancher og fagområder bruger disse typer modeller til at gøre deres applikationer mere effektive, pålidelige og intelligente samt mere værdifulde for brugerne.
 
-## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Finans
 
-Finanssektoren tilbyder mange muligheder for maskinlæring. Mange problemer inden for dette område egner sig til at blive modelleret og løst ved hjælp af ML.
+Finanssektoren byder på mange muligheder for maskinlæring. Mange problemstillinger på dette område egner sig til at blive modelleret og løst ved hjælp af ML.
 
-### Kreditkortsvindel
+### Registrering af kreditkortsvindel
 
-Vi lærte om [k-means clustering](../../5-Clustering/2-K-Means/README.md) tidligere i kurset, men hvordan kan det bruges til at løse problemer relateret til kreditkortsvindel?
+Tidligere på kurset lærte vi om [k-means-klyngedannelse](../../5-Clustering/2-K-Means/README.md) men hvordan kan det bruges til at løse problemer med kreditkortsvindel?
 
-K-means clustering er nyttigt i en teknik til kreditkortsvindel kaldet **outlier detection**. Outliers, eller afvigelser i observationer om et datasæt, kan fortælle os, om et kreditkort bruges normalt eller om noget usædvanligt foregår. Som vist i det linkede papir kan du sortere kreditkortdata ved hjælp af en k-means clustering-algoritme og tildele hver transaktion til en klynge baseret på, hvor meget den afviger. Derefter kan du evaluere de mest risikable klynger for at afgøre, om transaktionerne er svigagtige eller legitime.
-[Reference](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+K-means-klyngedannelse er nyttig i en metode til registrering af kreditkortsvindel, der kaldes **registrering af afvigelser**. Afvigelser eller variationer i observationerne i et datasæt kan fortælle os, om et kreditkort bruges på normal vis, eller om der er noget usædvanligt på færde. Som vist i artiklen, der er linket til nedenfor, kan du sortere kreditkortdata ved hjælp af en k-means-klyngedannelsesalgoritme og tildele hver transaktion til en klynge ud fra, hvor meget den ser ud til at afvige. Derefter kan du undersøge de mest risikable klynger for at skelne mellem svigagtige og legitime transaktioner.
+[Reference](https://ijariie.com/manuscript/4783)
 
 ### Formueforvaltning
 
-I formueforvaltning håndterer en person eller virksomhed investeringer på vegne af deres klienter. Deres opgave er at opretholde og øge formuen på lang sigt, så det er afgørende at vælge investeringer, der klarer sig godt.
+Inden for formueforvaltning håndterer en person eller virksomhed investeringer på vegne af sine kunder. Opgaven er at bevare og øge formuen på lang sigt, så det er vigtigt at vælge investeringer, der klarer sig godt.
 
-En måde at evaluere, hvordan en bestemt investering klarer sig, er gennem statistisk regression. [Lineær regression](../../2-Regression/1-Tools/README.md) er et værdifuldt værktøj til at forstå, hvordan en fond klarer sig i forhold til en benchmark. Vi kan også vurdere, om resultaterne af regressionen er statistisk signifikante, eller hvor meget de vil påvirke en klients investeringer. Du kan endda udvide din analyse med multipel regression, hvor yderligere risikofaktorer kan tages i betragtning. For et eksempel på, hvordan dette ville fungere for en specifik fond, kan du se papiret nedenfor om evaluering af fondsperformance ved hjælp af regression.
+En måde at vurdere, hvordan en bestemt investering klarer sig på, er ved hjælp af statistisk regression. [Lineær regression](../../2-Regression/1-Tools/README.md) er et værdifuldt værktøj til at forstå, hvordan en fond klarer sig i forhold til et benchmark. Vi kan også udlede, om regressionsresultaterne er statistisk signifikante, eller hvor stor indflydelse de ville have på en kundes investeringer. Du kan endda udvide analysen yderligere med multipel regression, hvor der kan tages højde for flere risikofaktorer. Se artiklen nedenfor om evaluering af en fonds resultater ved hjælp af regression for at få et eksempel på, hvordan dette fungerer for en bestemt fond.
 [Reference](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Uddannelse
 
-Uddannelsessektoren er også et meget interessant område, hvor ML kan anvendes. Der er spændende problemer at tackle, såsom at opdage snyd i tests eller essays eller håndtere bias, bevidst eller ubevidst, i bedømmelsesprocessen.
+Uddannelsessektoren er også et meget interessant område, hvor ML kan anvendes. Der er spændende problemer at tage fat på, såsom at opdage snyd ved prøver eller i opgaver og at håndtere bevidst eller ubevidst skævhed i bedømmelsesprocessen.
 
 ### Forudsigelse af studerendes adfærd
 
-[Coursera](https://coursera.com), en online udbyder af åbne kurser, har en fantastisk teknologiblog, hvor de diskuterer mange ingeniørbeslutninger. I denne case study plotter de en regressionslinje for at undersøge en mulig korrelation mellem en lav NPS (Net Promoter Score) og fastholdelse eller frafald fra kurser.
+[Coursera](https://www.coursera.org/), en udbyder af åbne onlinekurser, har en fremragende teknologiblog, hvor de beskriver mange tekniske beslutninger. I dette casestudie tegnede de en regressionslinje for at undersøge, om der var en korrelation mellem en lav NPS (Net Promoter Score) -vurdering og fastholdelse eller frafald på kurset.
 [Reference](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
-### Reducering af bias
+### Begrænsning af skævhed
 
-[Grammarly](https://grammarly.com), en skriveassistent, der tjekker for stave- og grammatikfejl, bruger sofistikerede [naturlige sprogbehandlingssystemer](../../6-NLP/README.md) i sine produkter. De har offentliggjort en interessant case study i deres teknologiblog om, hvordan de håndterede kønsbias i maskinlæring, som du lærte om i vores [introduktionslektion om fairness](../../1-Introduction/3-fairness/README.md).
+[Grammarly](https://grammarly.com), en skriveassistent, der kontrollerer stave- og grammatikfejl, bruger avancerede [systemer til naturlig sprogbehandling](../../6-NLP/README.md) i sine produkter. De offentliggjorde et interessant casestudie på deres teknologiblog om, hvordan de håndterede kønsmæssig skævhed i maskinlæring, som du lærte om i vores [introduktionslektion om retfærdighed](../../1-Introduction/3-fairness/README.md).
 [Reference](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
 ## 👜 Detailhandel
 
-Detailsektoren kan bestemt drage fordel af brugen af ML, lige fra at skabe en bedre kunderejse til at optimere lagerstyring.
+Detailhandlen kan bestemt drage fordel af ML, lige fra at skabe en bedre kundeoplevelse til at optimere lagerbeholdningen.
 
-### Personalisering af kunderejsen
+### Personalisering af kundeoplevelsen
 
-Hos Wayfair, en virksomhed der sælger boligartikler som møbler, er det afgørende at hjælpe kunderne med at finde de rigtige produkter til deres smag og behov. I denne artikel beskriver ingeniører fra virksomheden, hvordan de bruger ML og NLP til at "vise de rigtige resultater for kunderne". Deres Query Intent Engine er bygget til at bruge enhedsekstraktion, klassifikatortræning, udtrækning af aktiver og meninger samt sentiment-tagging på kundeanmeldelser. Dette er et klassisk eksempel på, hvordan NLP fungerer i online detailhandel.
+Hos Wayfair, en virksomhed, der sælger boligudstyr som møbler, er det altafgørende at hjælpe kunderne med at finde de rette produkter, der passer til deres smag og behov. I denne artikel beskriver virksomhedens ingeniører, hvordan de bruger ML og NLP til at "vise kunderne de rette resultater". Deres Query Intent Engine er især udviklet til at bruge entitetsudtræk, træning af klassifikatorer, udtræk af egenskaber og meninger samt sentimentmærkning af kundeanmeldelser. Dette er et klassisk eksempel på, hvordan NLP fungerer inden for onlinehandel.
 [Reference](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
 ### Lagerstyring
 
-Innovative, agile virksomheder som [StitchFix](https://stitchfix.com), en abonnementsservice der sender tøj til forbrugere, er stærkt afhængige af ML til anbefalinger og lagerstyring. Deres stylingteams arbejder sammen med deres merchandisingteams: "En af vores dataforskere eksperimenterede med en genetisk algoritme og anvendte den på beklædning for at forudsige, hvad der ville være et succesfuldt stykke tøj, der ikke eksisterer i dag. Vi præsenterede det for merchandise-teamet, og nu kan de bruge det som et værktøj."
+Innovative og smidige virksomheder som [StitchFix](https://stitchfix.com), en abonnementstjeneste, der sender tøj til forbrugerne, er stærkt afhængige af ML til anbefalinger og lagerstyring. Deres stylister arbejder faktisk sammen med deres merchandisingteams: "En af vores dataforskere eksperimenterede med en genetisk algoritme og anvendte den på beklædning for at forudsige, hvilket tøjstykke der ville blive en succes, selvom det endnu ikke findes. Vi præsenterede det for merchandisingteamet, og nu kan de bruge det som et værktøj."
 [Reference](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
-## 🏥 Sundhedssektoren
+## 🏥 Sundhedsvæsen
 
-Sundhedssektoren kan bruge ML til at optimere forskningsopgaver og logistiske problemer som genindlæggelse af patienter eller at stoppe sygdomme fra at sprede sig.
+Sundhedssektoren kan udnytte ML til at optimere forskningsopgaver og også logistiske problemer, såsom genindlæggelse af patienter eller forebyggelse af sygdomsspredning.
 
 ### Håndtering af kliniske forsøg
 
-Toksicitet i kliniske forsøg er en stor bekymring for medicinalvirksomheder. Hvor meget toksicitet er acceptabelt? I denne undersøgelse førte analyser af forskellige kliniske forsøgsmetoder til udviklingen af en ny tilgang til at forudsige sandsynligheden for kliniske forsøgsresultater. Specifikt var de i stand til at bruge random forest til at producere en [klassifikator](../../4-Classification/README.md), der kan skelne mellem grupper af lægemidler.
+Toksicitet i kliniske forsøg er en stor bekymring for lægemiddelproducenter. Hvor meget toksicitet kan accepteres? I dette studie førte analyse af forskellige metoder til kliniske forsøg til udviklingen af en ny tilgang til at forudsige sandsynligheden for udfaldet af kliniske forsøg. Mere specifikt kunne de bruge random forest til at skabe en [klassifikator](../../4-Classification/README.md) der kan skelne mellem grupper af lægemidler.
 [Reference](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
 ### Håndtering af genindlæggelser på hospitaler
 
-Hospitalpleje er dyrt, især når patienter skal genindlægges. Denne artikel diskuterer en virksomhed, der bruger ML til at forudsige potentialet for genindlæggelse ved hjælp af [klyngedannelse](../../5-Clustering/README.md) algoritmer. Disse klynger hjælper analytikere med at "opdage grupper af genindlæggelser, der kan have en fælles årsag".
+Hospitalsbehandling er dyr, især når patienter bliver genindlagt. Denne artikel beskriver en virksomhed, der bruger ML til at forudsige risikoen for genindlæggelse ved hjælp af [klyngedannelses](../../5-Clustering/README.md) algoritmer. Disse klynger hjælper analytikere med at "opdage grupper af genindlæggelser, der kan have en fælles årsag".
 [Reference](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
 ### Sygdomshåndtering
 
-Den nylige pandemi har kastet lys over, hvordan maskinlæring kan hjælpe med at stoppe spredningen af sygdomme. I denne artikel vil du genkende brugen af ARIMA, logistiske kurver, lineær regression og SARIMA. "Dette arbejde er et forsøg på at beregne spredningshastigheden for denne virus og dermed forudsige dødsfald, helbredelser og bekræftede tilfælde, så det kan hjælpe os med at forberede os bedre og overleve."
-[Reference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+Under COVID-19-pandemien sammenlignede forskere SIR-, lineære regressions-, logistiske funktions- og ARIMA-modeller for at forudsige smittetilfælde.
+[Reference](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
 ## 🌲 Økologi og grøn teknologi
 
-Natur og økologi består af mange følsomme systemer, hvor samspillet mellem dyr og natur kommer i fokus. Det er vigtigt at kunne måle disse systemer nøjagtigt og handle passende, hvis noget sker, som en skovbrand eller et fald i dyrepopulationen.
+Naturen og økologien består af mange følsomme systemer, hvor samspillet mellem dyr og natur er i fokus. Det er vigtigt at kunne måle disse systemer nøjagtigt og handle hensigtsmæssigt, hvis der sker noget, såsom en skovbrand eller et fald i dyrebestanden.
 
 ### Skovforvaltning
 
-Du lærte om [Reinforcement Learning](../../8-Reinforcement/README.md) i tidligere lektioner. Det kan være meget nyttigt, når man forsøger at forudsige mønstre i naturen. Især kan det bruges til at spore økologiske problemer som skovbrande og spredning af invasive arter. I Canada brugte en gruppe forskere Reinforcement Learning til at bygge modeller for skovbranddynamik baseret på satellitbilleder. Ved hjælp af en innovativ "spatially spreading process (SSP)" forestillede de sig en skovbrand som "agenten ved enhver celle i landskabet." "Sættet af handlinger, som branden kan tage fra en placering på ethvert tidspunkt, inkluderer spredning nord, syd, øst eller vest eller ikke at sprede sig."
+Du har lært om [forstærkningslæring](../../8-Reinforcement/README.md) i tidligere lektioner. Det kan være meget nyttigt, når man forsøger at forudsige mønstre i naturen. Det kan især bruges til at følge økologiske problemer som skovbrande og spredning af invasive arter. I Canada brugte en gruppe forskere forstærkningslæring til at opbygge modeller af skovbrandes dynamik ud fra satellitbilleder. Med en innovativ "rumligt udbredende proces (SSP)" forestillede de sig en skovbrand som "agenten i en hvilken som helst celle i landskabet". "De handlinger, branden kan foretage fra et sted på et givet tidspunkt, omfatter at sprede sig mod nord, syd, øst eller vest eller ikke at sprede sig.
 
-Denne tilgang vender den sædvanlige RL-opsætning på hovedet, da dynamikken i den tilsvarende Markov Decision Process (MDP) er en kendt funktion for øjeblikkelig skovbrandspredning. Læs mere om de klassiske algoritmer, som denne gruppe brugte, på linket nedenfor.
+Denne tilgang vender den sædvanlige opsætning af RL på hovedet, eftersom dynamikken i den tilsvarende Markov-beslutningsproces (MDP) er en kendt funktion for brandens umiddelbare spredning." Læs mere om de klassiske algoritmer, som denne gruppe brugte, via linket nedenfor.
 [Reference](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
-### Bevægelsessporing af dyr
+### Registrering af dyrs bevægelser
 
-Mens dyb læring har skabt en revolution i visuel sporing af dyrebevægelser (du kan bygge din egen [isbjørnesporer](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) her), har klassisk ML stadig en plads i denne opgave.
+Selvom deep learning har revolutioneret den visuelle sporing af dyrs bevægelser (kan du bygge din egen [isbjørnesporing](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) her), har klassisk ML stadig sin plads i denne opgave.
 
-Sensorer til at spore bevægelser af husdyr og IoT gør brug af denne type visuel behandling, men mere grundlæggende ML-teknikker er nyttige til at forbehandle data. For eksempel blev fåres holdninger overvåget og analyseret ved hjælp af forskellige klassifikatoralgoritmer. Du vil måske genkende ROC-kurven på side 335.
+Sensorer til sporing af husdyrs bevægelser og IoT anvender denne type visuel behandling, men mere grundlæggende ML-teknikker er nyttige til forbehandling af data. I denne artikel blev fårenes kropsstillinger for eksempel overvåget og analyseret ved hjælp af forskellige klassifikationsalgoritmer. Du kan måske genkende ROC-kurven på side 335.
 [Reference](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
 ### ⚡️ Energistyring
-
-I vores lektioner om [tidsserieprognoser](../../7-TimeSeries/README.md) introducerede vi konceptet med smarte parkeringsmålere til at generere indtægter for en by baseret på forståelse af udbud og efterspørgsel. Denne artikel diskuterer detaljeret, hvordan klyngedannelse, regression og tidsserieprognoser kombineres for at hjælpe med at forudsige fremtidigt energiforbrug i Irland baseret på smarte målere.
-[Reference](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+  
+I vores lektioner om [tidsserieprognoser](../../7-TimeSeries/README.md)introducerede vi idéen om intelligente parkeringsmålere, der kan skabe indtægter for en by ved at forstå udbud og efterspørgsel. Denne artikel beskriver i detaljer, hvordan klyngedannelse, regression og tidsserieprognoser blev kombineret for at hjælpe med at forudsige det fremtidige energiforbrug i Irland ud fra data fra intelligente målere.
+[Reference](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Forsikring
 
-Forsikringssektoren er en anden sektor, der bruger ML til at konstruere og optimere levedygtige finansielle og aktuarielle modeller.
+Forsikringssektoren er endnu en sektor, der bruger ML til at opbygge og optimere bæredygtige finansielle og aktuarmæssige modeller. 
 
 ### Volatilitetsstyring
 
-MetLife, en livsforsikringsudbyder, er åben omkring, hvordan de analyserer og reducerer volatilitet i deres finansielle modeller. I denne artikel vil du bemærke visualiseringer af binær og ordinal klassifikation. Du vil også opdage visualiseringer af prognoser.
-[Reference](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+Livsforsikringsselskabet MetLife er åben om, hvordan de analyserer og afbøder volatilitet i deres finansielle modeller. I denne artikel vil du se visualiseringer af binær og ordinal klassifikation. Du vil også finde visualiseringer af prognoser.
+[Reference](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (arkiveret kopi)
 
 ## 🎨 Kunst, kultur og litteratur
 
-Inden for kunst, for eksempel journalistik, er der mange interessante problemer. At opdage falske nyheder er et stort problem, da det har vist sig at påvirke folks meninger og endda vælte demokratier. Museer kan også drage fordel af at bruge ML til alt fra at finde forbindelser mellem artefakter til ressourceplanlægning.
+Inden for kunst, for eksempel journalistik, findes der mange interessante problemstillinger. Det er et stort problem at opdage falske nyheder, da det har vist sig, at de påvirker folks holdninger og endda kan vælte demokratier. Museer kan også drage fordel af ML til alt fra at finde forbindelser mellem artefakter til ressourceplanlægning.
 
-### Falske nyheder
+### Registrering af falske nyheder
 
-At opdage falske nyheder er blevet en kamp mellem kat og mus i dagens medier. I denne artikel foreslår forskere, at et system, der kombinerer flere af de ML-teknikker, vi har studeret, kan testes, og den bedste model kan implementeres: "Dette system er baseret på naturlig sprogbehandling til at udtrække funktioner fra dataene, og derefter bruges disse funktioner til træning af maskinlæringsklassifikatorer såsom Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD) og Logistic Regression (LR)."
+Det er blevet en katten-efter-musen-leg at opdage falske nyheder i dagens medier. I denne artikel foreslår forskerne, at man afprøver et system, der kombinerer flere af de ML-teknikker, vi har studeret, og implementerer den bedste model: "Dette system bygger på naturlig sprogbehandling til at udtrække egenskaber fra dataene, og disse egenskaber bruges derefter til at træne maskinlæringsklassifikatorer såsom Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD)og logistisk regression(LR)."
 [Reference](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Denne artikel viser, hvordan kombinationen af forskellige ML-domæner kan producere interessante resultater, der kan hjælpe med at stoppe falske nyheder fra at sprede sig og skabe reel skade; i dette tilfælde var drivkraften spredningen af rygter om COVID-behandlinger, der inciterede voldelige optøjer.
+Denne artikel viser, hvordan kombinationen af forskellige ML-områder kan give interessante resultater, der kan være med til at forhindre falske nyheder i at sprede sig og forårsage reel skade. I dette tilfælde var baggrunden spredningen af rygter om COVID-behandlinger, som førte til voldelige optøjer.
 
-### Museum ML
+### ML på museer
 
-Museer står på tærsklen til en AI-revolution, hvor katalogisering og digitalisering af samlinger samt at finde forbindelser mellem artefakter bliver lettere, efterhånden som teknologien udvikler sig. Projekter som [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) hjælper med at låse op for mysterierne i utilgængelige samlinger som Vatikanets arkiver. Men den forretningsmæssige side af museer drager også fordel af ML-modeller.
+Museer står på tærsklen til en AI-revolution, hvor katalogisering og digitalisering af samlinger samt identifikation af forbindelser mellem artefakter bliver lettere i takt med den teknologiske udvikling. Projekter som [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) hjælper med at afdække mysterierne i utilgængelige samlinger såsom Vatikanarkivet. Men museernes forretningsmæssige side kan også drage fordel af ML-modeller.
 
-For eksempel byggede Art Institute of Chicago modeller til at forudsige, hvad publikum er interesseret i, og hvornår de vil besøge udstillinger. Målet er at skabe individualiserede og optimerede besøgsoplevelser hver gang brugeren besøger museet. "I regnskabsåret 2017 forudsagde modellen besøgstal og indtægter med en nøjagtighed på 1 procent, siger Andrew Simnick, senior vice president ved Art Institute."
+Art Institute of Chicago udviklede for eksempel modeller til at forudsige, hvad publikum interesserer sig for, og hvornår de vil besøge udstillinger. Målet er at skabe individuelle og optimerede besøgsoplevelser, hver gang en bruger besøger museet. "I regnskabsåret 2017 forudsagde modellen besøgstal og entréindtægter med en nøjagtighed på 99 procent, siger Andrew Simnick, senior vicepræsident ved Art Institute."
 [Reference](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
-## 🏷 Marketing
+## 🏷 Markedsføring
 
 ### Kundesegmentering
 
-De mest effektive marketingstrategier målretter kunder på forskellige måder baseret på forskellige grupperinger. I denne artikel diskuteres brugen af klyngedannelsesalgoritmer til at understøtte differentieret marketing. Differentieret marketing hjælper virksomheder med at forbedre brandgenkendelse, nå flere kunder og tjene flere penge.
-[Reference](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+De mest effektive markedsføringsstrategier retter sig mod kunder på forskellige måder ud fra forskellige grupperinger. Klyngeanalyse kan hjælpe med at identificere kundegrupper, så markedsføringen kan målrettes bedre. Læs mere i denne [oversigt over klyngeanalyse i markedsføring](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Udfordring
 
-Identificer en anden sektor, der drager fordel af nogle af de teknikker, du har lært i dette pensum, og undersøg, hvordan den bruger ML.
-## [Quiz efter forelæsning](https://ff-quizzes.netlify.app/en/ml/)
+Find en anden sektor, der drager fordel af nogle af de teknikker, du har lært i dette pensum, og undersøg, hvordan den bruger ML.
 
-## Gennemgang & Selvstudie
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/50)
 
-Wayfair's data science-team har flere interessante videoer om, hvordan de bruger ML i deres virksomhed. Det er værd at [tage et kig](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+## Gennemgang og selvstudium
+
+Wayfairs data science-team har flere interessante videoer om, hvordan de bruger ML i virksomheden. Det er værd at [tage et kig](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Opgave
 
-[En ML skattejagt](assignment.md)
+[En ML-skattejagt](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

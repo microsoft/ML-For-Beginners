@@ -1,125 +1,125 @@
 # Tehnike strojnega učenja
 
-Postopek gradnje, uporabe in vzdrževanja modelov strojnega učenja ter podatkov, ki jih uporabljajo, je zelo drugačen od mnogih drugih razvojnih delovnih tokov. V tej lekciji bomo razjasnili proces in opisali glavne tehnike, ki jih morate poznati. Naučili se boste:
+Proces ustvarjanja, uporabe in vzdrževanja modelov strojnega učenja ter podatkov, ki jih uporabljajo, se precej razlikuje od številnih drugih razvojnih delovnih tokov. V tej lekciji bomo pojasnili ta proces in predstavili glavne tehnike, ki jih morate poznati. Spoznali boste:
 
-- Razumeti procese, ki stojijo za strojnim učenjem na visoki ravni.
-- Raziskati osnovne pojme, kot so 'modeli', 'napovedi' in 'učni podatki'.
+- Na visoki ravni razumeli procese, ki so podlaga za strojno učenje.
+- Raziskali osnovne pojme, kot so »modeli«, »napovedi« in »učni podatki«.
 
-## [Predpredavanje kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ml/quiz/7)
 
-[![ML for beginners - Techniques of Machine Learning](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
+[![Strojno učenje za začetnike – Tehnike strojnega učenja](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
 
-> 🎥 Kliknite na sliko zgoraj za kratek video, ki pokriva to lekcijo.
+> 🎥 Kliknite zgornjo sliko za kratek videoposnetek, ki obravnava to lekcijo.
 
 ## Uvod
 
-Na visoki ravni je obrt ustvarjanja procesov strojnega učenja (ML) sestavljena iz več korakov:
+Na visoki ravni je področje ustvarjanja modelov strojnega učenja (ML) sestavljeno iz več korakov:
 
-1. **Odločite se za vprašanje**. Večina procesov ML se začne z zastavljanjem vprašanja, na katerega ni mogoče odgovoriti z enostavnim pogojnim programom ali motorjem, ki temelji na pravilih. Ta vprašanja se pogosto nanašajo na napovedi na podlagi zbirke podatkov.
-2. **Zberite in pripravite podatke**. Da bi lahko odgovorili na svoje vprašanje, potrebujete podatke. Kvaliteta in včasih tudi količina podatkov določata, kako dobro lahko odgovorite na začetno vprašanje. Vizualizacija podatkov je pomemben del te faze. Ta faza vključuje tudi razdelitev podatkov na učno in testno skupino za izdelavo modela.
-3. **Izberite metodo učenja**. Glede na vaše vprašanje in naravo vaših podatkov morate izbrati, kako boste trenirali model, da bo najbolje odražal vaše podatke in omogočal natančne napovedi. To je del vašega ML procesa, ki zahteva posebno strokovno znanje in pogosto precej eksperimentiranja.
-4. **Naučite model**. Z uporabo učnih podatkov boste uporabili različne algoritme za učenje modela, da prepozna vzorce v podatkih. Model lahko uporablja notranje uteži, ki jih je mogoče prilagoditi, da nekaterim delom podatkov dajejo prednost pred drugimi za boljši model.
-5. **Ocenite model**. Uporabite nikoli prej nevidene podatke (testne podatke) iz zbranega nabora, da preverite, kako model deluje.
-6. **Nastavitev parametrov**. Glede na uspešnost modela lahko postopek ponovite z drugačnimi parametri ali spremenljivkami, ki nadzorujejo vedenje algoritmov za učenje modela.
-7. **Napovedovanje**. Uporabite nove vhodne podatke za testiranje natančnosti modela.
+1. **Odločite se za vprašanje**. Večina procesov strojnega učenja se začne z vprašanjem, na katerega ni mogoče odgovoriti s preprostim pogojnim programom ali mehanizmom, ki temelji na pravilih. Ta vprašanja se pogosto nanašajo na napovedi na podlagi zbirke podatkov.
+2. **Zberite in pripravite podatke**. Da bi lahko odgovorili na svoje vprašanje, potrebujete podatke. Kakovost in včasih tudi količina vaših podatkov bosta določili, kako dobro lahko odgovorite na začetno vprašanje. Pomemben del te faze je vizualizacija podatkov. V tej fazi podatke razdelite tudi na učni in testni nabor, s katerima zgradite model.
+3. **Izberite metodo učenja**. Glede na vaše vprašanje in naravo podatkov morate izbrati, kako boste učili model, da bo čim bolje odražal vaše podatke in na njih omogočal natančne napovedi. Ta del procesa strojnega učenja zahteva posebno strokovno znanje in pogosto precej eksperimentiranja.
+4. **Naučite model**. Z učnimi podatki boste z različnimi algoritmi naučili model prepoznavati vzorce v podatkih. Model lahko uporablja notranje uteži, ki jih je mogoče prilagajati tako, da dajejo prednost nekaterim delom podatkov pred drugimi in tako omogočajo izdelavo boljšega modela.
+5. **Ocenite model**. Uporabite še nikoli videne podatke (svoje testne podatke) iz zbranega nabora, da preverite, kako se model obnese.
+6. **Uglasitev parametrov**. Glede na uspešnost modela lahko postopek ponovite z drugimi parametri ali spremenljivkami, ki nadzorujejo delovanje algoritmov, uporabljenih za učenje modela.
+7. **Napovedovanje**. Uporabite nove vhodne podatke, da preverite natančnost modela.
 
 ## Katero vprašanje zastaviti
 
-Računalniki so še posebej vešči odkrivanja skritih vzorcev v podatkih. Ta uporabnost je zelo koristna za raziskovalce, ki imajo vprašanja o določenem področju, na katera ni enostavno odgovoriti z ustvarjanjem pogojnega motorja pravil. Na primer, pri aktuarijskih nalogah bi lahko podatkovni znanstvenik izdelal ročno izdelana pravila o smrtnosti kadilcev in nekadilcev.
+Računalniki so še posebej dobri pri odkrivanju skritih vzorcev v podatkih. Ta sposobnost je zelo koristna za raziskovalce, ki imajo vprašanja o določenem področju, na katera ni mogoče preprosto odgovoriti z ustvarjanjem mehanizma pravil, ki temelji na pogojih. Podatkovni znanstvenik bi lahko na primer pri aktuarski nalogi izdelal ročno napisana pravila o umrljivosti kadilcev v primerjavi z nekadilci.
 
-Ko pa v enačbo vključimo še številne druge spremenljivke, se lahko izkaže, da je model ML učinkovitejši za napovedovanje prihodnjih stopenj smrtnosti na podlagi pretekle zdravstvene zgodovine. Bolj vesel primer je lahko izdelava vremenskih napovedi za mesec april v določeni lokaciji na podlagi podatkov, ki vključujejo geografsko širino, dolžino, podnebne spremembe, bližino oceana, vzorce jetnih tokov in še več.
+Ko pa v enačbo vključimo še številne druge spremenljivke, se lahko model strojnega učenja izkaže za učinkovitejšega pri napovedovanju prihodnjih stopenj umrljivosti na podlagi pretekle zdravstvene anamneze. Bolj prijazen primer bi bilo napovedovanje vremena za april na določeni lokaciji na podlagi podatkov, ki vključujejo zemljepisno širino in dolžino, podnebne spremembe, bližino oceana, vzorce višinskega zračnega toka in še več.
 
-✅ Ta [predstavitev](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) o vremenskih modelih ponuja zgodovinski pogled na uporabo ML pri analizi vremena.
+✅ Ta [predstavitev](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) o vremenskih modelih ponuja zgodovinski vpogled v uporabo strojnega učenja pri analizi vremena.  
 
-## Naloge pred gradnjo
+## Naloge pred gradnjo modela
 
-Preden začnete graditi svoj model, morate opraviti več nalog. Da bi preizkusili svoje vprašanje in oblikovali hipotezo na podlagi napovedi modela, morate identificirati in konfigurirati več elementov.
+Preden začnete graditi model, morate opraviti več nalog. Če želite preveriti svoje vprašanje in oblikovati hipotezo na podlagi napovedi modela, morate določiti in konfigurirati več elementov.
 
 ### Podatki
 
-Da lahko z gotovostjo odgovorite na svoje vprašanje, potrebujete dovolj podatkov ustrezne vrste. Na tej točki morate narediti dve stvari:
+Da bi lahko z določeno mero gotovosti odgovorili na svoje vprašanje, potrebujete dovolj veliko količino ustreznih podatkov. Na tej točki morate storiti dvoje:
 
-- **Zbirajte podatke**. Glede na prejšnjo lekcijo o pravičnosti pri analizi podatkov zbirajte podatke previdno. Zavedajte se virov teh podatkov, morebitnih pristranskosti, ki jih vsebujejo, in dokumentirajte njihov izvor.
-- **Pripravite podatke**. Priprava podatkov vključuje več korakov. Morda boste morali podatke združiti in jih normalizirati, če prihajajo iz različnih virov. Izboljšate lahko kakovost in količino podatkov na različne načine, na primer s pretvarjanjem nizov v številke (kot smo naredili v [Gropljenju](../../5-Clustering/1-Visualize/README.md)). Lahko tudi ustvarite nove podatke na podlagi izvirnih (kot delamo v [Klasifikaciji](../../4-Classification/1-Introduction/README.md)). Podatke lahko tudi počistite in uredite (kot bomo naredili pred lekcijo [Web App](../../3-Web-App/README.md)). Nazadnje jih boste morda morali naključno premešati glede na vaše učne tehnike.
+- **Zberite podatke**. Upoštevajte prejšnjo lekcijo o pravičnosti pri analizi podatkov in jih zbirajte skrbno. Bodite pozorni na vire podatkov, morebitne pristranskosti, ki so v njih prisotne, ter dokumentirajte njihov izvor.
+- **Pripravite podatke**. Priprava podatkov obsega več korakov. Če podatki izvirajo iz različnih virov, jih boste morda morali združiti in normalizirati. Kakovost in količino podatkov lahko izboljšate z različnimi metodami, na primer s pretvarjanjem nizov v števila (kot to počnemo pri [Gručenje](../../5-Clustering/1-Visualize/README.md)). Morda boste ustvarili tudi nove podatke na podlagi izvirnih (kot to počnemo pri [Klasifikacija](../../4-Classification/1-Introduction/README.md)). Podatke lahko očistite in uredite (kot bomo storili pred lekcijo [Spletna aplikacija](../../3-Web-App/README.md) lekcija). Nazadnje jih boste morda morali tudi naključno preurediti in premešati, odvisno od uporabljenih tehnik učenja.
 
-✅ Po zbiranju in obdelavi podatkov si vzemite trenutek in preverite, ali vam njihova oblika omogoča nasloviti zastavljeno vprašanje. Lahko se zgodi, da podatki za vaš podani nalog ne bodo delovali najbolje, kar bomo odkrili v lekcijah [Gropljenja](../../5-Clustering/1-Visualize/README.md)!
+✅ Ko zberete in obdelate podatke, preverite, ali vam njihova oblika omogoča odgovoriti na zastavljeno vprašanje. Morda podatki za vašo nalogo ne bodo ustrezni, kot bomo ugotovili v naših [lekcijah o gručenju](../../5-Clustering/1-Visualize/README.md) lekcijah!
 
-### Značilnosti in cilj
+### Značilke in ciljna spremenljivka
 
-[Značilnost](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) je merljiva lastnost vaših podatkov. V mnogih zbirkah podatkov je izražena kot naslov stolpca, kot sta 'datum', 'velikost' ali 'barva'. Vaša spremenljivka značilnosti, običajno označena kot `X` v kodi, predstavlja vhodno spremenljivko, ki jo bomo uporabili za učenje modela.
+Ena [značilka](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) je merljiva lastnost vaših podatkov. V številnih naborih podatkov je predstavljena z imenom stolpca, kot so »datum«, »velikost« ali »barva«. Spremenljivka značilke, ki jo običajno predstavljamo kot `X` v kodi, je vhodna spremenljivka, ki se uporabi za učenje modela.
 
-Cilj je stvar, ki jo poskušate napovedati. Cilj, običajno označen kot `y` v kodi, predstavlja odgovor na vprašanje, ki ga želite zastaviti podatkom: v decembru, katere **barve** bodo buče najcenejše? v San Franciscu, kateri predeli bodo imeli najboljšo **ceno** nepremičnin? Cilj se včasih imenuje tudi atribut oznake.
+Cilj, ki ga običajno predstavljamo kot `y` v kodi, je odgovor na vprašanje, ki ga želite zastaviti svojim podatkom: decembra, katere **barve** buče bodo najcenejše? V San Franciscu, katere soseske bodo imele najugodnejšo **ceno**? Včasih ciljno spremenljivko imenujemo tudi atribut oznake.
 
-### Izbira spremenljivke značilnosti
+### Izbiranje značilke
 
-🎓 **Izbor značilnosti in ekstrakcija značilnosti** Kako veste, katero spremenljivko izbrati pri gradnji modela? Verjetno boste opravili postopek izbire značilnosti ali ekstrakcije značilnosti, da boste izbrali prave spremenljivke za najbolj zmogljiv model. Vendar to ni isto: "Ekstrakcija značilnosti ustvari nove značilnosti iz funkcij izvirnih značilnosti, medtem ko izbor značilnosti vrne podmnožico značilnosti." ([vir](https://wikipedia.org/wiki/Feature_selection))
+🎓 **Izbira značilk in pridobivanje značilk** Kako veste, katero spremenljivko izbrati pri gradnji modela? Verjetno boste izbrali ustrezne spremenljivke za čim učinkovitejši model s postopkom izbire značilk ali pridobivanja značilk. Vendar to ni isto: »Pridobivanje značilk ustvari nove značilke iz funkcij izvirnih značilk, medtem ko izbira značilk vrne podmnožico značilk.« ([vir](https://wikipedia.org/wiki/Feature_selection))
 
 ### Vizualizirajte podatke
 
-Pomemben del orodjarne podatkovnega znanstvenika je moč vizualizirati podatke z uporabo več odličnih knjižnic, kot sta Seaborn ali MatPlotLib. Vizualna predstavitev podatkov vam lahko pomaga odkriti skrite korelacije, ki jih lahko uporabite. Vizualizacije vam lahko pomagajo tudi odkriti pristranskost ali neuravnotežene podatke (kot bomo videli v [Klasifikaciji](../../4-Classification/2-Classifiers-1/README.md)).
+Pomemben del orodij podatkovnega znanstvenika je zmožnost vizualizacije podatkov z odličnimi knjižnicami, kot sta Seaborn in MatPlotLib. Vizualni prikaz podatkov vam lahko pomaga odkriti skrite korelacije, ki jih lahko izkoristite. Vizualizacije vam lahko pomagajo odkriti tudi pristranskost ali neuravnoteženost podatkov (kot ugotovimo pri [Klasifikacija](../../4-Classification/2-Classifiers-1/README.md)).
 
-### Razdelite svojo podatkovno zbirko
+### Razdelite nabor podatkov
 
-Pred učenjem morate podatke razdeliti na dva ali več delov neenake velikosti, ki pa še vedno dobro predstavljajo podatke.
+Pred učenjem morate nabor podatkov razdeliti na dva ali več neenako velikih delov, ki še vedno dobro predstavljajo podatke.
 
-- **Učenje**. Ta del podatkovnega nabora je namenjen treningu vašega modela. Ta nabor predstavlja večino izvirnega podatkovnega nabora.
-- **Testiranje**. Testni podatkovni nabor je neodvisna skupina podatkov, pogosto zbranih iz izvirnih podatkov, ki jih uporabite za potrditev uspešnosti zgrajenega modela.
-- **Validacija**. Validacijski nabor je manjša neodvisna skupina primerov, ki jo uporabite za nastavitev hiperparametrov ali arhitekture modela za izboljšanje le-tega. Glede na velikost vaših podatkov in zastavljeno vprašanje morda ta tretji nabor ne bo potreben (kot ugotavljamo v [Napovedovanju časovnih vrst](../../7-TimeSeries/1-Introduction/README.md)).
+- **Učenje**. Ta del nabora podatkov se uporabi za učenje modela. Predstavlja večino izvirnega nabora podatkov.
+- **Testiranje**. Testni nabor podatkov je neodvisna skupina podatkov, pogosto zbrana iz izvirnih podatkov, s katero preverite uspešnost zgrajenega modela.
+- **Validacija**. Validacijski nabor je manjša, neodvisna skupina primerov, ki jo uporabite za uglaševanje hiperparametrov ali arhitekture modela, da ga izboljšate. Glede na velikost podatkov in zastavljeno vprašanje vam tega tretjega nabora morda ne bo treba ustvariti (kot omenjamo pri [Napovedovanju časovnih vrst](../../7-TimeSeries/1-Introduction/README.md)).
 
 ## Gradnja modela
 
-Z uporabo učnih podatkov je vaš cilj zgraditi model ali statistični prikaz vaših podatkov z uporabo različnih algoritmov za **učenje**. Učenje modela ga izpostavi podatkom in mu omogoča, da naredi domneve o zaznanih vzorcih, ki jih odkrije, potrdi ter sprejme ali zavrne.
+Z učnimi podatki je vaš cilj z različnimi algoritmi zgraditi model oziroma statistično predstavitev podatkov in ga **naučiti** ga. Pri učenju je model izpostavljen podatkom, na podlagi katerih oblikuje predpostavke o zaznanih vzorcih, jih preverja ter sprejme ali zavrne.
 
 ### Odločite se za metodo učenja
 
-Glede na vaše vprašanje in naravo podatkov boste izbrali metodo za učenje modela. Pregled [dokumentacije Scikit-learn](https://scikit-learn.org/stable/user_guide.html) – ki jo uporabljamo v tem kurzu – vam omogoča raziskati mnogo načinov treniranja modela. Glede na vaše izkušnje boste morda morali preizkusiti več različnih metod, da boste zgradili najboljši model. Verjetno boste šli skozi postopek, kjer podatkovni znanstveniki ocenjujejo učinkovitost modela z uporabo neznanih podatkov, preverjajo natančnost, pristranskosti in druge težave, ki zmanjšujejo kakovost, ter izberejo najbolj primerno metodo učenja za dano nalogo.
+Glede na svoje vprašanje in naravo podatkov boste izbrali metodo učenja. Če se poglobite v [dokumentacijo Scikit-learn](https://scikit-learn.org/stable/user_guide.html) — ki jo uporabljamo v tem tečaju — boste odkrili številne načine učenja modela. Glede na svoje izkušnje boste morda morali preizkusiti več različnih metod, da zgradite najboljši model. Verjetno boste šli skozi postopek, v katerem podatkovni znanstveniki ocenijo uspešnost modela tako, da mu posredujejo nevidene podatke, preverijo natančnost, pristranskost in druge dejavnike, ki zmanjšujejo kakovost, nato pa izberejo najprimernejšo metodo učenja za dano nalogo.
 
 ### Naučite model
 
-Z učnimi podatki ste pripravljeni, da jih 'prilagodite' za ustvarjanje modela. Opazili boste, da v mnogih ML knjižnicah najdete ukaz 'model.fit' – prav v tem trenutku pošljete svojo spremenljivko značilnosti kot polje vrednosti (običajno 'X') in ciljno spremenljivko (običajno 'y').
+Z učnimi podatki ste pripravljeni, da model »prilagodite«. Opazili boste, da v številnih knjižnicah za strojno učenje najdete kodo »model.fit« — takrat kot polje vrednosti podate svojo značilko (običajno »X«) in ciljno spremenljivko (običajno »y«).
 
 ### Ocenite model
 
-Ko je postopek učenja zaključen (lahko traja več ponovitev ali 'epoh', da se nauči velik model), boste lahko ocenili kakovost modela z uporabo testnih podatkov za merjenje njegove zmogljivosti. Ti podatki so podmnožica izvirnih podatkov, ki jih model prej ni analiziral. Lahko si izpišete tabelo metrik kakovosti modela.
+Ko je učenje končano (lahko učenje velikega modela zahteva veliko iteracij ali »epoh«), lahko kakovost modela ocenite s testnimi podatki in preverite njegovo uspešnost. Ti podatki so podmnožica izvirnih podatkov, ki jih model še ni analiziral. Izpišete lahko preglednico z merili kakovosti modela.
 
-🎓 **Prilagajanje modela**
+🎓 **Prileganje modela**
 
-V kontekstu strojnega učenja se prilagajanje modela nanaša na natančnost funkcije modela, ki skuša analizirati podatke, s katerimi ni seznanjen.
+V kontekstu strojnega učenja se prileganje modela nanaša na natančnost njegove osnovne funkcije pri analiziranju podatkov, ki mu niso znani.
 
-🎓 **Podučenje** in **preučenje** sta pogosti težavi, ki zmanjšujeta kakovost modela, saj se model ali ni dovolj dobro prilagodi ali pa se preveč prilega. To povzroči, da model naredi napovedi, ki so preveč natančne ali preveč ohlapne glede na učne podatke. Preučen model preveč dobro napoveduje učne podatke, ker je preveč dobro naučil podrobnosti in šum podatkov. Podučen model ni natančen, saj ne more natančno analizirati ne učnih ne še nevidenih podatkov.
+🎓 **Podprileganje** in **preprileganje** sta pogosti težavi, ki zmanjšujeta kakovost modela, saj se model podatkom prilega bodisi premalo bodisi preveč. Zaradi tega so njegove napovedi bodisi preveč bodisi premalo usklajene z učnimi podatki. Preprilagojen model preveč natančno napove učne podatke, ker se je naučil tudi preveč podrobnosti in šuma v njih. Podprilagojen model ni natančen, saj ne more natančno analizirati niti učnih podatkov niti podatkov, ki jih še ni »videl«.
 
-![overfitting model](../../../../translated_images/sl/overfitting.1c132d92bfd93cb6.webp)
-> Infografika avtorice [Jen Looper](https://twitter.com/jenlooper)
+![model s preprileganjem](../../../../translated_images/sl/overfitting.1c132d92bfd93cb6.webp)
+> Infografika: [Jen Looper](https://twitter.com/jenlooper)
 
-## Nastavitev parametrov
+## Uglasitev parametrov
 
-Ko je začetno učenje končano, opazujte kakovost modela in razmislite o izboljšavah z nastavitvijo njegovih 'hiperparametrov'. Več o tem procesu preberite [v dokumentaciji](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
+Ko končate začetno učenje, preverite kakovost modela in razmislite o izboljšavah s prilagajanjem njegovih »hiperparametrov«. Več o postopku si preberite [v dokumentaciji](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
 
 ## Napovedovanje
 
-To je trenutek, ko lahko uporabite popolnoma nove podatke za testiranje natančnosti modela. V 'uporabnem' okolju ML, kjer gradite spletne aplikacije za uporabo modela v produkciji, ta proces lahko vključuje zbiranje uporabniškega vnosa (na primer pritisk na gumb) za nastavitev spremenljivke in pošiljanje modelu v namen sklepanja ali ocene.
+Takrat lahko z novimi podatki preverite natančnost modela. V »uporabnem« okolju strojnega učenja, kjer ustvarjate spletna sredstva za uporabo modela v produkciji, lahko ta postopek vključuje zbiranje uporabniških vnosov (na primer s pritiskom gumba) za nastavitev spremenljivke in pošiljanje modelu za sklepanje ali vrednotenje.
 
-V teh lekcijah boste odkrili, kako uporabljati te korake za pripravo, gradnjo, testiranje, ocenjevanje in napovedovanje – vse geste podatkovnega znanstvenika in še več, ko boste napredovali v svoji poti, da postanete 'full stack' ML inženir.
+V teh lekcijah boste spoznali, kako uporabiti te korake za pripravo, gradnjo, testiranje, vrednotenje in napovedovanje — vse to in še več so opravila podatkovnega znanstvenika, ki jih boste izvajali na poti do tega, da postanete inženir strojnega učenja za celoten sklad.
 
 ---
 
 ## 🚀Izziv
 
-Narišite potek postopka, ki prikazuje korake praktikanta ML. Kje vidite sebe zdaj v procesu? Kje pričakujete težave? Kaj vam zdi lahko?
+Narišite diagram poteka, ki prikazuje korake dela strokovnjaka za strojno učenje. Kje v procesu ste trenutno? Kje predvidevate, da boste naleteli na težave? Kaj se vam zdi preprosto?
 
-## [Po-predavanje kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ml/quiz/8)
 
 ## Pregled in samostojno učenje
 
-Poiščite na spletu intervjuje s podatkovnimi znanstveniki, ki opisujejo svoje vsakdanje delo. Tukaj je [eden](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
+Na spletu poiščite intervjuje s podatkovnimi znanstveniki, ki govorijo o svojem vsakodnevnem delu. Tukaj je [eden](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
 
-## Domača naloga
+## Naloga
 
-[Intervju s podatkovnim znanstvenikom](assignment.md)
+[Intervjuvajte podatkovnega znanstvenika](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko samodejni prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem matičnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije priporočamo profesionalni človeški prevod. Za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda, ne odgovarjamo.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

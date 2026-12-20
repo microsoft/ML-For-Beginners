@@ -1,17 +1,17 @@
-# ตัวจำแนกอาหารประจำชาติ 1
+# ตัวจำแนกประเภทอาหาร 1
 
-ในบทเรียนนี้ คุณจะใช้ชุดข้อมูลที่คุณบันทึกไว้จากบทเรียนก่อนหน้า ซึ่งเต็มไปด้วยข้อมูลที่สมดุลและสะอาดทั้งหมดเกี่ยวกับอาหารประจำชาติ
+ในบทเรียนนี้ คุณจะใช้ชุดข้อมูลที่บันทึกไว้จากบทเรียนก่อน ซึ่งประกอบด้วยข้อมูลอาหารที่สะอาดและไม่สมดุล
 
-คุณจะใช้ชุดข้อมูลนี้กับตัวจำแนกประเภทหลากหลายแบบเพื่อ _ทำนายอาหารประจำชาติที่กำหนดโดยอิงจากกลุ่มของส่วนผสม_ ในขณะทำเช่นนั้น คุณจะได้เรียนรู้เพิ่มเติมเกี่ยวกับวิธีต่างๆ ที่อัลกอริทึมสามารถนำมาใช้ในงานจำแนกประเภทได้
+คุณจะใช้ชุดข้อมูลนี้กับตัวจำแนกประเภทหลากหลายชนิดเพื่อ _ทำนายอาหารประจำชาติที่กำหนดจากกลุ่มส่วนผสม_. ระหว่างทำเช่นนั้น คุณจะได้เรียนรู้เพิ่มเติมเกี่ยวกับวิธีต่าง ๆ ที่สามารถนำอัลกอริทึมมาใช้กับงานจำแนกประเภท
 
-## [แบบทดสอบก่อนบรรยาย](https://ff-quizzes.netlify.app/en/ml/)
+## [แบบทดสอบก่อนเรียน](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # การเตรียมตัว
 
-สมมติว่าคุณทำ [บทเรียน 1](../1-Introduction/README.md) เสร็จแล้ว ให้ตรวจสอบให้แน่ใจว่าไฟล์ _cleaned_cuisines.csv_ มีอยู่ในโฟลเดอร์ราก `/data` สำหรับบทเรียนเหล่านี้สี่บท
+สมมติว่าคุณทำ [บทเรียนที่ 1](../1-Introduction/README.md)เสร็จแล้ว ตรวจสอบให้แน่ใจว่า _ไฟล์ที่ทำความสะอาดแล้ว_cuisines.csv_ อยู่ในโฟลเดอร์ราก `/data` สำหรับบทเรียนทั้งสี่นี้
 
 ## แบบฝึกหัด - ทำนายอาหารประจำชาติ
 
-1. ทำงานในไฟล์ _notebook.ipynb_ ของบทเรียนนี้ ให้นำเข้าไฟล์นั้นพร้อมกับไลบรารี Pandas:
+1. ทำงานในโฟลเดอร์ _notebook.ipynb_ ของบทเรียนนี้ แล้วนำเข้าไฟล์นั้นพร้อมกับไลบรารี Pandas:
 
     ```python
     import pandas as pd
@@ -19,7 +19,7 @@
     cuisines_df.head()
     ```
 
-    ข้อมูลจะมีลักษณะดังนี้:
+    ข้อมูลมีลักษณะดังนี้:
 
 |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
 | --- | ---------- | ------- | ------ | -------- | ----- | ---------- | ----- | ------------ | ------- | -------- | --- | ------- | ----------- | ---------- | ----------------------- | ---- | ---- | --- | ----- | ------ | -------- |
@@ -30,24 +30,25 @@
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. ตอนนี้ ให้นำเข้าไลบรารีเพิ่มเติมหลายตัว:
+1. ตอนนี้ให้นำเข้าไลบรารีเพิ่มเติมอีกหลายรายการ:
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. แบ่งแกน X และ y เป็นสอง dataframes สำหรับการฝึกอบรม โดย ที่ `cuisine` จะเป็น dataframe ของป้ายกำกับ:
+1. แบ่งพิกัด X และ y ออกเป็น DataFrame สองชุดสำหรับการฝึก `cuisine` สามารถเป็น DataFrame ของป้ายกำกับได้:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    จะมีลักษณะดังนี้:
+    ข้อมูลจะมีลักษณะดังนี้:
 
     ```output
     0    indian
@@ -58,14 +59,14 @@
     Name: cuisine, dtype: object
     ```
 
-1. ลบคอลัมน์ `Unnamed: 0` และคอลัมน์ `cuisine` โดยใช้คำสั่ง `drop()` แล้วบันทึกข้อมูลที่เหลือเป็นคุณลักษณะที่จะใช้ฝึกอบรม:
+1. ลบ `Unnamed: 0` คอลัมน์และ `cuisine` คอลัมน์ โดยตั้งชื่อว่า `drop()`. บันทึกข้อมูลที่เหลือเป็นคุณลักษณะสำหรับการฝึก:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    คุณลักษณะของคุณจะมีลักษณะดังนี้:
+    คุณลักษณะของคุณมีลักษณะดังนี้:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,115 +76,127 @@
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-ตอนนี้คุณพร้อมที่จะฝึกแบบจำลองของคุณแล้ว!
+ตอนนี้คุณก็พร้อมที่จะฝึกโมเดลแล้ว!
 
-## การเลือกตัวจำแนกของคุณ
+## การเลือกตัวจำแนกประเภท
 
-เมื่อข้อมูลของคุณสะอาดและพร้อมสำหรับการฝึกอบรมแล้ว คุณต้องตัดสินใจว่าจะใช้อัลกอริทึมใดในการทำงานนี้
+เมื่อข้อมูลของคุณสะอาดและพร้อมสำหรับการฝึกแล้ว คุณต้องตัดสินใจว่าจะใช้อัลกอริทึมใดกับงานนี้ 
 
-Scikit-learn จัดกลุ่มงานจำแนกประเภทภายใต้การเรียนรู้แบบมีผู้ดูแล (Supervised Learning) และในประเภทนี้คุณจะพบวิธีหลายวิธีในการจำแนกประเภท [ความหลากหลาย](https://scikit-learn.org/stable/supervised_learning.html) นั้นดูน่าหลงใหลในครั้งแรก วิธีการต่อไปนี้ล้วนมีเทคนิคการจำแนกประเภท:
+Scikit-learn จัดการจำแนกประเภทไว้ในหมวดการเรียนรู้แบบมีผู้สอน ซึ่งในหมวดนี้มีวิธีจำแนกประเภทให้เลือกมากมาย [ความหลากหลาย](https://scikit-learn.org/stable/supervised_learning.html) อาจทำให้สับสนไม่น้อยเมื่อเห็นครั้งแรก วิธีการต่อไปนี้ล้วนมีเทคนิคการจำแนกประเภทอยู่ด้วย:
 
-- แบบจำลองเชิงเส้น
-- Support Vector Machines
-- Stochastic Gradient Descent
-- Nearest Neighbors
-- Gaussian Processes
-- ต้นไม้ตัดสินใจ (Decision Trees)
-- วิธีกลุ่ม (Ensemble methods เช่น voting Classifier)
-- อัลกอริทึมมัลติคลาสและมัลติเอาต์พุต (multiclass และ multilabel classification, multiclass-multioutput classification)
+- โมเดลเชิงเส้น
+- เครื่องเวกเตอร์รองรับ
+- การไล่ระดับสีแบบสุ่ม
+- เพื่อนบ้านที่ใกล้ที่สุด
+- กระบวนการเกาส์เซียน
+- ต้นไม้ตัดสินใจ
+- วิธีการแบบกลุ่ม (ตัวจำแนกประเภทแบบลงคะแนนเสียง)
+- อัลกอริทึมแบบหลายคลาสและหลายเอาต์พุต (การจำแนกประเภทแบบหลายคลาสและหลายป้ายกำกับ การจำแนกประเภทแบบหลายคลาส-หลายเอาต์พุต)
 
-> คุณยังสามารถใช้ [เครือข่ายประสาทเทียมเพื่อจำแนกข้อมูล](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification) แต่สิ่งนั้นอยู่นอกขอบเขตของบทเรียนนี้
+> คุณยังสามารถใช้ [โครงข่ายประสาทเทียมเพื่อจำแนกข้อมูลได้](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification)แต่หัวข้อนี้อยู่นอกขอบเขตของบทเรียนนี้
 
-### ควรเลือกตัวจำแนกประเภทใด?
+### ควรเลือกตัวจำแนกประเภทตัวใด?
 
-แล้วควรเลือกตัวจำแนกประเภทไหน? โดยปกติแล้ว การทดลองใช้หลายตัวแล้วมองหาผลลัพธ์ที่ดีเป็นวิธีทดสอบ Scikit-learn มีการ [เปรียบเทียบเคียงข้างกัน](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) บนชุดข้อมูลที่สร้างขึ้น โดยเปรียบเทียบ KNeighbors, SVC สองวิธี, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB และ QuadraticDiscrinationAnalysis พร้อมแสดงผลลัพธ์ในรูปแบบกราฟ:
+แล้วคุณควรเลือกตัวจำแนกประเภทตัวใด? บ่อยครั้ง การลองใช้หลายตัวแล้วค้นหาผลลัพธ์ที่ดีเป็นวิธีทดสอบอย่างหนึ่ง Scikit-learn มี [การเปรียบเทียบแบบเคียงข้างกัน](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) บนชุดข้อมูลที่สร้างขึ้น โดยเปรียบเทียบ KNeighbors, SVC สองรูปแบบ, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB และ QuadraticDiscrinationAnalysis พร้อมแสดงผลลัพธ์เป็นภาพดังนี้: 
 
-![comparison of classifiers](../../../../translated_images/th/comparison.edfab56193a85e7f.webp)
-> กราฟที่สร้างขึ้นในเอกสารของ Scikit-learn
+![การเปรียบเทียบตัวจำแนกประเภท](../../../../translated_images/th/comparison.edfab56193a85e7f.webp)
+> กราฟที่สร้างจากเอกสารประกอบของ Scikit-learn
 
-> AutoML แก้ปัญหานี้ได้อย่างลงตัวโดยการรันการเปรียบเทียบเหล่านี้ในระบบคลาวด์ ช่วยให้คุณเลือกอัลกอริทึมที่ดีที่สุดสำหรับข้อมูลของคุณ ลองได้ที่นี่ [here](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML แก้ปัญหานี้ได้อย่างเป็นระเบียบ โดยทำการเปรียบเทียบเหล่านี้บนคลาวด์ ทำให้คุณเลือกอัลกอริทึมที่เหมาะกับข้อมูลได้ ลองใช้ได้ [ที่นี่](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### วิธีที่ดีกว่า
+### แนวทางที่ดีกว่า
 
-วิธีที่ดีกว่าการเดาแบบสุ่ม คือการปฏิบัติตามแนวคิดใน [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott) ที่ดาวน์โหลดได้ ที่นี่เราค้นพบว่า สำหรับปัญหามัลติคลาสของเรา เรามีตัวเลือกบางอย่าง:
+อย่างไรก็ตาม แทนที่จะเดาสุ่ม แนวทางที่ดีกว่าคือทำตามแนวคิดในเอกสารสรุป [สรุปย่อเกี่ยวกับ ML](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)ที่ดาวน์โหลดได้ฉบับนี้ ที่นี่เราจะเห็นว่าสำหรับปัญหาแบบหลายคลาสของเรา มีตัวเลือกอยู่หลายแบบ:
 
-![cheatsheet for multiclass problems](../../../../translated_images/th/cheatsheet.07a475ea444d2223.webp)
-> ส่วนหนึ่งของ Algorithm Cheat Sheet ของ Microsoft ซึ่งอธิบายตัวเลือกสำหรับการจำแนกประเภทมัลติคลาส
+![เอกสารสรุปสำหรับปัญหาแบบหลายคลาส](../../../../translated_images/th/cheatsheet.07a475ea444d2223.webp)
+> ส่วนหนึ่งของเอกสารสรุปอัลกอริทึมของ Microsoft ซึ่งอธิบายตัวเลือกการจำแนกประเภทแบบหลายคลาส
 
-✅ ดาวน์โหลดแผ่นช่วยจำนี้ พิมพ์ออกมา และแขวนไว้บนผนังของคุณ!
+✅ ดาวน์โหลดเอกสารสรุปนี้ พิมพ์ออกมา แล้วนำไปติดไว้บนผนัง!
 
 ### การให้เหตุผล
 
-ลองดูว่าเราจะให้เหตุผลเกี่ยวกับวิธีการต่าง ๆ ตามข้อจำกัดที่เรามีได้อย่างไร:
+มาลองใช้เหตุผลพิจารณาแนวทางต่าง ๆ โดยคำนึงถึงข้อจำกัดที่เรามีกัน:
 
-- **เครือข่ายประสาทเทียมหนักเกินไป** กล่าวคือชุดข้อมูลของเราสะอาดแต่น้อย และการฝึกสอนทำในเครื่องผ่านโน้ตบุ๊ก เครือข่ายประสาทเทียมจึงหนักเกินไปสำหรับงานนี้
-- **ไม่มีตัวจำแนกสองคลาส** เราไม่ได้ใช้ตัวจำแนกสองคลาส ดังนั้นจึงตัดเมธอด one-vs-all ออก
-- **ต้นไม้ตัดสินใจหรือลอจิสติกส์รีเกรสชันอาจใช้ได้** ต้นไม้ตัดสินใจอาจใช้ได้ หรือ ลอจิสติกส์รีเกรสชันสำหรับข้อมูลมัลติคลาส
-- **มัลติคลาส บูสท์เทด ต้นไม้ตัดสินใจแก้ปัญหาที่ต่างออกไป** มัลติคลาสบูสท์เทดต้นไม้ตัดสินใจเหมาะสมที่สุดกับงานที่ไม่ใช่แบบพารามิเทริก เช่น งานที่ออกแบบมาเพื่อสร้างการจัดอันดับ ซึ่งจึงไม่เหมาะกับเรา
+- **โครงข่ายประสาทเทียมมีภาระมากเกินไป**. เมื่อพิจารณาจากชุดข้อมูลที่สะอาดแต่มีขนาดเล็ก และข้อเท็จจริงที่ว่าเราฝึกโมเดลในเครื่องผ่านโน้ตบุ๊ก โครงข่ายประสาทเทียมจึงมีภาระมากเกินไปสำหรับงานนี้
+- **ตัวจำแนกประเภทสองคลาสต้องใช้กลยุทธ์แบบหลายคลาส**. เราสามารถใช้ one-vs-rest เพื่อฝึกตัวจำแนกประเภทแบบไบนารีสำหรับอาหารแต่ละประเภท โดยเทียบกับประเภทอื่นทั้งหมด
+- **ต้นไม้ตัดสินใจหรือการถดถอยโลจิสติกอาจใช้ได้**. ต้นไม้ตัดสินใจอาจใช้ได้ หรืออาจใช้การถดถอยโลจิสติกสำหรับข้อมูลแบบหลายคลาส 
+- **ต้นไม้ตัดสินใจแบบบูสต์หลายคลาสแก้ปัญหาอีกประเภทหนึ่ง**. ต้นไม้ตัดสินใจแบบบูสต์หลายคลาสเหมาะที่สุดกับงานแบบไม่อิงพารามิเตอร์ เช่น งานที่ออกแบบมาเพื่อสร้างการจัดอันดับ จึงไม่เหมาะกับเรา
 
-### การใช้ Scikit-learn
+### การใช้ Scikit-learn 
 
-เราจะใช้ Scikit-learn ในการวิเคราะห์ข้อมูลของเรา อย่างไรก็ตาม มีหลายวิธีในการใช้ลอจิสติกส์รีเกรสชันใน Scikit-learn ดูที่ [พารามิเตอร์ที่ต้องส่ง](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression)
+เราจะใช้ Scikit-learn วิเคราะห์ข้อมูลของเรา อย่างไรก็ตาม Scikit-learn มีวิธีใช้การถดถอยโลจิสติกได้หลายแบบ ลองดู [พารามิเตอร์ที่ต้องส่ง](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-โดยทั่วไป มีพารามิเตอร์สำคัญสองตัว - `multi_class` และ `solver` - ที่เราต้องระบุ เมื่อเราขอให้ Scikit-learn ทำการลอจิสติกส์รีเกรสชัน ค่า `multi_class` จะใช้พฤติกรรมเฉพาะ ส่วนค่า `solver` คืออัลกอริทึมที่ใช้ ไม่ใช่ทุก solver จะจับคู่กับค่า `multi_class` ได้ทั้งหมด
+เราต้องเลือกกลยุทธ์แบบหลายคลาสและ `solver` เมื่อให้ Scikit-learn ทำการถดถอยโลจิสติก ตัวแก้ปัญหาจะกำหนดว่าใช้อัลกอริทึมใดเพื่อปรับโมเดลให้เหมาะสม พารามิเตอร์ `multi_class` เลิกใช้แล้วใน Scikit-learn 1.5 และถูกนำออกในภายหลัง ดังนั้นเราจึงใช้ `OneVsRestClassifier` เพื่อเลือกกลยุทธ์ one-vs-rest อย่างชัดเจน
 
-ตามเอกสาร ในกรณีมัลติคลาส อัลกอริทึมฝึกอบรม:
+ตามเอกสารประกอบ ในกรณีหลายคลาส อัลกอริทึมการฝึกจะ:
 
-- **ใช้แผนผัง one-vs-rest (OvR)** หากตัวเลือก `multi_class` ตั้งค่าเป็น `ovr`
-- **ใช้ cross-entropy loss** หากตัวเลือก `multi_class` ตั้งค่าเป็น `multinomial` (ขณะนี้ตัวเลือก `multinomial` รองรับเฉพาะ solver ‘lbfgs’, ‘sag’, ‘saga’ และ ‘newton-cg’ เท่านั้น)"
+- **ใช้รูปแบบ (OvR) แบบ one-vs-rest** เมื่อ `LogisticRegression` ถูกครอบด้วย [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). วิธีนี้จะฝึกตัวจำแนกประเภทแบบไบนารีหนึ่งตัวต่อหนึ่งคลาส และทำให้เราใช้ตัวแก้ปัญหา `liblinear` ได้ ซึ่งรองรับเฉพาะการจำแนกประเภทแบบไบนารีเท่านั้น
+- **ใช้ฟังก์ชันสูญเสียเอนโทรปีไขว้แบบพหุนาม** เมื่อ `LogisticRegression` ถูกใช้โดยตรงร่วมกับตัวแก้ปัญหาที่รองรับการจำแนกประเภทแบบหลายคลาส เช่น `lbfgs`, `sag`, `saga`หรือ `newton-cg`.
 
-> 🎓 ‘แผนผัง’ ในที่นี้หมายถึง 'ovr' (one-vs-rest) หรือ 'multinomial' เนื่องจากลอจิสติกส์รีเกรสชันออกแบบมาเพื่อรองรับการจำแนกประเภทแบบไบนารี เทคนิคนั้นช่วยให้มันจัดการกับงานจำแนกประเภทมัลติคลาสได้ดียิ่งขึ้น [ที่มา](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 ในที่นี้ 'รูปแบบ' อาจเป็น 'ovr' (แบบ one-vs-rest) หรือ 'multinomial' เนื่องจากการถดถอยโลจิสติกได้รับการออกแบบมาเพื่อรองรับการจำแนกประเภทแบบไบนารีเป็นหลัก รูปแบบเหล่านี้จึงช่วยให้จัดการงานจำแนกประเภทแบบหลายคลาสได้ดียิ่งขึ้น [แหล่งที่มา](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 ‘solver’ ถูกกำหนดเป็น "อัลกอริทึมที่ใช้ในปัญหาการเพิ่มประสิทธิภาพ" [ที่มา](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 'ตัวแก้ปัญหา' หมายถึง “อัลกอริทึมที่ใช้ในปัญหาการหาค่าเหมาะที่สุด” [แหล่งที่มา](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn มีตารางนี้เพื่ออธิบายว่า solver แต่ละตัวจัดการกับความท้าทายของโครงสร้างข้อมูลประเภทต่าง ๆ อย่างไร:
+Scikit-learn มีตารางนี้เพื่ออธิบายว่าตัวแก้ปัญหาจัดการกับความท้าทายต่าง ๆ ที่เกิดจากโครงสร้างข้อมูลแต่ละชนิดอย่างไร:
 
-![solvers](../../../../translated_images/th/solvers.5fc648618529e627.webp)
+![ตัวแก้ปัญหา](../../../../translated_images/th/solvers.5fc648618529e627.webp)
 
-## แบบฝึกหัด - แบ่งชุดข้อมูล
+## แบบฝึกหัด - แบ่งข้อมูล
 
-เราสามารถเน้นที่ลอจิสติกส์รีเกรสชันสำหรับการทดลองฝึกครั้งแรกของเรา เนื่องจากคุณเพิ่งเรียนรู้เกี่ยวกับสิ่งนี้ในบทเรียนก่อนหน้า แบ่งข้อมูลของคุณออกเป็นกลุ่มฝึกและทดสอบโดยเรียก `train_test_split()`:
+เราสามารถเริ่มทดลองฝึกครั้งแรกด้วยการถดถอยโลจิสติก เนื่องจากคุณเพิ่งเรียนรู้เรื่องนี้ในบทเรียนก่อนหน้า
+แบ่งข้อมูลของคุณเป็นชุดฝึกและชุดทดสอบโดยเรียกใช้ `train_test_split()`โดยรักษาสัดส่วนของแต่ละคลาสไว้ด้วย `stratify`จากนั้นใช้ SMOTE กับข้อมูลฝึกเท่านั้น:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## แบบฝึกหัด - ใช้ลอจิสติกส์รีเกรสชัน
+ห้ามสุ่มตัวอย่างชุดทดสอบใหม่: ชุดนี้ควรมีเฉพาะสูตรอาหารต้นฉบับที่มีการกระจายของคลาสตามธรรมชาติ การใช้ SMOTE ก่อนแบ่งข้อมูลจะทำให้ข้อมูลรั่วไหลระหว่างชุดฝึกกับชุดทดสอบ และอาจทำให้คะแนนการประเมินสูงเกินจริง
 
-เนื่องจากคุณใช้กรณีมัลติคลาส คุณต้องเลือกว่าจะใช้ _แผนผัง_ อะไรและจะตั้งค่า _solver_ แบบใด ใช้ LogisticRegression โดยตั้งค่า multi_class และใช้ solver **liblinear** เพื่อฝึก
+## แบบฝึกหัด - ใช้การถดถอยโลจิสติก
 
-1. สร้างลอจิสติกส์รีเกรสชันโดยตั้งค่า multi_class เป็น `ovr` และตั้งค่า solver เป็น `liblinear`:
+เนื่องจากคุณกำลังใช้กรณีแบบหลายคลาส คุณต้องเลือกว่าจะใช้ _รูปแบบ_ ใด และกำหนด _ตัวแก้ปัญหา_ แบบใด ครอบ LogisticRegression ด้วย OneVsRestClassifier แล้วใช้ตัวแก้ปัญหา **liblinear** เพื่อฝึกโมเดล
+
+1. สร้างการถดถอยโลจิสติกแบบ one-vs-rest โดยกำหนดตัวแก้ปัญหาเป็น `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ ลองใช้ solver อื่น เช่น `lbfgs` ซึ่งมักถูกตั้งเป็นค่าดีฟอลต์
+    ✅ ลองใช้ตัวแก้ปัญหาอื่น เช่น `lbfgs`ซึ่งมักถูกตั้งเป็นค่าเริ่มต้น
 
-    > หมายเหตุ ใช้ฟังก์ชัน [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) ของ Pandas เพื่อแปลงข้อมูลให้เป็นแบบแถวเดียวเมื่อจำเป็น
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    ความแม่นยำดีมากเกินกว่า **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. คุณสามารถดูโมเดลนี้ทำงานโดยทดสอบข้อมูลแถวหนึ่ง (#50):
+1. คุณสามารถดูโมเดลนี้ทำงานได้โดยทดสอบข้อมูลหนึ่งแถว (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    ผลลัพธ์จะถูกพิมพ์ออกมา:
+    ผลลัพธ์ที่พิมพ์ออกมาคือ:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ ลองแถวอื่นและตรวจสอบผลลัพธ์ดู
-1. สำรวจให้ลึกขึ้น คุณสามารถตรวจสอบความแม่นยำของการทำนายนี้ได้:
+   ✅ ลองใช้หมายเลขแถวอื่นแล้วตรวจสอบผลลัพธ์
+
+1. เจาะลึกยิ่งขึ้นได้โดยตรวจสอบความแม่นยำของการทำนายนี้:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -195,52 +208,52 @@ X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisine
     topPrediction.head()
     ```
 
-    ผลลัพธ์จะถูกพิมพ์ออกมา - อาหารอินเดียเป็นการทำนายที่ดีที่สุด โดยมีความน่าจะเป็นที่ดี:
+    ผลลัพธ์ที่พิมพ์ออกมา — โมเดลคาดเดาว่าเป็นอาหารเกาหลีได้ดีที่สุด โดยมีความน่าจะเป็นสูง:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ คุณอธิบายได้ไหมว่าทำไมโมเดลถึงมั่นใจว่าคืออาหารอินเดีย?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. รับรายละเอียดเพิ่มเติมโดยการพิมพ์รายงานการจำแนกประเภท ดังที่คุณทำในบทเรียนการวิเคราะห์การถดถอย:
+1. ดูรายละเอียดเพิ่มเติมได้โดยพิมพ์รายงานการจำแนกประเภท เช่นเดียวกับที่คุณทำในบทเรียนเรื่องการถดถอย:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | ความแม่นยำ | อัตราการเรียกคืน | คะแนน F1 | จำนวนตัวอย่าง |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | จีน      | 0.72      | 0.71   | 0.72     | 133     |
+    | อินเดีย       | 0.92      | 0.95   | 0.94     | 179     |
+    | ญี่ปุ่น     | 0.62      | 0.68   | 0.65     | 96      |
+    | เกาหลี       | 0.85      | 0.77   | 0.81     | 240     |
+    | ไทย         | 0.70      | 0.77   | 0.73     | 87      |
+    | ความแม่นยำ     |           |        | 0.79     | 735     |
+    | ค่าเฉลี่ยมาโคร    | 0.76      | 0.78   | 0.77     | 735     |
+    | ค่าเฉลี่ยถ่วงน้ำหนัก | 0.80      | 0.79   | 0.79     | 735     |
 
-## 🚀ท้าทาย
+## 🚀 โจทย์ท้าทาย
 
-ในบทเรียนนี้ คุณใช้ข้อมูลที่ทำความสะอาดแล้วเพื่อสร้างโมเดลแมชชีนเลิร์นนิงที่สามารถทำนายอาหารประจำชาติจากชุดส่วนผสมต่างๆ ใช้เวลาอ่านผ่านตัวเลือกมากมายที่ Scikit-learn มีให้เพื่อจำแนกข้อมูล ทำความเข้าใจให้ลึกซึ้งเกี่ยวกับแนวคิด 'solver' เพื่อเข้าใจสิ่งที่เกิดขึ้นเบื้องหลัง
+ในบทเรียนนี้ คุณใช้ข้อมูลที่ทำความสะอาดแล้วสร้างโมเดลแมชชีนเลิร์นนิงที่สามารถทำนายประเภทอาหารประจำชาติจากชุดของวัตถุดิบ ลองใช้เวลาอ่านตัวเลือกมากมายที่ Scikit-learn มีให้สำหรับการจำแนกข้อมูล เจาะลึกแนวคิดเรื่อง 'solver' เพื่อทำความเข้าใจสิ่งที่เกิดขึ้นเบื้องหลัง
 
-## [แบบทดสอบหลังบรรยาย](https://ff-quizzes.netlify.app/en/ml/)
+## [แบบทดสอบหลังเรียน](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## ทบทวน & ศึกษาด้วยตัวเอง
+## ทบทวนและศึกษาด้วยตนเอง
 
-ขุดลึกเข้าไปในคณิตศาสตร์เบื้องหลังการถดถอยลอจิสติกใน [บทเรียนนี้](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
-## การบ้าน
+ศึกษาเพิ่มเติมเกี่ยวกับคณิตศาสตร์เบื้องหลังการถดถอยโลจิสติกใน [บทเรียนนี้](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## งานที่มอบหมาย 
 
-[ศึกษาตัวแก้ปัญหา](assignment.md)
+[ศึกษา solver ต่าง ๆ](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่แม่นยำ เอกสารต้นฉบับในภาษาต้นฉบับควรถูกพิจารณาเป็นแหล่งข้อมูลที่ถูกต้อง สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดใด ๆ ที่เกิดจากการใช้การแปลนี้
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

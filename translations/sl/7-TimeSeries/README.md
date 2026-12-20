@@ -1,26 +1,26 @@
-# Uvod v napovedovanje časovnih serij
+# Uvod v napovedovanje časovnih vrst
 
-Kaj je napovedovanje časovnih serij? Gre za napovedovanje prihodnjih dogodkov z analizo trendov iz preteklosti.
+Kaj je napovedovanje časovnih vrst? Gre za napovedovanje prihodnjih dogodkov z analiziranjem preteklih trendov.
 
-## Regionalna tema: svetovna poraba elektrike ✨
+## Regionalna tema: svetovna poraba električne energije ✨
 
-V teh dveh lekcijah boste spoznali napovedovanje časovnih serij, nekoliko manj znano področje strojnega učenja, ki pa je izjemno dragoceno za industrijske in poslovne aplikacije ter druga področja. Medtem ko lahko nevronske mreže izboljšajo uporabnost teh modelov, jih bomo študirali v okviru klasičnega strojnega učenja, saj modeli pomagajo napovedovati prihodnje rezultate na osnovi preteklosti.
+V teh dveh lekcijah boste spoznali napovedovanje časovnih vrst, nekoliko manj znano področje strojnega učenja, ki je kljub temu izjemno dragoceno za industrijo in poslovne aplikacije ter druga področja. Nevronske mreže lahko uporabimo za izboljšanje uporabnosti teh modelov, mi pa jih bomo preučili v okviru klasičnega strojnega učenja, kjer modeli na podlagi preteklosti pomagajo napovedovati prihodnjo zmogljivost.
 
-Naše regionalno osredotočenje je električna poraba na svetu, zanimiv niz podatkov za učenje o napovedovanju prihodnje porabe električne energije na podlagi vzorcev pretekle obremenitve. Lahko vidite, kako je takšno napovedovanje izjemno koristno v poslovnem okolju.
+Naša regionalna osredotočenost je poraba električne energije po svetu; zanimiv nabor podatkov nam omogoča učenje napovedovanja prihodnje porabe električne energije na podlagi vzorcev pretekle obremenitve. Vidite lahko, kako koristno je lahko takšno napovedovanje v poslovnem okolju.
 
-![electric grid](../../../translated_images/sl/electric-grid.0c21d5214db09ffa.webp)
+![električno omrežje](../../../translated_images/sl/electric-grid.0c21d5214db09ffa.webp)
 
-Fotografija [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) električnih stolpov ob cesti v Radžastanu na [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Fotografija: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) električnih stolpov ob cesti v Radžastanu na [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Lekcije
 
-1. [Uvod v napovedovanje časovnih serij](1-Introduction/README.md)
-2. [Gradnja ARIMA modelov za časovne serije](2-ARIMA/README.md)
-3. [Gradnja podpornika vektorske regresije za napovedovanje časovnih serij](3-SVR/README.md)
+1. [Uvod v napovedovanje časovnih vrst](1-Introduction/README.md)
+2. [Izdelava časovnih modelov ARIMA](2-ARIMA/README.md)
+3. [Izdelava regresorja podpornih vektorjev za napovedovanje časovnih vrst](3-SVR/README.md)
 
 ## Zahvale
 
-"Uvod v napovedovanje časovnih serij" sta napisali ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) in [Jen Looper](https://twitter.com/jenlooper). Zvezki so se prvič pojavili na spletu v [Azure "Deep Learning For Time Series" repozitoriju](https://github.com/Azure/DeepLearningForTimeSeriesForecasting), ki ga je prvotno napisala Francesca Lazzeri. Lekcijo o SVR je napisal [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+»Uvod v napovedovanje časovnih vrst« je z ⚡️ napisal [Francesca Lazzeri](https://twitter.com/frlazzeri) in [Jen Looper](https://twitter.com/jenlooper). Zvezki so bili prvič objavljeni na spletu v repozitoriju [Azure »Deep Learning For Time Series«](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) ki jih je prvotno napisala Francesca Lazzeri. Lekcijo o SVR je napisal [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

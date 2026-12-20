@@ -163,7 +163,7 @@ If we now calculate the correlation between `Price` and `DayOfYear` using `corr`
 > Before training a linear regression model, it is important to make sure that our data is clean. Linear regression does not work well with missing values, thus it makes sense to get rid of all empty cells:
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
 
@@ -237,7 +237,7 @@ plt.plot(X_test,pred)
 
 Another type of Linear Regression is Polynomial Regression. While sometimes there's a linear relationship between variables - the bigger the pumpkin in volume, the higher the price - sometimes these relationships can't be plotted as a plane or straight line. 
 
-✅ Here are [some more examples](https://online.stat.psu.edu/stat501/lesson/9/9.8) of data that could use Polynomial Regression
+✅ Here are [some more examples](https://online.stat.psu.edu/stat501/Lesson09#polynomial-regression-examples) of data that could use Polynomial Regression
 
 Take another look at the relationship between Date and Price. Does this scatterplot seem like it should necessarily be analyzed by a straight line? Can't prices fluctuate? In this case, you can try polynomial regression.
 

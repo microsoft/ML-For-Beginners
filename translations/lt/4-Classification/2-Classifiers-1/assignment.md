@@ -1,14 +1,16 @@
-# Išnagrinėkite sprendimo būdus
-## Instrukcijos
+# Išnagrinėkite sprendiklius
+## Nurodymai
 
-Šioje pamokoje sužinojote apie įvairius sprendimo būdus, kurie sujungia algoritmus su mašininio mokymosi procesu, kad sukurtų tikslų modelį. Peržiūrėkite pamokoje išvardytus sprendimo būdus ir pasirinkite du. Savo žodžiais palyginkite ir kontrastuokite šiuos du sprendimo būdus. Kokias problemas jie sprendžia? Kaip jie veikia su įvairiomis duomenų struktūromis? Kodėl rinktumėtės vieną, o ne kitą? 
+Šioje pamokoje sužinojote apie įvairius sprendiklius, kurie sujungia algoritmus su mašininio mokymosi procesu, kad būtų sukurtas tikslus modelis. Peržiūrėkite pamokoje išvardytus sprendiklius ir pasirinkite du. Savais žodžiais palyginkite šiuos du sprendiklius ir aptarkite jų skirtumus. Kokias problemas jie sprendžia? Kaip jie veikia su įvairiomis duomenų struktūromis? Kodėl rinktumėtės vieną, o ne kitą? 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai                                                                                      | Pakankamai                                      | Reikia patobulinimų          |
-| ---------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------- |
-|            | Pateiktas .doc failas su dviem pastraipomis, kiekviena apie vieną sprendimo būdą, jas apgalvotai lyginant. | Pateiktas .doc failas su viena pastraipa        | Užduotis nebaigta            |
+| Kriterijai | Puikiai                                                                                      | Pakankamai                                         | Reikia tobulinti            |
+| -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
+|          | Pateiktas .doc failas su dviem pastraipomis – po vieną apie kiekvieną sprendiklį, kuriose jie išsamiai palyginami. | Pateiktas .doc failas, kuriame yra tik viena pastraipa | Užduotis nebaigta |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

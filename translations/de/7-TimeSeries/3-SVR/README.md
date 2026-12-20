@@ -1,32 +1,32 @@
 # Zeitreihenprognose mit Support Vector Regressor
 
-In der vorherigen Lektion hast du gelernt, wie man das ARIMA-Modell zur Vorhersage von Zeitreihen verwendet. Jetzt wirst du das Support Vector Regressor-Modell kennenlernen, ein Regressionsmodell, das zur Vorhersage kontinuierlicher Daten verwendet wird.
+In der vorherigen Lektion haben Sie gelernt, wie Sie mit einem ARIMA-Modell Zeitreihenprognosen erstellen. Jetzt lernen Sie das Support-Vector-Regressor-Modell kennen, ein Regressionsmodell zur Vorhersage kontinuierlicher Daten.
 
-## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/) 
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Einführung
 
-In dieser Lektion wirst du eine spezifische Methode entdecken, um Modelle mit [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) für Regressionen zu erstellen, oder **SVR: Support Vector Regressor**.
+In dieser Lektion lernen Sie eine bestimmte Methode kennen, um Modelle mit [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) für Regression oder **SVR: Support Vector Regressor**. 
 
 ### SVR im Kontext von Zeitreihen [^1]
 
-Bevor du die Bedeutung von SVR für die Vorhersage von Zeitreihen verstehst, hier einige wichtige Konzepte, die du kennen solltest:
+Bevor Sie die Bedeutung von SVR für Zeitreihenvorhersagen verstehen, sollten Sie einige wichtige Konzepte kennen:
 
-- **Regression:** Überwachtes Lernverfahren zur Vorhersage kontinuierlicher Werte aus einem gegebenen Satz von Eingaben. Die Idee ist, eine Kurve (oder Linie) im Merkmalsraum zu finden, die die maximale Anzahl von Datenpunkten enthält. [Hier klicken](https://en.wikipedia.org/wiki/Regression_analysis) für weitere Informationen.
-- **Support Vector Machine (SVM):** Ein Typ von überwachten Machine-Learning-Modellen, die für Klassifikation, Regression und Ausreißererkennung verwendet werden. Das Modell ist eine Hyperebene im Merkmalsraum, die im Fall der Klassifikation als Grenze und im Fall der Regression als Best-Fit-Linie fungiert. In SVM wird häufig eine Kernel-Funktion verwendet, um den Datensatz in einen Raum mit höherer Dimension zu transformieren, sodass sie leichter trennbar sind. [Hier klicken](https://en.wikipedia.org/wiki/Support-vector_machine) für weitere Informationen zu SVMs.
-- **Support Vector Regressor (SVR):** Ein Typ von SVM, der die Best-Fit-Linie (die im Fall von SVM eine Hyperebene ist) findet, die die maximale Anzahl von Datenpunkten enthält.
+- **Regression:** Eine überwachte Lernmethode zur Vorhersage kontinuierlicher Werte anhand einer vorgegebenen Menge von Eingaben. Ziel ist es, eine Kurve (oder eine Gerade) im Merkmalsraum so anzupassen, dass sie möglichst viele Datenpunkte enthält. [Hier klicken](https://en.wikipedia.org/wiki/Regression_analysis) für weitere Informationen.
+- **Support Vector Machine (SVM):** Eine Art überwachtes maschinelles Lernmodell, das für Klassifizierung, Regression und die Erkennung von Ausreißern verwendet wird. Das Modell ist ein Hyperplane im Merkmalsraum, das bei der Klassifizierung als Grenze und bei der Regression als Gerade der besten Anpassung dient. Bei SVM wird im Allgemeinen eine Kernel-Funktion verwendet, um den Datensatz in einen höherdimensionalen Raum zu transformieren, sodass sich die Daten leichter trennen lassen. [Hier klicken](https://en.wikipedia.org/wiki/Support-vector_machine) für weitere Informationen zu SVMs.
+- **Support Vector Regressor (SVR):** Eine Art von SVM, mit der die Gerade der besten Anpassung ermittelt wird (die im Fall von SVM ein Hyperplane ist) das möglichst viele Datenpunkte enthält.
 
 ### Warum SVR? [^1]
 
-In der letzten Lektion hast du ARIMA kennengelernt, ein sehr erfolgreiches statistisches lineares Verfahren zur Vorhersage von Zeitreihendaten. In vielen Fällen weisen Zeitreihendaten jedoch *Nichtlinearitäten* auf, die von linearen Modellen nicht abgebildet werden können. In solchen Fällen macht die Fähigkeit von SVM, Nichtlinearitäten in den Daten für Regressionsaufgaben zu berücksichtigen, SVR erfolgreich bei der Vorhersage von Zeitreihen.
+In der letzten Lektion haben Sie ARIMA kennengelernt, eine sehr erfolgreiche statistische lineare Methode zur Prognose von Zeitreihendaten. In vielen Fällen weisen Zeitreihendaten jedoch *Nichtlinearitäten*, auf, die sich nicht mit linearen Modellen abbilden lassen. In solchen Fällen ist SVR für Zeitreihenprognosen geeignet, da SVM Nichtlinearitäten in den Daten bei Regressionsaufgaben berücksichtigen kann.
 
-## Übung - Erstelle ein SVR-Modell
+## Übung – ein SVR-Modell erstellen
 
-Die ersten Schritte zur Datenvorbereitung sind dieselben wie in der vorherigen Lektion über [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA).
+Die ersten Schritte der Datenaufbereitung sind dieselben wie in der vorherigen Lektion zu [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Öffne den [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working)-Ordner in dieser Lektion und finde die Datei [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb). [^2]
+Öffnen Sie den [_/Arbeits_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) Ordner in dieser Lektion und suchen Sie die [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) Datei.[^2]
 
-1. Führe das Notebook aus und importiere die notwendigen Bibliotheken: [^2]
+1. Führen Sie das Notebook aus und importieren Sie die erforderlichen Bibliotheken:  [^2]
 
    ```python
    import sys
@@ -47,13 +47,13 @@ Die ersten Schritte zur Datenvorbereitung sind dieselben wie in der vorherigen L
    from common.utils import load_data, mape
    ```
 
-2. Lade die Daten aus der Datei `/data/energy.csv` in ein Pandas-DataFrame und schaue sie dir an: [^2]
+2. Laden Sie die Daten aus der `/data/energy.csv` Datei in einen Pandas-DataFrame und sehen Sie sie sich an:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
    ```
 
-3. Plotte alle verfügbaren Energiedaten von Januar 2012 bis Dezember 2014: [^2]
+3. Stellen Sie alle verfügbaren Energiedaten von Januar 2012 bis Dezember 2014 grafisch dar: [^2]
 
    ```python
    energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -62,22 +62,22 @@ Die ersten Schritte zur Datenvorbereitung sind dieselben wie in der vorherigen L
    plt.show()
    ```
 
-   ![vollständige Daten](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![vollständige Daten](../../../../translated_images/de/full-data.a82ec9957e580e97.webp)
 
-   Jetzt lass uns unser SVR-Modell erstellen.
+   Erstellen wir nun unser SVR-Modell.
 
-### Erstelle Trainings- und Testdatensätze
+### Trainings- und Testdatensätze erstellen
 
-Nachdem deine Daten geladen sind, kannst du sie in Trainings- und Testdatensätze aufteilen. Anschließend formst du die Daten um, um einen zeitbasierten Datensatz zu erstellen, der für das SVR benötigt wird. Du trainierst dein Modell mit dem Trainingsdatensatz. Nachdem das Modell trainiert wurde, bewertest du seine Genauigkeit anhand des Trainingsdatensatzes, des Testdatensatzes und dann des vollständigen Datensatzes, um die Gesamtleistung zu sehen. Du musst sicherstellen, dass der Testdatensatz einen späteren Zeitraum als der Trainingsdatensatz abdeckt, um sicherzustellen, dass das Modell keine Informationen aus zukünftigen Zeiträumen erhält [^2] (eine Situation, die als *Overfitting* bekannt ist).
+Teilen Sie die stündlichen Messwerte zeitlich auf, bevor Sie die Eingabefenster erstellen. Trainieren Sie mit den früheren Messwerten und testen Sie mit den späteren. Wenn Sie die Messwerte vor der Aufteilung mischen, könnte das Modell aus Daten lernen, die zum Zeitpunkt der Prognose noch in der Zukunft gelegen hätten. [^2]
 
-1. Weise dem Trainingsdatensatz einen Zeitraum von zwei Monaten vom 1. September bis 31. Oktober 2014 zu. Der Testdatensatz umfasst den Zeitraum vom 1. November bis 31. Dezember 2014: [^2]
+1. Verwenden Sie den Zeitraum vom 1. November bis zum 29. Dezember 2014 für das Training. Verwenden Sie die letzten 48 Stunden, den 30. und 31. Dezember, für den Test: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. Visualisiere die Unterschiede: [^2]
+2. Visualisieren Sie die Unterschiede: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -88,13 +88,15 @@ Nachdem deine Daten geladen sind, kannst du sie in Trainings- und Testdatensätz
    plt.show()
    ```
 
-   ![Trainings- und Testdaten](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![Trainings- und Testdaten](../../../../translated_images/de/train-test.ead0cecbfc341921.webp)
 
-### Bereite die Daten für das Training vor
 
-Jetzt musst du die Daten für das Training vorbereiten, indem du die Daten filterst und skalierst. Filtere deinen Datensatz, um nur die benötigten Zeiträume und Spalten einzuschließen, und skaliere die Daten, um sicherzustellen, dass sie im Intervall 0,1 liegen.
 
-1. Filtere den ursprünglichen Datensatz, um nur die oben genannten Zeiträume pro Satz und nur die benötigte Spalte 'load' sowie das Datum einzuschließen: [^2]
+### Daten für das Training vorbereiten
+
+Nun müssen Sie die Daten für das Training vorbereiten, indem Sie sie filtern und skalieren. Filtern Sie den Datensatz so, dass er nur die benötigten Zeiträume und Spalten enthält, und skalieren Sie die Daten, damit sie im Intervall 0,1 liegen.
+
+1. Filtern Sie den ursprünglichen Datensatz so, dass er für jeden Satz nur die genannten Zeiträume sowie die benötigte Spalte 'load' und das Datum enthält: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,22 +111,22 @@ Jetzt musst du die Daten für das Training vorbereiten, indem du die Daten filte
    Test data shape:  (48, 1)
    ```
    
-2. Skaliere die Trainingsdaten, um sie in den Bereich (0, 1) zu bringen: [^2]
+2. Skalieren Sie die Trainingsdaten so, dass sie im Bereich (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
    train['load'] = scaler.fit_transform(train)
    ```
    
-4. Skaliere nun die Testdaten: [^2]
+4. liegen. Skalieren Sie nun die Testdaten: [^2]
 
    ```python
    test['load'] = scaler.transform(test)
    ```
 
-### Erstelle Daten mit Zeitschritten [^1]
+### Daten mit Zeitschritten erstellen [^1]
 
-Für das SVR transformierst du die Eingabedaten in die Form `[batch, timesteps]`. Du formst also die vorhandenen `train_data` und `test_data` so um, dass eine neue Dimension entsteht, die sich auf die Zeitschritte bezieht.
+Für den SVR transformieren Sie die Eingabedaten in die Form `[batch, timesteps]`. Formen Sie also die vorhandenen `train_data` und `test_data` so um, dass eine neue Dimension für die Zeitschritte entsteht. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-Für dieses Beispiel nehmen wir `timesteps = 5`. Die Eingaben für das Modell sind also die Daten der ersten 4 Zeitschritte, und die Ausgabe sind die Daten des 5. Zeitschritts.
+In diesem Beispiel verwenden wir `timesteps = 5`. Die Eingaben für das Modell sind also die Daten der ersten 4 Zeitschritte, und die Ausgabe sind die Daten des 5. Zeitschritts.
 
 ```python
 timesteps=5
 ```
 
-Umwandlung der Trainingsdaten in einen 2D-Tensor mithilfe von verschachtelten Listenkomprehensionen:
+Trainingsdaten mithilfe einer verschachtelten Listenkomprehension in einen 2D-Tensor umwandeln:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -149,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-Umwandlung der Testdaten in einen 2D-Tensor:
+Testdaten in einen 2D-Tensor umwandeln:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Auswahl von Eingaben und Ausgaben aus Trainings- und Testdaten:
+ Eingaben und Ausgaben aus den Trainings- und Testdaten auswählen:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -175,21 +177,21 @@ print(x_test.shape, y_test.shape)
 (44, 4) (44, 1)
 ```
 
-### Implementiere SVR [^1]
+### SVR implementieren [^1]
 
-Jetzt ist es an der Zeit, SVR zu implementieren. Um mehr über diese Implementierung zu erfahren, kannst du [diese Dokumentation](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html) lesen. Für unsere Implementierung folgen wir diesen Schritten:
+Nun ist es an der Zeit, SVR zu implementieren. Weitere Informationen zu dieser Implementierung finden Sie in [dieser Dokumentation](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Bei unserer Implementierung gehen wir wie folgt vor:
 
-  1. Definiere das Modell, indem du `SVR()` aufrufst und die Modell-Hyperparameter übergibst: Kernel, Gamma, C und Epsilon.
-  2. Bereite das Modell für die Trainingsdaten vor, indem du die Funktion `fit()` aufrufst.
-  3. Erstelle Vorhersagen, indem du die Funktion `predict()` aufrufst.
+  1. Definieren Sie das Modell durch Aufrufen von `SVR()` und übergeben Sie die Hyperparameter des Modells: kernel, gamma, c und epsilon
+  2. Bereiten Sie das Modell für die Trainingsdaten vor, indem Sie die `fit()` Funktion aufrufen
+  3. Erstellen Sie Vorhersagen, indem Sie die `predict()` Funktion aufrufen
 
-Jetzt erstellen wir ein SVR-Modell. Hier verwenden wir den [RBF-Kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel) und setzen die Hyperparameter Gamma, C und Epsilon auf 0,5, 10 bzw. 0,05.
+Erstellen wir nun ein SVR-Modell. Hier verwenden wir den [RBF-Kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel)und setzen die Hyperparameter gamma, C und epsilon auf 0,5, 10 beziehungsweise 0,05.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Trainiere das Modell mit den Trainingsdaten [^1]
+#### Modell mit den Trainingsdaten trainieren [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -200,7 +202,7 @@ SVR(C=10, cache_size=200, coef0=0.0, degree=3, epsilon=0.05, gamma=0.5,
     kernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False)
 ```
 
-#### Erstelle Modellvorhersagen [^1]
+#### Modellvorhersagen erstellen [^1]
 
 ```python
 y_train_pred = model.predict(x_train).reshape(-1,1)
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Du hast dein SVR erstellt! Jetzt müssen wir es bewerten.
+`y_train_pred` enthält angepasste Werte: Vorhersagen für dieselben Fenster, mit denen das Modell trainiert wurde. `y_test_pred` enthält 44 einzelne Ein-Stunden-Prognosen. Jede verwendet die vier vorhergehenden **beobachteten** Lastwerte; es handelt sich also nicht um eine einzelne 44-Stunden-Prognose.
 
-### Bewerte dein Modell [^1]
+### Modell bewerten [^1]
 
-Für die Bewertung skalieren wir zuerst die Daten zurück auf unsere ursprüngliche Skala. Um die Leistung zu überprüfen, plotten wir die ursprüngliche und vorhergesagte Zeitreihe und geben auch das MAPE-Ergebnis aus.
+Für die Bewertung skalieren wir zunächst die Daten auf ihre ursprüngliche Skala zurück. Anschließend stellen wir die ursprüngliche und die vorhergesagte Zeitreihe grafisch dar und geben das MAPE-Ergebnis aus, um die Leistung zu überprüfen.
 
-Skaliere die vorhergesagten und ursprünglichen Ausgaben:
+Skalieren Sie die vorhergesagten und ursprünglichen Ausgabewerte zurück:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Überprüfe die Modellleistung bei Trainings- und Testdaten [^1]
+#### Modellleistung anhand der Trainings- und Testdaten überprüfen [^1]
 
-Wir extrahieren die Zeitstempel aus dem Datensatz, um sie auf der x-Achse unseres Plots anzuzeigen. Beachte, dass wir die ersten ```timesteps-1``` Werte als Eingabe für die erste Ausgabe verwenden, sodass die Zeitstempel für die Ausgabe danach beginnen.
+Wir extrahieren die Zeitstempel aus dem Datensatz, um sie auf der x-Achse unseres Diagramms anzuzeigen. Beachten Sie, dass wir die ersten ```timesteps-1``` Werte als Eingabe für die erste Ausgabe verwenden. Daher beginnen die Zeitstempel der Ausgabe erst danach.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-Plotte die Vorhersagen für die Trainingsdaten:
+Vorhersagen für die Trainingsdaten grafisch darstellen:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![Vorhersage Trainingsdaten](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![Vorhersage für Trainingsdaten](../../../../translated_images/de/train-data-predict.3c4ef4e78553104f.webp)
 
-Gib MAPE für die Trainingsdaten aus:
+MAPE für die Trainingsdaten ausgeben
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-Plotte die Vorhersagen für die Testdaten:
+Vorhersagen für die Testdaten grafisch darstellen
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![Vorhersage Testdaten](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![Vorhersage für Testdaten](../../../../translated_images/de/test-data-predict.8afc47ee7e52874f.webp)
 
-Gib MAPE für die Testdaten aus:
+MAPE für die Testdaten ausgeben
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Du hast ein sehr gutes Ergebnis auf dem Testdatensatz!
+Wäre eine Vorhersage des jeweils letzten Lastwerts genauso gut? Verwenden Sie für jedes Testfenster dessen vierten Lastwert, um den fünften vorherzusagen. Vergleichen Sie den MAPE-Wert dieser Baseline mit dem MAPE-Wert des SVR für dieselben 44 Teststunden und in den ursprünglichen Last-Einheiten.
 
-### Überprüfe die Modellleistung auf dem vollständigen Datensatz [^1]
+### Modellleistung anhand des vollständigen Datensatzes überprüfen [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![Vorhersage vollständige Daten](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![Vorhersage für vollständige Daten](../../../../translated_images/de/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Sehr schöne Plots, die ein Modell mit guter Genauigkeit zeigen. Gut gemacht!
+
+
+Mithilfe des Diagramms der gesamten Zeitreihe können Sie Zeiträume erkennen, in denen das Modell Änderungen der Last nicht erfasst. Der MAPE-Wert umfasst auch die Trainingsdaten. Verwenden Sie daher den separaten Testwert, um zu beurteilen, wie gut das Modell spätere Stunden prognostiziert hat.
 
 ---
 
 ## 🚀Herausforderung
 
-- Versuche, die Hyperparameter (Gamma, C, Epsilon) beim Erstellen des Modells anzupassen und die Daten zu bewerten, um herauszufinden, welche Hyperparameter die besten Ergebnisse auf den Testdaten liefern. Weitere Informationen zu diesen Hyperparametern findest du in der [Dokumentation hier](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Versuche, verschiedene Kernel-Funktionen für das Modell zu verwenden und analysiere deren Leistung auf dem Datensatz. Eine hilfreiche Dokumentation findest du [hier](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Versuche, verschiedene Werte für `timesteps` zu verwenden, damit das Modell zurückblicken kann, um Vorhersagen zu treffen.
+- Halten Sie den letzten Teil des Trainingszeitraums zur Validierung zurück, um verschiedene Einstellungen auszuprobieren. Trainieren Sie mit dem früheren Teil und verwenden Sie die Validierungsstunden, um gamma, C und epsilon auszuwählen. Behalten Sie den Testzeitraum für eine abschließende Überprüfung nach der Auswahl Ihrer Einstellungen zurück. [Weitere Informationen zu diesen Hyperparametern](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Probieren Sie verschiedene Kernel-Funktionen für das Modell aus und analysieren Sie ihre Leistung mit dem Datensatz. Ein hilfreiches Dokument finden Sie [hier](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Versuchen Sie, verschiedene Werte für `timesteps` zu verwenden, um festzulegen, wie weit das Modell für eine Vorhersage zurückblicken soll.
 
-## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Diese Lektion sollte die Anwendung von SVR für die Zeitreihenprognose einführen. Um mehr über SVR zu erfahren, kannst du [diesen Blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/) lesen. Diese [Dokumentation zu scikit-learn](https://scikit-learn.org/stable/modules/svm.html) bietet eine umfassendere Erklärung zu SVMs im Allgemeinen, [SVRs](https://scikit-learn.org/stable/modules/svm.html#regression) und auch andere Implementierungsdetails wie die verschiedenen [Kernel-Funktionen](https://scikit-learn.org/stable/modules/svm.html#kernel-functions), die verwendet werden können, und deren Parameter.
+Diese Lektion sollte die Anwendung von SVR für Zeitreihenprognosen vorstellen. Weitere Informationen zu SVR finden Sie in [diesem Blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Diese [Dokumentation zu scikit-learn](https://scikit-learn.org/stable/modules/svm.html) bietet eine ausführlichere Erklärung zu SVMs im Allgemeinen, [SVRs](https://scikit-learn.org/stable/modules/svm.html#regression) sowie weiteren Implementierungsdetails, etwa zu den verschiedenen [Kernel-Funktionen](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) und ihren Parametern.
 
 ## Aufgabe
 
 [Ein neues SVR-Modell](assignment.md)
 
-## Credits
 
-[^1]: Der Text, Code und die Ausgabe in diesem Abschnitt wurden von [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD) beigetragen.  
-[^2]: Der Text, Code und die Ausgabe in diesem Abschnitt wurden aus [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA) übernommen.
+
+## Danksagungen
+
+
+[^1]: Der Text, der Code und die Ausgabe in diesem Abschnitt wurden beigesteuert von [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Der Text, der Code und die Ausgabe in diesem Abschnitt wurden übernommen aus [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

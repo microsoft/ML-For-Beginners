@@ -1,26 +1,28 @@
-## Mokytojams
+## Pedagogams
 
-Ar norėtumėte naudoti šią mokymo programą savo klasėje? Prašome jaustis laisvai!
+Ar norėtumėte naudoti šią mokymo programą savo klasėje? Drąsiai!
 
-Iš tiesų, galite ją naudoti tiesiog GitHub platformoje, naudodamiesi GitHub Classroom.
+Tiesą sakant, galite ją naudoti tiesiog „GitHub“, pasitelkę „GitHub Classroom“.
 
-Tam sukurkite šio saugyklos (repo) šaką (fork). Jums reikės sukurti saugyklą kiekvienai pamokai, todėl reikės kiekvieną aplanką atskirti į atskirą saugyklą. Tokiu būdu [GitHub Classroom](https://classroom.github.com/classrooms) galės atskirai valdyti kiekvieną pamoką.
+Norėdami tai padaryti, sukurkite šios saugyklos atšaką. Turėsite sukurti po saugyklą kiekvienai pamokai, todėl kiekvieną aplanką reikės išskleisti į atskirą saugyklą. Taip, [„GitHub Classroom“](https://classroom.github.com/classrooms) galės atskirai įkelti kiekvieną pamoką. 
 
-Šios [išsamios instrukcijos](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) suteiks jums supratimą, kaip sukurti klasę.
+Šios [išsamios instrukcijos](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) padės suprasti, kaip sukonfigūruoti savo klasę.
 
-## Naudojimasis saugykla tokią, kokia ji yra
+## Naudojimasis tokia saugykla, kokia yra
 
-Jei norite naudoti šią saugyklą tokią, kokia ji yra ir neplanuojate naudotis GitHub Classroom, tai taip pat galima padaryti. Reikės su studentais susitarti, kurią pamoką nagrinėti kartu.
+Jei norėtumėte naudoti šią saugyklą tokią, kokia ji yra, nenaudodami „GitHub Classroom“, tai taip pat įmanoma. Turėtumėte susitarti su mokiniais, kurią pamoką kartu atliksite.
 
-Internetiniame formate (Zoom, Teams ar kitame) galite sukurti atskiras grupes viktorinoms ir padėti mokiniams pasiruošti mokytis. Tada pakvieskite studentus dalyvauti viktorinose ir pateikti atsakymus kaip „issues“ tam tikru metu. Jei norite, kad studentai dirbtų bendradarbiaudami atvirai, galite taip pat padaryti su užduotimis.
+Paprašykite Python bloknotus naudojančių mokinių naudoti Python 3.11 arba naujesnę versiją ir įdiegti kurso paketus iš saugyklos šakninio katalogo naudodami `python -m pip install -r requirements.txt`. R pamokoms įdiekite paketus, išvardytus faile `r-packages.txt` naudodami `pak`; [Darbo pradžios vadove](README.md#getting-started) pateiktos komandos abiem aplinkoms. Kai kurioms pamokoms taip pat reikia duomenų rinkinio arba papildomo paketo, nurodyto tos pamokos faile README.
 
-Jei pageidaujate privatesnio formato, paprašykite studentų atšakoti programą, pamoka po pamokos, į savo GitHub saugyklas kaip privačias saugyklas ir suteikti jums prieigą. Tada jie gali atlikti viktorinas ir užduotis privačiai bei pateikti jas jums per issues jūsų klasės saugykloje.
+Mokant internetu (per „Zoom“, „Teams“ ar kitą platformą) galite sudaryti atskirus kambarius viktorinoms ir padėti mokiniams pasiruošti mokytis. Tada pakvieskite mokinius atlikti viktorinas ir iki nurodyto laiko pateikti atsakymus kaip „issues“. Jei norite, taip pat galite organizuoti užduotis, kad mokiniai galėtų bendradarbiauti viešai.
 
-Yra daug būdų, kaip tai galima organizuoti internetinėje klasėje. Prašome pranešti, kas jums labiausiai tinka!
+Jei pageidaujate privatesnio formato, paprašykite mokinių išsišakoti mokymo programą po vieną pamoką ir kiekvieną pamoką laikyti savo privačioje „GitHub“ saugykloje, o jums suteikti prieigą. Tada jie galės privačiai atlikti viktorinas ir užduotis bei pateikti jas jums per „issues“ jūsų klasės saugykloje.
 
-## Prašome pasidalinti savo nuomone!
+Yra daug būdų, kaip tai pritaikyti internetinėms pamokoms. Praneškite mums, kas jums labiausiai tinka!
 
-Mes norime, kad ši mokymo programa būtų naudinga jums ir jūsų mokiniams. Prašome pateikti mums [atsiliepimų](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Pasidalykite savo nuomone!
+
+Norime, kad ši mokymo programa būtų naudinga jums ir jūsų mokiniams. Prašome pateikti [atsiliepimų](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

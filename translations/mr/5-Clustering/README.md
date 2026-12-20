@@ -1,31 +1,31 @@
 # मशीन लर्निंगसाठी क्लस्टरिंग मॉडेल्स
 
-क्लस्टरिंग ही एक मशीन लर्निंगची कार्य आहे जिथे सारखे दिसणारे ऑब्जेक्ट्स शोधून त्यांना क्लस्टर्स म्हणणाऱ्या गटांमध्ये विभागले जाते. मशीन लर्निंगमधील इतर पद्धतींपेक्षा क्लस्टरिंग वेगळी आहे कारण येथे गोष्टी आपोआप घडतात, खऱ्या अर्थाने ही supervised learning च्या उलट आहे असे म्हणायला हरकत नाही.
+क्लस्टरिंग हे मशीन लर्निंगमधील असे कार्य आहे ज्यात एकमेकांसारख्या वस्तू शोधून त्यांना क्लस्टर नावाच्या गटांमध्ये एकत्र केले जाते. मशीन लर्निंगमधील इतर पद्धतींपेक्षा क्लस्टरिंग वेगळे आहे, कारण यात सर्व काही आपोआप घडते; खरे तर, याला पर्यवेक्षित शिक्षणाच्या अगदी उलट म्हणणे योग्य ठरेल.
 
-## स्थानिक विषय: नायजेरियन प्रेक्षकांच्या संगीत आवडीनुसार क्लस्टरिंग मॉडेल्स 🎧
+## प्रादेशिक विषय: नायजेरियन प्रेक्षकांच्या संगीत अभिरुचीसाठी क्लस्टरिंग मॉडेल्स 🎧
 
-नायजेरियाच्या विविध प्रेक्षकांची संगीत आवडही वेगवेगळी आहे. Spotify वरून स्क्रॅप केलेल्या डेटाचा वापर करून (या [आलेखाद्वारे](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421) प्रेरित होऊन), नायजेरियामध्ये लोकप्रिय असलेल्या काही संगीताचा आढावा घेऊया. या डेटासेटमध्ये विविध गाण्यांचे 'danceability' स्कोर, 'acousticness', आवाजाचा तीव्रता, 'speechiness', लोकप्रियता आणि ऊर्जा यांची माहिती आहे. या डेटामध्ये नमुने शोधणे मनोरंजक ठरेल!
+नायजेरियातील विविधतेने नटलेल्या प्रेक्षकांच्या संगीताच्या आवडीनिवडीही विविध आहेत. Spotify वरून स्क्रॅप केलेला डेटा वापरून (यापासून प्रेरित [हा लेख](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), चला नायजेरियात लोकप्रिय असलेल्या काही संगीताकडे पाहूया. या डेटासेटमध्ये विविध गाण्यांच्या ‘डान्सेबिलिटी’ स्कोअर, ‘अकौस्टिकनेस’, लाउडनेस, ‘स्पीचीनेस’, लोकप्रियता आणि ऊर्जेबद्दलचा डेटा आहे. या डेटामधील नमुने शोधणे रंजक ठरेल!
 
-![एका टर्नटेबलचा फोटो](../../../translated_images/mr/turntable.f2b86b13c53302dc.webp)
+![एक टर्नटेबल](../../../translated_images/mr/turntable.f2b86b13c53302dc.webp)
 
-> <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">मार्सेला लासकोस्की</a> यांनी <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">अनस्प्लॅशवर</a> घेतलेला फोटो
+> छायाचित्र: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> यांचे <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash वर</a>
   
-या धड्यांच्या मालिकेत, तुम्हाला क्लस्टरिंग तंत्रांचा वापर करून डेटाचे नवीन प्रकाराने विश्लेषण करायला शिकवले जाईल. जेव्हा तुमच्या डेटासेटमध्ये लेबले नसतात तेव्हा क्लस्टरिंग विशेष प्रभावी ठरते. जर लेबले असतील, तर तुम्हाला आधीच्या धड्यांमध्ये शिकवलेल्या वर्गीकरण तंत्रांचा जास्त फायदा होऊ शकतो. पण जेव्हा तुम्हाला अनलेबल केलेला डेटा गटात विभागायचा असेल, तेव्हा क्लस्टरिंग वापरून नमुने शोधणे खूपच उपयुक्त आहे.
+धड्यांच्या या मालिकेत, क्लस्टरिंग तंत्रांचा वापर करून डेटाचे विश्लेषण करण्याचे नवे मार्ग तुम्हाला समजतील. तुमच्या डेटासेटमध्ये लेबल्स नसतील तेव्हा क्लस्टरिंग विशेषतः उपयुक्त ठरते. लेबल्स असतील, तर मागील धड्यांमध्ये शिकलेल्या वर्गीकरणासारख्या तंत्रांचा अधिक उपयोग होऊ शकतो. परंतु लेबल नसलेल्या डेटाचे गट करण्याची गरज असेल, तेव्हा नमुने शोधण्याचा क्लस्टरिंग हा उत्तम मार्ग आहे.
 
-> कार्य करण्यासाठी क्लस्टरिंग मॉडेल्ससह काम शिकण्यास मदत करणाऱ्या कमी कोडिंगच्या उपयुक्त साधनांचा वापर करा. या कार्यासाठी [Azure ML वापरून पाहा](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> क्लस्टरिंग मॉडेल्ससोबत काम करण्याबद्दल शिकण्यास मदत करणारी काही उपयुक्त लो-कोड साधने आहेत. या कामासाठी [Azure ML वापरून पाहा](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## धडे
 
 1. [क्लस्टरिंगची ओळख](1-Visualize/README.md)
 2. [K-Means क्लस्टरिंग](2-K-Means/README.md)
 
-## श्रेय
+## आभार
 
-हे धडे 🎶 [जेन लूपर](https://www.twitter.com/jenlooper) यांनी लिहिले असून यासाठी [ऋषित डागळी](https://rishit_dagli/) आणि [मुहम्मद साकिब खान इनान](https://twitter.com/Sakibinan) यांनी उपयुक्त अभिप्राय दिले.
+हे धडे 🎶 यांच्या सहकार्याने लिहिले [Jen Looper](https://www.twitter.com/jenlooper) आणि उपयुक्त परीक्षण केले [Rishit Dagli](https://twitter.com/rishit_dagli) आणि [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[नायजेरियन गाणी](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) हा डेटासेट कॅगल वरून Spotify वरून स्क्रॅप करून मिळविला गेला आहे.
+हा [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) डेटासेट Kaggle वरून मिळवला असून, तो Spotify वरून स्क्रॅप केलेला आहे.
 
-या धड्याच्या निर्मितीस मदत करणारे उपयुक्त K-Means उदाहरणांमध्ये हा [अयर्स (iris) शोध](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), हा [प्रास्ताविक नोटबुक](https://www.kaggle.com/prashant111/k-means-clustering-with-python), आणि हे [काल्पनिक NGO उदाहरण](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering) यांचा समावेश आहे.
+हा धडा तयार करण्यात मदत करणाऱ्या उपयुक्त K-Means उदाहरणांमध्ये हे समाविष्ट आहे: [iris चा अभ्यास](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)हे [प्रास्ताविक नोटबुक](https://www.kaggle.com/prashant111/k-means-clustering-with-python)आणि Kaggle वापरकर्ता ankandash यांचे काल्पनिक NGO उदाहरण, जे आता उपलब्ध नाही.
 
 ---
 

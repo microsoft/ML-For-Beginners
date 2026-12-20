@@ -1,105 +1,105 @@
-# Sissejuhatus loomuliku keele töötlemisse
+# Sissejuhatus loomuliku keele töötlusse
 
-See õppetund hõlmab lühikest ajalugu ja olulisi mõisteid *loomuliku keele töötlemisest*, mis on *arvutilingvistika* alavaldkond.
+See õppetund annab lühikese ülevaate ajaloost ja olulistest mõistetest valdkonnas *loomuliku keele töötlus*, alamvaldkonnas *arvutuslingvistika*.
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Sissejuhatus
 
-NLP (loomuliku keele töötlemine), nagu seda tavaliselt nimetatakse, on üks tuntumaid valdkondi, kus masinõpet on rakendatud ja kasutatud tootmistarkvaras.
+NLP, nagu seda tavaliselt nimetatakse, on üks tuntumaid valdkondi, kus masinõpet on rakendatud ja tootmistarkvaras kasutatud&#46;
 
-✅ Kas oskad nimetada tarkvara, mida sa iga päev kasutad ja milles tõenäoliselt on integreeritud NLP? Mis saab sinu tekstitöötlusprogrammidest või mobiilirakendustest, mida sa regulaarselt kasutad?
+✅ Kas oskad nimetada tarkvara, mida kasutad iga päev ja millesse on tõenäoliselt NLP põimitud? Aga tekstitöötlusprogrammid või mobiilirakendused, mida regulaarselt kasutad?
 
-Sa õpid:
+Sa õpid järgmist&#58;
 
-- **Keelte idee**. Kuidas keeled arenesid ja millised on olnud peamised uurimisvaldkonnad.
-- **Mõisted ja definitsioonid**. Sa õpid ka definitsioone ja mõisteid selle kohta, kuidas arvutid teksti töötlevad, sealhulgas lauseparsimist, grammatikat ning nimisõnade ja tegusõnade tuvastamist. Selles õppetunnis on mõned kodeerimisülesanded ja tutvustatakse mitmeid olulisi mõisteid, mida sa õpid hiljem kodeerima järgmistes õppetundides.
+- **Keelte idee**. Kuidas keeled arenesid ja millised on olnud peamised uurimisvaldkonnad&#46;
+- **Määratlused ja mõisted**. Õpid ka määratlusi ja mõisteid selle kohta, kuidas arvutid teksti töötlevad, sealhulgas sõelumine, grammatika ning nimisõnade ja tegusõnade tuvastamine&#46; Selles õppetunnis on mõned kodeerimisülesanded ning tutvustatakse mitut olulist mõistet, mille kohta õpid koodi kirjutama hilisemates õppetundides&#46;
 
-## Arvutilingvistika
+## Arvutuslingvistika
 
-Arvutilingvistika on aastakümnete pikkune uurimis- ja arendusvaldkond, mis uurib, kuidas arvutid saavad töötada keeltega, neid mõista, tõlkida ja nendega suhelda. Loomuliku keele töötlemine (NLP) on seotud valdkond, mis keskendub sellele, kuidas arvutid saavad töödelda 'loomulikke', ehk inimkeeli.
+Arvutuslingvistika on aastakümneid kestnud uurimis&#45; ja arendusvaldkond, mis uurib, kuidas arvutid saavad keeltega töötada ning neid isegi mõista, tõlkida ja nendes suhelda&#46; Loomuliku keele töötlus (NLP) on seotud valdkond, mis keskendub sellele, kuidas arvutid saavad töödelda „loomulikke“ ehk inimkeeli&#46;
 
-### Näide - telefoni dikteerimine
+### Näide – telefoni dikteerimine
 
-Kui oled kunagi dikteerinud oma telefonile teksti asemel või küsinud virtuaalselt assistendilt küsimuse, siis sinu kõne on muudetud tekstivormiks ja seejärel töödeldud või *parsitud* keeles, mida sa rääkisid. Tuvastatud märksõnad töödeldi seejärel formaadiks, mida telefon või assistent suudaks mõista ja millele reageerida.
+Kui oled kunagi teksti sisestamise asemel telefonile dikteerinud või virtuaalabilisele küsimuse esitanud, teisendati sinu kõne tekstiks ja seejärel töödeldi seda või *sõeluti* sinu räägitud keelest&#46; Tuvastatud märksõnad töödeldi seejärel vormingusse, millest telefon või abiline sai aru ja mille põhjal tegutseda&#46;
 
 ![mõistmine](../../../../translated_images/et/comprehension.619708fc5959b0f6.webp)
-> Tõeline keeleline mõistmine on keeruline! Pilt autorilt [Jen Looper](https://twitter.com/jenlooper)
+> Tõeline keeleline mõistmine on keeruline! Pildi autor [Jen Looper](https://twitter.com/jenlooper)
 
-### Kuidas on see tehnoloogia võimalik?
+### Kuidas see tehnoloogia võimalikuks saab?
 
-See on võimalik, kuna keegi kirjutas selleks arvutiprogrammi. Mõned aastakümned tagasi ennustasid ulmekirjanikud, et inimesed räägivad peamiselt oma arvutitega ja arvutid mõistavad alati täpselt, mida nad mõtlevad. Kahjuks osutus see probleem raskemaks, kui paljud ette kujutasid, ja kuigi see on tänapäeval palju paremini mõistetav probleem, on 'täiusliku' loomuliku keele töötlemise saavutamisel märkimisväärseid väljakutseid, eriti lause tähenduse mõistmisel. See on eriti keeruline probleem, kui tegemist on huumori mõistmise või emotsioonide, nagu sarkasmi, tuvastamisega lauses.
+See on võimalik, sest keegi kirjutas selleks arvutiprogrammi&#46; Mõned ulmekirjanikud ennustasid aastakümneid tagasi, et inimesed räägivad enamasti oma arvutitega ja arvutid saavad alati täpselt aru, mida nad mõtlevad&#46; Kahjuks osutus see arvatust keerulisemaks probleemiks&#46; Kuigi tänapäeval mõistetakse seda palju paremini, on lause tähenduse mõistmisel „täiusliku“ loomuliku keele töötluse saavutamiseks endiselt märkimisväärseid takistusi&#46; Eriti keeruline on mõista huumorit või tuvastada lauses selliseid emotsioone nagu sarkasm&#46;
 
-Praegu võid meenutada koolitunde, kus õpetaja käsitles lause grammatilisi osi. Mõnes riigis õpetatakse grammatikat ja lingvistikat eraldi õppeainena, kuid paljudes riikides on need teemad osa keele õppimisest: kas esimest keelt algkoolis (lugemise ja kirjutamise õppimine) ja võib-olla teist keelt põhikoolis või keskkoolis. Ära muretse, kui sa ei ole ekspert nimisõnade ja tegusõnade või määrsõnade ja omadussõnade eristamisel!
+Võib&#45;olla meenub sulle nüüd koolitund, kus õpetaja käsitles lause grammatilisi osi&#46; Mõnes riigis õpetatakse õpilastele grammatikat ja lingvistikat eraldi ainena, kuid paljudes riikides käsitletakse neid teemasid keeleõppe osana&#58; kas algkoolis esimese keele õppimisel (lugema ja kirjutama õppimine) ja võib&#45;olla põhikooli vanemas astmes või keskkoolis teise keele õppimisel&#46; Ära muretse, kui sa ei oska nimisõnu tegusõnadest või määrsõnu omadussõnadest eristada!
 
-Kui sul on raskusi *lihtoleviku* ja *kestev oleviku* erinevuse mõistmisega, siis sa ei ole üksi. See on keeruline asi paljudele inimestele, isegi keele emakeelena rääkijatele. Hea uudis on see, et arvutid on väga head formaalsete reeglite rakendamisel, ja sa õpid kirjutama koodi, mis suudab lauset *parsida* sama hästi kui inimene. Suurem väljakutse, mida sa hiljem uurid, on lause *tähenduse* ja *meeleolu* mõistmine.
+Kui sul on raske eristada *lihtolevikku* ja *kestvat olevikku*, pole sa üksi&#46; See valmistab raskusi paljudele inimestele, isegi keele emakeelena kõnelejatele&#46; Hea uudis on see, et arvutid oskavad väga hästi formaalseid reegleid rakendada ning sa õpid kirjutama koodi, mis suudab *sõeluda* lauset sama hästi kui inimene&#46; Suurem väljakutse, mida hiljem uurid, on lause *tähenduse*, ja *sentimendi*, mõistmine&#46;
 
-## Eeldused
+## Eelteadmised
 
-Selle õppetunni peamine eeldus on oskus lugeda ja mõista selle õppetunni keelt. Siin ei ole matemaatilisi probleeme ega võrrandeid lahendamiseks. Kuigi algne autor kirjutas selle õppetunni inglise keeles, on see tõlgitud ka teistesse keeltesse, nii et sa võid lugeda tõlget. On näiteid, kus kasutatakse mitmeid erinevaid keeli (et võrrelda erinevate keelte grammatikareegleid). Need ei ole *tõlgitud*, kuid selgitav tekst on, nii et tähendus peaks olema selge.
+Selle õppetunni peamine eeldus on oskus lugeda ja mõista selle keelt&#46; Lahendamist vajavaid matemaatikaülesandeid ega võrrandeid pole&#46; Kuigi algne autor kirjutas selle õppetunni inglise keeles, on see tõlgitud ka teistesse keeltesse, nii et võid lugeda tõlget&#46; Näidetes kasutatakse mitut eri keelt (eri keelte grammatikareeglite võrdlemiseks)&#46; Neid *ei ole* tõlgitud, kuid selgitav tekst on tõlgitud, nii et tähendus peaks olema arusaadav&#46;
 
-Kodeerimisülesannete jaoks kasutad Pythonit ja näited on kirjutatud Python 3.8 keeles.
+Kodeerimisülesannetes kasutad Pythoni ning näidetes kasutatakse Python 3&#46;8 versiooni&#46;
 
-Selles osas vajad ja kasutad:
+Selles jaotises läheb sul vaja järgmist ja kasutad seda&#58;
 
-- **Python 3 mõistmine**. Programmeerimiskeele mõistmine Python 3-s, see õppetund kasutab sisendit, tsükleid, failide lugemist, massiive.
-- **Visual Studio Code + laiendus**. Kasutame Visual Studio Code'i ja selle Python laiendust. Võid kasutada ka endale sobivat Python IDE-d.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) on lihtsustatud tekstitöötluse teek Pythonile. Järgi TextBlobi veebisaidil toodud juhiseid, et see oma süsteemi installida (installi ka korpused, nagu allpool näidatud):
+- **Pythoni 3 tundmine**.  Programmeerimiskeele Python 3 tundmine; selles õppetunnis kasutatakse sisendit, tsükleid, failide lugemist ja massiive&#46;
+- **Visual Studio Code &#43; laiendus**. Kasutame Visual Studio Code’i ja selle Pythoni laiendust&#46; Võid kasutada ka enda valitud Pythoni IDE&#45;d&#46;
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) on Pythoni lihtsustatud tekstitöötlusteek&#46; Järgi TextBlobi veebisaidil olevaid juhiseid selle oma süsteemi installimiseks (paigalda ka korpused, nagu allpool näidatud):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Näpunäide: Pythonit saab otse käivitada VS Code keskkondades. Vaata [dokumentatsiooni](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) lisainfo saamiseks.
+> 💡 Nõuanne&#58; saad Pythoni käivitada otse VS Code’i keskkondades&#46; Lisateavet leiad [dokumentatsioonist](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) lisateavet&#46;
 
-## Masinatega rääkimine
+## Masinatega suhtlemine
 
-Inimkeele mõistmise õpetamise ajalugu arvutitele ulatub aastakümnete taha ja üks esimesi teadlasi, kes loomuliku keele töötlemist uuris, oli *Alan Turing*.
+Arvutite inimkeelt mõistma panemise ajalugu ulatub aastakümnete taha ning üks esimesi teadlasi, kes loomuliku keele töötlust käsitles, oli *Alan Turing*.
 
-### 'Turingi test'
+### „Turingi test“
 
-Kui Turing uuris *tehisintellekti* 1950ndatel, mõtles ta, kas vestlustesti võiks anda inimesele ja arvutile (kirjaliku suhtluse kaudu), kus vestluses osalev inimene ei ole kindel, kas ta suhtleb teise inimese või arvutiga.
+Uurides *tehisintellekti* 1950&#46; aastatel mõtles Turing, kas inimesele ja arvutile saaks korraldada vestlusliku testi (kirjaliku kirjavahetuse teel) nii, et vestluses osalev inimene ei teaks, kas ta suhtleb teise inimese või arvutiga&#46;
 
-Kui pärast teatud pikkusega vestlust ei suuda inimene kindlaks teha, kas vastused pärinevad arvutist või mitte, siis kas arvutit võiks pidada *mõtlevaks*?
+Kui inimene ei suudaks pärast teatava pikkusega vestlust kindlaks teha, kas vastused pärinevad arvutilt või mitte, kas saaks siis öelda, et arvuti *mõtleb*?
 
-### Inspiratsioon - 'imiteerimismäng'
+### Inspiratsioon – „jäljendamismäng“
 
-Selle idee sai ta peomängust nimega *Imiteerimismäng*, kus küsitleja on üksi ruumis ja peab kindlaks tegema, kes kahest inimesest (teises ruumis) on mees ja kes naine. Küsitleja saab saata märkmeid ja peab mõtlema küsimusi, mille kirjalikud vastused paljastavad salapärase inimese soo. Muidugi püüavad teises ruumis olevad mängijad küsitlejat eksitada, vastates küsimustele viisil, mis segab või eksitab küsitlejat, samal ajal andes vastuste näol ausa mulje.
+Selle idee aluseks oli seltskonnamäng nimega *Jäljendamismäng* kus küsitleja on üksi toas ja peab kindlaks tegema, kumb kahest inimesest (teises toas) on mees ja kumb naine&#46; Küsitleja saab saata kirjalikke küsimusi ning peab püüdma leida küsimusi, mille kirjalikud vastused paljastavad salapärase inimese soo&#46; Loomulikult püüavad teises toas olevad mängijad küsitlejat vastustega eksitada või segadusse ajada, jättes samal ajal mulje, et vastavad ausalt&#46;
 
-### Eliza loomine
+### Eliza arendamine
 
-1960ndatel töötas MIT teadlane *Joseph Weizenbaum* välja [*Eliza*](https://wikipedia.org/wiki/ELIZA), arvutiterapeudi, kes küsis inimeselt küsimusi ja jättis mulje, et mõistab nende vastuseid. Kuid kuigi Eliza suutis lauset parsida ja tuvastada teatud grammatilisi konstruktsioone ja märksõnu, et anda mõistlik vastus, ei saanud öelda, et ta *mõistab* lauset. Kui Elizale esitati lause formaadis "**Ma olen** <u>kurb</u>", võis ta lause sõnu ümber korraldada ja asendada, et moodustada vastus "Kui kaua olete **olnud** <u>kurb</u>".
+1960&#46; aastatel töötas üks MIT&#45;i teadlane nimega *Joseph Weizenbaum* välja [*Eliza*](https://wikipedia.org/wiki/ELIZA), arvutist „terapeudi“, kes esitas inimesele küsimusi ja jättis mulje, et mõistab tema vastuseid&#46; Kuigi Eliza oskas lauset sõeluda ning tuvastada teatud grammatilisi konstruktsioone ja märksõnu, et anda mõistlikuna näiv vastus, ei saa öelda, et ta oleks lausest *aru saanud* &#46; Kui Elizale esitati lause kujul "**Ma olen** <u>kurb</u>“, võis ta lauses sõnu ümber järjestada ja asendada, et moodustada vastus „Kui kaua oled **sa olnud** <u>kurb“&#46; Nii jäi mulje, et Eliza mõistis ütlust ja esitas jätkuküsimuse, kuigi tegelikult muutis ta aega ja lisas mõned sõnad&#46; Kui Eliza ei suutnud tuvastada märksõna, millele tal oli vastus, andis ta selle asemel juhusliku vastuse, mis võis sobida paljude erinevate ütlustega&#46; Elizat oli lihtne haneks tõmmata&#58; näiteks kui kasutaja kirjutas</u>". 
 
-See jättis mulje, et Eliza mõistis väidet ja esitas järelküsimuse, kuigi tegelikult muutis ta aega ja lisas mõned sõnad. Kui Eliza ei suutnud tuvastada märksõna, millele tal oli vastus, andis ta selle asemel juhusliku vastuse, mis võis sobida paljudele erinevatele väidetele. Elizat oli lihtne petta, näiteks kui kasutaja kirjutas "**Sa oled** <u>jalgratas</u>", võis ta vastata "Kui kaua olen **olnud** <u>jalgratas</u>?", selle asemel et anda mõistlikum vastus.
+See jättis mulje, et Eliza mõistis väidet ja esitas jätkuküsimuse, kuigi tegelikult muutis ta aega ja lisas mõned sõnad&#46; Kui Eliza ei suutnud tuvastada märksõna, millele tal oli vastus, andis ta selle asemel juhusliku vastuse, mis võis sobida paljude erinevate ütlustega&#46; Elizat oli lihtne haneks tõmmata&#58; näiteks kui kasutaja kirjutas "**Sa oled** üks <u>jalgratas</u>“, võis ta vastata „Kui kaua olen **ma olnud** üks <u>jalgratas</u>?“, selle asemel et anda läbimõeldum vastus&#46;
 
-[![Vestlus Elizaga](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Vestlus Elizaga")
+[![Vestlus Elizaga](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot originaalsest ELIZA programmist
+> 🎥 Algse ELIZA programmi tutvustava video vaatamiseks klõpsa ülaloleval pildil
 
-> Märkus: Sa saad lugeda Eliza algset kirjeldust, mis avaldati [1966. aastal](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract), kui sul on ACM konto. Alternatiivselt loe Elizast [wikipedia](https://wikipedia.org/wiki/ELIZA) lehel.
+> Märkus&#58; ACM&#45;i kontoga saad lugeda algset kirjeldust [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) mis avaldati 1966&#46; aastal&#46; Teise võimalusena saad Eliza kohta lugeda [Vikipeediast](https://wikipedia.org/wiki/ELIZA)
 
-## Harjutus - lihtsa vestlusbot'i kodeerimine
+## Harjutus – lihtsa vestlusroboti kirjutamine
 
-Vestlusbot, nagu Eliza, on programm, mis kutsub kasutajat sisestama ja jätab mulje, et mõistab ja vastab intelligentselt. Erinevalt Elizast ei ole meie bot'il mitmeid reegleid, mis annaksid talle intelligentse vestluse mulje. Selle asemel on meie bot'il ainult üks võime: vestlust jätkata juhuslike vastustega, mis võivad sobida peaaegu igas triviaalvestluses.
+Vestlusrobot, näiteks Eliza, on programm, mis küsib kasutajalt sisendit ning näib seda mõistvat ja arukalt vastavat&#46; Erinevalt Elizast pole meie robotil mitut reeglit, mis jätaksid mulje arukast vestlusest&#46; Selle asemel oskab meie robot ainult vestlust jätkata juhuslike vastustega, mis võivad sobida peaaegu igasse lihtsasse vestlusse&#46;
 
 ### Plaan
 
-Sinu sammud vestlusbot'i loomisel:
+Vestlusroboti loomise etapid&#58;
 
-1. Prindi juhised, mis annavad kasutajale teada, kuidas bot'iga suhelda
+1. Kuva juhised, mis selgitavad kasutajale, kuidas robotiga suhelda
 2. Alusta tsüklit
-   1. Võta kasutaja sisend
-   2. Kui kasutaja on palunud väljuda, siis lõpeta
-   3. Töötle kasutaja sisend ja määra vastus (antud juhul on vastus juhuslik valik võimalike üldiste vastuste loendist)
-   4. Prindi vastus
-3. Mine tagasi 2. sammu juurde
+   1. Võta vastu kasutaja sisend
+   2. Kui kasutaja soovib väljuda, siis lõpeta
+   3. Töötle kasutaja sisendit ja määra vastus (antud juhul valitakse vastus juhuslikult võimalike üldiste vastuste loendist)
+   4. Kuva vastus
+3. naase 2&#46; sammu juurde
 
-### Bot'i loomine
+### Roboti loomine
 
-Loome bot'i järgmisena. Alustame fraaside määratlemisest.
+Loome nüüd roboti&#46; Alustame mõne fraasi määratlemisest&#46;
 
-1. Loo see bot ise Pythonis, kasutades järgmisi juhuslikke vastuseid:
+1. Loo see robot ise Pythonis, kasutades järgmisi juhuslikke vastuseid&#58;
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Loome bot'i järgmisena. Alustame fraaside määratlemisest.
                         "Did you catch the game last night?"]
     ```
 
-    Siin on näidisväljund, mis juhendab sind (kasutaja sisend on ridadel, mis algavad `>`):
+    Siin on näidisväljund, millest juhinduda (kasutaja sisend on ridadel, mis algavad tekstiga `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -135,36 +135,38 @@ Loome bot'i järgmisena. Alustame fraaside määratlemisest.
 
     Üks võimalik lahendus ülesandele on [siin](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Peatu ja mõtle
+    ✅ Stop and consider
 
-    1. Kas arvad, et juhuslikud vastused suudaksid kedagi 'petta', et bot tegelikult mõistab neid?
-    2. Milliseid funktsioone vajaks bot, et olla tõhusam?
-    3. Kui bot suudaks tõesti 'mõista' lause tähendust, kas ta peaks ka 'mäletama' eelmiste lausete tähendust vestluses?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
 ## 🚀Väljakutse
 
-Vali üks ülaltoodud "peatu ja mõtle" elementidest ja proovi kas seda koodis rakendada või kirjuta lahendus paberil, kasutades pseudokoodi.
+Vali üks ülaltoodud „peatu ja mõtle“ element ning proovi see kas koodis teostada või kirjuta lahendus paberile pseudokoodi abil&#46;
 
-Järgmises õppetunnis õpid mitmeid teisi lähenemisviise loomuliku keele parsimisele ja masinõppele.
+Järgmises õppetunnis saad teada veel mitmest loomuliku keele sõelumise ja masinõppe meetodist&#46;
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-Vaata allpool toodud viiteid, et saada lisalugemiseks võimalusi.
+Tutvu allolevate viidetega lisalugemiseks&#46;
 
 ### Viited
 
-1. Schubert, Lenhart, "Computational Linguistics", *The Stanford Encyclopedia of Philosophy* (Kevad 2020 väljaanne), Edward N. Zalta (toim.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "About WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
+1. Schubert, Lenhart, „Arvutuslingvistika“, *Stanfordi filosoofiaentsüklopeedia* (2020&#46; aasta kevadväljaanne), Edward N. Zalta (toim&#46;), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Princetoni ülikool „Teave WordNeti kohta&#46;“ [WordNet](https://wordnet.princeton.edu/)&#46; Princetoni ülikool&#46; 2010&#46; 
 
 ## Ülesanne 
 
-[Otsi bot'i](assignment.md)
+[Otsi vestlusrobotit](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

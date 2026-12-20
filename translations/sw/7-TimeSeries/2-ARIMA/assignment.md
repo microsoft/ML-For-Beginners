@@ -2,15 +2,16 @@
 
 ## Maelekezo
 
-Sasa kwa kuwa umeunda modeli ya ARIMA, unda nyingine mpya kwa kutumia data mpya (jaribu mojawapo ya [seti za data kutoka Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Eleza kazi yako katika daftari, onyesha data na modeli yako, na pima usahihi wake kwa kutumia MAPE.
+Sasa kwa kuwa umeunda modeli ya ARIMA, unda nyingine kwa kutumia data mpya (jaribu mojawapo ya [seti hizi za data kutoka Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html). Ongeza maelezo kuhusu kazi yako ndani ya daftari, onyesha data na modeli yako kwa vielelezo, na ujaribu usahihi wake kwa kutumia MAPE.
+## Vigezo vya tathmini
 
-## Rubric
-
-| Vigezo   | Bora Zaidi                                                                                                         | Inayotosheleza                                         | Inayohitaji Kuboresha              |
-| -------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ---------------------------------- |
-|          | Daftari linaonyeshwa likiwa na modeli mpya ya ARIMA iliyojengwa, kupimwa na kuelekezwa kwa vielelezo na usahihi uliotajwa. | Daftari lililoonyeshwa halina maelezo au lina makosa | Daftari lisilokamilika linaonyeshwa |
+| Kigezo | Bora kabisa                                                                                                           | Inatosha                                                 | Kinahitaji kuboreshwa                   |
+| -------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
+|          | Daftari limewasilishwa likiwa na modeli mpya ya ARIMA iliyojengwa, iliyojaribiwa na kuelezwa kwa vielelezo, huku usahihi wake ukiainishwa. | Daftari lililowasilishwa halijawekewa maelezo au lina hitilafu. | Daftari lisilokamilika limewasilishwa. |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

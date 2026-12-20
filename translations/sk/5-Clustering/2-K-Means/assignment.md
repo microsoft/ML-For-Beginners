@@ -2,15 +2,16 @@
 
 ## Pokyny
 
-V tejto lekcii ste sa naučili o zhlukovaní pomocou K-Means. Niekedy K-Means nie je vhodný pre vaše dáta. Vytvorte notebook, ktorý použije dáta buď z týchto lekcií, alebo z iného zdroja (uvedenie zdroja je povinné) a ukážte inú metódu zhlukovania, ktorá nepoužíva K-Means. Čo ste sa naučili? 
-
+V tejto lekcii ste sa naučili o zhlukovaní K-Means. Niekedy K-Means nie je pre vaše údaje vhodný. Vytvorte zápisník s použitím údajov buď z týchto lekcií, alebo odinakiaľ (uveďte zdroj) a ukážte inú metódu zhlukovania, ktorá NEPOUŽÍVA K-Means. Čo ste sa naučili? 
 ## Hodnotiace kritériá
 
-| Kritérium | Vynikajúce                                                     | Dostatočné                                                          | Vyžaduje zlepšenie           |
-| --------- | -------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------- |
-|           | Notebook je prezentovaný s dobre zdokumentovaným modelom zhlukovania | Notebook je prezentovaný bez dobrej dokumentácie a/alebo neúplný    | Odovzdaná práca je neúplná   |
+| Kritériá | Výborné                                                       | Dostatočné                                                             | Vyžaduje zlepšenie            |
+| -------- | --------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
+|          | Je odovzdaný zápisník s dobre zdokumentovaným modelom zhlukovania | Je odovzdaný zápisník bez dobrej dokumentácie a/alebo neúplný | Odovzdaná práca je neúplná |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

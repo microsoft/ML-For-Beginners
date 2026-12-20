@@ -2,17 +2,17 @@
 
 ## Upute
 
-U ovoj ste lekciji naučili o Responsible AI Toolbox, "projektu otvorenog koda i vođenom od zajednice koji pomaže znanstvenicima podataka da analiziraju i poboljšaju AI sustave." Za ovaj zadatak istražite jedan od RAI Toolboxovih [bilježnica](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb) i izvijestite o svojim nalazima u radu ili prezentaciji.
+U ovoj ste lekciji naučili o alatu Responsible AI Toolbox, „projektu otvorenog koda koji pokreće zajednica i koji pomaže podatkovnim znanstvenicima analizirati i poboljšati sustave umjetne inteligencije”. Za ovaj zadatak istražite jednu od RAI Toolboxovih [bilježnica](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb) i iznesite svoja saznanja u radu ili prezentaciji.
 
-## Kriteriji
+## Kriteriji ocjenjivanja
 
-| Kriteriji | Izvrsno | Dovoljno | Potrebno poboljšanje |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
 | -------- | --------- | -------- | ----------------- |
-|          | Predstavljen je rad ili PowerPoint prezentacija koja raspravlja o Fairlearn sustavima, bilježnici koja je pokrenuta i zaključcima dobivenim pokretanjem | Predstavljen je rad bez zaključaka | Nije predstavljen rad |
+|          |  Predan je rad ili prezentacija u programu PowerPoint u kojoj se raspravlja o sustavima alata Fairlearn, pokrenutoj bilježnici i zaključcima izvedenima njezinim pokretanjem        |   Predan je rad bez zaključaka       |  Rad nije predan                 |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Izjava o odricanju od odgovornosti**:
-Ovaj dokument preveden je korištenjem AI usluge prevođenja [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo postići točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na njegovom izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

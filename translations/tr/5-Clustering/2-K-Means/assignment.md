@@ -1,16 +1,17 @@
-# Farklı Kümeleme Yöntemlerini Deneyin
+# Farklı kümeleme yöntemlerini deneyin
 
-## Talimatlar
+## Yönergeler
 
-Bu derste K-Means kümeleme yöntemini öğrendiniz. Bazen K-Means, verileriniz için uygun olmayabilir. Bu derslerdeki verileri veya başka bir kaynaktan alınan verileri kullanarak bir notebook oluşturun (kaynağınızı belirtin) ve K-Means kullanmadan farklı bir kümeleme yöntemi gösterin. Ne öğrendiniz?
-
+Bu derste K-Means kümelemesini öğrendiniz. Bazen K-Means verileriniz için uygun değildir. Bu derslerdeki veya başka bir kaynaktaki verileri kullanarak bir not defteri oluşturun (kaynağınızı belirtin) ve K-Means KULLANMADAN farklı bir kümeleme yöntemi gösterin. Ne öğrendiniz? 
 ## Değerlendirme Ölçütleri
 
-| Ölçüt    | Örnek Niteliğinde                                              | Yeterli                                                             | Geliştirmeye İhtiyaç Var     |
-| -------- | -------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------- |
-|          | İyi belgelenmiş bir kümeleme modeli içeren bir notebook sunulur | Yetersiz belgelenmiş ve/veya eksik bir notebook sunulur             | Eksik çalışma sunulur        |
+| Ölçütler | Üstün                                                       | Yeterli                                                             | Geliştirilmeli            |
+| -------- | --------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
+|          | İyi belgelenmiş bir kümeleme modeli içeren bir not defteri sunulmuştur | İyi bir dokümantasyon olmadan bir not defteri sunulmuştur ve/veya eksiktir | Eksik çalışma teslim edilmiştir |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

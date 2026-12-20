@@ -1,26 +1,28 @@
-## Pentru educatori
+## Pentru cadre didactice
 
-Doriți să folosiți acest curriculum în clasa dumneavoastră? Vă rugăm, simțiți-vă liber!
+Doriți să utilizați acest curriculum în sala de clasă? Nu ezitați!
 
-De fapt, îl puteți folosi chiar în GitHub folosind GitHub Classroom.
+De fapt, îl puteți utiliza chiar în GitHub, folosind GitHub Classroom.
 
-Pentru asta, faceți un fork la acest repo. Va trebui să creați un repo pentru fiecare lecție, astfel încât să extrageți fiecare folder într-un repo separat. În acest fel, [GitHub Classroom](https://classroom.github.com/classrooms) poate prelua fiecare lecție separat.
+Pentru asta, creați un fork al acestui depozit. Va trebui să creați câte un depozit pentru fiecare lecție, așadar va trebui să extrageți fiecare dosar într-un depozit separat. Astfel, [GitHub Classroom](https://classroom.github.com/classrooms) poate prelua fiecare lecție separat. 
 
-Aceste [instrucțiuni complete](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vă vor da o idee despre cum să vă configurați clasa.
+Aceste [instrucțiuni complete](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vă vor da o idee despre cum să vă configurați sala de clasă.
 
-## Folosind repo-ul așa cum este
+## Utilizarea depozitului ca atare
 
-Dacă doriți să folosiți acest repo în forma sa actuală, fără să folosiți GitHub Classroom, acest lucru este posibil. Va trebui să comunicați cu studenții dumneavoastră ce lecție să parcurgă împreună.
+Dacă doriți să utilizați depozitul în starea lui actuală, fără GitHub Classroom, este posibil și acest lucru. Va trebui să le comunicați cursanților ce lecție să parcurgeți împreună.
 
-Într-un format online (Zoom, Teams sau altul) ați putea forma camere separate pentru quiz-uri și să mentorați studenții pentru a-i ajuta să se pregătească să învețe. Apoi invitați studenții să ia quiz-urile și să trimită răspunsurile ca „issues” la un anumit moment. Puteți face la fel și cu temele, dacă doriți ca studenții să lucreze colaborativ și deschis.
+Pentru notebook-urile Python, cereți cursanților să utilizeze Python 3.11 sau o versiune mai nouă și să instaleze pachetele cursului din rădăcina depozitului cu `python -m pip install -r requirements.txt`. Pentru lecțiile R, instalați pachetele enumerate în `r-packages.txt` cu `pak`; iar [Ghidul de inițiere](README.md#getting-started) include comenzile pentru ambele medii. Unele lecții necesită și un set de date sau un pachet suplimentar menționat în fișierul README al lecției respective.
 
-Dacă preferați un format mai privat, rugați studenții să facă fork la curriculum, lecție cu lecție, în propriile repo-uri GitHub ca repo-uri private și să vă dea acces. Atunci ei pot finaliza quiz-urile și temele în privat și să vi le trimită prin issues pe repo-ul clasei dumneavoastră.
+Într-un format online (Zoom, Teams sau altă platformă) ați putea crea camere de lucru pentru chestionare și îndruma cursanții, ajutându-i să se pregătească pentru învățare. Apoi, invitați cursanții să completeze chestionarele și să-și trimită răspunsurile sub formă de „issue-uri” la o anumită oră. Puteți proceda la fel și cu temele, dacă doriți ca elevii să lucreze în colaborare, la vedere.
 
-Există multe moduri în care puteți face asta să funcționeze în format online. Vă rugăm să ne spuneți ce vi se potrivește cel mai bine!
+Dacă preferați un format mai privat, cereți-le cursanților să creeze câte un fork al curriculumului, lecție cu lecție, în propriile depozite GitHub private și să vă acorde acces. Apoi, aceștia pot completa chestionarele și temele în privat și vi le pot trimite prin issue-uri în depozitul clasei.
 
-## Vă rugăm să ne dați părerile dumneavoastră!
+Există multe moduri de a face acest lucru într-o clasă online. Spuneți-ne, vă rugăm, ce funcționează cel mai bine pentru dumneavoastră!
 
-Dorim să facem acest curriculum să funcționeze pentru dumneavoastră și studenții dumneavoastră. Vă rugăm să ne dați [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Vă rugăm să ne spuneți ce părere aveți!
+
+Dorim ca acest curriculum să fie util pentru dumneavoastră și cursanții dumneavoastră. Vă rugăm să ne trimiteți [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

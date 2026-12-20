@@ -1,118 +1,118 @@
-# Analiza sentimenta s hotelskimi ocenami - obdelava podatkov
+# Analiza sentimenta na podlagi hotelskih ocen – obdelava podatkov
 
-V tem poglavju boste uporabili tehnike iz prejšnjih lekcij za izvedbo raziskovalne analize velikega nabora podatkov. Ko boste pridobili dobro razumevanje uporabnosti različnih stolpcev, se boste naučili:
+V tem razdelku boste uporabili tehnike iz prejšnjih lekcij za raziskovalno analizo velikega nabora podatkov. Ko boste dobro razumeli uporabnost različnih stolpcev, se boste naučili: 
 
 - kako odstraniti nepotrebne stolpce
-- kako izračunati nove podatke na podlagi obstoječih stolpcev
-- kako shraniti nastali nabor podatkov za uporabo v končnem izzivu
+- kako iz obstoječih stolpcev izračunati nove podatke
+- kako shraniti nastali nabor podatkov za uporabo pri zaključnem izzivu
 
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz pred lekcijo](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Uvod
 
-Do sedaj ste se naučili, da so besedilni podatki precej drugačni od numeričnih podatkov. Če gre za besedilo, ki ga je napisal ali izgovoril človek, ga je mogoče analizirati za iskanje vzorcev, frekvenc, sentimenta in pomena. Ta lekcija vas popelje v resničen nabor podatkov z resničnim izzivom: **[515K Hotelske ocene v Evropi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, ki vključuje [CC0: javno domeno](https://creativecommons.org/publicdomain/zero/1.0/). Podatki so bili pridobljeni iz Booking.com iz javnih virov. Ustvarjalec nabora podatkov je Jiashen Liu.
+Doslej ste se naučili, da se besedilni podatki precej razlikujejo od številskih podatkov. Če je besedilo napisal ali izgovoril človek, ga lahko analiziramo, da poiščemo vzorce in pogostost pojavitev ter ugotovimo sentiment in pomen. V tej lekciji boste spoznali resničen nabor podatkov z resničnim izzivom: **[515K hotelskih ocen v Evropi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** in vključuje licenco [CC0: javna domena](https://creativecommons.org/publicdomain/zero/1.0/). Podatki so bili pridobljeni iz javnih virov na Booking.com. Ustvarjalec nabora podatkov je Jiashen Liu.
 
 ### Priprava
 
 Potrebovali boste:
 
-* Zmožnost izvajanja .ipynb zvezkov z uporabo Python 3
+* možnost zaganjanja zvezkov .ipynb z uporabo Pythona 3
 * pandas
-* NLTK, [ki ga morate namestiti lokalno](https://www.nltk.org/install.html)
-* Nabor podatkov, ki je na voljo na Kaggle [515K Hotelske ocene v Evropi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Velikost datoteke po razpakiranju je približno 230 MB. Prenesite jo v korensko mapo `/data`, povezano s temi lekcijami NLP.
+* NLTK, [ki ga namestite lokalno](https://www.nltk.org/install.html)
+* nabor podatkov, ki je na voljo na Kaggle [515K hotelskih ocen v Evropi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Razpakiran obsega približno 230 MB. Prenesite ga v korensko `/data` mapo, povezano s temi lekcijami NLP.
 
 ## Raziskovalna analiza podatkov
 
-Ta izziv predvideva, da gradite hotelskega priporočilnega bota z uporabo analize sentimenta in ocen gostov. Nabor podatkov, ki ga boste uporabili, vključuje ocene 1493 različnih hotelov v 6 mestih.
+Ta izziv predpostavlja, da gradite hotelskega priporočilnega robota, ki uporablja analizo sentimenta in ocene gostov. Nabor podatkov, ki ga boste uporabili, vključuje ocene 1493 različnih hotelov v 6 mestih. 
 
-Z uporabo Pythona, nabora hotelskih ocen in analize sentimenta NLTK lahko ugotovite:
+Z uporabo Pythona, nabora hotelskih ocen in analize sentimenta v NLTK lahko ugotovite:
 
-* Katere so najpogosteje uporabljene besede in fraze v ocenah?
-* Ali se uradne *oznake* hotela ujemajo z ocenami (npr. ali so bolj negativne ocene za določen hotel pri *Družinah z majhnimi otroki* kot pri *Samostojnih popotnikih*, kar morda nakazuje, da je hotel bolj primeren za *Samostojne popotnike*)?
-* Ali se ocene sentimenta NLTK 'strinjajo' s številčno oceno hotelskega ocenjevalca?
+* Katere besede in besedne zveze se v ocenah pojavljajo najpogosteje?
+* Ali uradne *oznake* za opis hotela sovpadajo z ocenami gostov (npr. ali je za določen hotel več negativnih ocen s strani  *družin z majhnimi otroki* kot s strani *samostojnih popotnikov*, kar morda nakazuje, da je hotel primernejši za *samostojne popotnike*?)
+* Ali se ocene sentimenta NLTK »ujemajo« s številčno oceno hotelskega gosta?
 
 #### Nabor podatkov
 
-Raziskujmo nabor podatkov, ki ste ga prenesli in shranili lokalno. Odprite datoteko v urejevalniku, kot je VS Code ali celo Excel.
+Raziščimo nabor podatkov, ki ste ga prenesli in shranili lokalno. Odprite datoteko v urejevalniku, kot sta VS Code ali celo Excel.
 
-Naslovi stolpcev v naboru podatkov so naslednji:
+Glave v naboru podatkov so:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-Tukaj so razvrščeni na način, ki je morda lažji za pregled:  
+Tukaj so združene na način, ki jih bo morda lažje pregledati: 
 ##### Stolpci hotela
 
-* `Hotel_Name`, `Hotel_Address`, `lat` (geografska širina), `lng` (geografska dolžina)
-  * Z uporabo *lat* in *lng* lahko s Pythonom narišete zemljevid, ki prikazuje lokacije hotelov (morda barvno kodirane za negativne in pozitivne ocene)
-  * Hotel_Address ni očitno uporaben za nas, zato ga bomo verjetno zamenjali z državo za lažje razvrščanje in iskanje
+* `Hotel_Name`, `Hotel_Address`, `lat` (zemljepisna širina), `lng` (zemljepisna dolžina)
+  * Z uporabo *lat* in *lng* bi lahko s Pythonom izrisali zemljevid lokacij hotelov (morda z barvami, ki označujejo negativne in pozitivne ocene)
+  * Hotel_Address nam očitno ne koristi, zato ga bomo verjetno nadomestili z državo, da bo razvrščanje in iskanje lažje
 
-**Stolpci meta-ocen hotela**
+**Stolpci z metapodatki o hotelu**
 
 * `Average_Score`
-  * Po navedbah ustvarjalca nabora podatkov ta stolpec predstavlja *Povprečno oceno hotela, izračunano na podlagi najnovejšega komentarja v zadnjem letu*. To se zdi nenavaden način izračuna ocene, vendar so to pridobljeni podatki, zato jih za zdaj sprejmemo kot takšne. 
+  * Po navedbah ustvarjalca nabora podatkov je ta stolpec *povprečna ocena hotela, izračunana na podlagi najnovejšega komentarja v zadnjem letu*. To se zdi nenavaden način izračunavanja ocene, vendar so to pridobljeni podatki, zato jih za zdaj lahko vzamemo za dobro. 
   
-  ✅ Glede na druge stolpce v teh podatkih, ali lahko pomislite na drug način za izračun povprečne ocene?
+  ✅ Ali lahko na podlagi drugih stolpcev v teh podatkih predlagate drug način za izračun povprečne ocene?
 
 * `Total_Number_of_Reviews`
-  * Skupno število ocen, ki jih je hotel prejel - ni jasno (brez pisanja kode), ali se to nanaša na ocene v naboru podatkov.
+  * Skupno število ocen, ki jih je prejel ta hotel – ni jasno, (ne da bi napisali nekaj kode,) ali se to nanaša na ocene v naboru podatkov.
 * `Additional_Number_of_Scoring`
-  * To pomeni, da je bila podana ocena, vendar ocenjevalec ni napisal pozitivne ali negativne ocene.
+  * To pomeni, da je bila podana ocena, vendar ocenjevalec ni napisal pozitivne ali negativne ocene
 
-**Stolpci ocen**
+**Stolpci z ocenami**
 
 - `Reviewer_Score`
-  - To je številčna vrednost z največ 1 decimalnim mestom med minimalno in maksimalno vrednostjo 2.5 in 10
+  - To je številska vrednost z največ enim decimalnim mestom med najmanjšo in največjo vrednostjo 2.5 in 10
   - Ni pojasnjeno, zakaj je najnižja možna ocena 2.5
 - `Negative_Review`
-  - Če ocenjevalec ni napisal ničesar, bo to polje vsebovalo "**No Negative**"
-  - Upoštevajte, da lahko ocenjevalec napiše pozitivno oceno v stolpec Negative review (npr. "ni nič slabega glede tega hotela")
+  - Če ocenjevalec ni napisal ničesar, bo v tem polju zapisano "**Ni negativne ocene**"
+  - Upoštevajte, da lahko ocenjevalec v stolpec za negativno oceno napiše pozitivno oceno (npr. »v tem hotelu ni nič slabega«)
 - `Review_Total_Negative_Word_Counts`
-  - Višje število negativnih besed nakazuje nižjo oceno (brez preverjanja sentimenta)
+  - Večje število negativnih besed pomeni nižjo oceno (če ne preverimo sentimenta)
 - `Positive_Review`
-  - Če ocenjevalec ni napisal ničesar, bo to polje vsebovalo "**No Positive**"
-  - Upoštevajte, da lahko ocenjevalec napiše negativno oceno v stolpec Positive review (npr. "ni nič dobrega glede tega hotela")
+  - Če ocenjevalec ni napisal ničesar, bo v tem polju zapisano "**Ni pozitivne ocene**"
+  - Upoštevajte, da lahko ocenjevalec v stolpec za pozitivno oceno napiše negativno oceno (npr. »v tem hotelu sploh ni nič dobrega«)
 - `Review_Total_Positive_Word_Counts`
-  - Višje število pozitivnih besed nakazuje višjo oceno (brez preverjanja sentimenta)
+  - Večje število pozitivnih besed pomeni višjo oceno (če ne preverimo sentimenta)
 - `Review_Date` in `days_since_review`
-  - Svežino ali zastarelost ocene bi lahko uporabili kot merilo (starejše ocene morda niso tako natančne kot novejše, ker se je upravljanje hotela spremenilo, izvedene so bile prenove, dodan je bil bazen itd.)
+  - Za oceno svežine oziroma zastarelosti ocene bi lahko uporabili merilo (starejše ocene morda niso tako točne kot novejše, ker se je lahko zamenjalo vodstvo hotela, izvedla prenova ali dodal bazen itd.)
 - `Tags`
-  - To so kratki opisi, ki jih ocenjevalec lahko izbere za opis vrste gosta (npr. samostojni ali družinski), vrste sobe, dolžine bivanja in načina oddaje ocene.
-  - Na žalost je uporaba teh oznak problematična, preverite spodnji razdelek, ki obravnava njihovo uporabnost.
+  - To so kratki opisi, ki jih lahko ocenjevalec izbere za navedbo vrste gosta, ki mu pripada (npr. samostojni gost ali družina), vrste sobe, dolžine bivanja in načina oddaje ocene. 
+  - Žal je uporaba teh oznak problematična; spodaj si oglejte razdelek, ki obravnava njihovo uporabnost
 
 **Stolpci ocenjevalca**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - To bi lahko bil dejavnik v priporočilnem modelu, na primer, če bi lahko ugotovili, da so bolj plodni ocenjevalci s stotinami ocen bolj verjetno negativni kot pozitivni. Vendar ocenjevalec posamezne ocene ni identificiran z edinstveno kodo, zato ga ni mogoče povezati z naborom ocen. Obstaja 30 ocenjevalcev s 100 ali več ocenami, vendar je težko videti, kako bi to lahko pomagalo priporočilnemu modelu.
+  - To bi lahko bil dejavnik v priporočilnem modelu, če bi na primer lahko ugotovili, da je večja verjetnost, da bodo ocenjevalci z več sto ocenami podali negativno kot pozitivno oceno. Vendar ocenjevalec posamezne ocene ni označen z enolično kodo, zato ga ni mogoče povezati z naborom ocen. 30 ocenjevalcev je podalo 100 ali več ocen, vendar je težko videti, kako bi to lahko pomagalo priporočilnemu modelu.
 - `Reviewer_Nationality`
-  - Nekateri ljudje morda mislijo, da so določene narodnosti bolj verjetno podale pozitivno ali negativno oceno zaradi nacionalne nagnjenosti. Bodite previdni pri vključevanju takšnih anekdotičnih pogledov v svoje modele. To so nacionalni (in včasih rasni) stereotipi, vsak ocenjevalec pa je bil posameznik, ki je napisal oceno na podlagi svoje izkušnje. Ta je bila morda filtrirana skozi številne leče, kot so njihova prejšnja bivanja v hotelih, prepotovana razdalja in njihova osebna temperamentnost. Težko je upravičiti razmišljanje, da je bila njihova narodnost razlog za oceno.
+  - Nekateri morda menijo, da določene narodnosti pogosteje podajo pozitivno ali negativno oceno zaradi narodne naravnanosti. Bodite previdni, ko takšne anekdotične predstave vgrajujete v svoje modele. To so narodnostni (in včasih rasni) stereotipi, vsak ocenjevalec pa je posameznik, ki je oceno napisal na podlagi svojih izkušenj. Na izkušnjo so lahko vplivali številni dejavniki, na primer prejšnja bivanja v hotelih, prepotovana razdalja in osebni značaj. Težko je upravičiti trditev, da je bila narodnost razlog za določeno oceno.
 
 ##### Primeri
 
 | Povprečna ocena | Skupno število ocen | Ocena ocenjevalca | Negativna <br />ocena                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Pozitivna ocena                 | Oznake                                                                                      |
 | -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8            | 1945                   | 2.5              | Trenutno to ni hotel, ampak gradbišče. Terorizirali so me od zgodnjega jutra in ves dan z nesprejemljivim gradbenim hrupom, medtem ko sem počival po dolgem potovanju in delal v sobi. Ljudje so delali ves dan, npr. z udarnimi kladivi v sosednjih sobah. Prosil sem za zamenjavo sobe, vendar ni bilo na voljo tihe sobe. Da bi bilo še huje, so mi zaračunali preveč. Odjavil sem se zvečer, saj sem moral zgodaj zjutraj na let in prejel ustrezen račun. Dan kasneje je hotel brez mojega soglasja izvedel dodatno bremenitev, ki je presegala ceno rezervacije. To je grozno mesto. Ne kaznujte se z rezervacijo tukaj. | Nič. Grozno mesto. Izogibajte se. | Poslovno potovanje                                Par Standardna dvoposteljna soba Bivanje 2 noči |
+| 7.8            | 1945                   | 2.5              | Trenutno to ni hotel, temveč gradbišče. Od zgodnjega jutra in ves dan so me med počitkom po dolgem potovanju ter delom v sobi terorizirali z nesprejemljivim hrupom zaradi gradnje. Ljudje so ves dan delali, na primer z udarnimi kladivi v sosednjih sobah. Prosil sem za zamenjavo sobe, vendar ni bilo na voljo nobene tihe sobe. Da bi bilo še slabše, so mi zaračunali preveč. Odjavil sem se zvečer, saj sem moral na zelo zgodnji let, in prejel ustrezen račun. Dan pozneje mi je hotel brez mojega dovoljenja zaračunal še dodaten znesek, ki je presegal rezervirano ceno. Grozen kraj. Ne kaznujte se z rezervacijo tukaj. | Nič. Grozen kraj. Izogibajte se mu. | Službeno potovanje                                Par Standardna dvoposteljna soba  Bivanje 2 noči |
 
-Kot lahko vidite, gost ni imel prijetnega bivanja v tem hotelu. Hotel ima dobro povprečno oceno 7.8 in 1945 ocen, vendar mu je ta ocenjevalec dal oceno 2.5 in napisal 115 besed o tem, kako negativno je bilo njegovo bivanje. Če v stolpcu Positive_Review ni napisal ničesar, bi lahko sklepali, da ni bilo nič pozitivnega, vendar je napisal 7 opozorilnih besed. Če bi šteli samo besede namesto pomena ali sentimenta besed, bi lahko imeli izkrivljen pogled na namen ocenjevalca. Nenavadno je, da je njihova ocena 2.5 zmedena, saj če je bilo bivanje v hotelu tako slabo, zakaj sploh dati kakršne koli točke? Pri podrobnem pregledu nabora podatkov boste videli, da je najnižja možna ocena 2.5, ne 0. Najvišja možna ocena je 10.
+Kot vidite, ta gost v hotelu ni preživel prijetnega bivanja. Hotel ima dobro povprečno oceno 7.8 in 1945 ocen, toda ta ocenjevalec mu je dal 2.5 in napisal 115 besed o tem, kako slabo je bilo njegovo bivanje. Če v stolpec Positive_Review ni napisal ničesar, bi lahko sklepali, da ni bilo nič pozitivnega, a je vendarle napisal 7 opozorilnih besed. Če bi šteli samo besede in ne njihovega pomena oziroma sentimenta, bi lahko napačno razumeli namero ocenjevalca. Nenavadno je, da je njegova ocena 2.5 zavajajoča, saj se lahko vprašamo, zakaj je hotelu sploh dal kaj točk, če je bilo bivanje tako slabo. Če natančno raziščete nabor podatkov, boste videli, da je najnižja možna ocena 2.5 in ne 0. Najvišja možna ocena je 10.
 
 ##### Oznake
 
-Kot je bilo omenjeno zgoraj, se na prvi pogled zdi ideja uporabe `Tags` za kategorizacijo podatkov smiselna. Na žalost te oznake niso standardizirane, kar pomeni, da so v določenem hotelu možnosti *Enoposteljna soba*, *Dvoposteljna soba* in *Zakonska soba*, v naslednjem hotelu pa *Deluxe enoposteljna soba*, *Klasična soba Queen* in *Izvrstna soba King*. To so morda iste stvari, vendar je toliko različic, da izbira postane:
+Kot je bilo omenjeno zgoraj, se na prvi pogled zdi zamisel o uporabi `Tags` za razvrščanje podatkov smiselna. Žal te oznake niso standardizirane, kar pomeni, da so lahko možnosti za posamezen hotel *Enoposteljna soba*, *Dvoposteljna soba z ločenima posteljama*, in *Dvoposteljna soba*, pri naslednjem hotelu pa *Enoposteljna soba Deluxe*, *Klasična soba Queen*, in *Soba Executive King*. Morda gre za iste stvari, vendar je različic toliko, da se je treba odločiti med:
 
-1. Poskus spremeniti vse izraze v en sam standard, kar je zelo težko, ker ni jasno, kakšna bi bila pot pretvorbe v vsakem primeru (npr. *Klasična enoposteljna soba* se preslika v *Enoposteljna soba*, vendar *Superior Queen soba z vrtom ali pogledom na mesto* je veliko težje preslikati)
+1. poskusom pretvorbe vseh izrazov v enoten standard, kar je zelo težko, saj ni jasno, kako bi bilo treba v posameznem primeru izvesti pretvorbo (npr. *Klasična enoposteljna soba* se preslika v *Enoposteljna soba* toda *Nadstandardna soba Queen z vrtom na dvorišču ali pogledom na mesto* se veliko težje preslika)
 
-1. Lahko uporabimo pristop NLP in izmerimo pogostost določenih izrazov, kot so *Samostojni*, *Poslovni popotnik* ali *Družina z majhnimi otroki*, kot se nanašajo na vsak hotel, ter to vključimo v priporočilo  
+1. Uporabimo lahko pristop NLP in izmerimo pogostost nekaterih izrazov, kot sta *Samostojni gost*, *Službeni potnik*, ali *Družina z majhnimi otroki* za vsak hotel in to upoštevamo pri priporočilu  
 
-Oznake so običajno (vendar ne vedno) eno polje, ki vsebuje seznam 5 do 6 vrednosti, ločenih z vejicami, ki se nanašajo na *Vrsto potovanja*, *Vrsto gostov*, *Vrsto sobe*, *Število nočitev* in *Vrsto naprave, na kateri je bila oddana ocena*. Ker pa nekateri ocenjevalci ne izpolnijo vsakega polja (morda pustijo eno prazno), vrednosti niso vedno v istem vrstnem redu.
+Oznake so običajno (vendar ne vedno) eno polje s seznamom od 5 do 6 z vejicami ločenih vrednosti, ki ustrezajo *vrsti potovanja*, *vrsti gostov*, *vrsti sobe*, *številu nočitev*, in *vrsti naprave, s katero je bila oddana ocena*. Ker pa nekateri ocenjevalci ne izpolnijo vseh polj, (lahko katero pustijo prazno), zato vrednosti niso vedno v enakem vrstnem redu.
 
-Na primer, vzemimo *Vrsto skupine*. V tem polju v stolpcu `Tags` je 1025 edinstvenih možnosti, na žalost pa se le nekatere nanašajo na skupino (nekatere so vrsta sobe itd.). Če filtrirate samo tiste, ki omenjajo družino, rezultati vsebujejo veliko rezultatov tipa *Družinska soba*. Če vključite izraz *z*, tj. štejete vrednosti *Družina z*, so rezultati boljši, saj več kot 80.000 od 515.000 rezultatov vsebuje frazo "Družina z majhnimi otroki" ali "Družina z starejšimi otroki".
+Za primer vzemimo *vrsto skupine*. V tem polju je 1025 različnih možnosti v `Tags` stolpcu, žal pa se le nekatere nanašajo na skupino (nekatere pa na primer označujejo vrsto sobe.). Če filtrirate samo rezultate, ki omenjajo družino, jih je veliko *vrsta soba za družino* . Če vključite izraz *z*, tj. štejete vrednosti *Družina z* , so rezultati boljši: več kot 80.000 od 515.000 rezultatov vsebuje izraz »Družina z majhnimi otroki« ali »Družina z večjimi otroki«.
 
-To pomeni, da stolpec oznak ni popolnoma neuporaben za nas, vendar bo potrebno nekaj dela, da ga naredimo uporabnega.
+To pomeni, da nam stolpec z oznakami ni povsem neuporaben, vendar bo potrebno nekaj dela, da bo postal uporaben.
 
 ##### Povprečna ocena hotela
 
-Obstaja nekaj nenavadnosti ali neskladnosti z naborom podatkov, ki jih ne morem razložiti, vendar so tukaj prikazane, da se jih zavedate pri gradnji svojih modelov. Če jih razložite, nam to prosim sporočite v razdelku za razpravo!
+V naboru podatkov je več nenavadnosti ali neskladij, ki jih ne znam pojasniti, vendar jih prikazujem, da boste zanje vedeli pri izdelavi svojih modelov. Če jih boste znali pojasniti, nam to sporočite v razpravi!
 
-Nabor podatkov ima naslednje stolpce, povezane s povprečno oceno in številom ocen:
+Nabor podatkov vsebuje naslednje stolpce, povezane s povprečno oceno in številom ocen: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,24 +120,26 @@ Nabor podatkov ima naslednje stolpce, povezane s povprečno oceno in številom o
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Hotel z največ ocenami v tem naboru podatkov je *Britannia International Hotel Canary Wharf* s 4789 ocenami od 515.000. Če pa pogledamo vrednost `Total_Number_of_Reviews` za ta hotel, je 9086. Lahko bi sklepali, da obstaja veliko več ocen brez besedilnih ocen, zato bi morda morali dodati vrednost stolpca `Additional_Number_of_Scoring`. Ta vrednost je 2682, in če jo dodamo k 4789, dobimo 7471, kar je še vedno 1615 manj od `Total_Number_of_Reviews`. 
+Edini hotel z največ ocenami v tem naboru podatkov je *Britannia International Hotel Canary Wharf* s 4789 ocenami od skupno 515.000. Če pa pogledamo vrednost `Total_Number_of_Reviews` za ta hotel, je ta 9086. Lahko bi sklepali, da obstaja še veliko ocen brez besedilnih mnenj, zato bi morda morali prišteti vrednost iz stolpca `Additional_Number_of_Scoring` . Ta vrednost je 2682, in če jo prištejemo k 4789, dobimo 7471, kar je še vedno 1615 manj od `Total_Number_of_Reviews`. 
 
-Če vzamete stolpec `Average_Score`, bi lahko sklepali, da gre za povprečje ocen v naboru podatkov, vendar opis iz Kaggle pravi: "*Povprečna ocena hotela, izračunana na podlagi najnovejšega komentarja v zadnjem letu*". To se ne zdi zelo uporabno, vendar lahko izračunamo svoje povprečje na podlagi ocen v naboru podatkov. Če vzamemo isti hotel kot primer, je podana povprečna ocena hotela 7.1, vendar je izračunana ocena (povprečna ocena ocenjevalca *v* naboru podatkov) 6.8. To je blizu, vendar ni enaka vrednost, in lahko le ugibamo, da so ocene podane v ocenah `Additional_Number_of_Scoring` povečale povprečje na 7.1. Na žalost brez načina za testiranje ali dokazovanje te trditve je težko uporabiti ali zaupati `Average_Score`, `Additional_Number_of_Scoring` in `Total_Number_of_Reviews`, ko temeljijo na podatkih, ki jih nimamo.
+Če pogledate `Average_Score` stolpce, bi lahko sklepali, da gre za povprečje ocen v naboru podatkov, vendar je v opisu na Kaggle navedeno "*Povprečna ocena hotela, izračunana na podlagi najnovejšega komentarja v zadnjem letu*". To se ne zdi posebej uporabno, lahko pa izračunamo lastno povprečje na podlagi ocen v naboru podatkov. Vzemimo isti hotel za primer: povprečna ocena hotela je navedena kot 7.1, izračunana ocena (povprečna ocena ocenjevalcev *v* naboru podatkov) pa je 6.8. To je blizu, vendar ne enako, in lahko le ugibamo, da so ocene v `Additional_Number_of_Scoring` povečale povprečje na 7.1. Ker te trditve ni mogoče preveriti ali dokazati, je žal težko uporabiti vrednosti ali jim zaupati `Average_Score`, `Additional_Number_of_Scoring` in `Total_Number_of_Reviews` kadar temeljijo na podatkih, ki jih nimamo, ali se nanje nanašajo.
 
-Da bi stvari še bolj zapletli, ima hotel z drugim največjim številom ocen izračunano povprečno oceno 8.12, medtem ko je podana povprečna ocena v naboru podatkov 8.1. Ali je ta pravilna ocena naključje ali je prvi hotel neskladje? 
+Zadeve še dodatno zaplete to, da ima hotel z drugim največjim številom ocen izračunano povprečno oceno 8.12, nabor podatkov pa navaja `Average_Score` 8.1. Je ta pravilna ocena zgolj naključje ali pa gre pri prvem hotelu za neskladje? 
 
-Ob možnosti, da bi ti hoteli lahko bili odstopajoči, in da morda večina vrednosti ustreza (nekateri pa ne iz nekega razloga), bomo v naslednjem koraku napisali kratek program za raziskovanje vrednosti v naboru podatkov in določitev pravilne uporabe (ali neuporabe) vrednosti.
+Če predpostavimo, da je ta hotel osamelec in da se večina vrednosti ujema, (nekatere pa se iz nekega razloga ne,) bomo v naslednjem koraku napisali kratek program, s katerim bomo raziskali vrednosti v naboru podatkov in določili, kako jih pravilno uporabiti (oziroma ne uporabiti) .
+
 > 🚨 Opozorilo
+>
+> Pri delu s tem naborom podatkov boste napisali kodo, ki izračuna nekaj na podlagi besedila, ne da bi vam bilo treba besedilo prebrati ali analizirati. To je bistvo NLP-ja: razlaga pomena ali razpoloženja, ne da bi to moral početi človek. Vendar je mogoče, da boste prebrali nekaj negativnih ocen. Pozivam vas, da jih ne berete, saj vam tega ni treba. Nekatere so neumne ali pa gre za nepomembne negativne ocene hotelov, na primer »Vreme ni bilo najboljše« — na kar hotel, pa tudi kdorkoli drug, ne more vplivati. Toda nekatere ocene imajo tudi temno plat. Negativne ocene so včasih rasistične, seksistične ali starostno diskriminatorne. To je žalostno, a pričakovano pri naboru podatkov, pridobljenem s spletnim mestom, dostopnim javnosti. Nekateri ocenjevalci napišejo ocene, ki bi se vam zdele neokusne, neprijetne ali vznemirjajoče. Bolje je, da razpoloženje izmeri koda, kot da jih berete sami in se ob tem vznemirite. Kljub temu takšne stvari piše manjšina ocenjevalcev, vendar obstajajo. 
 
-> Pri delu s tem naborom podatkov boste pisali kodo, ki izračuna nekaj iz besedila, ne da bi morali sami prebrati ali analizirati besedilo. To je bistvo NLP-ja: interpretacija pomena ali sentimenta brez potrebe po človeškem posredovanju. Vendar pa obstaja možnost, da boste prebrali nekatere negativne ocene. Svetoval bi vam, da tega ne počnete, saj ni potrebno. Nekatere od teh ocen so nesmiselne ali nepomembne negativne ocene hotelov, kot na primer: "Vreme ni bilo dobro," kar je zunaj nadzora hotela ali kogarkoli drugega. Toda obstaja tudi temna plat nekaterih ocen. Včasih so negativne ocene rasistične, seksistične ali starostno diskriminatorne. To je žalostno, vendar pričakovano v naboru podatkov, pridobljenem z javne spletne strani. Nekateri ocenjevalci pustijo ocene, ki bi jih lahko dojemali kot neprijetne, nelagodne ali vznemirljive. Bolje je, da koda izmeri sentiment, kot da jih sami preberete in se ob tem vznemirite. Kljub temu gre za manjšino, ki piše takšne stvari, vendar vseeno obstajajo.
-## Vaja - Raziskovanje podatkov
-### Nalaganje podatkov
+## Vaja – raziskovanje podatkov
+### Naložite podatke
 
-Dovolj je bilo vizualnega pregledovanja podatkov, zdaj boste napisali nekaj kode in dobili odgovore! Ta del uporablja knjižnico pandas. Vaša prva naloga je zagotoviti, da lahko naložite in preberete podatke iz datoteke CSV. Knjižnica pandas ima hiter nalagalnik za CSV, rezultat pa je shranjen v dataframe, kot v prejšnjih lekcijah. CSV, ki ga nalagamo, ima več kot pol milijona vrstic, vendar le 17 stolpcev. Pandas vam ponuja veliko zmogljivih načinov za interakcijo z dataframe, vključno z možnostjo izvajanja operacij na vsaki vrstici.
+Dovolj je bilo vizualnega pregledovanja podatkov; zdaj boste napisali nekaj kode in poiskali odgovore! V tem razdelku uporabljamo knjižnico pandas. Vaša prva naloga je, da se prepričate, da lahko naložite in preberete podatke CSV. Knjižnica pandas ima hiter nalagalnik CSV, rezultat pa je shranjen v podatkovnem okviru, kot v prejšnjih lekcijah. Datoteka CSV, ki jo nalagamo, ima več kot pol milijona vrstic, vendar le 17 stolpcev. Pandas omogoča veliko zmogljivih načinov za delo s podatkovnim okvirom, vključno z možnostjo izvajanja operacij v vsaki vrstici. 
 
-Od tu naprej v tej lekciji bodo vključeni odlomki kode, razlage kode in razprave o tem, kaj rezultati pomenijo. Uporabite priloženi _notebook.ipynb_ za svojo kodo.
+Od tu naprej bodo v tej lekciji na voljo delčki kode, nekaj razlag kode in razprava o pomenu rezultatov. Za svojo kodo uporabite priloženo datoteko _notebook.ipynb_ .
 
-Začnimo z nalaganjem datoteke s podatki, ki jo boste uporabljali:
+Začnimo z nalaganjem podatkovne datoteke, ki jo boste uporabljali:
 
 ```python
 # Load the hotel reviews from CSV
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Ko so podatki naloženi, lahko na njih izvajamo operacije. To kodo obdržite na vrhu svojega programa za naslednji del.
+Zdaj, ko so podatki naloženi, lahko z njimi izvedemo nekaj operacij. To kodo ohranite na vrhu programa za naslednji del.
 
-## Raziskovanje podatkov
+## Raziščite podatke
 
-V tem primeru so podatki že *čisti*, kar pomeni, da so pripravljeni za delo in ne vsebujejo znakov v drugih jezikih, ki bi lahko povzročili težave algoritmom, ki pričakujejo samo angleške znake.
+V tem primeru so podatki že *očiščeni*, kar pomeni, da so pripravljeni za obdelavo in ne vsebujejo znakov v drugih jezikih, ki bi lahko povzročili težave algoritmom, ki pričakujejo samo angleške znake. 
 
-✅ Morda boste morali delati s podatki, ki zahtevajo začetno obdelavo, da jih formatirate, preden uporabite tehnike NLP, vendar tokrat ne. Če bi morali, kako bi obravnavali ne-angleške znake?
+✅ Morda boste morali delati s podatki, ki jih je treba najprej nekoliko obdelati in oblikovati, preden uporabite tehnike NLP, vendar tokrat ne. Če bi morali to storiti, kako bi ravnali z neangleškimi znaki?
 
-Vzemite si trenutek, da se prepričate, da lahko po nalaganju podatkov z njimi raziskujete s kodo. Zelo enostavno je osredotočiti se na stolpca `Negative_Review` in `Positive_Review`. Napolnjena sta z naravnim besedilom, ki ga lahko obdelajo vaši NLP algoritmi. Ampak počakajte! Preden se lotite NLP in sentimenta, sledite spodnji kodi, da ugotovite, ali vrednosti v podatkovnem naboru ustrezajo vrednostim, ki jih izračunate s pandas.
+Vzemite si trenutek in se prepričajte, da lahko po nalaganju podatke raziskujete s kodo. Zelo hitro se lahko zgodi, da se osredotočite na `Negative_Review` in `Positive_Review` stolpca. V njiju je naravno besedilo, ki ga bodo obdelali vaši algoritmi NLP. Toda počakajte! Preden se lotite NLP-ja in analize razpoloženja, uporabite spodnjo kodo, da preverite, ali se vrednosti v naboru podatkov ujemajo z vrednostmi, ki jih izračunate s pandasom.
 
-## Operacije na dataframe
+## Operacije s podatkovnimi okviri
 
-Prva naloga v tej lekciji je preveriti, ali so naslednje trditve pravilne, tako da napišete kodo, ki preučuje dataframe (brez spreminjanja).
+Prva naloga v tej lekciji je preveriti, ali so naslednje trditve pravilne, tako da napišete kodo, ki pregleda podatkovni okvir (ne da bi ga spreminjala).
 
-> Kot pri mnogih programerskih nalogah obstaja več načinov za izvedbo, vendar je dobro priporočilo, da to storite na najpreprostejši in najlažji način, še posebej, če bo to lažje razumeti, ko se boste kasneje vrnili k tej kodi. Pri dataframe obstaja obsežen API, ki pogosto ponuja učinkovit način za dosego želenega.
+> Tako kot pri mnogih programerskih nalogah obstaja več načinov, kako jih opraviti, vendar je dobro, da izberete čim preprostejši način, zlasti če boste kodo v prihodnosti lažje razumeli, ko se boste vrnili k njej. Podatkovni okviri imajo obsežen API, ki pogosto omogoča učinkovito izvedbo želenega.
 
-Obravnavajte naslednja vprašanja kot naloge kodiranja in jih poskusite rešiti brez gledanja rešitve.
+Naslednja vprašanja obravnavajte kot programerske naloge in poskusite nanje odgovoriti, ne da bi pogledali rešitev. 
 
-1. Izpišite *obliko* dataframe, ki ste ga pravkar naložili (oblika je število vrstic in stolpcev).
-2. Izračunajte frekvenčno število za narodnosti ocenjevalcev:
+1. Izpišite *obliko* pravkar naloženega podatkovnega okvira (oblika pomeni število vrstic in stolpcev)
+2. Izračunajte število pojavitev državljanstev ocenjevalcev:
    1. Koliko različnih vrednosti je v stolpcu `Reviewer_Nationality` in katere so?
-   2. Katera narodnost ocenjevalcev je najpogostejša v podatkovnem naboru (izpišite državo in število ocen)?
-   3. Katere so naslednjih 10 najpogostejših narodnosti in njihovo frekvenčno število?
-3. Kateri hotel je bil najpogosteje ocenjen za vsako od 10 najpogostejših narodnosti ocenjevalcev?
-4. Koliko ocen je na hotel (frekvenčno število ocen na hotel) v podatkovnem naboru?
-5. Čeprav obstaja stolpec `Average_Score` za vsak hotel v podatkovnem naboru, lahko izračunate tudi povprečno oceno (pridobite povprečje vseh ocen ocenjevalcev v podatkovnem naboru za vsak hotel). Dodajte nov stolpec v svoj dataframe z naslovom stolpca `Calc_Average_Score`, ki vsebuje to izračunano povprečje.
-6. Ali imajo hoteli enako (zaokroženo na 1 decimalno mesto) vrednost `Average_Score` in `Calc_Average_Score`?
-   1. Poskusite napisati funkcijo v Pythonu, ki sprejme Series (vrstico) kot argument in primerja vrednosti, pri čemer izpiše sporočilo, ko vrednosti niso enake. Nato uporabite metodo `.apply()`, da obdelate vsako vrstico s funkcijo.
-7. Izračunajte in izpišite, koliko vrstic ima stolpec `Negative_Review` z vrednostjo "No Negative".
-8. Izračunajte in izpišite, koliko vrstic ima stolpec `Positive_Review` z vrednostjo "No Positive".
-9. Izračunajte in izpišite, koliko vrstic ima stolpec `Positive_Review` z vrednostjo "No Positive" **in** stolpec `Negative_Review` z vrednostjo "No Negative".
+   2. Katero državljanstvo ocenjevalcev je v naboru podatkov najpogostejše (izpišite državo in število ocen)?
+   3. Katerih je naslednjih 10 najpogostejših državljanstev in kolikokrat se pojavijo?
+3. Kateri hotel je imel največ ocen za vsako od 10 najpogostejših državljanstev ocenjevalcev?
+4. Koliko ocen je za vsak hotel (število pojavitev hotela) v naboru podatkov?
+5. Čeprav obstaja `Average_Score` stolpec za vsak hotel v naboru podatkov, lahko izračunate tudi povprečno oceno (tako, da za vsak hotel izračunate povprečje vseh ocen ocenjevalcev v naboru podatkov). Dodajte nov stolpec v podatkovni okvir z glavo stolpca `Calc_Average_Score` v katerem bo izračunano povprečje. 
+6. Ali imajo kateri hoteli enako (zaokroženo na eno decimalno mesto) `Average_Score` in `Calc_Average_Score`?
+   1. Poskusite napisati funkcijo Python, ki kot argument sprejme objekt Series (vrstico) in primerja vrednosti ter izpiše sporočilo, kadar se vrednosti ne ujemajo. Nato uporabite metodo `.apply()` za obdelavo vsake vrstice s funkcijo.
+7. Izračunajte in izpišite, koliko vrstic ima v stolpcu `Negative_Review` vrednosti »No Negative« 
+8. Izračunajte in izpišite, koliko vrstic ima v stolpcu `Positive_Review` vrednosti »No Positive«
+9. Izračunajte in izpišite, koliko vrstic ima v stolpcu `Positive_Review` vrednosti »No Positive« **in** `Negative_Review` vrednosti »No Negative«
+### Rešitve kode
 
-### Odgovori s kodo
-
-1. Izpišite *obliko* dataframe, ki ste ga pravkar naložili (oblika je število vrstic in stolpcev).
+1. Izpišite *obliko* pravkar naloženega podatkovnega okvira (oblika pomeni število vrstic in stolpcev)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Izračunajte frekvenčno število za narodnosti ocenjevalcev:
+2. Izračunajte število pojavitev državljanstev ocenjevalcev:
 
    1. Koliko različnih vrednosti je v stolpcu `Reviewer_Nationality` in katere so?
-   2. Katera narodnost ocenjevalcev je najpogostejša v podatkovnem naboru (izpišite državo in število ocen)?
+   2. Katero državljanstvo ocenjevalcev je v naboru podatkov najpogostejše (izpišite državo in število ocen)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Obravnavajte naslednja vprašanja kot naloge kodiranja in jih poskusite rešiti 
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Katere so naslednjih 10 najpogostejših narodnosti in njihovo frekvenčno število?
+   3. Katerih je naslednjih 10 najpogostejših državljanstev in kolikokrat se pojavijo?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Obravnavajte naslednja vprašanja kot naloge kodiranja in jih poskusite rešiti 
        France                        7296
       ```
 
-3. Kateri hotel je bil najpogosteje ocenjen za vsako od 10 najpogostejših narodnosti ocenjevalcev?
+3. Kateri hotel je imel največ ocen za vsako od 10 najpogostejših državljanstev ocenjevalcev?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Obravnavajte naslednja vprašanja kot naloge kodiranja in jih poskusite rešiti 
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Koliko ocen je na hotel (frekvenčno število ocen na hotel) v podatkovnem naboru?
+4. Koliko ocen je za vsak hotel (število pojavitev hotela) v naboru podatkov?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -290,9 +291,9 @@ Obravnavajte naslednja vprašanja kot naloge kodiranja in jih poskusite rešiti 
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Morda boste opazili, da se rezultati *štetja v podatkovnem naboru* ne ujemajo z vrednostjo v `Total_Number_of_Reviews`. Ni jasno, ali ta vrednost v podatkovnem naboru predstavlja skupno število ocen, ki jih je hotel imel, vendar niso bile vse pridobljene, ali pa je bil uporabljen kakšen drug izračun. `Total_Number_of_Reviews` se v modelu ne uporablja zaradi te nejasnosti.
+   Morda boste opazili, da se *število, prešteto v naboru podatkov* ne ujema z vrednostjo v `Total_Number_of_Reviews`. Ni jasno, ali je ta vrednost v naboru podatkov predstavljala skupno število ocen hotela, vendar niso bile pridobljene vse, ali pa je bila izračunana kako drugače. `Total_Number_of_Reviews` Zaradi te nejasnosti se v modelu ne uporablja.
 
-5. Čeprav obstaja stolpec `Average_Score` za vsak hotel v podatkovnem naboru, lahko izračunate tudi povprečno oceno (pridobite povprečje vseh ocen ocenjevalcev v podatkovnem naboru za vsak hotel). Dodajte nov stolpec v svoj dataframe z naslovom stolpca `Calc_Average_Score`, ki vsebuje to izračunano povprečje. Izpišite stolpce `Hotel_Name`, `Average_Score` in `Calc_Average_Score`.
+5. Čeprav obstaja `Average_Score` stolpec za vsak hotel v naboru podatkov, lahko izračunate tudi povprečno oceno (tako, da za vsak hotel izračunate povprečje vseh ocen ocenjevalcev v naboru podatkov). Dodajte nov stolpec v podatkovni okvir z glavo stolpca `Calc_Average_Score` v katerem bo izračunano povprečje. Izpišite stolpce `Hotel_Name`, `Average_Score`, in `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Obravnavajte naslednja vprašanja kot naloge kodiranja in jih poskusite rešiti 
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Morda se sprašujete o vrednosti `Average_Score` in zakaj se včasih razlikuje od izračunanega povprečja. Ker ne moremo vedeti, zakaj se nekatere vrednosti ujemajo, druge pa imajo razlike, je v tem primeru najvarneje uporabiti ocene, ki jih imamo, za izračun povprečja sami. Kljub temu so razlike običajno zelo majhne, tukaj so hoteli z največjim odstopanjem med povprečjem iz podatkovnega niza in izračunanim povprečjem:
+   Morda se sprašujete tudi o vrednosti `Average_Score` in zakaj se včasih razlikuje od izračunane povprečne ocene. Ker ne moremo vedeti, zakaj se nekatere vrednosti ujemajo, druge pa se razlikujejo, je v tem primeru najvarneje, da povprečje izračunamo sami na podlagi ocen, ki jih imamo. Razlike so običajno zelo majhne; tukaj so hoteli z največjim odstopanjem med povprečjem v naboru podatkov in izračunanim povprečjem:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Obravnavajte naslednja vprašanja kot naloge kodiranja in jih poskusite rešiti 
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Ker ima le 1 hotel razliko v oceni večjo od 1, to pomeni, da lahko verjetno ignoriramo razliko in uporabimo izračunano povprečno oceno.
+   Ker ima samo en hotel razliko v oceni, večjo od 1, lahko to razliko verjetno prezremo in uporabimo izračunano povprečno oceno.
 
-6. Izračunajte in izpišite, koliko vrstic ima stolpec `Negative_Review` z vrednostjo "No Negative".
+6. Izračunajte in izpišite, koliko vrstic ima v stolpcu `Negative_Review` vrednosti »No Negative« 
 
-7. Izračunajte in izpišite, koliko vrstic ima stolpec `Positive_Review` z vrednostjo "No Positive".
+7. Izračunajte in izpišite, koliko vrstic ima v stolpcu `Positive_Review` vrednosti »No Positive«
 
-8. Izračunajte in izpišite, koliko vrstic ima stolpec `Positive_Review` z vrednostjo "No Positive" **in** stolpec `Negative_Review` z vrednostjo "No Negative".
+8. Izračunajte in izpišite, koliko vrstic ima v stolpcu `Positive_Review` vrednosti »No Positive« **in** `Negative_Review` vrednosti »No Negative«
 
    ```python
    # with lambdas:
@@ -358,9 +359,9 @@ Obravnavajte naslednja vprašanja kot naloge kodiranja in jih poskusite rešiti 
    Lambdas took 9.64 seconds
    ```
 
-## Drug način
+## Še en način
 
-Drug način za štetje elementov brez Lambdas in uporaba funkcije sum za štetje vrstic:
+Elemente lahko preštejete tudi brez lambd, tako da uporabite sum za štetje vrstic:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,20 +384,20 @@ Drug način za štetje elementov brez Lambdas in uporaba funkcije sum za štetje
    Sum took 0.19 seconds
    ```
 
-   Morda ste opazili, da je 127 vrstic, ki imajo vrednosti "No Negative" in "No Positive" v stolpcih `Negative_Review` in `Positive_Review`. To pomeni, da je ocenjevalec hotelu dal numerično oceno, vendar se je odločil, da ne napiše niti pozitivne niti negativne ocene. Na srečo je to majhno število vrstic (127 od 515738, ali 0,02%), zato verjetno ne bo vplivalo na naš model ali rezultate v nobeni smeri, vendar morda ne bi pričakovali, da bo podatkovni nabor ocen vseboval vrstice brez ocen, zato je vredno raziskati podatke, da odkrijete takšne vrstice.
+   Morda ste opazili, da je 127 vrstic, v katerih imata stolpca vrednosti »No Negative« in »No Positive« `Negative_Review` oziroma `Positive_Review` To pomeni, da je ocenjevalec hotelu dodelil številčno oceno, vendar ni napisal ne pozitivne ne negativne ocene. Na srečo je teh vrstic malo (127 od 515738 oziroma 0,02 %), zato verjetno ne bodo vplivale na naš model ali rezultate v nobeno posebno smer. Morda pa niste pričakovali, da bo nabor ocen vseboval vrstice brez ocen, zato je vredno raziskati podatke in poiskati takšne vrstice.
 
-Zdaj, ko ste raziskali podatkovni nabor, boste v naslednji lekciji filtrirali podatke in dodali analizo sentimenta.
+Zdaj, ko ste raziskali nabor podatkov, boste v naslednji lekciji podatke filtrirali in dodali analizo razpoloženja.
 
 ---
 ## 🚀Izziv
 
-Ta lekcija prikazuje, kot smo videli v prejšnjih lekcijah, kako izjemno pomembno je razumeti svoje podatke in njihove posebnosti, preden na njih izvajate operacije. Besedilni podatki, zlasti, zahtevajo skrbno preučitev. Prebrskajte različne podatkovne nize, bogate z besedilom, in preverite, ali lahko odkrijete področja, ki bi lahko v model vnesla pristranskost ali izkrivljen sentiment.
+Ta lekcija, tako kot prejšnje, prikazuje, kako izjemno pomembno je razumeti podatke in njihove posebnosti, preden jih obdelujete. Zlasti besedilne podatke je treba natančno pregledati. Preglejte različne nabore podatkov z veliko besedila in poskusite odkriti področja, ki bi lahko v model vnesla pristranskost ali izkrivila njegovo analizo razpoloženja. 
 
-## [Kvizi po predavanju](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
 ## Pregled in samostojno učenje
 
-Vzemite [to učno pot o NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott), da odkrijete orodja, ki jih lahko preizkusite pri gradnji modelov, bogatih z govorom in besedilom.
+Opravite [to učno pot o NLP-ju](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) in odkrijte orodja, ki jih lahko preizkusite pri izdelavi modelov za govor in besedila.
 
 ## Naloga 
 
@@ -404,5 +405,7 @@ Vzemite [to učno pot o NLP](https://docs.microsoft.com/learn/paths/explore-natu
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da se zavedate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

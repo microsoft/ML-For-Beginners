@@ -1,58 +1,58 @@
 # Įvadas į laiko eilučių prognozavimą
 
-![Laiko eilučių santrauka sketchnote formatu](../../../../sketchnotes/ml-timeseries.png)
+![Laiko eilutės santrauka eskizų pavidalu](../../../../translated_images/lt/ml-timeseries.fb98d25f1013fc0c.webp)
 
-> Sketchnote sukūrė [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Eskizą sukūrė [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Šioje pamokoje ir kitoje sužinosite apie laiko eilučių prognozavimą – įdomią ir vertingą ML mokslininko kompetencijos dalį, kuri yra šiek tiek mažiau žinoma nei kitos temos. Laiko eilučių prognozavimas yra tarsi „kristalinis rutulys“: remiantis praeities kintamojo, pavyzdžiui, kainos, veikimu, galite numatyti jo būsimą potencialią vertę.
+Šioje ir kitoje pamokoje šiek tiek sužinosite apie laiko eilučių prognozavimą – įdomią ir vertingą mašininio mokymosi mokslininko įgūdžių dalį, kuri mažiau žinoma nei kitos temos. Laiko eilučių prognozavimas yra tarsi „krištolinis rutulys“: remiantis ankstesniais kintamojo, pavyzdžiui, kainos, rodikliais galima nuspėti jo būsimą galimą vertę.
 
-[![Įvadas į laiko eilučių prognozavimą](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Įvadas į laiko eilučių prognozavimą")
+[![Įvadas į laiko eilučių prognozavimą](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
-> 🎥 Spustelėkite aukščiau esančią nuotrauką, kad peržiūrėtumėte vaizdo įrašą apie laiko eilučių prognozavimą
+> 🎥 Spustelėkite aukščiau esantį paveikslėlį ir peržiūrėkite vaizdo įrašą apie laiko eilučių prognozavimą
 
-## [Prieš paskaitą – testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas prieš pamoką](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-Tai naudinga ir įdomi sritis, turinti realią vertę verslui, nes ji tiesiogiai taikoma kainodaros, atsargų ir tiekimo grandinės problemoms spręsti. Nors giluminio mokymosi metodai pradėti naudoti siekiant geriau numatyti būsimą veikimą, laiko eilučių prognozavimas vis dar yra sritis, kurioje klasikiniai ML metodai turi didelę reikšmę.
+Tai naudinga ir įdomi sritis, turinti realią vertę verslui, nes ją galima tiesiogiai taikyti sprendžiant kainodaros, atsargų ir tiekimo grandinės problemas. Nors giluminio mokymosi metodai jau pradėti taikyti siekiant gauti daugiau įžvalgų ir geriau prognozuoti būsimus rodiklius, laiko eilučių prognozavimas tebėra sritis, kurioje daugiausia remiamasi klasikiniais mašininio mokymosi metodais.
 
-> Pensilvanijos universiteto naudingą laiko eilučių mokymo programą rasite [čia](https://online.stat.psu.edu/stat510/lesson/1)
+> Naudingą Penn State laiko eilučių mokymo programą rasite [čia](https://online.stat.psu.edu/stat510/Lesson01)
 
 ## Įvadas
 
-Tarkime, jūs prižiūrite išmaniųjų automobilių stovėjimo skaitiklių tinklą, kuris teikia duomenis apie tai, kaip dažnai ir kiek laiko jie naudojami per tam tikrą laiką.
+Tarkime, prižiūrite išmaniųjų parkavimo matuoklių tinklą, kuris pateikia duomenis apie tai, kaip dažnai ir kiek laiko jie naudojami.
 
-> O kas, jei galėtumėte numatyti, remdamiesi skaitiklio praeities veikimu, jo būsimą vertę pagal pasiūlos ir paklausos dėsnius?
+> O kas, jei pagal ankstesnius matuoklio rodiklius galėtumėte numatyti jo būsimą vertę, atsižvelgdami į pasiūlos ir paklausos dėsnius?
 
-Tiksliai numatyti, kada veikti, kad pasiektumėte savo tikslą, yra iššūkis, kurį galima spręsti naudojant laiko eilučių prognozavimą. Nors žmonėms gali nepatikti didesni mokesčiai už stovėjimą užimtumo laikotarpiais, tai būtų patikimas būdas generuoti pajamas gatvių valymui!
+Tikslus numatymas, kada imtis veiksmų, kad pasiektumėte savo tikslą, yra iššūkis, kurį galima spręsti pasitelkus laiko eilučių prognozavimą. Žmonės nebūtų patenkinti, jei už stovėjimą tektų mokėti daugiau būtent tuo metu, kai jie ieško vietos automobiliui, tačiau tai būtų patikimas būdas gauti pajamų gatvėms valyti!
 
-Pažvelkime į kai kuriuos laiko eilučių algoritmų tipus ir pradėkime darbą su užrašų knygele, kad išvalytume ir paruoštume duomenis. Analizuojami duomenys yra paimti iš GEFCom2014 prognozavimo konkurso. Jie apima 3 metų valandinį elektros apkrovos ir temperatūros vertes nuo 2012 iki 2014 metų. Atsižvelgdami į istorinius elektros apkrovos ir temperatūros modelius, galite numatyti būsimą elektros apkrovos vertę.
+Panagrinėkime kai kuriuos laiko eilučių algoritmų tipus ir pradėkime kurti užrašinę, kurioje išvalysime ir paruošime duomenis. Analizuojami duomenys paimti iš GEFCom2014 prognozavimo konkurso. Juos sudaro 2012–2014 m. trejų metų valandiniai elektros apkrovos ir temperatūros rodikliai. Remdamiesi istoriniais elektros apkrovos ir temperatūros duomenų dėsningumais, galite prognozuoti būsimas elektros apkrovos reikšmes.
 
-Šiame pavyzdyje išmoksite prognozuoti vieną laiko žingsnį į priekį, naudodami tik istorinius apkrovos duomenis. Tačiau prieš pradedant naudinga suprasti, kas vyksta užkulisiuose.
+Šioje pamokoje braižysite istorinę apkrovą, o ne rengsite prognozę. Jei norėtumėte vienai valandai į priekį prognozuoti paprastu būdu, šios valandos apkrovą galėtumėte laikyti kitos valandos prognoze. Taip gaunamas **bazinis modelis**: – paprasta prognozė, su kuria galima palyginti modelį.
 
-## Kai kurie apibrėžimai
+## Keletas apibrėžčių
 
-Susidūrę su terminu „laiko eilutės“, turite suprasti jo naudojimą keliais skirtingais kontekstais.
+Susidūrus su terminu „laiko eilutė“, svarbu suprasti, kokiame kontekste jis vartojamas.
 
-🎓 **Laiko eilutės**
+🎓 **Laiko eilutė**
 
-Matematikoje „laiko eilutė yra duomenų taškų seka, indeksuota (arba išvardyta, arba grafiškai pavaizduota) laiko tvarka. Dažniausiai laiko eilutė yra seka, paimta iš eilės vienodai išdėstytų laiko taškų.“ Laiko eilučių pavyzdys yra kasdienė [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series) uždarymo vertė. Laiko eilučių grafikai ir statistinis modeliavimas dažnai naudojami signalų apdorojime, orų prognozavime, žemės drebėjimų numatyme ir kitose srityse, kur įvykiai vyksta ir duomenų taškai gali būti pavaizduoti laike.
+Matematikoje „laiko eilutė – tai duomenų taškų seka, išdėstyta (arba išvardyta, arba pavaizduota grafike) laiko tvarka. Dažniausiai tai seka, sudaryta iš duomenų taškų, užfiksuotų vienodais laiko intervalais.“ Laiko eilutės pavyzdys – dienos pabaigos [Dow Jones Industrial Average indeksas](https://wikipedia.org/wiki/Time_series). Laiko eilučių grafikai ir statistinis modeliavimas dažnai naudojami signalų apdorojimo, orų prognozavimo, žemės drebėjimų numatymo ir kitose srityse, kuriose vyksta įvykiai ir duomenų taškus galima išdėstyti laiko atžvilgiu.
 
 🎓 **Laiko eilučių analizė**
 
-Laiko eilučių analizė – tai aukščiau minėtų laiko eilučių duomenų analizė. Laiko eilučių duomenys gali būti įvairių formų, įskaitant „pertrauktas laiko eilutes“, kurios aptinka modelius laiko eilučių evoliucijoje prieš ir po pertraukiančio įvykio. Reikalingos analizės tipas priklauso nuo duomenų pobūdžio. Laiko eilučių duomenys patys gali būti skaičių ar simbolių seka.
+Laiko eilučių analizė – tai anksčiau minėtų laiko eilučių duomenų analizė. Laiko eilučių duomenys gali būti įvairių formų, įskaitant „pertrauktąsias laiko eilutes“, kurios padeda aptikti laiko eilutės raidos dėsningumus prieš pertraukiantį įvykį ir po jo. Laiko eilutės analizės metodas priklauso nuo duomenų pobūdžio. Patys laiko eilučių duomenys gali būti skaičių arba simbolių sekos.
 
-Atliekama analizė naudoja įvairius metodus, įskaitant dažnio srities ir laiko srities, linijinius ir nelinijinius, ir dar daugiau. [Sužinokite daugiau](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) apie daugybę būdų analizuoti šio tipo duomenis.
+Atliekant analizę taikomi įvairūs metodai: dažnių srities ir laiko srities, tiesiniai ir netiesiniai bei kiti. [Sužinokite daugiau](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) apie įvairius šio tipo duomenų analizės būdus.
 
 🎓 **Laiko eilučių prognozavimas**
 
-Laiko eilučių prognozavimas – tai modelio naudojimas numatyti būsimąsias vertes, remiantis anksčiau surinktų duomenų modeliais, kaip jie vyko praeityje. Nors regresijos modelius galima naudoti laiko eilučių duomenims tirti, kai laiko indeksai yra x kintamieji grafike, tokie duomenys geriausiai analizuojami naudojant specialius modelių tipus.
+Laiko eilučių prognozavimas – tai modelio naudojimas būsimoms reikšmėms numatyti pagal anksčiau surinktų duomenų dėsningumus. Nors laiko eilučių duomenims tirti galima naudoti regresijos modelius, kai laiko indeksai grafike yra x kintamieji, tokius duomenis geriausia analizuoti specialiais modeliais.
 
-Laiko eilučių duomenys yra užsakytų stebėjimų sąrašas, skirtingai nei duomenys, kuriuos galima analizuoti naudojant linijinę regresiją. Dažniausiai naudojamas modelis yra ARIMA, akronimas, reiškiantis „Autoregresinis integruotas slenkamasis vidurkis“.
+Laiko eilučių duomenys yra surikiuotų stebėjimų sąrašas – tai skiriasi nuo duomenų, kuriuos galima analizuoti taikant tiesinę regresiją. Dažniausiai naudojamas ARIMA – akronimas, reiškiantis „autoregresinis integruotas slankiojo vidurkio modelis“.
 
-[ARIMA modeliai](https://online.stat.psu.edu/stat510/lesson/1/1.1) „susieja dabartinę serijos vertę su praeities vertėmis ir praeities prognozavimo klaidomis.“ Jie labiausiai tinka analizuoti laiko srities duomenis, kur duomenys yra užsakomi laike.
+[ARIMA modeliai](https://online.stat.psu.edu/stat510/Lesson01) „susieja dabartinę sekos reikšmę su ankstesnėmis reikšmėmis ir ankstesnių prognozių paklaidomis“. Jie geriausiai tinka laiko srities duomenims, kuriuose duomenys surikiuoti pagal laiką, analizuoti.
 
-> Yra keletas ARIMA modelių tipų, apie kuriuos galite sužinoti [čia](https://people.duke.edu/~rnau/411arim.htm) ir kuriuos aptarsime kitoje pamokoje.
+> Yra kelių tipų ARIMA modelių; apie juos galite sužinoti [čia](https://people.duke.edu/~rnau/411arim.htm) o kitą pamoką juos aptarsite.
 
-Kitoje pamokoje sukursite ARIMA modelį, naudodami [Vieno kintamojo laiko eilutes](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), kurios sutelktos į vieną kintamąjį, kuris keičia savo vertę laike. Šio tipo duomenų pavyzdys yra [šis duomenų rinkinys](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm), kuris registruoja mėnesinę CO2 koncentraciją Mauna Loa observatorijoje:
+Kitoje pamokoje sukursite ARIMA modelį, naudodami [vienmatę laiko eilutę](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), kurioje viena reikšmė laikui bėgant kinta. Tokio tipo duomenų pavyzdys – [šis duomenų rinkinys](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) , kuriame užfiksuota mėnesinė CO2 koncentracija Mauna Loa observatorijoje:
 
 |  CO2   | YearMonth | Year  | Month |
 | :----: | :-------: | :---: | :---: |
@@ -69,51 +69,51 @@ Kitoje pamokoje sukursite ARIMA modelį, naudodami [Vieno kintamojo laiko eilute
 | 329.25 |  1975.88  | 1975  |  11   |
 | 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Nustatykite kintamąjį, kuris keičiasi laike šiame duomenų rinkinyje.
+✅ Nustatykite, kuris šio duomenų rinkinio kintamasis kinta laikui bėgant
 
-## Laiko eilučių duomenų savybės, į kurias reikia atsižvelgti
+## Laiko eilučių duomenų ypatybės, į kurias verta atsižvelgti
 
-Analizuodami laiko eilučių duomenis galite pastebėti, kad jie turi [tam tikras savybes](https://online.stat.psu.edu/stat510/lesson/1/1.1), į kurias reikia atsižvelgti ir sumažinti, kad geriau suprastumėte jų modelius. Jei laikote laiko eilučių duomenis potencialiai teikiančiais „signalą“, kurį norite analizuoti, šios savybės gali būti laikomos „triukšmu“. Dažnai reikia sumažinti šį „triukšmą“, kompensuojant kai kurias šias savybes naudojant statistinius metodus.
+Nagrinėdami laiko eilučių duomenis galite pastebėti, kad jie pasižymi [tam tikromis ypatybėmis](https://online.stat.psu.edu/stat510/Lesson01) į kurias reikia atsižvelgti ir kurias reikia pašalinti, kad geriau suprastumėte duomenų dėsningumus. Jei laikysite laiko eilučių duomenis signalu, kurį norite analizuoti, šias ypatybes galima laikyti triukšmu. Dažnai šį triukšmą reikia sumažinti, taikant statistinius metodus kai kurių ypatybių poveikiui kompensuoti.
 
-Štai keletas sąvokų, kurias turėtumėte žinoti, kad galėtumėte dirbti su laiko eilutėmis:
+Štai keletas sąvokų, kurias verta žinoti norint dirbti su laiko eilutėmis:
 
 🎓 **Tendencijos**
 
-Tendencijos apibrėžiamos kaip matuojami padidėjimai ir sumažėjimai laike. [Skaitykite daugiau](https://machinelearningmastery.com/time-series-trends-in-python). Laiko eilučių kontekste tai yra apie tai, kaip naudoti ir, jei reikia, pašalinti tendencijas iš laiko eilučių.
+Tendencijos – tai išmatuojamas reikšmių didėjimas arba mažėjimas laikui bėgant. [Skaitykite daugiau](https://machinelearningmastery.com/time-series-trends-in-python). Laiko eilučių kontekste tai reiškia, kaip nustatyti tendencijas ir, jei reikia, jas pašalinti.
 
 🎓 **[Sezoniškumas](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Sezoniškumas apibrėžiamas kaip periodiniai svyravimai, pavyzdžiui, šventiniai pirkimo bumas, kuris gali paveikti pardavimus. [Pažvelkite](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm), kaip skirtingų tipų grafikai rodo sezoniškumą duomenyse.
+Sezoniškumas – tai periodiniai svyravimai, pavyzdžiui, švenčių laikotarpiu išaugę pardavimai. [Peržiūrėkite](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) kaip skirtingų tipų grafikai vaizduoja duomenų sezoniškumą.
 
-🎓 **Išskirtiniai taškai**
+🎓 **Išskirtys**
 
-Išskirtiniai taškai yra toli nuo standartinės duomenų variacijos.
+Išskirtys yra toli nuo įprastų duomenų sklaidos ribų.
 
-🎓 **Ilgalaikiai ciklai**
+🎓 **Ilgalaikis ciklas**
 
-Nepriklausomai nuo sezoniškumo, duomenys gali rodyti ilgalaikį ciklą, pavyzdžiui, ekonominį nuosmukį, kuris trunka ilgiau nei metus.
+Nepriklausomai nuo sezoniškumo, duomenyse gali atsispindėti ilgalaikis ciklas, pavyzdžiui, ilgiau nei metus trunkantis ekonomikos nuosmukis.
 
-🎓 **Pastovi variacija**
+🎓 **Pastovi dispersija**
 
-Laikui bėgant kai kurie duomenys rodo pastovius svyravimus, pavyzdžiui, energijos naudojimą dieną ir naktį.
+Kai kuriuose duomenyse laikui bėgant matomi pastovūs svyravimai, pavyzdžiui, dienos ir nakties energijos suvartojimo svyravimai.
 
 🎓 **Staigūs pokyčiai**
 
-Duomenys gali rodyti staigų pokytį, kuris gali reikalauti papildomos analizės. Pavyzdžiui, staigus verslų uždarymas dėl COVID sukėlė duomenų pokyčius.
+Duomenyse gali būti staigių pokyčių, kuriuos reikia toliau analizuoti. Pavyzdžiui, dėl COVID pandemijos staiga užsidarius įmonėms, duomenys pasikeitė.
 
-✅ Štai [pavyzdinis laiko eilučių grafikas](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python), rodantis kasdienes išlaidas žaidimo valiutai per keletą metų. Ar galite identifikuoti bet kurią iš aukščiau išvardytų savybių šiuose duomenyse?
+✅ Štai [laiko eilutės diagramos pavyzdys](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) kuriame pavaizduota per kelerius metus kasdien žaidime išleista valiuta. Ar šiuose duomenyse galite nustatyti kurią nors iš pirmiau išvardytų ypatybių?
 
-![Žaidimo valiutos išlaidos](../../../../7-TimeSeries/1-Introduction/images/currency.png)
+![Žaidime išleista valiuta](../../../../translated_images/lt/currency.e7429812bfc8c608.webp)
 
-## Užduotis – pradžia su elektros naudojimo duomenimis
+## Praktinė užduotis – pradžia: elektros energijos suvartojimo duomenys
 
-Pradėkime kurti laiko eilučių modelį, kad numatytume būsimą elektros naudojimą, remdamiesi praeities naudojimu.
+Panagrinėkime ankstesnio elektros energijos suvartojimo dėsningumus, kurie galėtų padėti prognozuoti būsimą suvartojimą.
 
-> Šio pavyzdžio duomenys yra paimti iš GEFCom2014 prognozavimo konkurso. Jie apima 3 metų valandinį elektros apkrovos ir temperatūros vertes nuo 2012 iki 2014 metų.
+> Šiame pavyzdyje naudojami duomenys paimti iš GEFCom2014 prognozavimo konkurso. Juos sudaro 2012–2014 m. trejų metų valandiniai elektros apkrovos ir temperatūros rodikliai.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli ir Rob J. Hyndman, „Tikimybinis energijos prognozavimas: Global Energy Forecasting Competition 2014 ir toliau“, International Journal of Forecasting, vol.32, no.3, pp 896-913, liepa-rugsėjis, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli ir Rob J. Hyndman, „Tikimybinis energijos prognozavimas: pasaulinis energijos prognozavimo konkursas 2014 ir vėliau“, International Journal of Forecasting, t. 32, Nr. 3, p. 896–913, 2016 m. liepa–rugsėjis.
 
-1. Pamokos `working` aplanke atidarykite _notebook.ipynb_ failą. Pradėkite pridėdami bibliotekas, kurios padės įkelti ir vizualizuoti duomenis:
+1. Šios pamokos `working` aplanke atverkite _notebook.ipynb_ failą. Pradėkite įtraukdami bibliotekas, kurios padės įkelti ir vizualizuoti duomenis
 
     ```python
     import os
@@ -122,9 +122,9 @@ Pradėkime kurti laiko eilučių modelį, kad numatytume būsimą elektros naudo
     %matplotlib inline
     ```
 
-    Atkreipkite dėmesį, kad naudojate failus iš pridėto `common` aplanko, kuris nustato jūsų aplinką ir tvarko duomenų atsisiuntimą.
+    Atkreipkite dėmesį: naudojate failus iš pateikto `common` aplanko, kuriame paruošiama jūsų aplinka ir atsisiunčiami duomenys.
 
-2. Toliau peržiūrėkite duomenis kaip duomenų rėmelį, iškviesdami `load_data()` ir `head()`:
+2. Tada išnagrinėkite duomenis kaip duomenų rėmelį, iškviesdami `load_data()` ir `head()`:
 
     ```python
     data_dir = './data'
@@ -132,7 +132,7 @@ Pradėkime kurti laiko eilučių modelį, kad numatytume būsimą elektros naudo
     energy.head()
     ```
 
-    Matote, kad yra dvi stulpeliai, atspindintys datą ir apkrovą:
+    Matote, kad yra du stulpeliai, kuriuose pateikiama data ir apkrova:
 
     |                     |  load  |
     | :-----------------: | :----: |
@@ -142,7 +142,7 @@ Pradėkime kurti laiko eilučių modelį, kad numatytume būsimą elektros naudo
     | 2012-01-01 03:00:00 | 2402.0 |
     | 2012-01-01 04:00:00 | 2403.0 |
 
-3. Dabar nubrėžkite duomenis, iškviesdami `plot()`:
+3. Dabar nubraižykite duomenis, iškviesdami `plot()`:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -151,9 +151,9 @@ Pradėkime kurti laiko eilučių modelį, kad numatytume būsimą elektros naudo
     plt.show()
     ```
 
-    ![energijos grafikas](../../../../7-TimeSeries/1-Introduction/images/energy-plot.png)
+    ![energijos grafikas](../../../../translated_images/lt/energy-plot.5fdac3f397a910bc.webp)
 
-4. Dabar nubrėžkite pirmąją 2014 m. liepos savaitę, pateikdami ją kaip įvestį `energy` formatu `[nuo datos]: [iki datos]`:
+4. Dabar nubraižykite pirmąją 2014 m. liepos savaitę, kaip įvestį pateikdami ją `energy` naudojant `[from date]: [to date]` šabloną:
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -162,29 +162,31 @@ Pradėkime kurti laiko eilučių modelį, kad numatytume būsimą elektros naudo
     plt.show()
     ```
 
-    ![liepa](../../../../7-TimeSeries/1-Introduction/images/july-2014.png)
+    ![liepa](../../../../translated_images/lt/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Gražus grafikas! Pažvelkite į šiuos grafikus ir pabandykite nustatyti bet kurią iš aukščiau išvardytų savybių. Ką galime suprasti vizualizuodami duomenis?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-Kitoje pamokoje sukursite ARIMA modelį, kad sukurtumėte prognozes.
+Kitoje pamokoje sukursite ARIMA modelį ir parengsite prognozes.
 
 ---
 
-## 🚀Iššūkis
+## 🚀 Iššūkis
 
-Sudarykite sąrašą visų pramonės šakų ir tyrimų sričių, kuriose, jūsų manymu, laiko eilučių prognozavimas būtų naudingas. Ar galite sugalvoti šių metodų taikymą mene? Ekonometrikoje? Ekologijoje? Mažmeninėje prekyboje? Pramonėje? Finansuose? Kur dar?
+Sudarykite visų pramonės šakų ir tyrimų sričių, kurioms galėtų būti naudingas laiko eilučių prognozavimas, sąrašą. Ar galite sugalvoti, kaip šiuos metodus pritaikyti mene? Ekonometrijoje? Ekologijoje? Mažmeninėje prekyboje? Pramonėje? Finansų srityje? Kur dar?
 
-## [Po paskaitos – testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas po pamokos](https://ff-quizzes.netlify.app/en/ml/quiz/42)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Nors čia jų neaptarsime, neuroniniai tinklai kartais naudojami siekiant pagerinti klasikinius laiko eilučių prognozavimo metodus. Skaitykite daugiau apie juos [šiame straipsnyje](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
+Nors jų čia nenagrinėsime, neuroniniai tinklai kartais naudojami klasikiniams laiko eilučių prognozavimo metodams tobulinti. Daugiau apie juos skaitykite [šiame straipsnyje](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
 
 ## Užduotis
 
-[Vizualizuokite daugiau laiko eilučių](assignment.md)
+[Pavaizduokite daugiau laiko eilučių](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

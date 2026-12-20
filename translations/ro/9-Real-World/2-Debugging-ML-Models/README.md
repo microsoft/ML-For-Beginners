@@ -1,158 +1,178 @@
-# Postscript: Debuggarea modelelor de învățare automată folosind componentele tabloului de bord AI responsabil
+# Postscript: Depanarea modelelor în învățarea automată folosind componentele tabloului de bord Responsible AI
  
 
-## [Chestionar înainte de curs](https://ff-quizzes.netlify.app/en/ml/)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ml/)
  
 ## Introducere
 
-Învățarea automată influențează viețile noastre de zi cu zi. Inteligența artificială (AI) își face loc în unele dintre cele mai importante sisteme care ne afectează atât ca indivizi, cât și ca societate, de la sănătate, finanțe, educație și ocuparea forței de muncă. De exemplu, sistemele și modelele sunt implicate în sarcini zilnice de luare a deciziilor, cum ar fi diagnosticarea în domeniul sănătății sau detectarea fraudei. Drept urmare, progresele în AI, împreună cu adoptarea accelerată, sunt întâmpinate cu așteptări sociale în continuă evoluție și reglementări tot mai stricte. Vedem constant domenii în care sistemele AI continuă să nu îndeplinească așteptările; acestea expun noi provocări, iar guvernele încep să reglementeze soluțiile AI. Prin urmare, este important ca aceste modele să fie analizate pentru a oferi rezultate echitabile, fiabile, incluzive, transparente și responsabile pentru toată lumea.
+Învățarea automată ne influențează viața de zi cu zi. Inteligența artificială își face loc în unele dintre cele mai importante sisteme care ne afectează atât pe noi, ca indivizi, cât și societatea, în domenii precum sănătatea, finanțele, educația și ocuparea forței de muncă. De exemplu, sistemele și modelele sunt implicate în sarcini cotidiene de luare a deciziilor, precum diagnosticarea bolilor sau detectarea fraudelor. În consecință, progresele în IA, împreună cu adoptarea accelerată a acesteia, sunt însoțite de așteptări sociale în continuă schimbare și de reglementări tot mai numeroase. Vedem constant situații în care sistemele de IA nu îndeplinesc așteptările; acestea scot la iveală provocări noi, iar guvernele încep să reglementeze soluțiile de IA. Prin urmare, este important ca aceste modele să fie analizate pentru a oferi tuturor rezultate echitabile, fiabile, incluzive, transparente și responsabile.
 
-În acest curs, vom analiza instrumente practice care pot fi utilizate pentru a evalua dacă un model are probleme legate de AI responsabil. Tehnicile tradiționale de debugare a învățării automate tind să se bazeze pe calcule cantitative, cum ar fi acuratețea agregată sau pierderea medie a erorilor. Imaginați-vă ce se poate întâmpla atunci când datele pe care le utilizați pentru a construi aceste modele lipsesc anumite demografii, cum ar fi rasa, genul, viziunea politică, religia sau reprezintă disproporționat astfel de demografii. Ce se întâmplă atunci când rezultatul modelului este interpretat ca favorizând o anumită demografie? Acest lucru poate introduce o supra-reprezentare sau o sub-reprezentare a acestor grupuri sensibile de caracteristici, rezultând probleme de echitate, incluziune sau fiabilitate ale modelului. Un alt factor este că modelele de învățare automată sunt considerate „cutii negre”, ceea ce face dificilă înțelegerea și explicarea factorilor care determină predicțiile unui model. Toate acestea sunt provocări cu care se confruntă oamenii de știință în date și dezvoltatorii AI atunci când nu dispun de instrumente adecvate pentru a depana și evalua echitatea sau încrederea unui model.
+În acest curriculum, vom analiza instrumente practice care pot fi folosite pentru a evalua dacă un model are probleme legate de IA responsabilă. Tehnicile tradiționale de depanare a învățării automate se bazează, de regulă, pe calcule cantitative, precum acuratețea agregată sau pierderea medie a erorii. Imaginați-vă ce se poate întâmpla când datele folosite pentru a construi aceste modele nu includ anumite categorii demografice, precum cele definite de rasă, gen, opinii politice sau religie, ori reprezintă în mod disproporționat astfel de categorii. Dar dacă rezultatul modelului este interpretat în favoarea unei anumite categorii demografice? Acest lucru poate duce la o suprareprezentare sau subreprezentare a acestor grupuri definite de caracteristici sensibile, provocând probleme de echitate, incluziune sau fiabilitate ale modelului. Un alt factor este că modelele de învățare automată sunt considerate cutii negre, ceea ce face dificilă înțelegerea și explicarea factorilor care determină predicția unui model. Toate acestea sunt provocări cu care se confruntă specialiștii în știința datelor și dezvoltatorii de IA atunci când nu au instrumente adecvate pentru a depana și evalua echitatea sau fiabilitatea unui model.
 
-În această lecție, veți învăța cum să depanați modelele utilizând:
+În această lecție, veți învăța să depanați modelele folosind:
 
--	**Analiza erorilor**: identificarea zonelor din distribuția datelor unde modelul are rate mari de eroare.
--	**Prezentarea generală a modelului**: realizarea unei analize comparative între diferite cohorte de date pentru a descoperi disparități în metricele de performanță ale modelului.
--	**Analiza datelor**: investigarea zonelor în care ar putea exista o supra-reprezentare sau o sub-reprezentare a datelor care pot înclina modelul să favorizeze o demografie în detrimentul alteia.
--	**Importanța caracteristicilor**: înțelegerea caracteristicilor care determină predicțiile modelului la nivel global sau local.
+-	**Analiza erorilor**: identificați unde în distribuția datelor există rate ridicate de eroare ale modelului.
+-	**Prezentarea generală a modelului**: efectuați analize comparative între cohorte de date diferite pentru a descoperi discrepanțe între valorile de performanță ale modelului.
+-	**Analiza datelor**: investigați unde datele ar putea fi suprareprezentate sau subreprezentate, ceea ce poate determina modelul să favorizeze un grup demografic în detrimentul altuia.
+-	**Importanța caracteristicilor**: înțelegeți care caracteristici determină predicțiile modelului la nivel global sau local.
 
-## Cerințe preliminare
+## Condiție prealabilă
 
-Ca cerință preliminară, vă rugăm să consultați [Instrumentele AI responsabile pentru dezvoltatori](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Ca pregătire, parcurgeți materialul de recapitulare [Instrumente Responsible AI pentru dezvoltatori](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif despre instrumentele AI responsabile](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF despre instrumentele Responsible AI](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Analiza erorilor
 
-Metricile tradiționale de performanță ale modelului utilizate pentru măsurarea acurateței sunt în mare parte calcule bazate pe predicții corecte vs incorecte. De exemplu, determinarea faptului că un model este precis în 89% din cazuri, cu o pierdere a erorii de 0,001, poate fi considerată o performanță bună. Totuși, erorile nu sunt distribuite uniform în setul de date de bază. Puteți obține un scor de acuratețe de 89% pentru model, dar să descoperiți că există regiuni diferite ale datelor pentru care modelul eșuează în 42% din cazuri. Consecința acestor tipare de eșec pentru anumite grupuri de date poate duce la probleme de echitate sau fiabilitate. Este esențial să înțelegeți zonele în care modelul funcționează bine sau nu. Regiunile de date în care există un număr mare de inexactități ale modelului pot fi o demografie importantă a datelor.  
+Valorile tradiționale de performanță a modelului folosite pentru măsurarea acurateței se bazează în principal pe calcule ale predicțiilor corecte față de cele incorecte. De exemplu, se poate considera că un model are performanțe bune dacă este precis în 89% din cazuri și are o pierdere a erorii de 0,001. Erorile nu sunt adesea distribuite uniform în setul de date subiacent. Puteți obține un scor de acuratețe a modelului de 89%, dar să descoperiți că există regiuni diferite ale datelor în care modelul greșește în 42% din cazuri. Consecințele acestor tipare de eșec pentru anumite grupuri de date pot duce la probleme de echitate sau fiabilitate. Este esențial să înțelegeți zonele în care modelul funcționează bine și pe cele în care nu funcționează bine. Regiunile de date în care modelul înregistrează un număr mare de inexactități se pot dovedi a corespunde unui grup demografic important.  
 
-![Analizați și depanați erorile modelului](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-distribution.png)
+![Analizați și depanați erorile modelului](../../../../translated_images/ro/ea-error-distribution.117452e1177c1dd8.webp)
 
-Componenta de Analiză a Erorilor din tabloul de bord RAI ilustrează modul în care eșecurile modelului sunt distribuite pe diverse cohorte printr-o vizualizare de tip arbore. Acest lucru este util pentru identificarea caracteristicilor sau zonelor în care există o rată mare de eroare în setul de date. Văzând de unde provin cele mai multe inexactități ale modelului, puteți începe să investigați cauza principală. De asemenea, puteți crea cohorte de date pentru a efectua analize. Aceste cohorte de date ajută în procesul de depanare pentru a determina de ce performanța modelului este bună într-o cohortă, dar eronată în alta.   
+Componenta Analiza erorilor din tabloul de bord RAI ilustrează, printr-o vizualizare sub formă de arbore, modul în care eșecurile modelului sunt distribuite între diverse cohorte. Aceasta este utilă pentru identificarea caracteristicilor sau zonelor în care setul de date are o rată ridicată de eroare. Observând de unde provin majoritatea inexactităților modelului, puteți începe să investigați cauza principală. De asemenea, puteți crea cohorte de date pentru analiză. Aceste cohorte facilitează procesul de depanare, ajutându-vă să determinați de ce modelul funcționează bine într-o cohortă, dar dă rezultate eronate în alta.   
 
-![Analiza erorilor](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-cohort.png)
+![Analiza erorilor](../../../../translated_images/ro/ea-error-cohort.6886209ea5d438c4.webp)
 
-Indicatorii vizuali de pe harta arborelui ajută la localizarea mai rapidă a zonelor problematice. De exemplu, cu cât o ramură a arborelui are o nuanță mai închisă de roșu, cu atât rata de eroare este mai mare.  
+Indicatorii vizuali de pe harta arborescentă ajută la localizarea mai rapidă a zonelor cu probleme. De exemplu, cu cât nuanța de roșu a unui nod al arborelui este mai închisă, cu atât rata de eroare este mai mare.  
 
-Harta termică este o altă funcționalitate de vizualizare pe care utilizatorii o pot folosi pentru a investiga rata de eroare utilizând una sau două caracteristici pentru a găsi un factor care contribuie la erorile modelului pe întregul set de date sau pe cohorte.
+Harta termică este o altă funcționalitate de vizualizare pe care utilizatorii o pot folosi pentru a investiga rata de eroare folosind una sau două caracteristici și pentru a identifica factorii care contribuie la erorile modelului în întregul set de date sau în anumite cohorte.
 
-![Harta termică a analizei erorilor](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-heatmap.png)
+![Hartă termică pentru analiza erorilor](../../../../translated_images/ro/ea-heatmap.8d27185e28cee383.webp)
 
-Utilizați analiza erorilor atunci când aveți nevoie să:
+Folosiți analiza erorilor atunci când trebuie să:
 
-* Obțineți o înțelegere profundă a modului în care eșecurile modelului sunt distribuite pe un set de date și pe mai multe dimensiuni de intrare și caracteristici.
-* Descompuneți metricele de performanță agregate pentru a descoperi automat cohorte eronate care să informeze pașii de atenuare țintiți.
+* Înțelegeți în profunzime cum sunt distribuite eșecurile modelului în setul de date și de-a lungul mai multor dimensiuni de intrare și caracteristici.
+* Descompuneți valorile agregate de performanță pentru a descoperi automat cohorte cu erori și a vă orienta măsurile de remediere specifice.
 
 ## Prezentarea generală a modelului
 
-Evaluarea performanței unui model de învățare automată necesită obținerea unei înțelegeri holistice a comportamentului său. Acest lucru poate fi realizat prin revizuirea mai multor metrici, cum ar fi rata de eroare, acuratețea, recall-ul, precizia sau MAE (Eroarea Absolută Medie), pentru a găsi disparități între metricele de performanță. O metrică de performanță poate arăta bine, dar inexactitățile pot fi expuse într-o altă metrică. În plus, compararea metricelor pentru disparități pe întregul set de date sau pe cohorte ajută la evidențierea zonelor în care modelul funcționează bine sau nu. Acest lucru este deosebit de important pentru a vedea performanța modelului între caracteristici sensibile și nesensibile (de exemplu, rasa, genul sau vârsta pacienților) pentru a descoperi eventuale inechități ale modelului. De exemplu, descoperirea faptului că modelul este mai eronat într-o cohortă care are caracteristici sensibile poate dezvălui o potențială inechitate a modelului.
+Evaluarea performanței unui model de învățare automată necesită înțelegerea cuprinzătoare a comportamentului său. Acest lucru se poate obține examinând mai multe valori, precum rata de eroare, acuratețea, rata de regăsire, precizia sau MAE (Eroarea medie absolută) pentru a identifica discrepanțe între valorile de performanță. O valoare de performanță poate părea excelentă, dar o altă valoare poate scoate la iveală inexactități. În plus, compararea valorilor pentru a identifica discrepanțe în întregul set de date sau între cohorte ajută la evidențierea zonelor în care modelul funcționează bine sau nu. Acest lucru este deosebit de important pentru a observa performanța modelului în cazul caracteristicilor sensibile, comparativ cu cele nesensibile (de exemplu, rasa, genul sau vârsta pacientului) și pentru a descoperi posibila lipsă de echitate a modelului. De exemplu, descoperirea faptului că modelul produce mai multe erori într-o cohortă cu caracteristici sensibile poate indica o posibilă lipsă de echitate a modelului.
 
-Componenta Prezentare Generală a Modelului din tabloul de bord RAI ajută nu doar la analizarea metricelor de performanță ale reprezentării datelor într-o cohortă, ci oferă utilizatorilor posibilitatea de a compara comportamentul modelului între diferite cohorte.
+Componenta Prezentarea generală a modelului din tabloul de bord RAI nu ajută doar la analizarea valorilor de performanță pentru reprezentarea datelor într-o cohortă, ci le oferă utilizatorilor și posibilitatea de a compara comportamentul modelului între cohorte diferite.
 
-![Cohorte de seturi de date - prezentare generală a modelului în tabloul de bord RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-dataset-cohorts.png)
+![Cohorte ale setului de date – prezentarea generală a modelului în tabloul de bord RAI](../../../../translated_images/ro/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-Funcționalitatea de analiză bazată pe caracteristici a componentei permite utilizatorilor să restrângă subgrupurile de date dintr-o anumită caracteristică pentru a identifica anomalii la un nivel granular. De exemplu, tabloul de bord are o inteligență încorporată pentru a genera automat cohorte pentru o caracteristică selectată de utilizator (de exemplu, *"time_in_hospital < 3"* sau *"time_in_hospital >= 7"*). Acest lucru permite utilizatorului să izoleze o anumită caracteristică dintr-un grup mai mare de date pentru a vedea dacă este un factor cheie al rezultatelor eronate ale modelului.
+Funcționalitatea de analiză bazată pe caracteristici a componentei le permite utilizatorilor să restrângă subgrupurile de date din cadrul unei anumite caracteristici pentru a identifica anomalii la un nivel detaliat. De exemplu, tabloul de bord poate genera automat cohorte pentru o caracteristică selectată de utilizator (de exemplu, *"time_in_hospital < 3"* sau *"time_in_hospital >= 7"*). Astfel, utilizatorul poate izola o anumită caracteristică dintr-un grup mai mare de date pentru a vedea dacă aceasta influențează în mod decisiv rezultatele eronate ale modelului.
 
-![Cohorte de caracteristici - prezentare generală a modelului în tabloul de bord RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-feature-cohorts.png)
+![Cohorte de caracteristici – prezentarea generală a modelului în tabloul de bord RAI](../../../../translated_images/ro/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Componenta Prezentare Generală a Modelului susține două clase de metrici de disparitate:
+Componenta Prezentarea generală a modelului acceptă două categorii de valori ale discrepanțelor:
 
-**Disparitate în performanța modelului**: Aceste seturi de metrici calculează disparitatea (diferența) în valorile metricii de performanță selectate între subgrupurile de date. Iată câteva exemple:
+**Discrepanțe în performanța modelului**: Aceste seturi de valori calculează discrepanța (diferența) dintre valorile indicatorului de performanță selectat pentru diferite subgrupuri de date. Iată câteva exemple:
 
-* Disparitate în rata de acuratețe
-* Disparitate în rata de eroare
-* Disparitate în precizie
-* Disparitate în recall
-* Disparitate în eroarea absolută medie (MAE)
+* Discrepanța ratei de acuratețe
+* Discrepanța ratei de eroare
+* Discrepanța preciziei
+* Discrepanța ratei de regăsire
+* Discrepanța erorii medii absolute (MAE)
 
-**Disparitate în rata de selecție**: Această metrică conține diferența în rata de selecție (predicție favorabilă) între subgrupuri. Un exemplu este disparitatea în ratele de aprobare a împrumuturilor. Rata de selecție înseamnă fracțiunea de puncte de date din fiecare clasă clasificate ca 1 (în clasificarea binară) sau distribuția valorilor predicției (în regresie).
+**Discrepanța ratei de selecție**: Această valoare reprezintă diferența dintre ratele de selecție (predicție favorabilă) între subgrupuri. Un exemplu este discrepanța dintre ratele de aprobare a împrumuturilor. Rata de selecție reprezintă fracția punctelor de date din fiecare clasă clasificate ca 1 (în clasificarea binară) sau distribuția valorilor prezise (în regresie).
 
 ## Analiza datelor
 
-> "Dacă torturezi datele suficient de mult, vor mărturisi orice" - Ronald Coase
+> „Dacă torturezi datele suficient de mult, vor mărturisi orice” – Ronald Coase
 
-Această afirmație sună extrem, dar este adevărat că datele pot fi manipulate pentru a susține orice concluzie. O astfel de manipulare poate apărea uneori neintenționat. Ca oameni, toți avem prejudecăți și este adesea dificil să știm conștient când introduceți prejudecăți în date. Garantarea echității în AI și învățarea automată rămâne o provocare complexă. 
+Afirmația pare extremă, dar este adevărat că datele pot fi manipulate pentru a susține orice concluzie. Uneori, o astfel de manipulare se poate produce fără intenție. Ca oameni, avem cu toții prejudecăți și adesea ne este greu să ne dăm seama în mod conștient când introducem prejudecăți în date. Asigurarea echității în IA și învățarea automată rămâne o provocare complexă. 
 
-Datele reprezintă un punct orb major pentru metricile tradiționale de performanță ale modelului. Puteți avea scoruri mari de acuratețe, dar acest lucru nu reflectă întotdeauna prejudecățile subiacente ale datelor care ar putea exista în setul dvs. de date. De exemplu, dacă un set de date despre angajați are 27% femei în poziții executive într-o companie și 73% bărbați la același nivel, un model AI de publicitate pentru locuri de muncă antrenat pe aceste date poate viza în principal un public masculin pentru poziții de nivel superior. Această dezechilibrare a datelor a înclinat predicția modelului să favorizeze un gen. Acest lucru dezvăluie o problemă de echitate în care există o prejudecată de gen în modelul AI.  
+Datele reprezintă un punct nevralgic major pentru valorile tradiționale de performanță a modelului. Puteți obține scoruri ridicate de acuratețe, dar acestea nu reflectă întotdeauna prejudecățile de fond din datele setului de date. De exemplu, dacă într-un set de date despre angajații unei companii femeile ocupă 27% dintre pozițiile executive, iar bărbații 73% dintre pozițiile de același nivel, un model de IA pentru publicitatea locurilor de muncă, antrenat pe aceste date, poate viza în principal un public masculin pentru posturile de conducere. Acest dezechilibru al datelor a influențat predicția modelului în favoarea unui gen. Situația evidențiază o problemă de echitate: modelul de IA este afectat de prejudecăți de gen.  
 
-Componenta Analiza Datelor din tabloul de bord RAI ajută la identificarea zonelor în care există o supra-reprezentare și o sub-reprezentare în setul de date. Aceasta ajută utilizatorii să diagnosticheze cauza principală a erorilor și a problemelor de echitate introduse de dezechilibrele de date sau de lipsa reprezentării unui anumit grup de date. Aceasta oferă utilizatorilor posibilitatea de a vizualiza seturile de date pe baza rezultatelor prezise și reale, a grupurilor de erori și a caracteristicilor specifice. Uneori, descoperirea unui grup de date subreprezentat poate dezvălui, de asemenea, că modelul nu învață bine, hence inexactitățile ridicate. Un model care are prejudecăți în date nu este doar o problemă de echitate, ci arată că modelul nu este incluziv sau fiabil.
+Componenta Analiza datelor din tabloul de bord RAI ajută la identificarea zonelor în care setul de date este suprareprezentat sau subreprezentat. Aceasta îi ajută pe utilizatori să diagnosticheze cauza principală a erorilor și a problemelor de echitate provocate de dezechilibrele datelor sau de lipsa reprezentării unui anumit grup de date. Utilizatorii pot astfel să vizualizeze seturile de date în funcție de rezultatele prezise și reale, grupurile de erori și anumite caracteristici. Uneori, descoperirea unui grup de date subreprezentat poate dezvălui și faptul că modelul nu învață eficient, ceea ce explică numărul mare de inexactități. Prejudecățile din datele unui model nu reprezintă doar o problemă de echitate, ci arată și că modelul nu este incluziv sau fiabil.
 
-![Componenta Analiza Datelor din tabloul de bord RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/dataanalysis-cover.png)
+![Componenta Analiza datelor din tabloul de bord RAI](../../../../translated_images/ro/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
 
-Utilizați analiza datelor atunci când aveți nevoie să:
+Folosiți analiza datelor atunci când trebuie să:
 
-* Explorați statisticile setului dvs. de date selectând diferiți filtri pentru a împărți datele în dimensiuni diferite (cunoscute și sub numele de cohorte).
-* Înțelegeți distribuția setului dvs. de date pe diferite cohorte și grupuri de caracteristici.
-* Determinați dacă descoperirile dvs. legate de echitate, analiza erorilor și cauzalitate (derivate din alte componente ale tabloului de bord) sunt rezultatul distribuției setului dvs. de date.
-* Decideți în ce zone să colectați mai multe date pentru a atenua erorile care provin din probleme de reprezentare, zgomot de etichetare, zgomot de caracteristici, prejudecăți de etichetare și factori similari.
+* Explorați statisticile setului de date selectând filtre diferite pentru a împărți datele în funcție de dimensiuni diferite (cunoscute și ca cohorte).
+* Înțelegeți distribuția setului de date între cohorte și grupuri de caracteristici diferite.
+* Determinați dacă rezultatele referitoare la echitate, analiza erorilor și cauzalitate (obținute din alte componente ale tabloului de bord) sunt consecința distribuției setului de date.
+* Decideți în ce zone trebuie colectate mai multe date pentru a remedia erorile cauzate de probleme de reprezentare, zgomot în etichete, zgomot în caracteristici, prejudecăți în etichete și factori similari.
 
 ## Interpretabilitatea modelului
 
-Modelele de învățare automată tind să fie „cutii negre”. Înțelegerea caracteristicilor cheie ale datelor care determină predicția unui model poate fi o provocare. Este important să oferiți transparență cu privire la motivul pentru care un model face o anumită predicție. De exemplu, dacă un sistem AI prezice că un pacient diabetic este expus riscului de a fi readmis într-un spital în mai puțin de 30 de zile, acesta ar trebui să poată oferi datele care au condus la predicția sa. Având indicatori de date de sprijin aduce transparență pentru a ajuta clinicienii sau spitalele să poată lua decizii bine informate. În plus, fiind capabil să explicați de ce un model a făcut o predicție pentru un pacient individual permite responsabilitatea în conformitate cu reglementările din domeniul sănătății. Atunci când utilizați modele de învățare automată în moduri care afectează viețile oamenilor, este crucial să înțelegeți și să explicați ce influențează comportamentul unui model. Explicabilitatea și interpretabilitatea modelului ajută la răspunsul la întrebări în scenarii precum:
+Modelele de învățare automată tind să fie cutii negre. Poate fi dificil să înțelegem care caracteristici-cheie ale datelor determină predicția unui model. Este important să explicăm de ce un model face o anumită predicție. De exemplu, dacă un sistem de IA prezice că un pacient diabetic riscă să fie reinternat în spital în mai puțin de 30 de zile, acesta ar trebui să poată furniza date justificative care au condus la predicție. Indicatorii de susținere bazați pe date asigură transparența și îi ajută pe clinicieni sau pe reprezentanții spitalelor să ia decizii bine fundamentate. În plus, posibilitatea de a explica de ce un model a făcut o predicție pentru un anumit pacient asigură responsabilitatea în raport cu reglementările din domeniul sănătății. Atunci când folosiți modele de învățare automată în moduri care afectează viețile oamenilor, este esențial să înțelegeți și să explicați ce influențează comportamentul unui model. Explicabilitatea și interpretabilitatea modelului ajută la găsirea răspunsurilor la întrebări în scenarii precum:
 
-* Debugarea modelului: De ce a făcut modelul meu această greșeală? Cum pot îmbunătăți modelul meu?
-* Colaborarea om-AI: Cum pot înțelege și avea încredere în deciziile modelului?
-* Conformitatea cu reglementările: Modelul meu îndeplinește cerințele legale?
+* Depanarea modelului: De ce a făcut modelul meu această greșeală? Cum îmi pot îmbunătăți modelul?
+* Colaborarea dintre oameni și IA: Cum pot înțelege și avea încredere în deciziile modelului?
+* Conformitatea cu reglementările: Îndeplinește modelul meu cerințele legale?
 
-Componenta Importanța Caracteristicilor din tabloul de bord RAI vă ajută să depanați și să obțineți o înțelegere cuprinzătoare a modului în care un model face predicții. Este, de asemenea, un instrument util pentru profesioniștii în învățarea automată și factorii de decizie pentru a explica și a arăta dovezi ale caracteristicilor care influențează comportamentul unui model pentru conformitatea cu reglementările. Utilizatorii pot explora atât explicații globale, cât și locale pentru a valida ce caracteristici determină predicția unui model. Explicațiile globale enumeră caracteristicile principale care au afectat predicția generală a unui model. Explicațiile locale afișează ce caracteristici au condus la predicția unui model pentru un caz individual. Capacitatea de a evalua explicațiile locale este, de asemenea, utilă în depanarea sau auditarea unui caz specific pentru a înțelege și interpreta mai bine de ce un model a făcut o predicție corectă sau incorectă. 
+Componenta Importanța caracteristicilor din tabloul de bord RAI vă ajută să depanați modelul și să înțelegeți cuprinzător cum face acesta predicții. Este, de asemenea, un instrument util pentru specialiștii în învățarea automată și factorii de decizie, care le permite să explice și să demonstreze ce caracteristici influențează comportamentul unui model în scopul conformității cu reglementările. Apoi, utilizatorii pot explora explicații atât globale, cât și locale pentru a valida caracteristicile care determină predicția modelului. Explicațiile globale enumeră principalele caracteristici care au influențat predicția generală a modelului. Explicațiile locale arată care caracteristici au determinat predicția modelului pentru un anumit caz. Posibilitatea de a evalua explicațiile locale este utilă și pentru depanarea sau auditarea unui anumit caz, ajutând la înțelegerea și interpretarea motivelor pentru care modelul a făcut o predicție corectă sau incorectă. 
 
-![Componenta Importanța Caracteristicilor din tabloul de bord RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/9-feature-importance.png)
+![Componenta Importanța caracteristicilor din tabloul de bord RAI](../../../../translated_images/ro/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Explicații globale: De exemplu, ce caracteristici afectează comportamentul general al unui model de readmisie în spital pentru diabetici?
-* Explicații locale: De exemplu, de ce un pacient diabetic de peste 60 de ani cu spitalizări anterioare a fost prezis să fie readmis sau nu în termen de 30 de zile într-un spital?
+* Explicații globale: De exemplu, ce caracteristici influențează comportamentul general al unui model care prezice reinternarea în spital a pacienților cu diabet?
+* Explicații locale: De exemplu, de ce s-a prezis că un pacient diabetic cu vârsta de peste 60 de ani și cu internări anterioare va fi sau nu va fi reinternat în spital în următoarele 30 de zile?
 
-În procesul de depanare a performanței unui model pe diferite cohorte, Importanța Caracteristicilor arată ce nivel de impact are o caracteristică pe cohorte. Aceasta ajută la dezvăluirea anomaliilor atunci când se compară nivelul de influență pe care o caracteristică îl are în determinarea predicțiilor eronate ale modelului. Componenta Importanța Caracteristicilor poate arăta ce valori dintr-o caracteristică au influențat pozitiv sau negativ rezultatul modelului. De exemplu, dacă un model a făcut o predicție inexactă, componenta vă oferă posibilitatea de a detalia și de a identifica ce caracteristici sau valori ale caracteristicilor au condus la predicție. Acest nivel de detaliu ajută nu doar în depanare, ci oferă transparență și responsabilitate în situații de audit. În cele din urmă, componenta vă poate ajuta să identificați problemele de echitate. De exemplu, dacă o caracteristică sensibilă, cum ar fi etnia sau genul, este foarte influ
-- **Reprezentare excesivă sau insuficientă**. Ideea este că un anumit grup nu este vizibil într-o anumită profesie, iar orice serviciu sau funcție care continuă să promoveze acest lucru contribuie la prejudicii.
+În procesul de depanare, când examinați performanța unui model între cohorte diferite, Importanța caracteristicilor arată nivelul de impact pe care îl are o caracteristică în fiecare cohortă. Aceasta ajută la dezvăluirea anomaliilor prin compararea influenței pe care caracteristica o are asupra predicțiilor eronate ale modelului. Componenta Importanța caracteristicilor poate arăta ce valori ale unei caracteristici au influențat pozitiv sau negativ rezultatul modelului. De exemplu, dacă modelul a făcut o predicție incorectă, componenta vă permite să analizați în detaliu și să identificați caracteristicile sau valorile acestora care au determinat predicția. Acest nivel de detaliu ajută nu doar la depanare, ci asigură și transparență și responsabilitate în situațiile de audit. În cele din urmă, componenta vă poate ajuta să identificați probleme de echitate. De exemplu, dacă o caracteristică sensibilă, precum etnia sau genul, influențează puternic predicția modelului, acesta poate fi un semn al unor prejudecăți rasiale sau de gen în model.
 
-### Azure RAI dashboard
+![Importanța caracteristicilor](../../../../translated_images/ro/9-features-influence.3ead3d3f68a84029.webp)
 
-[Azure RAI dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) este construit pe instrumente open-source dezvoltate de instituții academice și organizații de top, inclusiv Microsoft, și sunt esențiale pentru ca oamenii de știință în domeniul datelor și dezvoltatorii de AI să înțeleagă mai bine comportamentul modelelor, să descopere și să atenueze problemele nedorite ale modelelor AI.
+Folosiți interpretabilitatea atunci când trebuie să:
 
-- Învață cum să folosești diferitele componente consultând [documentația dashboard-ului RAI.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
+* Determinați cât de fiabile sunt predicțiile sistemului de IA, înțelegând care caracteristici sunt cele mai importante pentru acestea.
+* Abordați depanarea modelului înțelegându-l mai întâi și identificând dacă acesta folosește caracteristici relevante sau doar corelații false.
+* Descoperiți posibilele surse de lipsă de echitate, înțelegând dacă modelul își bazează predicțiile pe caracteristici sensibile sau pe caracteristici puternic corelate cu acestea.
+* Câștigați încrederea utilizatorilor în deciziile modelului generând explicații locale care să le ilustreze rezultatele.
+* Finalizați un audit de reglementare al unui sistem de IA pentru a valida modelele și a monitoriza impactul deciziilor acestora asupra oamenilor.
 
-- Consultă câteva [notebook-uri de exemplu ale dashboard-ului RAI](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) pentru a depana scenarii mai responsabile de AI în Azure Machine Learning.
+## Concluzie
 
+Toate componentele tabloului de bord RAI sunt instrumente practice care vă ajută să creați modele de învățare automată mai puțin dăunătoare și mai demne de încredere pentru societate. Acestea contribuie la prevenirea amenințărilor la adresa drepturilor omului, a discriminării sau excluderii anumitor grupuri de la oportunități în viață și a riscului de vătămare fizică sau psihologică. De asemenea, ajută la construirea încrederii în deciziile modelului, generând explicații locale care să le ilustreze rezultatele. Unele dintre posibilele prejudicii pot fi clasificate astfel:
+
+- **Alocare**, de exemplu, dacă un gen sau o etnie este favorizat(ă) în detrimentul altuia/alteia.
+- **Calitatea serviciilor**. Dacă antrenați modelul pentru un anumit scenariu, dar realitatea este mult mai complexă, serviciul va avea performanțe slabe.
+- **Stereotipizare**. Asocierea unui anumit grup cu atribute prestabilite.
+- **Denigrare**. A critica și a eticheta în mod nedrept un lucru sau o persoană.
+- **Supra- sau subreprezentare**. Ideea este că un anumit grup nu este reprezentat într-o anumită profesie, iar orice serviciu sau funcție care continuă să promoveze acest lucru contribuie la prejudiciu.
+
+### Tabloul de bord Azure RAI
+ 
+[Tabloul de bord Azure RAI](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) este construit pe baza unor instrumente open-source dezvoltate de instituții și organizații academice de top, inclusiv Microsoft; acestea sunt esențiale pentru oamenii de știință specializați în date și dezvoltatorii de inteligență artificială, ajutându-i să înțeleagă mai bine comportamentul modelelor și să descopere și să atenueze problemele nedorite ale modelelor de inteligență artificială.
+
+- Aflați cum să utilizați diferitele componente consultând documentația tabloului de bord RAI [documentația](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
+
+- Consultați câteva [notebookuri demonstrative](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) pentru depanarea unor scenarii de inteligență artificială mai responsabilă în Azure Machine Learning. 
+  
 ---
-## 🚀 Provocare
+## 🚀 Provocare 
+ 
+Pentru a preveni introducerea prejudecăților statistice sau a celor din date încă de la început, ar trebui să: 
 
-Pentru a preveni introducerea prejudecăților statistice sau de date de la bun început, ar trebui:
+- asigurăm diversitatea experiențelor și perspectivelor persoanelor care lucrează la sisteme 
+- investim în seturi de date care reflectă diversitatea societății noastre 
+- dezvoltăm metode mai bune de detectare și corectare a prejudecăților atunci când apar 
 
-- să avem o diversitate de medii și perspective printre persoanele care lucrează la sisteme
-- să investim în seturi de date care reflectă diversitatea societății noastre
-- să dezvoltăm metode mai bune pentru detectarea și corectarea prejudecăților atunci când apar
+Gândiți-vă la situații din viața reală în care nedreptatea este evidentă în construirea și utilizarea modelelor. Ce altceva ar trebui să luăm în considerare? 
 
-Gândește-te la scenarii reale în care nedreptatea este evidentă în construirea și utilizarea modelelor. Ce altceva ar trebui să luăm în considerare?
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ml/)
+## Recapitulare și studiu individual 
+ 
+În această lecție, ați învățat câteva instrumente practice pentru integrarea inteligenței artificiale responsabile în învățarea automată.  
 
-## [Quiz post-lectură](https://ff-quizzes.netlify.app/en/ml/)
-## Recapitulare și Studiu Individual
+Urmăriți acest atelier pentru a aprofunda subiectele: 
 
-În această lecție, ai învățat câteva instrumente practice pentru integrarea AI responsabilă în învățarea automată.
+- Tabloul de bord Responsible AI: soluția completă pentru aplicarea practică a RAI, de Besmira Nushi și Mehrnoosh Sameki
 
-Urmărește acest workshop pentru a aprofunda subiectele:
+[![Tabloul de bord Responsible AI: soluția completă pentru aplicarea practică a RAI](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-- Responsible AI Dashboard: O soluție completă pentru operaționalizarea RAI în practică, prezentată de Besmira Nushi și Mehrnoosh Sameki
+> 🎥 Faceți clic pe imaginea de mai sus pentru a viziona videoclipul: Tabloul de bord Responsible AI: soluția completă pentru aplicarea practică a RAI, de Besmira Nushi și Mehrnoosh Sameki
+ 
+Consultați următoarele materiale pentru a afla mai multe despre inteligența artificială responsabilă și despre cum să creați modele mai fiabile: 
 
-[![Responsible AI Dashboard: O soluție completă pentru operaționalizarea RAI în practică](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: O soluție completă pentru operaționalizarea RAI în practică")
+- Instrumentele tabloului de bord RAI de la Microsoft pentru depanarea modelelor de învățare automată: [Resurse despre instrumentele Responsible AI](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
+- Explorați setul de instrumente Responsible AI: [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-> 🎥 Fă clic pe imaginea de mai sus pentru un videoclip: Responsible AI Dashboard: O soluție completă pentru operaționalizarea RAI în practică, prezentată de Besmira Nushi și Mehrnoosh Sameki
+- Centrul de resurse RAI al Microsoft: [Resurse Responsible AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-Consultă următoarele materiale pentru a afla mai multe despre AI responsabilă și cum să construiești modele mai de încredere:
-
-- Instrumentele dashboard-ului RAI de la Microsoft pentru depanarea modelelor ML: [Resurse pentru instrumentele AI responsabile](https://aka.ms/rai-dashboard)
-
-- Explorează toolkit-ul AI responsabil: [Github](https://github.com/microsoft/responsible-ai-toolbox)
-
-- Centrul de resurse RAI de la Microsoft: [Resurse AI Responsabile – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
-
-- Grupul de cercetare FATE de la Microsoft: [FATE: Echitate, Responsabilitate, Transparență și Etică în AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Grupul de cercetare FATE al Microsoft: [FATE: Echitate, responsabilitate, transparență și etică în inteligența artificială – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Temă
 
-[Explorează dashboard-ul RAI](assignment.md)
+[Explorați tabloul de bord RAI](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

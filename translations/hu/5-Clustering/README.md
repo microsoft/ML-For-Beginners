@@ -1,18 +1,18 @@
-# Klasszterező modellek gépi tanuláshoz
+# Klaszterezési modellek a gépi tanuláshoz
 
-A klaszterezés egy gépi tanulási feladat, ahol olyan objektumokat keresünk, amelyek hasonlítanak egymásra, és ezeket csoportokba, úgynevezett klaszterekbe rendezzük. Ami megkülönbözteti a klaszterezést a gépi tanulás más megközelítéseitől, hogy a folyamat automatikusan zajlik, valójában azt mondhatjuk, hogy ez a felügyelt tanulás ellentéte.
+A klaszterezés a gépi tanulás egyik feladata, amelynek során hasonló objektumokat keresünk, majd klasztereknek nevezett csoportokba rendezzük őket. A klaszterezést az különbözteti meg a gépi tanulás más megközelítéseitől, hogy a folyamat automatikusan zajlik; tulajdonképpen azt is mondhatjuk, hogy a felügyelt tanulás ellentéte.
 
-## Regionális téma: klaszterező modellek a nigériai közönség zenei ízléséhez 🎧
+## Regionális téma: klaszterezési modellek egy nigériai közönség zenei ízléséhez 🎧
 
-Nigéria sokszínű közönsége sokszínű zenei ízléssel rendelkezik. A Spotify-ról összegyűjtött adatok (inspirációként [ez a cikk](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)) alapján nézzünk meg néhány, Nigériában népszerű zenét. Ez az adathalmaz tartalmaz adatokat különböző dalok 'táncolhatóság' pontszámáról, 'akusztikusságáról', hangerőről, 'beszédességéről', népszerűségéről és energiájáról. Érdekes lesz felfedezni mintákat ezekben az adatokban!
+Nigéria sokszínű közönségének sokféle zenei ízlése van. A Spotifyról lekapart adatok felhasználásával (a [cikk](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421))által ihletve nézzünk meg néhány népszerű nigériai zeneszámot. Ez az adatkészlet különféle dalok „táncolhatósági” pontszámáról, akusztikusságáról, hangerejéről, „beszédszerűségéről”, népszerűségéről és energiájáról tartalmaz adatokat. Érdekes lesz mintázatokat felfedezni ezekben az adatokban!
 
 ![Lemezjátszó](../../../translated_images/hu/turntable.f2b86b13c53302dc.webp)
 
-> Fotó: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> az <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>-ról
+> A fénykép készítője: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> a <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Ebben a leckesorozatban új módszereket fedezhetsz fel az adatelemzésre klaszterezési technikák segítségével. A klaszterezés különösen hasznos akkor, ha az adathalmazban nincsenek címkék. Ha vannak címkék, akkor a korábban tanult osztályozási technikák lehetnek hasznosabbak. De ha címkézetlen adatok csoportosítására törekszel, a klaszterezés nagyszerű mód a mintázatok felfedezésére.
+Ebben a leckesorozatban új módszereket ismerhetsz meg az adatok klaszterezési technikákkal történő elemzésére. A klaszterezés különösen hasznos, ha az adatkészletedből hiányoznak a címkék. Ha vannak címkék, akkor a korábbi leckékben megismert osztályozási technikák hasznosabbak lehetnek. Ha azonban a címkézetlen adatok csoportosítása a cél, a klaszterezés nagyszerű módja a mintázatok felfedezésének.
 
-> Hasznos alacsony kódú eszközök is vannak, amelyek segíthetnek megismerni a klaszterező modellek használatát. Próbáld ki [az Azure ML-t erre a feladatra](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Vannak hasznos, kevés kódolást igénylő eszközök, amelyek segíthetnek megismerkedni a klaszterezési modellekkel. Próbáld ki a [Azure ML-t ehhez a feladathoz](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Leckék
 
@@ -21,11 +21,11 @@ Ebben a leckesorozatban új módszereket fedezhetsz fel az adatelemzésre klaszt
 
 ## Köszönetnyilvánítás
 
-Ezeket a leckéket 🎶 írta [Jen Looper](https://www.twitter.com/jenlooper), hasznos véleményezéssel [Rishit Dagli](https://rishit_dagli/) és [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) közreműködésével.
+Ezeket a leckéket 🎶 kíséretében írta [Jen Looper](https://www.twitter.com/jenlooper) hasznos lektori közreműködésével [Rishit Dagli](https://twitter.com/rishit_dagli) és [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-A [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) adathalmaz a Kaggle-ról származik, Spotify-ról összegyűjtve.
+A [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) adatkészletet a Kaggle-ről szereztük be; az adatok a Spotifyról származnak.
 
-Hasznos K-Means példák, amelyek segítettek ennek a leckének a létrehozásában: ez az [iriszek feltérképezése](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ez a [bevezető jegyzetfüzet](https://www.kaggle.com/prashant111/k-means-clustering-with-python), és ez a [hipotetikus NGO példa](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+A lecke elkészítéséhez segítséget nyújtó hasznos K-Means-példák közé tartozik ez a [íriszadatok feltárása](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ez a [bevezető notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python), valamint a Kaggle ankandash felhasználója által készített, már nem elérhető hipotetikus civil szervezeti példa.
 
 ---
 

@@ -1,62 +1,62 @@
 # Erstellen eines Regressionsmodells mit Scikit-learn: Daten vorbereiten und visualisieren
 
-![Datenvisualisierungs-Infografik](../../../../translated_images/de/data-visualization.54e56dded7c1a804.webp)
+![Infografik zur Datenvisualisierung](../../../../translated_images/de/data-visualization.54e56dded7c1a804.webp)
 
 Infografik von [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Vortragsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [Diese Lektion ist auch in R verfügbar!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [Diese Lektion ist in R verfügbar!!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Einführung
 
-Jetzt, wo du mit den Werkzeugen eingerichtet bist, die du brauchst, um mit dem Aufbau von Machine-Learning-Modellen mit Scikit-learn zu beginnen, bist du bereit, Fragen an deine Daten zu stellen. Wenn du mit Daten arbeitest und ML-Lösungen anwendest, ist es sehr wichtig, zu verstehen, wie man die richtige Frage stellt, um das Potenzial deines Datensatzes richtig zu erschließen.
+Nachdem Sie nun die benötigten Tools eingerichtet haben, um mit Scikit-learn Modelle für maschinelles Lernen zu erstellen, können Sie damit beginnen, Fragen zu Ihren Daten zu stellen. Bei der Arbeit mit Daten und der Anwendung von ML-Lösungen ist es sehr wichtig, die richtigen Fragen zu stellen, um das Potenzial Ihres Datensatzes voll auszuschöpfen.
 
-In dieser Lektion wirst du lernen:
+In dieser Lektion lernen Sie:
 
-- Wie du deine Daten für den Modellbau vorbereitest.
-- Wie du Matplotlib für die Datenvisualisierung verwendest.
-- Wie du Seaborn für ausdrucksvollere Datenvisualisierungen einsetzt.
+- Wie Sie Ihre Daten für die Modellerstellung vorbereiten.
+- Wie Sie Matplotlib zur Datenvisualisierung verwenden.
+- Wie Sie Seaborn für ausdrucksstärkere Datenvisualisierungen verwenden.
 
-## Die richtige Frage an deine Daten stellen
+## Die richtigen Fragen an Ihre Daten stellen
 
-Die Frage, die du beantwortet haben möchtest, bestimmt, welche Art von ML-Algorithmen du einsetzen wirst. Und die Qualität der Antwort hängt stark von der Beschaffenheit deiner Daten ab.
+Die Frage, auf die Sie eine Antwort benötigen, bestimmt, welche Arten von ML-Algorithmen Sie einsetzen. Und die Qualität der Antwort hängt stark von der Beschaffenheit Ihrer Daten ab.
 
-Schau dir die für diese Lektion bereitgestellten [Daten](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) an. Du kannst diese .csv-Datei in VS Code öffnen. Ein kurzer Blick zeigt sofort, dass es Lücken und eine Mischung aus Text- und numerischen Daten gibt. Es gibt auch eine merkwürdige Spalte namens „Package“, in der die Daten eine Mischung aus „sacks“, „bins“ und anderen Werten sind. Die Daten sind tatsächlich etwas chaotisch.
+Sehen Sie sich die [Daten](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) für diese Lektion an. Sie können diese .csv-Datei in VS Code öffnen. Schon ein kurzer Blick zeigt, dass es leere Felder und eine Mischung aus Zeichenketten und numerischen Daten gibt. Außerdem gibt es eine merkwürdige Spalte namens „Package“, deren Werte eine Mischung aus „sacks“, „bins“ und anderen Angaben sind. Tatsächlich sind die Daten ziemlich unübersichtlich.
 
-[![ML für Anfänger - Wie man einen Datensatz analysiert und bereinigt](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML für Anfänger - Wie man einen Datensatz analysiert und bereinigt")
+[![ML für Anfänger – Datensatz analysieren und bereinigen](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Klicke auf das obige Bild für ein kurzes Video, das die Vorbereitung der Daten für diese Lektion durchgeht.
+> 🎥 Klicken Sie auf das Bild oben, um ein kurzes Video zur Vorbereitung der Daten für diese Lektion anzusehen.
 
-Tatsächlich ist es nicht sehr üblich, einen Datensatz zu erhalten, der vollständig bereit ist, um sofort ein ML-Modell zu erstellen. In dieser Lektion lernst du, wie du einen Rohdatensatz mit Standard-Python-Bibliotheken vorbereitest. Du lernst auch verschiedene Techniken zur Visualisierung der Daten.
+Tatsächlich bekommt man nur selten einen Datensatz, der sofort vollständig für die Erstellung eines ML-Modells einsatzbereit ist. In dieser Lektion lernen Sie, wie Sie einen Rohdatensatz mithilfe gängiger Python-Bibliotheken vorbereiten. Außerdem lernen Sie verschiedene Techniken zur Visualisierung der Daten kennen.
 
-## Fallstudie: „Der Kürbismarkt“
+## Fallstudie: „der Kürbismarkt“
 
-In diesem Ordner findest du eine .csv-Datei im Hauptordner `data` namens [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv), die 1757 Zeilen Daten über den Kürbismarkt enthält, sortiert nach Städten. Dies sind Rohdaten, die aus den [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) entnommen wurden, die vom United States Department of Agriculture herausgegeben werden.
+In diesem Ordner finden Sie im Stammverzeichnis eine .csv-Datei `data` mit dem Namen [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) mit 1757 Datenzeilen zum Kürbismarkt, sortiert nach Städten. Die Rohdaten wurden aus den [Specialty Crops Terminal Markets Standard Reports](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) des Landwirtschaftsministeriums der Vereinigten Staaten entnommen.
 
 ### Daten vorbereiten
 
-Diese Daten sind Gemeingut. Sie können in vielen einzelnen Dateien, jeweils pro Stadt, von der USDA-Website heruntergeladen werden. Um zu viele separate Dateien zu vermeiden, haben wir alle Stadtdaten in einem Tabellenblatt zusammengefasst, daher haben wir die Daten bereits etwas _vorbereitet_. Schauen wir uns nun die Daten genauer an.
+Diese Daten sind gemeinfrei. Sie können von der USDA-Website in vielen einzelnen Dateien heruntergeladen werden, jeweils eine pro Stadt. Um die Anzahl der Dateien überschaubar zu halten, haben wir die Daten aller Städte in einer Tabelle zusammengeführt. Damit haben wir die Daten bereits ein wenig _aufbereitet_ . Sehen wir uns die Daten nun genauer an.
 
-### Die Kürbisdaten – erste Schlüsse
+### Die Kürbisdaten – erste Schlussfolgerungen
 
-Was fällt dir an diesen Daten auf? Du hast bereits gesehen, dass eine Mischung aus Texten, Zahlen, Leerstellen und merkwürdigen Werten besteht, die du verstehen musst.
+Was fällt Ihnen an diesen Daten auf? Sie haben bereits gesehen, dass sie eine Mischung aus Zeichenketten, Zahlen, leeren Feldern und ungewöhnlichen Werten enthalten, die Sie einordnen müssen.
 
-Welche Frage kannst du mit einer Regressionsmethode an diese Daten stellen? Wie wäre es mit „Prognose des Preises eines Kürbisses zum Verkauf in einem bestimmten Monat“? Wenn man die Daten nochmal betrachtet, gibt es einige Änderungen, die du vornehmen musst, um die Datenstruktur für die Aufgabe zu erstellen.
+Welche Frage können Sie mithilfe einer Regression anhand dieser Daten beantworten? Wie wäre es mit „Den Preis eines Kürbisses vorhersagen, der in einem bestimmten Monat zum Verkauf steht“? Bei einem erneuten Blick auf die Daten erkennen Sie, dass Sie einige Änderungen vornehmen müssen, um die für diese Aufgabe erforderliche Datenstruktur zu erstellen.
 ## Übung – Kürbisdaten analysieren
 
-Lass uns [Pandas](https://pandas.pydata.org/) verwenden (der Name steht für `Python Data Analysis`), ein sehr nützliches Werkzeug für die Datenaufbereitung, um diese Kürbisdaten zu analysieren und vorzubereiten.
+Verwenden wir [Pandas](https://pandas.pydata.org/), (der Name steht für `Python Data Analysis`) ein sehr nützliches Werkzeug, um Daten aufzubereiten, und damit diese Kürbisdaten zu analysieren und vorzubereiten.
 
-### Zuerst: Fehlende Daten prüfen
+### Prüfen Sie zuerst, ob Datumsangaben fehlen
 
-Du musst zuerst Schritte unternehmen, um nach fehlenden Daten zu suchen:
+Zunächst müssen Sie prüfen, ob Datumsangaben fehlen:
 
-1. Wandle die Daten in ein Monatsformat um (das sind US-Daten, deshalb ist das Format `MM/DD/YYYY`).
-2. Extrahiere den Monat in eine neue Spalte.
+1. Wandeln Sie die Datumsangaben in ein Monatsformat um (Es handelt sich um US-Datumsangaben, daher lautet das Format `MM/DD/YYYY`).
+2. Extrahieren Sie den Monat in eine neue Spalte.
 
-Öffne die Datei _notebook.ipynb_ in Visual Studio Code und importiere die Tabelle in einen neuen Pandas DataFrame.
+Öffnen Sie die Datei _notebook.ipynb_ in Visual Studio Code und importieren Sie die Tabelle in einen neuen Pandas-DataFrame.
 
-1. Verwende die Funktion `head()`, um die ersten fünf Zeilen anzuzeigen.
+1. Verwenden Sie die `head()` Funktion, um die ersten fünf Zeilen anzuzeigen.
 
     ```python
     import pandas as pd
@@ -64,30 +64,30 @@ Du musst zuerst Schritte unternehmen, um nach fehlenden Daten zu suchen:
     pumpkins.head()
     ```
 
-    ✅ Welche Funktion würdest du verwenden, um die letzten fünf Zeilen zu sehen?
+    ✅ Mit welcher Funktion würden Sie die letzten fünf Zeilen anzeigen?
 
-1. Prüfe, ob es fehlende Daten im aktuellen DataFrame gibt:
+1. Prüfen Sie, ob im aktuellen DataFrame Daten fehlen:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Es gibt fehlende Daten, aber vielleicht spielen sie für die aktuelle Aufgabe keine Rolle.
+    Es fehlen zwar Daten, aber für die vorliegende Aufgabe spielt das möglicherweise keine Rolle.
 
-1. Um den DataFrame einfacher handhabbar zu machen, wähle nur die benötigten Spalten mit der `loc`-Funktion aus, die aus dem originalen DataFrame eine Gruppe von Zeilen (als erster Parameter) und Spalten (als zweiter Parameter) extrahiert. Der Ausdruck `:` bedeutet hier "alle Zeilen".
+1. Damit Ihr DataFrame einfacher zu bearbeiten ist, wählen Sie nur die benötigten Spalten aus und verwenden Sie die `loc` Funktion, die aus dem ursprünglichen DataFrame eine Gruppe von Zeilen extrahiert (die als erster Parameter übergeben werden) und Spalten, (die als zweiter Parameter übergeben werden). Der Ausdruck `:` bedeutet im folgenden Beispiel „alle Zeilen“.
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### Zweitens: Durchschnittspreis des Kürbisses bestimmen
+### Zweitens: Ermitteln Sie den durchschnittlichen Kürbispreis
 
-Überlege, wie du den Durchschnittspreis eines Kürbisses in einem bestimmten Monat bestimmen kannst. Welche Spalten würdest du hierfür auswählen? Tipp: Du brauchst 3 Spalten.
+Überlegen Sie, wie Sie den durchschnittlichen Preis eines Kürbisses in einem bestimmten Monat ermitteln können. Welche Spalten würden Sie für diese Aufgabe auswählen? Hinweis: Sie benötigen drei Spalten.
 
-Lösung: Nimm den Durchschnitt der Spalten `Low Price` und `High Price`, um die neue Preis-Spalte zu füllen, und konvertiere die Datumsspalte so, dass nur der Monat angezeigt wird. Glücklicherweise gibt es laut der oben durchgeführten Prüfung keine fehlenden Daten bei Datum oder Preisen.
+Lösung: Berechnen Sie den Durchschnitt der `Low Price` und `High Price` Spalten, um die neue Spalte „Price“ zu füllen, und wandeln Sie die Spalte „Date“ so um, dass sie nur noch den Monat enthält. Glücklicherweise fehlen laut der obigen Prüfung keine Datums- oder Preisangaben.
 
-1. Um den Durchschnitt zu berechnen, füge folgenden Code hinzu:
+1. Fügen Sie den folgenden Code hinzu, um den Durchschnitt zu berechnen:
 
     ```python
     price = (pumpkins['Low Price'] + pumpkins['High Price']) / 2
@@ -96,37 +96,37 @@ Lösung: Nimm den Durchschnitt der Spalten `Low Price` und `High Price`, um die 
 
     ```
 
-   ✅ Du kannst jederzeit Daten zum Überprüfen mit `print(month)` ausgeben.
+   ✅ Sie können beliebige Daten mit `print(month)`.
 
-2. Kopiere nun deine umgewandelten Daten in einen neuen Pandas DataFrame:
+2. ausgeben und überprüfen.
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Wenn du deinen DataFrame ausgibst, erhältst du einen sauberen, aufgeräumten Datensatz, auf dem du dein neues Regressionsmodell aufbauen kannst.
+    Kopieren Sie nun Ihre umgewandelten Daten in einen neuen Pandas-DataFrame:
 
-### Aber Moment! Hier ist etwas Merkwürdiges
+### Aber Moment! Hier stimmt etwas nicht!
 
-Wenn du dir die Spalte `Package` ansiehst, werden Kürbisse in verschiedenen Einheiten verkauft. Einige werden in „1 1/9 bushel“ Messungen verkauft, andere in „1/2 bushel“, einige pro Kürbis, einige pro Pfund, und einige in großen Kisten mit variierenden Breiten.
+Wenn Sie sich die `Package` Spalte ansehen, werden Kürbisse in vielen verschiedenen Einheiten verkauft. Manche werden in Einheiten von „1 1/9 Bushel“ verkauft, andere in Einheiten von „1/2 Bushel“, pro Kürbis, pro Pfund oder in großen Kisten unterschiedlicher Größe.
 
-> Kürbisse scheinen sehr schwer einheitlich zu wiegen zu sein
+> Kürbisse scheinen sich nur schwer einheitlich wiegen zu lassen
 
-Wenn man die Originaldaten betrachtet, haben alle Zeilen mit `Unit of Sale` gleich 'EACH' oder 'PER BIN' auch bei der Spalte `Package` Werte wie per Inch, per Bin oder 'each'. Kürbisse sind sehr schwer einheitlich zu wiegen, daher filtern wir sie, indem wir nur Kürbisse auswählen, die den String „bushel“ in ihrer `Package`-Spalte enthalten.
+Bei einem genaueren Blick auf die Originaldaten fällt auf, dass bei allen Einträgen mit `Unit of Sale` dem Wert „EACH“ oder „PER BIN“ auch der `Package` Typ „per inch“, „per bin“ oder „each“ vorkommt. Kürbisse scheinen sich nur schwer einheitlich wiegen zu lassen. Filtern wir sie daher, indem wir nur Kürbisse auswählen, deren `Package` Spalte den Begriff „bushel“ enthält.
 
-1. Füge einen Filter oben in der Datei unter dem initialen .csv-Import hinzu:
+1. Fügen Sie am Anfang der Datei, unter dem ursprünglichen .csv-Import, einen Filter hinzu:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Wenn du die Daten jetzt ausgibst, siehst du, dass du nur die etwa 415 Zeilen mit Kürbissen pro Bushel erhältst.
+    Wenn Sie die Daten jetzt ausgeben, sehen Sie, dass nur noch etwa 415 Zeilen mit Kürbissen übrig bleiben, die nach Bushel verkauft werden.
 
-### Aber Moment! Es gibt noch eine Sache zu tun
+### Aber Moment! Eine Sache müssen Sie noch erledigen!
 
-Hast du bemerkt, dass die Bushel-Menge pro Zeile variiert? Du musst die Preise normalisieren, sodass die Preise pro Bushel angezeigt werden, also mache eine Berechnung zur Standardisierung.
+Ist Ihnen aufgefallen, dass die Bushel-Menge von Zeile zu Zeile variiert? Sie müssen die Preise normalisieren und pro Bushel angeben. Führen Sie also eine Berechnung durch, um sie zu standardisieren.
 
-1. Füge diese Zeilen nach dem Block hinzu, der den neuen DataFrame new_pumpkins erstellt:
+1. Fügen Sie diese Zeilen nach dem Codeblock hinzu, der den new_pumpkins DataFrame erstellt:
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ Hast du bemerkt, dass die Bushel-Menge pro Zeile variiert? Du musst die Preise n
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ Laut [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308) hängt das Gewicht eines Bushels von der Art des Erzeugnisses ab, da es sich um ein Volumenmaß handelt. „Ein Bushel Tomaten soll zum Beispiel 56 Pfund wiegen... Blätter und Grünes nehmen mehr Platz bei geringerer Masse ein, ein Bushel Spinat wiegt so nur 20 Pfund.“ Alles ziemlich kompliziert! Lass uns also auf eine Umrechnung von Bushel zu Pfund verzichten und stattdessen die Preise pro Bushel angeben. Diese Untersuchung der Bushel-Kürbisse zeigt jedoch, wie wichtig es ist, die Beschaffenheit der Daten zu verstehen!
+✅ Laut [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308)hängt das Gewicht eines Bushels von der Art des Erzeugnisses ab, da es sich um ein Volumenmaß handelt. „Ein Bushel Tomaten beispielsweise soll 56 Pfund wiegen ... Blätter und Grünzeug nehmen mehr Raum bei geringerem Gewicht ein, daher wiegt ein Bushel Spinat nur 20 Pfund.“ Das Ganze ist ziemlich kompliziert.! Wir verzichten auf die Umrechnung von Bushel in Pfund und geben stattdessen den Preis pro Bushel an. Die ganze Beschäftigung mit Bushels voller Kürbisse zeigt jedoch, wie wichtig es ist, die Beschaffenheit Ihrer Daten zu verstehen.!
 
-Jetzt kannst du die Preise pro Einheit basierend auf ihrer Bushel-Messung analysieren. Wenn du die Daten noch einmal ausgibst, siehst du, wie sie standardisiert sind.
+Nun können Sie die Preise pro Einheit anhand der Bushel-Angabe analysieren. Wenn Sie die Daten noch einmal ausgeben, sehen Sie, wie sie standardisiert wurden.
 
-✅ Hast du bemerkt, dass Kürbisse, die im halben Bushel verkauft werden, sehr teuer sind? Kannst du herausfinden warum? Tipp: Kleine Kürbisse sind viel teurer als große, wahrscheinlich weil viel mehr davon in einen Bushel passen, im Gegensatz zu einem großen hohlen Pie-Kürbis, der ungenutzten Platz einnimmt.
+✅ Ist Ihnen aufgefallen, dass Kürbisse, die nach halben Bushels verkauft werden, sehr teuer sind? Können Sie sich denken, warum? Hinweis: Kleine Kürbisse sind viel teurer als große, wahrscheinlich weil pro Bushel sehr viel mehr davon hineinpassen und ein großer, hohler Kürbis für Kuchen viel Platz einnimmt.
 
-## Visualisierungsstrategien
+## Strategien zur Visualisierung
 
-Ein Teil der Rolle des Datenwissenschaftlers ist es, die Qualität und Beschaffenheit der Daten, mit denen er arbeitet, zu demonstrieren. Dazu erstellen sie oft interessante Visualisierungen oder Plots, Graphen und Diagramme, die verschiedene Aspekte der Daten zeigen. So können sie Beziehungen und Lücken visuell darstellen, die sonst schwer zu entdecken sind.
+Zu den Aufgaben von Data Scientists gehört es, die Qualität und Beschaffenheit der Daten zu veranschaulichen, mit denen sie arbeiten. Dazu erstellen sie häufig aussagekräftige Visualisierungen wie Plots, Graphen und Diagramme, die verschiedene Aspekte der Daten zeigen. So können sie Zusammenhänge und Lücken visuell darstellen, die sich sonst nur schwer erkennen lassen.
 
-[![ML für Anfänger - Wie man Daten mit Matplotlib visualisiert](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML für Anfänger - Wie man Daten mit Matplotlib visualisiert")
+[![ML für Anfänger – Daten mit Matplotlib visualisieren](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Klicke auf das obige Bild für ein kurzes Video, das die Visualisierung der Daten für diese Lektion zeigt.
+> 🎥 Klicken Sie auf das Bild oben, um ein kurzes Video zur Visualisierung der Daten für diese Lektion anzusehen.
 
-Visualisierungen können auch helfen, die am besten geeignete Machine-Learning-Technik für die Daten zu bestimmen. Ein Streudiagramm, das einer Linie zu folgen scheint, zeigt zum Beispiel, dass die Daten gut für eine lineare Regression geeignet sein könnten.
+Visualisierungen können auch dabei helfen, die für die Daten am besten geeignete Technik des maschinellen Lernens zu bestimmen. Ein Streudiagramm, dessen Punkte einer Linie zu folgen scheinen, deutet beispielsweise darauf hin, dass sich die Daten für eine lineare Regression eignen.
 
-Eine Datenvisualisierungsbibliothek, die gut in Jupyter-Notebooks funktioniert, ist [Matplotlib](https://matplotlib.org/) (die du auch in der vorherigen Lektion gesehen hast).
+Eine Datenvisualisierungsbibliothek, die sich gut für Jupyter-Notebooks eignet, ist [Matplotlib](https://matplotlib.org/) (die Sie auch in der vorherigen Lektion kennengelernt haben).
 
-> Sammle mehr Erfahrung mit Datenvisualisierung in [diesen Tutorials](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
+> Weitere praktische Übungen zur Datenvisualisierung finden Sie in [diesen Tutorials](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Übung – Experimentiere mit Matplotlib
+## Übung – Matplotlib ausprobieren
 
-Versuche, einige grundlegende Diagramme zu erstellen, um den neuen DataFrame, den du gerade erstellt hast, darzustellen. Was würde ein einfaches Liniendiagramm zeigen?
+Versuchen Sie, einige einfache Diagramme zu erstellen, um den neuen DataFrame darzustellen. Was würde ein einfaches Liniendiagramm zeigen?
 
-1. Importiere Matplotlib oben in der Datei, unter dem Pandas-Import:
+1. Importieren Sie Matplotlib am Anfang der Datei, unterhalb des Pandas-Imports:
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. Führe das gesamte Notebook erneut aus, um es zu aktualisieren.
-1. Füge am Ende des Notebooks eine Zelle hinzu, um die Daten als Box-Plot darzustellen:
+1. Führen Sie das gesamte Notebook erneut aus, um die Daten zu aktualisieren.
+1. Fügen Sie am Ende des Notebooks eine Zelle hinzu, um die Daten als Boxplot darzustellen:
 
     ```python
     price = new_pumpkins.Price
@@ -174,34 +174,34 @@ Versuche, einige grundlegende Diagramme zu erstellen, um den neuen DataFrame, de
     plt.show()
     ```
 
-    ![Ein Streudiagramm zeigt die Beziehung zwischen Preis und Monat](../../../../translated_images/de/scatterplot.b6868f44cbd2051c.webp)
+    ![Ein Streudiagramm zum Zusammenhang zwischen Preis und Monat](../../../../translated_images/de/scatterplot.b6868f44cbd2051c.webp)
 
-    Ist das ein nützliches Diagramm? Überrasch dich etwas daran?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Es ist nicht besonders nützlich, da es nur deine Daten als Verteilung von Punkten in einem bestimmten Monat anzeigt.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
-### Mach es nützlich
+### Machen Sie es aussagekräftig
 
-Um Diagramme nützlich zu machen, muss man die Daten normalerweise irgendwie gruppieren. Lass uns versuchen, ein Diagramm zu erstellen, bei dem die y-Achse die Monate zeigt und die Daten die Verteilung demonstrieren.
+Damit Diagramme nützliche Informationen darstellen, müssen Sie die Daten in der Regel zunächst gruppieren. Erstellen wir ein Diagramm, dessen y-Achse die Monate zeigt und das die Verteilung der Daten veranschaulicht.
 
-1. Füge eine Zelle hinzu, um ein gruppiertes Balkendiagramm zu erstellen:
+1. Fügen Sie eine Zelle hinzu, um ein gruppiertes Balkendiagramm zu erstellen:
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Ein Balkendiagramm zeigt die Beziehung zwischen Preis und Monat](../../../../translated_images/de/barchart.a833ea9194346d76.webp)
+    ![Ein Balkendiagramm zum Zusammenhang zwischen Preis und Monat](../../../../translated_images/de/barchart.a833ea9194346d76.webp)
 
-    Das ist eine nützlichere Datenvisualisierung! Sie zeigt, dass die höchsten Preise für Kürbisse im September und Oktober auftreten. Entspricht das deinen Erwartungen? Warum oder warum nicht?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Übung – Experimentiere mit Seaborn
+## Übung – Seaborn ausprobieren
 
-Matplotlib ist mächtig, aber es braucht oft viel Code, um ein ausgefeiltes Diagramm zu erzeugen. [Seaborn](https://seaborn.pydata.org/) ist eine Bibliothek, die _auf_ Matplotlib aufbaut und für statistische Datenvisualisierung entwickelt wurde. Sie arbeitet direkt mit Pandas DataFrames, verwendet attraktive Standardstile und ermöglicht es, mit viel weniger Code informative Diagramme zu erstellen. Da Seaborn Matplotlib-Objekte zurückgibt, kannst du alles, was du über Matplotlib weißt, nutzen, um das Ergebnis weiter anzupassen.
+Matplotlib ist leistungsstark, aber für ein ansprechend gestaltetes Diagramm ist oft viel Code erforderlich. [Seaborn](https://seaborn.pydata.org/) ist eine Bibliothek, die _auf_ Matplotlib aufbaut und für die statistische Datenvisualisierung entwickelt wurde. Sie funktioniert direkt mit Pandas-DataFrames, wendet ansprechende Standardstile an und ermöglicht es Ihnen, mit deutlich weniger Code aussagekräftige Diagramme zu erstellen. Da Seaborn Matplotlib-Objekte zurückgibt, können Sie weiterhin alles, was Sie über Matplotlib wissen, zur Feinabstimmung des Ergebnisses verwenden.
 
-> Wenn du Seaborn noch nicht installiert hast, installiere es mit `pip install seaborn`.
+> Falls Seaborn noch nicht installiert ist, installieren Sie es mit `pip install seaborn`.
 
-1. Importiere Seaborn oben im Notebook unter den anderen Imports. Es wird konventionell als `sns` importiert:
+1. Importieren Sie Seaborn am Anfang des Notebooks unterhalb der anderen Importe. Üblicherweise wird es unter dem Alias `sns`:
 
     ```python
     import seaborn as sns
@@ -209,32 +209,31 @@ Matplotlib ist mächtig, aber es braucht oft viel Code, um ein ausgefeiltes Diag
 
 ### Streudiagramme zur Darstellung von Zusammenhängen
 
-Ein großer Teil der Datenexploration vor dem Modellaufbau ist die Suche nach _Zusammenhängen_ zwischen Variablen. Ein [Streudiagramm](https://en.wikipedia.org/wiki/Scatter_plot) ist dafür eines der besten Werkzeuge: Wenn die Punkte einer Linie folgen, können die beiden Variablen korreliert sein – das ist ein gutes Zeichen, dass ein lineares Regressionsmodell funktionieren könnte.
+Ein wichtiger Teil der Untersuchung von Daten vor dem Erstellen eines Modells ist die Suche nach _Zusammenhängen_ zwischen Variablen. Ein [Streudiagramm](https://en.wikipedia.org/wiki/Scatter_plot) ist dafür eines der besten Werkzeuge: Wenn die Punkte einer Linie zu folgen scheinen, könnten die beiden Variablen korreliert sein – ein gutes Zeichen dafür, dass ein lineares Regressionsmodell funktionieren könnte.
 
-1. Erstelle das Streudiagramm von Preis zu Monat wie zuvor, diesmal mit Seaborns [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (Relationsdiagramm), das direkt mit den DataFrame-Spalten arbeitet:
+1. Erstellen Sie das Streudiagramm zum Zusammenhang zwischen Preis und Monat von vorhin noch einmal, diesmal mit Seaborns [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (Beziehungsdiagramm), das direkt mit den Spalten Ihres DataFrames arbeitet:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Ein Seaborn-Streudiagramm zeigt die Beziehung zwischen Preis und Monat](../../../../translated_images/de/relplot.a03837d8f0329cec.webp)
+    ![Ein Seaborn-Streudiagramm zum Zusammenhang zwischen Preis und Monat](../../../../translated_images/de/relplot.a03837d8f0329cec.webp)
 
-    Beachte, wie du die _Spaltennamen_ und den DataFrame übergibst, und Seaborn kümmert sich um die Achsenbeschriftungen.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. Du kannst zu einem Liniendiagramm wechseln, indem du `kind="line"` übergibst. Seaborn zeichnet sogar ein schattiertes Band, das das Konfidenzintervall um die Linie zeigt:
+2. Sie können zu einem Liniendiagramm wechseln, indem Sie `kind="line"`übergeben. Seaborn zeichnet sogar ein schattiertes Band, das das Konfidenzintervall um die Linie herum darstellt:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Ein Seaborn-Liniendiagramm zeigt die Beziehung zwischen Preis und Monat](../../../../translated_images/de/lineplot.f9034ba47b1e30ee.webp)
+    ![Ein Seaborn-Liniendiagramm zum Zusammenhang zwischen Preis und Monat](../../../../translated_images/de/lineplot.f9034ba47b1e30ee.webp)
 
-    Diese Daten sind recht stark verrauscht, daher ist ein Liniendiagramm hier nicht die klarste Wahl – aber es zeigt, wie leicht du Diagrammtypen in Seaborn ändern kannst.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
-### Balkendiagramme zur Darstellung von Verteilungen
+### Balkendiagramme zum Anzeigen von Verteilungen
 
-
-Früher hast du die Daten manuell gruppiert, um mit Matplotlib ein Balkendiagramm zu erstellen. Seaborns [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorische Darstellung) kann die Gruppierung und Aggregation für dich übernehmen. Standardmäßig zeigt `kind="bar"` den Mittelwert jeder Kategorie zusammen mit einer schwarzen Linie, die das Konfidenzintervall anzeigt.
+Zuvor hast du die Daten von Hand gruppiert, um mit Matplotlib ein Balkendiagramm zu erstellen. Seaborns [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorialer Plot) übernimmt die Gruppierung und Aggregation für dich. Standardmäßig `kind="bar"` zeigt er den Mittelwert jeder Kategorie zusammen mit einer schwarzen Linie an, die das Konfidenzintervall angibt.
 
 1. Erstelle ein Balkendiagramm des durchschnittlichen Preises pro Monat:
 
@@ -242,49 +241,49 @@ Früher hast du die Daten manuell gruppiert, um mit Matplotlib ein Balkendiagram
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Ein Seaborn-Balkendiagramm, das die Preisverteilung pro Monat zeigt](../../../../translated_images/de/catplot.e73fc35fdf96242b.webp)
+    ![Ein Seaborn-Balkendiagramm mit der Preisverteilung pro Monat](../../../../translated_images/de/catplot.e73fc35fdf96242b.webp)
 
-    Dies bestätigt, was du mit Matplotlib gesehen hast — die Preise erreichen ihren Höhepunkt um September und Oktober — aber Seaborn visualisiert auch, wie stark der Preis innerhalb jedes Monats _variiert_.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### Heatmaps zur Darstellung von Korrelationen
+### Heatmaps zum Anzeigen von Korrelationen
 
-Scatterplots vergleichen jeweils zwei Variablen. Wenn du mehrere numerische Spalten hast, ermöglicht dir eine [Heatmap](https://de.wikipedia.org/wiki/Heatmap) die Stärke der Beziehung zwischen _jedem_ Paar von Spalten auf einmal zu sehen. Dies ist eine gängige Methode, um zu erkennen, welche Merkmale am meisten korreliert sind, bevor du entscheidest, was du in ein Modell einspeist (und dieselbe Art von Diagramm wird später verwendet, um Verwechslungsmatrizen bei Klassifikationen darzustellen).
+Streudiagramme vergleichen jeweils zwei Variablen. Wenn du mehrere numerische Spalten hast, kannst du mit einer [Heatmap](https://en.wikipedia.org/wiki/Heat_map) die Stärke der Beziehung zwischen _jedem_ Spaltenpaar gleichzeitig anzeigen. Das ist eine gängige Methode, um herauszufinden, welche Merkmale am stärksten korrelieren, bevor du entscheidest, welche du einem Modell zuführst (und dieselbe Art von Diagramm wird später verwendet, um Konfusionsmatrizen bei der Klassifikation darzustellen).
 
-1. Erstelle mit Pandas eine Korrelationsmatrix, und zeichne sie dann mit Seaborns [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Die Option `annot=True` druckt die Korrelationswerte in jede Zelle:
+1. Erstelle eine Korrelationsmatrix mit Pandas und zeichne sie anschließend mit Seaborns [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Die `annot=True` Option gibt die Korrelationswerte in jeder Zelle aus:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
     sns.heatmap(correlations, annot=True, cmap="coolwarm")
     ```
 
-    ![Eine Seaborn-Heatmap, die Korrelationen zwischen den numerischen Spalten zeigt](../../../../translated_images/de/heatmap.bd98dce43b404c57.webp)
+    ![Eine Seaborn-Heatmap mit Korrelationen zwischen den numerischen Spalten](../../../../translated_images/de/heatmap.bd98dce43b404c57.webp)
 
-    Werte nahe bei `1` (oder `-1`) bedeuten, dass die Spalten stark _linear_ korreliert sind. Beachte, wie `Low Price` und `High Price` fast perfekt korreliert sind. `Month` hingegen zeigt nur eine schwache lineare Korrelation mit dem Preis — obwohl das Balkendiagramm oben einen klaren saisonalen Höhepunkt im September und Oktober aufzeigte. Das ist eine wichtige Erkenntnis: der Korrelationskoeffizient misst nur _geradlinige_ Zusammenhänge, daher können saisonale oder anderweitig nicht-lineare Muster übersehen werden. ✅ Warum ist es nützlich, sowohl eine Heatmap als auch Diagramme wie das Balkendiagramm anzuschauen, bevor man entscheidet, welche Spalten man verwendet?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
 ### Matplotlib oder Seaborn?
 
-Beide Bibliotheken sind es wert, sie zu kennen:
+Es lohnt sich, beide Bibliotheken zu kennen:
 
-- **Matplotlib** bietet dir eine feinkörnige Kontrolle über jedes Element eines Diagramms und ist die Grundlage, auf der fast jede andere Python-Plotting-Bibliothek aufbaut.
-- **Seaborn** stellt höherstufige Funktionen und attraktive Standardwerte für statistische Diagramme bereit, arbeitet direkt mit DataFrames und ist oft schneller für explorative Datenanalysen.
+- **Matplotlib** bietet dir präzise Kontrolle über jedes Element eines Diagramms und bildet die Grundlage, auf der fast alle anderen Python-Bibliotheken zur Diagrammerstellung aufbauen.
+- **Seaborn** bietet Funktionen auf höherer Ebene und ansprechende Standardeinstellungen für statistische Diagramme, funktioniert direkt mit DataFrames und eignet sich oft besser für eine schnelle explorative Datenanalyse.
 
-Ein üblicher Arbeitsablauf besteht darin, zunächst Seaborn zu verwenden, um deine Daten schnell zu erkunden, und dann zu Matplotlib zu wechseln, wenn du die Details anpassen musst.
+Ein gängiger Arbeitsablauf besteht darin, deine Daten zunächst mit Seaborn schnell zu erkunden und dann auf Matplotlib zurückzugreifen, wenn du Details anpassen möchtest.
 
 ---
 
-## 🚀Herausforderung
+## 🚀 Herausforderung
 
-Erkunde die verschiedenen Visualisierungstypen, die Matplotlib und Seaborn anbieten. Welche Typen eignen sich am besten für Regressionsprobleme?
+Erkunde die verschiedenen Arten von Visualisierungen, die Matplotlib und Seaborn bieten. Welche Arten eignen sich am besten für Regressionsprobleme?
 
-## [Nachvorlesungs-Quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Schau dir die vielen Möglichkeiten an, Daten zu visualisieren. Erstelle eine Liste der verfügbaren Bibliotheken und notiere, welche am besten für bestimmte Aufgaben geeignet sind, zum Beispiel 2D-Visualisierungen vs. 3D-Visualisierungen. Was entdeckst du?
+Sieh dir die vielen Möglichkeiten zur Visualisierung von Daten an. Erstelle eine Liste der verschiedenen verfügbaren Bibliotheken und notiere, welche sich für bestimmte Arten von Aufgaben am besten eignen, zum Beispiel für 2D- oder 3D-Visualisierungen. Was findest du heraus?
 
 ## Aufgabe
 
-[Visualisierung erkunden](assignment.md)
+[Visualisierungen erkunden](assignment.md)
 
 ---
 

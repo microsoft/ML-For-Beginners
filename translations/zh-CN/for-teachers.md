@@ -1,26 +1,28 @@
-## 给教育工作者
+## 致教育工作者
 
-您想在课堂上使用这套课程吗？请随意使用！
+想在课堂上使用这套课程吗？请随意使用!
 
-实际上，您可以通过 GitHub Classroom 在 GitHub 本身内使用它。
+事实上，你也可以直接在 GitHub 中使用它，只需使用 GitHub Classroom。
 
-要做到这一点，请 fork 本仓库。您需要为每节课创建一个仓库，因此需要将每个文件夹提取到一个单独的仓库中。这样，[GitHub Classroom](https://classroom.github.com/classrooms) 就可以分别获取每节课。
+为此，请复刻此仓库。你需要为每节课创建一个仓库，因此需要将每个文件夹提取到单独的仓库中。这样一来， [GitHub Classroom](https://classroom.github.com/classrooms) 就能单独导入每节课的内容。 
 
-这些 [完整说明](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) 会让您了解如何设置您的课堂。
+这些 [完整说明](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) 将帮助你了解如何设置课堂。
 
 ## 直接使用此仓库
 
-如果您想直接使用当前的仓库，而不使用 GitHub Classroom，也可以。您需要与学生沟通，一起决定进行哪节课的学习。
+如果你想按此仓库当前的形式使用它，而不使用 GitHub Classroom，也完全可以。你需要告知学生要一起学习哪一课。
 
-在线形式（Zoom、Teams 或其他）中，您可以为测验分组，并指导学生帮助他们做好学习准备。然后邀请学生参加测验，并在特定时间将答案作为“问题”提交。作业也可以采用类似方式，如果您希望学生公开协作完成作业。
+对于 Python 笔记本，请让学习者使用 Python 3.11 或更高版本，并从仓库根目录安装课程所需的软件包，使用 `python -m pip install -r requirements.txt`。对于 R 课程，请安装 `r-packages.txt` 中列出的软件包，使用 `pak`； [入门指南](README.md#getting-started) 包含适用于这两种环境的命令。有些课程还需要该课程 README 中列出的数据集或额外软件包。
 
-如果您更喜欢私密形式，您可以让学生逐课 fork 课程到自己的私有 GitHub 仓库，并给予您访问权限。然后他们可以私下完成测验和作业，并通过课堂仓库的问题向您提交。
+在线教学 (Zoom、Teams 或其他工具) 你可以为测验安排分组讨论室，并指导学生做好学习准备。然后邀请学生参加测验，并在指定时间将答案作为“议题”提交。如果你希望学生协作并公开完成作业，也可以采用同样的方式。
 
-有很多方法可以让在线课堂运转起来。请告诉我们哪种方式对您最有效！
+如果你更倾向于私密的方式，可以让学生逐课复刻课程内容，将每课放入自己的 GitHub 私有仓库，并授予你访问权限。这样，他们就能私下完成测验和作业，并通过你们课堂仓库中的议题提交给你。
 
-## 请给我们您的想法！
+在线课堂有很多种开展方式。请告诉我们哪种方式最适合你!
 
-我们希望这套课程能为您和您的学生带来帮助。请给我们[反馈](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u)。
+## 请告诉我们你的想法！!
+
+我们希望这套课程适合你和你的学生。请提供 [反馈](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

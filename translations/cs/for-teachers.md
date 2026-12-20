@@ -1,26 +1,28 @@
 ## Pro pedagogy
 
-Chtěli byste použít tento učební plán ve své třídě? Klidně použijte!
+Chtěli byste tyto osnovy použít ve své třídě? Klidně!
 
-Ve skutečnosti ho můžete použít přímo v GitHubu pomocí GitHub Classroom.
+Ve skutečnosti je můžete používat přímo na GitHubu prostřednictvím GitHub Classroom.
 
-K tomu si vytvořte fork tohoto repozitáře. Budete potřebovat vytvořit repozitář pro každou lekci, takže budete muset vyjmout každou složku do samostatného repozitáře. Takto si [GitHub Classroom](https://classroom.github.com/classrooms) může načíst každou lekci zvlášť.
+Abyste to mohli udělat, vytvořte fork tohoto repozitáře. Pro každou lekci budete potřebovat vytvořit samostatný repozitář, takže budete muset každou složku vyjmout do samostatného repozitáře. Díky tomu [GitHub Classroom](https://classroom.github.com/classrooms) může každou lekci načíst samostatně. 
 
-Tyto [úplné pokyny](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vám poskytnou představu, jak svou třídu nastavit.
+Tyto [podrobné pokyny](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vám napoví, jak si nastavit třídu.
 
-## Použití repozitáře tak, jak je
+## Použití repozitáře v současné podobě
 
-Pokud chcete tento repozitář použít tak, jak je, bez použití GitHub Classroom, lze to také. Budete muset se studenty komunikovat, na které lekci spolu budou pracovat.
+Pokud chcete použít tento repozitář tak, jak je, bez GitHub Classroom, je to také možné. Budete muset studentům sdělit, kterou lekci mají společně projít.
 
-V online formátu (Zoom, Teams nebo jiný) můžete vytvořit breakout místnosti pro kvízy a mentorovat studenty, aby se připravili na učení. Poté pozvěte studenty, aby složili kvízy a odevzdali své odpovědi jako 'issues' ve stanovený čas. Totéž můžete udělat s úkoly, pokud chcete, aby studenti pracovali společně otevřeně.
+U notebooků v Pythonu požádejte studenty, aby používali Python 3.11 nebo novější a nainstalovali balíčky kurzu z kořenového adresáře repozitáře pomocí `python -m pip install -r requirements.txt`. U lekcí v R nainstalujte balíčky uvedené v `r-packages.txt` pomocí `pak`; [průvodce Začínáme](README.md#getting-started) obsahuje příkazy pro obě prostředí. Některé lekce také vyžadují datovou sadu nebo další balíček uvedený v souboru README dané lekce.
 
-Pokud preferujete soukromější formát, požádejte studenty, aby si provedli fork učebnice, lekci po lekci, do svých vlastních GitHub repozitářů jako soukromých repozitářů a dali vám přístup. Pak mohou dokončit kvízy a úkoly soukromě a poslat je vám jako issues do vašeho třídního repozitáře.
+V online prostředí ((Zoom, Teams nebo jiné)) můžete pro kvízy vytvořit oddělené místnosti a pomáhat studentům s přípravou na učení. Poté studenty vyzvěte, aby v určitou dobu kvízy vyplnili a odevzdali své odpovědi jako „issues“. Totéž můžete udělat i se zadáními, pokud chcete, aby studenti spolupracovali veřejně.
 
-Existuje mnoho způsobů, jak to udělat v online formátu třídy. Dejte nám prosím vědět, co vám vyhovuje nejvíce!
+Pokud dáváte přednost soukromějšímu prostředí, požádejte studenty, aby si jednotlivé lekce kurikula forkovali do vlastních soukromých repozitářů na GitHubu a udělili vám k nim přístup. Pak mohou soukromě vyplňovat kvízy a plnit zadání a odevzdávat vám je prostřednictvím issues ve vašem třídním repozitáři.
 
-## Prosíme, řekněte nám vaše názory!
+Existuje mnoho způsobů, jak to zařídit v online třídě. Dejte nám vědět, co vám nejlépe vyhovuje!
 
-Chceme, aby tento učební plán fungoval pro vás a vaše studenty. Prosíme, dejte nám [zpětnou vazbu](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Podělte se s námi o svůj názor!!
+
+Chceme, aby tyto osnovy vyhovovaly vám i vašim studentům. Dejte nám [zpětnou vazbu](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

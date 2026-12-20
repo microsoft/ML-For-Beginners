@@ -1,16 +1,18 @@
 # Subukan ang ibang modelo
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Ngayon na nakagawa ka na ng isang web app gamit ang isang na-train na Regression model, gamitin ang isa sa mga modelo mula sa naunang aralin sa Regression upang muling gawin ang web app na ito. Maaari mong panatilihin ang istilo o baguhin ang disenyo upang mas angkop sa datos ng kalabasa. Siguraduhing baguhin ang mga input upang tumugma sa paraan ng pagsasanay ng iyong modelo.
+Ngayong nakabuo ka na ng isang web app gamit ang sinanay na modelo ng regression, gumamit ng isa sa mga modelo mula sa naunang aralin tungkol sa Regression upang muling gawin ang web app na ito. Maaari mong panatilihin ang estilo o idisenyo ito sa ibang paraan upang umangkop sa datos ng kalabasa. Tiyaking babaguhin mo ang mga input upang umayon sa paraan ng pagsasanay ng iyong modelo.
 
-## Rubric
+## Pamantayan sa pagmamarka
 
-| Pamantayan                | Natatangi                                                  | Katanggap-tanggap                                         | Kailangang Pagbutihin                 |
+| Pamantayan                   | Napakahusay                                                 | Sapat                                                  | Kailangan pang pagbutihin                      |
 | -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
-| | Ang web app ay gumagana nang maayos at nailunsad sa cloud | Ang web app ay may mga depekto o nagpapakita ng di-inaasahang resulta | Ang web app ay hindi gumagana nang maayos |
+| | Gumagana ang web app gaya ng inaasahan at naka-deploy sa cloud | May mga depekto ang web app o nagpapakita ito ng mga hindi inaasahang resulta | Hindi gumagana nang maayos ang web app |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

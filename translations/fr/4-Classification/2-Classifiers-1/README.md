@@ -1,6 +1,6 @@
 # Classificateurs de cuisine 1
 
-Dans cette leçon, vous allez utiliser l'ensemble de données que vous avez sauvegardé lors de la dernière leçon, rempli de données équilibrées et propres sur les cuisines.
+Dans cette leçon, vous utiliserez le jeu de données que vous avez enregistré lors de la leçon précédente, composé de données propres et déséquilibrées sur les cuisines.
 
 Vous utiliserez cet ensemble de données avec une variété de classificateurs pour _prédire une cuisine nationale donnée à partir d'un groupe d'ingrédients_. En le faisant, vous en apprendrez davantage sur certaines des façons dont les algorithmes peuvent être exploités pour des tâches de classification.
 
@@ -30,17 +30,18 @@ En supposant que vous avez terminé la [Leçon 1](../1-Introduction/README.md), 
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. Maintenant, importez plusieurs autres bibliothèques :
+1. À présent, importez plusieurs autres bibliothèques :
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Divisez les coordonnées X et y en deux dataframes pour l'entraînement. `cuisine` peut être le dataframe des labels :
+1. Séparez les coordonnées X et y en deux dataframes pour l’entraînement. `cuisine` peut être le dataframe des étiquettes :
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
@@ -58,7 +59,7 @@ En supposant que vous avez terminé la [Leçon 1](../1-Introduction/README.md), 
     Name: cuisine, dtype: object
     ```
 
-1. Supprimez la colonne `Unnamed: 0` et la colonne `cuisine` en utilisant `drop()`. Enregistrez le reste des données comme des caractéristiques entraînables :
+1. Supprimez la colonne `Unnamed: 0` et la colonne `cuisine` , en appelant `drop()`. Enregistrez le reste des données comme caractéristiques d’entraînement :
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
@@ -116,21 +117,21 @@ Une meilleure façon que de deviner au hasard est de suivre les idées sur cette
 
 Voyons si nous pouvons raisonner différentes approches compte tenu des contraintes que nous avons :
 
-- **Les réseaux neuronaux sont trop lourds**. Étant donné notre ensemble de données propre, mais minimal, et le fait que nous exécutons l'entraînement localement via des notebooks, les réseaux neuronaux sont trop lourds pour cette tâche.
-- **Pas de classificateur binaire**. Nous n'utilisons pas de classificateur binaire, ce qui exclut la méthode one-vs-all.
-- **Un arbre de décision ou la régression logistique pourraient fonctionner**. Un arbre de décision pourrait fonctionner, ou la régression logistique pour des données multiclasses.
-- **Les arbres de décision Boostés multiclasses résolvent un problème différent**. L'arbre de décision boosté multiclasses convient surtout aux tâches non paramétriques, par exemple celles destinées à construire des classements, donc il ne nous est pas utile.
+- **Les réseaux de neurones sont trop lourds**. Étant donné que notre jeu de données est propre, mais minimal, et que nous exécutons l’entraînement localement à l’aide de notebooks, les réseaux de neurones sont trop lourds pour cette tâche.
+- **Un classificateur binaire nécessite une stratégie multiclasse**. Nous pouvons utiliser la stratégie un contre tous pour entraîner un classificateur binaire pour chaque cuisine, par opposition à toutes les autres.
+- **Un arbre de décision ou une régression logistique pourrait convenir**. Un arbre de décision pourrait convenir, tout comme une régression logistique pour des données multiclasse. 
+- **Les arbres de décision boostés multiclasse résolvent un problème différent**. L’arbre de décision boosté multiclasse convient surtout aux tâches non paramétriques, par exemple celles conçues pour établir des classements ; il ne nous est donc pas utile.
 
 ### Utiliser Scikit-learn
 
 Nous utiliserons Scikit-learn pour analyser nos données. Cependant, il existe plusieurs façons d'utiliser la régression logistique dans Scikit-learn. Jetez un œil aux [paramètres à passer](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Essentiellement, il y a deux paramètres importants - `multi_class` et `solver` - que nous devons spécifier lorsque nous demandons à Scikit-learn d'effectuer une régression logistique. La valeur `multi_class` applique un certain comportement. La valeur du solver est l'algorithme à utiliser. Tous les solveurs ne peuvent pas être associés à toutes les valeurs `multi_class`.
+Nous devons choisir une stratégie multiclasse et un `solver` lorsque nous demandons à Scikit-learn d'effectuer une régression logistique. Le solveur détermine l'algorithme utilisé pour ajuster le modèle. Le `multi_class` paramètre a été déprécié dans Scikit-learn 1.5 puis supprimé ; nous utilisons donc `OneVsRestClassifier` pour sélectionner explicitement la stratégie un contre le reste.
 
 Selon la documentation, dans le cas multiclasses, l'algorithme d'entraînement :
 
-- **Utilise le schéma one-vs-rest (OvR)**, si l'option `multi_class` est définie sur `ovr`
-- **Utilise la perte par entropie croisée**, si l'option `multi_class` est définie sur `multinomial`. (Actuellement, l'option `multinomial` est supportée uniquement par les solveurs ‘lbfgs’, ‘sag’, ‘saga’ et ‘newton-cg’)."
+- **Utilise le schéma (OvR) un contre tous** lorsque `LogisticRegression` est encapsulé dans [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). Cela entraîne l’entraînement d’un classificateur binaire par classe et nous permet d’utiliser le `liblinear` solveur, qui ne prend en charge que la classification binaire.
+- **Utilise la fonction de perte d’entropie croisée multinomiale** lorsque `LogisticRegression` est utilisé directement avec un solveur prenant en charge la classification multiclasse, tel que `lbfgs`, `sag`, `saga`, ou `newton-cg`.
 
 > 🎓 Le 'schéma' ici peut être soit 'ovr' (one-vs-rest) soit 'multinomial'. Puisque la régression logistique est vraiment conçue pour prendre en charge la classification binaire, ces schémas lui permettent de mieux gérer les tâches de classification multiclasses. [source](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
@@ -142,49 +143,60 @@ Scikit-learn propose ce tableau pour expliquer comment les solveurs gèrent diff
 
 ## Exercice - fractionner les données
 
-Nous pouvons nous concentrer sur la régression logistique pour notre premier essai d'entraînement puisque vous avez récemment appris le sujet dans une leçon précédente.
-Divisez vos données en groupes d'entraînement et de test en appelant `train_test_split()` :
+Nous pouvons nous concentrer sur la régression logistique pour notre premier essai d'entraînement, puisque vous avez récemment découvert cette méthode dans une leçon précédente.
+Répartissez vos données en ensembles d'entraînement et de test en appelant `train_test_split()`, en préservant les proportions des classes avec `stratify`. Appliquez ensuite SMOTE uniquement aux données d'entraînement :
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
+
+Ne rééchantillonnez jamais le jeu de test : il ne doit contenir que des recettes originales, avec leur distribution naturelle des classes. Appliquer SMOTE avant la séparation entraîne une fuite d’informations entre les jeux d’entraînement et de test et peut gonfler les scores d’évaluation.
 
 ## Exercice - appliquer la régression logistique
 
-Puisque vous utilisez le cas multiclasses, vous devez choisir quel _schéma_ utiliser et quel _solveur_ définir. Utilisez LogisticRegression avec une configuration multiclasses et le solveur **liblinear** pour entraîner.
+Comme vous utilisez le cas multiclasse, vous devez choisir quel _schéma_ utiliser et quel _solveur_ définir. Encapsulez LogisticRegression dans OneVsRestClassifier et utilisez le **liblinear** solveur pour l’entraînement.
 
-1. Créez une régression logistique avec multi_class défini sur `ovr` et le solveur défini sur `liblinear` :
+1. Créez une régression logistique un contre tous en définissant le solveur sur `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Essayez un solveur différent comme `lbfgs`, qui est souvent défini par défaut
+    ✅ Essayez un autre solveur, comme `lbfgs`, qui est souvent défini par défaut
 
-    > Notez que vous utilisez la fonction Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) pour aplatir vos données lorsque c'est nécessaire.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    La précision est bonne, à plus de **80 %** !
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Vous pouvez voir ce modèle en action en testant une ligne de données (n°50) :
+1. Vous pouvez voir ce modèle en action en testant une ligne de données (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Le résultat est affiché :
+    Le résultat s’affiche :
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Essayez un numéro de ligne différent et vérifiez les résultats
-1. En creusant davantage, vous pouvez vérifier l'exactitude de cette prédiction :
+   ✅ Essayez un autre numéro de ligne et vérifiez les résultats
+
+1. Pour approfondir, vous pouvez vérifier la précision de cette prédiction :
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,35 +208,35 @@ Puisque vous utilisez le cas multiclasses, vous devez choisir quel _schéma_ uti
     topPrediction.head()
     ```
 
-    Le résultat est imprimé - la cuisine indienne est sa meilleure hypothèse, avec une bonne probabilité :
+    Le résultat s’affiche : la cuisine coréenne est son hypothèse la plus probable, avec une bonne probabilité :
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Pouvez-vous expliquer pourquoi le modèle est assez sûr qu'il s'agit d'une cuisine indienne ?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Obtenez plus de détails en imprimant un rapport de classification, comme vous l'avez fait dans les leçons de régression :
+1. Obtenez plus de détails en affichant un rapport de classification, comme dans les leçons sur la régression :
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | rappel | f1-score | support |
+    |              | précision | rappel | score F1 | effectif |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | chinois      | 0.72      | 0.71   | 0.72     | 133     |
+    | indien       | 0.92      | 0.95   | 0.94     | 179     |
+    | japonais     | 0.62      | 0.68   | 0.65     | 96      |
+    | coréen       | 0.85      | 0.77   | 0.81     | 240     |
+    | thaï         | 0.70      | 0.77   | 0.73     | 87      |
+    | précision globale     |           |        | 0.79     | 735     |
+    | moyenne macro    | 0.76      | 0.78   | 0.77     | 735     |
+    | moyenne pondérée | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀Défi
 

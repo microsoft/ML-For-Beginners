@@ -1,26 +1,28 @@
-## Per Educatori
+## Per gli insegnanti
 
-Vorresti utilizzare questo curriculum nella tua classe? Sentiti libero di farlo!
+Vorresti usare questo curriculum in classe? Sentiti libero!
 
-Infatti, puoi usarlo direttamente all'interno di GitHub utilizzando GitHub Classroom.
+In effetti, puoi usarlo direttamente su GitHub con GitHub Classroom.
 
-Per farlo, fai il fork di questo repository. Dovrai creare un repository per ogni lezione, quindi dovrai estrarre ogni cartella in un repository separato. In questo modo, [GitHub Classroom](https://classroom.github.com/classrooms) potrà gestire ogni lezione separatamente.
+Per farlo, crea un fork di questo repository. Dovrai creare un repository per ogni lezione, quindi dovrai estrarre ogni cartella in un repository separato. In questo modo, [GitHub Classroom](https://classroom.github.com/classrooms) può gestire ogni lezione separatamente. 
 
-Queste [istruzioni complete](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ti daranno un'idea su come impostare la tua classe.
+Queste [istruzioni complete](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ti daranno un'idea di come configurare la tua classe.
 
 ## Usare il repository così com'è
 
-Se desideri usare questo repository nello stato attuale, senza usare GitHub Classroom, è possibile anche così. Dovrai comunicare ai tuoi studenti quale lezione seguire insieme.
+Se vuoi usare questo repository così com'è, senza GitHub Classroom, puoi farlo. Dovrai comunicare ai tuoi studenti quale lezione svolgere insieme.
 
-In un formato online (Zoom, Teams o altri) potresti creare stanze separate per i quiz e assistere gli studenti per aiutarli a prepararsi. Poi invita gli studenti a fare i quiz e a inviare le risposte come 'issue' in un determinato momento. Potresti fare lo stesso con i compiti, se desideri che gli studenti lavorino collaborativamente a vista.
+Per i notebook Python, chiedi agli studenti di usare Python 3.11 o versioni successive e di installare i pacchetti del corso dalla directory principale del repository con `python -m pip install -r requirements.txt`. Per le lezioni di R, installa i pacchetti elencati in `r-packages.txt` con `pak`; la [guida introduttiva](README.md#getting-started) include i comandi per entrambi gli ambienti. Alcune lezioni richiedono anche un set di dati o un pacchetto aggiuntivo elencato nel README della lezione.
 
-Se preferisci un formato più privato, chiedi ai tuoi studenti di fare il fork del curriculum, lezione per lezione, nei propri repository GitHub come repository privati, dandoti accesso. Così possono completare quiz e compiti privatamente e inviarteli tramite issue nel repository della tua classe.
+In un formato online (Zoom, Teams o altro) potresti creare gruppi di discussione per i quiz e fare da mentore agli studenti per aiutarli a prepararsi. Poi invita gli studenti a svolgere i quiz e a inviare le risposte come «issue» entro un determinato orario. Puoi fare lo stesso con gli esercizi, se vuoi che gli studenti collaborino apertamente.
 
-Ci sono molti modi per far funzionare questo in un formato di classe online. Per favore facci sapere cosa funziona meglio per te!
+Se preferisci un formato più riservato, chiedi ai tuoi studenti di creare un fork del curriculum, lezione per lezione, nei loro repository GitHub privati e di darti accesso. Potranno così completare privatamente quiz ed esercizi e inviarteli tramite issue nel repository della classe.
 
-## Per favore, dacci il tuo feedback!
+Ci sono molti modi per organizzare una classe online. Facci sapere cosa funziona meglio per te!
 
-Vogliamo che questo curriculum funzioni per te e per i tuoi studenti. Per favore fornisci [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Facci sapere cosa ne pensi!
+
+Vogliamo che questo curriculum sia utile a te e ai tuoi studenti. Inviaci il tuo [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

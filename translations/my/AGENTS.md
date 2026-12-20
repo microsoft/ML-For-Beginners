@@ -1,336 +1,148 @@
 # AGENTS.md
 
+အောက်ပါနေရာတွင် လုပ်ဆောင်နေသော ကုဒ်ရေးသားရေးအေးဂျင့်များအတွက် ညွှန်ကြားချက်များ **Machine Learning for Beginners**. လူဖတ်ရန် မိတ်ဆက်ကို ဖတ်ရန် [README.md](README.md)လူများအတွက် စည်းမျဉ်းများကို [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) နှင့် [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+## ဘာသာပြန်ဖိုင်များကို မပြင်ဆင်ရ
+
+`translations/`, `translated_images/` နှင့် အတွင်းရှိ မည်သည့်ဖိုင်တွဲအမည်မဆို `translations` သို့မဟုတ် `translated_images` ကို Co-op Translator က အလိုအလျောက် ထုတ်လုပ်သည်။
+
+- ဤလမ်းကြောင်းများရှိ ဖိုင်များကို မည်သည့်အခါမျှ မပြင်ဆင်၊ lint မလုပ်၊ မလုပ်ဆောင်၊ အတည်မပြု၊ လင့်ခ်မစစ်၊ အမည်မပြောင်း၊ ရွှေ့မပြောင်း သို့မဟုတ် မဖျက်ပါနှင့်။
+- အကြောင်းအရာကို ကိုယ်တိုင် ဘာသာမပြန်ပါနှင့်။ အင်္ဂလိပ်မူရင်းကိုသာ ပြင်ဆင်ပါ။ ဘာသာပြန်လုပ်ငန်းစဉ်က ၎င်းကို အလိုအလျောက် ရယူမည်။
+- သင်ထည့်သွင်းသော မည်သည့် script၊ ရှာဖွေမှု၊ workflow လမ်းကြောင်းစစ်ထုတ်မှုနှင့် အစီရင်ခံစာတို့တွင်မဆို ဤလမ်းကြောင်းများကို မထည့်ပါနှင့်။
+- ဘာသာပြန်ဖိုင်များကို ကိုယ်တိုင်ပြင်ဆင်ထားသော pull request ကို ထိုဖိုင်များကို ဖယ်ရှားရန် တောင်းဆိုသင့်သည်။
+- ဤစည်းမျဉ်းသည် အပလီကေးရှင်းများ အသုံးပြုသည့် အတွင်းဖိုင်တွဲများအပါအဝင် `quiz-app/src/assets/translations/`နှင့်လည်း သက်ဆိုင်သည်။ ဤဖိုင်တွဲများရှိ ဖိုင်များကို ဖတ်ရှုသည့် command များကို မစစ်ဆေး၊ မလုပ်ဆောင်ပါနှင့်။ ၎င်းတို့ကို အသုံးမပြုနိုင်သကဲ့သို့ သဘောထားပြီး ထိုအချက်ကြောင့် တောင်းဆိုထားသော စစ်ဆေးမှုကို မလုပ်နိုင်ပါက အကြောင်းကြားပါ။
+
 ## ပရောဂျက်အကျဉ်းချုပ်
 
-ဒီဟာက **Machine Learning for Beginners** ဖြစ်ပြီး Python (အဓိကအားဖြင့် Scikit-learn) နဲ့ R ကို အသုံးပြုပြီး စဉ်ဆက်မပြတ် ၁၂ ပတ်၊ ၂၆ သင်ခန်းစာများပါဝင်တဲ့ စုံလင်တဲ့ သင်ရိုးညွှန်းတစ်ခုပါ။ ဒီ repository ကို ကိုယ်တိုင်လေ့လာနိုင်တဲ့ အရင်းအမြစ်အဖြစ် ဒီဇိုင်းထုတ်ထားပြီး လက်တွေ့လုပ်ငန်းများ၊ မေးခွန်းများနဲ့ လေ့ကျင့်ခန်းများပါဝင်ပါတယ်။ သင်ခန်းစာတစ်ခုစီမှာ ကမ္ဘာ့အခြားဒေသများမှ အချက်အလက်များကို အသုံးပြုပြီး ML အကြောင်းအရာများကို လေ့လာနိုင်ပါတယ်။
+စတင်လေ့လာသူများအတွက် အခမဲ့ ၁၂ ပတ်ကြာ၊ သင်ခန်းစာ ၂၆ ခုပါသော ဂန္ထဝင် machine learning သင်တန်းဖြစ်သည်။ သင်ခန်းစာတိုင်းတွင် ကမ္ဘာတစ်ဝန်းရှိ ယဉ်ကျေးမှုများမှ အချက်အလက်အစစ်များကို အသုံးပြုထားသောကြောင့် “ကမ္ဘာပတ်ခရီးသွားခြင်း” အပြင်အဆင်၊ သင်ခန်းစာအစီအစဉ်နှင့် ဖော်ရွေသောလေသံတို့ကို ထိန်းသိမ်းပါ။
 
-အဓိကအပိုင်းများ:
-- **ပညာရေးအကြောင်းအရာ**: ML အကျဉ်းချုပ်၊ regression, classification, clustering, NLP, time series, reinforcement learning စသည်တို့ပါဝင်တဲ့ သင်ခန်းစာ ၂၆ ခု
-- **မေးခွန်းအက်ပလီကေးရှင်း**: Vue.js အခြေခံထားတဲ့ မေးခွန်းအက်ပလီကေးရှင်း၊ သင်ခန်းစာမတိုင်မီနဲ့ပြီးနောက် အကဲဖြတ်မှုများ
-- **ဘာသာစကားများအထောက်အပံ့**: GitHub Actions မှတဆင့် ၄၀+ ဘာသာစကားများကို အလိုအလျောက် ဘာသာပြန်
-- **နှစ်မျိုးဘာသာစကားအထောက်အပံ့**: Python (Jupyter notebooks) နဲ့ R (R Markdown files) နှစ်မျိုးလုံးအတွက် သင်ခန်းစာများ
-- **ပရောဂျက်အခြေခံသင်ယူမှု**: အကြောင်းအရာတစ်ခုစီမှာ လက်တွေ့လုပ်ငန်းများနဲ့ လေ့ကျင့်ခန်းများပါဝင်ပါတယ်
+| ဖိုင်တွဲ | အကြောင်းအရာ |
+| --- | --- |
+| `1-Introduction/` | ML အခြေခံများ၊ သမိုင်း၊ တရားမျှတမှု၊ နည်းလမ်းများ |
+| `2-Regression/` | Python နှင့် R ဖြင့် regression |
+| `3-Web-App/` | pickle လုပ်ထားသော model ကို ပေးဆောင်သည့် Flask app |
+| `4-Classification/` | Classifier များနှင့်၊ အပြင်ရှိ ONNX app `4-Applied/` |
+| `5-Clustering/` | Clustering |
+| `6-NLP/` | သဘာဝဘာသာစကား လုပ်ဆောင်ခြင်း |
+| `7-TimeSeries/` | ARIMA နှင့် SVR ဖြင့် ခန့်မှန်းခြင်း |
+| `8-Reinforcement/` | Q-learning နှင့် Gymnasium |
+| `9-Real-World/` | အသုံးချမှုများနှင့် တာဝန်ယူမှုရှိသော AI |
+| `quiz-app/` | Vue 3 နှင့် Vite quiz app (quiz ၅၂ ခု) |
+| `index.html` | Docsify ဆိုက် (build အဆင့်မလို) |
 
-## Repository ဖွဲ့စည်းပုံ
+ပုံမှန်အားဖြင့် သင်ခန်းစာဖိုင်တွဲတစ်ခုတွင် `README.md`, `notebook.ipynb`, `solution/` (Python notebook နှင့် `solution/R/*.rmd`), `assignment.md` နှင့် `images/`တို့ ပါဝင်သည်။ scikit-learn ကို အဓိက library အဖြစ် ဆက်လက်အသုံးပြုပါ။ Deep learning သည် ဤနေရာတွင်မဟုတ်ဘဲ AI-for-Beginners တွင် ပါဝင်သင့်သည်။
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## ပြင်ဆင်သတ်မှတ်မှုဆိုင်ရာ command များ
 
-သင်ခန်းစာ folder တစ်ခုစီမှာ အများအားဖြင့် အောက်ပါအရာများပါဝင်ပါတယ်:
-- `README.md` - အဓိကသင်ခန်းစာအကြောင်းအရာ
-- `notebook.ipynb` - Python Jupyter notebook
-- `solution/` - ဖြေရှင်းချက်ကုဒ် (Python နဲ့ R ဗားရှင်းများ)
-- `assignment.md` - လေ့ကျင့်ခန်း
-- `images/` - ရုပ်ပုံအရင်းအမြစ်များ
-
-## Setup Commands
-
-### Python သင်ခန်းစာများအတွက်
-
-အများဆုံးသင်ခန်းစာများမှာ Jupyter notebooks ကို အသုံးပြုပါတယ်။ လိုအပ်တဲ့ dependencies ကို install လုပ်ပါ:
+အင်္ဂလိပ်မူရင်းကိုသာ checkout လုပ်ရန် (sparse checkout ကို clone လုပ်ပြီးနောက် တစ်ကြိမ် လုပ်ဆောင်ပါ):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### R သင်ခန်းစာများအတွက်
-
-R သင်ခန်းစာများကို `solution/R/` folder တွေမှာ `.rmd` သို့မဟုတ် `.ipynb` ဖိုင်အဖြစ်တွေ့နိုင်ပါတယ်:
+Python ပတ်ဝန်းကျင် (Python 3.11 သို့မဟုတ် ထို့ထက်အသစ်):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### မေးခွန်းအက်ပလီကေးရှင်းအတွက်
+R ပတ်ဝန်းကျင် (ဖွင့်ပါ `.rmd` RStudio သို့မဟုတ် VS Code တွင်ရှိသော ဖိုင်များကို):
 
-မေးခွန်းအက်ပလီကေးရှင်းကို `quiz-app/` directory မှာတွေ့နိုင်ပါတယ်:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+Quiz app (Node.js 22.12 သို့မဟုတ် ထို့ထက်အသစ်). ဘာသာပြန်ဖိုင်များကို ဖယ်ထုတ်ထားသည့်အတွက် app ကို မစတင်ပါနှင့်၊ quiz စမ်းသပ်မှုများကိုလည်း မလုပ်ဆောင်ပါနှင့်/build များသည် အတွင်းရှိ `quiz-app/src/assets/translations/` ဖိုင်တွဲကို ဖတ်ရှုသည်။ CI သည် ဘာသာပြန်မဟုတ်သော မူရင်းဖိုင်များအတွက်သာ dependency များကို ထည့်သွင်းပြီး lint လုပ်သည်။
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### Documentation Site အတွက်
-
-Documentation ကို local မှာ run လုပ်ရန်:
+Docsify ဆိုက်-
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Development Workflow
-
-### သင်ခန်းစာ Notebooks တွေကို အလုပ်လုပ်ခြင်း
-
-1. သင်ခန်းစာ directory (ဥပမာ `2-Regression/1-Tools/`) ကို သွားပါ
-2. Jupyter notebook ကို ဖွင့်ပါ:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. သင်ခန်းစာအကြောင်းအရာနဲ့ လေ့ကျင့်ခန်းများကို လုပ်ဆောင်ပါ
-4. လိုအပ်ပါက `solution/` folder မှာ ဖြေရှင်းချက်များကို စစ်ဆေးပါ
-
-### Python Development
-
-- သင်ခန်းစာများမှာ စံပြ Python data science libraries ကို အသုံးပြုပါတယ်
-- Jupyter notebooks ကို interactive learning အတွက် အသုံးပြုပါ
-- ဖြေရှင်းချက်ကုဒ်ကို သင်ခန်းစာတစ်ခုစီရဲ့ `solution/` folder မှာ ရနိုင်ပါတယ်
-
-### R Development
-
-- R သင်ခန်းစာများကို `.rmd` format (R Markdown) အဖြစ် ရနိုင်ပါတယ်
-- ဖြေရှင်းချက်များကို `solution/R/` subdirectories တွေမှာ ရနိုင်ပါတယ်
-- RStudio သို့မဟုတ် Jupyter နဲ့ R kernel ကို အသုံးပြုပြီး R notebooks ကို run လုပ်ပါ
-
-### မေးခွန်းအက်ပလီကေးရှင်း Development
+PDF ထုတ်ယူခြင်း (Node.js 22 သို့မဟုတ် ထို့ထက်အသစ်နှင့် Google Chrome သို့မဟုတ် Microsoft Edge). `export-pdf.mjs` တွင် စာရင်းပြုစုထားသော သင်ခန်းစာများကို `docs/_sidebar.md` အဖြစ် ပြောင်းပေးသည် `pdf/readme.pdf`။ ၎င်းသည် ဘာသာပြန်ဖိုင်တွဲများကို မဖတ်၊ လင့်ခ်မချိတ် သို့မဟုတ် တောင်းဆိုခြင်းမပြုဘဲ ဘရောက်ဇာသည် ဒေသတွင်းရှိ အင်္ဂလိပ်ပုံများကိုသာ ဖွင့်နိုင်သည်။ သင်ခန်းစာ HTML ကို parse လုပ်ကာ script များနှင့် အခြားတက်ကြွသော အကြောင်းအရာများကို ဖယ်ရှားပြီး စာမျက်နှာကို JavaScript ပိတ်ထားစဉ် ပြသသည်။ သတ်မှတ်ပါ `PDF_BROWSER_PATH` အခြား Chromium အခြေပြု ဘရောက်ဇာကို အသုံးပြုရန်။ `pdf/readme.pdf` သည် ထုတ်ဝေထားသော မိတ္တူဖြစ်သောကြောင့် မသက်ဆိုင်သော ပြောင်းလဲမှုများပါဝင်သည့် ပြန်လည်ထုတ်လုပ်ထားသော PDF ကို commit မလုပ်ပါနှင့်။
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## Testing Instructions
-
-### မေးခွန်းအက်ပလီကေးရှင်း Testing
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**မှတ်ချက်**: ဒီဟာက ပညာရေးသင်ရိုးညွှန်း repository ဖြစ်ပါတယ်။ သင်ခန်းစာအကြောင်းအရာအတွက် automated tests မပါဝင်ပါဘူး။ Validation ကို အောက်ပါအတိုင်းလုပ်ဆောင်ပါ:
-- သင်ခန်းစာလေ့ကျင့်ခန်းများကို ပြီးမြောက်စေခြင်း
-- notebook cells တွေကို အောင်မြင်စွာ run လုပ်ခြင်း
-- ဖြေရှင်းချက်များမှာ ရလဒ်ကို စစ်ဆေးခြင်း
-
-## Code Style Guidelines
-
-### Python Code
-- PEP 8 style guidelines ကို လိုက်နာပါ
-- ရှင်းလင်းပြီး ဖော်ပြချက်ပေးတဲ့ variable names ကို အသုံးပြုပါ
-- ရှုပ်ထွေးတဲ့ လုပ်ဆောင်မှုများအတွက် comments ထည့်ပါ
-- Jupyter notebooks တွေမှာ concept တွေကို ရှင်းပြတဲ့ markdown cells ပါဝင်သင့်ပါတယ်
-
-### JavaScript/Vue.js (မေးခွန်းအက်ပလီကေးရှင်း)
-- Vue.js style guide ကို လိုက်နာပါ
-- ESLint configuration ကို `quiz-app/package.json` မှာ တွေ့နိုင်ပါတယ်
-- `npm run lint` ကို run လုပ်ပြီး issue တွေကို auto-fix လုပ်ပါ
-
-### Documentation
-- Markdown ဖိုင်တွေကို ရှင်းလင်းပြီး ဖွဲ့စည်းမှုကောင်းစွာရှိသင့်ပါတယ်
-- fenced code blocks တွေမှာ code examples ထည့်ပါ
-- internal references အတွက် relative links ကို အသုံးပြုပါ
-- ရှိပြီးသား formatting conventions ကို လိုက်နာပါ
-
-## Build and Deployment
-
-### မေးခွန်းအက်ပလီကေးရှင်း Deployment
-
-မေးခွန်းအက်ပလီကေးရှင်းကို Azure Static Web Apps မှာ deploy လုပ်နိုင်ပါတယ်:
-
-1. **လိုအပ်ချက်များ**:
-   - Azure account
-   - GitHub repository (fork လုပ်ပြီးသား)
-
-2. **Azure မှာ Deploy လုပ်ခြင်း**:
-   - Azure Static Web App resource ကို ဖန်တီးပါ
-   - GitHub repository ကို ချိတ်ဆက်ပါ
-   - app location ကို `/quiz-app` သတ်မှတ်ပါ
-   - output location ကို `dist` သတ်မှတ်ပါ
-   - Azure က GitHub Actions workflow ကို အလိုအလျောက် ဖန်တီးပေးပါမယ်
-
-3. **GitHub Actions Workflow**:
-   - Workflow ဖိုင်ကို `.github/workflows/azure-static-web-apps-*.yml` မှာ ဖန်တီးထားပါတယ်
-   - main branch ကို push လုပ်တိုင်း အလိုအလျောက် build နဲ့ deploy လုပ်ပေးပါတယ်
-
-### Documentation PDF
-
-Documentation မှ PDF ကို ဖန်တီးရန်:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Translation Workflow
+Codespaces နှင့် dev container များ- repository ကို Codespace တွင် ဖွင့်ပါ။ `.devcontainer/` တွင် Python နှင့် Node ပါဝင်သည်။ စတင်ပြီးနောက် အထက်ပါ Python command များကို လုပ်ဆောင်ပါ။
 
-**အရေးကြီး**: ဘာသာပြန်မှုများကို GitHub Actions မှတဆင့် Co-op Translator အသုံးပြုပြီး အလိုအလျောက်လုပ်ဆောင်ပါတယ်။
+## Build နှင့် စမ်းသပ်မှုဆိုင်ရာ command များ
 
-- ဘာသာပြန်မှုများကို main branch ကို ပြောင်းလဲမှုများ push လုပ်တိုင်း အလိုအလျောက်လုပ်ဆောင်ပါတယ်
-- **ဘာသာပြန်မှုများကို ကိုယ်တိုင် လုပ်ဆောင်မထားပါနဲ့** - စနစ်က အလိုအလျောက်လုပ်ဆောင်ပါတယ်
-- Workflow ကို `.github/workflows/co-op-translator.yml` မှာ သတ်မှတ်ထားပါတယ်
-- Azure AI/OpenAI services ကို အသုံးပြုပြီး ဘာသာပြန်မှုများကို လုပ်ဆောင်ပါတယ်
-- ၄၀+ ဘာသာစကားများကို ထောက်ပံ့ပါတယ်
-
-## Contributing Guidelines
-
-### Content Contributors အတွက်
-
-1. **Repository ကို fork လုပ်ပြီး feature branch ဖန်တီးပါ**
-2. **သင်ခန်းစာအကြောင်းအရာကို ပြောင်းလဲမှုများလုပ်ပါ** သင်ခန်းစာအသစ်ထည့်ခြင်း/အပ်ဒိတ်လုပ်ခြင်း
-3. **ဘာသာပြန်ဖိုင်များကို မပြောင်းလဲပါနဲ့** - အလိုအလျောက်ဖန်တီးထားပါတယ်
-4. **သင့်ကုဒ်ကို စမ်းသပ်ပါ** - notebook cells အားလုံးကို အောင်မြင်စွာ run လုပ်နိုင်ရမယ်
-5. **လင့်ခ်များနဲ့ ရုပ်ပုံများကို စစ်ဆေးပါ** အလုပ်လုပ်ရမယ်
-6. **ပြောင်းလဲမှုအကြောင်းအရာကို ရှင်းလင်းဖော်ပြထားတဲ့ pull request တင်ပါ**
-
-### Pull Request Guidelines
-
-- **Title format**: `[Section] Brief description of changes`
-  - ဥပမာ: `[Regression] Fix typo in lesson 5`
-  - ဥပမာ: `[Quiz-App] Update dependencies`
-- **Submit လုပ်မတိုင်မီ**:
-  - notebook cells အားလုံးကို error မရှိအောင် run လုပ်ပါ
-  - quiz-app ကို ပြောင်းလဲမှုများရှိရင် `npm run lint` ကို run လုပ်ပါ
-  - markdown formatting ကို စစ်ဆေးပါ
-  - code examples အသစ်များကို စမ်းသပ်ပါ
-- **PR မှာ ပါဝင်ရမယ်**:
-  - ပြောင်းလဲမှုအကြောင်းအရာ
-  - ပြောင်းလဲမှုအကြောင်းရင်း
-  - UI ပြောင်းလဲမှုများရှိရင် screenshots
-- **Code of Conduct**: [Microsoft Open Source Code of Conduct](CODE_OF_CONDUCT.md) ကို လိုက်နာပါ
-- **CLA**: Contributor License Agreement ကို လက်မှတ်ထိုးရပါမယ်
-
-## သင်ခန်းစာဖွဲ့စည်းပုံ
-
-သင်ခန်းစာတစ်ခုစီမှာ အောက်ပါပုံစံကို လိုက်နာပါတယ်:
-
-1. **Pre-lecture quiz** - အခြေခံအသိပညာကို စမ်းသပ်ခြင်း
-2. **Lesson content** - ရေးသားထားတဲ့ လမ်းညွှန်ချက်များနဲ့ ရှင်းလင်းချက်များ
-3. **Code demonstrations** - notebooks တွေမှာ လက်တွေ့နမူနာများ
-4. **Knowledge checks** - နားလည်မှုကို စစ်ဆေးခြင်း
-5. **Challenge** - ကိုယ်တိုင် concepts တွေကို အသုံးချခြင်း
-6. **Assignment** - တိုးတက်တဲ့ လေ့ကျင့်ခန်း
-7. **Post-lecture quiz** - သင်ယူမှုရလဒ်ကို အကဲဖြတ်ခြင်း
-
-## Common Commands Reference
+မပြီးဆုံးမီ သင်၏ပြောင်းလဲမှုနှင့် သက်ဆိုင်သည့် command များကို လုပ်ဆောင်ပါ။ CI တွင်လည်း အလားတူ command များကို အသုံးပြုသည်။
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## အပိုဆောင်းအရင်းအမြစ်များ
+- **R သင်ခန်းစာများ:** မှ package များကို ထည့်သွင်းပါ `r-packages.txt` နှင့်အတူ `pak`ပြီးနောက် တစ်ခုကို render လုပ်ပါ `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **လင့်ခ်များ:** `lychee` အင်္ဂလိပ် Markdown ကို စစ်ဆေးသည်။ `.github/workflows/validate-content.yml` ရှိ workflow တွင် အတိအကျ အသုံးပြုရမည့် argument များနှင့် ဖယ်ထုတ်မှုများကို ပြထားသည်။ အလုပ်မလုပ်သော လင့်ခ်များကို ပြင်ဆင်ပါ သို့မဟုတ် အစားထိုးပါ။ `.lycheeignore` စာမျက်နှာသည် အသက်ဝင်နေသော်လည်း အလိုအလျောက် စစ်ဆေးသူများကို ပိတ်ဆို့ထားကြောင်း အတည်ပြုပြီးမှသာ အတိအကျ URL တစ်ခု ထည့်ပါ။ တူညီသော host ရှိ အခြားစာမျက်နှာများကို ဆက်လက်စစ်ဆေးနိုင်ရန် ခြွင်းချက်တစ်ခုစီကို anchor လုပ်ပါ။
+- **Notebook ကျော်လွှားမှုများ:** `.github/scripts/run_notebooks.py` စတင်အသုံးပြုရန် ရည်ရွယ်ထားခြင်း သို့မဟုတ် ပြင်ပ dataset၊ package များလိုအပ်ခြင်းတို့ကြောင့် အလိုအလျောက် မလုပ်ဆောင်နိုင်သော နမူနာများကို စာရင်းပြုစုထားသည်။ လုပ်ဆောင်ခဲ့သည့် notebook အပိုင်းတစ်ခုခုတွင် အမှားဖြစ်ပါက အတည်ပြုမှု မအောင်မြင်ပါ။ လိုအပ်ချက် ပြည့်မီသွားလျှင် ကျော်လွှားမှုကို ဖယ်ရှားပါ။ ၎င်း၏ `LONG_RUNNING` ဇယားတွင် Gymnasium ဖြေရှင်းချက်အတွက် cell တစ်ခုလျှင် ပိုကြာသော timeout ကို ဖော်ပြထားပြီး၊ ၎င်းကို လေ့ကျင့်ရန် ၅ မိနစ်မှ ၇ မိနစ်ခန့် ကြာသည်။
 
-- **Microsoft Learn Collection**: [ML for Beginners modules](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **မေးခွန်းအက်ပလီကေးရှင်း**: [Online quizzes](https://ff-quizzes.netlify.app/en/ml/)
-- **ဆွေးနွေးမှုဘုတ်**: [GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **ဗီဒီယိုလမ်းညွှန်များ**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
+## ကုဒ်ပုံစံနှင့် အကြောင်းအရာဆိုင်ရာ သတ်မှတ်ချက်များ
 
-## အဓိကနည်းပညာများ
+- Python ကို PEP 8 အတိုင်း ရှင်းလင်းသော အမည်များဖြင့် ရေးသားပြီး ခက်ခဲသော အဆင့်များအတွက် တိုတောင်းသော မှတ်ချက်များ ထည့်ပါ။
+- လက်ရှိ API များကို အသုံးပြုပါ- `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` အစား `append`၊ `inplace=True`, `gymnasium` အစား `gym`နှင့် `np.float` ကဲ့သို့ ဖယ်ရှားထားသော NumPy alias များကို မသုံးပါနှင့် `np.int`.
+- Notebook များ- output များတွင် traceback သို့မဟုတ် deprecation warning မပါစေရန် ရှင်းလင်းပါ သို့မဟုတ် ပြန်လည်လုပ်ဆောင်ပါ။ သတ်မှတ်ပါ `random_state` ကျပန်းဖြစ်သည့် အရာများအတွက် ရလဒ်များ ထပ်မံရရှိနိုင်စေရန်။ လျှို့ဝှက်အချက်အလက်၊ token သို့မဟုတ် ကိုယ်ရေးကိုယ်တာလမ်းကြောင်းများကို မသိမ်းဆည်းပါနှင့်။
+- ရေးသားပုံ- စတင်လေ့လာသူများအတွက် နားလည်လွယ်ကူပြီး နွေးထွေးအားပေးမှုရှိပါစေ။ ဝေါဟာရတစ်ခုစီကို ပထမဆုံးပေါ်လာသည့်အခါ အဓိပ္ပာယ်ဖွင့်ဆိုပြီး ကုဒ်ကို ရိုးရှင်းရာမှ ရှုပ်ထွေးရာသို့ တဖြည်းဖြည်း တိုးချဲ့ပါ။
+- သင်ခန်းစာဖွဲ့စည်းပုံကို ထိန်းသိမ်းပါ- README၊ notebook၊ solution၊ assignment နှင့် quiz များ။ သင်ခန်းစာနံပါတ်များ၊ quiz ID များ၊ dataset အမည်များနှင့် လင့်ခ်များကို မပြောင်းလဲပါနှင့်။ တစ်ခုခုကို အမည်ပြောင်းရန် လိုအပ်ပါက အင်္ဂလိပ်ရည်ညွှန်းချက်အားလုံးကို ပြင်ဆင်ပါ။
+- အသုံးပြုနိုင်စွမ်း- အဓိပ္ပာယ်ရှိသော alt text၊ ဖော်ပြချက်ရှင်းလင်းသည့် လင့်ခ်စာသား (“ဤနေရာ” ဟု ဘယ်တော့မျှ မရေးပါနှင့်)နှင့် ခေါင်းစဉ်အဆင့်များကို အစဉ်လိုက်ထားပါ။
+- README ရှိ ကုဒ်နမူနာများသည် ၎င်းတို့ဖော်ပြသော notebook သို့မဟုတ် solution ကုဒ်နှင့် တစ်ထပ်တည်းဖြစ်ရမည်။
 
-- **Python**: ML သင်ခန်းစာများအတွက် အဓိကဘာသာစကား (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: tidyverse, tidymodels, caret ကို အသုံးပြုတဲ့ အခြား implementation
-- **Jupyter**: Python သင်ခန်းစာများအတွက် interactive notebooks
-- **R Markdown**: R သင်ခန်းစာများအတွက် စာရွက်များ
-- **Vue.js 3**: မေးခွန်းအက်ပလီကေးရှင်း framework
-- **Flask**: ML model deployment အတွက် web application framework
-- **Docsify**: Documentation site generator
-- **GitHub Actions**: CI/CD နဲ့ automated translations
+## Dependency များနှင့် လုံခြုံရေး
 
-## လုံခြုံရေးစဉ်းစားချက်များ
+- Python package များကို `requirements.txt` (သင်ယူသူများအတွက်), `requirements-dev.txt` (ထိန်းသိမ်းသူများအတွက်)၊ နှင့် `requirements-onnx.txt` (ရွေးချယ်နိုင်သော ONNX Runtime စမ်းသပ်စစ်ဆေးမှု dependency)တို့တွင် ထည့်သွင်းထားသည်။ Flask သင်ခန်းစာတွင်လည်း `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Node package များကို `package.json` (PDF ထုတ်ယူရန်အတွက် root တွင် ထည့်သွင်းထားသည်- `marked`, `parse5`၊ ၎င်းသည် တက်ကြွသောအကြောင်းအရာများကို ဖယ်ရှားနိုင်ရန် သင်ခန်းစာ HTML ကို parse လုပ်ပြီး `playwright-core`၊ ၎င်းသည် ထည့်သွင်းထားသော ဘရောက်ဇာကို ထိန်းချုပ်ကာ မည်သည့်အရာကိုမျှ ဒေါင်းလုဒ်မလုပ်) နှင့် `quiz-app/package.json`တို့တွင် တစ်ခုစီ၌ `package-lock.json`ပါရှိသည်။ Lockfile များတွင် အများပြည်သူသုံး registry URL များကိုသာ အသုံးပြုရမည်။
+- လုပ်ဆောင်ချိန်တွင် PyPI၊ npm နှင့် ပရောဂျက်၏ release note များမှ လက်ရှိဗားရှင်းများကို ရှာဖွေပါ။ မှတ်မိထားသော ဗားရှင်းများကို အားမကိုးပါနှင့်။ အနိမ့်ဆုံးဗားရှင်း သို့မဟုတ် သတ်မှတ်ထားသော ဗားရှင်းကို ပြောင်းလဲသည့်အခါ အချက်အလက်ရင်းမြစ်ကို မှတ်တမ်းတင်ပါ။
+- တစ်ကြိမ်လျှင် theme တစ်ခုကိုသာ အဆင့်မြှင့်ပါ၊ အထက်ပါ သက်ဆိုင်ရာ command များကို လုပ်ဆောင်ပါ၊ ထို့အပြင် `npm audit` တွင် အဆင့်မြင့်နှင့် အရေးကြီးအဆင့် တွေ့ရှိချက်များ မရှိစေရ။
+- လျှို့ဝှက်အချက်အလက်၊ API key၊ token သို့မဟုတ် သီးသန့် URL များကို commit မလုပ်ပါနှင့်။
+- Workflow များသည် `permissions: contents: read` ကို အသုံးပြုပြီး job တစ်ခုက ပိုလိုအပ်မှသာ တိုးမြှင့်ပါ။ ထို့အပြင် version ကို comment တွင် ဖော်ပြကာ action များကို commit SHA အပြည့်ဖြင့် သတ်မှတ်ပါ။
+- Dependabot သည် pip၊ npm၊ devcontainers၊ Docker နှင့် GitHub Actions အတွက် အပတ်စဉ် အုပ်စုလိုက် update များ ဖွင့်ပေးသည် (`.github/dependabot.yml`). စစ်ဆေးမှုများ အောင်မြင်ပြီး ပြောင်းလဲမှုသည် minor သို့မဟုတ် patch update ဖြစ်မှသာ Dependabot pull request ကို merge လုပ်ပါ။ major update များကို ထိန်းသိမ်းသူထံ အကြောင်းကြားပါ။
+- ယုံကြည်စိတ်ချရမှုမရှိသော ဖိုင်များအတွက် Pickle သည် ဘေးကင်းမှုမရှိပါ။ ကိုယ်တိုင်လေ့ကျင့်ထားသော model များကိုသာ ဖွင့်ပါ၊ web app များကို ဒေသတွင်းသင်ယူမှု သရုပ်ပြအဖြစ်သာ ထားပါ။
 
-- **ကုဒ်ထဲမှာ လျှို့ဝှက်ချက်မပါဝင်ပါနဲ့**: API keys သို့မဟုတ် credentials ကို commit မလုပ်ပါနဲ့
-- **Dependencies**: npm နဲ့ pip packages တွေကို အပ်ဒိတ်ထားပါ
-- **User input**: Flask web app နမူနာတွေမှာ အခြေခံ input validation ပါဝင်ပါတယ်
-- **Sensitive data**: နမူနာ datasets တွေက public နဲ့ sensitive မဟုတ်တဲ့အချက်အလက်တွေပါ
+## Pull request တင်ရန် ညွှန်ကြားချက်များ
 
-## Troubleshooting
-
-### Jupyter Notebooks
-
-- **Kernel ပြဿနာများ**: Kernel ကို restart လုပ်ပါ: Kernel → Restart
-- **Import errors**: pip နဲ့လိုအပ်တဲ့ packages အားလုံးကို install လုပ်ပါ
-- **Path ပြဿနာများ**: notebooks တွေကို သူ့ folder ထဲကနေ run လုပ်ပါ
-
-### မေးခွန်းအက်ပလီကေးရှင်း
-
-- **npm install မအောင်မြင်ပါ**: npm cache ကို ရှင်းပါ: `npm cache clean --force`
-- **Port conflicts**: Port ကို ပြောင်းပါ: `npm run serve -- --port 8081`
-- **Build errors**: `node_modules` ကို ဖျက်ပြီး ပြန် install လုပ်ပါ: `rm -rf node_modules && npm install`
-
-### R သင်ခန်းစာများ
-
-- **Package မတွေ့ပါ**: `install.packages("package-name")` နဲ့ install လုပ်ပါ
-- **RMarkdown rendering**: rmarkdown package ကို install လုပ်ထားပါ
-- **Kernel ပြဿနာများ**: Jupyter အတွက် IRkernel ကို install လုပ်ရနိုင်ပါတယ်
-
-## ပရောဂျက်အထူးမှတ်ချက်များ
-
-- ဒီဟာက **သင်ရိုးညွှန်း** ဖြစ်ပြီး production code မဟုတ်ပါ
-- **ML concepts** ကို လက်တွေ့လေ့လာခြင်းအတွက် အဓိကထားပါတယ်
-- နမူနာကုဒ်တွေက **ရှင်းလင်းမှု** ကို ဦးစားပေးထားပြီး optimization မဟုတ်ပါ
-- သင်ခန်းစာအများစုက **ကိုယ်တိုင်လုပ်ဆောင်နိုင်တဲ့** အကြောင်းအရာများပါ
-- **ဖြေရှင်းချက်များ** ရနိုင်ပေမယ့် သင်ခန်းစာလေ့ကျင့်ခန်းများကို အရင်လုပ်ဆောင်သင့်ပါတယ်
-- Repository က **Docsify** ကို အသုံးပြုပြီး build step မလိုအပ်ပါ
-- **Sketchnotes** တွေက concept တွေကို visual summary ပေးပါတယ်
-- **Multi-language support** က အကြောင်းအရာကို ကမ္ဘာတစ်ဝှမ်း အသုံးပြုနိုင်အောင် လုပ်ဆောင်ပါတယ်
+- မှ branch ခွဲထုတ်ပြီး `main` ကဲ့သို့ တိုတောင်းသော အမည်တစ်ခုပေးပါ `fix/regression-lesson-3-typo`သို့ force-push မလုပ်ပါနှင့် `main` သို့မဟုတ် branch ကာကွယ်မှုကို မကျော်လွှားပါနှင့်။
+- ခေါင်းစဉ်ပုံစံ- `[Section] Brief description`ဥပမာ `[Regression] Fix typo in lesson 5`.
+- Pull request တစ်ခုစီကို သေးငယ်ပြီး theme တစ်ခုတည်းနှင့် သက်ဆိုင်အောင် ထားပါ။
+- ဖော်ပြချက်တွင် ဘာပြောင်းလဲခဲ့သည်နှင့် အကြောင်းရင်းကို ရေးပါ။ issue များကို `Fixes #123`ဖြင့် လင့်ခ်ချိတ်ပါ။ သင်အခြေခံအသုံးပြုထားသည့် အလုပ်များကို ပံ့ပိုးပေးသူများအား အသိအမှတ်ပြုပါ။
+- တင်မဖွင့်မီ- အထက်ပါ သက်ဆိုင်ရာ command များကို လုပ်ဆောင်ပါ၊ လင့်ခ်များနှင့် ပုံများ အလုပ်လုပ်ကြောင်း စစ်ဆေးပါ၊ ဘာသာပြန်လမ်းကြောင်း မပြောင်းလဲကြောင်း အတည်ပြုပါ။
+- Microsoft Contributor License Agreement ကို လက်မှတ်ရေးထိုးပြီး [ကျင့်ဝတ်စည်းမျဉ်း](CODE_OF_CONDUCT.md).
+- ကို ပြောင်းလဲခြင်းများအတွက် `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` နှင့် `CONTRIBUTING.md` လူသားထိန်းသိမ်းသူတစ်ဦး၏ စစ်ဆေးသုံးသပ်မှု လိုအပ်သည်။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များကို အသုံးပြု၍ ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှားမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

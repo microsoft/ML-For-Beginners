@@ -1,46 +1,46 @@
 # ARIMAによる時系列予測
 
-前のレッスンでは、時系列予測について少し学び、一定期間にわたる電力負荷の変動を示すデータセットを読み込みました。
+前回のレッスンでは、時系列予測について少し学び、ある期間における電力負荷の変動を示すデータセットを読み込みました。
 
-[![ARIMAの概要](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "ARIMAの概要")
+[![ARIMAの概要](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 上の画像をクリックすると動画が再生されます: ARIMAモデルの簡単な紹介。例はRで行われていますが、概念は普遍的です。
+> 🎥 上の画像をクリックすると動画が再生されます：ARIMAモデルの簡単な紹介です。例ではRを使用していますが、概念は普遍的です。
 
-## [講義前のクイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [講義前のクイズ](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## はじめに
 
-このレッスンでは、[ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)を使用してモデルを構築する具体的な方法を学びます。ARIMAモデルは、[非定常性](https://wikipedia.org/wiki/Stationary_process)を示すデータに特に適しています。
+このレッスンでは、次の方法を使ってモデルを構築する方法を学びます： [ARIMA： *A*uto（自己）*R*egressive（回帰） *I*ntegrated（積分） *M*oving（移動） *A*verage（平均）](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)。ARIMAモデルは、次のようなデータへの適合に特に適しています： [非定常性](https://wikipedia.org/wiki/Stationary_process).
 
 ## 基本概念
 
-ARIMAを使用するためには、いくつかの重要な概念を理解しておく必要があります。
+ARIMAを扱うには、知っておくべき概念がいくつかあります：
 
-- 🎓 **定常性**: 統計的な観点から、定常性とは時間が経過しても分布が変化しないデータを指します。一方、非定常データはトレンドによる変動を示し、分析するためには変換が必要です。例えば季節性はデータに変動をもたらし、「季節差分」を行うことで排除できます。
+- 🎓 <strong>定常性</strong>. 統計学の文脈では、定常性とは、時間をずらしても分布が変化しないデータを指します。したがって、非定常データにはトレンドによる変動があり、分析するには変換が必要です。たとえば、季節性によってデータに変動が生じることがありますが、「季節差分」という処理によって取り除くことができます。
 
-- 🎓 **[差分](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**: 差分とは、非定常データを定常データに変換するプロセスを指します。これにより、データの非定常なトレンドが除去されます。「差分は時系列のレベル変化を除去し、トレンドや季節性を排除することで時系列の平均を安定化させます。」[Shixiongらの論文](https://arxiv.org/abs/1904.07632)
+- 🎓 **[差分](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. 統計学の文脈での差分とは、変化しないトレンドを取り除いて非定常データを定常データにする変換処理を指します。「差分を取ると時系列の水準の変化が取り除かれ、トレンドと季節性が除去されるため、時系列の平均が安定します。」 [Shixiongほかによる論文](https://arxiv.org/abs/1904.07632)
 
-## 時系列におけるARIMAの役割
+## 時系列におけるARIMA
 
-ARIMAの各部分を分解して、時系列データをモデル化し、予測を行う方法を理解しましょう。
+ARIMAの各要素を詳しく見て、時系列のモデル化や予測にどのように役立つのかを理解しましょう。
 
-- **AR - 自己回帰 (AutoRegressive)**: 自己回帰モデルは名前の通り、過去のデータを分析して仮定を立てます。これらの過去の値は「ラグ」と呼ばれます。例えば、鉛筆の月別販売データがある場合、各月の販売総数はデータセット内の「進化する変数」として扱われます。このモデルは「関心のある進化する変数が自身のラグ（つまり過去の値）に回帰する」として構築されます。[wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR：AutoRegressive（自己回帰）**. 自己回帰モデルは、その名のとおり、データの過去の値を分析して、それらについて仮定を立てます。これらの過去の値は「ラグ」と呼ばれます。たとえば、鉛筆の月間売上を示すデータを考えてみましょう。各月の売上合計は、データセット内の「変化する変数」とみなされます。このモデルは、「対象となる変化する変数を、その自身のラグ値に対して回帰させる」ように構築されます (つまり、以前の) 値です。」 [ウィキペディア](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - 統合 (Integrated)**: ARIMAの「I」は、データが差分処理を通じて非定常性を排除することで「統合」されることを指します。これはARMAモデルとの違いです。
+- **I：Integrated（積分）**. 類似する「ARMA」モデルとは異なり、ARIMAの「I」はその *[積分された](https://wikipedia.org/wiki/Order_of_integration)* 側面を指します。差分処理を適用して非定常性を取り除くと、データは「積分」されます。
 
-- **MA - 移動平均 (Moving Average)**: [移動平均](https://wikipedia.org/wiki/Moving-average_model)は、現在および過去のラグ値を観察することで出力変数を決定するモデルの側面を指します。
+- **MA：Moving Average（移動平均）**. このモデルの [移動平均の](https://wikipedia.org/wiki/Moving-average_model) 側面は、ラグの現在および過去の値を観察して決定される出力変数を指します。
 
-要するに、ARIMAは時系列データの特殊な形式にできるだけ近づけるようにモデルを構築するために使用されます。
+要するに、ARIMAは、時系列データ特有の形式にできるだけよく適合するモデルを作るために使われます。
 
 ## 演習 - ARIMAモデルを構築する
 
-このレッスンの[_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working)フォルダーを開き、[_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb)ファイルを見つけてください。
+このレッスンの [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) フォルダーを開き、 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) ファイルを探します。
 
-1. ノートブックを実行してPythonライブラリ`statsmodels`を読み込みます。これはARIMAモデルに必要です。
+1. ノートブックを実行して、次のものを読み込みます： `statsmodels` Pythonライブラリ。ARIMAモデルに必要です。
 
 1. 必要なライブラリを読み込む
 
-1. 次に、データのプロットに便利なライブラリをいくつか読み込みます:
+1. 次に、データのプロットに役立つライブラリをいくつか読み込みます：
 
     ```python
     import os
@@ -63,14 +63,14 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. `/data/energy.csv`ファイルからデータをPandasデータフレームに読み込み、内容を確認します:
+1. 次のファイルからデータを読み込みます： `/data/energy.csv` ファイルをPandasのデータフレームに格納し、確認します：
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. 2012年1月から2014年12月までのエネルギーデータをすべてプロットします。前のレッスンでこのデータを見たので驚きはないはずです:
+1. 2012年1月から2014年12月までの利用可能なエネルギーデータをすべてプロットします。前回のレッスンで見たデータなので、特に驚くことはないでしょう：
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,22 +79,20 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     plt.show()
     ```
 
-    では、モデルを構築してみましょう！
+    それでは、モデルを構築しましょう!
 
-### トレーニングとテストデータセットを作成する
+### 訓練用データセットとテスト用データセットを作成する
 
-データが読み込まれたので、トレーニングセットとテストセットに分割します。トレーニングセットでモデルを訓練し、訓練後にテストセットを使用してモデルの精度を評価します。トレーニングセットが未来の時間帯の情報を取得しないように、テストセットがトレーニングセットより後の期間をカバーする必要があります。
+時間順をシャッフルせずに、時間ごとの測定値を分割します。まず過去の測定値を訓練に使い、その後、各予測時点ではまだ得られていなかった後の測定値と予測を比較します。
 
-1. 2014年9月1日から10月31日までの2か月間をトレーニングセットに割り当てます。テストセットには2014年11月1日から12月31日までの2か月間を含めます:
+1. 2014年11月1日から12月29日までを訓練に使用します。最後の48時間、つまり12月30日と31日はテスト用に残します：
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    このデータはエネルギーの1日ごとの消費量を反映しているため、強い季節的パターンがありますが、消費量は最近の日々の消費量に最も類似しています。
-
-1. 差異を視覚化します:
+1. 違いを可視化します：
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     plt.show()
     ```
 
-    ![トレーニングとテストデータ](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![訓練用データとテスト用データ](../../../../translated_images/ja/train-test.8928d14e5b91fc94.webp)
 
-    したがって、データをトレーニングするために比較的小さな時間枠を使用するだけで十分です。
+### 訓練用データを準備する
 
-    > 注意: ARIMAモデルをフィットさせる関数はフィッティング中にインサンプル検証を使用するため、検証データは省略します。
+次に、データをフィルタリングしてスケーリングし、訓練用に準備します。必要な期間と列だけを含むようにデータセットをフィルタリングし、データが0から1の範囲に収まるようにスケーリングします。
 
-### トレーニングのためのデータ準備
-
-次に、データをフィルタリングしてスケーリングすることでトレーニングの準備をします。必要な期間と列のみを含むようにデータセットをフィルタリングし、データが0から1の範囲に投影されるようにスケーリングします。
-
-1. 元のデータセットをフィルタリングして、前述の期間ごとのセットと必要な列「load」と日付のみを含むようにします:
+1. 元のデータセットをフィルタリングして、各セットに前述の期間のみを含め、必要な「load」列と日付だけを残します：
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -125,14 +119,14 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     print('Test data shape: ', test.shape)
     ```
 
-    データの形状を確認できます:
+    データの形状を確認できます：
 
     ```output
     Training data shape:  (1416, 1)
     Test data shape:  (48, 1)
     ```
 
-1. データを(0, 1)の範囲にスケーリングします。
+1. データを次の範囲にスケーリングします： (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     train.head(10)
     ```
 
-1. 元のデータとスケーリングされたデータを視覚化します:
+1. 元のデータとスケーリング後のデータを可視化します：
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,40 +142,40 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     plt.show()
     ```
 
-    ![元のデータ](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![元のデータ](../../../../translated_images/ja/original.b2b15efe0ce92b87.webp)
 
-    > 元のデータ
+    > The original data
 
-    ![スケーリングされたデータ](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/ja/scaled.e35258ca5cd3d43f.webp)
 
-    > スケーリングされたデータ
+    > The scaled data
 
-1. スケーリングされたデータを調整したので、テストデータもスケーリングします:
+1. スケーリングしたデータの調整ができたので、テストデータもスケーリングします：
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### ARIMAの実装
+### ARIMAを実装する
 
-いよいよARIMAを実装する時です！先ほどインストールした`statsmodels`ライブラリを使用します。
+ARIMAを実装しましょう! ここからは、先ほどインストールした `statsmodels` ライブラリを使用します。
 
-次の手順を実行します:
+次の手順に従います
 
-1. モデルを定義するために`SARIMAX()`を呼び出し、モデルパラメータ（p, d, qおよびP, D, Q）を渡します。
-2. トレーニングデータに対してモデルを準備するために`fit()`関数を呼び出します。
-3. `forecast()`関数を呼び出して予測を行い、予測するステップ数（ホライゾン）を指定します。
+   1. 次を呼び出してモデルを定義します： `SARIMAX()` そして、モデルのパラメーターであるp、d、q、およびP、D、Qを渡します。
+   2. fitを呼び出して、訓練データ用にモデルを準備します() 関数。
+   3. 次の関数を呼び出して予測を行います： `forecast()` また、ステップ数を指定します (予測する `horizon`) 。
 
-> 🎓 これらのパラメータは何のためにあるのでしょうか？ARIMAモデルには、時系列の主要な側面（季節性、トレンド、ノイズ）をモデル化するために使用される3つのパラメータがあります:
+> 🎓 これらのパラメーターは何のためにあるのでしょうか？ARIMAモデルでは、時系列の主な要素である季節性、トレンド、ノイズのモデル化に役立つ3つのパラメーターを使います。これらのパラメーターは次のとおりです：
 
-`p`: モデルの自己回帰部分に関連するパラメータで、過去の値を組み込みます。
-`d`: モデルの統合部分に関連するパラメータで、時系列に適用する差分の量を決定します。
-`q`: モデルの移動平均部分に関連するパラメータ。
+`p`：モデルの自己回帰の側面に関係するパラメーターで、 <em>過去の</em> 値を取り込みます。
+`d`：モデルの積分部分に関係するパラメーターで、適用する <em>差分の</em> (🎓 差分を思い出してください👆？) 量を時系列に対して調整します。
+`q`：モデルの移動平均部分に関係するパラメーターです。
 
-> 注意: データに季節的な側面がある場合（このデータにはあります）、季節的ARIMAモデル（SARIMA）を使用します。その場合、`p`, `d`, `q`に対応する季節的なコンポーネントを記述するために`P`, `D`, `Q`という別のパラメータセットを使用します。
+> 注：このデータには季節性があるため（実際にあります）、季節性ARIMAモデルを使います (SARIMA)。その場合は、別のパラメーターセットを使う必要があります： `P`, `D`、および `Q` これらは `p`, `d`、および `q`と同じ関係を表しますが、モデルの季節成分に対応します。
 
-1. まず、ホライゾン値を設定します。3時間を試してみましょう:
+1. まず、予測期間として希望する値を設定します。3時間で試してみましょう：
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    ARIMAモデルのパラメータの最適な値を選択するのは主観的で時間がかかる場合があります。[`pyramid`ライブラリ](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html)の`auto_arima()`関数を使用することを検討してもよいでしょう。
+    ARIMAモデルのパラメーターに最適な値を選ぶのは、ある程度主観的で時間もかかるため、難しい場合があります。 `auto_arima()` ライブラリの [`pyramid` 関数を使うことを検討してもよいでしょう](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. とりあえず手動でいくつかの選択を試して良いモデルを見つけてみましょう。
+1. 今は、手動でいくつかの値を試して、適切なモデルを見つけてみましょう。
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     print(results.summary())
     ```
 
-    結果の表が表示されます。
+    結果の表が出力されます。
 
-最初のモデルを構築しました！次に、モデルを評価する方法を見つける必要があります。
+最初のモデルができました! 次に、モデルを評価する方法を考えましょう。
 
-### モデルの評価
+### モデルを評価する
 
-モデルを評価するには、いわゆる`ウォークフォワード`検証を実行します。実際には、時系列モデルは新しいデータが利用可能になるたびに再トレーニングされます。これにより、各タイムステップで最適な予測を行うことができます。
+上の要約は、訓練データへの適合状況を示しています。モデルがその後の時間をどれだけうまく予測できるか確認するには、 <strong>ウォークフォワード評価を使います</strong>. 以下のループでは、直近720時間分の測定値でモデルを適合させ、その負荷を確認する前に、次の3時間を予測します。
 
-この技術を使用して時系列の最初から始め、トレーニングデータセットでモデルを訓練します。その後、次のタイムステップで予測を行います。予測は既知の値と比較して評価されます。トレーニングセットは既知の値を含むように拡張され、このプロセスが繰り返されます。
+各予測の後、新たに観測された負荷のうち最初の値だけを追加し、最も古い測定値を削除します。次の予測は3時間後ではなく、1時間後から始まります。これにより訓練ウィンドウのサイズは一定に保たれますが、各ステップでの再適合には時間がかかります。
 
-> 注意: トレーニングセットのウィンドウを固定して効率的なトレーニングを行うことをお勧めします。新しい観測値をトレーニングセットに追加するたびに、セットの最初の観測値を削除します。
-
-このプロセスは、モデルが実際にどのように機能するかをより堅牢に推定します。ただし、多くのモデルを作成する計算コストがかかります。データが小さい場合やモデルが単純な場合は許容されますが、大規模な場合は問題になる可能性があります。
-
-ウォークフォワード検証は時系列モデル評価のゴールドスタンダードであり、独自のプロジェクトで推奨されます。
-
-1. まず、各ホライゾンステップに対してテストデータポイントを作成します。
+1. まず、HORIZONの各ステップに対してテストデータポイントを作成します。
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | 負荷 | 負荷+1 | 負荷+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    データはホライゾンポイントに応じて水平にシフトされます。
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. テストデータに対してスライディングウィンドウアプローチを使用して予測を行います。ループのサイズはテストデータの長さです:
+1. テストデータの長さ分だけ繰り返すループで、このスライディングウィンドウ方式を使ってテストデータを予測します：
 
     ```python
     %%time
@@ -271,7 +259,7 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    トレーニングが進行している様子を確認できます:
+    訓練の様子を確認できます：
 
     ```output
     2014-12-30 00:00:00
@@ -284,7 +272,7 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     3 : predicted = [0.27 0.28 0.32] expected = [0.2739480752014323, 0.26812891674127126, 0.3025962399283795]
     ```
 
-1. 予測値を実際の負荷と比較します:
+1. 予測と実際の負荷を比較します：
 
     ```python
     eval_df = pd.DataFrame(predictions, columns=['t+'+str(t) for t in range(1, HORIZON+1)])
@@ -296,7 +284,7 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     ```
 
     出力
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | タイムスタンプ | 時   | 予測値 | 実測値   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,19 +292,20 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    時間ごとのデータの予測値を実際の負荷と比較します。この精度はどの程度でしょうか？
+
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
 ### モデルの精度を確認する
 
-モデルの精度を確認するには、すべての予測に対して平均絶対誤差率（MAPE）をテストします。
-> **🧮 数学を見てみよう**
+平均絶対パーセント誤差を使って、モデルの精度を確認します (MAPE) すべての予測に対して計算します。
+
+> **🧮 計算式を見せて**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/ja/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) は、上記の式で定義される比率として予測精度を示すために使用されます。実際の値と予測値の差を実際の値で割ります。
->
-> 「この計算における絶対値は、予測されたすべての時点で合計され、フィットされた点の数 n で割られます。」 [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. コードで方程式を表現する:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) は、上の式で定義される比率として予測精度を示すために使われます。実際の値<sub>t</sub> と予測値<sub>t</sub> との差を実際の値<sub>t</sub>で割ります。「この計算における絶対値を、予測対象の各時点について合計し、適合した点の数nで割ります。」 [ウィキペディア](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. 式をコードで表します：
 
     ```python
     if(HORIZON > 1):
@@ -324,15 +313,15 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. 1ステップのMAPEを計算する:
+1. 1ステップのMAPEを計算します：
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    1ステップ予測のMAPE:  0.5570581332313952 %
+    1ステップ予測のMAPE：0.5570581332313952 %
 
-1. マルチステップ予測のMAPEを表示する:
+1. 複数ステップ予測のMAPEを出力します：
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -342,12 +331,12 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    低い数値が理想的です: MAPEが10の場合、予測が10%ずれていることを意味します。
+    MAPEは低いほど優れています。基準として、各予測で3時間すべてについて、最後に観測した負荷を予測値として使ってみましょう。同じテスト時間について、予測期間ごとにその誤差とモデルの誤差を比較します。
 
-1. しかし、いつものように、このような精度の測定は視覚的に確認する方が簡単です。では、プロットしてみましょう:
+1. ただし、いつものように、この種の精度測定は視覚的に確認するほうがわかりやすいので、プロットしてみましょう：
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -358,8 +347,8 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -372,21 +361,21 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
     plt.show()
     ```
 
-    ![時系列モデル](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![時系列モデル](../../../../translated_images/ja/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 とても良いプロットですね。精度の高いモデルを示しています。素晴らしい！
+予測が負荷にうまく追従しているのはどこで、ピークを捉え損ねているのはどこでしょうか？
 
 ---
 
-## 🚀チャレンジ
+## 🚀課題
 
-時系列モデルの精度をテストする方法を掘り下げてみましょう。このレッスンではMAPEについて触れましたが、他に使用できる方法はありますか？調査して注釈を付けてみてください。役立つドキュメントは[こちら](https://otexts.com/fpp2/accuracy.html)にあります。
+時系列モデルの精度を検証する方法を調べてみましょう。このレッスンではMAPEを取り上げましたが、他にも使える方法はあるでしょうか？調べて注釈を付けてください。参考になる資料は [こちら](https://otexts.com/fpp2/accuracy.html)
 
-## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## 復習と自己学習
+## 復習と自主学習
 
-このレッスンではARIMAを使用した時系列予測の基本のみを扱っています。時間をかけて知識を深め、[このリポジトリ](https://microsoft.github.io/forecasting/)とそのさまざまなモデルタイプを調べて、時系列モデルを構築する他の方法を学んでみてください。
+このレッスンでは、ARIMAによる時系列予測の基本のみを扱います。知識を深めるために、時間をかけて [このリポジトリ](https://microsoft.github.io/forecasting/) とそのさまざまなモデルタイプを掘り下げ、時系列モデルを構築する他の方法を学びましょう。
 
 ## 課題
 
@@ -394,5 +383,7 @@ ARIMAの各部分を分解して、時系列データをモデル化し、予測
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があります。元の言語で記載された原文が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用に起因する誤解や誤認について、当社は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

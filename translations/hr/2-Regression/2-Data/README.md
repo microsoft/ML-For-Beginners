@@ -1,62 +1,62 @@
-# Izgradite regresijski model koristeći Scikit-learn: pripremite i vizualizirajte podatke
+# Izradite regresijski model pomoću Scikit-learna: pripremite i vizualizirajte podatke
 
-![Infografika vizualizacije podataka](../../../../translated_images/hr/data-visualization.54e56dded7c1a804.webp)
+![Infografika o vizualizaciji podataka](../../../../translated_images/hr/data-visualization.54e56dded7c1a804.webp)
 
-Infografika autora [Dasani Madipalli](https://twitter.com/dasani_decoded)
+Infografiku izradio/la [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [Ova lekcija dostupna je i u R-u!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [Ova je lekcija dostupna u jeziku R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Uvod
 
-Sada kada imate spremne alate koje trebate za početak izrade modela strojnog učenja sa Scikit-learn, spremni ste početi postavljati pitanja svojem skupu podataka. Dok radite s podacima i primjenjujete ML rješenja, vrlo je važno razumjeti kako postaviti pravo pitanje kako biste pravilno otključali potencijale svog skupa podataka.
+Sada kada ste pripremili alate koji su vam potrebni za izradu modela strojnog učenja pomoću Scikit-learna, spremni ste početi postavljati pitanja o svojim podacima. Dok radite s podacima i primjenjujete rješenja strojnog učenja, vrlo je važno razumjeti kako postaviti pravo pitanje da biste u potpunosti iskoristili potencijal svojeg skupa podataka.
 
-U ovoj lekciji naučit ćete:
+U ovoj ćete lekciji naučiti:
 
-- Kako pripremiti svoje podatke za izradu modela.
-- Kako koristiti Matplotlib za vizualizaciju podataka.
-- Kako koristiti Seaborn za izražajniju vizualizaciju podataka.
+- Kako pripremiti podatke za izradu modela.
+- Kako upotrijebiti Matplotlib za vizualizaciju podataka.
+- Kako upotrijebiti Seaborn za izražajniju vizualizaciju podataka.
 
-## Postavljajte pravo pitanje svom skupu podataka
+## Postavljanje pravog pitanja o podacima
 
-Pitanje na koje trebate odgovor odredit će koji tip ML algoritama ćete koristiti. A kvaliteta odgovora koji dobijete ovisit će u velikoj mjeri o prirodi vaših podataka.
+Pitanje na koje trebate dobiti odgovor odredit će koju ćete vrstu algoritama strojnog učenja upotrijebiti. Kvaliteta odgovora koji dobijete uvelike će ovisiti o prirodi vaših podataka.
 
-Pogledajte [podatke](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) dostavljene za ovu lekciju. Možete otvoriti ovu .csv datoteku u VS Code-u. Brzi pregled odmah pokazuje da postoje praznine i mješavina nizova i numeričkih podataka. Također postoji neobičan stupac nazvan 'Package' u kojem su podaci mješavina između 'vreća', 'kutija' i drugih vrijednosti. Podaci su, zapravo, pomalo neuredni.
+Pogledajte [podatke](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) priložene ovoj lekciji. Ovu datoteku .csv možete otvoriti u programu VS Code. Već i kratak pregled pokazuje da postoje prazna polja te mješavina tekstualnih i numeričkih podataka. Tu je i neobičan stupac naziva „Package”, u kojem se miješaju vrijednosti „sacks”, „bins” i druge. Podaci su, zapravo, pomalo neuredni.
 
-[![ML za početnike - Kako analizirati i očistiti skup podataka](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML za početnike - Kako analizirati i očistiti skup podataka")
+[![Strojno učenje za početnike – kako analizirati i očistiti skup podataka](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Kliknite na gornju sliku za kratak video o pripremi podataka za ovu lekciju.
+> 🎥 Kliknite gornju sliku da biste pogledali kratki video o pripremi podataka za ovu lekciju.
 
-Zapravo, nije vrlo često da dobijete skup podataka koji je potpuno spreman za korištenje izravno za stvaranje ML modela. U ovoj lekciji naučit ćete kako pripremiti neobrađeni skup podataka koristeći standardne Python biblioteke. Također ćete naučiti različite tehnike za vizualizaciju podataka.
+Zapravo, nije baš uobičajeno dobiti skup podataka koji je potpuno spreman za izradu modela strojnog učenja. U ovoj ćete lekciji naučiti kako pripremiti sirovi skup podataka pomoću standardnih Pythonovih biblioteka. Naučit ćete i razne tehnike vizualizacije podataka.
 
-## Studija slučaja: 'tržište bundeva'
+## Studija slučaja: „tržište bundeva”
 
-U ovoj mapi naći ćete .csv datoteku u korijenskoj mapi `data` nazvanu [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) koja sadrži 1757 redaka podataka o tržištu bundeva, sortirano po grupama prema gradu. Ovo su neobrađeni podaci izvučeni iz [Specijalnih izvještaja o terminalnim tržištima usjeva](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) koje distribuira Ministarstvo poljoprivrede Sjedinjenih Američkih Država.
+U ovoj ćete mapi pronaći datoteku .csv u korijenskoj `data` mapi pod nazivom [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) koja sadrži 1757 redaka podataka o tržištu bundeva, grupiranih prema gradovima. Riječ je o sirovim podacima preuzetima iz [standardnih izvješća o terminalnim tržištima specijalnih usjeva](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) koja objavljuje Ministarstvo poljoprivrede Sjedinjenih Američkih Država.
 
 ### Priprema podataka
 
-Ovi podaci su javno dostupni. Mogu se preuzeti u mnogim zasebnim datotekama, po gradovima, sa USDA web stranice. Kako bismo izbjegli previše zasebnih datoteka, spojili smo sve podatke po gradovima u jednu tablicu, tako da smo već malo _pripremili_ podatke. Sljedeće, pogledajmo podatke detaljnije.
+Ovi su podaci javno dostupni. Mogu se preuzeti s web-mjesta USDA-a u više zasebnih datoteka, po jednu za svaki grad. Kako bismo izbjegli prevelik broj zasebnih datoteka, spojili smo podatke za sve gradove u jednu proračunsku tablicu, pa smo ih već donekle _pripremili_ . Sada pobliže pogledajmo podatke.
 
-### Podaci o bundevama - rani zaključci
+### Podaci o bundevama – početni zaključci
 
-Što primjećujete u vezi ovih podataka? Već ste vidjeli da postoji mješavina nizova, brojeva, praznina i neobičnih vrijednosti koje morate interpretirati.
+Što primjećujete u ovim podacima? Već ste vidjeli da se u njima miješaju tekst, brojevi, prazna polja i neobične vrijednosti koje treba protumačiti.
 
-Koje pitanje možete postaviti ovim podacima koristeći regresijsku tehniku? Što mislite o "Predviđanju cijene bundeve za prodaju u određenom mjesecu"? Promatrajući podatke, postoje neke promjene koje trebate napraviti da biste stvorili strukturu podataka potrebnu za taj zadatak.
-## Vježba - analizirajte podatke o bundevama
+Koje pitanje možete postaviti o ovim podacima primjenom regresijske tehnike? Što kažete na pitanje: „Predvidjeti cijenu bundeve koja se prodaje u određenom mjesecu.” Ponovno pogledajte podatke: potrebno je napraviti neke izmjene kako biste stvorili strukturu podataka potrebnu za taj zadatak.
+## Vježba – analizirajte podatke o bundevama
 
-Koristit ćemo [Pandas](https://pandas.pydata.org/), (ime znači `Python Data Analysis`) alat vrlo koristan za oblikovanje podataka, za analizu i pripremu ovih podataka o bundevama.
+Upotrijebimo [Pandas](https://pandas.pydata.org/), (što je skraćenica od `Python Data Analysis`) alata vrlo korisnog za oblikovanje podataka, kako bismo analizirali i pripremili ove podatke o bundevama.
 
-### Prvo, provjerite nedostajuće datume
+### Najprije provjerite nedostaju li datumi
 
-Prvo ćete morati poduzeti korake za provjeru nedostajućih datuma:
+Najprije ćete morati poduzeti korake kako biste provjerili nedostaju li datumi:
 
-1. Pretvorite datume u format mjeseca (to su američki datumi, pa je format `MM/DD/YYYY`).
-2. Izvucite mjesec u novi stupac.
+1. Pretvorite datume u oblik mjeseca (riječ je o američkim datumima, pa je oblik `MM/DD/YYYY`).
+2. Izdvojite mjesec u novi stupac.
 
-Otvorite datoteku _notebook.ipynb_ u Visual Studio Code i uvezite tablicu u novi Pandas dataframe.
+Otvorite datoteku _notebook.ipynb_ u programu Visual Studio Code i uvezite proračunsku tablicu u novi Pandasov podatkovni okvir.
 
-1. Koristite funkciju `head()` da vidite prvih pet redaka.
+1. Upotrijebite funkciju `head()` da biste prikazali prvih pet redaka.
 
     ```python
     import pandas as pd
@@ -64,17 +64,17 @@ Otvorite datoteku _notebook.ipynb_ u Visual Studio Code i uvezite tablicu u novi
     pumpkins.head()
     ```
 
-    ✅ Koju biste funkciju upotrijebili da vidite zadnjih pet redaka?
+    ✅ Kojom biste funkcijom prikazali posljednjih pet redaka?
 
-1. Provjerite postoje li nedostajući podaci u trenutnom dataframe-u:
+1. Provjerite nedostaju li podaci u trenutačnom podatkovnom okviru:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Nedostaju podaci, ali možda to neće biti problem za zadatak.
+    Podaci nedostaju, no možda to neće utjecati na zadatak koji trebamo obaviti.
 
-1. Kako biste olakšali rad s dataframe-om, odaberite samo stupce koje trebate, koristeći funkciju `loc` koja iz originalnog dataframe-a izvlači skup redaka (proslijeđen kao prvi parametar) i stupaca (proslijeđen kao drugi parametar). Izraz `:` u ovom slučaju znači "svi redci".
+1. Kako biste lakše radili s podatkovnim okvirom, odaberite samo stupce koji su vam potrebni pomoću funkcije `loc` koja iz izvornog podatkovnog okvira izdvaja skup redaka (navedenih kao prvi parametar) i stupaca (navedenih kao drugi parametar). Izraz `:` u primjeru u nastavku znači „svi redci”.
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
@@ -83,11 +83,11 @@ Otvorite datoteku _notebook.ipynb_ u Visual Studio Code i uvezite tablicu u novi
 
 ### Drugo, odredite prosječnu cijenu bundeve
 
-Razmislite kako odrediti prosječnu cijenu bundeve u određenom mjesecu. Koje biste stupce odabrali za ovaj zadatak? Savjet: trebaju vam 3 stupca.
+Razmislite kako odrediti prosječnu cijenu bundeve u određenom mjesecu. Koje biste stupce odabrali za taj zadatak? Savjet: trebat će vam 3 stupca.
 
-Rješenje: uzmite prosjek stupaca `Low Price` i `High Price` za popunjavanje novog stupca Cijena, i pretvorite stupac Datum tako da pokazuje samo mjesec. Srećom, prema prethodnoj provjeri, nema nedostajućih podataka za datume ili cijene.
+Rješenje: izračunajte prosjek stupaca `Low Price` i `High Price` kako biste popunili novi stupac Price te pretvorite stupac Date tako da prikazuje samo mjesec. Srećom, prema prethodnoj provjeri, nema podataka koji nedostaju u datumima ni cijenama.
 
-1. Za izračun prosjeka dodajte sljedeći kod:
+1. Da biste izračunali prosjek, dodajte sljedeći kod:
 
     ```python
     price = (pumpkins['Low Price'] + pumpkins['High Price']) / 2
@@ -96,37 +96,37 @@ Rješenje: uzmite prosjek stupaca `Low Price` i `High Price` za popunjavanje nov
 
     ```
 
-   ✅ Slobodno ispišite bilo koji podatak koji želite provjeriti korištenjem `print(month)`.
+   ✅ Slobodno ispišite podatke koje želite provjeriti pomoću `print(month)`.
 
-2. Sada kopirajte svoje konvertirane podatke u novi Pandas dataframe:
+2. Sada kopirajte pretvorene podatke u novi Pandasov podatkovni okvir:
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Ispis vašeg dataframe-a pokazat će vam čist i uredan skup podataka na kojem možete graditi svoj novi regresijski model.
+    Ispis podatkovnog okvira prikazat će čiste i uredno organizirane podatke na temelju kojih možete izraditi novi regresijski model.
 
-### Ali, pričekajte! Tu nešto nije u redu
+### Ali pričekajte! Ovdje nešto nije u redu
 
-Ako pogledate stupac `Package`, bundeve se prodaju u mnogim različitim konfiguracijama. Neke se prodaju u mjerama '1 1/9 bušl', neke u mjerama '1/2 bušl', neke po jednoj bundevi, neke po funti, a neke u velikim kutijama različitih širina.
+Ako pogledate `Package` stupac, bundeve se prodaju u mnogo različitih oblika. Neke se prodaju u mjerama od „1 1/9 bušela”, a neke u mjerama od „1/2 bušela”, neke po komadu, neke po funti, a neke u velikim kutijama različitih širina.
 
-> Čini se da je vrlo teško konzistentno mjeriti težinu bundeva
+> Čini se da je bundeve vrlo teško dosljedno vagati
 
-Istražujući izvorne podatke, zanimljivo je da sve što ima `Unit of Sale` jednako 'EACH' ili 'PER BIN' također ima tip `Package` po inču, po binu ili 'svaki'. Bundeve se čine vrlo teškima za konzistentno vaganje, pa ih filtrirajmo tako da odaberemo samo one bundeve kojima je u stupcu `Package` niz 'bushel'.
+Zanimljivo je da se, nakon što pobliže proučite izvorne podatke, sve vrijednosti s `Unit of Sale` jednakim „EACH” ili „PER BIN” također navode s jedinicom `Package` per inch, per bin ili „each”. Čini se da je bundeve vrlo teško dosljedno vagati, pa ih filtrirajmo i odaberimo samo one čiji stupac `Package` sadrži tekst „bushel”.
 
-1. Dodajte filter na početak datoteke, ispod početnog uvoza .csv:
+1. Dodajte filtar na početak datoteke, ispod početnog uvoza datoteke .csv:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Ako sada ispišete podatke, vidjet ćete da dobivate samo otprilike 415 redaka podataka koji sadrže bundeve po bušlu.
+    Ako sada ispišete podatke, vidjet ćete da dobivate samo oko 415 redaka podataka o bundevama koje se prodaju na bušel.
 
-### Ali, pričekajte! Još nešto treba napraviti
+### Ali pričekajte! Treba učiniti još jednu stvar
 
-Primijetili ste da se količina bušl po retku razlikuje? Trebate normalizirati cijene tako da prikažete cijene po bušlu, pa napravite kalkulacije za standardizaciju.
+Jeste li primijetili da se količina u bušelu razlikuje od retka do retka? Trebate normalizirati cijene tako da prikazuju cijenu po bušelu; napravite nekoliko matematičkih izračuna kako biste ih standardizirali.
 
-1. Dodajte ove retke iza bloka koji stvara novi_pumpkins dataframe:
+1. Dodajte ove retke nakon bloka koji stvara podatkovni okvir new_pumpkins :
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ Primijetili ste da se količina bušl po retku razlikuje? Trebate normalizirati 
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ Prema [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), težina bušla ovisi o vrsti proizvoda, jer je mjera volumena. "Bušl rajčica, na primjer, treba težiti 56 funti... Listovi i zelje zauzimaju više prostora uz manje težine, pa bušl špinata teži samo 20 funti." Sve je to prilično komplicirano! Nemojmo se opterećivati pretvorbom bušl-u u funte, nego cijenu izrazimo po bušlu. Sva ova studija o bušlovima bundeva ipak pokazuje koliko je važno razumjeti prirodu svojih podataka!
+✅ Prema informacijama na web-mjestu [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), težina bušela ovisi o vrsti proizvoda jer je riječ o mjeri volumena. „Bušel rajčica, na primjer, trebao bi težiti 56 funti... Lišće i zelje zauzimaju više prostora, a manje su težine, pa bušel špinata teži samo 20 funti.” Sve je to prilično složeno! Nemojmo se zamarati pretvaranjem bušela u funte, nego odredimo cijenu po bušelu. Sva ova analiza bušela bundeva ipak pokazuje koliko je važno razumjeti prirodu svojih podataka!
 
-Sada možete analizirati cijene po jedinici na osnovi njihove mjere u bušlu. Ako ponovno ispišete podatke, vidjet ćete kako su standardizirani.
+Sada možete analizirati cijenu po jedinici na temelju mjere u bušelima. Ako još jednom ispišete podatke, vidjet ćete da su standardizirani.
 
-✅ Primijetili ste da su bundeve prodane po pola bušla vrlo skupe? Možete li pogoditi zašto? Savjet: male su bundeve znatno skuplje od velikih, vjerojatno zato što ih ima puno više po bušlu, s obzirom na neiskorišteni prostor koji zauzima jedna velika šuplja pita bundeva.
+✅ Jeste li primijetili da su bundeve koje se prodaju na pola bušela vrlo skupe? Možete li zaključiti zašto? Savjet: male su bundeve mnogo skuplje od velikih, vjerojatno zato što ih u jedan bušel stane mnogo više, s obzirom na neiskorišten prostor koji zauzima jedna velika, šuplja bundeva za pitu.
 
 ## Strategije vizualizacije
 
-Dio uloge data znanstvenika je demonstrirati kvalitetu i prirodu podataka s kojima rade. Da bi to učinili, često stvaraju zanimljive vizualizacije ili plotove, grafikone i dijagrame koji prikazuju različite aspekte podataka. Na taj način mogu vizualno pokazati odnose i praznine koje je inače teško otkriti.
+Jedna od zadaća podatkovnog znanstvenika jest prikazati kvalitetu i prirodu podataka s kojima radi. U tu svrhu često izrađuje zanimljive vizualizacije, dijagrame, grafove i grafikone koji prikazuju različite aspekte podataka. Tako može vizualno prikazati odnose i praznine koje bi inače bilo teško otkriti.
 
-[![ML za početnike - Kako vizualizirati podatke pomoću Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML za početnike - Kako vizualizirati podatke pomoću Matplotlib")
+[![Strojno učenje za početnike – kako vizualizirati podatke pomoću Matplotliba](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Kliknite na gornju sliku za kratak video o vizualizaciji podataka za ovu lekciju.
+> 🎥 Kliknite gornju sliku da biste pogledali kratki video o vizualizaciji podataka za ovu lekciju.
 
-Vizualizacije također mogu pomoći u određivanju tehnike strojnog učenja najprikladnije za podatke. Na primjer, scatterplot koji izgleda kao da prati liniju je pokazatelj da su podaci dobar kandidat za vježbu linearne regresije.
+Vizualizacije mogu pomoći i pri određivanju tehnike strojnog učenja koja najviše odgovara podacima. Raspršeni dijagram koji prati ravnu liniju, na primjer, upućuje na to da su podaci prikladni za linearnu regresiju.
 
-Jedna biblioteka za vizualizaciju podataka koja dobro funkcionira u Jupyter bilježnicama je [Matplotlib](https://matplotlib.org/) (koju ste također vidjeli u prethodnoj lekciji).
+Jedna od biblioteka za vizualizaciju podataka koja dobro funkcionira u Jupyterovim bilježnicama jest [Matplotlib](https://matplotlib.org/) (koju ste vidjeli i u prethodnoj lekciji).
 
 > Steknite više iskustva s vizualizacijom podataka u [ovim vodičima](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Vježba - eksperimentirajte s Matplotlibom
+## Vježba – eksperimentirajte s Matplotlibom
 
-Pokušajte stvoriti neke osnovne plottove za prikaz novog dataframe-a koji ste upravo stvorili. Što bi osnovni plot linije prikazao?
+Pokušajte izraditi nekoliko osnovnih grafikona za prikaz novog podatkovnog okvira koji ste upravo stvorili. Što bi prikazao osnovni linijski grafikon?
 
-1. Uvezite Matplotlib na vrh datoteke, ispod uvoza Pandasa:
+1. Uvezite Matplotlib pri vrhu datoteke, ispod uvoza Pandasa:
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. Ponovno pokrenite cijelu bilježnicu da biste osvježili.
-1. Na dnu bilježnice dodajte ćeliju za iscrtavanje podataka kao box plot:
+1. Ponovno pokrenite cijelu bilježnicu kako biste osvježili podatke.
+1. Pri dnu bilježnice dodajte ćeliju za prikaz podataka u obliku okvirnog dijagrama:
 
     ```python
     price = new_pumpkins.Price
@@ -174,113 +174,112 @@ Pokušajte stvoriti neke osnovne plottove za prikaz novog dataframe-a koji ste u
     plt.show()
     ```
 
-    ![Scatterplot prikazuje odnos cijene i mjeseca](../../../../translated_images/hr/scatterplot.b6868f44cbd2051c.webp)
+    ![Raspršeni dijagram koji prikazuje odnos cijene i mjeseca](../../../../translated_images/hr/scatterplot.b6868f44cbd2051c.webp)
 
-    Je li ovaj plot koristan? Iznenađuje li vas nešto u vezi njega?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Nije osobito koristan jer samo prikazuje vašu podatkovnu točku kao raspršene točke u određenom mjesecu.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
 ### Učinite ga korisnim
 
-Da bi grafikoni prikazali korisne podatke, obično trebate nekako grupirati podatke. Pokušajmo stvoriti plot gdje y-os prikazuje mjesece, a podaci pokazuju raspodjelu podataka.
+Da bi grafikoni prikazivali korisne podatke, obično ih je potrebno na neki način grupirati. Pokušajmo izraditi grafikon na kojem os y prikazuje mjesece, a podaci pokazuju raspodjelu vrijednosti.
 
-1. Dodajte ćeliju koja će napraviti grupirani bar chart:
+1. Dodajte ćeliju za izradu grupiranog stupčastog grafikona:
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Bar chart prikazuje odnos cijene i mjeseca](../../../../translated_images/hr/barchart.a833ea9194346d76.webp)
+    ![Stupčasti grafikon koji prikazuje odnos cijene i mjeseca](../../../../translated_images/hr/barchart.a833ea9194346d76.webp)
 
-    Ovo je korisnija vizualizacija podataka! Čini se da najviša cijena bundeva nastupa u rujnu i listopadu. Očekujete li to? Zašto da ili zašto ne?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Vježba - eksperimentirajte sa Seaborn bibliotekom
+## Vježba – eksperimentirajte sa Seabornom
 
-Matplotlib je moćan, ali može zahtijevati dosta koda za stvaranje dotjeranog grafikona. [Seaborn](https://seaborn.pydata.org/) je biblioteka izgrađena _na vrhu_ Matplotlib-a koja je dizajnirana za statističku vizualizaciju podataka. Radi izravno s Pandas dataframe-ima, primjenjuje privlačne zadane stilove i omogućuje vam stvaranje informativnih plottova uz znatno manje koda. Budući da Seaborn vraća Matplotlib objekte, još uvijek možete koristiti sve što već znate o Matplotlibu za fino podešavanje rezultata.
+Matplotlib je moćan alat, no za izradu dotjeranog grafikona može biti potrebno mnogo koda. [Seaborn](https://seaborn.pydata.org/) je biblioteka izgrađena _na vrhu biblioteke_ Matplotlib, namijenjena statističkoj vizualizaciji podataka. Radi izravno s Pandasovim podatkovnim okvirima, primjenjuje privlačne zadane stilove i omogućuje izradu informativnih grafikona uz mnogo manje koda. Budući da Seaborn vraća objekte Matplotliba, i dalje možete upotrijebiti sve što već znate o Matplotlibu da biste dodatno prilagodili rezultat.
 
-> Ako već nemate instaliran Seaborn, instalirajte ga naredbom `pip install seaborn`.
+> Ako još niste instalirali Seaborn, instalirajte ga pomoću `pip install seaborn`.
 
-1. Uvezite Seaborn na vrh bilježnice, ispod ostalih uvoza. Konvencionalno se uvozi kao `sns`:
+1. Uvezite Seaborn pri vrhu bilježnice, ispod ostalih uvoza. Uobičajeno se uvozi kao `sns`:
 
     ```python
     import seaborn as sns
     ```
 
-### Scatter plotovi za prikaz odnosa
+### Raspršeni dijagrami za prikaz odnosa
 
-Velik dio istraživanja podataka prije izrade modela je traženje _odnosa_ među varijablama. [Scatter plot](https://en.wikipedia.org/wiki/Scatter_plot) je jedan od najboljih alata za to: ako točke izgledaju kao da prate liniju, dvije varijable mogu biti povezane, što je dobar znak da linearni regresijski model može funkcionirati.
+Važan dio istraživanja podataka prije izrade modela jest traženje _odnosa_ među varijablama. Jedan od najboljih alata za to jest [raspršeni dijagram](https://en.wikipedia.org/wiki/Scatter_plot) : ako se čini da točke prate liniju, te dvije varijable možda su korelirane, što je dobar pokazatelj da bi linearni regresijski model mogao funkcionirati.
 
-1. Ponovno napravite scatter plot cijena po mjesecu, ali sada koristeći Seabornovu [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relacijski plot), koja radi izravno s vašim stupcima dataframe-a:
+1. Ponovno izradite raspršeni dijagram odnosa cijene i mjeseca iz prethodnog primjera, ovaj put pomoću Seabornove funkcije [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relacijski grafikon), koja izravno radi sa stupcima vašeg podatkovnog okvira:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Seaborn scatterplot prikazuje odnos cijene i mjeseca](../../../../translated_images/hr/relplot.a03837d8f0329cec.webp)
+    ![Seabornov raspršeni dijagram koji prikazuje odnos cijene i mjeseca](../../../../translated_images/hr/relplot.a03837d8f0329cec.webp)
 
-    Primijetite kako prosljeđujete _imena stupaca_ i dataframe, a Seaborn se brine o oznakama osi.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. Možete prebaciti na line plot dodavanjem `kind="line"`. Seaborn čak crta sjenčanu traku koja pokazuje interval pouzdanosti oko linije:
+2. Možete prijeći na linijski grafikon tako da navedete `kind="line"`. Seaborn čak iscrtava osjenčani pojas koji prikazuje interval pouzdanosti oko linije:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Seaborn line plot prikazuje odnos cijene i mjeseca](../../../../translated_images/hr/lineplot.f9034ba47b1e30ee.webp)
+    ![Seabornov linijski grafikon koji prikazuje odnos cijene i mjeseca](../../../../translated_images/hr/lineplot.f9034ba47b1e30ee.webp)
 
-    Ovi podaci su dosta bučni, pa line plot nije najočitiji izbor — ali pokazuje koliko je lako mijenjati vrste grafikona u Seabornu.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
-### Bar chartovi za prikaz distribucija
+### Stupčasti grafikoni za prikaz raspodjela
 
+Ranije ste ručno grupirali podatke kako biste pomoću Matplotliba izradili stupčasti grafikon. Seabornov [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorijski grafikon) može za vas obaviti grupiranje i agregiranje. Prema zadanim postavkama `kind="bar"` prikazuje srednju vrijednost svake kategorije zajedno s crnom crtom koja označava interval pouzdanosti.
 
-Ranije ste ručno grupirali podatke da biste stvorili stupčasti grafikon s Matplotlibom. Seabornova funkcija [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorijski grafikon) može za vas obaviti grupiranje i agregaciju. Zadano `kind="bar"` prikazuje srednju vrijednost svake kategorije zajedno s crnom linijom koja označava interval pouzdanosti.
-
-1. Napravite stupčasti grafikon prosječne cijene po mjesecu:
+1. Izradite stupčasti grafikon prosječne cijene po mjesecima:
 
     ```python
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Stupčasti grafikon Seaborn prikazuje raspodjelu cijena po mjesecima](../../../../translated_images/hr/catplot.e73fc35fdf96242b.webp)
+    ![Stupčasti grafikon u Seabornu koji prikazuje raspodjelu cijena po mjesecima](../../../../translated_images/hr/catplot.e73fc35fdf96242b.webp)
 
-    Ovo potvrđuje ono što ste vidjeli s Matplotlibom — cijene vrhunce imaju oko rujna i listopada — ali Seaborn također prikazuje koliko se cijena _varira_ unutar svakog mjeseca.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### Toplinske mape za prikaz korelacija
+### Toplinske karte za prikaz korelacija
 
-Scatter plotovi uspoređuju dvije varijable odjednom. Kad imate nekoliko numeričkih stupaca, [toplinska mapa](https://en.wikipedia.org/wiki/Heat_map) vam omogućuje da istovremeno vidite jačinu odnosa između _svakog_ para stupaca. Ovo je uobičajen način za uočiti koje su značajke najviše korelirane prije nego što odlučite što ćete koristiti u modelu (i isti tip grafikona kasnije se koristi za prikazivanje matrica zabune u klasifikaciji).
+Dijagrami raspršenja uspoređuju dvije varijable odjednom. Kada imate nekoliko numeričkih stupaca, [toplinska karta](https://en.wikipedia.org/wiki/Heat_map) omogućuje vam da vidite jačinu odnosa između _svakog_ para stupaca odjednom. To je uobičajen način za uočavanje značajki koje su najviše korelirane prije nego što odlučite koje ćete proslijediti modelu (a ista se vrsta grafikona kasnije koristi za prikaz matrica zabune u klasifikaciji).
 
-1. Izgradite korelacijsku matrica s Pandasom, zatim je nacrtajte s Seabornovim [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Opcija `annot=True` ispisuje vrijednosti korelacije u svakoj ćeliji:
+1. Izradite matricu korelacije pomoću Pandasa, a zatim je prikažite pomoću Seabornove funkcije [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Mogućnost `annot=True` ispisuje vrijednosti korelacije u svakoj ćeliji:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
     sns.heatmap(correlations, annot=True, cmap="coolwarm")
     ```
 
-    ![Seaborn toplinska mapa pokazuje korelacije između numeričkih stupaca](../../../../translated_images/hr/heatmap.bd98dce43b404c57.webp)
+    ![Toplinska karta u Seabornu koja prikazuje korelacije između numeričkih stupaca](../../../../translated_images/hr/heatmap.bd98dce43b404c57.webp)
 
-    Vrijednosti blizu `1` (ili `-1`) znače da su stupci snažno _linearno_ korelirani. Primijetite kako su `Low Price` i `High Price` gotovo savršeno korelirani. `Month`, s druge strane, pokazuje samo slabu linearnu korelaciju s cijenom — iako je stupčasti grafikon gore otkrio jasan sezonski vrhunac u rujnu i listopadu. To je važna lekcija: koeficijent korelacije mjeri samo _pravolinijske_ odnose, pa može propustiti sezonske ili inače nelinearne obrasce. ✅ Zašto je korisno pogledati i toplinsku mapu *i* grafikone poput stupčastog grafikona prije nego što odlučite koje stupce koristiti?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
 ### Matplotlib ili Seaborn?
 
-Obje biblioteke vrijedi poznavati:
+Vrijedi poznavati obje biblioteke:
 
-- **Matplotlib** vam pruža finu kontrolu nad svakim elementom grafikona i temelj je na kojem se gradi gotovo svaka druga Python biblioteka za crtanje.
-- **Seaborn** nudi funkcije viših razina i atraktivne zadane postavke za statističke grafikone, radi direktno s dataframeovima i često je brži za istraživačku analizu podataka.
+- **Matplotlib** omogućuje preciznu kontrolu nad svakim elementom grafikona i osnova je na kojoj se temelji gotovo svaka druga biblioteka za crtanje grafikona u Pythonu.
+- **Seaborn** nudi funkcije više razine i privlačne zadane postavke za statističke grafikone, izravno radi s podatkovnim okvirima i često je brži za eksplorativnu analizu podataka.
 
-Čest radni tijek je posegnuti za Seabornom za brzo istraživanje podataka, a zatim prijeći na Matplotlib kada trebate prilagoditi detalje.
+Uobičajen je pristup najprije upotrijebiti Seaborn za brzo istraživanje podataka, a zatim prijeći na Matplotlib kada trebate prilagoditi pojedinosti.
 
 ---
 
 ## 🚀Izazov
 
-Istražite različite vrste vizualizacija koje nude Matplotlib i Seaborn. Koje su vrste najprikladnije za probleme regresije?
+Istražite različite vrste vizualizacija koje nude Matplotlib i Seaborn. Koje su vrste najprikladnije za regresijske probleme?
 
-## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Pogledajte različite načine vizualizacije podataka. Napravite popis dostupnih biblioteka i zabilježite koje su najbolje za određene vrste zadataka, na primjer 2D vizualizacije nasuprot 3D vizualizacijama. Što otkrivate?
+Pogledajte mnoge načine vizualizacije podataka. Sastavite popis različitih dostupnih biblioteka i zabilježite koje su najbolje za pojedine vrste zadataka, primjerice za 2D ili 3D vizualizacije. Što ste otkrili?
 
 ## Zadatak
 

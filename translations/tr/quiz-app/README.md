@@ -1,14 +1,17 @@
-# Quizler
+# Sınavlar
 
-Bu quizler, https://aka.ms/ml-beginners adresindeki ML müfredatının ders öncesi ve sonrası quizleridir.
+Bu sınavlar, ML müfredatındaki ders öncesi ve sonrası sınavlarıdır: https://aka.ms/ml-beginners
 
-## Proje Kurulumu
+## Proje kurulumu
 
 ```
-npm install
+npm ci
 ```
 
-### Geliştirme için derler ve hızlı yeniden yükler
+Node.js 22.12 veya daha yeni bir sürümünü kullanın. Uygulama Vue 3, Vue Router 4, Vue I18n 11 kullanır,
+ve Vite. Üretim çıktısı şu konumda kalır: `dist`.
+
+### Geliştirme için derler ve anında yeniden yükler
 
 ```
 npm run serve
@@ -20,66 +23,77 @@ npm run serve
 npm run build
 ```
 
-### Dosyaları kontrol eder ve düzeltir
+### Dosyalara lint uygular
 
 ```
 npm run lint
 ```
 
+Kullanarak `npm run lint -- --fix` otomatik düzeltmeleri uygulayın.
+
+### Sınav verilerini ve yerel ayar geri dönüşünü denetler
+
+```
+npm test
+```
+
+GitHub Actions iş akışı Node 26 kullanır.
+
 ### Yapılandırmayı özelleştirme
 
-[Konfigürasyon Referansı](https://cli.vuejs.org/config/) adresine bakın.
+Şuraya bakın: [Vite yapılandırma başvurusu](https://vite.dev/config/). Alt dizine dağıtım için
+şununla derleyin: `npm run build -- --base=/your-path/` ve yapılandırın
+barındırıcınızın sunması için `index.html` gibi istemci tarafı rotaları için `/quiz/1`.
 
-Teşekkürler: Bu quiz uygulamasının orijinal versiyonu için teşekkürler: https://github.com/arpan45/simple-quiz-vue
+Katkıda bulunanlar: Bu sınav uygulamasının özgün sürümü için teşekkürler: https://github.com/arpan45/simple-quiz-vue
 
-## Azure'a Dağıtım
+## Azure'a dağıtım
 
-Başlamak için adım adım bir rehber:
+Başlamanıza yardımcı olacak adım adım kılavuz:
 
-1. GitHub Deposu Çatallayın  
+1. Bir GitHub deposunu çatallayın
 Statik web uygulamanızın kodunun GitHub deponuzda olduğundan emin olun. Bu depoyu çatallayın.
 
-2. Azure Statik Web Uygulaması Oluşturun  
-- [Azure hesabı](http://azure.microsoft.com) oluşturun  
-- [Azure portalına](https://portal.azure.com) gidin  
-- “Kaynak oluştur”a tıklayın ve “Statik Web Uygulaması”nı arayın.  
-- “Oluştur”a tıklayın.  
+2. Azure Static Web App oluşturma
+- Bir [Azure hesabı](https://azure.microsoft.com/)
+- Şuraya gidin: [Azure portalı](https://portal.azure.com) 
+- “Kaynak oluştur”a tıklayın ve “Static Web App” araması yapın.
+- “Oluştur”a tıklayın.
 
-3. Statik Web Uygulamasını Yapılandırın  
-- Temel Bilgiler:  
-  - Abonelik: Azure aboneliğinizi seçin.  
-  - Kaynak Grubu: Yeni bir kaynak grubu oluşturun veya mevcut birini kullanın.  
-  - Ad: Statik web uygulamanız için bir ad sağlayın.  
-  - Bölge: Kullanıcılarınıza en yakın bölgeyi seçin.  
+3. Static Web App'i yapılandırma
+- Temel Bilgiler: Abonelik: Azure aboneliğinizi seçin.
+- Kaynak Grubu: Yeni bir kaynak grubu oluşturun veya mevcut bir grubu kullanın.
+- Ad: Statik web uygulamanız için bir ad belirtin.
+- Bölge: Kullanıcılarınıza en yakın bölgeyi seçin.
 
-- #### Dağıtım Detayları:  
-  - Kaynak: “GitHub”ı seçin.  
-  - GitHub Hesabı: Azure’un GitHub hesabınıza erişmesine izin verin.  
-  - Organizasyon: GitHub organizasyonunuzu seçin.  
-  - Depo: Statik web uygulamanızı içeren depoyu seçin.  
-  - Dal: Dağıtım yapmak istediğiniz dalı seçin.  
+- #### Dağıtım Ayrıntıları:
+- Kaynak: “GitHub”ı seçin.
+- GitHub Hesabı: Azure'ın GitHub hesabınıza erişmesine izin verin.
+- Kuruluş: GitHub kuruluşunuzu seçin.
+- Depo: Statik web uygulamanızı içeren depoyu seçin.
+- Dal: Dağıtım yapmak istediğiniz dalı seçin.
 
-- #### Yapı Detayları:  
-  - Yapı Ön Ayarları: Uygulamanızın hangi framework ile oluşturulduğunu seçin (ör. React, Angular, Vue, vb.).  
-  - Uygulama Konumu: Uygulama kodunuzu içeren klasörü belirtin (ör. kökteyse /).  
-  - API Konumu: Bir API’niz varsa, konumunu belirtin (isteğe bağlı).  
-  - Çıktı Konumu: Yapı çıktısının oluşturulduğu klasörü belirtin (ör. build veya dist).  
+- #### Derleme Ayrıntıları:
+- Derleme Ön Ayarları: Uygulamanızın oluşturulduğu çerçeveyi seçin (ör. React, Angular, Vue vb.).
+- Uygulama Konumu: Uygulama kodunuzu içeren klasörü belirtin (ör. / kök dizindeyse).
+- API Konumu: Bir API'niz varsa konumunu belirtin (isteğe bağlı).
+- Çıktı Konumu: Derleme çıktısının oluşturulduğu klasörü belirtin (ör. build veya dist).
 
-4. Gözden Geçir ve Oluştur  
+4. Gözden Geçir ve Oluştur
 Ayarlarınızı gözden geçirin ve “Oluştur”a tıklayın. Azure gerekli kaynakları ayarlayacak ve deponuzda bir GitHub Actions iş akışı oluşturacaktır.
 
-5. GitHub Actions İş Akışı  
-Azure, deponuzda otomatik olarak bir GitHub Actions iş akışı dosyası oluşturacaktır (.github/workflows/azure-static-web-apps-<name>.yml). Bu iş akışı, yapı ve dağıtım sürecini yönetecektir.
+5. GitHub Actions İş Akışı
+Azure, deponuzda otomatik olarak bir GitHub Actions iş akışı dosyası oluşturacaktır (.github/workflows/azure-static-web-apps-<name>.yml). Bu iş akışı derleme ve dağıtım sürecini yönetecektir.
 
-6. Dağıtımı İzleme  
-GitHub deponuzdaki “Actions” sekmesine gidin.  
-Bir iş akışının çalıştığını görmelisiniz. Bu iş akışı, statik web uygulamanızı Azure’a oluşturacak ve dağıtacaktır.  
-İş akışı tamamlandığında, uygulamanız sağlanan Azure URL’sinde canlı olacaktır.
+6. Dağıtımı izleme
+GitHub deponuzdaki “Actions” sekmesine gidin.
+Çalışan bir iş akışı görmeniz gerekir. Bu iş akışı statik web uygulamanızı Azure'da derleyip dağıtacaktır.
+İş akışı tamamlandığında uygulamanız sağlanan Azure URL'sinde yayında olacaktır.
 
-### Örnek İş Akışı Dosyası
+### Örnek iş akışı dosyası
 
-GitHub Actions iş akışı dosyasının nasıl görünebileceğine dair bir örnek:  
-name: Azure Static Web Apps CI/CD  
+GitHub Actions iş akışı dosyasının nasıl görünebileceğine dair bir örnek:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -108,11 +122,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Ek Kaynaklar  
-- [Azure Statik Web Uygulamaları Dokümantasyonu](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Dokümantasyonu](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Ek Kaynaklar
+- [Azure Static Web Apps Belgeleri](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions Belgeleri](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

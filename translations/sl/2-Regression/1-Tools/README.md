@@ -1,72 +1,72 @@
-# Začnite s Python in Scikit-learn za regresijske modele
+# Začnite s Pythonom in Scikit-learnom za regresijske modele
 
-![Povzetek regresij v sketchnote](../../../../translated_images/sl/ml-regression.4e4f70e3b3ed446e.webp)
+![Povzetek regresij v obliki sketchnota](../../../../translated_images/sl/ml-regression.4e4f70e3b3ed446e.webp)
 
-> Sketchnote avtorice [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Sketchnot je ustvarila [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Pred-predavanjski kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Preizkus pred lekcijo](https://ff-quizzes.netlify.app/en/ml/quiz/9)
 
-> ### [Ta lekcija je na voljo tudi v jeziku R!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
+> ### [Ta lekcija je na voljo v R!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
 
 ## Uvod
 
-V teh štirih lekcijah boste odkrili, kako sestaviti regresijske modele. Kmalu bomo razpravljali, za kaj so ti namenjeni. A preden karkoli storite, se prepričajte, da imate pravilna orodja pripravljena za začetek procesa!
+V teh štirih lekcijah boste odkrili, kako zgraditi regresijske modele. Kmalu bomo razpravljali o tem, čemu služijo. Preden pa se lotite dela, se prepričajte, da imate pripravljena prava orodja za začetek!
 
 V tej lekciji se boste naučili:
 
-- Konfigurirati svoj računalnik za lokalne naloge strojnega učenja.
-- Delati z Jupyter beležnicami.
-- Uporabljati Scikit-learn, vključno z namestitvijo.
-- Raziskovati linearno regresijo s praktično vajo.
+- Konfigurirati računalnik za lokalna opravila strojnega učenja.
+- Delati z beležnicami Jupyter.
+- Uporabljati Scikit-learn, vključno z njegovo namestitvijo.
+- Raziskati linearno regresijo s praktično vajo.
 
-## Namestitve in konfiguracije
+## Namestitve in konfiguracija
 
-[![ML za začetnike - Pripravite orodja za gradnjo modelov strojnega učenja](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML za začetnike - Pripravite orodja za gradnjo modelov strojnega učenja")
+[![Strojno učenje za začetnike – nastavite orodja za izdelavo modelov strojnega učenja](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML for beginners -Setup your tools ready to build Machine Learning models")
 
-> 🎥 Kliknite zgornjo sliko za kratki video o konfiguriranju računalnika za ML.
+> 🎥 Kliknite zgornjo sliko za kratek videoposnetek, ki prikazuje konfiguracijo računalnika za strojno učenje.
 
-1. **Namestite Python**. Prepričajte se, da imate na računalniku nameščen [Python](https://www.python.org/downloads/). Za mnoge naloge podatkovne znanosti in strojnega učenja boste uporabljali Python. Večina računalniških sistemov že vključuje namestitev Pythona. Na voljo so tudi koristni [Python Coding Paketi](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott), ki olajšajo nastavitev nekaterim uporabnikom.
+1. **Namestite Python**. Prepričajte se, da je [Python](https://www.python.org/downloads/) nameščen v vašem računalniku. Python boste uporabljali pri številnih opravilih s podatkovno znanostjo in strojnim učenjem. Večina računalniških sistemov že vključuje namestitev Pythona. Za vodeno namestitev upoštevajte [vadnico za Python za Visual Studio Code](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   Nekateri načini uporabe Pythona pa zahtevajo eno verzijo programske opreme, medtem ko drugi drugo. Zato je koristno delati v [virtualnem okolju](https://docs.python.org/3/library/venv.html).
+   Nekatere uporabe Pythona pa zahtevajo eno različico programske opreme, druge pa drugo. Zato je koristno delati v [navideznem okolju](https://docs.python.org/3/library/venv.html).
 
-2. **Namestite Visual Studio Code**. Prepričajte se, da imate nameščen Visual Studio Code. Sledite tem navodilom za [namestitev Visual Studio Code](https://code.visualstudio.com/). V tem tečaju boste uporabljali Python v Visual Studio Code, zato boste morda želeli osvežiti znanje, kako [konfigurirati Visual Studio Code](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) za Python razvoj.
+2. **Namestite Visual Studio Code**. Prepričajte se, da imate v računalniku nameščen Visual Studio Code. Upoštevajte ta navodila za [namestitev Visual Studio Code](https://code.visualstudio.com/) za osnovno namestitev. V tem tečaju boste Python uporabljali v Visual Studio Code, zato se boste morda želeli naučiti, kako [uporabljati Python v Visual Studio Code](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   > Seveda se sprijaznite s Pythonom tako, da preletite to zbirko [Learn modulov](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
+   > S Pythonom se bolje seznanite tako, da predelate to zbirko [učnih modulov](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
    >
-   > [![Namestite Python z Visual Studio Code](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Namestite Python z Visual Studio Code")
+   > [![Nastavitev Pythona z Visual Studio Code](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Setup Python with Visual Studio Code")
    >
-   > 🎥 Kliknite zgornjo sliko za video: uporaba Pythona znotraj VS Code.
+   > 🎥 Kliknite zgornjo sliko za videoposnetek o uporabi Pythona v VS Code.
 
-3. **Namestite Scikit-learn**, tako, da sledite [tem navodilom](https://scikit-learn.org/stable/install.html). Ker morate zagotoviti, da uporabljate Python 3, se priporoča uporaba virtualnega okolja. Če nameščate to knjižnico na M1 Mac, so na zgornji strani posebna navodila.
+3. **Namestite Scikit-learn**, tako, da upoštevate [ta navodila](https://scikit-learn.org/stable/install.html). Ker morate zagotoviti, da uporabljate Python 3, priporočamo uporabo navideznega okolja. Opomba: če to knjižnico nameščate na računalnik Mac z M1, so na zgoraj povezani strani na voljo posebna navodila.
 
-1. **Namestite Jupyter Notebook**. Potrebno bo [namestiti Jupyter paket](https://pypi.org/project/jupyter/).
+1. **Namestite Jupyter Notebook**. Namestiti boste morali [paket Jupyter](https://pypi.org/project/jupyter/).
 
-## Vaše avtorsko okolje za ML
+## Vaše okolje za razvoj strojnega učenja
 
-Za razvoj vaše Python kode in ustvarjanje modelov strojnega učenja boste uporabljali **beležnice**. Ta vrsta datoteke je pogosto orodje podatkovnih znanstvenikov in lahko jih prepoznamo po priponi `.ipynb`.
+Uporabljali boste **beležnice** za razvoj kode Python in izdelavo modelov strojnega učenja. Ta vrsta datoteke je običajno orodje podatkovnih znanstvenikov; prepoznate jo lahko po priponi oziroma končnici `.ipynb`.
 
-Beležnice so interaktivno okolje, ki razvijalcu omogoča tako kodiranje kot dodajanje opomb ter pisanje dokumentacije okoli kode, kar je zelo koristno za eksperimentalne ali raziskovalne projekte.
+Beležnice so interaktivno okolje, ki razvijalcem omogoča pisanje kode, dodajanje opomb in dokumentiranje kode, kar je zelo koristno pri poskusnih projektih ali projektih, usmerjenih v raziskave.
 
-[![ML za začetnike - Nastavite Jupyter beležnice za začetek gradnje regresijskih modelov](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML za začetnike - Nastavite Jupyter beležnice za začetek gradnje regresijskih modelov")
+[![Strojno učenje za začetnike – nastavite beležnice Jupyter za začetek izdelave regresijskih modelov](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML for beginners - Set up Jupyter Notebooks to start building regression models")
 
-> 🎥 Kliknite zgornjo sliko za kratki video o tej vaji.
+> 🎥 Kliknite zgornjo sliko za kratek videoposnetek, ki prikazuje to vajo.
 
-### Vaja - delo z beložnico
+### Vaja – delo z beležnico
 
 V tej mapi boste našli datoteko _notebook.ipynb_.
 
 1. Odprite _notebook.ipynb_ v Visual Studio Code.
 
-   Zažene se Jupyter strežnik s Python 3+. V beležnici boste našli odseke, ki jih lahko `pobegnete` oziroma izvajate, to so koščki kode. Kodo lahko zaženete z izbiro ikone, ki spominja na gumb za predvajanje.
+   Zagnal se bo strežnik Jupyter z izvajalnikom Python 3+. V beležnici boste našli območja, ki so lahko `run`, deli kode. Blok kode lahko zaženete tako, da izberete ikono, ki je videti kot gumb za predvajanje.
 
-1. Izberite ikono `md` in dodajte nekaj markdowna ter naslednji tekst **# Dobrodošli v vaši beležnici**.
+1. Izberite `md` ikono in dodajte nekaj Markdowna ter naslednje besedilo **# Dobrodošli v svoji beležnici**.
 
-   Nato dodajte nekaj Python kode.
+   Nato dodajte nekaj kode Python.
 
-1. V kodo tipkajte **print('hello notebook')**.
-1. Kliknite puščico za zagon kode.
+1. Vnesite **print('hello notebook')** v blok kode.
+1. Izberite puščico, da zaženete kodo.
 
-   Videli boste natisnjen stavek:
+   Videti bi morali izpisano izjavo:
 
     ```output
     hello notebook
@@ -74,44 +74,44 @@ V tej mapi boste našli datoteko _notebook.ipynb_.
 
 ![VS Code z odprto beležnico](../../../../translated_images/sl/notebook.4a3ee31f396b8832.webp)
 
-Kodo lahko prepletate s komentarji, da beležnico samodokumentirate.
+Kodo lahko prepletate s komentarji, da beležnico sproti dokumentirate.
 
-✅ Razmislite za trenutek, kako drugačno je delovno okolje spletnega razvijalca v primerjavi s podatkovnim znanstvenikom.
+✅ Za trenutek razmislite, kako se delovno okolje spletnega razvijalca razlikuje od okolja podatkovnega znanstvenika.
 
-## Začetek z Scikit-learn
+## Začnite uporabljati Scikit-learn
 
-Zdaj, ko imate Python nastavljen v svojem lokalnem okolju in ste udobni z Jupyter beležnicami, postanite enako vešči s Scikit-learn (izgovarjajte `sci` kot v `science`). Scikit-learn zagotavlja [obsežen API](https://scikit-learn.org/stable/modules/classes.html#api-ref), da vam pomaga izvajati ML naloge.
+Zdaj, ko je Python nastavljen v vašem lokalnem okolju in ste se navadili na beležnice Jupyter, se seznanimo še s Scikit-learnom (izgovorite `sci` kot `science`). Scikit-learn ponuja [obsežen API](https://scikit-learn.org/stable/modules/classes.html#api-ref) za pomoč pri izvajanju opravil strojnega učenja.
 
-Po njihovi [spletni strani](https://scikit-learn.org/stable/getting_started.html) "je Scikit-learn odprtokodna knjižnica za strojno učenje, ki podpira nadzorovano in nenadzorovano učenje. Prav tako ponuja različna orodja za prilagajanje modelov, predobdelavo podatkov, izbor modela in ocenjevanje ter številne druge pripomočke."
+Kot piše na njihovi [spletni strani](https://scikit-learn.org/stable/getting_started.html): »Scikit-learn je odprtokodna knjižnica za strojno učenje, ki podpira nadzorovano in nenadzorovano učenje. Ponuja tudi različna orodja za prilagajanje modelov, predobdelavo podatkov, izbiro in vrednotenje modelov ter številne druge pripomočke.«
 
-V tem tečaju boste uporabljali Scikit-learn in druga orodja za gradnjo modelov strojnega učenja za naloge, ki jih imenujemo 'tradicionalno strojno učenje'. Veščine nevronskih mrež in globokega učenja smo zavestno izpustili, ker so bolje pokrite v našem prihajajočem kurikulu 'AI za začetnike'.
+V tem tečaju boste uporabljali Scikit-learn in druga orodja za izdelavo modelov strojnega učenja, s katerimi boste izvajali naloge, imenovane »tradicionalno strojno učenje«. Nevronske mreže in globoko učenje smo namenoma izpustili, saj so bolje obravnavani v našem prihajajočem učnem načrtu »Umetna inteligenca za začetnike«.
 
-Scikit-learn omogoča enostavno izdelavo modelov in njihovo ocenjevanje za uporabo. Osredotočen je predvsem na uporabo numeričnih podatkov in vsebuje več že pripravljenih zbirk podatkov kot učna orodja. Vključuje tudi vnaprej izdelane modele, ki jih lahko preizkušajo študenti. Raziščimo postopek nalaganja pripravljenih podatkov in uporabo vgrajenega estimatorja za ustvarjanje vašega prvega ML modela s Scikit-learn na osnovnih podatkih.
+Scikit-learn omogoča preprosto izdelavo modelov in vrednotenje njihove uporabnosti. Osredotoča se predvsem na uporabo numeričnih podatkov ter vsebuje več že pripravljenih naborov podatkov za učenje. Vključuje tudi vnaprej pripravljene modele, ki jih lahko preizkusijo učenci. Raziščimo, kako naložiti vnaprej pripravljene podatke in uporabiti vgrajeni ocenjevalnik za izdelavo svojega prvega modela strojnega učenja s Scikit-learnom na podlagi nekaj osnovnih podatkov.
 
-## Vaja - vaša prva Scikit-learn beležnica
+## Vaja – vaša prva beležnica Scikit-learn
 
-> Ta vadnica je navdihnjena z [primerom linearne regresije](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) na spletni strani Scikit-learn.
+> Ta vadnica je nastala po navdihu [primera linearne regresije](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) na spletnem mestu Scikit-learn.
 
 
-[![ML za začetnike - Vaš prvi linearni regresijski projekt v Pythonu](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML za začetnike - Vaš prvi linearni regresijski projekt v Pythonu")
+[![Strojno učenje za začetnike – vaš prvi projekt linearne regresije v Pythonu](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML for beginners - Your First Linear Regression Project in Python")
 
-> 🎥 Kliknite zgornjo sliko za kratek video o tej vaji.
+> 🎥 Kliknite zgornjo sliko za kratek videoposnetek, ki prikazuje to vajo.
 
-V datoteki _notebook.ipynb_ povezani s to lekcijo počistite vse celice tako, da kliknete ikono 'košarica'.
+V datoteki _notebook.ipynb_ povezani s to lekcijo izbrišite vse celice s klikom na ikono koša za smeti.
 
-V tem razdelku boste delali z majhnim naborom podatkov o sladkorni bolezni, ki je vključena v Scikit-learn za učne namene. Predstavljajte si, da želite testirati zdravljenje za bolnike s sladkorno boleznijo. Modeli strojnega učenja bi vam lahko pomagali določiti, kateri bolniki bodo bolje reagirali na zdravljenje, glede na kombinacije spremenljivk. Tudi zelo osnovni regresijski model, ko ga vizualno prikažemo, lahko prikaže informacije o spremenljivkah, ki bi vam pomagale organizirati teoretične klinične študije.
+V tem razdelku boste uporabili majhen nabor podatkov o sladkorni bolezni, ki je v Scikit-learn vgrajen za učenje. Predstavljajte si, da želite preizkusiti zdravljenje za bolnike s sladkorno boleznijo. Modeli strojnega učenja bi vam lahko pomagali ugotoviti, kateri bolniki bi se na zdravljenje bolje odzvali, glede na kombinacije spremenljivk. Tudi zelo osnovni regresijski model bi lahko ob vizualizaciji prikazal informacije o spremenljivkah, ki bi vam pomagale načrtovati teoretična klinična preskušanja.
 
-✅ Obstaja mnogo vrst regresijskih metod in katero izberete, je odvisno od vprašanja, na katero želite odgovoriti. Če želite napovedati verjetno višino osebe določene starosti, uporabite linearno regresijo, saj iščete **numerično vrednost**. Če vas zanima ugotoviti, ali naj se določena kuhinja šteje za vegansko ali ne, iščete **kategorijsko dodelitev**, torej bi uporabili logistično regresijo. O logistični regresiji se boste pozneje naučili več. Razmislite o nekaj vprašanjih, ki jih lahko zastavite podatkom, in katera od teh metod bi bila bolj primerna.
+✅ Obstaja veliko vrst regresijskih metod; izbira je odvisna od odgovora, ki ga iščete. Če želite napovedati verjetno višino osebe določene starosti, bi uporabili linearno regresijo, saj iščete **številsko vrednost**. Če želite ugotoviti, ali je treba določeno vrsto kulinarike obravnavati kot vegansko ali ne, iščete **razvrstitev v kategorijo** zato bi uporabili logistično regresijo. Več o logistični regresiji boste izvedeli pozneje. Razmislite o vprašanjih, ki jih lahko zastavite na podlagi podatkov, in o tem, katera od teh metod bi bila primernejša.
 
-Začnimo to nalogo.
+Začnimo z nalogo.
 
 ### Uvoz knjižnic
 
 Za to nalogo bomo uvozili nekaj knjižnic:
 
-- **matplotlib**. Uporaben [grafični pripomoček](https://matplotlib.org/), ki ga bomo uporabili za risanje črtnega diagrama.
-- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) je uporabna knjižnica za ravnanje z numeričnimi podatki v Pythonu.
-- **sklearn**. To je [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) knjižnica.
+- **matplotlib**. Je uporabno [orodje za grafično prikazovanje](https://matplotlib.org/) in z njim bomo ustvarili črtni graf.
+- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) je uporabna knjižnica za obdelavo numeričnih podatkov v Pythonu.
+- **sklearn**. To je knjižnica [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) .
 
 Uvozite nekaj knjižnic, ki vam bodo pomagale pri nalogah.
 
@@ -123,26 +123,26 @@ Uvozite nekaj knjižnic, ki vam bodo pomagale pri nalogah.
    from sklearn import datasets, linear_model, model_selection
    ```
 
-   Zgornje uvoze `matplotlib`, `numpy` in iz `sklearn` uvozite `datasets`, `linear_model` in `model_selection`. `model_selection` se uporablja za razdeljevanje podatkov na učne in testne sklope.
+   Zgornja koda uvozi `matplotlib`, `numpy` in uvozi `datasets`, `linear_model` ter `model_selection` iz `sklearn`. `model_selection` se uporablja za razdelitev podatkov na učne in testne množice.
 
 ### Nabor podatkov o sladkorni bolezni
 
-Vgrajeni [nabor podatkov o sladkorni bolezni](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) vključuje 442 vzorcev podatkov o sladkorni bolezni z 10 funkcijskimi spremenljivkami, od katerih so nekatere:
+Vgrajeni [nabor podatkov o sladkorni bolezni](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) vsebuje 442 vzorcev podatkov o sladkorni bolezni z 10 značilkami, med katerimi so:
 
-- starost: starost v letih
+- age: starost v letih
 - bmi: indeks telesne mase
 - bp: povprečni krvni tlak
-- s1 tc: T-celice (vrsta belih krvničk)
+- s1 tc: celice T (vrsta belih krvnih celic)
 
-✅ Ta nabor podatkov vključuje koncept 'spola' kot funkcijsko spremenljivko, pomembno za raziskave sladkorne bolezni. Veliko medicinskih zbirk podatkov vključuje tovrstno binarno klasifikacijo. Razmislite o tem, kako lahko takšni kategorizaciji izključijo določene dele populacije iz zdravljenja.
+✅ Ta nabor podatkov vključuje »spol« kot značilko, pomembno za raziskave o sladkorni bolezni. Številni medicinski nabori podatkov vključujejo tovrstno binarno razvrščanje. Razmislite, kako bi lahko takšne kategorizacije nekatere skupine prebivalstva izključile iz zdravljenja.
 
 Zdaj naložite podatke X in y.
 
-> 🎓 Ne pozabite, gre za nadzorovano učenje, zato potrebujemo imenovani cilj 'y'.
+> 🎓 Ne pozabite, da gre za nadzorovano učenje, zato potrebujemo poimenovano ciljno spremenljivko »y«.
 
-V novi celici s kodo naložite nabor podatkov o sladkorni bolezni tako, da pokličete `load_diabetes()`. Vnos `return_X_y=True` pomeni, da bo `X` podatkovna matrika, `y` pa cilj regresije.
+V novi celici kode naložite nabor podatkov o sladkorni bolezni tako, da pokličete `load_diabetes()`. Vhodni podatek `return_X_y=True` pomeni, da bo `X` matrika podatkov, medtem ko bo `y` regresijska ciljna spremenljivka.
 
-1. Dodajte nekaj ukazov print za prikaz oblike podatkovne matrike in njenega prvega elementa:
+1. Dodajte nekaj ukazov print, da prikažete obliko matrike podatkov in njen prvi element:
 
     ```python
     X, y = datasets.load_diabetes(return_X_y=True)
@@ -150,9 +150,9 @@ V novi celici s kodo naložite nabor podatkov o sladkorni bolezni tako, da pokli
     print(X[0])
     ```
 
-    Kar boste dobili nazaj kot odziv, je tuple. S tem postopkom dodelite prvi dve vrednosti tuple spremenljivkama `X` in `y`. Več o [tuple-ih](https://wikipedia.org/wiki/Tuple) se naučite tukaj.
+    Vrednost, ki jo dobite kot odgovor, je terka. Prvi dve vrednosti terke dodelite spremenljivkama `X` in `y` oziroma. Več o tem [preberite v razdelku o terkah](https://wikipedia.org/wiki/Tuple).
 
-    Vidite lahko, da ta podatkovna množica vsebuje 442 elementov v nizi z 10 elementi:
+    You can see that this data has 442 items shaped in arrays of 10 elements:
 
     ```text
     (442, 10)
@@ -160,39 +160,39 @@ V novi celici s kodo naložite nabor podatkov o sladkorni bolezni tako, da pokli
     -0.04340085 -0.00259226  0.01990842 -0.01764613]
     ```
 
-    ✅ Razmislite o odnosu med podatki in ciljem regresije. Linearna regresija napoveduje odnose med funkcijo X in ciljno spremenljivko y. Ali lahko v dokumentaciji najdete [cilj](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) za nabor podatkov o sladkorni bolezni? Kaj ta nabor podatkov prikazuje ob upoštevanju tega cilja?
+    ✅ Razmislite o povezavi med podatki in regresijsko ciljno spremenljivko. Linearna regresija napoveduje povezave med značilko X in ciljno spremenljivko y. Ali lahko v dokumentaciji najdete [ciljno spremenljivko](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) za nabor podatkov o sladkorni bolezni? Kaj ta nabor podatkov prikazuje glede na to ciljno spremenljivko?
 
-2. Nato izberite del tega nabora podatkov posebej za prikaz tako, da izberete 3. stolpec nabora. To naredite z uporabo operatorja `:` za izbiro vseh vrstic in nato izberete 3. stolpec z indeksom (2). Podatke lahko tudi prerazporedite v 2D matriko - kot je zahtevano za risanje - z uporabo `reshape(n_rows, n_columns)`. Če je eden parametrov -1, se ustrezna dimenzija izračuna samodejno.
+2. Nato izberite del tega nabora podatkov, ki ga boste prikazali na grafu, tako da izberete tretji stolpec nabora podatkov. To lahko storite z uporabo operatorja `:` za izbiro vseh vrstic, nato pa izberete tretji stolpec z indeksom (2). Podatke lahko tudi preoblikujete v 2D-matriko – kot je potrebno za prikaz na grafu – z uporabo `reshape(n_rows, n_columns)`. Če je eden od parametrov -1, se ustrezna dimenzija izračuna samodejno.
 
    ```python
    X = X[:, 2]
    X = X.reshape((-1,1))
    ```
 
-   ✅ Kadarkoli izpišite podatke, da preverite njihovo obliko.
+   ✅ Podatke lahko kadar koli izpišete in preverite njihovo obliko.
 
-3. Zdaj, ko imate podatke pripravljene na prikaz, lahko preverite, ali vam stroj pomaga določiti logično razmejitev med številkami v tem naboru. Da to naredite, morate podatke (X) in cilj (y) razdeliti na testne in učne sklope. Scikit-learn ima preprost način za to; lahko razdelite testne podatke na določenem mestu.
+3. Zdaj, ko so podatki pripravljeni za prikaz na grafu, lahko preverite, ali lahko stroj pomaga določiti smiselno ločnico med številkami v tem naboru podatkov. Za to morate razdeliti tako podatke (X) kot ciljno spremenljivko (y) na testno in učno množico. Scikit-learn to omogoča preprosto; testne podatke lahko razdelite na določeni točki.
 
    ```python
    X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.33)
    ```
 
-4. Zdaj ste pripravljeni za učenje modela! Naložite linearni regresijski model in ga izučite z vašimi X in y učnimi sklopi z uporabo `model.fit()`:
+4. Zdaj ste pripravljeni na učenje modela! Naložite model linearne regresije in ga naučite z učnima množicama X in y z uporabo `model.fit()`:
 
     ```python
     model = linear_model.LinearRegression()
     model.fit(X_train, y_train)
     ```
 
-    ✅ `model.fit()` je funkcija, ki jo boste videli v mnogih ML knjižnicah, kot je TensorFlow
+    ✅ `model.fit()` je funkcija, ki jo boste srečali v številnih knjižnicah za strojno učenje, kot je TensorFlow
 
-5. Nato ustvarite napoved z uporabo testnih podatkov s funkcijo `predict()`. To bo uporabljeno za risanje črte med podatkovnimi skupinami.
+5. Nato ustvarite napoved na podlagi testnih podatkov s funkcijo `predict()`. Z njo boste narisali črto med skupinami podatkov
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-6. Zdaj je čas, da prikažete podatke na grafu. Matplotlib je zelo uporabno orodje za to nalogo. Naredite razpršen diagram vseh testnih podatkov X in y, ter uporabite napoved za risanje črte na najbolj primernem mestu, med podatkovnimi skupinami modela.
+6. Zdaj je čas, da podatke prikažete na grafu. Matplotlib je za to zelo uporabno orodje. Ustvarite razsevni diagram vseh testnih podatkov X in y ter z napovedjo narišite črto na najprimernejšem mestu med skupinami podatkov modela.
 
     ```python
     plt.scatter(X_test, y_test,  color='black')
@@ -203,27 +203,27 @@ V novi celici s kodo naložite nabor podatkov o sladkorni bolezni tako, da pokli
     plt.show()
     ```
 
-   ![razpršen diagram prikazuje podatkovne točke o sladkorni bolezni](../../../../translated_images/sl/scatterplot.ad8b356bcbb33be6.webp)
+   ![razsevni diagram s podatkovnimi točkami o sladkorni bolezni](../../../../translated_images/sl/scatterplot.ad8b356bcbb33be6.webp)
 
-   ✅ Razmislite, kaj se tukaj dogaja. Ravna črta gre skozi mnogo majhnih točk podatkov, a kaj pravzaprav počne? Ali vidite, kako lahko uporabite to črto za napovedovanje, kje naj bi se uvrstila nova, nevidena podatkovna točka glede na os y grafa? Poskusite z besedami izraziti praktično uporabo tega modela.
+   ✅ Razmislite, kaj se tukaj dogaja. Skozi številne majhne podatkovne točke poteka ravna črta, toda kaj natančno počne? Ali vidite, kako bi lahko s to črto napovedali, kam bi se glede na os y na grafu uvrstila nova, še nevidena podatkovna točka? Poskusite ubesediti praktično uporabo tega modela.
 
-Čestitke, sestavili ste svoj prvi linearni regresijski model, ustvarili napoved z njim in jo prikazali na grafu!
+Čestitamo, zgradili ste svoj prvi model linearne regresije, z njim ustvarili napoved in jo prikazali na grafu!
 
 ---
 ## 🚀Izziv
 
-Narišite drugačno spremenljivko iz tega nabora podatkov. Namig: uredite vrstico `X = X[:,2]`. Glede na cilj tega nabora podatkov, kaj lahko odkrijete o napredovanju sladkorne bolezni kot bolezni?
-## [Po-predavanjski kviz](https://ff-quizzes.netlify.app/en/ml/)
+Na grafu prikažite drugo spremenljivko iz tega nabora podatkov. Namig: uredite to vrstico: `X = X[:,2]`. Kaj lahko glede na ciljno spremenljivko tega nabora podatkov ugotovite o napredovanju sladkorne bolezni?
+## [Preizkus po lekciji](https://ff-quizzes.netlify.app/en/ml/quiz/10)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-V tej vadnici ste delali z enostavno linearno regresijo, namesto z univariatno ali multiplo linearno regresijo. Preberite nekaj o razlikah med temi metodami ali si oglejte [ta video](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
+V tej vadnici ste delali s preprosto linearno regresijo, ne pa z enostavno ali večkratno linearno regresijo. Preberite nekaj o razlikah med temi metodami ali si oglejte [ta videoposnetek](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
 
-Preberite več o konceptu regresije in premislite, kakšna vprašanja lahko ta tehnika odgovori. Opravite ta [vadnico](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott), da poglobite svoje razumevanje.
+Preberite več o pojmu regresije in razmislite, na kakšna vprašanja je mogoče odgovoriti s to tehniko. Oglejte si to [vadnico](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) za poglobitev razumevanja.
 
 ## Naloga
 
-[Drugačen nabor podatkov](assignment.md)
+[Drug nabor podatkov](assignment.md)
 
 ---
 

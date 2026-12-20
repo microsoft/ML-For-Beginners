@@ -3,45 +3,45 @@
 ![Buod ng reinforcement sa machine learning sa isang sketchnote](../../../../translated_images/tl/ml-reinforcement.94024374d63348db.webp)
 > Sketchnote ni [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Kinasasangkutan ng reinforcement learning ang tatlong mahahalagang konsepto: ang ahente, ilang estado, at isang set ng mga aksyon bawat estado. Sa pamamagitan ng pagsasagawa ng isang aksyon sa isang tinukoy na estado, ang ahente ay binibigyan ng gantimpala. Isipin muli ang laro sa computer na Super Mario. Ikaw si Mario, nasa isang antas ng laro, nakatayo sa tabi ng gilid ng bangin. Sa itaas mo ay isang barya. Ikaw bilang Mario, sa isang antas ng laro, sa isang tiyak na posisyon ... iyon ang iyong estado. Ang paglipat ng isang hakbang pakanan (isang aksyon) ay magtutulak sa iyo na malaglag sa gilid, at iyon ay magbibigay sa iyo ng mababang numerikal na puntos. Gayunpaman, ang pagpindot sa jump button ay magbibigay-daan sa iyo upang makakuha ng puntos at mananatili kang buhay. Iyon ay isang positibong kinalabasan at dapat kang bigyan ng positibong numerikal na puntos.
+May tatlong mahahalagang konsepto sa reinforcement learning: ang agent, ilang state, at isang hanay ng mga aksyon sa bawat state. Kapag nagsagawa ng aksyon sa isang tinukoy na state, makakatanggap ng reward ang agent. Isipin muli ang larong Super Mario sa computer. Ikaw si Mario, nasa isang level ng laro, at nakatayo sa tabi ng bangin. May barya sa itaas mo. Ikaw si Mario, nasa isang level ng laro at nasa isang partikular na posisyon ... iyon ang state mo. Ang pag-usog nang isang hakbang pakanan (isang aksyon) ay magtutulak sa iyo palabas ng bangin, at magbibigay iyon sa iyo ng mababang numerong puntos. Gayunman, kapag pinindot mo ang buton ng pagtalon, makakakuha ka ng isang puntos at mananatili kang buhay. Positibo ang kinalabasang iyon, kaya dapat itong bigyan ng positibong numerong puntos.
 
-Sa pamamagitan ng paggamit ng reinforcement learning at isang simulator (ang laro), maaari mong matutunan kung paano laruin ang laro upang makatanggap ng pinakadakilang gantimpala na nananatiling buhay at nakakakuha ng maraming puntos hangga't maaari.
+Sa paggamit ng reinforcement learning at isang simulator (ang laro), matututuhan mong laruin ang laro upang mapalaki ang reward—ang manatiling buhay at makakuha ng pinakamaraming puntos hangga't maaari.
 
-[![Intro sa Reinforcement Learning](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
+[![Panimula sa Reinforcement Learning](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 I-click ang larawan sa itaas upang pakinggan si Dmitry na tinatalakay ang Reinforcement Learning
+> 🎥 I-click ang larawan sa itaas upang mapakinggan si Dmitry na talakayin ang Reinforcement Learning
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
-## Mga Kinakailangan at Setup
+## Mga Paunang Kailangan at Pag-setup
 
-Sa leksyong ito, mag-eeksperimento tayo gamit ang ilang code sa Python. Dapat kang makapagpatakbo ng Jupyter Notebook code mula sa leksyon na ito, alinman sa iyong computer o sa cloud.
+Sa araling ito, susubukan natin ang ilang code sa Python. Dapat ay kaya mong patakbuhin ang Jupyter Notebook code mula sa araling ito, sa sarili mong computer man o sa cloud.
 
-Maaari mong buksan ang [lesson notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) at sundan ang leksyon upang makabuo.
+Maaari mong buksan ang [notebook ng aralin](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) at sundan ang mga hakbang sa araling ito upang buuin ito.
 
-> **Tandaan:** Kung binubuksan mo ang code na ito mula sa cloud, kailangan mo ring kunin ang [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) na file, na ginagamit sa notebook code. Idagdag ito sa parehong direktoryo ng notebook.
+> **Tandaan:** Kung bubuksan mo ang code na ito mula sa cloud, kailangan mo ring kunin ang [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) file, na ginagamit sa code ng notebook. Idagdag ito sa parehong direktoryo ng notebook. Tiyaking naka-install ang `numpy`, `matplotlib`, at ang `opencv-python` ay naka-install (`pip install numpy matplotlib opencv-python`), dahil `rlboard.py` ay gumagamit ng OpenCV (`cv2`) upang iguhit ang board.
 
 ## Panimula
 
-Sa leksyong ito, susuriin natin ang mundo ng **[Peter and the Wolf](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, na inspirasyon mula sa isang musikal na kuwentong-bayang isinulat ng isang Ruso na kompositor, si [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Gagamitin natin ang **Reinforcement Learning** upang hayaan si Peter na tuklasin ang kanyang paligid, mangalap ng mga masasarap na mansanas at iwasan ang pagharap sa lobo.
+Sa araling ito, susuriin natin ang mundo nina **[Peter and the Wolf](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, na hango sa musikal na kuwentong-pambata ng kompositor na Ruso na si [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Gagamit tayo ng **Reinforcement Learning** upang hayaang tuklasin ni Peter ang kanyang kapaligiran, mangolekta ng masasarap na mansanas at umiwas na makasalubong ang lobo.
 
-**Reinforcement Learning** (RL) ay isang teknik ng pagkatuto na nagbibigay-daan sa atin na matutunan ang pinakamainam na kilos ng isang **ahente** sa ilang **kapaligiran** sa pamamagitan ng maraming eksperimento. Ang isang ahente sa kapaligiran na ito ay dapat magkaroon ng **layunin**, na tinutukoy ng isang **reward function**.
+**Reinforcement Learning** (RL) ay isang paraan ng pagkatuto na nagbibigay-daan sa atin upang matutuhan ang pinakamainam na gawi ng isang **agent** sa isang **kapaligiran** sa pamamagitan ng pagsasagawa ng maraming eksperimento. Dapat may **layunin**, ang agent sa kapaligirang ito, na itinatakda ng isang **reward function**.
 
 ## Ang kapaligiran
 
-Para sa kasimplehan, isipin natin ang mundo ni Peter bilang isang parisukat na board na may sukat na `width` x `height`, ganito:
+Para pasimplehin ito, ipagpalagay nating parisukat na board na may sukat na `width` x `height`ang mundo ni Peter, gaya nito:
 
 ![Kapaligiran ni Peter](../../../../translated_images/tl/environment.40ba3cb66256c93f.webp)
 
-Bawat cell sa board na ito ay maaaring:
+Ang bawat cell sa board na ito ay maaaring isa sa mga sumusunod:
 
-* **lupa**, kung saan maaaring maglakad si Peter at iba pang mga nilalang.
-* **tubig**, na syempre ay hindi maaaring lakaran.
-* isang **puno** o **damo**, isang lugar kung saan maaaring magpahinga.
-* isang **mansanas**, na kumakatawan sa isang bagay na ikalulugod ni Peter na matagpuan upang mapakain ang kanyang sarili.
-* isang **lobo**, na delikado at dapat iwasan.
+* **lupa**, na maaaring lakaran ni Peter at ng iba pang nilalang.
+* **tubig**, na malinaw na hindi maaaring lakaran.
+* isang **puno** o **damo**, isang lugar na maaari mong pahingahan.
+* isang **mansanas**, na kumakatawan sa isang bagay na ikatutuwa ni Peter na mahanap upang mapakain niya ang sarili niya.
+* isang **lobo**, na mapanganib at dapat iwasan.
 
-Mayroong hiwalay na Python module, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), na naglalaman ng code para makatrabaho ang kapaligirang ito. Dahil hindi mahalaga ang code na ito para sa pag-unawa sa ating mga konsepto, i-import natin ang module at gagamitin ito upang gumawa ng sample board (code block 1):
+May hiwalay na Python module, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), na naglalaman ng code para magamit ang kapaligirang ito. Dahil hindi mahalaga ang code na ito upang maunawaan ang mga konsepto natin, ii-import natin ang module at gagamitin ito upang gumawa ng halimbawang board (code block 1):
 
 ```python
 from rlboard import *
@@ -52,63 +52,63 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Dapat ipakita ng code na ito ang isang larawan ng kapaligiran na katulad ng nasa itaas.
+Dapat mag-print ang code na ito ng larawan ng kapaligiran na kahawig ng nasa itaas.
 
 ## Mga aksyon at polisiya
 
-Sa ating halimbawa, layunin ni Peter na matagpuan ang isang mansanas, habang iniiwasan ang lobo at iba pang mga balakid. Upang magawa ito, maaari siyang maglakad hanggang matagpuan niya ang mansanas.
+Sa halimbawa natin, layunin ni Peter na makahanap ng mansanas habang umiiwas sa lobo at iba pang sagabal. Para magawa ito, maaari siyang magpalakad-lakad hanggang makahanap siya ng mansanas.
 
-Kaya, sa anumang posisyon, maaari siyang pumili mula sa mga sumusunod na aksyon: pataas, pababa, pakaliwa at pakanan.
+Samakatuwid, sa anumang posisyon, maaari siyang pumili ng isa sa mga sumusunod na aksyon: pataas, pababa, pakaliwa at pakanan.
 
-Itutukoy natin ang mga aksyon na ito bilang isang diksyunaryo, at ima-map ang mga ito sa mga pares ng kaukulang pagbabago sa koordinado. Halimbawa, ang paggalaw pakanan (`R`) ay tumutugma sa pares na `(1,0)`. (code block 2):
+Itatakda natin ang mga aksyong ito bilang isang diksyunaryo, at itutugma ang mga ito sa mga pares ng katumbas na pagbabago sa koordinato. Halimbawa, ang pag-usog pakanan (`R`) ay katumbas ng isang pares `(1,0)`. (code block 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Upang ibuod, ang estratehiya at layunin ng senaryong ito ay ang mga sumusunod:
+Bilang buod, ganito ang estratehiya at layunin ng sitwasyong ito:
 
-- **Ang estratehiya**, ng ating ahente (si Peter) ay tinutukoy ng tinatawag na **polisiya**. Ang polisiya ay isang function na nagbabalik ng aksyon sa anumang ibinigay na estado. Sa ating kaso, ang estado ng problema ay kinakatawan ng board, kabilang ang kasalukuyang posisyon ng manlalaro.
+- **Ang estratehiya**, ng ating agent (si Peter) ay itinatakda ng tinatawag na **polisiya**. Ang polisiya ay isang function na nagbabalik ng aksyon para sa anumang ibinigay na state. Sa sitwasyon natin, kinakatawan ng board ang state ng problema, kasama ang kasalukuyang posisyon ng manlalaro.
 
-- **Ang layunin**, ng reinforcement learning ay sa huli ay matutunan ang isang mabuting polisiya na magpapahintulot sa atin na malutas ang problema nang episyente. Gayunpaman, bilang panimulang punto, isaalang-alang natin ang pinakasimpleng polisiya na tinatawag na **random walk**.
+- **Ang layunin**, ng reinforcement learning ay matutuhan kalaunan ang isang mahusay na polisiya na magbibigay-daan sa atin upang malutas nang episyente ang problema. Gayunman, bilang panimulang batayan, isaalang-alang natin ang pinakasimpleng polisiya na tinatawag na **random walk**.
 
 ## Random walk
 
-Unahin nating lutasin ang ating problema sa pamamagitan ng pagpapatupad ng isang estratehiya ng random walk. Sa random walk, pipili tayo nang random ng susunod na aksyon mula sa mga pinapahintulutang aksyon, hanggang sa maabot natin ang mansanas (code block 3).
+Lutasin muna natin ang problema sa pamamagitan ng pagpapatupad ng estratehiyang random walk. Sa random walk, pipili tayo nang sapalaran ng susunod na aksyon mula sa mga pinapayagang aksyon, hanggang makarating tayo sa mansanas (code block 3).
 
-1. Ipatupad ang random walk gamit ang kodigo sa ibaba:
+1. Ipatupad ang random walk gamit ang code sa ibaba:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # bilang ng mga hakbang
-        # itakda ang panimulang posisyon
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # tagumpay!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # kinain ng lobo o nalunod
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # isagawa ang aktwal na galaw
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    Ang tawag sa `walk` ay dapat bumalik ng haba ng kaukulang landas, na maaaring mag-iba sa bawat pagtakbo.
+    Ang pagtawag sa `walk` ay dapat magbalik ng haba ng katumbas na landas, na maaaring mag-iba sa bawat pagtakbo. 
 
-1. Patakbuhin ang walk experiment ng ilang ulit (halimbawa, 100), at i-print ang mga resulta ng estadistika (code block 4):
+1. Patakbuhin nang ilang ulit ang eksperimento ng paglalakad (halimbawa, 100 ulit), at i-print ang mga resultang estadistika (code block 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Unahin nating lutasin ang ating problema sa pamamagitan ng pagpapatupad ng isang
     print_statistics(random_policy)
     ```
 
-    Pansinin na ang average na haba ng isang landas ay nasa paligid ng 30-40 hakbang, na medyo marami, kung ikukumpara na ang average na distansya sa pinakamalapit na mansanas ay nasa 5-6 hakbang lamang.
+    Tandaan na nasa 30–40 hakbang ang karaniwang haba ng isang landas, na medyo marami kung isasaalang-alang na mga 5–6 na hakbang lamang ang karaniwang layo sa pinakamalapit na mansanas.
 
-    Maaari mo ring makita kung ano ang hitsura ng paggalaw ni Peter habang nasa random walk:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Random Walk ni Peter](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
 ## Reward function
 
-Upang maging mas matalino ang ating polisiya, kailangan nating maunawaan kung alin sa mga galaw ang "mas mabuti" kaysa sa iba. Upang magawa ito, kailangan nating tukuyin ang ating layunin.
+Upang gawing mas matalino ang ating polisiya, kailangan nating maunawaan kung aling mga galaw ang “mas mahusay” kaysa sa iba. Para magawa ito, kailangan nating tukuyin ang layunin natin.
 
-Maaari nating tukuyin ang layunin sa pamamagitan ng isang **reward function**, na magbabalik ng ilang halaga ng puntos para sa bawat estado. Mas mataas ang numero, mas mabuti ang reward function. (code block 5)
+Maaaring tukuyin ang layunin sa pamamagitan ng isang **reward function**, na magbabalik ng halaga ng puntos para sa bawat state. Kung mas mataas ang numero, mas mahusay ang reward function. (code block 5)
 
 ```python
 move_reward = -0.1
@@ -154,70 +154,70 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Isang kawili-wiling bagay tungkol sa mga reward functions ay sa karamihan ng mga kaso, *binibigyan lang tayo ng malaking gantimpala sa dulo ng laro*. Nangangahulugan ito na ang ating algorithm ay dapat may kakayahang tandaan ang mga "magandang" hakbang na nagdala sa positibong gantimpala sa dulo, at dagdagan ang kahalagahan nito. Gayundin, lahat ng galaw na nagdala sa masamang resulta ay dapat na hadlangan.
+Ang kawili-wiling katangian ng mga reward function ay sa karamihan ng pagkakataon, *malaking reward lang ang ibinibigay sa atin sa dulo ng laro*. Nangangahulugan ito na dapat kahit paano ay matandaan ng algorithm natin ang mga “mahusay” na hakbang na humahantong sa positibong reward sa dulo, at pataasin ang kahalagahan ng mga ito. Gayundin, dapat pigilan ang lahat ng galaw na humahantong sa masasamang resulta.
 
 ## Q-Learning
 
-Ang isang algorithm na tatalakayin natin dito ay tinatawag na **Q-Learning**. Sa algorithm na ito, ang polisiya ay tinutukoy ng isang function (o isang istraktura ng data) na tinatawag na **Q-Table**. Itinatala nito ang "kabutihan" ng bawat isa sa mga aksyon sa isang partikular na estado.
+Ang algorithm na tatalakayin natin dito ay tinatawag na **Q-Learning**. Sa algorithm na ito, itinatakda ang polisiya ng isang function (o istruktura ng datos) na tinatawag na **Q-Table**. Itinatala nito kung gaano “kahusay” ang bawat aksyon sa isang partikular na state.
 
-Tinawag itong Q-Table dahil madalas itong isinasalarawan bilang isang table, o multi-dimensional array. Dahil ang ating board ay may sukat na `width` x `height`, maaari nating ilarawan ang Q-Table gamit ang isang numpy array na may hugis na `width` x `height` x `len(actions)`: (code block 6)
+Tinatawag itong Q-Table dahil madalas ay maginhawang katawanin ito bilang isang talahanayan o multidimensiyonal na array. Dahil may mga dimensiyong `width` x `height`ang board natin, maaari nating katawanin ang Q-Table gamit ang numpy array na may hugis na `width` x `height` x `len(actions)`: (code block 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
-Pansinin na ini-initialize natin ang lahat ng mga halaga ng Q-Table sa pantay na halaga, sa ating kaso - 0.25. Ito ay tumutugma sa polisiya ng "random walk", dahil lahat ng galaw sa bawat estado ay pantay na mabuti. Maaari nating ipasa ang Q-Table sa function na `plot` upang makita ang talahanayan sa board: `m.plot(Q)`.
+Pansinin na sinisimulan natin ang lahat ng value sa Q-Table sa iisang halaga, na sa sitwasyon natin ay 0.25. Katumbas ito ng polisiya ng “random walk,” dahil magkakapantay ang husay ng lahat ng galaw sa bawat state. Maaari nating ipasa ang Q-Table sa `plot` function upang mailarawan ang talahanayan sa board: `m.plot(Q)`.
 
 ![Kapaligiran ni Peter](../../../../translated_images/tl/env_init.04e8f26d2d60089e.webp)
 
-Sa gitna ng bawat cell ay mayroong isang "pana" na nagpapahiwatig ng pinaprefer na direksyon ng pagkilos. Dahil pantay-pantay ang lahat ng direksyon, isang tuldok ang ipinapakita.
+May “palaso” sa gitna ng bawat cell na nagpapakita ng gustong direksiyon ng paggalaw. Dahil magkakapantay ang lahat ng direksiyon, tuldok ang ipinapakita.
 
-Ngayon kailangan nating patakbuhin ang simulasyon, tuklasin ang ating kapaligiran, at matutunan ang mas mahusay na distribusyon ng halaga ng Q-Table, na magpapahintulot sa atin na mabilis na mahanap ang landas patungo sa mansanas.
+Ngayon, kailangan nating patakbuhin ang simulation, tuklasin ang kapaligiran natin at matutuhan ang mas mahusay na distribusyon ng mga value sa Q-Table, na magbibigay-daan sa atin upang mas mabilis na mahanap ang daan patungo sa mansanas.
 
-## Kahulugan ng Q-Learning: Bellman Equation
+## Diwa ng Q-Learning: Bellman Equation
 
-Kapag nagsimula na tayong gumalaw, ang bawat aksyon ay magkakaroon ng kaukulang gantimpala, i.e. teoritikal na maaari nating piliin ang susunod na aksyon batay sa pinakamataas na agarang gantimpala. Gayunpaman, sa karamihan ng mga estado, ang galaw ay hindi makakamit ang ating layunin na maabot ang mansanas, kaya hindi natin agarang matutukoy kung aling direksyon ang mas mahusay.
+Kapag nagsimula na tayong gumalaw, magkakaroon ng katumbas na reward ang bawat aksyon; sa teorya, maaari nating piliin ang susunod na aksyon batay sa pinakamataas na agarang reward. Gayunman, sa karamihan ng mga state, hindi tayo mailalapit ng galaw sa layuning makarating sa mansanas, kaya hindi natin agad matutukoy kung aling direksiyon ang mas mahusay.
 
-> Tandaan na hindi ang agarang resulta ang mahalaga, kundi ang huling resulta, na makukuha natin sa pagtatapos ng simulasyon.
+> Tandaan na hindi ang agarang resulta ang mahalaga, kundi ang panghuling resulta na makukuha natin sa dulo ng simulation.
 
-Upang isaalang-alang ang delayed reward na ito, kailangan nating gamitin ang mga prinsipyo ng **[dynamic programming](https://en.wikipedia.org/wiki/Dynamic_programming)**, na nagbibigay-daan sa atin na pag-isipan ang ating problema nang recursive.
+Upang maisaalang-alang ang naantalang reward na ito, kailangan nating gamitin ang mga prinsipyo ng **[dynamic programming](https://en.wikipedia.org/wiki/Dynamic_programming)**, na nagbibigay-daan sa atin upang pag-isipan nang rekursibo ang problema natin.
 
-Ipinalagay na tayo ay nasa estado *s* ngayon, at nais nating lumipat sa susunod na estado *s'*. Sa paggawa nito, makakatanggap tayo ng agarang gantimpala *r(s,a)*, na tinukoy ng reward function, kasama ng ilang gantimpala sa hinaharap. Kung ipagpapalagay nating tama ang representasyon ng ating Q-Table sa "kapakipakinabang" ng bawat aksyon, sa estado *s'* pipili tayo ng aksyon *a* na tumutugma sa maximum na halaga ng *Q(s',a')*. Kaya, ang pinakamainam na gantimpala sa hinaharap na maaari nating makuha sa estado *s* ay itutukoy bilang `max`<sub>a'</sub>*Q(s',a')* (ang maximum dito ay kinakalkula sa lahat ng posibleng aksyon *a'* sa estado *s'*).
+Ipagpalagay na nasa state tayo ngayon na *s*, at gusto nating lumipat sa susunod na state na *s'*. Sa paggawa nito, matatanggap natin ang agarang reward na *r(s,a)*, na itinatakda ng reward function, dagdag pa ang ilang reward sa hinaharap. Kung ipagpapalagay nating wastong ipinapakita ng Q-Table natin ang “pagiging kaakit-akit” ng bawat aksyon, sa state na *s'* pipili tayo ng aksyon *a* na tumutugma sa pinakamataas na halaga ng *Q(s',a')*. Kaya, itatakda ang pinakamainam na reward sa hinaharap na maaari nating makuha sa state na *s* bilang `max`<sub>a'</sub>*Q(s',a')* (kinukuwenta rito ang pinakamataas na halaga sa lahat ng posibleng aksyon *a'* sa state na *s'*).
 
-Ito ang nagbibigay ng **Bellman formula** para sa pagkalkula ng halaga ng Q-Table sa estado *s*, ibinigay ang aksyon *a*:
+Ibinibigay nito ang **pormula ni Bellman** para kalkulahin ang halaga ng Q-Table sa state na *s*, para sa ibinigay na aksyon na *a*:
 
-<img src="../../../../translated_images/tl/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/tl/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
-Dito γ ay ang tinatawag na **discount factor** na tumutukoy kung hanggang saan mo gustong pahalagahan ang kasalukuyang gantimpala kumpara sa gantimpala sa hinaharap at vice versa.
+Dito, ang γ ay tinatawag na **discount factor** na nagtatakda kung hanggang saan dapat mong piliin ang kasalukuyang reward kaysa sa reward sa hinaharap, at gayundin ang kabaligtaran.
 
-## Algorithm ng Pagkatuto
+## Algorithm sa Pagkatuto
 
-Batay sa ekwasyon sa itaas, maaari na nating isulat ang pseudo-code para sa ating learning algorithm:
+Batay sa equation sa itaas, maisusulat na natin ang pseudocode para sa algorithm natin sa pagkatuto:
 
-* I-initialize ang Q-Table Q na may pantay-pantay na numero para sa lahat ng estado at aksyon
+* Simulan ang Q-Table Q gamit ang magkakapantay na numero para sa lahat ng state at aksyon
 * Itakda ang learning rate α ← 1
-* Ulitin ang simulasyon nang maraming beses
-   1. Magsimula sa random na posisyon
+* Ulitin ang simulation nang maraming beses
+   1. Magsimula sa isang sapalarang posisyon
    1. Ulitin
-        1. Pumili ng aksyon *a* sa estado *s*
-        2. Isagawa ang aksyon sa pamamagitan ng paglipat sa bagong estado *s'*
-        3. Kung makaharap tayo ng end-of-game condition, o maliit lang ang kabuuang gantimpala - lumabas sa simulasyon  
-        4. Kalkulahin ang gantimpala *r* sa bagong estado
-        5. I-update ang Q-Function ayon sa Bellman equation: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        1. Pumili ng aksyon *a* sa state na *s*
+        2. Isagawa ang aksyon sa pamamagitan ng paglipat sa bagong state na *s'*
+        3. Kung makatagpo tayo ng kundisyong nagtatapos sa laro, o masyadong mababa ang kabuuang reward, tapusin ang simulation  
+        4. Kalkulahin ang reward *r* sa bagong state
+        5. I-update ang Q-Function ayon sa equation ni Bellman: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
-        7. I-update ang kabuuang gantimpala at bawasan ang α.
+        7. I-update ang kabuuang reward at bawasan ang α.
 
-## Exploit kumpara sa explore
+## Pagsasamantala o paggalugad
 
-Sa algorithm sa itaas, hindi natin tinukoy kung paano eksaktong pipili ng aksyon sa hakbang 2.1. Kung pipili tayo ng aksyon nang random, mag-eexplore tayo nang random sa kapaligiran, at malamang na madalas tayong mamatay gayundin mag-eexplore ng mga lugar na hindi natin karaniwang pupuntahan. Isang alternatibong paraan ay ang **exploit** ng Q-Table values na alam na natin, at kaya pipiliin ang pinakamahusay na aksyon (na may mas mataas na Q-Table value) sa estado *s*. Gayunpaman, pipigilan tayo nito mula sa pag-explore ng ibang mga estado, at malamang na hindi natin mahahanap ang pinakamainam na solusyon.
+Sa algorithm sa itaas, hindi natin tinukoy kung paano eksaktong pipili ng aksyon sa hakbang 2.1. Kung sapalaran tayong pipili ng aksyon, sapalaran nating **gagalugarin** ang kapaligiran, at malamang na madalas din tayong mamatay habang ginagalugad ang mga lugar na karaniwan ay hindi natin pupuntahan. Ang isang alternatibong paraan ay **samantalahin** ang mga value sa Q-Table na alam na natin, at sa gayon ay piliin ang pinakamainam na aksyon (na may mas mataas na halaga sa Q-Table) sa state na *s*. Gayunman, pipigilan tayo nito sa paggalugad ng iba pang state, at malamang na hindi natin mahanap ang pinakamainam na solusyon.
 
-Kaya, ang pinakamahusay na paraan ay magkaroon ng balanse sa pagitan ng exploration at exploitation. Magagawa ito sa pamamagitan ng pagpili ng aksyon sa estado *s* na may mga probabilidad na proporsyonal sa mga halaga sa Q-Table. Sa simula, kapag pantay-pantay ang mga halaga ng Q-Table, ito ay magiging katulad ng random na pagpili, ngunit habang mas maraming nalalaman natin tungkol sa ating kapaligiran, magiging mas malamang na sundan natin ang pinakamainam na ruta habang pinapayagan ang ahente na paminsan-minsang pumili ng hindi pa natutuklasang landas.
+Samakatuwid, ang pinakamahusay na paraan ay balansehin ang paggalugad at pagsasamantala. Magagawa ito sa pamamagitan ng pagpili ng aksyon sa state na *s* na may mga probabilidad na proporsiyonal sa mga value sa Q-Table. Sa simula, magkakapantay ang lahat ng value sa Q-Table kaya para itong sapalarang pagpili, ngunit habang mas marami tayong natututuhan tungkol sa kapaligiran natin, mas malamang na susundan natin ang pinakamainam na ruta habang hinahayaan pa rin ang agent na pumili paminsan-minsan ng landas na hindi pa nagagalugad.
 
-## Implementasyon sa Python
+## Pagpapatupad sa Python
 
-Handa na tayo ngayon upang ipatupad ang learning algorithm. Bago natin gawin iyon, kailangan din natin ng isang function na magko-convert ng arbitraryong mga numero sa Q-Table sa isang vector ng mga probabilidad para sa mga kaukulang aksyon.
+Handa na tayong ipatupad ang algorithm sa pagkatuto. Bago natin ito gawin, kailangan din natin ng function na magko-convert ng mga arbitraryong numero sa Q-Table tungo sa vector ng mga probabilidad para sa katumbas na mga aksyon.
 
-1. Gumawa ng function na `probs()`:
+1. Gumawa ng function `probs()`:
 
     ```python
     def probs(v,eps=1e-4):
@@ -226,43 +226,43 @@ Handa na tayo ngayon upang ipatupad ang learning algorithm. Bago natin gawin iyo
         return v
     ```
 
-    Nagdagdag tayo ng ilang `eps` sa orihinal na vector upang maiwasan ang paghahati sa 0 sa unang kaso, kung saan lahat ng bahagi ng vector ay magkapareho.
+    Nagdaragdag tayo ng ilang `eps` sa orihinal na vector upang maiwasan ang paghahati sa 0 sa paunang sitwasyon, kapag magkakapareho ang lahat ng bahagi ng vector.
 
-Patakbuhin ang learning algorithm sa pamamagitan ng 5000 eksperimento, na tinatawag ding **epochs**: (code block 8)
+Patakbuhin ang algorithm sa pagkatuto sa loob ng 5000 eksperimento, na tinatawag ding **mga epoch**: (code block 8)
 ```python
-    for epoch in range(5000):
-    
-        # Pumili ng panimulang punto
-        m.random_start()
-        
-        # Magsimulang maglakbay
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # Pinapayagan naming lumabas ang manlalaro sa board, na nagtatapos sa episode
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
-Pagkatapos patakbuhin ang algorithm na ito, ang Q-Table ay dapat na na-update ng mga halagang naglalarawan ng atraksyon ng iba't ibang aksyon sa bawat hakbang. Maaari nating subukang biswal na ipakita ang Q-Table sa pamamagitan ng pagplor ng vector sa bawat cell na magtuturo sa nais na direksyon ng pagkilos. Para sa kasimplehan, gumuhit tayo ng maliit na bilog imbis na arrow head.
+Pagkatapos patakbuhin ang algorithm na ito, dapat ma-update ang Q-Table ng mga value na nagtatakda sa pagiging kaakit-akit ng iba't ibang aksyon sa bawat hakbang. Maaari nating subukang ilarawan ang Q-Table sa pamamagitan ng pag-plot ng vector sa bawat cell na nakaturo sa ninanais na direksiyon ng paggalaw. Para pasimplehin ito, maliit na bilog ang iginuguhit natin sa halip na ulo ng palaso.
 
-<img src="../../../../translated_images/tl/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/tl/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
-## Pag-check ng polisiya
+## Pagsusuri sa polisiya
 
-Dahil ang Q-Table ay naglilista ng "kapakinabangan" ng bawat aksyon sa bawat estado, madali itong gamitin upang tukuyin ang episyenteng paglalakbay sa ating mundo. Sa pinakasimpleng kaso, maaari nating piliin ang aksyon na may pinakamataas na halaga sa Q-Table: (code block 9)
+Dahil inililista ng Q-Table ang “kaakit-akit” na katangian ng bawat aksyon sa bawat estado, madaling gamitin ito upang tukuyin ang mahusay na paggalaw sa ating mundo. Sa pinakasimpleng kaso, maaari nating piliin ang aksyong tumutugma sa pinakamataas na halaga sa Q-Table: (code block 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
+> Kung susubukan mo nang ilang beses ang code sa itaas, maaari mong mapansing minsan ay “natitigil” ito, at kailangan mong pindutin ang button na STOP sa notebook upang ihinto ito. Nangyayari ito dahil maaaring may mga sitwasyong “nagtuturo” ang dalawang estado sa isa’t isa pagdating sa pinakamainam na Q-Value; sa ganitong kaso, walang katapusang palipat-lipat ang ahente sa pagitan ng mga estadong iyon.
 
-> Kung susubukan mo ang code sa itaas nang ilang ulit, maaaring mapansin mo na minsan ito ay "nahuhuli", at kailangan mong pindutin ang STOP button sa notebook upang interrupt ito. Nangyayari ito dahil maaaring may mga sitwasyon kung saan ang dalawang estado ay "nagtuturo" sa isa't isa sa terminong ng optimal na Q-Value, kung saan ang ahente ay nauuwi sa paggalaw sa pagitan ng mga estadong iyon nang walang katapusan.
+## 🚀Hamon
 
-## 🚀Hamunin
+> **Gawain 1:** Baguhin ang `walk` function upang limitahan sa tiyak na bilang ng hakbang ang maximum na haba ng landas (halimbawa, 100), at panoorin kung paano ibinabalik ng code sa itaas ang halagang ito paminsan-minsan.
 
-> **Gawain 1:** Baguhin ang `walk` function upang limitahan ang maximum na haba ng landas sa isang tiyak na bilang ng mga hakbang (sabihin nating 100), at panoorin ang code sa itaas na ibalik ang halagang ito paminsan-minsan.
+> **Gawain 2:** Baguhin ang `walk` function upang hindi ito bumalik sa mga lugar na napuntahan na nito. Pipigilan nito ang `walk` na paulit-ulit na umikot, ngunit maaari pa ring “maipit” ang ahente sa isang lugar na hindi niya matakasan.
 
-> **Gawain 2:** Baguhin ang `walk` function upang hindi ito bumalik sa mga lugar kung saan ito ay nakapunta na dati. Mapipigilan nito ang `walk` na paulit-ulit, ngunit maaari pa rin ang ahente na "mapitik" sa isang lokasyon kung saan hindi ito makakatakas.
+## Paggalaw
 
-## Navigasyon
-
-Ang mas mabuting patakaran sa navigasyon ay ang ginamit natin sa panahon ng pagsasanay, na pinagsasama ang exploitation at exploration. Sa patakarang ito, pipili tayo ng bawat aksyon na may tiyak na probabilidad, na proporsyonal sa mga halaga sa Q-Table. Ang estrategiyang ito ay maaari pa ring magresulta sa pagbabalik ng ahente sa isang posisyon na kanyang nasiyasat na, ngunit, tulad ng makikita mo sa code sa ibaba, nagreresulta ito sa napakaikling karaniwang landas patungo sa nais na lokasyon (tandaan na ang `print_statistics` ay nagpapatakbo ng simulation nang 100 beses): (code block 10)
+Mas mahusay ang patakaran sa paggalaw na ginamit natin habang nagsasanay, na pinagsasama ang pagsasamantala sa natutuhan at ang paggalugad. Sa patakarang ito, pipiliin natin ang bawat aksyon nang may tiyak na posibilidad, na proporsyonal sa mga halaga sa Q-Table. Maaari pa ring magresulta ang estratehiyang ito sa pagbabalik ng ahente sa isang posisyong naeksplora na nito, ngunit gaya ng makikita mo sa code sa ibaba, nagreresulta ito sa napakaikling karaniwang landas patungo sa ninanais na lokasyon (tandaan na `print_statistics` pinapatakbo ang simulation nang 100 beses): (code block 10)
 
 ```python
 def qpolicy(m):
@@ -297,28 +296,28 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Pagkatapos patakbuhin ang code na ito, dapat kang makakuha ng mas maliit na average na haba ng landas kaysa dati, sa saklaw na 3-6.
+Pagkatapos patakbuhin ang code na ito, dapat ay makakuha ka ng mas maikling karaniwang haba ng landas kaysa dati, nasa pagitan ng 3–6.
 
 ## Pagsusuri sa proseso ng pagkatuto
 
-Tulad ng nabanggit namin, ang proseso ng pagkatuto ay isang balanse sa pagitan ng exploration at exploitation ng nalinang na kaalaman tungkol sa estruktura ng espasyo ng problema. Nakita natin na ang mga resulta ng pagkatuto (ang kakayahan na tulungan ang isang ahente na makahanap ng maikling landas patungo sa layunin) ay bumuti, ngunit kawili-wili ring obserbahan kung paano kumikilos ang average na haba ng landas sa panahon ng proseso ng pagkatuto:
+Gaya ng nabanggit natin, ang proseso ng pagkatuto ay pagbabalanse sa pagitan ng paggalugad at paggamit sa nakuhang kaalaman tungkol sa estruktura ng espasyo ng problema. Nakita natin na bumuti ang mga resulta ng pagkatuto (ang kakayahang tulungan ang ahente na makahanap ng maikling landas patungo sa layunin) ngunit kawili-wili ring obserbahan kung paano nagbabago ang karaniwang haba ng landas habang nagaganap ang proseso ng pagkatuto:
 
-<img src="../../../../translated_images/tl/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/tl/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
-Ang mga natutunan ay maaaring ibuod bilang:
+Maibubuod ang mga natutuhan bilang:
 
-- **Tumataas ang average na haba ng landas**. Nakikita natin dito na sa simula, tumataas ang average na haba ng landas. Marahil ito ay dahil kapag wala tayong alam tungkol sa kapaligiran, malamang na maipit tayo sa mga hindi magandang estado, tubig o lobo. Habang natututo tayo nang higit pa at nagsisimulang gamitin ang kaalamang ito, maaari nating tuklasin ang kapaligiran nang mas matagal, ngunit hindi pa rin natin masyadong alam kung saan ang mga mansanas.
+- **Humahaba ang karaniwang landas**. Makikita natin dito na sa simula, humahaba ang karaniwang landas. Malamang na dahil ito sa katotohanang kapag wala pa tayong alam tungkol sa kapaligiran, malamang na maipit tayo sa mga hindi kanais-nais na estado, gaya ng tubig o lobo. Habang mas marami tayong natututuhan at nagsisimulang gamitin ang kaalamang ito, mas matagal nating nagagalugad ang kapaligiran, ngunit hindi pa rin natin alam kung saan matatagpuan ang mga mansanas.
 
-- **Bumababa ang haba ng landas, habang mas natututo tayo**. Kapag natututo na tayo nang sapat, mas madali para sa ahente na marating ang layunin, at nagsisimulang bumaba ang haba ng landas. Gayunpaman, bukas pa rin tayo sa exploration, kaya madalas tayong lumalayo sa pinakamahusay na landas, at sumusubok ng mga bagong opsyon, na nagpapahaba ng landas kaysa optimal.
+- **Umiikli ang haba ng landas habang mas marami tayong natututuhan**. Kapag sapat na ang natutuhan natin, mas nagiging madali para sa ahente na makamit ang layunin, at nagsisimulang umikli ang haba ng landas. Gayunman, bukas pa rin tayo sa paggalugad, kaya madalas tayong lumihis mula sa pinakamainam na landas at sumubok ng mga bagong opsyon, dahilan upang humaba ang landas nang higit sa pinakamainam na haba.
 
-- **Biglang tumataas ang haba**. Napapansin din natin sa grap na ito na sa ilang punto, biglang tumaas ang haba. Ito ay nagpapahiwatig ng stochastic na katangian ng proseso, at na maaari nating "masira" ang mga coefficient ng Q-Table sa ilang punto sa pamamagitan ng pagsulat ng mga ito gamit ang mga bagong halaga. Dapat itong mabawasan sa pamamagitan ng pagbaba ng learning rate (halimbawa, sa pagtatapos ng pagsasanay, binabago lang natin ang mga halaga ng Q-Table sa maliit na halaga).
+- **Biglang humahaba ang landas**. Mapapansin din natin sa grap na ito na sa isang punto ay biglang humaba ang landas. Ipinakikita nito ang likas na pagiging stokastiko ng proseso, at na maaari nating “masira” minsan ang mga coefficient ng Q-Table sa pamamagitan ng pagpapalit sa mga ito ng mga bagong halaga. Dapat itong mabawasan hangga’t maaari sa pamamagitan ng pagpapababa ng learning rate (halimbawa, sa bandang dulo ng pagsasanay, kaunting halaga lamang ang ipinang-aayos natin sa mga halaga ng Q-Table).
 
-Sa pangkalahatan, mahalagang tandaan na ang tagumpay at kalidad ng proseso ng pagkatuto ay malaki ang nakasalalay sa mga parameter, gaya ng learning rate, learning rate decay, at discount factor. Karaniwang tinatawag ang mga ito na **hyperparameters**, upang maiba ito sa mga **parameters**, na ina-optimize natin sa panahon ng pagsasanay (halimbawa, mga coefficient ng Q-Table). Ang proseso ng paghahanap ng pinakamagandang halaga ng hyperparameter ay tinatawag na **hyperparameter optimization**, at ito ay nararapat ng hiwalay na paksa.
+Sa pangkalahatan, mahalagang tandaan na malaki ang pagdepende ng tagumpay at kalidad ng proseso ng pagkatuto sa mga parameter gaya ng learning rate, pagbaba ng learning rate, at discount factor. Madalas tawagin ang mga ito na **mga hyperparameter**, upang maibukod ang mga ito sa **mga parameter**, na ino-optimize natin habang nagsasanay (halimbawa, mga coefficient ng Q-Table). Ang proseso ng paghahanap ng pinakamahuhusay na halaga ng hyperparameter ay tinatawag na **pag-optimize ng hyperparameter**, at nararapat itong talakayin nang hiwalay.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
-## Takdang Aralin 
-[Isang Mas Realistikong Mundo](assignment.md)
+## Takdang-aralin 
+[Isang Mas Makatotohanang Mundo](assignment.md)
 
 ---
 

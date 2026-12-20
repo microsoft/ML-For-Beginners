@@ -2,15 +2,17 @@
 
 ## Upute
 
-Koristeći [ovaj repozitorij](https://github.com/Digital-Humanities-Toolkit/timeline-builder), izradite vremensku crtu nekog aspekta povijesti algoritama, matematike, statistike, AI ili ML, ili kombinaciju ovih. Možete se fokusirati na jednu osobu, jednu ideju ili duži vremenski period razmišljanja. Obavezno dodajte multimedijalne elemente.
+Koristeći [ovaj repozitorij](https://github.com/Digital-Humanities-Toolkit/timeline-builder), izradite vremensku crtu koja prikazuje neki aspekt povijesti algoritama, matematike, statistike, umjetne inteligencije ili strojnog učenja, ili njihovu kombinaciju. Možete se usredotočiti na jednu osobu, jednu ideju ili dugo razdoblje razvoja misli. Svakako dodajte multimedijske elemente.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno                                          | Zadovoljavajuće                        | Potrebno poboljšanje                                           |
-| -------- | ------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------- |
-|          | Objavljena vremenska crta prikazana kao GitHub stranica | Kod je nepotpun i nije objavljen       | Vremenska crta je nepotpuna, nedovoljno istražena i nije objavljena |
+| Kriteriji | Izvrsno                                         | Zadovoljavajuće                                | Potrebna su poboljšanja                                                |
+| -------- | ------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+|          | Objavljena vremenska crta prikazana je kao GitHub stranica | Kod je nepotpun i nije objavljen | Vremenska crta je nepotpuna, nedovoljno istražena i nije objavljena |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden koristeći AI uslugu za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

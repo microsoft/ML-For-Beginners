@@ -1,16 +1,18 @@
-# Bir Botun Karşılık Vermesini Sağla
+# Bir Bot'un karşılık vermesini sağlayın
 
 ## Talimatlar
 
-Son birkaç derste, sohbet edebileceğiniz temel bir bot programladınız. Bu bot, siz 'bye' diyene kadar rastgele cevaplar veriyor. Cevapları biraz daha az rastgele hale getirebilir ve 'neden' veya 'nasıl' gibi belirli şeyler söylediğinizde cevapları tetikleyebilir misiniz? Botunuzu geliştirirken, makine öğreniminin bu tür işleri nasıl daha az manuel hale getirebileceğini biraz düşünün. Görevlerinizi kolaylaştırmak için NLTK veya TextBlob kütüphanelerini kullanabilirsiniz.
+Önceki birkaç derste sohbet edebileceğiniz temel bir bot programladınız. Siz 'hoşça kal' diyene kadar bu bot rastgele yanıtlar veriyor. Yanıtları biraz daha az rastgele hâle getirip 'neden' veya 'nasıl' gibi belirli şeyler söylediğinizde yanıt vermesini sağlayabilir misiniz? Botunuzu geliştirirken makine öğreniminin bu tür işleri nasıl daha az elle yapılır hâle getirebileceğini biraz düşünün. Görevlerinizi kolaylaştırmak için NLTK veya TextBlob kütüphanelerini kullanabilirsiniz.
 
-## Değerlendirme Kriterleri
+## Değerlendirme Ölçütleri
 
-| Kriter   | Örnek Niteliğinde                              | Yeterli                                          | Geliştirme Gerekiyor    |
+| Ölçütler | Üstün                                     | Yeterli                                         | Geliştirilmeli       |
 | -------- | --------------------------------------------- | ------------------------------------------------ | ----------------------- |
-|          | Yeni bir bot.py dosyası sunulmuş ve belgelenmiş | Yeni bir bot dosyası sunulmuş ancak hatalar içeriyor | Bir dosya sunulmamış   |
+|          | Yeni bir bot.py dosyası sunulmuş ve belgelenmiştir | Yeni bir bot dosyası sunulmuş, ancak hatalar içeriyor | Dosya sunulmamıştır |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,46 +1,46 @@
-# Izgradnja rješenja strojnog učenja uz odgovornu umjetnu inteligenciju
+# Izrada rješenja strojnog učenja uz odgovornu umjetnu inteligenciju
  
-![Sažetak odgovorne umjetne inteligencije u strojnome učenju u sketchnote](../../../../translated_images/hr/ml-fairness.ef296ebec6afc98a.webp)
-> Sketchnote autora [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Sažetak odgovorne umjetne inteligencije u strojnom učenju u obliku sketchnotea](../../../../translated_images/hr/ml-fairness.ef296ebec6afc98a.webp)
+> Sketchnote izradila [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Pred-ispitni kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Uvod
 
-U ovom nastavnom programu počet ćete otkrivati kako strojno učenje može utjecati i već utječe na naše svakodnevne živote. Čak i sada, sustavi i modeli sudjeluju u svakodnevnim zadacima donošenja odluka, poput dijagnoza u zdravstvu, odobrenja kredita ili otkrivanja prijevara. Stoga je važno da ti modeli dobro funkcioniraju pružajući rezultate kojima se može vjerovati. Kao i svaki softverski program, AI sustavi mogu ne udovoljiti očekivanjima ili imati neželjene rezultate. Zato je ključno moći razumjeti i objasniti ponašanje AI modela.
+U ovom ćete kurikulumu početi otkrivati kako strojno učenje utječe na naše svakodnevne živote i kako bi to moglo činiti u budućnosti. Sustavi i modeli već sudjeluju u svakodnevnim odlukama, primjerice pri postavljanju dijagnoza, odobravanju kredita ili otkrivanju prijevara. Zato je važno da ti modeli dobro rade i daju rezultate kojima se može vjerovati. Kao i svaki softverski program, sustavi umjetne inteligencije mogu iznevjeriti očekivanja ili dati neželjene rezultate. Zbog toga je važno moći razumjeti i objasniti ponašanje modela umjetne inteligencije. 
 
-Zamislite što se može dogoditi kad podaci koje koristite za izgradnju tih modela ne sadrže određene demografske skupine, poput rase, spola, političkog stava, religije, ili neproporcionalno predstavljaju takve skupine. Što ako se izlaz modela tumači da favorizira neku demografsku skupinu? Koja je posljedica za aplikaciju? Uz to, što se događa kada model ima štetan ishod i nanosi štetu ljudima? Tko je odgovoran za ponašanje AI sustava? To su neka od pitanja koja ćemo obrađivati u ovom nastavnom programu.
+Zamislite što se može dogoditi ako podaci koje upotrebljavate za izradu tih modela ne obuhvaćaju određene demografske skupine, primjerice prema rasi, rodu, političkim stavovima ili vjeri, ili ako su takve skupine nerazmjerno zastupljene. Što ako se izlazni rezultat modela protumači tako da pogoduje nekoj demografskoj skupini? Kakve su posljedice za aplikaciju? Što se događa ako model da nepovoljan rezultat koji šteti ljudima? Tko je odgovoran za ponašanje sustava umjetne inteligencije? To su neka od pitanja koja ćemo istražiti u ovom kurikulumu. 
 
-U ovoj lekciji ćete:
+U ovoj ćete lekciji: 
 
-- Podići svoju svijest o važnosti pravednosti u strojnome učenju i štetama povezanima s nepravednošću.
-- Upoznati se s praksom ispitivanja odstupanja i neobičnih scenarija kako bi se osigurala pouzdanost i sigurnost.
-- Razumjeti potrebu osnaživanja svih dizajniranjem inkluzivnih sustava.
-- Istražiti koliko je važno zaštititi privatnost i sigurnost podataka i ljudi.
-- Vidjeti važnost pristupa kroz staklenu kutiju za objašnjenje ponašanja AI modela.
-- Razumjeti koliko je odgovornost ključna za izgradnju povjerenja u AI sustave.
+- postati svjesniji važnosti pravednosti u strojnom učenju i štetnih posljedica povezanih s nepravednošću
+- upoznati se s praksom istraživanja odstupajućih vrijednosti i neuobičajenih scenarija radi osiguravanja pouzdanosti i sigurnosti
+- razumjeti potrebu za osnaživanjem svih ljudi osmišljavanjem uključivih sustava
+- istražiti koliko je važno zaštititi privatnost i sigurnost podataka i ljudi
+- uočiti važnost pristupa „staklene kutije” za objašnjavanje ponašanja modela umjetne inteligencije
+- imati na umu da je odgovornost ključna za izgradnju povjerenja u sustave umjetne inteligencije
 
 ## Preduvjet
 
-Kao preduvjet, molimo vas da prođete "Principi odgovorne umjetne inteligencije" učenje i pogledate video u nastavku na tu temu:
+Kao preduvjet prođite put učenja „Načela odgovorne umjetne inteligencije” i pogledajte videozapis u nastavku o toj temi:
 
-Saznajte više o odgovornoj umjetnoj inteligenciji prateći ovaj [Učenje Put](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Saznajte više o odgovornoj umjetnoj inteligenciji prateći ovaj [put učenja](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsoftov pristup odgovornoj umjetnoj inteligenciji](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoftov pristup odgovornoj umjetnoj inteligenciji")
+[![Microsoftov pristup odgovornoj umjetnoj inteligenciji](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Kliknite sliku gore za video: Microsoftov pristup odgovornoj umjetnoj inteligenciji
+> 🎥 Kliknite gornju sliku da biste pogledali videozapis: Microsoftov pristup odgovornoj umjetnoj inteligenciji
 
 ## Pravednost
 
-AI sustavi trebaju uvijek jednako tretirati sve i izbjegavati da utječu na slične skupine ljudi različito. Na primjer, kad AI sustavi daju smjernice o medicinskom tretmanu, zahtjevima za kredit ili zapošljavanju, trebali bi donositi iste preporuke svima sa sličnim simptomima, financijskim okolnostima ili profesionalnim kvalifikacijama. Svaki od nas kao ljudi nosi naslijeđene predrasude koje utječu na naše odluke i postupke. Te se predrasude mogu očitovati u podacima koje koristimo za treniranje AI sustava. Takve manipulacije ponekad mogu nastati nenamjerno. Često je teško svjesno znati kada uvodite pristranost u podatke.
+Sustavi umjetne inteligencije trebali bi se prema svima odnositi pravedno i izbjegavati različit utjecaj na slične skupine ljudi. Primjerice, pri davanju preporuka o liječenju, zahtjevima za kredit ili zapošljavanju, sustavi umjetne inteligencije trebali bi davati jednake preporuke svima sa sličnim simptomima, financijskim okolnostima ili stručnim kvalifikacijama. Svatko od nas nosi naslijeđene predrasude koje utječu na naše odluke i postupke. Te predrasude mogu biti prisutne u podacima koje upotrebljavamo za treniranje sustava umjetne inteligencije. Takva pristranost ponekad se može pojaviti nenamjerno. Često je teško svjesno prepoznati da unosite pristranost u podatke. 
 
-**„Nepravednost“** obuhvaća negativne utjecaje ili „štete“ za skupinu ljudi, poput onih definiranih po rasi, spolu, dobi ili statusu invaliditeta. Glavne štete povezane s pravednošću mogu se klasificirati kao:
+**“Nepravednost”** obuhvaća negativne učinke ili „štetu” za skupinu ljudi, primjerice definiranu rasom, rodom, dobi ili invaliditetom. Glavne štetne posljedice povezane s pravednošću mogu se razvrstati u sljedeće kategorije: 
 
-- **Dodjela**, ako je na primjer favoritiziran spol ili etnička pripadnost nad drugima.
-- **Kvaliteta usluge**. Ako trenirate podatke za jedan specifičan scenarij, dok je stvarnost mnogo kompleksnija, to dovodi do lošeg performansa usluge. Na primjer, dozirnik tekućeg sapuna koji nije mogao prepoznati ljude tamnije kože. [Referenca](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Ograničavanje**. Nepravedno kritizirati i nalijepiti etiketu nečemu ili nekome. Na primjer, tehnologija označavanja slika poznata je po pogrešnom označavanju slika ljudi tamnije kože kao gorile.
-- **Prevelika ili premala zastupljenost**. Ideja je da određena skupina nije vidljiva u određenom profesijom, a svaki servis ili funkcija koji to dalje promiče doprinosi šteti.
-- **Stereotipiziranje**. Povezivanje određene skupine s unaprijed pridruženim atributima. Na primjer, sustav za prijevod jezika između engleskog i turskog može imati netočnosti zbog riječi koje stereotipno povezuje sa spolom.
+- **Raspodjela**, primjerice, ako se jednom rodu ili etničkoj skupini daje prednost pred drugom.
+- **Kvaliteta usluge**. Ako podatke trenirate za jedan određeni scenarij, a stvarnost je mnogo složenija, usluga će loše funkcionirati. Primjerice, dozator sapuna koji kao da nije mogao prepoznati osobe tamne puti. [Referenca](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Omalovažavanje**. Nepravedno kritizirati i označiti nešto ili nekoga. Primjerice, tehnologija za označavanje slika ozloglašeno je pogrešno označila slike osoba tamne puti kao slike gorila.
+- **Prekomjerna ili nedovoljna zastupljenost**. Riječ je o tome da se određena skupina ne povezuje s određenim zanimanjem, a svaka usluga ili funkcija koja to nastavlja promicati pridonosi šteti.
+- **Stereotipiziranje**. Povezivanje određene skupine s unaprijed pripisanim osobinama. Primjerice, sustav za prevođenje između engleskog i turskog može biti netočan zbog riječi koje se stereotipno povezuju s rodom.
 
 ![prijevod na turski](../../../../translated_images/hr/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
 > prijevod na turski
@@ -48,109 +48,109 @@ AI sustavi trebaju uvijek jednako tretirati sve i izbjegavati da utječu na sli�
 ![prijevod natrag na engleski](../../../../translated_images/hr/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > prijevod natrag na engleski
 
-Pri dizajniranju i testiranju AI sustava, trebamo osigurati da je AI pravedan i da nije programiran za donošenje pristranih ili diskriminatornih odluka, što je i ljudima zabranjeno. Jamčenje pravednosti u AI i strojnome učenju ostaje složen sociotehnički izazov.
+Pri osmišljavanju i testiranju sustava umjetne inteligencije moramo osigurati da budu pravedni i da nisu programirani donositi pristrane ili diskriminirajuće odluke, kakve ni ljudima nije dopušteno donositi. Osiguravanje pravednosti u umjetnoj inteligenciji i strojnom učenju i dalje je složen sociotehnički izazov. 
 
 ### Pouzdanost i sigurnost
 
-Za izgradnju povjerenja AI sustavi moraju biti pouzdani, sigurni i dosljedni u normalnim i neočekivanim uvjetima. Važno je znati kako će se AI sustavi ponašati u različitim situacijama, posebno kad su odstupanja u pitanju. Pri izgradnji AI rješenja treba posvetiti značajnu pažnju kako se nositi sa širokim rasponom okolnosti koje AI rješenja mogu susresti. Na primjer, samovozeći automobil mora staviti sigurnost ljudi kao najvažniji prioritet. Kao rezultat, AI koji upravlja automobilom mora uzeti u obzir sve moguće scenarije na koje automobil može naići, poput noći, oluja ili snježnih mećava, djece koja trče preko ulice, kućnih ljubimaca, radova na cesti itd. Koliko dobro AI sustav može pouzdano i sigurno podnijeti širok raspon uvjeta odražava razinu anticipacije koju je znanstvenik za podatke ili AI programer uzeo u obzir tijekom dizajna ili ispitivanja sustava.
+Da bi se izgradilo povjerenje, sustavi umjetne inteligencije moraju biti pouzdani, sigurni i dosljedni u uobičajenim i neočekivanim okolnostima. Važno je znati kako će se sustavi umjetne inteligencije ponašati u raznim situacijama, osobito u slučaju odstupajućih vrijednosti. Pri izradi rješenja umjetne inteligencije potrebno je znatnu pozornost posvetiti tome kako obraditi širok raspon okolnosti s kojima bi se ta rješenja mogla susresti. Primjerice, samovozeći automobil mora sigurnost ljudi staviti na prvo mjesto. Stoga umjetna inteligencija koja upravlja automobilom mora uzeti u obzir sve moguće scenarije s kojima bi se automobil mogao susresti, primjerice noć, grmljavinsko nevrijeme ili mećavu, djecu koja trče preko ceste, kućne ljubimce, radove na cesti i slično. To koliko pouzdano i sigurno sustav umjetne inteligencije može raditi u širokom rasponu uvjeta odražava koliko su podatkovni znanstvenik ili razvojni inženjer umjetne inteligencije predvidjeli tijekom osmišljavanja ili testiranja sustava.  
 
-> [🎥 Kliknite ovdje za video: Pouzdanost i sigurnost u AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Kliknite ovdje da biste pogledali videozapis: Pouzdanost i sigurnost umjetne inteligencije](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
-### Uključenost
+### Uključivost
 
-AI sustavi trebaju biti dizajnirani da angažiraju i osnaže sve. Prilikom dizajniranja i implementacije AI sustava, znanstvenici za podatke i AI programeri identificiraju i rješavaju moguće prepreke u sustavu koje bi nenamjerno mogle isključiti ljude. Na primjer, postoji 1 milijarda ljudi s invaliditetom širom svijeta. S napretkom AI, oni mogu lakše pristupiti širokom rasponu informacija i mogućnosti u svakodnevnom životu. Rješavanjem prepreka stvaraju se prilike za inovacije i razvoj AI proizvoda s boljim iskustvima koja koriste svima.
+Sustavi umjetne inteligencije trebali bi biti osmišljeni tako da uključe i osnaže sve ljude. Pri osmišljavanju i implementaciji sustava umjetne inteligencije podatkovni znanstvenici i razvojni inženjeri umjetne inteligencije prepoznaju i uklanjaju moguće prepreke u sustavu koje bi mogle nenamjerno isključiti neke ljude. Primjerice, u svijetu živi milijarda osoba s invaliditetom. Zahvaljujući napretku umjetne inteligencije, one u svakodnevnom životu mogu lakše pristupiti širokom rasponu informacija i prilika. Uklanjanjem prepreka stvaraju se prilike za inovacije i razvoj proizvoda umjetne inteligencije koji pružaju bolje iskustvo i koriste svima. 
 
-> [🎥 Kliknite ovdje za video: Uključenost u AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Kliknite ovdje da biste pogledali videozapis: Uključivost u umjetnoj inteligenciji](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Sigurnost i privatnost
+### Sigurnost i privatnost 
 
-AI sustavi trebaju biti sigurni i poštivati privatnost ljudi. Ljudi manje vjeruju sustavima koji ugrožavaju njihovu privatnost, informacije ili živote. Prilikom treniranja modela strojnog učenja oslanjamo se na podatke da bismo postigli najbolje rezultate. Pri tome je važno uzeti u obzir podrijetlo podataka i integritet. Na primjer, jesu li podaci uneseni od strane korisnika ili su javno dostupni? Nadalje, tijekom rada s podacima, ključno je razvijati AI sustave koji mogu zaštititi povjerljive informacije i odoljeti napadima. Kako AI postaje sve rašireniji, zaštita privatnosti i osiguranje važnih osobnih i poslovnih informacija postaju sve kritičniji i složeniji zadaci. Problemi privatnosti i sigurnosti podataka zahtijevaju posebnu pozornost u AI jer je pristup podacima od ključne važnosti za AI sustave da bi mogli donositi točne i informirane prognoze i odluke o ljudima.
+Sustavi umjetne inteligencije trebali bi biti sigurni i poštovati privatnost ljudi. Ljudi manje vjeruju sustavima koji ugrožavaju njihovu privatnost, informacije ili živote. Pri treniranju modela strojnog učenja oslanjamo se na podatke kako bismo postigli najbolje rezultate. Pritom moramo uzeti u obzir podrijetlo i cjelovitost podataka. Primjerice, je li podatke dostavio korisnik ili su javno dostupni? Nadalje, pri radu s podacima ključno je razviti sustave umjetne inteligencije koji mogu zaštititi povjerljive informacije i oduprijeti se napadima. Kako umjetna inteligencija postaje sve raširenija, zaštita privatnosti i važnih osobnih i poslovnih informacija postaje sve nužnija i složenija. Pitanjima privatnosti i sigurnosti podataka u području umjetne inteligencije treba posvetiti posebnu pozornost jer je pristup podacima ključan za to da sustavi umjetne inteligencije donose točna i informirana predviđanja i odluke o ljudima. 
 
-> [🎥 Kliknite ovdje za video: Sigurnost u AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Kliknite ovdje da biste pogledali videozapis: Sigurnost u umjetnoj inteligenciji](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Kao industrija napravili smo značajan napredak u području privatnosti i sigurnosti, osobito potaknut propisima poput GDPR-a (Opća uredba o zaštiti podataka).
-- No, s AI sustavima moramo priznati napetost između potrebe za više osobnih podataka da bi sustavi bili osobniji i učinkovitiji – i privatnosti.
-- Baš kao i s pojavom povezanih računala i interneta, i s AI-jem vidimo snažan porast sigurnosnih problema povezanih s AI.
-- Istovremeno, vidjeli smo da se AI koristi za poboljšanje sigurnosti. Na primjer, većina modernih antivirusnih skenera danas koristi AI heuristiku.
-- Moramo osigurati da naši procesi znanosti o podacima skladno pomiješaju s najnovijim praksama privatnosti i sigurnosti.
+- Kao industrija ostvarili smo znatan napredak u području privatnosti i sigurnosti, ponajviše zahvaljujući propisima kao što je GDPR (Opća uredba o zaštiti podataka). 
+- Ipak, kod sustava umjetne inteligencije moramo uvažiti napetost između potrebe za većom količinom osobnih podataka kako bi sustavi bili personaliziraniji i učinkovitiji te potrebe za zaštitom privatnosti. 
+- Kao i u vrijeme pojave povezanih računala i interneta, i sada bilježimo nagli porast broja sigurnosnih problema povezanih s umjetnom inteligencijom. 
+- Istodobno smo vidjeli kako se umjetna inteligencija upotrebljava za poboljšanje sigurnosti. Primjerice, većina suvremenih antivirusnih programa danas se temelji na heuristici umjetne inteligencije. 
+- Moramo osigurati da naši procesi znanosti o podacima budu usklađeni s najnovijim praksama zaštite privatnosti i sigurnosti. 
 
 
 ### Transparentnost
-AI sustavi trebaju biti razumljivi. Ključni dio transparentnosti je objašnjenje ponašanja AI sustava i njihovih komponenti. Poboljšanje razumijevanja AI sustava zahtijeva da dionici shvate kako i zašto sustavi funkcioniraju kako bi mogli identificirati moguće probleme s izvedbom, sigurnosne i privatnosne zabrinutosti, pristranosti, isključujuće prakse ili nepredviđene rezultate. Također vjerujemo da oni koji koriste AI sustave trebaju biti iskreni i otvoreni o tome kada, zašto i kako ih odluče koristiti kao i o ograničenjima sustava koje koriste. Na primjer, ako banka upotrebljava AI sustav za podršku u odlučivanju o potrošačkim kreditima, važno je pregledati rezultate i razumjeti koji podaci utječu na preporuke sustava. Vlade počinju regulirati AI u različitim industrijama, stoga znanstvenici za podatke i organizacije moraju objasniti zadovoljava li AI sustav regulatorne zahtjeve, osobito ako postoji neželjeni ishod.
+Sustavi umjetne inteligencije trebali bi biti razumljivi. Ključan dio transparentnosti jest objašnjavanje ponašanja sustava umjetne inteligencije i njihovih komponenti. Bolje razumijevanje sustava umjetne inteligencije zahtijeva da dionici shvate kako i zašto ti sustavi funkcioniraju, kako bi mogli prepoznati moguće probleme s učinkom, probleme sigurnosti i privatnosti, pristranost, prakse isključivanja ili neželjene rezultate. Smatramo i da bi korisnici sustava umjetne inteligencije trebali otvoreno i iskreno navesti kada, zašto i kako ih odlučuju primjenjivati, kao i koja su ograničenja sustava kojima se koriste. Primjerice, ako banka upotrebljava sustav umjetne inteligencije za podršku pri donošenju odluka o kreditiranju potrošača, važno je provjeriti rezultate i razumjeti koji podaci utječu na preporuke sustava. Vlade počinju regulirati umjetnu inteligenciju u raznim industrijama, pa podatkovni znanstvenici i organizacije moraju objasniti ispunjava li sustav umjetne inteligencije regulatorne zahtjeve, osobito ako dođe do neželjenog ishoda. 
 
-> [🎥 Kliknite ovdje za video: Transparentnost u AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Kliknite ovdje da biste pogledali videozapis: Transparentnost u umjetnoj inteligenciji](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Budući da su AI sustavi tako složeni, teško je razumjeti kako funkcioniraju i protumačiti rezultate.
-- Ovaj nedostatak razumijevanja utječe na način na koji se ti sustavi upravljaju, operacionaliziraju i dokumentiraju.
-- Još važnije, ovaj nedostatak razumijevanja utječe na odluke donošene uporabom rezultata koje ti sustavi proizvode.
+- Budući da su sustavi umjetne inteligencije vrlo složeni, teško je razumjeti njihov rad i protumačiti rezultate. 
+- Taj nedostatak razumijevanja utječe na način upravljanja tim sustavima, njihove operativne primjene i dokumentiranja. 
+- Još važnije, taj nedostatak razumijevanja utječe na odluke koje se donose na temelju rezultata tih sustava. 
 
-### Odgovornost
+### Odgovornost 
  
-Ljudi koji dizajniraju i implementiraju AI sustave moraju biti odgovorni za način na koji njihovi sustavi funkcioniraju. Potreba za odgovornošću posebno je važna kod osjetljivih tehnologija poput prepoznavanja lica. Nedavno je narasla potražnja za tehnologijom prepoznavanja lica, osobito od strane policijskih organizacija koje vide potencijal te tehnologije u primjenama kao što je pronalaženje nestale djece. Međutim, te se tehnologije mogu potencijalno koristiti od strane vlade da ugroze temeljne slobode građana, na primjer omogućavanjem kontinuiranog nadzora određenih osoba. Stoga znanstvenici za podatke i organizacije moraju biti odgovorni za to kako njihov AI sustav utječe na pojedince ili društvo.
+Osobe koje osmišljavaju i primjenjuju sustave umjetne inteligencije moraju odgovarati za njihov rad. Odgovornost je osobito važna kod tehnologija za osjetljive primjene, kao što je prepoznavanje lica. U posljednje vrijeme raste potražnja za tehnologijom prepoznavanja lica, osobito među tijelima za provedbu zakona koja u toj tehnologiji vide mogućnost primjene, primjerice za pronalaženje nestale djece. Međutim, vlada bi te tehnologije mogla upotrijebiti na način koji ugrožava temeljne slobode svojih građana, primjerice omogućavanjem neprekidnog nadzora određenih osoba. Stoga podatkovni znanstvenici i organizacije moraju preuzeti odgovornost za utjecaj svojih sustava umjetne inteligencije na pojedince i društvo.
 
-[![Vodeći istraživač AI upozorava na masovni nadzor kroz prepoznavanje lica](../../../../translated_images/hr/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoftov pristup odgovornoj umjetnoj inteligenciji")
+[![Vodeći istraživač umjetne inteligencije upozorava na masovni nadzor putem prepoznavanja lica](../../../../translated_images/hr/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Kliknite sliku gore za video: Upozorenja o masovnom nadzoru putem prepoznavanja lica
+> 🎥 Kliknite gornju sliku da biste pogledali videozapis: Upozorenja na masovni nadzor putem prepoznavanja lica 
 
-Najvažnije pitanje za naše generacije, kao prve generacije koje uvode AI u društvo, jest kako osigurati da računala ostanu odgovorna ljudima i kako osigurati da ljudi koji ih dizajniraju ostanu odgovorni prema svima ostalima.
+U konačnici, jedno od najvećih pitanja za naš naraštaj, prvi naraštaj koji uvodi umjetnu inteligenciju u društvo, jest kako osigurati da računala i dalje odgovaraju ljudima te da osobe koje ih osmišljavaju odgovaraju svima ostalima.
 
-## Procjena utjecaja
+## Procjena utjecaja 
 
-Prije treniranja modela strojnog učenja važno je provesti procjenu utjecaja kako biste razumjeli svrhu AI sustava; koja je namjeravana uporaba; gdje će se primijeniti; i tko će komunicirati sa sustavom. To je korisno za recenzente ili testere koji ocjenjuju sustav da znaju koje čimbenike uzeti u obzir kod identificiranja potencijalnih rizika i očekivanih posljedica.
+Prije treniranja modela strojnog učenja važno je provesti procjenu utjecaja kako bi se razumjela svrha sustava umjetne inteligencije, njegova namjena, mjesto primjene i osobe koje će s njim komunicirati. To pomaže procjenitelj(ima) ili ispitivačima koji procjenjuju sustav da znaju koje čimbenike uzeti u obzir pri utvrđivanju mogućih rizika i očekivanih posljedica.
 
-Sljedeća su područja fokusa pri provođenju procjene utjecaja:
+Pri procjeni utjecaja pozornost se usmjerava na sljedeća područja:
 
-* **Negativan utjecaj na pojedince**. Svijest o bilo kakvim ograničenjima ili zahtjevima, nedozvoljenoj uporabi ili poznatim ograničenjima koja ograničavaju izvedbu sustava presudna je za osiguranje da se sustav ne koristi na način koji bi mogao nanijeti štetu pojedincima.
-* **Zahtjevi za podatke**. Razumijevanje načina i mjesta upotrebe podataka u sustavu omogućuje recenzentima da istraže sve zahtjeve vezane za podatke za koje trebate biti svjesni (npr. propise GDPR-a ili HIPAA-e). Također provjerite je li izvor ili količina podataka dovoljna za treniranje.
-* **Sažetak utjecaja**. Prikupite popis potencijalnih šteta koje bi mogle nastati uporabom sustava. Tijekom životnog ciklusa strojnog učenja provjeravajte jesu li identificirani problemi otklonjeni ili riješeni.
-* **Primjenjivi ciljevi** za svaki od šest temeljnih principa. Procijenite zadovoljavaju li se ciljevi svakog principa i postoje li praznine.
-
-
-## Otklanjanje grešaka uz odgovornu umjetnu inteligenciju
-
-Slično kao i otklanjanje pogrešaka u softverskoj aplikaciji, otklanjanje pogrešaka u AI sustavu je potreban proces identificiranja i rješavanja problema u sustavu. Postoji mnogo čimbenika koji mogu utjecati da model ne radi kako se očekuje ili odgovorno. Većina tradicionalnih metrika modela za performanse su kvantitativni agregati izvedbe modela, što nije dovoljno da se analizira kako model krši principe odgovorne umjetne inteligencije. Nadalje, model strojnog učenja je crna kutija što otežava razumijevanje što uzrokuje njegov ishod ili pružanje objašnjenja kad pogriješi. Kasnije u ovom tečaju naučit ćemo kako koristiti nadzornu ploču Responsible AI za pomoć pri otklanjanju pogrešaka u AI sustavima. Nadzorna ploča pruža cjeloviti alat za znanstvenike podataka i AI programere za:
-
-* **Analizu pogrešaka**. Za identifikaciju distribucije pogrešaka modela koje mogu utjecati na pravednost ili pouzdanost sustava.
-* **Pregled modela**. Za otkrivanje gdje postoje razlike u izvedbi modela u različitim skupinama podataka.
-* **Analizu podataka**. Za razumijevanje raspodjele podataka i identifikaciju moguće pristranosti u podacima koja može uzrokovati probleme pravednosti, uključenosti i pouzdanosti.
-* **Tumačenje modela**. Za razumijevanje što utječe ili određuje predviđanja modela. To pomaže u objašnjavanju ponašanja modela, što je važno za transparentnost i odgovornost.
+* **Nepovoljan utjecaj na pojedince**.  Svijest o svim ograničenjima ili zahtjevima, nepodržanim načinima uporabe ili poznatim ograničenjima koja narušavaju rad sustava ključna je za osiguravanje da se sustav ne upotrebljava na način koji bi mogao naštetiti pojedincima.
+* **Zahtjevi za podacima**.  Razumijevanje načina i mjesta na kojem će sustav upotrebljavati podatke omogućuje procjeniteljima da razmotre zahtjeve za podacima koje treba uzeti u obzir (npr. propisi o podacima GDPR-a ili HIPAA-e). Osim toga, provjerite jesu li izvor ili količina podataka dovoljni za treniranje.
+* **Sažetak utjecaja**.  Prikupite popis mogućih štetnih posljedica koje bi mogle proizaći iz uporabe sustava. Tijekom životnog ciklusa strojnog učenja provjeravajte jesu li utvrđeni problemi ublaženi ili riješeni.
+* **Primjenjivi ciljevi** za svako od šest temeljnih načela. Procijenite jesu li ispunjeni ciljevi svakog načela i postoje li nedostaci.
 
 
-## 🚀 Izazov
+## Otklanjanje pogrešaka uz odgovornu umjetnu inteligenciju  
+
+Kao i kod otklanjanja pogrešaka u softverskoj aplikaciji, otklanjanje pogrešaka u sustavu umjetne inteligencije nužan je postupak prepoznavanja i rješavanja problema u sustavu. Mnogi čimbenici mogu uzrokovati da model ne radi očekivano ili odgovorno. Većina tradicionalnih mjera učinkovitosti modela predstavlja kvantitativne zbirne pokazatelje njegove učinkovitosti, koji nisu dovoljni za analizu načina na koji model krši načela odgovorne umjetne inteligencije. Osim toga, model strojnog učenja crna je kutija, zbog čega je teško razumjeti što određuje njegov rezultat ili objasniti pogrešku. Kasnije na ovom tečaju naučit ćemo kako upotrijebiti nadzornu ploču odgovorne umjetne inteligencije za otklanjanje pogrešaka u sustavima umjetne inteligencije. Nadzorna ploča podatkovnim znanstvenicima i razvojnim inženjerima umjetne inteligencije pruža cjelovit alat za:
+
+* **Analizu pogrešaka**.  Prepoznavanje raspodjele pogrešaka modela koje mogu utjecati na pravednost ili pouzdanost sustava.
+* **Pregled modela**. Otkrivanje razlika u učinkovitosti modela među skupinama podataka.
+* **Analizu podataka**.  Razumijevanje raspodjele podataka i prepoznavanje moguće pristranosti u podacima koja bi mogla dovesti do problema s pravednošću, uključivošću i pouzdanošću.
+* **Interpretabilnost modela**. Razumijevanje čimbenika koji utječu na predviđanja modela. To pomaže objasniti ponašanje modela, što je važno za transparentnost i odgovornost.
+
+
+## 🚀 Izazov 
  
-Kako bismo spriječili da se štete uopće pojave, trebali bismo:
+Kako bismo spriječili pojavu štetnih posljedica, trebali bismo: 
 
-- imati raznolikost u pozadinama i perspektivama među ljudima koji rade na sustavima
-- ulagati u skupove podataka koji odražavaju raznolikost našeg društva
-- razvijati bolje metode tijekom cijelog životnog ciklusa strojnog učenja za otkrivanje i ispravljanje neodgovorne umjetne inteligencije kad se pojavi
+- osigurati raznolikost iskustava i perspektiva među osobama koje rade na sustavima 
+- ulagati u skupove podataka koji odražavaju raznolikost našeg društva 
+- razviti bolje metode za otkrivanje i ispravljanje neodgovorne umjetne inteligencije tijekom cijelog životnog ciklusa strojnog učenja 
 
-Razmislite o stvarnim scenarijima u kojima je nepouzdana izvedba modela očita u izgradnji i uporabi modela. Što još bismo trebali uzeti u obzir?
+Razmislite o stvarnim scenarijima u kojima je nepouzdanost modela očita tijekom izrade i uporabe modela. Što bismo još trebali uzeti u obzir? 
 
-## [Post-ispitni kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Pregled & Samostalno učenje
+## Ponavljanje i samostalno učenje 
  
-U ovoj ste lekciji naučili neke osnove pojmova pravednosti i nepravednosti u strojnome učenju.
+U ovoj ste lekciji naučili osnove pojmova pravednosti i nepravednosti u strojnom učenju.  
  
-Pogledajte ovaj radionicu za detaljniji uvid u teme:
+Pogledajte ovu radionicu kako biste bolje upoznali te teme: 
 
-- U potrazi za odgovornom umjetnom inteligencijom: Primjena principa u praksi, Besmira Nushi, Mehrnoosh Sameki i Amit Sharma
+- U potrazi za odgovornom umjetnom inteligencijom: Primjena načela u praksi, autorice i autori Besmira Nushi, Mehrnoosh Sameki i Amit Sharma
 
-[![Responsible AI Toolbox: Open-source okvir za izgradnju odgovorne AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Open-source okvir za izgradnju odgovorne AI")
+[![RAI Toolbox: okvir otvorenog koda za razvoj odgovorne umjetne inteligencije](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Kliknite na gornju sliku za video: RAI Toolbox: Open-source okvir za izgradnju odgovorne AI autorica Besmira Nushi, Mehrnoosh Sameki i Amit Sharma
+> 🎥 Kliknite gornju sliku za videozapis: RAI Toolbox: okvir otvorenog koda za razvoj odgovorne umjetne inteligencije autora Besmire Nushi, Mehrnoosh Sameki i Amita Sharme
 
-Također, pročitajte: 
+Pročitajte i: 
 
-- Microsoftov RAI centar resursa: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Microsoftov centar resursa za odgovornu umjetnu inteligenciju: [Resursi za odgovornu umjetnu inteligenciju – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsoftova istraživačka skupina FATE: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- Microsoftova istraživačka skupina FATE: [FATE: pravednost, odgovornost, transparentnost i etika u umjetnoj inteligenciji – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 RAI Toolbox: 
 
-- [Responsible AI Toolbox GitHub repozitorij](https://github.com/microsoft/responsible-ai-toolbox)
+- [GitHubovo spremište Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox)
 
-Pročitajte o alatima Azure Machine Learning za osiguranje pravičnosti:
+Pročitajte o alatima usluge Azure Machine Learning za osiguravanje pravednosti:
 
 - [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 

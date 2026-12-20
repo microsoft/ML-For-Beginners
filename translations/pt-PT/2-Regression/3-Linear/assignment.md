@@ -1,16 +1,18 @@
-# Criar um Modelo de Regressão
+# Criar um modelo de regressão
 
 ## Instruções
 
-Nesta lição, foi mostrado como construir um modelo utilizando Regressão Linear e Polinomial. Com base nesse conhecimento, encontre um conjunto de dados ou utilize um dos conjuntos integrados do Scikit-learn para criar um novo modelo. Explique no seu notebook por que escolheu a técnica utilizada e demonstre a precisão do seu modelo. Caso não seja preciso, explique o motivo.
+Nesta lição, aprendeu a criar um modelo usando regressão linear e polinomial. Com base nestes conhecimentos, encontre um conjunto de dados ou use um dos conjuntos de dados integrados do Scikit-learn para criar um novo modelo. Explique no seu notebook por que motivo escolheu a técnica utilizada e demonstre a precisão do seu modelo. Se não for preciso, explique porquê.
 
 ## Rubrica
 
-| Critério | Exemplar                                                    | Adequado                   | Precisa de Melhorias            |
-| -------- | ----------------------------------------------------------- | -------------------------- | -------------------------------- |
-|          | apresenta um notebook completo com uma solução bem documentada | a solução está incompleta  | a solução apresenta falhas ou erros |
+| Critérios | Excelente                                                    | Adequado                   | Necessita de melhorias               |
+| -------- | ------------------------------------------------------------ | -------------------------- | ------------------------------- |
+|          | apresenta um notebook completo com uma solução bem documentada | a solução está incompleta | a solução é incorreta ou contém erros |
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

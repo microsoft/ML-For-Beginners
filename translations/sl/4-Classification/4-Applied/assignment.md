@@ -1,16 +1,18 @@
-# Ustvari priporočilni sistem
+# Izdelajte sistem priporočil
 
 ## Navodila
 
-Glede na vaje v tej lekciji zdaj veste, kako zgraditi spletno aplikacijo na osnovi JavaScripta z uporabo Onnx Runtime in pretvorjenega Onnx modela. Poskusite ustvariti nov priporočilni sistem z uporabo podatkov iz teh lekcij ali drugih virov (prosimo, navedite vir). Morda bi lahko ustvarili priporočilni sistem za hišne ljubljenčke glede na različne osebnostne lastnosti ali priporočilni sistem za glasbene žanre glede na razpoloženje osebe. Bodite ustvarjalni!
+Na podlagi vaj v tej lekciji zdaj veste, kako izdelati spletno aplikacijo, ki temelji na JavaScriptu, z uporabo Onnx Runtime in pretvorjenega modela Onnx. Preizkusite izdelavo novega sistema priporočil s podatki iz teh lekcij ali iz drugih virov (prosimo, navedite vir). Morda boste ustvarili sistem priporočil za hišne ljubljenčke na podlagi različnih osebnostnih lastnosti ali sistem priporočil za glasbene zvrsti na podlagi razpoloženja osebe. Bodite ustvarjalni!
 
-## Merila
+## Merila ocenjevanja
 
-| Merilo  | Odlično                                                                  | Zadostno                             | Potrebno izboljšanje              |
-| -------- | ----------------------------------------------------------------------- | ------------------------------------ | --------------------------------- |
-|          | Predstavljena sta spletna aplikacija in zvezek, oba dobro dokumentirana in delujoča | Eden od teh dveh manjka ali ima pomanjkljivosti | Oba manjkata ali imata pomanjkljivosti |
+| Merila | Odlično                                                              | Zadovoljivo                              | Potrebne so izboljšave                 |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
+|          | Predstavljena sta spletna aplikacija in zvezek; oba sta dobro dokumentirana in delujoča | Eno od teh dveh manjka ali ima pomanjkljivosti | Oboje manjka ali ima pomanjkljivosti |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

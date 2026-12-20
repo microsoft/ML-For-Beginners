@@ -2,19 +2,20 @@
 
 ## Pokyny [^1]
 
-Nyní, když jste vytvořili model SVR, vytvořte nový s čerstvými daty (vyzkoušejte jeden z [těchto datasetů od Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Označte svou práci v notebooku, vizualizujte data a svůj model a otestujte jeho přesnost pomocí vhodných grafů a MAPE. Také zkuste upravit různé hyperparametry a použít různé hodnoty pro časové kroky.
+Nyní, když jste vytvořili model SVR, vytvořte nový s novými daty (zkuste jednu z [těchto datových sad z Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Svou práci okomentujte v notebooku, vizualizujte data i svůj model a otestujte jeho přesnost pomocí vhodných grafů a MAPE. Zkuste také upravit různé hyperparametry a použít různé hodnoty pro časové kroky.
+## Hodnoticí kritéria [^1]
 
-## Hodnotící kritéria [^1]
-
-| Kritéria | Vynikající                                                  | Přiměřené                                                | Vyžaduje zlepšení                  |
-| -------- | ----------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------- |
-|          | Notebook je prezentován s vytvořeným, otestovaným a vysvětleným modelem SVR, včetně vizualizací a uvedené přesnosti. | Notebook je prezentován bez anotací nebo obsahuje chyby. | Je prezentován neúplný notebook.  |
-
+| Kritéria | Výborně                                                    | Dostatečně                                                  | Je třeba zlepšit                   |
+| -------- | ------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------- |
+|          | Je předložen notebook s vytvořeným a otestovaným modelem SVR, který je vysvětlen pomocí vizualizací a jehož přesnost je uvedena. | Předložený notebook není opatřen komentáři nebo obsahuje chyby. | Je předložen neúplný notebook. |
 
 
-[^1]:Text v této sekci byl založen na [zadání z ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md)
+
+[^1]:Text v této části vychází ze [zadání k ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

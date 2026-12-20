@@ -1,31 +1,31 @@
-# Makine öğrenimi için kümeleme modelleri
+# Makine öğrenmesi için kümeleme modelleri
 
-Kümeleme, nesnelerin birbirine benzeyenlerini bulup bunları kümeler adı verilen gruplara ayırmayı amaçlayan bir makine öğrenimi görevidir. Kümelemeyi makine öğrenimindeki diğer yaklaşımlardan ayıran özellik, her şeyin otomatik olarak gerçekleşmesidir; aslında, denetlenmiş öğrenmenin tam tersi olduğu söylenebilir.
+Kümeleme, birbirine benzeyen nesneleri bulup bunları küme adı verilen gruplara ayırmayı amaçlayan bir makine öğrenmesi görevidir. Kümelemeyi diğer makine öğrenmesi yaklaşımlarından ayıran şey, işlemlerin otomatik olarak gerçekleşmesidir; hatta bunun denetimli öğrenmenin tam tersi olduğunu söylemek yanlış olmaz.
 
-## Bölgesel konu: Nijeryalı izleyicinin müzik zevklerine yönelik kümeleme modelleri 🎧
+## Bölgesel konu: Nijeryalı dinleyicilerin müzik zevkine yönelik kümeleme modelleri 🎧
 
-Nijerya’nın çeşitli izleyicileri farklı müzik zevklerine sahiptir. Spotify'dan toplanan verileri kullanarak (bu makaleden esinlenilmiştir [this article](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), Nijerya’da popüler olan bazı müziklere bakalım. Bu veri seti çeşitli şarkıların 'danceability' (dans edilebilirlik) puanı, 'acousticness' (akustiklik), ses şiddeti, 'speechiness' (konuşma yoğunluğu), popülerlik ve enerji gibi verilerini içerir. Bu verideki desenleri keşfetmek ilginç olacak!
+Nijerya'nın çeşitli dinleyici kitlesinin müzik zevkleri de çeşitlidir. Spotify'dan kazınan verileri kullanarak (ilham alarak [bu makaleden](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), Nijerya'da popüler olan bazı müziklere göz atalım. Bu veri kümesinde çeşitli şarkıların “dans edilebilirlik” puanı, “akustiklik” düzeyi, ses yüksekliği, “konuşma içeriği”, popülerliği ve enerjisiyle ilgili veriler bulunuyor. Bu verilerdeki örüntüleri keşfetmek ilginç olacak!
 
 ![Bir pikap](../../../translated_images/tr/turntable.f2b86b13c53302dc.webp)
 
-> Fotoğrafçı <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a>, <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> üzerinden
+> Fotoğraf: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> — <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Bu ders serisinde, kümeleme tekniklerini kullanarak verileri analiz etmenin yeni yollarını keşfedeceksiniz. Kümeleme, özellikle veri setinizde etiket olmadığında çok faydalıdır. Eğer etiketler varsa, önceki derslerde öğrendiğiniz sınıflandırma teknikleri daha faydalı olabilir. Ancak etiketlenmemiş verileri gruplamak istediğiniz durumlarda, kümeleme desenleri keşfetmek için harika bir yöntemdir.
+Bu ders dizisinde, kümeleme tekniklerini kullanarak verileri analiz etmenin yeni yollarını keşfedeceksiniz. Kümeleme, özellikle veri kümenizde etiketler bulunmadığında kullanışlıdır. Etiketler varsa önceki derslerde öğrendiğiniz sınıflandırma teknikleri daha uygun olabilir. Ancak etiketsiz verileri gruplandırmak istediğiniz durumlarda kümeleme, örüntüleri keşfetmek için harika bir yöntemdir.
 
-> Kümeleme modelleriyle çalışmayı öğrenmenize yardımcı olabilecek kullanışlı düşük kodlu araçlar vardır. Bu görev için [Azure ML’yi deneyin](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Kümeleme modelleriyle çalışmayı öğrenmenize yardımcı olabilecek kullanışlı, az kod gerektiren araçlar var. Bu görev için [Azure ML'yi deneyin](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Dersler
 
 1. [Kümelemeye giriş](1-Visualize/README.md)
-2. [K-Ortalamalar kümeleme](2-K-Means/README.md)
+2. [K-Means kümeleme](2-K-Means/README.md)
 
-## Teşekkürler
+## Katkıda bulunanlar
 
-Bu dersler, 🎶 ile [Jen Looper](https://www.twitter.com/jenlooper) tarafından yazılmıştır ve [Rishit Dagli](https://rishit_dagli/) ve [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) tarafından faydalı incelemeler yapılmıştır.
+Bu dersleri 🎶 yazan [Jen Looper](https://www.twitter.com/jenlooper) değerli değerlendirmeleriyle katkıda bulunan [Rishit Dagli](https://twitter.com/rishit_dagli) ve [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[Nijerya Şarkıları](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) veri seti Spotify’dan kazınarak Kaggle’dan sağlanmıştır.
+Nijerya'nın [Şarkıları](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) veri kümesi, Spotify'dan kazınan veriler kullanılarak Kaggle'dan alınmıştır.
 
-Bu dersin hazırlanmasında faydalanılan bazı K-Ortalamalar örnekleri arasında bu [iris keşfi](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), bu [giriş defteri](https://www.kaggle.com/prashant111/k-means-clustering-with-python) ve bu [varsayımsal STK örneği](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering) bulunmaktadır.
+Bu dersin hazırlanmasına yardımcı olan kullanışlı K-Means örnekleri arasında şu [iris incelemesi](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)ile şu [giriş not defteri](https://www.kaggle.com/prashant111/k-means-clustering-with-python)ve artık erişilemeyen, Kaggle kullanıcısı ankandash tarafından hazırlanmış varsayımsal bir STK örneği yer alıyor.
 
 ---
 

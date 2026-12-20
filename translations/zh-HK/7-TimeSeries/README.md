@@ -1,26 +1,26 @@
-# 時間序列預測介紹
+# 時間序列預測簡介
 
-什麼是時間序列預測？它是通過分析過去的趨勢來預測未來事件。
+甚麼是時間序列預測？這是透過分析過去的趨勢，預測未來事件。
 
-## 地區主題：全球電力使用 ✨
+## 地區主題：全球用電量 ✨
 
-在這兩堂課中，您將會接觸到時間序列預測，這是機器學習中一個相對較少人知道的領域，但對產業和商業應用等多個領域卻極為重要。雖然神經網絡可以用來增強這些模型的效用，我們會在傳統機器學習的背景下學習這些模型，因為模型有助於基於過去預測未來的表現。
+在這兩節課中，你將認識時間序列預測。這是機器學習中較少人認識的領域，但在工業、商業應用及其他領域都極具價值。雖然神經網絡可以提升這些模型的效用，但我們會從傳統機器學習的角度研究它們，了解模型如何根據過去的資料預測未來的表現。
 
-我們的區域重點是全球電力使用，這是一個有趣的數據集，用於學習如何根據過去負載的模式預測未來的用電量。您可以看到這類預測在商業環境中非常有幫助。
+我們聚焦探討全球的用電量。這是一個很有趣的資料集，能讓你學習如何根據過去負載的模式，預測未來的用電量。你可以看到，這類預測在商業環境中非常有用。
 
-![electric grid](../../../translated_images/zh-HK/electric-grid.0c21d5214db09ffa.webp)
+![電網](../../../translated_images/zh-HK/electric-grid.0c21d5214db09ffa.webp)
 
-照片由 [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 拍攝，為位於拉賈斯坦邦一條道路上的電力塔，收錄於 [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+相片由 [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 拍攝拉賈斯坦邦道路上的電塔，圖片刊載於 [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## 課程
 
-1. [時間序列預測介紹](1-Introduction/README.md)
+1. [時間序列預測簡介](1-Introduction/README.md)
 2. [建立 ARIMA 時間序列模型](2-ARIMA/README.md)
-3. [建立用於時間序列預測的支持向量回歸器](3-SVR/README.md)
+3. [建立用於時間序列預測的支援向量迴歸器](3-SVR/README.md)
 
-## 致謝
+## 鳴謝
 
-「時間序列預測介紹」由 [Francesca Lazzeri](https://twitter.com/frlazzeri) 和 [Jen Looper](https://twitter.com/jenlooper) 共同編寫並帶來 ⚡️。這些筆記本最初於 [Azure “Deep Learning For Time Series” 倉庫](https://github.com/Azure/DeepLearningForTimeSeriesForecasting)線上發表，最初作者為 Francesca Lazzeri。SVR 課程則由 [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD) 撰寫。
+「時間序列預測簡介」由以下人士與 ⚡️ 一同撰寫： [Francesca Lazzeri](https://twitter.com/frlazzeri) 和 [Jen Looper](https://twitter.com/jenlooper)。這些筆記本最初在以下位置發佈： [Azure「Deep Learning For Time Series」程式碼庫](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) 最初由 Francesca Lazzeri 撰寫。SVR 課程由以下人士撰寫： [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

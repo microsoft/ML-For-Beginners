@@ -1,16 +1,18 @@
-# Przeprowadź wywiad z data scientistem
+# Przeprowadź wywiad z data scientist
 
 ## Instrukcje
 
-W swojej firmie, grupie użytkowników, wśród znajomych lub kolegów ze studiów porozmawiaj z kimś, kto pracuje zawodowo jako data scientist. Napisz krótki tekst (500 słów) o ich codziennych obowiązkach. Czy są specjalistami, czy pracują w modelu "full stack"?
+W swojej firmie, grupie użytkowników lub wśród znajomych czy kolegów ze studiów porozmawiaj z osobą, która zawodowo pracuje jako data scientist. Napisz krótką pracę (500 słów) na temat jej codziennych obowiązków. Czy jest specjalistą, czy pracuje w pełnym zakresie?
 
 ## Kryteria oceny
 
-| Kryteria | Wzorowe                                                                            | Wystarczające                                                     | Wymaga poprawy        |
-| -------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------- |
-|          | Esej o odpowiedniej długości, z przypisanymi źródłami, przedstawiony w formacie .doc | Esej jest słabo przypisany lub krótszy niż wymagana długość       | Esej nie został przedstawiony |
+| Kryteria | Wzorowo                                                                            | Zadowalająco                                                           | Wymaga poprawy     |
+| -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
+|          | Przedstawiono esej o wymaganej długości, z prawidłowo podanymi źródłami, w pliku .doc | Esej ma nieprawidłowo podane źródła lub jest krótszy niż wymagana długość | Nie przedstawiono eseju |
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za źródło autorytatywne. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

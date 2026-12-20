@@ -3,23 +3,23 @@ Attribution-ShareAlike 4.0 International
 =======================================================================
 
 Creative Commons Corporation ("Creative Commons") no be law firm and
-e no dey provide legal services or legal advice. Distribution of
-Creative Commons public licenses no go create lawyer-client or
-any oda kind relationship. Creative Commons dey make their licenses and related
-information available on "as-is" basis. Creative Commons no dey give
-any warranty about their licenses, anything wey dem license under their
+e no dey provide legal service or legal advice. To distribute
+Creative Commons public licenses, e no create lawyer-client or
+any oda kind relationship. Creative Commons dey make im licenses and related
+information available as dem be. Creative Commons no give any
+warranty about im licenses, any material wey dem license under their
 terms and conditions, or any related information. Creative Commons
-no go take any responsibility for any damage wey fit happen from their use to the
-fullest way wey e fit.
+no accept any responsibility for damages wey come from using dem, to the
+fullest extent wey law allow.
 
-How To Use Creative Commons Public Licenses
+How to Use Creative Commons Public Licenses
 
-Creative Commons public licenses dey provide one kind standard terms and
+Creative Commons public licenses provide standard terms and
 conditions wey creators and oda rights holders fit use to share
-their original works of authorship and oda material wey get copyright
-and some oda rights wey the public license talk about below. The
-following things na just for information, no be all of them dem mention, and
-no be part of our licenses.
+original creative works and oda material wey copyright cover
+and certain oda rights wey the public license below specify. The
+following points na for information only, dem no
+cover everything, and dem no form part of our licenses.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -57,92 +57,92 @@ no be part of our licenses.
 Creative Commons Attribution-ShareAlike 4.0 International Public
 License
 
-If you wan use the Licensed Rights (wey we define below), you gats accept and agree
+As You dey use the Licensed Rights (wey dem define below), You accept and agree
 to follow the terms and conditions of this Creative Commons
 Attribution-ShareAlike 4.0 International Public License ("Public
-License"). If dis Public License fit be seen as contract,
-you dey granted the Licensed Rights because you accept these terms and
-conditions, and the Licensor na im dey give you these rights because
-e get benefits as e make the Licensed Material available under these terms and
+License"). To the extent wey person fit interpret this Public License as a
+contract, dem give You the Licensed Rights because You
+accept these terms and conditions, and the Licensor give You
+these rights because the Licensor dey receive benefits from
+making the Licensed Material available under these terms and
 conditions.
 
 
+Section 1 -- Definitions.
 
+  a. Adapted Material mean material wey Copyright and Similar
+     Rights cover, wey come from or base on the Licensed Material
+     and wey translate, alter, arrange, transform,
+     or otherwise modify the Licensed Material in a way wey need
+     permission under the Copyright and Similar Rights wey the
+     Licensor get. For this Public License, if the Licensed
+     Material na musical work, performance, or sound recording,
+     dem always create Adapted Material when dem sync the Licensed Material
+     with moving images according to the timing.
 
-
-     Rights wey e come from or based on the Licensed Material
-     and for which the Licensed Material don get translated, changed,
-     arranged, transformed, or modifay in a way wey need permission
-     under Copyright and Similar Rights wey the
-     Licensor get. For dis Public License, if the Licensed
-     Material na musical work, performance, or sound record,
-     Adapted Material dey always where the Licensed Material
-     dey synched offsides with one moving image at the same time.
-
-
-     and Similar Rights for your contributions to Adapted Material
+  b. Adapter's License mean the license wey You apply to Your Copyright
+     and Similar Rights for Your contributions to Adapted Material,
      according to the terms and conditions of this Public License.
 
+  c. BY-SA Compatible License mean a license wey dey listed for
+     creativecommons.org/compatiblelicenses, and wey Creative
+     Commons approve as basically equal to this Public License.
 
-     creativecommons.org/compatiblelicenses, approved by Creative
-     Commons as basically the same thing as this Public License.
-
-
-     wey nearly relate to copyright including, but no be only,
-     performance, broadcast, sound record, plus Sui Generis Database
-     Rights, no matter how the rights dem dem named or
-     group. For this Public License, the rights
-     wey dey Section 2(b)(1)-(2) no be Copyright and Similar
+  d. Copyright and Similar Rights mean copyright and/or similar rights
+     wey relate closely to copyright, including, but no be only,
+     performance, broadcast, sound recording, and Sui Generis Database
+     Rights, no matter how dem label or
+     classify the rights. For this Public License, the rights
+     wey Section 2 specify(b)(1)-(2) no be Copyright and Similar
      Rights.
 
+  e. Effective Technological Measures mean measures wey, if person no get
+     proper authority, law no allow am to get around, under laws
+     wey fulfill obligations under Article 11 of the WIPO Copyright
+     Treaty wey dem adopt on December 20, 1996, and/or similar international
+     agreements.
 
-     authority, e no fit bypass under law
-     wey dey implement Article 11 of WIPO Copyright
-     Treaty wey dem adopt for December 20, 1996, and/or other
-     international agreements wey be like am.
-
-
+  f. Exceptions and Limitations mean fair use, fair dealing, and/or
      any oda exception or limitation to Copyright and Similar Rights
-     wey fit affect how you fit use the Licensed Material.
+     wey apply to how You use the Licensed Material.
 
-
-     of a Creative Commons Public License. The License Elements for this
+  g. License Elements mean the license features wey dey listed for the name
+     of a Creative Commons Public License. The License Elements of this
      Public License na Attribution and ShareAlike.
 
+  h. Licensed Material mean the artistic or literary work, database,
+     or oda material wey the Licensor put under this Public
+     License.
 
-     or other material wey the Licensor put this Public
-     License on.
+  i. Licensed Rights mean the rights wey dem give You under
+     the terms and conditions of this Public License, wey only cover
+     all Copyright and Similar Rights wey apply to how You use the
+     Licensed Material and wey the Licensor get authority to license.
 
-
-     terms and conditions of this Public License, wey limited to
-     all Copyright and Similar Rights wey apply to how you
-     fit take use the Licensed Material and rights wey the Licensor get power to license.
-
-
+  j. Licensor mean the person(s) or organization(ies) wey dey give rights
      under this Public License.
 
-
-     process wey go need permission under the Licensed Rights, like
+  k. Share mean to provide material to the public by any method or
+     process wey need permission under the Licensed Rights, like
      reproduction, public display, public performance, distribution,
      dissemination, communication, or importation, and to make material
-     available to people such that dem fit access am for any place and time
-     wey dem chos.
+     available to the public, including in ways wey members of the
+     public fit access the material from a place and at a time
+     wey dem choose one by one.
 
-  l. Sui Generis Database Rights mean rights different from copyright
+  l. Sui Generis Database Rights mean rights wey no be copyright
+     wey come from Directive 96/9/EC of the European Parliament and of
+     the Council of 11 March 1996 on the legal protection of databases,
+     as dem don amend am and/or replace am, as well as oda rights wey basically
+     be equal anywhere for the world.
 
-     Council of 11 March 1996 on how to protect database legally,
-     as dem don amend or change am later, plus other rights
-     wey be the same kind anywhere for the world.
-
-  m. You mean the person or group wey dey use the Licensed Rights
-
-
-
+  m. You mean the person or organization wey dey use the Licensed Rights
+     under this Public License. Your get corresponding meaning.
 
 
 Section 2 -- Scope.
 
-a. License grant.
+  a. Grant of license.
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -202,7 +202,7 @@ a. License grant.
           the Licensor or others designated to receive attribution as
           provided in Section 3(a)(1)(A)(i).
 
-b. Other rights.
+  b. Oda rights.
 
        1. Moral rights, such as the right of integrity, are not
           licensed under this Public License, nor are publicity,
@@ -225,10 +225,10 @@ b. Other rights.
 
 Section 3 -- License Conditions.
 
-Your exercise of the Licensed Rights na expressly subject to di
+You fit use the Licensed Rights only if You follow the
 following conditions.
 
-a. Attribution.
+  a. Attribution.
 
        1. If You Share the Licensed Material (including in modified
           form), You must:
@@ -270,7 +270,7 @@ a. Attribution.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-b. ShareAlike.
+  b. ShareAlike.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -292,65 +292,65 @@ b. ShareAlike.
 
 Section 4 -- Sui Generis Database Rights.
 
-If di Licensed Rights include Sui Generis Database Rights wey
-dey apply to Your use of di Licensed Material:
+If the Licensed Rights include Sui Generis Database Rights wey
+apply to how You use the Licensed Material:
 
-a. for make sure say e clear, Section 2(a)(1) dey grant You di right
-   to extract, reuse, reproduce, and Share all or big part
-   of di contents of di database;
+  a. to make am clear, Section 2(a)(1) give You the right
+     to extract, reuse, reproduce, and Share all or a substantial
+     part of the database contents;
 
-b. if You put all or big part of di database
-   contents inside database wey You get Sui Generis Database
-   Rights, then di database wey You get Sui Generis Database
-   Rights (but not di individual contents) na Adapted Material,
+  b. if You put all or a substantial part of the database
+     contents inside a database wey You get Sui Generis Database
+     Rights over, then the database wey You get Sui Generis Database
+     Rights over (but no be the separate contents inside am) na Adapted Material,
 
      including for purposes of Section 3(b); and
-  c. You gats comply with di conditions inside Section 3(a) if You Share
-   all or big part of di contents of di database.
+  c. You must follow the conditions for Section 3(a) if You Share
+     all or a substantial part of the database contents.
 
-For make sure e clear, dis Section 4 dey add join and no
-replace Your obligations under this Public License when di Licensed
-Rights get other Copyright and Similar Rights.
+To make am clear, this Section 4 add to, and no
+replace, Your obligations under this Public License when the Licensed
+Rights include oda Copyright and Similar Rights.
 
 
 Section 5 -- Disclaimer of Warranties and Limitation of Liability.
 
-a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO DI
-   EXTENT POSSIBLE, DI LICENSOR DEY OFFER DI LICENSED MATERIAL AS-IS
-   AND AS-AVAILABLE, AND NO DEY MAKE ANY REPRESENTATIONS OR WARRANTIES OF
-   ANY KIND CONCERNING DI LICENSED MATERIAL, WHETHER EXPRESS,
-   IMPLIED, STATUTORY, OR OTHER. DIS INCLUDE, WITHOUT LIMITATION,
-   WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR PARTICULAR
-   PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,
-   ACCURACY, OR DI PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT
-   KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES NO DEY
-   ALLOWED IN FULL OR IN PART, THIS DISCLAIMER FIT NO APPLY TO YOU.
+  UNLESS THE LICENSOR DON AGREE SEPARATELY TO SOMETHING ELSE, AS FAR AS
+     POSSIBLE, THE LICENSOR DEY OFFER THE LICENSED MATERIAL AS-IS
+     AND AS-AVAILABLE, AND E NO MAKE ANY PROMISE OR WARRANTY
+     ABOUT THE LICENSED MATERIAL, WHETHER EXPRESS,
+     IMPLIED, UNDER LAW, OR ANY OTHER KIND. THIS INCLUDE, BUT NO BE ONLY,
+     WARRANTIES ABOUT OWNERSHIP, MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, NON-INFRINGEMENT, NO HIDDEN OR OTHER DEFECTS,
+     ACCURACY, OR WHETHER ERRORS DEY OR NO DEY, WHETHER DEM
+     KNOW ABOUT AM OR FIT DISCOVER AM. IF LAW NO ALLOW FULL OR PARTIAL
+     DISCLAIMER OF WARRANTIES, THIS DISCLAIMER FIT NO APPLY TO YOU.
 
-b. TO DI EXTENT POSSIBLE, FOR NO CONDITION LICENSOR GO HOLD YOU
-   RESPONSIBLE ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,
-   NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,
-   INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
-   COSTS, EXPENSES, OR DAMAGES WEY SHOW FROM DIS PUBLIC LICENSE OR
-   USE OF THE LICENSED MATERIAL, EVEN IF LICENSOR DON WARN YOU ABOUT
-   DI POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR DAMAGES. IF
-   DIS LIMITATION OF LIABILITY NO DEY ALLOWED FOR YOU FOR FULL OR
-   PART, DIS KIND LIMITATION FIT NO APPLY TO YOU.
+  b. AS FAR AS POSSIBLE, THE LICENSOR NO GO BE LIABLE
+     TO YOU UNDER ANY LEGAL THEORY (INCLUDING, BUT NO BE ONLY,
+     NEGLIGENCE) OR ANY OTHER REASON, FOR ANY DIRECT, SPECIAL, INDIRECT,
+     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
+     COSTS, EXPENSES, OR DAMAGES WEY COME FROM THIS PUBLIC LICENSE OR
+     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR DON
+     RECEIVE WARNING SAY THESE LOSSES, COSTS, EXPENSES, OR DAMAGES FIT HAPPEN.
+     IF LAW NO ALLOW FULL OR PARTIAL LIMITATION OF LIABILITY,
+     THIS LIMITATION FIT NO APPLY TO YOU.
 
-c. Di disclaimer of warranties and limitation of liability wey dem
-   provide for top go be interpreted in a way wey, to di extent
-   possible, come near reach an absolute disclaimer and
-   waiver of all liability.
+  c. Dem go interpret the disclaimer of warranties and limitation of liability wey
+     dey above in a way wey, as far as
+     possible, come close pass to a complete disclaimer and
+     waiver of all liability.
 
 
 Section 6 -- Term and Termination.
 
-a. Dis Public License de apply for di time wey Copyright and
-   Similar Rights wey dem license here dey last. But if You no follow
-   di Public License, Your rights under dis Public License go
-   automatically finish.
+  a. This Public License go apply for as long as the Copyright and
+     Similar Rights wey dem license here dey valid. But if You no follow
+     this Public License, Your rights under this Public License
+     go end automatically.
 
-b. If Your right to use di Licensed Material don finish under
-   Section 6(a), e fit come back:
+  b. If Your right to use the Licensed Material don end under
+     Section 6(a), e go start again:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ b. If Your right to use di Licensed Material don finish under
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-c. For make sure e clear, di Licensor fit also offer di
-   Licensed Material under different terms or conditions or fit stop
-   to distribute di Licensed Material any time; but, doing so
-   no mean say dis Public License done finish.
+  c. To make am clear, the Licensor fit also offer the
+     Licensed Material under separate terms or conditions or stop
+     sharing the Licensed Material any time; but doing so
+     no go end this Public License.
 
-d. Sections 1, 5, 6, 7, and 8 go still dey remain even if dis Public
-   License finish.
+  d. Sections 1, 5, 6, 7, and 8 go remain valid after this Public
+     License end.
 
 
-Section 7 -- Other Terms and Conditions.
+Section 7 -- Oda Terms and Conditions.
 
-a. Di Licensor no go follow any extra or different
-   terms or conditions wey You tell am unless e expressly agree.
+  a. The Licensor no go dey bound by any extra or different
+     terms or conditions wey You communicate unless the Licensor agree expressly.
 
-b. Any arrangement, understanding, or agreement about di
-   Licensed Material wey dem no put here na separate from and
-   independent of di terms and conditions of dis Public License.
+  b. Any arrangements, understandings, or agreements about the
+     Licensed Material wey no dey written here dey separate from and
+     independent of the terms and conditions of this Public License.
 
 
 Section 8 -- Interpretation.
 
-a. For make sure e clear, dis Public License no dey, and
-   no go mean say e reduce, limit, restrict, or put
-   condition for any use of di Licensed Material wey fit lawfully
-   happen without permission under dis Public License.
+  a. To make am clear, this Public License no dey, and
+     no suppose to, reduce, limit, restrict, or put
+     conditions on any use of the Licensed Material wey law allow
+     person to make without permission under this Public License.
 
-b. If e possible, if any part of dis Public License
-   no fit enforce, e go automatically change small small
-   reach di minimum wey e go fit enforce. If e no fit change,
-   e go cut from dis Public License
-   without affect wetin still dey for di remaining terms and
-   conditions.
+  b. As far as possible, if any part of this Public License
+     no fit be enforced, dem go automatically change am to the
+     smallest extent wey dem need to make am enforceable. If dem no fit change the part,
+     dem go remove am from this Public License
+     without affecting whether dem fit enforce the remaining terms and
+     conditions.
 
-c. No term or condition for dis Public License go cancel and no
-   failure to comply consented unless di
-   Licensor expressly agree.
+  c. Dem no go waive any term or condition of this Public License, and dem no go
+     agree to any failure to comply unless the Licensor expressly
+     agree to am.
 
-d. Nothing for dis Public License fit mean or fit be
-   as limitation or waiver for any privileges and immunities
-   wey di Licensor or You get, including from di legal
-   processes of any jurisdiction or authority.
+  d. Nothing in this Public License be, or fit be interpreted
+     as a limit to or waiver of any privileges and immunities
+     wey apply to the Licensor or You, including those from the legal
+     processes of any jurisdiction or authority.
 
 
 =======================================================================
 
-Creative Commons no be party to dia public
-licenses. But still, Creative Commons fit decide to use one of
-dia public licenses to material wey e publish and for those cases
-e go be considered as "Licensor." Di text of di Creative Commons
-public licenses na for public domain under di CC0 Public
-Domain Dedication. Except for di small purpose to show say
-material dey shared under Creative Commons public license or wetin
-di Creative Commons policies wey dem publish for
-creativecommons.org/policies allow, Creative Commons no dey authorize
-use of di trademark "Creative Commons" or any other trademark or logo
-of Creative Commons without im prior written consent including,
-without limitation, if pesin do any unauthorized modifications
-to any of dia public licenses or any other arrangements,
-understandings, or agreements about how to use licensed material. For
-sure, dis paragraph no be part of
-di public licenses.
+Creative Commons no be party to im public
+licenses. But Creative Commons fit decide to apply one of
+im public licenses to material wey e publish, and for those cases
+dem go regard am as the “Licensor.” Dem dedicate the text of Creative Commons
+public licenses to the public domain under the CC0 Public
+Domain Dedication. Apart from the limited purpose of showing say
+dem share material under a Creative Commons public license or as
+Creative Commons policies wey dem publish for
+creativecommons.org/policies allow, Creative Commons no give permission to
+use the "Creative Commons" trademark or any oda trademark or logo
+wey belong to Creative Commons without im written permission beforehand, including,
+but no be only, when e concern any unauthorized changes
+to any of im public licenses or any oda arrangements,
+understandings, or agreements about how to use licensed material. To
+make am clear, this paragraph no form part of the
+public licenses.
 
-Creative Commons fit be contacted for creativecommons.org.
+You fit contact Creative Commons at creativecommons.org.
 
 ---
 

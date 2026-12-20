@@ -1,31 +1,31 @@
 # ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਲਈ ਕਲੱਸਟਰਿੰਗ ਮਾਡਲ
 
-ਕਲੱਸਟਰਿੰਗ ਇੱਕ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਟਾਸਕ ਹੈ ਜਿਸ ਵਿੱਚ ਇਹ ਵੇਖਿਆ ਜਾਂਦਾ ਹੈ ਕਿ ਇੱਕ ਦੂਜੇ ਨਾਲ ਮਿਲਦੇ-ਜੁਲਦੇ ਵਸਤੂਆਂ ਨੂੰ ਲੱਭਣਾ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਕਲੱਸਟਰ ਨਾਮਕ ਗਰੁੱਪਾਂ ਵਿੱਚ ਵੰਡਣਾ। ਜੋ ਗੱਲ ਕਲੱਸਟਰਿੰਗ ਨੂੰ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਦੇ ਹੋਰ ਤਰੀਕਿਆਂ ਤੋਂ ਵੱਖਰੀ ਬਣਾਉਂਦੀ ਹੈ, ਉਹ ਇਹ ਹੈ ਕਿ ਇਹ ਆਟੋਮੈਟਿਕ ਤੌਰ 'ਤੇ ਹੁੰਦੀ ਹੈ, ਦਰਅਸਲ, ਇਹ ਕਹਿਣ ਲਈ ਠੀਕ ਹੈ ਕਿ ਇਹ ਸਪਰਵਾਈਜ਼ਡ ਲਰਨਿੰਗ ਦਾ ਉਲਟ ਹੈ।
+ਕਲੱਸਟਰਿੰਗ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਦਾ ਇੱਕ ਕੰਮ ਹੈ, ਜਿਸ ਵਿੱਚ ਮਿਲਦੀਆਂ-ਜੁਲਦੀਆਂ ਵਸਤੂਆਂ ਲੱਭ ਕੇ ਉਹਨਾਂ ਨੂੰ ਕਲੱਸਟਰ ਕਹੇ ਜਾਣ ਵਾਲੇ ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ। ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਦੇ ਹੋਰ ਤਰੀਕਿਆਂ ਤੋਂ ਕਲੱਸਟਰਿੰਗ ਇਸ ਗੱਲ ਵਿੱਚ ਵੱਖਰੀ ਹੈ ਕਿ ਇਸ ਵਿੱਚ ਸਭ ਕੁਝ ਆਪਣੇ ਆਪ ਹੁੰਦਾ ਹੈ। ਅਸਲ ਵਿੱਚ, ਇਹ ਕਹਿਣਾ ਠੀਕ ਹੋਵੇਗਾ ਕਿ ਇਹ ਸੁਪਰਵਾਈਜ਼ਡ ਲਰਨਿੰਗ ਦੇ ਉਲਟ ਹੈ।
 
-## ਖੇਤਰੀ ਵਿਸ਼ਾ: ਨਾਈਜੀਰੀਆਈ ਦਰਸ਼ਕਾਂ ਦੀ ਸੰਗੀਤਕ ਪਸੰਦ ਲਈ ਕਲੱਸਟਰਿੰਗ ਮਾਡਲ 🎧
+## ਖੇਤਰੀ ਵਿਸ਼ਾ: ਨਾਈਜੀਰੀਆਈ ਦਰਸ਼ਕਾਂ ਦੇ ਸੰਗੀਤਕ ਰੁਝਾਨਾਂ ਲਈ ਕਲੱਸਟਰਿੰਗ ਮਾਡਲ 🎧
 
-ਨਾਈਜੀਰੀਆ ਦੇ ਵਿਭਿੰਨ ਦਰਸ਼ਕਾਂ ਦੀ ਸੰਗੀਤਕ ਪਸੰਦ ਵੀ ਵੱਖਰੀ ਵੱਖਰੀ ਹੈ। Spotify ਤੋਂ ਸਕ੍ਰੈਪ ਕੀਤੇ ਡੇਟਾ ਦੀ ਵਰਤੋਂ ਕਰਦਿਆਂ (ਇਸ ਲੇਖ ਤੋਂ ਪ੍ਰੇਰਿਤ [this article](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), ਆਓ ਨਾਈਜੀਰੀਆ ਵਿੱਚ ਕੁਝ ਲੋਕਪਰੀਅ ਸੰਗੀਤ ਨੂੰ ਦੇਖੀਏ। ਇਸ ਡੇਟਾਸੈੱਟ ਵਿੱਚ ਵੱਖ-ਵੱਖ ਗਾਣਿਆਂ ਦੇ 'ਡਾਂਸੇਬਿਲਿਟੀ' ਸਕੋਰ, 'ਅਕੂਸਟਿਕਨੈੱਸ', ਸ਼ੋਰਗੁਲ, 'ਸਪੀਚੀਨੈੱਸ', ਪ੍ਰਸਿੱਧੀ ਅਤੇ ਊਰਜਾ ਬਾਰੇ ਡੇਟਾ ਸ਼ਾਮਲ ਹੈ। ਇਸ ਡੇਟਾ ਵਿੱਚ ਪੈਟਰਨ ਲੱਭਣਾ ਦਿਲਚਸਪ ਹੋਵੇਗਾ!
+ਨਾਈਜੀਰੀਆ ਦੇ ਵਿਭਿੰਨ ਦਰਸ਼ਕਾਂ ਦੀਆਂ ਸੰਗੀਤਕ ਪਸੰਦਾਂ ਵੀ ਵਿਭਿੰਨ ਹਨ। Spotify ਤੋਂ ਸਕ੍ਰੇਪ ਕੀਤੇ ਡੇਟਾ ਦੀ ਵਰਤੋਂ ਕਰਦਿਆਂ (ਤੋਂ ਪ੍ਰੇਰਿਤ [ਇਸ ਲੇਖ](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), ਆਓ ਨਾਈਜੀਰੀਆ ਵਿੱਚ ਪ੍ਰਸਿੱਧ ਸੰਗੀਤ ਬਾਰੇ ਜਾਣੀਏ। ਇਸ ਡੇਟਾਸੈੱਟ ਵਿੱਚ ਵੱਖ-ਵੱਖ ਗੀਤਾਂ ਦੇ 'ਡਾਂਸੇਬਿਲਿਟੀ' ਸਕੋਰ, 'ਐਕੌਸਟਿਕਨੈੱਸ', ਲਾਊਡਨੈੱਸ, 'ਸਪੀਚਿਨੈੱਸ', ਪ੍ਰਸਿੱਧੀ ਅਤੇ ਊਰਜਾ ਬਾਰੇ ਡੇਟਾ ਸ਼ਾਮਲ ਹੈ। ਇਸ ਡੇਟਾ ਵਿੱਚ ਪੈਟਰਨ ਲੱਭਣਾ ਦਿਲਚਸਪ ਹੋਵੇਗਾ!
 
-![ਇੱਕ ਟਰਨਟੇਬਲ](../../../translated_images/pa/turntable.f2b86b13c53302dc.webp)
+![ਇੱਕ ਰਿਕਾਰਡ ਪਲੇਅਰ](../../../translated_images/pa/turntable.f2b86b13c53302dc.webp)
 
-> ਫੋਟੋ <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">ਮਾਰਸੇਲਾ ਲਾਸਕੋਸਕੀ</a> ਦੁਆਰਾ <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">ਅਨਸਪਲੈਸ਼</a> 'ਤੇ
+> ਫੋਟੋ <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> 'ਤੇ <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-ਇਸ ਲੜੀਵਾਰ ਪਾਠਾਂ ਵਿੱਚ, ਤੁਸੀਂ ਕਲੱਸਟਰਿੰਗ ਤਕਨੀਕਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਡੇਟਾ ਦਾ ਨਵਾਂ ਢੰਗ ਨਾਲ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨਾ ਸਿੱਖੋਗੇ। ਜਦੋਂ ਤੁਹਾਡੇ ਡੇਟਾਸੈੱਟ ਵਿੱਚ ਲੇਬਲ ਨਹੀਂ ਹੁੰਦੇ, ਕਲੱਸਟਰਿੰਗ ਵਿਸ਼ੇਸ਼ ਤੌਰ 'ਤੇ ਲਾਭਦਾਇਕ ਹੈ। ਜੇ ਲੇਬਲ ਹੁੰਦੇ ਹਨ, ਤਾਂ ਪਿਛਲੇ ਪਾਠਾਂ ਵਿੱਚ ਸਿੱਖੀ ਗਈ ਵਰਗੀ ਕਲਾਸੀਫਿਕੇਸ਼ਨ ਤਕਨੀਕਾਂ ਜ਼ਿਆਦਾ ਲਾਭਦਾਇਕ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਪਰ ਜਦੋਂ ਤੁਸੀਂ ਅਣਲੇਬਲਡ ਡੇਟਾ ਨੂੰ ਗਰੁੱਪ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਕਲੱਸਟਰਿੰਗ ਪੈਟਰਨ ਲੱਭਣ ਦਾ ਬਿਹਤਰ ਤਰੀਕਾ ਹੈ।
+ਇਸ ਪਾਠ-ਲੜੀ ਵਿੱਚ, ਤੁਸੀਂ ਕਲੱਸਟਰਿੰਗ ਤਕਨੀਕਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਡੇਟਾ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨ ਦੇ ਨਵੇਂ ਤਰੀਕੇ ਸਿੱਖੋਗੇ। ਜਦੋਂ ਤੁਹਾਡੇ ਡੇਟਾਸੈੱਟ ਵਿੱਚ ਲੇਬਲ ਨਹੀਂ ਹੁੰਦੇ, ਤਾਂ ਕਲੱਸਟਰਿੰਗ ਖਾਸ ਤੌਰ 'ਤੇ ਲਾਭਦਾਇਕ ਹੁੰਦੀ ਹੈ। ਜੇ ਇਸ ਵਿੱਚ ਲੇਬਲ ਹਨ, ਤਾਂ ਪਿਛਲੇ ਪਾਠਾਂ ਵਿੱਚ ਸਿੱਖੀਆਂ ਵਰਗੀਕਰਨ ਤਕਨੀਕਾਂ ਵਧੇਰੇ ਲਾਭਦਾਇਕ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਪਰ ਜਦੋਂ ਤੁਸੀਂ ਬਿਨਾਂ ਲੇਬਲ ਵਾਲੇ ਡੇਟਾ ਨੂੰ ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਪੈਟਰਨ ਲੱਭਣ ਲਈ ਕਲੱਸਟਰਿੰਗ ਇੱਕ ਵਧੀਆ ਤਰੀਕਾ ਹੈ।
 
-> ਕੁਝ ਲੋ-ਕੋਡ ਸੰਦ ਮੌਜੂਦ ਹਨ ਜੋ ਤੁਹਾਨੂੰ ਕਲੱਸਟਰਿੰਗ ਮਾਡਲਾਂ ਨਾਲ ਕੰਮ ਕਰਨ ਬਾਰੇ ਸਿੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੇ ਹਨ। ਇਸ ਟਾਸਕ ਲਈ [Azure ML](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott) ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ
+> ਕੁਝ ਲਾਭਦਾਇਕ ਘੱਟ-ਕੋਡ ਵਾਲੇ ਟੂਲ ਹਨ ਜੋ ਕਲੱਸਟਰਿੰਗ ਮਾਡਲਾਂ ਨਾਲ ਕੰਮ ਕਰਨਾ ਸਿੱਖਣ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰ ਸਕਦੇ ਹਨ। ਇਸ ਕੰਮ ਲਈ [Azure ML ਅਜ਼ਮਾਓ](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## ਪਾਠ
 
-1. [ਕਲੱਸਟਰਿੰਗ ਦਾ ਪ੍ਰਿੰਤਭੂਤ ਪਰੀਚੈ](1-Visualize/README.md)
-2. [ਕੇ-ਮੀਨਜ਼ ਕਲੱਸਟਰਿੰਗ](2-K-Means/README.md)
+1. [ਕਲੱਸਟਰਿੰਗ ਨਾਲ ਜਾਣ-ਪਛਾਣ](1-Visualize/README.md)
+2. [K-Means ਕਲੱਸਟਰਿੰਗ](2-K-Means/README.md)
 
-## ਸ਼ੁਕਰਾਨੇ
+## ਧੰਨਵਾਦ
 
-ਇਹ ਪਾਠ 🎶 ਦੀ ਸਹਾਇਤਾ ਨਾਲ [ਜੇਨ ਲੂਪਰ](https://www.twitter.com/jenlooper) ਵੱਲੋਂ ਲਿਖੇ ਗਏ ਹਨ ਜਿਨ੍ਹਾਂ ਨੂੰ [ਰਿਸ਼ਿਤ ਦਾਗਲੀ](https://rishit_dagli/) ਅਤੇ [ਮੁਹੰਮਦ ਸਾਕਿਬ ਖਾਨ ਇਨਾਨ](https://twitter.com/Sakibinan) ਦੀ ਮਦਦ ਨਾਲ ਸਮੀਖਿਆ ਮਿਲੀ ਹੈ।
+ਇਹ ਪਾਠ 🎶 ਦੇ ਸਹਿਯੋਗ ਨਾਲ ਲਿਖੇ ਗਏ [Jen Looper](https://www.twitter.com/jenlooper) ਅਤੇ ਮਦਦਗਾਰ ਸਮੀਖਿਆਵਾਂ ਦਿੱਤੀਆਂ [Rishit Dagli](https://twitter.com/rishit_dagli) ਅਤੇ [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[ਨਾਈਜੀਰੀਆਈ ਗਾਣੇ](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) ਡੇਟਾਸੈੱਟ ਨੂੰ Kaggle ਤੋਂ, ਜੋ Spotify ਤੋਂ ਸਕ੍ਰੈਪ ਕੀਤਾ ਗਿਆ ਸੀ, ਪ੍ਰਾਪਤ ਕੀਤਾ ਗਿਆ।
+ਇਹ [ਨਾਈਜੀਰੀਆਈ ਗੀਤਾਂ ਦਾ](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) ਡੇਟਾਸੈੱਟ Kaggle ਤੋਂ ਲਿਆ ਗਿਆ ਸੀ ਅਤੇ Spotify ਤੋਂ ਸਕ੍ਰੇਪ ਕੀਤਾ ਗਿਆ ਸੀ।
 
-ਕੇ-ਮੀਨਜ਼ ਦੇ ਕੁਝ ਲਾਭਦਾਇਕ ਉਦਾਹਰਨ ਜੋ ਇਸ ਪਾਠ ਨੂੰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦਗਾਰ ਸਾਬਤ ਹੋਈਆਂ, ਉਨ੍ਹਾਂ ਵਿੱਚ ਇਸ [ਆਇਰਿਸ ਖੋਜ](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ਇਹ [ਪ੍ਰਸਤਾਵਿਕ ਨੋਟਬੁੱਕ](https://www.kaggle.com/prashant111/k-means-clustering-with-python), ਅਤੇ ਇਹ [ਕਲਪਨਾਤਮਕ NGO ਉਦਾਹਰਨ](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering) ਸ਼ਾਮਲ ਹਨ।
+ਇਸ ਪਾਠ ਨੂੰ ਤਿਆਰ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਨ ਵਾਲੀਆਂ K-Means ਦੀਆਂ ਲਾਭਦਾਇਕ ਉਦਾਹਰਨਾਂ ਵਿੱਚ ਇਹ [ਆਈਰਿਸ ਡੇਟਾ ਦੀ ਪੜਚੋਲ](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)ਇਹ [ਸ਼ੁਰੂਆਤੀ ਨੋਟਬੁੱਕ](https://www.kaggle.com/prashant111/k-means-clustering-with-python)ਅਤੇ Kaggle ਵਰਤੋਂਕਾਰ ankandash ਦੀ ਇੱਕ ਕਾਲਪਨਿਕ NGO ਉਦਾਹਰਨ ਸ਼ਾਮਲ ਹਨ, ਜੋ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।
 
 ---
 

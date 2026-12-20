@@ -1,150 +1,153 @@
-# Jälkikirjoitus: Koneoppiminen tosielämässä
+# Jälkikirjoitus: koneoppiminen todellisessa maailmassa
 
-![Yhteenveto koneoppimisesta tosielämässä sketchnotessa](../../../../sketchnotes/ml-realworld.png)
-> Sketchnote: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Tässä oppimateriaalissa olet oppinut monia tapoja valmistella dataa koulutusta varten ja luoda koneoppimismalleja. Olet rakentanut sarjan klassisia regressio-, klusterointi-, luokittelu-, luonnollisen kielen käsittely- ja aikasarjamalleja. Onnittelut! Nyt saatat miettiä, mihin tämä kaikki johtaa... mitkä ovat näiden mallien tosielämän sovellukset?
+![Yhteenveto koneoppimisesta todellisessa maailmassa sketchnote-kuvituksena](../../../../translated_images/fi/ml-realworld.26ee274671615577.webp)
+> Sketchnote-kuvituksen tekijä: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Vaikka teollisuudessa on paljon kiinnostusta tekoälyyn, joka yleensä hyödyntää syväoppimista, klassisilla koneoppimismalleilla on edelleen arvokkaita sovelluksia. Saatat jopa käyttää joitakin näistä sovelluksista tänään! Tässä oppitunnissa tutustut siihen, miten kahdeksan eri toimialaa ja asiantuntija-alueet käyttävät näitä malleja tehdäkseen sovelluksistaan suorituskykyisempiä, luotettavampia, älykkäämpiä ja käyttäjille arvokkaampia.
+Tällä kurssilla olet oppinut monia tapoja valmistella dataa koulutusta varten ja luoda koneoppimismalleja. Rakensit useita perinteisiä regressio-, klusterointi-, luokittelu-, luonnollisen kielen käsittely- ja aikasarjamalleja. Onnittelut! Nyt saatat miettiä, mihin kaikkeen tämä liittyy... Mihin näitä malleja käytetään todellisessa maailmassa?
 
-## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/)
+Vaikka tekoäly on herättänyt paljon kiinnostusta teollisuudessa ja siinä hyödynnetään yleensä syväoppimista, perinteisilläkin koneoppimismalleilla on edelleen arvokkaita käyttökohteita. Saatat käyttää joitakin näistä sovelluksista jo tänään! Tällä oppitunnilla tutustut siihen, miten kahdeksan eri toimialaa ja aihealuetta hyödyntää tällaisia malleja tehdäkseen sovelluksistaan suorituskykyisempiä, luotettavampia, älykkäämpiä ja käyttäjille arvokkaampia.
+
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Rahoitus
 
-Rahoitussektori tarjoaa monia mahdollisuuksia koneoppimiselle. Monet tämän alueen ongelmat soveltuvat mallinnettaviksi ja ratkaistaviksi koneoppimisen avulla.
+Rahoitusalalla on monia mahdollisuuksia koneoppimiselle. Monet alan ongelmat soveltuvat mallinnettaviksi ja ratkaistaviksi koneoppimisen avulla.
 
-### Luottokorttipetosten tunnistaminen
+### Luottokorttipetosten havaitseminen
 
-Olemme oppineet [k-means-klusteroinnista](../../5-Clustering/2-K-Means/README.md) aiemmin kurssilla, mutta miten sitä voidaan käyttää luottokorttipetoksiin liittyvien ongelmien ratkaisemiseen?
+Opimme [k-means-klusteroinnista](../../5-Clustering/2-K-Means/README.md) aiemmin kurssilla, mutta miten sitä voidaan käyttää luottokorttipetoksiin liittyvien ongelmien ratkaisemiseen?
 
-K-means-klusterointi on hyödyllinen luottokorttipetosten tunnistustekniikassa, jota kutsutaan **poikkeavuuksien tunnistamiseksi**. Poikkeavuudet tai havainnot, jotka poikkeavat datan joukosta, voivat kertoa meille, käytetäänkö luottokorttia normaalisti vai tapahtuuko jotain epätavallista. Alla olevassa artikkelissa kuvataan, kuinka luottokorttidata voidaan järjestää k-means-klusterointialgoritmin avulla ja jokainen tapahtuma voidaan liittää klusteriin sen perusteella, kuinka poikkeava se vaikuttaa olevan. Tämän jälkeen voidaan arvioida riskialttiimmat klusterit petollisten ja laillisten tapahtumien osalta.
-[Viite](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+K-means-klusterointi on kätevä luottokorttipetosten havaitsemismenetelmässä, jota kutsutaan **poikkeamien tunnistamiseksi**. Poikkeamat eli havaintojen poikkeaminen datajoukon muista arvoista voivat kertoa, käytetäänkö luottokorttia tavanomaisesti vai tapahtuuko jotain epätavallista. Alla linkitetyssä artikkelissa kerrotaan, miten luottokorttidataa voidaan lajitella k-means-klusterointialgoritmilla ja jokainen tapahtuma sijoittaa klusteriin sen perusteella, kuinka paljon se vaikuttaa poikkeamalta. Sen jälkeen voidaan arvioida riskialttiimpia klustereita ja tunnistaa niihin liittyvät petolliset ja lailliset tapahtumat.
+[Lähde](https://ijariie.com/manuscript/4783)
 
-### Varainhoito
+### Varallisuudenhoito
 
-Varainhoidossa yksilö tai yritys hallinnoi sijoituksia asiakkaidensa puolesta. Heidän tehtävänsä on ylläpitää ja kasvattaa varallisuutta pitkällä aikavälillä, joten on tärkeää valita sijoituksia, jotka tuottavat hyvin.
+Varallisuudenhoidossa henkilö tai yritys hoitaa asiakkaidensa sijoituksia. Tavoitteena on säilyttää ja kasvattaa varallisuutta pitkällä aikavälillä, joten on tärkeää valita hyvin tuottavia sijoituksia.
 
-Yksi tapa arvioida, miten tietty sijoitus tuottaa, on tilastollinen regressio. [Lineaarinen regressio](../../2-Regression/1-Tools/README.md) on arvokas työkalu rahaston suorituskyvyn ymmärtämiseen suhteessa vertailuarvoon. Voimme myös päätellä, ovatko regressiotulokset tilastollisesti merkittäviä eli kuinka paljon ne vaikuttaisivat asiakkaan sijoituksiin. Analyysiä voidaan laajentaa käyttämällä monimuuttujaregressiota, jossa otetaan huomioon lisäriskitekijöitä. Esimerkki siitä, miten tämä toimisi tietyn rahaston kohdalla, löytyy alla olevasta artikkelista.
-[Viite](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
+Yksi tapa arvioida tietyn sijoituksen tuottoa on tilastollinen regressio. [Lineaarinen regressio](../../2-Regression/1-Tools/README.md) on arvokas työkalu, jolla voidaan ymmärtää rahaston tuottoa suhteessa johonkin vertailuarvoon. Voimme myös päätellä, ovatko regressiotulokset tilastollisesti merkitseviä ja kuinka paljon ne vaikuttaisivat asiakkaan sijoituksiin. Analyysiä voi laajentaa myös monimuuttujaregressiolla, jossa voidaan ottaa huomioon muitakin riskitekijöitä. Alla olevasta artikkelista voit lukea esimerkin siitä, miten tätä menetelmää käytetään tietyn rahaston tuoton arviointiin.
+[Lähde](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Koulutus
 
-Koulutussektori on myös erittäin mielenkiintoinen alue, jossa koneoppimista voidaan soveltaa. Täällä voidaan käsitellä kiinnostavia ongelmia, kuten huijaamisen tunnistamista kokeissa tai esseissä tai puolueellisuuden hallintaa, tahallista tai tahatonta, korjausprosessissa.
+Koulutusala on myös erittäin kiinnostava alue koneoppimisen soveltamiseen. Ratkaistavia kiinnostavia ongelmia ovat esimerkiksi kokeissa tai esseissä lunttaamisen havaitseminen sekä arviointiprosessin tahallisen tai tahattoman vinouman hallinta.
 
 ### Opiskelijoiden käyttäytymisen ennustaminen
 
-[Coursera](https://coursera.com), verkossa toimiva avoin kurssitarjoaja, ylläpitää erinomaista teknistä blogia, jossa he keskustelevat monista teknisistä päätöksistä. Tässä tapaustutkimuksessa he piirsivät regressioviivan yrittääkseen tutkia korrelaatiota matalan NPS-arvosanan (Net Promoter Score) ja kurssin säilyttämisen tai keskeyttämisen välillä.
-[Viite](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
+[Coursera](https://www.coursera.org/), verkossa avoimia kursseja tarjoavalla palvelulla, on erinomainen tekninen blogi, jossa käsitellään monia teknisiä valintoja. Tässä tapaustutkimuksessa he piirsivät regressiosuoran selvittääkseen, onko matalan NPS-arvosanan (Net Promoter Score -arvosanan) ja kurssin keskeyttämisen tai suorittamisen välillä yhteyttä.
+[Lähde](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
-### Puolueellisuuden vähentäminen
+### Vinouman vähentäminen
 
-[Grammarly](https://grammarly.com), kirjoitusavustaja, joka tarkistaa oikeinkirjoitus- ja kielioppivirheet, käyttää kehittyneitä [luonnollisen kielen käsittelyjärjestelmiä](../../6-NLP/README.md) tuotteissaan. He julkaisivat mielenkiintoisen tapaustutkimuksen teknisessä blogissaan siitä, miten he käsittelivät sukupuolten välistä puolueellisuutta koneoppimisessa, mistä opit [reiluuden alkeisoppitunnilla](../../1-Introduction/3-fairness/README.md).
-[Viite](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
+[Grammarly](https://grammarly.com), oikeinkirjoitus- ja kielioppivirheitä tarkistava kirjoitusavustaja, käyttää tuotteissaan kehittyneitä [luonnollisen kielen käsittelyjärjestelmiä](../../6-NLP/README.md) . Yritys julkaisi teknisessä blogissaan kiinnostavan tapaustutkimuksen siitä, miten se käsitteli koneoppimisen sukupuolivinoumaa, johon tutustuit [oikeudenmukaisuuden perusteita käsittelevällä oppitunnillamme](../../1-Introduction/3-fairness/README.md).
+[Lähde](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
 ## 👜 Vähittäiskauppa
 
-Vähittäiskauppasektori voi ehdottomasti hyötyä koneoppimisen käytöstä, aina paremman asiakaspolun luomisesta varaston optimoituun hallintaan.
+Vähittäiskauppa voi ehdottomasti hyötyä koneoppimisesta: sen avulla voidaan parantaa asiakaspolkua ja optimoida varastonhallintaa.
 
 ### Asiakaspolun personointi
 
-Wayfairilla, yrityksellä, joka myy kodin tavaroita kuten huonekaluja, asiakkaiden auttaminen löytämään oikeat tuotteet heidän makuunsa ja tarpeisiinsa on ensisijaisen tärkeää. Tässä artikkelissa yrityksen insinöörit kuvaavat, kuinka he käyttävät koneoppimista ja NLP:tä "tuodakseen esiin oikeat tulokset asiakkaille". Erityisesti heidän Query Intent Engine -järjestelmänsä on rakennettu käyttämään entiteettien tunnistusta, luokittelijan koulutusta, omaisuuden ja mielipiteiden tunnistusta sekä sentimenttien merkitsemistä asiakasarvosteluissa. Tämä on klassinen esimerkki siitä, miten NLP toimii verkkokaupassa.
-[Viite](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
+Wayfair myy kodintarvikkeita, kuten huonekaluja. Sen toiminnassa on ensiarvoisen tärkeää auttaa asiakkaita löytämään heidän makuunsa ja tarpeisiinsa sopivat tuotteet. Tässä artikkelissa yrityksen insinöörit kuvaavat, miten he käyttävät koneoppimista ja luonnollisen kielen käsittelyä ”löytääkseen asiakkaille sopivat tulokset”. Erityisesti heidän Query Intent Engine -järjestelmänsä hyödyntää entiteettien poimintaa, luokittelijan koulutusta, aineistojen ja mielipiteiden poimintaa sekä asiakasarvostelujen tunneanalyysiä. Tämä on tyypillinen esimerkki luonnollisen kielen käsittelyn hyödyntämisestä verkkokaupassa.
+[Lähde](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
 ### Varastonhallinta
 
-Innovatiiviset, ketterät yritykset kuten [StitchFix](https://stitchfix.com), laatikkopalvelu, joka lähettää vaatteita kuluttajille, luottavat vahvasti koneoppimiseen suositusten ja varastonhallinnan osalta. Heidän stailausryhmänsä työskentelevät yhdessä heidän kaupallisten tiimiensä kanssa: "yksi datatieteilijämme kokeili geneettistä algoritmia ja sovelsi sitä vaatteisiin ennustaakseen, mikä olisi menestyksekäs vaatekappale, joka ei vielä ole olemassa. Esittelimme sen kaupalliselle tiimille, ja nyt he voivat käyttää sitä työkaluna."
-[Viite](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
+Innovatiiviset ja ketterät yritykset, kuten [StitchFix](https://stitchfix.com), kuluttajille vaatteita lähettävä tilauspalvelu, luottavat vahvasti koneoppimiseen suosituksissa ja varastonhallinnassa. Yrityksen stailaus- ja valikoimatiimit tekevätkin yhteistyötä: ”Yksi datatieteilijöistämme kokeili geneettistä algoritmia ja sovelsi sitä vaatteisiin ennustaakseen, millainen vaate olisi menestys, vaikka sellaista ei vielä ole olemassa. Veimme sen valikoimatiimille, ja nyt he voivat käyttää sitä työkaluna.”
+[Lähde](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
-## 🏥 Terveysala
+## 🏥 Terveydenhuolto
 
-Terveysala voi hyödyntää koneoppimista tutkimustehtävien optimointiin sekä logistisiin ongelmiin, kuten potilaiden uudelleenottamiseen tai tautien leviämisen estämiseen.
+Terveydenhuoltoala voi hyödyntää koneoppimista tutkimustyön optimoinnissa sekä logististen ongelmien ratkaisemisessa, kuten potilaiden uudelleen sairaalaan joutumisen ennakoinnissa tai tautien leviämisen estämisessä.
 
 ### Kliinisten tutkimusten hallinta
 
-Kliinisten tutkimusten toksisuus on suuri huolenaihe lääkkeiden valmistajille. Kuinka paljon toksisuutta on siedettävää? Tässä tutkimuksessa eri kliinisten tutkimusmenetelmien analysointi johti uuden lähestymistavan kehittämiseen kliinisten tutkimusten tulosten ennustamiseksi. Erityisesti he pystyivät käyttämään random forest -menetelmää tuottaakseen [luokittelijan](../../4-Classification/README.md), joka pystyy erottamaan lääkeryhmät toisistaan.
-[Viite](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
+Kliinisten tutkimusten myrkyllisyys on merkittävä huolenaihe lääkevalmistajille. Kuinka suuri myrkyllisyys on siedettävää? Tässä tutkimuksessa erilaisten kliinisten tutkimusmenetelmien analysointi johti uudenlaisen lähestymistavan kehittämiseen kliinisten tutkimusten tulosten todennäköisyyden ennustamiseksi. Erityisesti satunnaismetsän avulla voitiin tuottaa [luokittelija](../../4-Classification/README.md) joka pystyy erottamaan lääkeaineryhmät toisistaan.
+[Lähde](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
-### Sairaalan uudelleenottamisen hallinta
+### Sairaalaan palaavien potilaiden hallinta
 
-Sairaalahoito on kallista, erityisesti silloin, kun potilaat täytyy ottaa uudelleen hoitoon. Tässä artikkelissa käsitellään yritystä, joka käyttää koneoppimista ennustamaan uudelleenottamisen todennäköisyyttä [klusterointialgoritmien](../../5-Clustering/README.md) avulla. Nämä klusterit auttavat analyytikkoja "löytämään ryhmiä uudelleenottamisista, joilla saattaa olla yhteinen syy".
-[Viite](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
+Sairaalahoito on kallista, varsinkin jos potilas joutuu palaamaan sairaalaan. Tässä artikkelissa käsitellään yritystä, joka ennustaa potilaan sairaalaan palaamisen todennäköisyyttä käyttämällä [klusterointialgoritmeja](../../5-Clustering/README.md) . Klusterit auttavat analyytikkoja ”löytämään uudelleen sairaalaan joutuneiden potilaiden ryhmiä, joilla voi olla yhteinen syy”.
+[Lähde](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
 ### Tautien hallinta
 
-Viimeisin pandemia on tuonut esiin tapoja, joilla koneoppiminen voi auttaa tautien leviämisen estämisessä. Tässä artikkelissa tunnistat ARIMA:n, logistiset käyrät, lineaarisen regression ja SARIMA:n käytön. "Tämä työ pyrkii laskemaan viruksen leviämisnopeuden ja ennustamaan kuolemat, parantumiset ja vahvistetut tapaukset, jotta voimme valmistautua paremmin ja selviytyä."
-[Viite](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+COVID-19-pandemian aikana tutkijat vertailivat SIR-, lineaarisen regression, logistisen funktion ja ARIMA-malleja tapausmäärien ennustamiseksi.
+[Lähde](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
 ## 🌲 Ekologia ja vihreä teknologia
 
-Luonto ja ekologia koostuvat monista herkistä järjestelmistä, joissa eläinten ja luonnon vuorovaikutus on keskiössä. On tärkeää pystyä mittaamaan näitä järjestelmiä tarkasti ja toimimaan asianmukaisesti, jos jotain tapahtuu, kuten metsäpalo tai eläinkannan väheneminen.
+Luonto ja ekologia muodostuvat monista herkistä järjestelmistä, joissa eläinten ja luonnon vuorovaikutus korostuu. Näitä järjestelmiä on tärkeää pystyä mittaamaan tarkasti ja toimimaan asianmukaisesti, jos jotakin tapahtuu, kuten metsäpalo tai eläinkannan väheneminen.
 
-### Metsänhoito
+### Metsien hallinta
 
-Olet oppinut [vahvistusoppimisesta](../../8-Reinforcement/README.md) aiemmissa oppitunneissa. Se voi olla erittäin hyödyllinen, kun yritetään ennustaa luonnon ilmiöitä. Erityisesti sitä voidaan käyttää ekologisten ongelmien, kuten metsäpalojen ja vieraslajien leviämisen, seuraamiseen. Kanadassa ryhmä tutkijoita käytti vahvistusoppimista rakentaakseen metsäpalojen dynamiikkamalleja satelliittikuvista. Käyttämällä innovatiivista "spatially spreading process (SSP)" -menetelmää he kuvittelivat metsäpalon "agenttina missä tahansa maiseman solussa." "Toimintojen joukko, joita palo voi tehdä sijainnista missä tahansa ajanhetkessä, sisältää leviämisen pohjoiseen, etelään, itään tai länteen tai ei leviämistä."
+Opit [vahvistusoppimisesta](../../8-Reinforcement/README.md) aiemmilla oppitunneilla. Siitä voi olla paljon hyötyä, kun pyritään ennustamaan luonnon ilmiöitä. Sitä voidaan käyttää erityisesti ekologisten ongelmien, kuten metsäpalojen ja haitallisten vieraslajien leviämisen, seuraamiseen. Kanadassa tutkijaryhmä käytti vahvistusoppimista satelliittikuvista muodostettujen metsäpalojen dynamiikkamallien rakentamiseen. Innovatiivisen ”alueellisesti leviävän prosessin (SSP)” avulla he mallinsivat metsäpaloa ”agenttina, joka voi sijaita missä tahansa maiseman solussa”. ”Tuli voi missä tahansa sijainnissa ja milloin tahansa levitä pohjoiseen, etelään, itään tai länteen tai olla leviämättä lainkaan.”
 
-Tämä lähestymistapa kääntää tavallisen RL-asetelman, koska vastaavan Markov Decision Process (MDP) -prosessin dynamiikka on tunnettu funktio välittömälle palon leviämiselle." Lue lisää tämän ryhmän käyttämistä klassisista algoritmeista alla olevasta linkistä.
-[Viite](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
+Tämä lähestymistapa kääntää tavanomaisen vahvistusoppimisen asetelman päinvastaiseksi, sillä vastaavan Markovin päätösprosessin dynamiikka (MDP) on välittömän metsäpalon leviämisen tunnettu funktio.” Lue lisää tämän ryhmän käyttämistä klassisista algoritmeista alla olevasta linkistä.
+[Lähde](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
 ### Eläinten liikkeiden tunnistaminen
 
-Vaikka syväoppiminen on luonut vallankumouksen eläinten liikkeiden visuaalisessa seurannassa (voit rakentaa oman [jääkarhuseurannan](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) täällä), klassisella koneoppimisella on edelleen paikkansa tässä tehtävässä.
+Vaikka syväoppiminen on mullistanut eläinten liikkeiden visuaalisen seurannan (voit rakentaa oman [jääkarhuseurannan](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) täällä), perinteisellä koneoppimisella on yhä paikkansa tässä tehtävässä.
 
-Anturit maatilan eläinten liikkeiden seuraamiseen ja IoT hyödyntävät tämän tyyppistä visuaalista käsittelyä, mutta yksinkertaisemmat koneoppimistekniikat ovat hyödyllisiä datan esikäsittelyssä. Esimerkiksi tässä artikkelissa lampaiden asentoja seurattiin ja analysoitiin eri luokittelija-algoritmien avulla. Saatat tunnistaa ROC-käyrän sivulla 335.
-[Viite](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
+Tuotantoeläinten liikkeiden seurantaan käytettävät sensorit ja esineiden internet hyödyntävät tällaista visuaalista käsittelyä, mutta myös yksinkertaisemmat koneoppimistekniikat ovat hyödyllisiä datan esikäsittelyssä. Esimerkiksi tässä artikkelissa seurattiin ja analysoitiin lampaiden asentoja erilaisilla luokittelualgoritmeilla. Saatat tunnistaa sivulla 335 olevan ROC-käyrän.
+[Lähde](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
-### ⚡️ Energianhallinta
-
-Aikasarjojen ennustamista käsittelevissä oppitunneissamme (../../7-TimeSeries/README.md) otimme esille älykkäiden pysäköintimittareiden käsitteen, joiden avulla kaupunki voi tuottaa tuloja ymmärtämällä kysyntää ja tarjontaa. Tämä artikkeli käsittelee yksityiskohtaisesti, kuinka klusterointi, regressio ja aikasarjojen ennustaminen yhdistettiin auttamaan tulevan energiankäytön ennustamisessa Irlannissa älykkäiden mittareiden avulla.
-[Viite](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+### ⚡️ Energiankulutuksen hallinta
+  
+Aikasarjojennustamista käsittelevillä [oppitunneillamme](../../7-TimeSeries/README.md)mainitsimme älykkäät pysäköintimittarit esimerkkinä siitä, miten kaupunki voi kasvattaa tulojaan kysyntää ja tarjontaa ymmärtämällä. Tässä artikkelissa kerrotaan yksityiskohtaisesti, kuinka klusteroinnin, regression ja aikasarjojennustamisen yhdistäminen auttoi ennustamaan tulevaa energiankulutusta Irlannissa älymittareiden datan perusteella.
+[Lähde](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Vakuutus
 
-Vakuutussektori on toinen sektori, joka käyttää koneoppimista elinkelpoisten taloudellisten ja aktuaaristen mallien rakentamiseen ja optimointiin.
+Vakuutusala hyödyntää myös koneoppimista käyttökelpoisten rahoitus- ja vakuutusmatemaattisten mallien rakentamiseen ja optimointiin. 
 
 ### Volatiliteetin hallinta
 
-MetLife, henkivakuutuspalveluntarjoaja, on avoin tavoistaan analysoida ja vähentää volatiliteettia taloudellisissa malleissaan. Tässä artikkelissa huomaat binääriset ja järjestysluokittelun visualisoinnit. Löydät myös ennustamisen visualisointeja.
-[Viite](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+Henkivakuutusyhtiö MetLife kertoo avoimesti, miten se analysoi ja vähentää rahoitusmalliensa volatiliteettia. Tässä artikkelissa näet binäärisen ja järjestysasteikollisen luokittelun visualisointeja. Löydät myös ennusteiden visualisointeja.
+[Lähde](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (arkistoitu kopio)
 
 ## 🎨 Taide, kulttuuri ja kirjallisuus
 
-Taiteessa, esimerkiksi journalismissa, on monia kiinnostavia ongelmia. Valeuutisten tunnistaminen on suuri ongelma, sillä on todistettu, että ne voivat vaikuttaa ihmisten mielipiteisiin ja jopa horjuttaa demokratioita. Museot voivat myös hyötyä koneoppimisen käytöstä, esimerkiksi artefaktien välisten yhteyksien löytämisessä tai resurssien suunnittelussa.
+Taiteen alalla, esimerkiksi journalismissa, on monia kiinnostavia ongelmia. Valeuutisten tunnistaminen on suuri haaste, sillä niiden on osoitettu vaikuttavan ihmisten mielipiteisiin ja jopa horjuttavan demokratioita. Myös museot voivat hyötyä koneoppimisesta monin tavoin, esineiden välisten yhteyksien löytämisestä resurssien suunnitteluun.
 
 ### Valeuutisten tunnistaminen
 
-Valeuutisten tunnistaminen on nykyajan median kissa-hiiri-leikkiä. Tässä artikkelissa tutkijat ehdottavat järjestelmää, joka yhdistää useita koneoppimistekniikoita, joita olemme opiskelleet, ja testaa parhaan mallin käyttöönottoa: "Tämä järjestelmä perustuu luonnollisen kielen käsittelyyn datasta ominaisuuksien eristämiseksi, ja sitten näitä ominaisuuksia käytetään koneoppimisen luokittelijoiden, kuten Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD) ja Logistic Regression (LR), kouluttamiseen."
-[Viite](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
+Valeuutisten tunnistamisesta on tullut kissa ja hiiri -leikkiä nykyisessä mediassa. Tässä artikkelissa tutkijat ehdottavat, että useita opiskelemistamme koneoppimistekniikoista yhdistävää järjestelmää voitaisiin testata ja paras malli ottaa käyttöön: ”Järjestelmä perustuu luonnollisen kielen käsittelyyn, jolla datasta poimitaan piirteitä. Näitä piirteitä käytetään sitten koneoppimisen luokittelijoiden, kuten Naive Bayesin ja tukivektorikoneen (SVM), satunnaismetsän (RF), stokastisen gradienttilaskun (SGD)ja logistisen regression(LR)."
+[Lähde](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Tämä artikkeli osoittaa, kuinka eri koneoppimisalueiden yhdistäminen voi tuottaa mielenkiintoisia tuloksia, jotka voivat auttaa estämään valeuutisten leviämistä ja aiheuttamasta todellista vahinkoa; tässä tapauksessa syynä oli COVID-hoitoja koskevien huhujen leviäminen, jotka aiheuttivat väkivaltaisia mellakoita.
+Artikkeli osoittaa, miten eri koneoppimisen osa-alueiden yhdistäminen voi tuottaa kiinnostavia tuloksia, jotka auttavat estämään valeuutisten leviämistä ja niiden aiheuttamaa todellista vahinkoa. Tässä tapauksessa syynä olivat COVID-hoitoja koskevat huhut, jotka yllyttivät väkivaltaan.
 
-### Museon koneoppiminen
+### Koneoppiminen museoissa
 
-Museot ovat tekoälyvallankumouksen kynnyksellä, jossa kokoelmien luettelointi ja digitalisointi sekä artefaktien välisten yhteyksien löytäminen helpottuvat teknologian edistyessä. Projektit kuten [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) auttavat avaamaan pääsyä vaikeasti saavutettaviin kokoelmiin, kuten Vatikaanin arkistoihin. Mutta museojen liiketoiminta hyötyy myös koneoppimismalleista.
+Museot ovat tekoälyn vallankumouksen kynnyksellä: kokoelmien luettelointi ja digitointi sekä esineiden välisten yhteyksien löytäminen helpottuvat teknologian kehittyessä. Hankkeet, kuten [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) , auttavat avaamaan vaikeasti saatavilla olevien kokoelmien, kuten Vatikaanin arkiston, salaisuuksia. Koneoppimismallit hyödyttävät myös museoiden liiketoimintaa.
 
-Esimerkiksi Chicagon taideinstituutti rakensi malleja ennustamaan, mistä yleisöt ovat kiinnostuneita ja milloin he osallistuvat näyttelyihin. Tavoitteena on luoda yksilöllisiä ja optimoituja vierailijakokemuksia joka kerta, kun käyttäjä vierailee museossa. "Vuonna 2017 malli ennusti osallistumisen ja pääsymaksut yhden prosentin tarkkuudella, kertoo Andrew Simnick, Chicagon taideinstituutin vanhempi varatoimitusjohtaja."
-[Viite](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
+Esimerkiksi Chicagon taideinstituutti rakensi malleja ennustamaan, mistä kävijät ovat kiinnostuneita ja milloin he tulevat näyttelyihin. Tavoitteena on luoda jokaisella museokäynnillä yksilöllinen ja optimoitu kävijäkokemus. ”Tilivuonna 2017 malli ennusti kävijämäärän ja pääsylipputulot prosentin tarkkuudella”, kertoo taideinstituutin varatoimitusjohtaja Andrew Simnick.
+[Lähde](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
 ## 🏷 Markkinointi
 
-### Asiakassegmentointi
+### Asiakkaiden segmentointi
 
-Tehokkaimmat markkinointistrategiat kohdistavat asiakkaat eri tavoin erilaisten ryhmittelyjen perusteella. Tässä artikkelissa käsitellään klusterointialgoritmien käyttöä tukemaan eriytettyä markkinointia. Eriytetty markkinointi auttaa yrityksiä parantamaan brändin tunnettuutta, tavoittamaan enemmän asiakkaita ja ansaitsemaan enemmän rahaa.
-[Viite](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+Tehokkaimmat markkinointistrategiat kohdistavat viestinsä eri tavoin erilaisiin asiakasryhmiin. Klusterianalyysi voi auttaa tunnistamaan asiakasryhmiä, jotta markkinointia voidaan kohdentaa tarkemmin. Lue lisää tästä [markkinoinnin klusterianalyysin yleiskatsauksesta](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Haaste
 
-Tunnista toinen sektori, joka hyötyy joistakin tämän oppimateriaalin tekniikoista, ja
-## [Luennon jälkeinen kysely](https://ff-quizzes.netlify.app/en/ml/)
+Etsi jokin muu toimiala, joka hyötyy joistakin tällä kurssilla oppimistasi tekniikoista, ja selvitä, miten se käyttää koneoppimista.
 
-## Kertaus ja itseopiskelu
+## [Lopputietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/50)
 
-Wayfairin data science -tiimillä on useita mielenkiintoisia videoita siitä, miten he käyttävät koneoppimista yrityksessään. Kannattaa [tutustua](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+## Kertaus ja itsenäinen opiskelu
+
+Wayfairin datatieteen tiimillä on useita kiinnostavia videoita siitä, miten he käyttävät koneoppimista yrityksessään. Kannattaa [käydä katsomassa](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Tehtävä
 
-[ML-aarteenetsintä](assignment.md)
+[Koneoppimisen aarteenetsintä](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

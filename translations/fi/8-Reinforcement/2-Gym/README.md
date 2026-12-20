@@ -1,95 +1,100 @@
 # CartPole-luistelu
 
-Ongelma, jota olemme ratkaisseet edellisessä oppitunnissa, saattaa vaikuttaa lelulmaalta, ei oikeastaan sovellettavalta todellisissa tilanteissa. Näin ei kuitenkaan ole, koska monet todellisen maailman ongelmat jakavat tämän tilanteen — mukaan lukien shakin ja Gon pelaaminen. Ne ovat samankaltaisia, koska meillä on lauta tietyin säännöin ja **diskreetti tila**.
+Edellisessä oppitunnissa käsittelemämme ongelma saattaa vaikuttaa leikkiongelmalta, jota ei voi oikeastaan soveltaa todellisen maailman tilanteisiin. Näin ei kuitenkaan ole, sillä monissa todellisen maailman ongelmissa on sama lähtökohta – esimerkiksi shakissa tai go-pelissä. Ne ovat samankaltaisia, koska niissäkin on pelilauta, jolla on tietyt säännöt, ja **diskreetti tila**.
 
-## [Ennakkotehtävä](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Johdanto
 
-Tässä oppitunnissa sovellamme samoja Q-Learningin periaatteita ongelmaan, jossa on **jatkuva tila**, eli tila, joka esitetään yhdellä tai useammalla reaaliluvulla. Käsittelemme seuraavaa ongelmaa:
+Tässä oppitunnissa sovellamme samoja Q-Learning-periaatteita ongelmaan, jossa on **jatkuva tila**, eli tila, joka annetaan yhdellä tai useammalla reaaliluvulla. Käsittelemme seuraavaa ongelmaa:
 
-> **Ongelma**: Jos Peter haluaa paeta susia, hänen täytyy pystyä liikkumaan nopeammin. Näemme, miten Peter voi oppia luistelemaan, erityisesti pitämään tasapainoa, käyttämällä Q-Learningia.
+> **Ongelma**: Jos Peter haluaa paeta sutta, hänen täytyy pystyä liikkumaan nopeammin. Katsomme, miten Peter voi oppia luistelemaan ja erityisesti säilyttämään tasapainonsa Q-Learningin avulla.
 
 ![Suuri pako!](../../../../translated_images/fi/escape.18862db9930337e3.webp)
 
-> Peter ja hänen ystävänsä keksivät keinoja paeta susia! Kuva: [Jen Looper](https://twitter.com/jenlooper)
+> Peter ja hänen ystävänsä keksivät luovia tapoja paeta sutta! Kuvan tekijä [Jen Looper](https://twitter.com/jenlooper)
 
-Käytämme yksinkertaistettua versiota tasapainoilusta, joka tunnetaan **CartPole**-ongelmana. CartPole-maailmassa on vaakasuora liukukisko, joka voi liikkua vasemmalle tai oikealle, ja tavoitteena on pitää pystysuora tanko tasapainossa liukukiskon päällä.
+Käytämme yksinkertaistettua versiota tasapainoilusta, joka tunnetaan nimellä **CartPole** -ongelma. CartPole-maailmassa on vaakasuuntainen liukukisko, joka voi liikkua vasemmalle tai oikealle. Tavoitteena on pitää pystysuora tanko tasapainossa liukukiskon päällä.
 
-<img alt="cartpole" src="../../../../translated_images/fi/cartpole.b5609cc0494a14f7.webp" width="200"/>
+<img alt="a cartpole" src="../../../../translated_images/fi/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
-## Esivaatimukset
+## Esitiedot
 
-Tässä oppitunnissa käytämme **OpenAI Gym** -kirjastoa simuloimaan erilaisia **ympäristöjä**. Voit ajaa tämän oppitunnin koodin paikallisesti (esim. Visual Studio Codessa), jolloin simulointi avautuu uuteen ikkunaan. Kun ajat koodia verkossa, saatat joutua tekemään joitain muutoksia koodiin, kuten [tässä](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7) kuvataan.
+Tässä oppitunnissa käytämme **Gymnasiumia** (vanhan OpenAI Gymin ylläpidettyä seuraajaa) erilaisten **ympäristöjen**. Voit suorittaa tämän oppitunnin koodin paikallisesti (esimerkiksi Visual Studio Codessa tai Jupyter Notebookissa), jolloin ympäristön luominen parametrilla `render_mode="human"` avaa simulaation uuteen ikkunaan. Jos käytät näyttöä vailla olevaa tai pilviympäristöä, jätä parametri pois `render_mode` koulutuksen aikana tai käytä parametria `render_mode="rgb_array"` ruutujen tallentamiseen kuvina.
 
-## OpenAI Gym
+## Gymnasium
 
-Edellisessä oppitunnissa pelin säännöt ja tila määriteltiin `Board`-luokalla, jonka loimme itse. Tässä käytämme erikoista **simulaatioympäristöä**, joka simuloi tasapainotasangon fysiikkaa. Yksi suosituimmista simulaatioympäristöistä vahvistusoppimisen algoritmien harjoitteluun on nimeltään [Gym](https://gym.openai.com/), jota ylläpitää [OpenAI](https://openai.com/). Käyttämällä tätä gymiä voimme luoda erilaisia **ympäristöjä** cartpole-simulaatiosta Atari-peleihin.
+Edellisessä oppitunnissa pelin säännöt ja tila määriteltiin itse tekemässämme `Board` -luokassa. Tässä käytämme erityistä **simulointiympäristöä**, joka simuloi tasapainottelevan tangon fysiikkaa. Yksi suosituimmista vahvistusoppimisalgoritmien kouluttamiseen käytettävistä simulaatiokirjastoista on [Gymnasium](https://gymnasium.farama.org/), jota ylläpitää [Farama Foundation](https://farama.org/)ympäristöjä **ympäristöistä**, klassisten ohjausongelmien, kuten CartPolen, lisäksi myös Atari-peleihin.
 
-> **Huomaa**: Voit nähdä muita OpenAI Gymin saatavilla olevia ympäristöjä [tästä](https://gym.openai.com/envs/#classic_control).
+> **Huomautus**: Voit tutustua muihin klassisiin ohjausympäristöihin [Gymnasiumin dokumentaatiossa](https://gymnasium.farama.org/environments/classic_control/).
 
-Ensin asennetaan gym ja tuodaan tarvittavat kirjastot (koodilohko 1):
+Asennetaan ensin Gymnasium (mukaan lukien `classic-control` CartPolen renderöintiin tarvittava lisäosa) ja tuodaan tarvittavat kirjastot (koodilohko 1):
 
 ```python
 import sys
-!{sys.executable} -m pip install gym 
+!{sys.executable} -m pip install -q "gymnasium[classic-control]"
 
-import gym
+import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
 import random
 ```
 
-## Harjoitus – alustetaan cartpole-ympäristö
+## Harjoitus – alusta CartPole-ympäristö
 
-Työskennellessäsi cartpole-tasapainon ongelman kanssa, sinun täytyy alustaa vastaava ympäristö. Jokaisella ympäristöllä on:
+CartPole-tasapainotusongelman käsittelemiseksi meidän on alustettava vastaava ympäristö. Jokaiseen ympäristöön liittyy:
 
-- **Havainnointitila**, joka määrittelee tiedon rakenteen, jonka saamme ympäristöstä. Cartpole-ongelmassa saamme tangon sijainnin, nopeuden ja muita arvoja.
+- **Havaintotila** joka määrittelee ympäristöstä saamamme tiedon rakenteen. CartPole-ongelmassa saamme tangon sijainnin, nopeuden ja joitakin muita arvoja.
 
-- **Toimintatila**, joka määrittelee mahdolliset toiminnot. Tapauksessamme toimintatila on diskreetti ja sisältää kaksi toimintoa – **vasen** ja **oikea**. (koodilohko 2)
+- **Toimintatila** joka määrittelee mahdolliset toiminnot. Meidän tapauksessamme toimintatila on diskreetti ja koostuu kahdesta toiminnosta – **vasemmalle** ja **oikealle**. (koodilohko 2)
 
-1. Alusta kirjoittamalla seuraava koodi:
+1. Alusta ympäristö paikalliseen näyttöikkunaan välittämällä `render_mode="human"` parametriksi `gym.make`:
 
     ```python
-    env = gym.make("CartPole-v1")
+    env = gym.make("CartPole-v1", render_mode="human")
     print(env.action_space)
     print(env.observation_space)
     print(env.action_space.sample())
     ```
 
-Tarkastellaksemme, miten ympäristö toimii, ajetaan lyhyt 100 askeleen simulaatio. Jokaisessa askeleessa annamme yhden toteutettavan toiminnon – tässä simulaatiossa valitsemme toiminnon sattumanvaraisesti `action_space`-joukosta.
+Katsotaan, miten ympäristö toimii, suorittamalla lyhyt simulaatio 100 askeleen ajan. Jokaisella askeleella annamme suoritettavan toiminnon – tässä simulaatiossa valitsemme toiminnon satunnaisesti `action_space`. 
 
-1. Aja alla oleva koodi ja katso, mihin se johtaa.
+1. Suorita alla oleva koodi ja katso, mitä tapahtuu. Koska ympäristö luotiin parametrilla `render_mode="human"`, Gymnasium renderöi jokaisen askeleen automaattisesti, joten kutsua ei tarvitse tehdä `env.render()` erikseen. Nollaa ympäristö aina, kun jakso päättyy (`terminated or truncated`).
 
-    ✅ Muista, että kaiken järjen mukaan tämä koodi kannattaa ajaa paikallisessa Python-asennuksessa! (koodilohko 3)
+    ✅ Tämä koodi kannattaa suorittaa paikallisessa Python-asennuksessa! (koodilohko 3)
 
     ```python
-    env.reset()
-    
-    for i in range(100):
-       env.render()
-       env.step(env.action_space.sample())
+    obs, info = env.reset()
+
+    for _ in range(100):
+        action = env.action_space.sample()
+        obs, rew, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            obs, info = env.reset()
+
     env.close()
     ```
 
-    Näet jotain tällaista kuin tämä kuva:
+    Sinun pitäisi nähdä jotakin tämän kuvan kaltaista:
 
-    ![tasapainottamaton cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Simulaation aikana tarvitsemme havaintoja päättääksemme, miten toimia. Itse asiassa step-funktio palauttaa nykyiset havainnot, palkkiofunktion ja done-lipun, joka kertoo, onko järkevää jatkaa simulaatiota vai ei: (koodilohko 4)
+1. Simulaation aikana meidän on saatava havaintoja, jotta voimme päättää, miten toimimme. Gymnasiumissa `reset()` palauttaa `(observation, info)`ja `step()` palauttaa viisi arvoa: nykyiset havainnot, palkkion, `terminated` lipun (joka ilmaisee, onko tanko kaatunut tai vaunu poistunut rajojen ulkopuolelle)-lipun `truncated` joka ilmaisee (onko jakso saavuttanut enimmäisaskelmäärän)sekä `info` sanakirjan. Jakso päättyy, kun joko `terminated` tai `truncated` on `True`: (koodilohko 4)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       print(f"{obs} -> {rew}")
+    env = gym.make("CartPole-v1", render_mode="human")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        print(f"{obs} -> {rew}")
+
     env.close()
     ```
 
-    Näet jotakin tällaista muistikirjan tulosteissa:
+    Näet notebookin tulosteessa jotakin tämän kaltaista:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -102,244 +107,267 @@ Tarkastellaksemme, miten ympäristö toimii, ajetaan lyhyt 100 askeleen simulaat
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-    Simulaation jokaisessa askeleessa palautettava havaintovektori sisältää seuraavat arvot:
-    - Kärryn sijainti
-    - Kärryn nopeus
+    Kunkin simulaatioaskeleen aikana palautettu havaintovektori sisältää seuraavat arvot:
+    - Vaunun sijainti
+    - Vaunun nopeus
     - Tangon kulma
-    - Tangon kiertonopeus
+    - Tangon pyörimisnopeus
 
-1. Hanki näiden lukujen minimi- ja maksimiarvot: (koodilohko 5)
+1. Selvitetään näiden lukujen minimi- ja maksimiarvot: (koodilohko 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    Saatat myös huomata, että palkkio jokaisella simulaation askeleella on aina 1. Tämä johtuu siitä, että tavoitteemme on selviytyä mahdollisimman pitkään, eli pitää tanko kohtuullisen pystyasennossa mahdollisimman pitkään.
+    Saatat myös huomata, että palkkioarvo on jokaisella simulaatioaskeleella aina 1. Tämä johtuu siitä, että tavoitteena on selviytyä mahdollisimman pitkään eli pitää tanko kohtuullisen pystysuorassa asennossa mahdollisimman kauan.
 
-    ✅ CartPole-simulaatiota pidetään ratkaistuna, jos onnistumme saamaan keskimääräisen palkkion 195 sadan peräkkäisen kokeilun yli.
+    ✅ In Gymnasium's `CartPole-v1`, episodes run up to 500 steps (`truncated=True` at step 500), and the registered reward threshold is **475** (`gym.spec("CartPole-v1").reward_threshold`), typically evaluated as the average reward over 100 consecutive episodes.
 
-## Tilojen diskretointi
+## Tilan diskretisointi
 
-Q-Learningissa meidän täytyy rakentaa Q-Taulukko, joka määrittelee mitä tehdä kussakin tilassa. Jotta voimme tehdä tämän, tilan täytyy olla **diskreetti**, tarkemmin sanottuna sen täytyy sisältää äärellinen määrä diskreettejä arvoja. Näin ollen meidän täytyy jotenkin **diskretoida** havainnot, kartoittamalla ne äärelliseen tilojen joukkoon.
+Q-Learningissa meidän on muodostettava Q-taulukko, joka määrittää, mitä kussakin tilassa tehdään. Jotta se onnistuisi, tilan on oltava **diskreetti**, tarkemmin sanottuna sen tulee sisältää äärellinen määrä diskreettejä arvoja. Siksi meidän on jotenkin **diskretisoitava** havaintomme ja kuvattava ne äärellisenä tilajoukkona.
 
-Tämä voidaan tehdä muutamalla tavalla:
+Tämän voi tehdä muutamalla tavalla:
 
-- **Jakamalla lokeroihin**. Jos tiedämme tietyn arvon vaihteluvälin, voimme jakaa tämän välin useaan **lokeroon** ja korvata arvon sillä lokeron numerolla, johon arvo kuuluu. Tämä voidaan tehdä numpy-kirjaston [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html)-metodilla. Näin tiedämme täsmällisesti tilan koon, koska se riippuu valitsemistamme lokeroiden lukumäärästä.
+- **Jaa osaväleihin**. Jos tiedämme jonkin arvon vaihteluvälin, voimme jakaa sen useisiin **osaväleihin**, ja korvata arvon osavälin numerolla, johon se kuuluu. Tämä onnistuu numpyn [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) menetelmällä. Tässä tapauksessa tiedämme tilan koon tarkasti, sillä se riippuu diskretisointiin valitsemiemme osavälien määrästä.
   
-✅ Voimme käyttää lineaarista interpolaatiota tuomaan arvot tietylle rajatulle välille (esim. -20:sta 20:een), ja sitten muuntaa luvut kokonaisluvuiksi pyöristämällä. Tämä antaa meille hieman vähemmän hallintaa tilan koosta varsinkin silloin, kun tuloarvojen tarkkoja vaihteluvälejä ei tiedetä. Esimerkiksi meidän tapauksessamme 2 neljästä arvosta ei omaa ylä- tai alarajoja, mikä voi johtaa äärettömään tilojen määrään.
+✅ Voimme käyttää lineaarista interpolointia arvojen muuntamiseen jollekin äärelliselle välille, (esimerkiksi välille -20–20), ja muuntaa sitten luvut kokonaisluvuiksi pyöristämällä. Näin tilan kokoon voi vaikuttaa hieman vähemmän tarkasti, etenkin jos syötearvojen tarkkoja vaihteluvälejä ei tunneta. Esimerkiksi tapauksessamme kahdella neljästä arvosta ei ole ylä-/eikä alarajaa, mikä voi johtaa äärettömään tilamäärään.
 
-Esimerkissämme käytämme toista lähestymistapaa. Kuten myöhemmin huomaat, vaikka ylä- ja alarajat eivät ole määriteltyjä, arvot esiintyvät harvoin tiettyjen äärellisten välien ulkopuolella, joten äärimmäisiin arvoihin liittyvät tilat ovat hyvin harvinaisia.
+Esimerkissämme käytämme toista lähestymistapaa. Kuten saatat huomata myöhemmin, vaikka ylä-/ja alarajoja ei ole määritelty, nämä arvot pysyvät harvoin tiettyjen äärellisten vaihteluvälien ulkopuolella. Siksi tilat, joiden arvot ovat ääriarvoja, ovat hyvin harvinaisia.
 
-1. Tässä on funktio, joka ottaa mallimme havainnon ja tuottaa 4 kokonaisluvun tupleen: (koodilohko 6)
+1. Tässä on funktio, joka ottaa malliltamme havainnon ja tuottaa neljän kokonaisluvun monikon: (koodilohko 6)
 
     ```python
     def discretize(x):
-        return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
+        return tuple((x / np.array([0.25, 0.25, 0.01, 0.1])).astype(int).tolist())
     ```
 
-1. Tutustutaan myös toiseen diskretointimenetelmään, joka perustuu lokeroihin: (koodilohko 7)
+1. Tutustutaan myös toiseen osaväleihin perustuvaan diskretisointimenetelmään: (koodilohko 7)
 
     ```python
-    def create_bins(i,num):
-        return np.arange(num+1)*(i[1]-i[0])/num+i[0]
-    
-    print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
-    
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # arvojen välit jokaiselle parametrille
-    nbins = [20,20,10,10] # kunkin parametrin laatikoiden määrä
-    bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
-    
+    def create_bins(i, num):
+        return np.arange(num + 1) * (i[1] - i[0]) / num + i[0]
+
+    print("Sample bins for interval (-5,5) with 10 bins\n", create_bins((-5, 5), 10))
+
+    ints = [(-5, 5), (-2, 2), (-0.5, 0.5), (-2, 2)]  # intervals of values for each parameter
+    nbins = [20, 20, 10, 10]  # number of bins for each parameter
+    bins = [create_bins(ints[i], nbins[i]) for i in range(4)]
+
     def discretize_bins(x):
-        return tuple(np.digitize(x[i],bins[i]) for i in range(4))
+        return tuple(int(np.digitize(x[i], bins[i])) for i in range(4))
     ```
 
-1. Ajetaan nyt lyhyt simulaatio ja tarkastellaan näitä diskreettejä ympäristöarvoja. Voit kokeilla molempia `discretize` ja `discretize_bins` ja katsoa, onko niissä eroa.
+1. Suoritetaan nyt lyhyt simulaatio ja tarkastellaan ympäristön diskreettejä arvoja. Kokeile vapaasti sekä `discretize` että `discretize_bins` ja katso, onko niissä eroa.
 
-    ✅ discretize_bins palauttaa lokeron numeron, joka on nollapohjainen. Näin syötteen arvon ollessa lähellä 0 se palauttaa välin keskivaiheen numeron (10). Discretize ei huomioi tulosarvojen vaihteluväliä, sallien negatiiviset arvot, joten tilan arvot eivät ole siirtyneet ja 0 vastaa 0:aa. (koodilohko 8)
+    ✅ discretize_bins palauttaa osavälin numeron, joka alkaa nollasta. Siksi se palauttaa syötemuuttujan nollan lähellä oleville arvoille välin keskikohdan numeron (10). Funktiossa discretize emme huomioineet tulosarvojen vaihteluväliä, joten ne voivat olla negatiivisia. Siksi tila-arvoja ei siirretä, ja 0 vastaa nollaa. (koodilohko 8)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       #env.renderöi()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       #tulosta(kotoutetut_astiat(obs))
-       print(discretize(obs))
+    env = gym.make("CartPole-v1")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        # print(discretize_bins(obs))
+        print(discretize(obs))
+
     env.close()
     ```
 
-    ✅ Poista rivin alusta merkintä `env.render` jos haluat nähdä, miten ympäristö toimii. Muussa tapauksessa voit ajaa sen taustalla, mikä on nopeampaa. Tämä näkymätön suoritus käytetään Q-Learning-prosessimme aikana.
+    ✅ Koska jätämme parametrin `render_mode`pois, simulaatio suoritetaan taustalla ilman ikkunaa, mikä on paljon nopeampaa. Välitä parametri `render_mode="human"` funktiolle `gym.make` jos haluat seurata sen suorittamista. Käytämme tätä näyttöä vailla olevaa tilaa Q-Learningin koulutussilmukassa.
 
-## Q-Taulukon rakenne
+## Q-taulukon rakenne
 
-Edellisessä oppitunnissa tila oli yksinkertainen lukupari välillä 0–8, joten Q-Taulukko esitettiin numpy-tensorina, jonka muoto oli 8x8x2. Jos käytämme lokeroihin diskretisointia, tilavektorimme koko tunnetaan myös, joten voimme käyttää samaa lähestymistapaa ja esittää tilan taulukkona, jonka muoto on 20x20x10x10x2 (tässä 2 on toimintojen dimensio, ja ensimmäiset dimensioiden arvot vastaavat lokeromäärää, jonka valitsimme kullekin havainnointitilan parametrille).
+Edellisessä oppitunnissamme tila oli yksinkertainen lukupari väliltä 0–8, joten Q-taulukko oli kätevää esittää numpy-taulukkona, jonka muoto oli 8x8x2. Jos käytämme osavälidiskretisointia, myös tilavektorimme koko tunnetaan, joten voimme käyttää samaa lähestymistapaa ja esittää tilan taulukkona, jonka muoto on 20x20x10x10x2 (Tässä 2 on toimintatilan ulottuvuus, ja ensimmäiset ulottuvuudet vastaavat kullekin havaintotilan parametrille valitsemiemme osavälien määrää).
 
-Joskus emme kuitenkaan tiedä täsmällisiä havainnointitilan dimensioita. `discretize`-funktion tapauksessa emme voi koskaan olla varmoja, että tilamme pysyy tietyissä rajoissa, koska jotkut alkuperäiset arvot eivät ole rajoitettuja. Näin ollen käytämme hieman erilaista lähestymistapaa ja esitämmme Q-Taulukon sanakirjana.
+Havaintotilan tarkkoja ulottuvuuksia ei kuitenkaan aina tunneta. Jos käytämme `discretize` -funktiota, emme välttämättä voi koskaan olla varmoja siitä, että tila pysyy tietyissä rajoissa, sillä joillakin alkuperäisillä arvoilla ei ole rajoja. Siksi käytämme hieman erilaista lähestymistapaa ja esitämme Q-taulukon sanakirjana. 
 
-1. Käytä paria *(tila, toiminto)* sanakirjan avaimena ja arvona olisi vastaava Q-Taulukon arvo. (koodilohko 9)
+1. Käytä paria *(tila,toiminto)* sanakirjan avaimena, jolloin arvo vastaa Q-taulukon alkion arvoa. (koodilohko 9)
 
     ```python
     Q = {}
-    actions = (0,1)
-    
+    actions = (0, 1)
+
     def qvalues(state):
-        return [Q.get((state,a),0) for a in actions]
+        return [Q.get((state, a), 0) for a in actions]
     ```
 
-    Määrittelemme myös funktion `qvalues()`, joka palauttaa listan Q-Taulukon arvoista annetulle tilalle, joka vastaa kaikkia mahdollisia toimintoja. Jos merkintää ei ole taulukossa, palautamme oletusarvona 0.
+    Määrittelemme tässä myös funktion `qvalues()`, joka palauttaa annetun tilan Q-taulukon arvojen luettelon kaikkia mahdollisia toimintoja varten. Jos alkiota ei ole Q-taulukossa, palautamme oletusarvona 0.
 
 ## Aloitetaan Q-Learning
 
-Nyt olemme valmiita opettamaan Peterille tasapainon hallintaa!
+Nyt voimme opettaa Peterin tasapainoilemaan!!
 
-1. Ensin asetetaan muutama hyperparametri: (koodilohko 10)
+1. Asetetaan ensin hyperparametrit: (koodilohko 10)
 
     ```python
-    # hyperparametrit
+    # hyperparameters
     alpha = 0.3
     gamma = 0.9
     epsilon = 0.90
     ```
 
-    Tässä `alpha` on **oppimisnopeus**, joka määrittää, missä määrin päivitämme Q-Taulukon arvoja jokaisessa askeleessa. Edellisessä oppitunnissa aloitimme arvolla 1 ja pienensimme sitten `alpha` arvoa koulutuksen aikana. Tässä esimerkissä pidämme sitä yksinkertaisuuden vuoksi vakiona, mutta voit kokeilla myöhemmin `alpha`-arvojen säätämistä.
+    Tässä `alpha` on **oppimisnopeus** , joka määrittää, kuinka paljon Q-taulukon nykyisiä arvoja säädetään kullakin askeleella. Edellisessä oppitunnissa aloitimme arvolla 1 ja pienensimme sitten `alpha` arvoja koulutuksen aikana. Tässä esimerkissä pidämme arvon yksinkertaisuuden vuoksi vakiona, mutta voit kokeilla `alpha` arvoja myöhemmin.
 
-    `gamma` on **diskonttokerroin**, joka kertoo, kuinka paljon painotamme tulevia palkkioita nykyisiin verrattuna.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon` on **tutkimis- ja hyväksikäyttökertoimen** suhdeluku, joka määrittää pidämmekö parempana tutkia vai hyödyntää. Algoritmissamme `epsilon` prosentissa tapauksista valitsemme toiminnon Q-Taulukon arvojen perusteella ja muissa tapauksissa valitsemme toiminnon satunnaisesti. Tämä antaa meille mahdollisuuden tutkia hakutilan alueita, joita emme ole aiemmin nähneet.
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ Tasapainon kannalta satunnainen toiminto (tutkiminen) olisi kuin satunnainen isku väärään suuntaan, ja tangon täytyy oppia palauttamaan tasapaino näistä "virheistä".
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Parannetaan algoritmia
+### Algoritmin parantaminen
 
-Voimme tehdä kaksi parannusta edelliseen algoritmiimme:
+Voimme myös parantaa edellisen oppitunnin algoritmiamme kahdella tavalla:
 
-- **Laske keskimääräinen kumulatiivinen palkkio** useiden simulaatioiden yli. Tulostamme edistymisen joka 5000 iteraatiossa ja keskiarvoistamme kumulatiivisen palkkion tämän ajanjakson yli. Tämä tarkoittaa, että jos saamme yli 195 pistettä, voimme pitää ongelmaa ratkaistuna jopa vaadittua paremmin.
+- **Laske kumulatiivisen palkkion keskiarvo**, usean simulaation ajalta. Tulostamme edistymisen 5000 jakson välein ja laskemme kumulatiivisen palkkion keskiarvon kunkin 5000 jakson ikkunassa. Gymnasiumissa `CartPole-v1`jaksot voivat kestää enintään 500 askelta, ja rekisteröity palkkiokynnys on **475**.
   
-- **Laske suurin keskimääräinen kumulatiivinen tulos**, `Qmax`, ja tallennamme Q-Taulukon, joka vastaa tätä tulosta. Kun ajat koulutusta, huomaat, että keskimääräinen kumulatiivinen tulos joskus laskee, ja haluamme säilyttää ne Q-Taulukon arvot, jotka vastaavat parasta koulutuksen aikana nähtyä mallia.
+- **Laske kumulatiivisen palkkion enimmäiskeskiarvo**, `Qmax`, ja tallenna tätä tulosta vastaava Q-taulukon kopio (`Qbest`). Kun suoritat koulutuksen, huomaat, että kumulatiivinen keskiarvo alkaa joskus laskea. Haluamme säilyttää koulutuksen aikana havaitun parhaan mallin arvot sisältävän Q-taulukon.
 
-1. Kerää kaikki kumulatiiviset palkkiot kullekin simulaatiolle vektoriin `rewards` myöhempää kuvaajaa varten. (koodilohko 11)
+1. Kerää kaikkien simulaatioiden kumulatiiviset palkkiot muuttujaan `rewards` myöhempää kuvaajan piirtämistä varten. (koodilohko 11)
 
     ```python
-    def probs(v,eps=1e-4):
-        v = v-v.min()+eps
-        v = v/v.sum()
+    def probs(v, eps=1e-4):
+        v = v - v.min() + eps
+        v = v / v.sum()
         return v
-    
+
+    env = gym.make("CartPole-v1")
     Qmax = 0
+    Qbest = {}
     cum_rewards = []
     rewards = []
+
     for epoch in range(100000):
-        obs = env.reset()
-        done = False
-        cum_reward=0
-        # == tee simulointi ==
-        while not done:
+        obs, info = env.reset()
+        terminated = False
+        truncated = False
+        cum_reward = 0
+
+        # == do the simulation ==
+        while not (terminated or truncated):
             s = discretize(obs)
-            if random.random()<epsilon:
-                # hyväksikäyttö - valitse toiminto Q-taulukon todennäköisyyksien mukaan
+            if random.random() < epsilon:
+                # exploitation - choose an action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
-                a = random.choices(actions,weights=v)[0]
+                a = random.choices(actions, weights=v)[0]
             else:
-                # tutkimus - valitse toiminto satunnaisesti
-                a = np.random.randint(env.action_space.n)
-    
-            obs, rew, done, info = env.step(a)
-            cum_reward+=rew
+                # exploration - choose a random action
+                a = random.choice(actions)
+
+            obs, rew, terminated, truncated, info = env.step(a)
+            cum_reward += rew
             ns = discretize(obs)
-            Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
+            future_q = 0 if terminated else max(qvalues(ns))
+            Q[(s, a)] = (1 - alpha) * Q.get((s, a), 0) + alpha * (rew + gamma * future_q)
+
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
-        # == Tulosta tulokset säännöllisesti ja laske keskimääräinen palkkio ==
-        if epoch%5000==0:
-            print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
-            if np.average(cum_rewards) > Qmax:
-                Qmax = np.average(cum_rewards)
-                Qbest = Q
-            cum_rewards=[]
+
+        # == Periodically print results and calculate average reward ==
+        if (epoch + 1) % 5000 == 0:
+            avg_reward = np.mean(cum_rewards)
+            print(f"{epoch + 1}: {avg_reward:.2f}, alpha={alpha}, epsilon={epsilon}")
+            if avg_reward > Qmax:
+                Qmax = avg_reward
+                Qbest = Q.copy()
+            cum_rewards = []
+
+    env.close()
     ```
 
-Mitä voit huomata näistä tuloksista:
+Näistä tuloksista voi huomata seuraavaa:
 
-- **Lähellä tavoitetta**. Olemme hyvin lähellä tavoitetta saada 195 kumulatiivista palkkiopistettä sadan peräkkäisen simulaation aikana, tai olemme ehkä jopa saavuttaneet sen! Vaikka saisimme pienempiä arvoja, emme tiedä tarkasti, koska laskemme keskiarvon 5000 ajokerran yli ja virallinen raja on 100 ajokertaa.
+- **Koulutuksen keskiarvojen vertaaminen kynnysarvoon**. Koulutuksen aikana tutkimme edelleen satunnaisesti (`1 - epsilon` osan ajasta) ja laskemme keskiarvon 5000 jakson ajalta, joten koulutuksen keskiarvot voivat olla pienempiä kuin opitun toimintapolitiikan ahneessa arvioinnissa. Tarkista, saavuttaako toimintapolitiikka `CartPole-v1`Gymnasiumin palkkiokynnyksen, joka on **475** (enintään 500 askeleesta)arvioimalla sitä `Qbest` 100 toisistaan riippumattoman jakson ajan ilman tutkimista.
   
-- **Palkkio alkaa laskea**. Joskus palkkio alkaa laskea, mikä tarkoittaa, että voimme "rikkoa" jo opitut arvot Q-Taulukossa arvoilla, jotka pahentavat tilannetta.
+- **Palkkio alkaa laskea**. Palkkio alkaa joskus laskea, mikä tarkoittaa, että voimme ”tuhota” Q-taulukon jo opitut arvot arvoilla, jotka pahentavat tilannetta.
 
-Tämä havainto näkyy selkeämmin, jos piirrämme koulutuksen edistymisen kuvaajan.
+Tämä havainto näkyy selvemmin, kun koulutuksen edistyminen piirretään kuvaajaksi.
 
-## Koulutuksen edistymisen kuvaaja
+## Koulutuksen edistymisen kuvaaminen
 
-Koulutuksen aikana olemme keränneet kumulatiivisen palkkion arvon jokaisesta iteraatiosta vektoriin `rewards`. Näin se näyttää, kun kuvaamme sen iteraation numeron funktiona:
+Koulutuksen aikana keräsimme kumulatiivisen palkkion arvon jokaisella iteraatiokerralla muuttujaan `rewards` vektoriksi. Tältä se näyttää, kun piirrämme sen iteraationumeron mukaan:
 
 ```python
 plt.plot(rewards)
+plt.xlabel("Episode")
+plt.ylabel("Cumulative Reward")
+plt.title("Training Progress (Raw)")
+plt.show()
 ```
 
-![raakakuva](../../../../translated_images/fi/train_progress_raw.2adfdf2daea09c59.webp)
+![raaka edistyminen](../../../../translated_images/fi/train_progress_raw.2adfdf2daea09c59.webp)
 
-Tästä kuvasta ei voi päätellä juuri mitään, koska stokastisen koulutusprosessin luonteen vuoksi koulutussessioiden pituudet vaihtelevat paljon. Jotta kuvasta olisi enemmän tolkkua, voimme laskea **liukuvan keskiarvon** joukosta kokeita, sanotaan vaikka 100. Tämä voidaan kätevästi tehdä käyttämällä `np.convolve`:a (koodilohko 12)
+Tästä kuvaajasta ei voi päätellä mitään, koska stokastisen koulutusprosessin luonteen vuoksi koulutuskertojen pituudet vaihtelevat suuresti. Jotta kuvaajasta saisi enemmän irti, voimme laskea **liukuvan keskiarvon** kokeiden sarjasta, esimerkiksi sadasta kokeesta. Tämä onnistuu kätevästi käyttämällä `np.convolve`: (koodilohkoa 12)
 
 ```python
-def running_average(x,window):
-    return np.convolve(x,np.ones(window)/window,mode='valid')
+def running_average(x, window):
+    return np.convolve(x, np.ones(window) / window, mode="valid")
 
-plt.plot(running_average(rewards,100))
+plt.plot(running_average(rewards, 100))
+plt.xlabel("Episode")
+plt.ylabel("Average Reward (100-episode window)")
+plt.title("Training Progress (Running Average)")
+plt.show()
 ```
 
 ![koulutuksen edistyminen](../../../../translated_images/fi/train_progress_runav.c71694a8fa9ab359.webp)
 
 ## Hyperparametrien muuttaminen
 
-Jotta oppiminen olisi vakaampaa, on järkevää säätää joitain hyperparametreja koulutuksen aikana. Erityisesti:
+Jotta oppiminen olisi vakaampaa, kannattaa muuttaa joitakin hyperparametrejamme koulutuksen aikana. Erityisesti:
 
-- **Oppimisnopeus**, `alpha`, voi alkaa lähellä arvoa 1 ja pienentyä asteittain. Ajan myötä saamme hyviä todennäköisyysarvoja Q-Taulukkoon, joten niitä tulisi säätää varovasti eikä täysin korvata uusilla arvoilla.
+- **Oppimisnopeuden**, `alpha`, voimme aloittaa lähellä arvoa 1 olevilla arvoilla ja pienentää parametria sitten jatkuvasti. Ajan myötä saamme Q-Tableen hyviä todennäköisyysarvoja, joten niitä kannattaa säätää hieman eikä korvata kokonaan uusilla arvoilla.
 
-- **Lisää epsilonia**. Saatamme haluta nostaa `epsilon`-arvoa hitaasti, jotta tutkimista vähennetään ja hyväksikäyttöä lisätään. On todennäköisesti järkevää aloittaa matalalla `epsilon`-arvolla ja nousta lähes ykköseen.
+- **Kasvata epsilonia**. Voimme haluta kasvattaa arvoa `epsilon` hitaasti, jotta tutkimme vähemmän ja hyödynnämme enemmän. Kannattaa luultavasti aloittaa pienemmällä `epsilon`arvolla ja nostaa se lähelle yhtä.
 
-> **Tehtävä 1**: Kokeile hyperparametrien arvoja ja katso, voitko saavuttaa suuremman kumulatiivisen palkkion. Saatko yli 195?
+> **Tehtävä 1**: Kokeile erilaisia hyperparametriarvoja ja katso, pystytkö saavuttamaan suuremman kumulatiivisen palkkion. Kuinka lähelle pääset `CartPole-v1` 475 pisteen palkkiorajaa (enintään 500)?
 
+> **Tehtävä 2**: Arvioi koulutettua käytäntöäsi (`Qbest`) sadassa riippumattomassa episodissa (kun tutkiminen on poistettu käytöstä) ja tarkista, saavuttaako keskimääräinen palkkio `CartPole-v1` 475 pisteen kynnysarvon!
 
-> **Tehtävä 2**: Ratkaistaksesi ongelman muodollisesti, sinun tulee saada keskimäärin 195 pistettä 100 peräkkäisen suorituksen ajan. Mittaa tätä harjoittelun aikana ja varmista, että olet muodollisesti ratkaissut ongelman!
+## Tuloksen näkeminen käytännössä
 
-## Tuloksen näkeminen toiminnassa
-
-Olisi mielenkiintoista nähdä, miten koulutettu malli käyttäytyy. Suoritetaan simulaatio ja noudatetaan samaa toimintavalintastrategiaa kuin harjoittelun aikana, otetaan näytteitä Q-taulukon todennäköisyysjakauman mukaan: (koodilohko 13)
+Olisi kiinnostavaa nähdä, miten koulutettu malli todella käyttäytyy. Suoritetaan simulaatio ja noudatetaan samaa toimintojen valintastrategiaa kuin koulutuksen aikana eli valitaan toiminto Q-Tablen todennäköisyysjakauman mukaisesti: (koodilohko 13)
 
 ```python
-obs = env.reset()
-done = False
-while not done:
-   s = discretize(obs)
-   env.render()
-   v = probs(np.array(qvalues(s)))
-   a = random.choices(actions,weights=v)[0]
-   obs,_,done,_ = env.step(a)
+env = gym.make("CartPole-v1", render_mode="human")
+obs, info = env.reset()
+terminated = False
+truncated = False
+
+while not (terminated or truncated):
+    s = discretize(obs)
+    v = probs(np.array(qvalues(s)))
+    a = random.choices(actions, weights=v)[0]
+    obs, _, terminated, truncated, info = env.step(a)
+
 env.close()
 ```
 
-Näet todennäköisesti jotakin tällaista:
+Näet jotakin tämänkaltaista:
 
-![tasapainottava cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![tasapainoileva cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Haaste
 
-> **Tehtävä 3**: Tässä käytimme Q-taulukon viimeisintä kopiota, joka ei välttämättä ole paras mahdollinen. Muistathan, että olemme tallentaneet parhaiten suoriutuneen Q-taulukon `Qbest`-muuttujaan! Kokeile samaa esimerkkiä käyttämällä parhaiten suoriutunutta Q-taulukkoa kopioimalla `Qbest` muuttujasta `Q`:hun ja katso, huomaatko eroa.
+> **Tehtävä 3**: Tässä käytimme Q-Tablen viimeisintä kopiota, joka ei välttämättä ole paras. Muista, että tallensimme parhaiten toimivan Q-Tablen muuttujaan `Qbest` muuttuja! Kokeile samaa esimerkkiä parhaiten toimivalla Q-Tablella kopioimalla `Qbest` muuttujaan `Q` ja katso, huomaatko eron.
 
-> **Tehtävä 4**: Tässä emme valinneet parasta toimintoa jokaisella askeleella, vaan otimme näytteitä vastaavan todennäköisyysjakauman mukaan. Olisiko järkevämpää aina valita paras toiminto, eli se, jolla on korkein Q-taulukon arvo? Tämä voidaan tehdä käyttämällä `np.argmax`-funktiota, jolla saa selville toimintonumeron, johon korkein Q-taulukon arvo liittyy. Tuo strategia käyttöön ja katso, parantaako se tasapainottelua.
+> **Tehtävä 4**: Tässä emme valinneet jokaisella askeleella parasta toimintoa, vaan arvoimme toiminnon vastaavan todennäköisyysjakauman mukaan. Olisiko järkevämpää valita aina paras toiminto eli se, jolla on suurin Q-Table-arvo? Tämä onnistuu käyttämällä `np.argmax` funktiota, jolla selvitetään suurinta Q-Table-arvoa vastaavan toiminnon numero. Toteuta tämä strategia ja katso, parantaako se tasapainoilua.
 
-## [Luennon jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/)
+## [Luennon jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Tehtävä
-[Harjoittele Mountain Car](assignment.md)
+[Kouluta Mountain Car](assignment.md)
 
 ## Yhteenveto
 
-Olemme nyt oppineet, miten agentteja koulutetaan saavuttamaan hyviä tuloksia yksinkertaisesti tarjoamalla heille palkkiofunktio, joka määrittelee halutun pelitilan, ja antamalla heille mahdollisuus älykkääseen tilan tutkimiseen. Olemme onnistuneesti käyttäneet Q-Learning-algoritmia sekä diskreeteissä että jatkuvissa ympäristöissä, tosin diskreettien toimintojen kanssa.
+Olemme nyt oppineet kouluttamaan agentteja saavuttamaan hyviä tuloksia antamalla niille pelin tavoitetilan määrittelevän palkkiofunktion ja mahdollisuuden tutkia hakuavaruutta älykkäästi. Olemme soveltaneet Q-Learning-algoritmia menestyksekkäästi sekä diskreeteissä että jatkuvissa ympäristöissä, joissa toiminnot ovat kuitenkin olleet diskreettejä.
 
-On tärkeää myös tutkia tilanteita, joissa toiminta-avaruus on jatkuva ja havaintoavaruus paljon monimutkaisempi, kuten kuva Atari-pelin näytöltä. Näissä ongelmissa tarvitsemme usein tehokkaampia koneoppimistekniikoita, kuten neuroverkkoja, hyvän suorituskyvyn saavuttamiseksi. Näistä kehittyneemmistä aiheista käsitellään tulevassa edistyneemmässä tekoälykurssissamme.
+On tärkeää tutkia myös tilanteita, joissa toimintatila on jatkuva ja havaintoavaruus paljon monimutkaisempi, kuten Atari-pelin ruudusta otettu kuva. Näissä ongelmissa hyvien tulosten saavuttamiseen tarvitaan usein tehokkaampia koneoppimismenetelmiä, kuten neuroverkkoja. Näitä edistyneempiä aiheita käsitellään tulevalla syventävällä tekoälykurssillamme.
 
 ---
 

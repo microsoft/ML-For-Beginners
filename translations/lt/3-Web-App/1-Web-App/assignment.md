@@ -2,15 +2,17 @@
 
 ## Instrukcijos
 
-Dabar, kai sukūrėte vieną internetinę programą naudodami apmokytą regresijos modelį, panaudokite vieną iš modelių iš ankstesnės regresijos pamokos, kad iš naujo sukurtumėte šią internetinę programą. Galite išlaikyti esamą stilių arba sukurti kitokį dizainą, atspindintį moliūgų duomenis. Būkite atsargūs ir pakeiskite įvestis, kad jos atitiktų jūsų modelio mokymo metodą.
+Dabar, kai sukūrėte vieną žiniatinklio programą naudodami apmokytą regresijos modelį, perdarykite šią programą naudodami vieną iš modelių iš ankstesnės regresijos pamokos. Galite išlaikyti tą patį stilių arba sukurti kitokį dizainą, atspindintį moliūgų duomenis. Nepamirškite pakeisti įvesties duomenų, kad jie atitiktų jūsų modelio apmokymo metodą.
 
 ## Vertinimo kriterijai
 
-| Kriterijai                | Puikiai atlikta                                           | Pakankamai gerai atlikta                                 | Reikia patobulinimų                  |
-| -------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------- |
-| | Internetinė programa veikia kaip tikėtasi ir yra įkelta į debesį | Internetinė programa turi trūkumų arba rodo netikėtus rezultatus | Internetinė programa neveikia tinkamai |
+| Kriterijai                   | Puikiai                                                 | Pakankamai                                                  | Reikia tobulinti                      |
+| -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
+| | Žiniatinklio programa veikia taip, kaip tikėtasi, ir yra įdiegta debesijoje | Žiniatinklio programa turi trūkumų arba pateikia netikėtų rezultatų | Žiniatinklio programa veikia netinkamai |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

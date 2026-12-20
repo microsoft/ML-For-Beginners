@@ -2,15 +2,17 @@
 
 ## Juhised
 
-Oma ettevõttes, kasutajagrupis või sõprade või kaasõpilaste seas räägi kellegagi, kes töötab professionaalselt andmeteadlasena. Kirjuta lühike essee (500 sõna) nende igapäevastest tegevustest. Kas nad on spetsialistid või töötavad "täispaketi" raames?
+Räägi oma ettevõttes, kasutajarühmas või sõprade või kaasüliõpilaste seas inimesega, kes töötab elukutselise andmeteadlasena. Kirjuta lühike essee (500 sõna) tema igapäevatöö kohta. Kas ta on spetsialist või tegeleb kogu töövooga?
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik                                                                            | Piisav                                                            | Vajab parandamist     |
-| ---------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------- | --------------------- |
-|            | Õige pikkusega essee, millel on viidatud allikad, esitatud .doc-failina              | Essee on halvasti viidatud või lühem kui nõutud pikkus            | Esseed ei ole esitatud |
+| Kriteeriumid | Suurepärane                                                                            | Piisav                                                           | Vajab parandamist     |
+| -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
+|          | Esitatakse nõutud pikkusega essee koos viidatud allikatega .doc-failina | Essee allikaviited on puudulikud või see on nõutust lühem | Esseet ei esitata |
 
 ---
 
-**Vastutusest loobumine**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tõttu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

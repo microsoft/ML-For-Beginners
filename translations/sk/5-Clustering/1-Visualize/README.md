@@ -1,115 +1,115 @@
-# Úvod do zhlukovania
+# Úvod do klastrovania
 
-Zhlukovanie je typ [neurčeného učenia](https://wikipedia.org/wiki/Unsupervised_learning), ktorý predpokladá, že dátová množina nie je označená alebo že jej vstupy nie sú spárované s preddefinovanými výstupmi. Používa rôzne algoritmy na pretriedenie neoznačených dát a poskytuje zoskupenia podľa vzorov, ktoré v dátach rozpozná.
+Klastrovanie je typom [učenia bez učiteľa](https://wikipedia.org/wiki/Unsupervised_learning) pri ktorom sa predpokladá, že množina údajov nie je označená alebo že jej vstupy nie sú spárované s vopred určenými výstupmi. Na triedenie neoznačených údajov a ich zoskupovanie podľa rozpoznaných vzorov používa rôzne algoritmy. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You od PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Kliknite na obrázok vyššie pre video. Kým študujete strojové učenie so zhlukovaním, vychutnajte si nigerijské tanečné skladby - toto je veľmi hodnotená pieseň z roku 2014 od PSquare.
+> 🎥 Kliknutím na obrázok vyššie si pozriete video. Počas štúdia strojového učenia pomocou klastrovania si vychutnajte niekoľko nigérijských dancehallových skladieb – toto je vysoko hodnotená pieseň z roku 2014 od skupiny PSquare.
 
-## [Prednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Úvod
 
-[Zhlukovanie](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) je veľmi užitočné pri prieskume dát. Pozrime sa, či môže pomôcť objaviť trendy a vzory v spôsobe, akým nigerijské publikum konzumuje hudbu.
+[Klastrovanie](https://doi.org/10.1007/978-0-387-30164-8_124) je veľmi užitočné pri skúmaní údajov. Pozrime sa, či nám môže pomôcť odhaliť trendy a vzorce v tom, ako nigérijské publikum počúva hudbu.
 
-✅ Venujte minútu zamysleniu sa nad použitím zhlukovania. V reálnom živote k zhlukovaniu dochádza, keď máte hromadu bielizne a potrebujete roztriediť oblečenie členov rodiny 🧦👕👖🩲. V dátovej vede k zhlukovaniu dochádza pri analýze preferencií používateľa alebo pri určovaní charakteristík akejkoľvek neoznačenej množiny dát. Zhlukovanie akoby pomáha dávať zmysel chaosu, ako zásuvka na ponožky.
+✅ Zamyslite sa na chvíľu nad tým, na čo možno klastrovanie využiť. V bežnom živote ku klastrovaniu dochádza vždy, keď máte kopu bielizne a potrebujete roztriediť oblečenie členov rodiny 🧦👕👖🩲. V dátovej vede ku klastrovaniu dochádza pri analýze používateľových preferencií alebo pri určovaní charakteristík neoznačenej množiny údajov. Klastrovanie svojím spôsobom pomáha vniesť poriadok do chaosu, podobne ako zásuvka s ponožkami.
 
-[![Úvod do ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Úvod do zhlukovania")
+[![Úvod do strojového učenia](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Kliknite na obrázok vyššie pre video: John Guttag z MIT predstavuje zhlukovanie
+> 🎥 Kliknutím na obrázok vyššie si pozriete video: John Guttag z MIT predstavuje klastrovanie
 
-V profesionálnom prostredí sa zhlukovanie môže použiť na určovanie vecí ako segmentácia trhu, napríklad určenie, ktoré vekové skupiny kupujú ktoré produkty. Ďalším použitím môže byť detekcia anomálií, napríklad na odhalenie podvodov v množine dát o kreditných kartách. Alebo môžete použiť zhlukovanie na určenie nádorov v sérii lekárskych snímok.
+V profesionálnom prostredí možno klastrovanie použiť napríklad na segmentáciu trhu alebo na zisťovanie, ktoré vekové skupiny kupujú ktoré výrobky. Ďalším využitím je detekcia anomálií, napríklad odhaľovanie podvodov v množine údajov o transakciách kreditnými kartami. Klastrovanie možno použiť aj na identifikáciu nádorov v súbore lekárskych snímok. 
 
-✅ Zamyslite sa minútu nad tým, ako ste sa mohli stretnúť so zhlukovaním „v divočine“, v bankovníctve, e-commerce alebo biznisovom prostredí.
+✅ Zamyslite sa na chvíľu nad tým, kde ste sa mohli stretnúť s klastrovaním „v praxi“ – v bankovníctve, elektronickom obchode alebo podnikaní.
 
-> 🎓 Zaujímavosťou je, že analýza zhlukov vznikla v oblastiach antropológie a psychológie v 30. rokoch 20. storočia. Viete si predstaviť, ako mohla byť používaná?
+> 🎓 Zaujímavé je, že analýza klastrov vznikla v 30. rokoch 20. storočia v odboroch antropológia a psychológia. Viete si predstaviť, ako sa mohla používať?
 
-Alternatívne by ste ju mohli použiť na zoskupovanie výsledkov vyhľadávania - napríklad podľa nákupných odkazov, obrázkov alebo recenzií. Zhlukovanie je užitočné, keď máte veľkú množinu dát, ktorú chcete zredukovať a na ktorej chcete vykonať podrobnejšiu analýzu, takže technika sa dá použiť na spoznanie dát predtým, než sa vybudujú iné modely.
+Môžete ho použiť aj na zoskupovanie výsledkov vyhľadávania – napríklad podľa nákupných odkazov, obrázkov alebo recenzií. Klastrovanie je užitočné, keď máte veľkú množinu údajov, ktorú chcete zmenšiť a podrobiť podrobnejšej analýze. Túto techniku teda možno použiť na spoznávanie údajov ešte pred vytvorením ďalších modelov.
 
-✅ Akonáhle sú vaše dáta zorganizované do zhlukov, priradíte im ID zhluku a táto technika môže byť užitočná pri zachovaní súkromia množiny dát; môžete namiesto identifikácie dátového bodu podľa odhalujúcich identifikovateľných údajov použiť jeho ID zhluku. Viete si predstaviť iné dôvody, prečo by ste radšej odkazovali na ID zhluku ako na iné prvky zhluku na jeho identifikáciu?
+✅ Keď sú údaje usporiadané do klastrov, priradíte im ID klastra. Táto technika môže byť užitočná na ochranu súkromia množiny údajov: na dátový bod sa môžete odkazovať pomocou ID klastra namiesto údajov, ktoré by umožnili jeho identifikáciu. Napadajú vám ďalšie dôvody, prečo by ste na identifikáciu klastra použili jeho ID namiesto iných prvkov klastra?
 
-Prehĺbte svoje znalosti o technikách zhlukovania v tomto [moduly Learn](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
-## Začíname so zhlukovaním
+Prehĺbte svoje znalosti techník klastrovania v tomto [výučbovom module](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Začíname s klastrovaním
 
-[Scikit-learn ponúka veľkú škálu](https://scikit-learn.org/stable/modules/clustering.html) metód na zhlukovanie. Typ, ktorý si zvolíte, bude závisieť od vášho použitia. Podľa dokumentácie má každá metóda rôzne výhody. Tu je zjednodušená tabuľka metód podporovaných Scikit-learn a ich vhodných prípadov použitia:
+[Scikit-learn ponúka širokú škálu](https://scikit-learn.org/stable/modules/clustering.html) metód na vykonávanie klastrovania. Výber metódy závisí od vášho prípadu použitia. Podľa dokumentácie má každá metóda rôzne výhody. Tu je zjednodušená tabuľka metód, ktoré Scikit-learn podporuje, a ich vhodného použitia:
 
-| Názov metódy                | Prípad použitia                                                       |
-| :--------------------------- | :------------------------------------------------------------------- |
-| K-Means                      | všeobecné použitie, induktívne                                      |
-| Affinity propagation         | veľa, nerovnomerných zhlukov, induktívne                            |
-| Mean-shift                   | veľa, nerovnomerných zhlukov, induktívne                            |
-| Spektrálne zhlukovanie       | málo, rovnomerných zhlukov, transduktívne                           |
-| Ward hierarchické zhlukovanie | veľa, obmedzených zhlukov, transduktívne                           |
-| Agglomeratívne zhlukovanie  | veľa, obmedzených, ne-euklidovských vzdialeností, transduktívne    |
-| DBSCAN                       | neplochá geometria, nerovnomerné zhluky, transduktívne             |
-| OPTICS                       | neplochá geometria, nerovnomerné zhluky s premenlivou hustotou, transduktívne |
-| Gaussovské zmesi            | plochá geometria, induktívne                                        |
-| BIRCH                        | veľká množina dát s odľahlými hodnotami, induktívne                 |
+| Názov metódy                  | Prípad použitia                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | univerzálne, induktívne                                             |
+| Šírenie afinity         | veľa nerovnomerných klastrov, induktívne                                       |
+| Mean-shift                   | veľa nerovnomerných klastrov, induktívne                                       |
+| Spektrálne klastrovanie          | málo rovnomerných klastrov, transduktívne                                       |
+| Wardovo hierarchické klastrovanie | veľa obmedzených klastrov, transduktívne                               |
+| Aglomeratívne klastrovanie     | veľa obmedzených klastrov, neeuklidovské vzdialenosti, transduktívne               |
+| DBSCAN                       | neplochá geometria, nerovnomerné klastre, transduktívne                       |
+| OPTICS                       | neplochá geometria, nerovnomerné klastre s premenlivou hustotou, transduktívne |
+| Gaussovské zmesi            | plochá geometria, induktívne                                               |
+| BIRCH                        | veľká množina údajov s odľahlými hodnotami, induktívne                                 |
 
-> 🎓 Ako vytvárame zhluky veľmi súvisí s tým, ako zhromažďujeme dátové body do skupín. Pozrime sa na niektorú slovnú zásobu:
+> 🎓 Spôsob vytvárania klastrov úzko súvisí s tým, ako zoskupujeme dátové body. Vysvetlime si niekoľko pojmov:
 >
-> 🎓 ['Transduktívne' verzus 'induktívne'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [„Transduktívne“ verzus „induktívne“](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Transduktívny záver sa vyvodzuje z pozorovaných trénovacích prípadov, ktoré mapujú konkrétne testovacie prípady. Induktívny záver sa odvodzuje z trénovacích prípadov, ktoré mapujú všeobecné pravidlá, ktoré sa až potom aplikujú na testovacie prípady.
+> Transduktívne usudzovanie vychádza z pozorovaných tréningových prípadov, ktoré sa mapujú na konkrétne testovacie prípady. Induktívne usudzovanie vychádza z tréningových prípadov, na základe ktorých sa vytvoria všeobecné pravidlá, ktoré sa až potom použijú na testovacie prípady. 
 > 
-> Príklad: Predstavte si, že máte dataset, ktorý je len čiastočne označený. Niektoré veci sú 'platne', niektoré 'cdčka' a niektoré sú prázdne. Vašou úlohou je priradiť štítky prázdnym záznamom. Ak zvolíte induktívny prístup, vytrénujete model na hľadanie 'platní' a 'cdčiek' a použijete tieto štítky na neoznačené dáta. Tento prístup bude mať problém s klasifikáciou vecí, ktoré sú v skutočnosti 'kazety'. Transduktívny prístup, na druhej strane, lepšie spracováva tieto neznáme dáta, pretože pracuje na zoskupení podobných položiek a potom priradí štítok skupine. V tomto prípade by zhluky mohli odrážať "guľaté hudobné veci" a "štvorcové hudobné veci."
+> Príklad: Predstavte si, že máte len čiastočne označenú množinu údajov. Niektoré položky sú „platne“, niektoré „CD“ a niektoré sú prázdne. Vašou úlohou je doplniť označenia prázdnych položiek. Ak zvolíte induktívny prístup, natrénujete model na rozpoznávanie „platní“ a „CD“ a tieto označenia použijete na neoznačené údaje. Tento prístup bude mať problém klasifikovať položky, ktoré sú v skutočnosti „kazety“. Transduktívny prístup si naopak s takýmito neznámymi údajmi poradí účinnejšie, pretože zoskupuje podobné položky a potom priradí označenie celej skupine. V tomto prípade môžu klastre predstavovať „okrúhle hudobné predmety“ a „hranaté hudobné predmety“. 
 > 
-> 🎓 ['Neplochá' verzus 'plochá' geometria](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [„Neplochá“ verzus „plochá“ geometria](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Vychádzajúc z matematickej terminológie, neplochá verzus plochá geometria sa vzťahuje na meranie vzdialeností medzi bodmi pomocou buď 'plochej' ([euklidovskej](https://wikipedia.org/wiki/Euclidean_geometry)) alebo 'neplochej' (ne-euklidovskej) geometrickej metódy.
+> Pojmy neplochá a plochá geometria, ktoré pochádzajú z matematickej terminológie, označujú meranie vzdialeností medzi bodmi pomocou ([euklidovských](https://wikipedia.org/wiki/Euclidean_geometry)) alebo „neeuklidovských“ (neeuklidovských) geometrických metód. 
 >
-> 'Plochá' v tomto kontexte odkazuje na euklidovskú geometriu (jej časť sa učí ako 'rovinná' geometria), a neplochá na ne-euklidovskú geometriu. Čo má geometria spoločné so strojovým učením? No, ako dva odbory založené na matematike, musí existovať spoločný spôsob, ako merať vzdialenosti medzi bodmi v zhlukoch, a to sa môže robiť plochým alebo neplochým spôsobom v závislosti od povahy dát. [Euklidovské vzdialenosti](https://wikipedia.org/wiki/Euclidean_distance) sa merajú ako dĺžka úseku medzi dvoma bodmi. [Ne-euklidovské vzdialenosti](https://wikipedia.org/wiki/Non-Euclidean_geometry) sa merajú pozdĺž krivky. Ak vaše dáta, zobrazené vizuálne, vyzerajú, že neexistujú na rovine, možno budete potrebovať použiť špecializovaný algoritmus na ich spracovanie.
+>Pojem „plochá“ tu označuje euklidovskú geometriu (ktorej časti sa vyučujú ako geometria v rovine), zatiaľ čo neplochá geometria označuje neeuklidovskú geometriu. Ako súvisí geometria so strojovým učením? Keďže obe oblasti vychádzajú z matematiky, musia mať spoločný spôsob merania vzdialeností medzi bodmi v klastroch. V závislosti od povahy údajov sa to dá robiť „plochým“ alebo „neplochým“ spôsobom. [Euklidovské vzdialenosti](https://wikipedia.org/wiki/Euclidean_distance) sa merajú ako dĺžka úsečky medzi dvoma bodmi. [Neeuklidovské vzdialenosti](https://wikipedia.org/wiki/Non-Euclidean_geometry) sa merajú pozdĺž krivky. Ak sa pri vizualizácii zdá, že vaše údaje neležia v rovine, možno budete potrebovať špecializovaný algoritmus, ktorý si s nimi poradí.
 >
-![Infografika plochá verzus neplochá geometria](../../../../translated_images/sk/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infografika od [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Infografika o plochej a neplochej geometrii](../../../../translated_images/sk/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infografiku vytvorila [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Vzdialenosti'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [„Vzdialenosti“](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Zhluky sú definované ich maticou vzdialeností, napríklad vzdialenosťami medzi bodmi. Táto vzdialenosť sa môže merať niekoľkými spôsobmi. Euklidovské zhluky sú definované priemerom hodnôt bodov a obsahujú 'centroid' alebo stredový bod. Vzdialenosti sa teda merajú podľa vzdialenosti k tomuto centriodu. Ne-euklidovské vzdialenosti sa týkajú 'clustroidov', bodu najbližšieho k iným bodom. Clustroidy môžu byť definované rôznymi spôsobmi.
+> Klastre sa určujú pomocou matice vzdialeností, napríklad vzdialeností medzi bodmi. Túto vzdialenosť možno merať niekoľkými spôsobmi. Euklidovské klastre sa určujú podľa priemeru hodnôt bodov a obsahujú „centroid“ čiže stredový bod. Vzdialenosti sa teda merajú od tohto centroidu. V prípade neeuklidovských vzdialeností sa používajú „klustroidy“ – body najbližšie k ostatným bodom. Klustroidy možno definovať rôznymi spôsobmi.
 > 
-> 🎓 ['Obmedzené'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [„Obmedzené“](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Obmedzené zhlukovanie](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) zavádza do metódy nesupervidovaného učenia prvky semi-supervidovaného učenia. Vzťahy medzi bodmi sú označené ako 'nemôže byť spojené' alebo 'musí byť spojené', takže na množinu dát sú vynútené niektoré pravidlá.
+> [Obmedzené klastrovanie](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) zavádza do tejto metódy učenia bez učiteľa „čiastočne riadené“ učenie. Vzťahy medzi bodmi sa označia ako „nespájať“ alebo „spojiť“, čím sa pre množinu údajov vynútia určité pravidlá.
 >
->Príklad: Ak algoritmus necháme voľne pracovať na množine neoznačených alebo čiastočne označených dát, zhluky, ktoré vytvorí, môžu byť nekvalitné. V predchádzajúcom príklade by zhluky mohli zoskupiť „guľaté hudobné veci“, „štvorcové hudobné veci“, „trojuholníkové veci“ a „keksíky“. Ak mu zadáme niektoré obmedzenia alebo pravidlá ("položka musí byť z plastu", "položka musí vedieť produkovať hudbu"), môže to pomôcť algoritmu robiť lepšie rozhodnutia.
+>Príklad: Ak algoritmus necháme pracovať s neoznačenými alebo čiastočne označenými údajmi, výsledné klastre môžu byť nekvalitné. V príklade vyššie by klastre mohli obsahovať „okrúhle hudobné predmety“, „hranaté hudobné predmety“, „trojuholníkové predmety“ a „sušienky“. Ak zadáme určité obmedzenia alebo pravidlá, ktorými sa má riadiť, napríklad („predmet musí byť vyrobený z plastu“, „predmet musí byť schopný vydávať hudbu“) môže to algoritmu pomôcť „obmedziť“ výber a robiť lepšie rozhodnutia.
 > 
-> 🎓 'Hustota'
+> 🎓 „Hustota“
 > 
-> Dáta, ktoré sú 'šumové', sa považujú za 'husté'. Vzdialenosti medzi bodmi v jednotlivých zhlukoch môžu byť po preskúmaní viac alebo menej husté, alebo 'preplnené', a preto tieto dáta treba analyzovať vhodnou metódou zhlukovania. [Tento článok](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) ukazuje rozdiel medzi použitím K-Means a HDBSCAN algoritmov na skúmanie šumovej množiny dát s nerovnomernou hustotou zhlukov.
+> Údaje s „šumom“ sa považujú za „husté“. Pri skúmaní sa môže ukázať, že vzdialenosti medzi bodmi v jednotlivých klastroch sú viac či menej husté, teda „nahustené“. Takéto údaje preto treba analyzovať vhodnou metódou klastrovania. [Tento článok](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) ukazuje rozdiel medzi použitím klastrovania K-Means a algoritmov HDBSCAN pri skúmaní zašumenej množiny údajov s nerovnomernou hustotou klastrov.
 
-## Algoritmy zhlukovania
+## Algoritmy klastrovania
 
-Existuje viac ako 100 algoritmov na zhlukovanie a ich použitie závisí od povahy spracovávaných dát. Pozrime sa na niektoré hlavné:
+Existuje viac než 100 algoritmov klastrovania a ich použitie závisí od povahy dostupných údajov. Pozrime sa na niektoré z hlavných:
 
-- **Hierarchické zhlukovanie**. Ak je objekt klasifikovaný podľa svojej blízkosti k susednému objektu, namiesto k vzdialenejšiemu, vytvárajú sa zhluky na základe vzdialenosti členov k iným objektom. Agglomeratívne zhlukovanie v Scikit-learn je hierarchické.
+- **Hierarchické klastrovanie**. Ak sa objekt zaradí podľa blízkosti k susednému objektu, a nie k vzdialenejšiemu, klastre sa vytvárajú na základe vzdialeností medzi ich členmi a ostatnými objektmi. Aglomeratívne klastrovanie v Scikit-learn je hierarchické.
 
-   ![Infografika hierarchického zhlukovania](../../../../translated_images/sk/hierarchical.bf59403aa43c8c47.webp)
-   > Infografika od [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografika o hierarchickom klastrovaní](../../../../translated_images/sk/hierarchical.bf59403aa43c8c47.webp)
+   > Infografiku vytvorila [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Centroidové zhlukovanie**. Tento obľúbený algoritmus vyžaduje zvoliť počet „k“ zhlukov, ktoré sa majú vytvoriť, potom algoritmus určí stredový bod zhluku a zhromaždí údaje okolo neho. [K-means zhlukovanie](https://wikipedia.org/wiki/K-means_clustering) je populárna verzia centroidového zhlukovania. Stred je určený najbližším priemerom, odtiaľ názov. Štvorcová vzdialenosť od zhluku je minimalizovaná.
+- **Klastrovanie podľa centroidov**. Tento obľúbený algoritmus vyžaduje zvoliť hodnotu „k“, teda počet klastrov, ktoré sa majú vytvoriť. Potom určí stredový bod klastra a zhromaždí okolo neho údaje. [Klastrovanie K-means](https://wikipedia.org/wiki/K-means_clustering) je obľúbeným variantom klastrovania podľa centroidov. Stred sa určuje podľa najbližšieho priemeru, od čoho je odvodený aj názov. Súčet štvorcov vzdialeností od klastra sa minimalizuje.
 
-   ![Infografika centroidového zhlukovania](../../../../translated_images/sk/centroid.097fde836cf6c918.webp)
-   > Infografika od [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografika o klastrovaní podľa centroidov](../../../../translated_images/sk/centroid.097fde836cf6c918.webp)
+   > Infografiku vytvorila [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Distribučné zhlukovanie**. Založené na štatistickom modelovaní, distribučné zhlukovanie sa zameriava na určenie pravdepodobnosti, že dátový bod patrí do zhluku, a podľa toho ho priraďuje. Metódy gaussovských zmesí patria do tohto typu.
+- **Klastrovanie založené na rozdelení**. Klastrovanie založené na rozdelení vychádza zo štatistického modelovania a zameriava sa na určenie pravdepodobnosti, že dátový bod patrí do určitého klastra, a na jeho následné priradenie. K tomuto typu patria metódy Gaussovských zmesí.
 
-- **Hustotné zhlukovanie**. Dátové body sa priraďujú ku zhlukom na základe ich hustoty alebo ich zoskupenia okolo seba. Dátové body vzdialené od skupiny sa považujú za odľahlé hodnoty alebo šum. DBSCAN, Mean-shift a OPTICS patria do tohto typu zhlukovania.
+- **Klastrovanie založené na hustote**. Dátové body sa priraďujú ku klastrom podľa hustoty, teda podľa toho, ako sú zoskupené. Dátové body vzdialené od skupiny sa považujú za odľahlé hodnoty alebo šum. K tomuto typu klastrovania patria DBSCAN, Mean-shift a OPTICS.
 
-- **Mriežkové zhlukovanie**. Pre viacrozmerné dáta sa vytvára mriežka a dáta sa rozdeľujú medzi bunky mriežky, čím vznikajú zhluky.
+- **Mriežkové klastrovanie**. V prípade viacrozmerných množín údajov sa vytvorí mriežka a údaje sa rozdelia medzi jej bunky, čím vzniknú klastre.
 
-## Cvičenie - zhlukujte svoje dáta
+## Cvičenie – zhluknite svoje údaje
 
-Zhlukovanie ako technika je výrazne podporované správnou vizualizáciou, takže začnime vizualizáciou našich hudobných dát. Toto cvičenie nám pomôže rozhodnúť, ktorú z metód zhlukovania by sme mali najefektívnejšie použiť pre povahu týchto dát.
+Správna vizualizácia výrazne pomáha pri klastrovaní, preto začnime vizualizáciou našich hudobných údajov. Toto cvičenie nám pomôže rozhodnúť, ktorú metódu klastrovania najvhodnejšie použiť vzhľadom na povahu týchto údajov.
 
-1. Otvorte súbor [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) v tomto priečinku.
+1. Otvorte [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) v tomto priečinku.
 
-1. Importujte balík `Seaborn` pre dobrú vizualizáciu dát.
+1. Importujte `Seaborn` balík na kvalitnú vizualizáciu údajov.
 
     ```python
     !pip install seaborn
     ```
 
-1. Pridajte dáta piesní zo súboru [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Načítajte dataframe s niektorými informáciami o piesňach. Pripravte sa na prieskum týchto dát importom knižníc a vyvedením dát:
+1. Pripojte údaje o skladbách zo súboru [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Načítajte niekoľko údajov o skladbách do dátového rámca. Pripravte sa na skúmanie týchto údajov importovaním knižníc a zobrazením údajov:
 
     ```python
     import matplotlib.pyplot as plt
@@ -119,7 +119,7 @@ Zhlukovanie ako technika je výrazne podporované správnou vizualizáciou, tak�
     df.head()
     ```
 
-    Skontrolujte prvé riadky dát:
+    Skontrolujte prvých niekoľko riadkov údajov:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -129,13 +129,13 @@ Zhlukovanie ako technika je výrazne podporované správnou vizualizáciou, tak�
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Získajte niektoré informácie o dátovom rámci zavolaním `info()`:
+1. Získajte informácie o dátovom rámci volaním `info()`:
 
     ```python
     df.info()
     ```
 
-   Výstup vyzerá takto:
+   Výstup bude vyzerať takto:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -163,7 +163,7 @@ Zhlukovanie ako technika je výrazne podporované správnou vizualizáciou, tak�
     memory usage: 66.4+ KB
     ```
 
-1. Dvakrát si overte null hodnoty zavolaním `isnull()` a overením, že súčet je 0:
+1. Skontrolujte, či neobsahuje prázdne hodnoty, zavolaním `isnull()` a overením, že ich súčet je 0:
 
     ```python
     df.isnull().sum()
@@ -191,7 +191,7 @@ Zhlukovanie ako technika je výrazne podporované správnou vizualizáciou, tak�
     dtype: int64
     ```
 
-1. Popíšte dáta:
+1. Opíšte údaje:
 
     ```python
     df.describe()
@@ -208,11 +208,11 @@ Zhlukovanie ako technika je výrazne podporované správnou vizualizáciou, tak�
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Ak pracujeme so zhlukovaním, nepozorovanou metódou, ktorá nevyžaduje označené dáta, prečo tento údaj zobrazujeme s označeniami? V fáze prieskumu dát sú užitočné, no pre zhlukovacie algoritmy nie sú nevyhnutné. Môžete rovno odstrániť názvy stĺpcov a odkazovať sa na dáta podľa čísel stĺpcov. 
+> 🤔 Ak pracujeme so zhlukovaním, nesupervidovanou metódou, ktorá nevyžaduje označené údaje, prečo zobrazujeme tieto údaje s označeniami? Vo fáze skúmania údajov sa hodia, no algoritmy zhlukovania ich na svoju činnosť nepotrebujú. Rovnako dobre by ste mohli odstrániť hlavičky stĺpcov a odkazovať na údaje podľa čísla stĺpca. 
 
-Pozrite sa na všeobecné hodnoty dát. Všimnite si, že popularita môže byť '0', čo ukazuje skladby bez rebríčkovania. Tie čoskoro odstránime.
+Pozrite sa na všeobecné hodnoty údajov. Všimnite si, že popularita môže byť „0“, čo označuje skladby bez hodnotenia. Čoskoro ich odstránime.
 
-1. Použite barplot, aby ste zistili najpopulárnejšie žánre:
+1. Pomocou stĺpcového grafu zistite, ktoré žánre sú najpopulárnejšie:
 
     ```python
     import seaborn as sns
@@ -224,13 +224,13 @@ Pozrite sa na všeobecné hodnoty dát. Všimnite si, že popularita môže byť
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/sk/popular.9c48d84b3386705f.webp)
+    ![najpopulárnejšie](../../../../translated_images/sk/popular.9c48d84b3386705f.webp)
 
-✅ Ak si chcete pozrieť viac top hodnôt, zmeňte horný limit `[:5]` na vyššiu hodnotu alebo ho odstráňte a zobrazíte všetko.
+✅ Ak chcete zobraziť viac najvyšších hodnôt, zmeňte hodnotu top `[:5]` na vyššiu hodnotu alebo ju odstráňte, aby sa zobrazili všetky.
 
-Dávajte pozor, keď je top žáner popísaný ako 'Missing', znamená to, že ho Spotify neklasifikovalo, preto ho odstránime.
+Všimnite si, že ak sa ako najlepší žáner uvádza „Missing“, znamená to, že ho Spotify nezaradilo do žiadnej kategórie. Odstráňme ho teda.
 
-1. Odstráňte chýbajúce dáta ich filtrovaním
+1. Odstráňte chýbajúce údaje ich odfiltrovaním
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -241,15 +241,17 @@ Dávajte pozor, keď je top žáner popísaný ako 'Missing', znamená to, že h
     plt.title('Top genres',color = 'blue')
     ```
 
-    Teraz opätovne skontrolujte žánre:
+    Teraz znova skontrolujte žánre:
 
     ![most popular](../../../../translated_images/sk/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Zďaleka najdominantnejšie v tomto datasete sú tri žánre. Zamerajme sa na `afro dancehall`, `afropop` a `nigerian pop` a zároveň filtrovať dataset, aby sa odstránilo všetko s hodnotou popularity 0 (čo znamená, že v datasete nebolo zaradené do rebríčka a môže to byť považované za šum):
+1. Tieto tri najčastejšie žánre v tomto súbore údajov výrazne prevládajú. Zamerajme sa na `afro dancehall`, `afropop`, a `nigerian pop`, a navyše odfiltrujme zo súboru údajov všetky položky s hodnotou popularity 0 (čo znamená, že v súbore údajov nemajú priradenú hodnotu popularity, a na naše účely ich možno považovať za šum):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Dávajte pozor, keď je top žáner popísaný ako 'Missing', znamená to, že h
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Vykonajte rýchly test, či je v dátach nejaká silná korelácia:
+1. Rýchlo skontrolujte, či medzi údajmi existuje nejaká obzvlášť silná korelácia:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -265,21 +267,21 @@ Dávajte pozor, keď je top žáner popísaný ako 'Missing', znamená to, že h
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/sk/correlation.a9356bb798f5eea5.webp)
+    ![korelácie](../../../../translated_images/sk/correlation.a9356bb798f5eea5.webp)
 
-    Jediná silná korelácia je medzi `energy` a `loudness`, čo nie je prekvapujúce, pretože hlasitá hudba je zvyčajne dosť energická. Inak sú korelácie relatívne slabé. Bude zaujímavé vidieť, čo s týmito dátami dokáže urobiť zhlukovací algoritmus.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Upozorňujeme, že korelácia neimplikuje príčinnosť! Máme dôkaz korelácie, ale nie dôkaz príčiny. [Zábavná webová stránka](https://tylervigen.com/spurious-correlations) obsahuje vizuály zdôrazňujúce túto tému.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Existuje nejaká konvergencia v tomto datasete okolo vnímania popularity a tanečnosti skladby? FacetGrid ukazuje, že existujú sústredné kružnice, ktoré sa zhodujú bez ohľadu na žáner. Mohlo by to znamenať, že nigerijské chute sa zbiehajú pri určitej úrovni tanečnosti pre tento žáner?  
+Zbližujú sa v tomto súbore údajov vnímaná popularita skladby a jej tanečnosť? Graf FacetGrid ukazuje sústredné kružnice, ktoré sa zarovnávajú bez ohľadu na žáner. Je možné, že v tomto žánri sa vkus poslucháčov z Nigérie zbieha pri určitej miere tanečnosti?  
 
-✅ Vyskúšajte rôzne údaje (energy, loudness, speechiness) a viac alebo iné hudobné žánre. Čo môžete objaviť? Pozrite si tabuľku `df.describe()` a všimnite si všeobecné rozloženie dát.
+✅ Vyskúšajte rôzne dátové body (energy, loudness, speechiness) a ďalšie alebo iné hudobné žánre. Čo môžete zistiť? Pozrite si `df.describe()` tabuľku, aby ste videli celkové rozloženie dátových bodov.
 
-### Cvičenie – distribúcia dát
+### Cvičenie – rozdelenie údajov
 
-Sú tieto tri žánre výrazne odlišné vnímaním ich tanečnosti na základe popularity?
+Líšia sa tieto tri žánre výrazne vo vnímanej tanečnosti v závislosti od ich popularity?
 
-1. Preskúmajte rozdelenie dát top troch žánrov podľa popularity a tanečnosti na osi x a y.
+1. Preskúmajte rozdelenie popularity a tanečnosti v údajoch o našich troch najčastejších žánroch pozdĺž zadaných osí x a y.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,15 +293,15 @@ Sú tieto tri žánre výrazne odlišné vnímaním ich tanečnosti na základe 
     )
     ```
 
-    Môžete objaviť sústredné kružnice okolo všeobecného bodu zbiehania, ktoré ukazujú rozloženie bodov.
+    Môžete si všimnúť sústredné kružnice okolo všeobecného bodu zbiehania, ktoré znázorňujú rozdelenie bodov.
 
-    > 🎓 Upozorňujeme, že tento príklad používa KDE (odhad hustoty jadra), ktorý reprezentuje dáta pomocou spojitej krivky pravdepodobnosti. To nám umožňuje interpretovať dáta pri práci s viacerými distribúciami.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Všeobecne sa tri žánre voľne zhodujú v popularite a tanečnosti. Určiť klastry v týchto voľne usporiadaných dátach bude výzvou:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/sk/distribution.9be11df42356ca95.webp)
 
-1. Vytvorte scatter plot:
+1. Vytvorte bodový graf:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -307,29 +309,29 @@ Sú tieto tri žánre výrazne odlišné vnímaním ich tanečnosti na základe 
        .add_legend()
     ```
 
-    Scatterplot pre rovnaké osi ukazuje podobný vzor zbiehania
+    Bodový graf s rovnakými osami zobrazuje podobný vzorec zbiehania
 
     ![Facetgrid](../../../../translated_images/sk/facetgrid.9b2e65ce707eba1f.webp)
 
-Všeobecne, pre zhlukovanie môžete použiť scatterploty na znázornenie klastrov dát, takže ovládanie tohto typu vizualizácie je veľmi užitočné. V ďalšej lekcii použijeme tieto filtrované dáta a k-means zhlukovanie na objavenie skupín, ktoré sa zdajú priťahovať zaujímavým spôsobom.
+Pri zhlukovaní možno na zobrazenie zhlukov údajov používať bodové grafy, takže zvládnutie tohto typu vizualizácie je veľmi užitočné. V nasledujúcej lekcii vezmeme tieto filtrované údaje a pomocou zhlukovania k-means v nich nájdeme skupiny, ktoré sa zaujímavo prekrývajú.
 
 ---
 
-## 🚀Výzva
+## 🚀 Výzva
 
-Na prípravu na ďalšiu lekciu vytvorte graf o rôznych zhlukovacích algoritmoch, ktoré môžete objaviť a použiť v produkčnom prostredí. Aké problémy sa zhlukovanie snaží riešiť?
+V rámci prípravy na nasledujúcu lekciu vytvorte prehľad rôznych algoritmov zhlukovania, s ktorými sa môžete stretnúť a ktoré môžete používať v produkčnom prostredí. Aké problémy sa zhlukovanie snaží riešiť?
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium
 
-Pred použitím zhlukovacích algoritmov, ako sme sa naučili, je dobré porozumieť povahy vášho datasetu. Viac o tejto téme si prečítajte [tu](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Ako sme sa naučili, pred použitím algoritmov zhlukovania je dobré porozumieť povahe súboru údajov. Viac sa o tejto téme dočítate [tu](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Tento užitočný článok](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) vás prevedie rôznymi spôsobmi správania sa zhlukovacích algoritmov vzhľadom na rôzne tvary dát.
+[Tento užitočný článok](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) vás prevedie rôznymi spôsobmi, akými sa správajú rôzne algoritmy zhlukovania v závislosti od tvaru údajov.
 
 ## Zadanie
 
-[Preskúmajte ďalšie vizualizácie pre zhlukovanie](assignment.md)
+[Preskúmajte ďalšie vizualizácie zhlukovania](assignment.md)
 
 ---
 

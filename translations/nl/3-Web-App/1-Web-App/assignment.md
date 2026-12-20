@@ -2,15 +2,17 @@
 
 ## Instructies
 
-Nu je een webapp hebt gebouwd met een getraind regressiemodel, gebruik een van de modellen uit een eerdere les over regressie om deze webapp opnieuw te maken. Je kunt de stijl behouden of het anders ontwerpen om de pompoendata beter weer te geven. Zorg ervoor dat je de invoer aanpast om overeen te komen met de trainingsmethode van je model.
+Nu je met een getraind regressiemodel een webapp hebt gebouwd, kun je een van de modellen uit een eerdere les over regressie gebruiken om deze webapp opnieuw te maken. Je kunt dezelfde stijl aanhouden of een ander ontwerp kiezen dat beter bij de pompoengegevens past. Zorg ervoor dat je de invoer aanpast aan de trainingsmethode van je model.
 
-## Rubric
+## Beoordelingsrubriek
 
-| Criteria                   | Uitmuntend                                                | Voldoende                                                 | Moet Verbeterd Worden                  |
+| Criteria                   | Uitstekend                                                 | Voldoende                                                  | Verbetering nodig                      |
 | -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
-| | De webapp werkt zoals verwacht en is in de cloud gedeployed | De webapp bevat fouten of vertoont onverwachte resultaten | De webapp functioneert niet goed       |
+| | De webapp werkt zoals verwacht en is in de cloud geïmplementeerd | De webapp bevat fouten of vertoont onverwachte resultaten | De webapp werkt niet naar behoren |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,25 +1,25 @@
-Nimeä-JaaSamallaTavalla 4.0 Kansainvälinen
+Nimeä-JaaSamoin 4.0 Kansainvälinen
 
 =======================================================================
 
-Creative Commons Corporation ("Creative Commons") ei ole lakitoimisto eikä
-tarjoa oikeudellisia palveluja tai oikeudellista neuvontaa. Creative Commonsin
-julkisten lisenssien levittäminen ei synnytä asianajaja-asiakas- tai muuta
-suhdetta. Creative Commons tarjoaa lisenssinsä ja niihin liittyvät tiedot
-"sellaisina kuin ne ovat". Creative Commons ei anna mitään takuita lisensseihinsä,
-niiden ehtojen mukaisesti lisensoidusta materiaalista tai muista niihin liittyvistä
-tiedoista. Creative Commons kieltää kaikki vahingonkorvausvastuut niiden käytöstä
-aiheutuvista vahingoista mahdollisimman laajasti.
+Creative Commons -yhteisö (”Creative Commons”) ei ole asianajotoimisto eikä
+tarjoa oikeudellisia palveluja tai oikeudellista neuvontaa. Creative Commonsin julkisten
+lisenssien jakaminen ei luo asianajajan ja asiakkaan välistä suhdetta eikä
+muutakaan vastaavaa suhdetta. Creative Commons tarjoaa lisenssinsä ja niihin liittyvät
+tiedot sellaisinaan. Creative Commons ei anna
+takuita lisensseistään, niiden ehtojen mukaisesti lisensoidusta aineistosta
+tai siihen liittyvistä tiedoista. Creative Commons
+kiistää kaiken vastuun niiden käytöstä aiheutuvista vahingoista
+mahdollisimman laajasti.
 
+Creative Commonsin julkisten lisenssien käyttäminen
 
-
-
-tekijät ja muut oikeudenhaltijat voivat käyttää jakaakseen alkuperäisiä teoksia ja
-muuta tekijänoikeuden ja joidenkin muiden julkisessa lisenssissä määriteltyjen oikeuksien
-alaisia materiaaleja. Seuraavat seikat ovat vain tiedoksi, eivätkä ne ole
-ja tietyt muut julkisessa lisenssissä mainitut oikeudet. Alla olevat
-huomioitavat seikat ovat ainoastaan tiedoksi, eivätkä ole
-kattavia, eikä ne ole osa lisenssejämme.
+Creative Commonsin julkisissa lisensseissä on vakioehdot, joita tekijät
+ja muut oikeudenhaltijat voivat käyttää jakaessaan
+alkuperäisiä tekijänoikeudella suojattuja teoksia ja muuta aineistoa, johon sovelletaan tekijänoikeutta
+ja tiettyjä muita jäljempänä mainitussa julkisessa lisenssissä määriteltyjä oikeuksia. Seuraavat
+seikat on esitetty ainoastaan tiedoksi, ne eivät ole
+kattavia eivätkä ole osa lisenssejämme.
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,95 +54,95 @@ kattavia, eikä ne ole osa lisenssejämme.
 
 =======================================================================
 
-Creative Commons Nimeä-JaaSamoin 4.0 Kansainvälinen Julkinen
-Lisenssi
+Creative Commons Nimeä-JaaSamoin 4.0 Kansainvälinen julkinen
+lisenssi
 
-Käyttämällä Lisensoituja Oikeuksia (määritelty alla) hyväksyt ja suostut
-noudattamaan tämän Creative Commons Nimeä-JaaSamoin 4.0 Kansainvälisen
-Julkisen Lisenssin ("Julkinen Lisenssi") ehtoja. Tässä Julkisessa
-Lisenssissä, jos sitä tulkitaan sopimukseksi, sinulle myönnetään
-Lisensoidut Oikeudet näiden ehtojen hyväksymisen perusteella ja
-Lisenssinantaja myöntää sinulle kyseiset oikeudet niiden etujen
-vastineeksi, joita Lisenssinantaja saa myöntämällä Lisensoidun Materiaalin
-käyttöön näiden ehtojen mukaisesti.
-
-
-
+Käyttämällä lisensoituja oikeuksia (jotka määritellään jäljempänä), hyväksyt ja sitoudut noudattamaan
+tämän Creative Commonsin
+Nimeä-JaaSamoin 4.0 Kansainvälisen julkisen lisenssin (”julkisen
+lisenssin”)ehtoja. Siltä osin kuin tätä julkista lisenssiä voidaan tulkita
+sopimukseksi, sinulle myönnetään lisensoidut oikeudet vastineeksi siitä, että hyväksyt
+nämä ehdot, ja lisenssinantaja myöntää sinulle
+nämä oikeudet vastineeksi hyödyistä, joita lisenssinantaja saa
+asettaessaan lisensoidun aineiston saataville näiden ehtojen
+mukaisesti.
 
 
-     alaista materiaalia, joka on peräisin tai perustuu Lisensoituun
-     Materiaaliin, ja jossa Lisensoitu Materiaali on käännetty, muutettu,
-     järjestetty, muunnettu tai muuten muokattu tavalla, joka vaatii
-     luvan Tekijänoikeuden ja vastaavien oikeuksien haltijalta,
-     eli Lisenssinantajalta. Tämän Julkisen Lisenssin tarkoituksessa,
-     kun Lisensoitu Materiaali on musiikkiteos, esitys tai äänite,
-     Muokattu Materiaali syntyy aina, kun Lisensoitu Materiaali
-     synkronoidaan ajallisesti liikkuvan kuvan kanssa.
+Kohta 1 – Määritelmät.
+
+  a. Muunnelmalla tarkoitetaan tekijänoikeuden ja lähioikeuksien alaista aineistoa, joka on johdettu lisensoidusta aineistosta
+     tai perustuu siihen ja jossa lisensoitu aineisto on käännetty, muunneltu,
+     järjestetty uudelleen tai muutettu muulla tavoin tavalla, joka edellyttää
+     lisenssinantajan hallussa olevan tekijänoikeuden ja lähioikeuksien mukaista
+     lupaa. Tätä julkista lisenssiä sovellettaessa silloin, kun lisensoitu
+     aineisto on musiikkiteos, esitys tai äänitallenne,
+     muunnelma syntyy aina, kun lisensoitu aineisto
+     synkronoidaan liikkuvan kuvan kanssa ajallisesti.
+     b. Muunnelman tekijän lisenssillä tarkoitetaan lisenssiä, jota sovellat omiin
+
+  tekijänoikeuksiisi ja lähioikeuksiisi, jotka koskevat osallistumistasi muunnelmaan,
+     tämän julkisen lisenssin ehtojen
+     mukaisesti.
+
+  c. BY-SA-yhteensopivalla lisenssillä tarkoitetaan lisenssiä, joka on lueteltu osoitteessa
+     creativecommons.org/compatiblelicenses ja jonka Creative
+     Commons on hyväksynyt sisällöltään olennaisesti tätä julkista lisenssiä vastaavaksi.
+
+  d. Tekijänoikeudella ja lähioikeuksilla tarkoitetaan tekijänoikeutta ja/tai vastaavia oikeuksia,
+     jotka liittyvät läheisesti tekijänoikeuteen, mukaan lukien rajoituksetta
+     esitys-, lähetys- ja äänitetallenneoikeudet sekä sui generis -tietokantaoikeudet,
+     riippumatta siitä, miten oikeudet on nimetty tai
+     luokiteltu. Tätä julkista lisenssiä sovellettaessa kohdassa 2
+     b(määriteltyjä oikeuksia)(1)-(2) ei pidetä tekijänoikeuksina eikä lähioikeuksina.
+     e. Tehokkailla teknisillä toimenpiteillä tarkoitetaan toimenpiteitä, joita ei ilman asianmukaista valtuutusta saa kiertää sellaisten lakien nojalla,
+
+  joilla pannaan täytäntöön 20. joulukuuta 1996 tehdyn WIPOn tekijänoikeussopimuksen 11 artiklan
+     mukaiset velvoitteet
+     tai vastaavien kansainvälisten
+     sopimusten mukaiset velvoitteet./f. Poikkeuksilla ja rajoituksilla tarkoitetaan kohtuullista käyttöä, reilua käyttöä ja
+     tai
+
+  muita tekijänoikeuksiin ja lähioikeuksiin liittyviä poikkeuksia tai rajoituksia,/joita sovelletaan lisensoidun aineiston käyttöösi.
+     g. Lisenssin ominaisuuksilla tarkoitetaan Creative Commonsin julkisen lisenssin nimessä
+     lueteltuja lisenssin ominaisuuksia. Tämän julkisen lisenssin ominaisuudet ovat Nimeä ja JaaSamoin.
+
+  h. Lisensoidulla aineistolla tarkoitetaan taide- tai kirjallista teosta, tietokantaa
+     tai muuta aineistoa, johon lisenssinantaja on soveltanut tätä julkista
+     lisenssiä.
+
+  i. Lisensoiduilla oikeuksilla tarkoitetaan sinulle myönnettyjä oikeuksia, joihin sovelletaan tämän julkisen lisenssin
+     ehtoja ja jotka rajoittuvat kaikkiin tekijänoikeuksiin ja lähioikeuksiin, jotka koskevat
+     lisensoidun aineiston käyttöäsi ja joiden lisensointiin lisenssinantajalla on oikeus.
+
+  j. Lisenssinantajalla tarkoitetaan henkilö
+     itä
+     tai yhteisö
+     jä, jotka myöntävät oikeuksia
+
+  tämän julkisen lisenssin nojalla.(k. Jakamisella tarkoitetaan aineiston tarjoamista yleisölle millä tahansa keinolla tai) menetelmällä, joka edellyttää lupaa lisensoitujen oikeuksien nojalla, kuten(kappaleen valmistaminen, julkinen näyttäminen, julkinen esittäminen, levittäminen,) jakelu, viestintä tai maahantuonti, sekä aineiston asettamista
+     yleisön saataville, myös siten, että yleisön jäsenet voivat käyttää aineistoa
+
+  paikasta ja ajankohtana, jotka he
+     itse valitsevat.
+     l. Sui generis -tietokantaoikeuksilla tarkoitetaan muita kuin tekijänoikeuteen perustuvia
+     oikeuksia, jotka johtuvat Euroopan parlamentin ja neuvoston 11. maaliskuuta 1996 antamasta tietokantojen oikeudellisesta suojasta annetusta direktiivistä 96
+     EY, sellaisena kuin se on muutettuna ja
+     tai korvattuna, sekä muista olennaisesti
+     vastaavista oikeuksista kaikkialla maailmassa.
+
+  m. Sinulla tarkoitetaan henkilöä tai yhteisöä, joka käyttää lisensoituja oikeuksia
+     tämän julkisen lisenssin nojalla. Sinun tarkoittaa vastaavaa./9/Kohta 2 – Soveltamisala.
+     a. Lisenssin myöntäminen.
+     b. Muut oikeudet./Kohta 3 – Lisenssin ehdot.
+     Lisensoitujen oikeuksien käyttöösi sovelletaan nimenomaisesti seuraavia
+
+  ehtoja.
+     a. Nimeäminen.
 
 
-     tekijänoikeuksiisi ja vastaaviin oikeuksiisi omissa panoksissasi
-     Muokattuun Materiaaliin tämän Julkisen Lisenssin ehtojen mukaisesti.
+b. JaaSamoin.
 
-
-     creativecommons.org/compatiblelicenses, ja jonka Creative Commons on hyväksynyt
-     käytännössä vastaavana kuin tämä Julkinen Lisenssi.
-
-
-     vastaavia oikeuksia, jotka liittyvät läheisesti tekijänoikeuteen,
-     mukaan lukien, mutta ilman rajoitusta, esitysoikeus, lähetys,
-     äänite ja Sui Generis -tietokantaoikeudet, ilman että oikeuksia
-     nimetään tai luokitellaan millään tavalla. Tämän Julkisen Lisenssin
-     tarkoituksessa kohdan 2(b)(1)-(2) osoittamat oikeudet eivät ole
-     Tekijänoikeuksia ja Vastaavia Oikeuksia.
-
-
-     asianmukaista valtuutusta ei saa kiertää sellaisissa laeissa, jotka
-     täyttävät WIPOn tekijänoikeusyleissopimuksen 20. joulukuuta 1996
-     artiklan 11 velvoitteet ja/tai vastaavia kansainvälisiä sopimuksia.
-
-  f. Poikkeukset ja Rajoitukset tarkoittavat oikeudenmukaista käyttöä,
-
-     soveltuvia poikkeuksia tai rajoituksia, jotka koskevat sinun käyttöäsi
-     Lisensoidun Materiaalin osalta.
-
-
-     Creative Commonsin Julkisen Lisenssin nimessä. Tämän Julkisen
-     Lisenssin Lisenssin Elementit ovat Nimeä ja JaaSamoin.
-
-
-     tietokantaa tai muuta materiaalia, johon Lisenssinantaja on soveltanut
-     tätä Julkista Lisenssiä.
-
-
-     Julkisen Lisenssin ehtojen mukaisesti, jotka rajoittuvat kaikkiin
-     tekijänoikeuksiin ja vastaaviin oikeuksiin, jotka koskevat sinun käyttöäsi
-     Lisensoidussa Materiaalissa ja joihin Lisenssinantajalla on oikeus
-     myöntää lisenssi.
-
-  j. Lisenssinantaja tarkoittaa yksilöitä tai tahoja, jotka myöntävät oikeudet
-     tämän Julkisen Lisenssin nojalla.
-
-  k. Jaa tarkoittaa materiaalin tarjoamista yleisölle millä tahansa tavalla
-     tai prosessilla, joka vaatii luvan Lisensoiduista Oikeuksista,
-     kuten kopioinnin, julkisen näyttämisen, julkisen esittämisen,
-     jakelun, levityksen, viestinnän tai tuonnin, sekä materiaalin saataville
-     asettamista yleisölle myös siten, että yleisön jäsenet voivat
-     hakea materiaalia käytettäväksi itselleen valitsemastaan paikasta
-     ja ajasta riippumatta.
-
-  l. Sui Generis -tietokantaoikeudet tarkoittavat tekijänoikeudesta poikkeavia
-     oikeuksia, jotka johtuvat Euroopan parlamentin ja neuvoston direktiivistä
-     96/9/EY 11. maaliskuuta 1996 tietokantojen oikeussuojaa koskevista säännöksistä,
-     sellaisena kuin se on muutettuna ja/tai korvattuna, sekä muista
-     käytännössä vastaavista oikeuksista missä tahansa maailman osassa.
-
-  m. Sinä tarkoittaa yksilöä tai tahoa, joka käyttää Lisensoituja Oikeuksia
-     tämän julkisen lisenssin nojalla. Sinulla on vastaava merkitys.
-
-
-Osa 2 -- Soveltamisala.
-
-  a. Lisenssin myöntäminen.
+  Kohta 4 – Sui generis -tietokantaoikeudet.
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -202,7 +202,7 @@ Osa 2 -- Soveltamisala.
           the Licensor or others designated to receive attribution as
           provided in Section 3(a)(1)(A)(i).
 
-  b. Muut oikeudet.
+  Kun lisensoituihin oikeuksiin sisältyy sui generis -tietokantaoikeuksia, joita
 
        1. Moral rights, such as the right of integrity, are not
           licensed under this Public License, nor are publicity,
@@ -223,12 +223,12 @@ Osa 2 -- Soveltamisala.
           reserves any right to collect such royalties.
 
 
-Osa 3 -- Lisenssiehdot.
+sovelletaan lisensoidun aineiston käyttöösi:
 
-Oikeuksien käyttöösi sovelletaan nimenomaisesti seuraavia ehtoja.
+a. selvyyden vuoksi todetaan, että kohdan 2
+a
 
-
-  a. Nimeäminen.
+  nojalla sinulla on oikeus
 
        1. If You Share the Licensed Material (including in modified
           form), You must:
@@ -270,7 +270,7 @@ Oikeuksien käyttöösi sovelletaan nimenomaisesti seuraavia ehtoja.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. Jakaminen samoin ehdoin.
+  poimia, käyttää uudelleen, kopioida ja jakaa kaikki tietokannan sisältö tai sen olennainen
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ Oikeuksien käyttöösi sovelletaan nimenomaisesti seuraavia ehtoja.
           rights granted under the Adapter's License You apply.
 
 
-Osa 4 -- Ainutlaatuiset tietokantaoikeudet.
+osa;
 
-Jos lisensoidut oikeudet sisältävät ainutlaatuiset tietokantaoikeudet, jotka
-koskevat lisensoidun aineiston käyttöäsi:
+b. jos sisällytät tietokannan kaiken sisällön tai sen olennaisen osan
+tietokantaan, johon sinulla on sui generis -tietokantaoikeuksia, kyseiseen tietokantaan, johon sinulla on sui generis -tietokantaoikeuksia,
 
-  a. epäselvyyksien välttämiseksi, Osa 2(a)(1) myöntää sinulle oikeuden
-     poimia, uudelleenkäyttää, jäljentää ja jakaa kaikki tai merkittävän
-     osan tietokannan sisällöstä;
+  mutta ei sen yksittäiseen sisältöön,(sovelletaan muunnelmana)(1) pidettävää aineistoa;
+     c. sinun on noudatettava kohdan 3
+     a
 
-  b. jos sisällytät kaikki tai merkittävän osan tietokannan sisällöstä tietokantaan, jossa sinulla on ainutlaatuiset tietokantaoikeudet,
-     tällöin tietokanta, jossa sinulla on ainutlaatuiset tietokantaoikeudet (mutta ei sen yksittäiset sisällöt) on Muokattua Aineistoa,
-
-
+  ehtoja, jos jaat
+     tietokannan kaiken sisällön tai sen olennaisen osan.
+     Selvyyden vuoksi todetaan, että tämä kohta 4 täydentää eikä
+     korvaa tämän julkisen lisenssin mukaisia velvoitteitasi silloin, kun lisensoituihin (oikeuksiin sisältyy muita tekijänoikeuksia ja lähioikeuksia.) Kohta 5 – Takuista vastuuvapaus ja vastuunrajoitus.
 
      including for purposes of Section 3(b); and
-  c. Sinun on noudatettava kohdassa 3(a) olevia ehtoja, jos jaat
-     koko tai merkittävän osan tietokannan sisällöstä.
+  a. ELLEI LISENSSINANTAJA ERIKSEEN TOISIN SITOUDU, LISENSSINANTAJA TARJOAA LISENSOIDUN AINEISTON MAHDOLLISIMMAN(LAAJASTI SELLAISENAAN JA SAATAVILLA OLEVASSA MUODOSSA EIKÄ ANNA MINKÄÄNLAISIA VAKUUTUKSIA TAI TAKUITA) LISENSOIDUSTA AINEISTOSTA, NIMENOMAISESTI, HILJAISESTI, LAKISÄÄTEISESTI TAI MUUTOIN. TÄHÄN SISÄLTYVÄT RAJOITUKSETTA
+     OMISTUSOIKEUTTA, KAUPALLISTETTAVUUTTA, TIETTYYN TARKOITUKSEEN SOVELTUVUUTTA, LOUKKAAMATTOMUUTTA, PIILOSSA OLEVIEN TAI MUIDEN VIRHEIDEN PUUTTUMISTA,
 
-Epäselvyyksien välttämiseksi tämä kohta 4 täydentää eikä korvaa
-velvollisuuksiasi tämän julkisen lisenssin mukaan, kun lisensoidut
-oikeudet sisältävät muita tekijänoikeuden ja vastaavia oikeuksia.
-
-
-Kohta 5 -- Vastuun rajoittaminen ja takuiden poissulkeminen.
-
-  a. ELLEI LISENSSINANTAJA OLE ERIKSEEN SITOUTUNUT TOISELLA TAVALLA,
-     KORKEIMPIEN MAHDOLLISTEN RAJOJEN MUKAISESTI LISENSSINANTAJA TARJOAA
-     LISENSOIDUN MATERIAALIN SELLASENAAN JA SAATAVILLA OLLOLLA EIKÄ
-     ANNA MITÄÄN VAKUUTUKSIA TAI TAKUITA SEN KOSKIEN, OLIVAT NE SOVITTUJA,
-     KUVATTUJA, LAINSÄÄDÄNNÖLLISIÄ TAI MUITA. TÄHÄN SISÄLTYY ILMAN RAJOITUSTA
-     OMISTUSOIKEUDEN, KAUPALLISEN KELPOISUUDEN, SOPIVUUDEN TIETTYYN TARKOITUKSEEN,
-     LOUKKAAMATTOMUUDEN, PIILEVIEN TAI MUIDEN VIRHEIDEN PUUTTEEN,
-     TARKKUUDEN TAI VIRHEIDEN LÄSNÄOLO TAI POISSAOLO, OLIVAT NE TUNNETTUJA TAI
-     LÖYTÄVISSÄ OLEVIA. MISSÄ TAKUIDEN POISSULKEMISET EIVÄT OLE KOKONAAN TAI
-     OSITTAIN MAHDOLLISIA, TÄMÄ POISSULKEMINEN EI VÄLTTÄMÄTTÄ KOSKE SINUA.
-
-  b. MAHDOLLISTEN RAJOITUSTEN MUKAISESTI LISENSSINANTAJA EI MISSÄÄN TAPAUKSESSA
-     OLE VASTUUSSA SINULLE MISSÄÄN OIKEUDELLISESSA TEORIASSA (MUKAAN LUKIEN
-     HUOLIMATTOMUUS) TAI MUULLA TAVALLA SUORISTA, ERITYISISTÄ,
-     EPÄSUORISTA, SATUNNAISISTA, SEURAUKSELLISISTA, RANGAISTUKSELLISISTA,
-     ESIMERKIKSI MÄÄRÄTYISTÄ TAI MUISTA TAPPIOISTA, KUSTANNUKSISTA, KULUISTA TAI
-     VAHINGOISTA, JOTKA JOHTUVAT TÄSTÄ JULKISESTA LISENSSISTÄ TAI LISENSOIDUN
-     MATERIAALIN KÄYTÖSTÄ, VAIKKA LISENSSINANTAJA OLISI VAROITETTU TÄLLAISTEN
-     TAPPIOIDEN, KUSTANNUSTEN, KULUJEN TAI VAHINKOJEN MAHDOLLISUUDESTA. MISSÄ
-     VASTUURAJAAUS EI OLE KOKONAAN TAI OSITTAIN MAHDOLLINEN, TÄMÄ RAJOITUS EI
+TARKKUUTTA TAI VIRHEIDEN OLEMASSAOLOA TAI PUUTTUMISTA KOSKEVAT TAKUUT RIIPPUMATTA SIITÄ, OVATKO VIRHEET
+TUNNETTUJA TAI HAVAITTAVISSA. JOS TAKUIDEN VASTUUVAPAUSLAUSEKKEITA EI SALLITA
+KOKONAAN TAI OSITTAIN, TÄMÄ VASTUUVAPAUSLAUSEKE EI EHKÄ KOSKE SINUA.
 
 
-  c. Yllä annettua takuiden poissulkemista ja vastuun rajoittamista tulee tulkita
-     mahdollisimman pitkälle absoluuttisena vastuunpoissulkemisena ja vastuun
-     luopumisena.
+b. LISENSSINANTAJA EI MISSÄÄN OLOSUHTEISSA OLE VASTUUSSA SINULLE
+
+  MINKÄÄN OIKEUDELLISEN VASTUUPERUSTEEN NOJALLA
+     MUKAAN LUKIEN RAJOITUKSETTA
+     TUOTTAMUKSEN
+     TAI MUUN PERUSTEEN NOJALLA MISTÄÄN VÄLITTÖMISTÄ, ERITYISISTÄ, VÄLILLISISTÄ,
+     SATUNNAISISTA, SEURAAMUKSELLISISTA, RANGAISTUSLUONTEISISTA, ESIMERKINOMAISISTA TAI MUISTA TAPPIOISTA,
+     KUSTANNUKSISTA, KULUISTA TAI VAHINGOISTA, JOTKA JOHTUVAT TÄSTÄ JULKISESTA LISENSSISTÄ TAI
+     LISENSOIDUN AINEISTON KÄYTÖSTÄ, VAIKKA LISENSSINANTAJALLE OLISI ILMOITETTU
+     TÄLLAISTEN TAPPIOIDEN, KUSTANNUSTEN, KULUJEN TAI VAHINKOJEN MAHDOLLISUUDESTA. JOS VASTUUNRAJOITUSTA EI SALLITA KOKONAAN TAI
+     OSITTAIN, TÄMÄ RAJOITUS EI EHKÄ KOSKE SINUA.
+     c. Edellä esitettyä takuiden vastuuvapauslauseketta ja vastuunrajoitusta
+
+  tulkitaan tavalla, joka mahdollisimman
+     laajasti vastaa ehdotonta vastuuvapauslauseketta ja (kaikesta vastuusta luopumista.
+     Kohta 6 – Voimassaoloaika ja päättyminen.) a. Tämä julkinen lisenssi on voimassa tässä lisensoitujen tekijänoikeuksien ja
+     lähioikeuksien voimassaoloajan. Jos kuitenkin et noudata
+     tätä julkista lisenssiä, oikeutesi tämän julkisen lisenssin nojalla
+     päättyvät automaattisesti.
+     b. Jos oikeutesi käyttää lisensoitua aineistoa on päättynyt kohdan
+     6
+     a
+
+  nojalla, oikeudet palautuvat seuraavasti:
+     c. Selvyyden vuoksi todetaan, että lisenssinantaja voi myös tarjota
+     lisensoitua aineistoa erillisin ehdoin tai lopettaa
+     lisensoidun aineiston jakelun milloin tahansa; tämä ei kuitenkaan
 
 
-Kohta 6 -- Voimassaoloaika ja päättyminen.
+päätä tätä julkista lisenssiä.
 
-  a. Tämä julkinen lisenssi on voimassa niihin tekijänoikeuksiin ja niihin
-     samankaltaisiin oikeuksiin asti, jotka on tässä lisensoitu. Jos et
-     kuitenkaan noudata tätä julkista lisenssiä, oikeutesi tämän julkisen
-     lisenssin puitteissa lakkaavat automaattisesti.
+  d. Kohdat 1, 5, 6, 7 ja 8 pysyvät voimassa tämän julkisen
+     lisenssin päättymisen jälkeen.
+     Kohta 7 – Muut ehdot.
+     a. Lisenssinantajaa eivät sido mitkään sinun ilmoittamasi lisä- tai muut
 
-  b. Kun oikeutesi käyttää lisensoitua materiaalia on päättynyt kohdan
-     6(a) mukaisesti, se palautuu voimaan:
+  ehdot, ellei niistä nimenomaisesti sovita.
+     b. Kaikki lisensoitua aineistoa koskevat järjestelyt, yhteisymmärrykset tai sopimukset, joita(ei ole mainittu tässä, ovat erillisiä ja)riippumattomia tämän julkisen lisenssin ehdoista.
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,67 +362,67 @@ Kohta 6 -- Voimassaoloaika ja päättyminen.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Epäselvyyksien välttämiseksi lisenssinantaja voi myös tarjota lisensoitua materiaalia
-     erillisin ehdoin tai lopettaa lisensoidun materiaalin levittämisen milloin tahansa;
-     tämä ei kuitenkaan päätä tätä julkista lisenssiä.
+  Kohta 8 – Tulkinta.
+     a. Selvyyden vuoksi todetaan, ettei tämä julkinen lisenssi vähennä, rajoita eikä
+     muuten rajoita tai aseta ehtoja lisensoidun aineiston käytölle, joka olisi lain mukaan
+     mahdollista ilman tämän julkisen lisenssin mukaista lupaa.
+
+  b. Jos jokin tämän julkisen lisenssin määräys katsotaan mahdollisuuksien mukaan
+     täytäntöönpanokelvottomaksi, sitä muutetaan automaattisesti siinä
 
 
-     päättymisestä huolimatta.
+vähimmäislaajuudessa, joka on tarpeen sen tekemiseksi täytäntöönpanokelpoiseksi. Jos määräystä
+
+  ei voida muuttaa, se erotetaan tästä julkisesta lisenssistä
+     vaikuttamatta muiden ehtojen täytäntöönpanokelpoisuuteen.
+
+  c. Tämän julkisen lisenssin ehdoista ei luovuta eikä niiden noudattamatta jättämiseen
+     suostuta, ellei lisenssinantaja nimenomaisesti
+     sovi siitä.
 
 
+d. Mikään tässä julkisessa lisenssissä ei muodosta eikä sitä voida tulkita
 
+  rajoitukseksi tai luopumiseksi mistään erioikeuksista tai vapauksista,
+     joita sovelletaan lisenssinantajaan tai sinuun, mukaan lukien oikeudellisissa
+     menettelyissä, jotka käydään missä tahansa lainkäyttöalueella tai viranomaisessa.
+     Creative Commons ei ole julkisten lisenssiensä
 
+  osapuoli. Tästä huolimatta Creative Commons voi halutessaan soveltaa jotakin
+     julkisista lisensseistään julkaisemaansa aineistoon, jolloin sitä
+     pidetään ”lisenssinantajana”. Creative Commonsin julkisten lisenssien
+     teksti on omistettu yleiseen käyttöön CC0 Public
+     Domain Dedication -asiakirjalla. Lukuun ottamatta rajattua tarkoitusta, jonka mukaan ilmoitetaan, että
+     aineistoa jaetaan Creative Commonsin julkisella lisenssillä, tai muulla tavoin kuin
 
-     ehtoihin tai edellytyksiin, ellei niistä ole erikseen sovittu.
+  Creative Commonsin käytännöissä sallitaan, jotka on julkaistu osoitteessa
+     creativecommons.org
+     policies, Creative Commons ei anna lupaa
 
-
-     ymmärrykset, joita ei ole mainittu tässä, ovat erillisiä ja
-     riippumattomia tämän julkisen lisenssin ehdoista ja edellytyksistä.
-
-
-
-
-
-     rajoita, estä tai aseta ehtoja millekään lisensoidun materiaalin käytölle,
-     jota voisi laillisesti tehdä ilman lupaa tämän julkisen lisenssin ehdoin.
-
-  b. Mahdollisimman laajasti, jos jokin tämän julkisen lisenssin määräys todetaan
-
-     mahdollisen muutoksen verran täytäntöönpanokelpoisuuden saavuttamiseksi.
-     Jos määräystä ei voida muuttaa, se erotetaan tästä julkisesta lisenssistä
-     vaikuttamatta jäljellä olevien ehtojen ja edellytysten täytäntöönpanokelpoisuuteen.
-
-  c. Yhtäkään tämän julkisen lisenssin ehtoa tai edellytystä ei luovuteta eikä
-     minkäänlaista laiminlyöntiä hyväksytä, ellei lisenssinantaja ole siitä
-
-
-  d. Mikään tässä julkisessa lisenssissä ei ole eikä sitä saa tulkita rajoitukseksi
-     tai luovutukseksi lisenssinantajalle tai sinulle kuuluvista etuuksista ja
-
+  käyttää tavaramerkkiä ”Creative Commons” tai mitään muuta Creative Commonsin tavaramerkkiä tai logoa
+     ilman sen etukäteen antamaa kirjallista suostumusta, mukaan lukien
+     rajoituksetta, yhteydessä sen julkisiin lisensseihin tehtäviin luvattomiin muutoksiin
+     tai muihin lisensoidun aineiston käyttöä koskeviin järjestelyihin,
 
 
 =======================================================================
 
-
-
-materiaaliin, ja tällöin se toimii "Lisenssinantajana." Creative Commonsin julkisten
-
-Muuta kuin rajoitettua tarkoitusta osoittaa, että materiaali on jaettu Creative Commonsin julkisen
-lisenssin alaisena tai muuten sallittu Creative Commonsin politiikkojen mukaan osoitteessa
-creativecommons.org/policies, Creative Commons ei valtuuta "Creative Commons" -tavaramerkin
-käyttöä tai mitään muuta Creative Commonsin tavaramerkkiä tai logoa ilman etukäteen saatua kirjallista suostumusta,
-mukaan lukien rajoituksetta missä tahansa luvattomassa muutoksessa johonkin julkiseen lisenssiinsä,
-tai muissa järjestelyissä, sopimuksissa tai ymmärryksissä lisensoidun materiaalin käytöstä.
-Epäselvyyden välttämiseksi tämä kappale ei ole osa julkisia lisenssejä.
-
+yhteisymmärryksiin tai sopimuksiin. Selvyyden vuoksi todetaan, ettei tämä kappale ole osa
+julkisia lisenssejä.
 Creative Commonsiin voi ottaa yhteyttä osoitteessa creativecommons.org.
-tavaramerkin "Creative Commons" tai minkä tahansa muun tavaramerkin tai logon käyttöä
-Creative Commonsilta ilman sen etukäteistä kirjallista suostumusta, mukaan lukien,
-rajoituksetta, yhteydessä mihinkään luvattomiin muutoksiin
-missään sen julkisissa lisensseissä tai muissa järjestelyissä,
-ymmärryksissä tai sopimuksissa, jotka koskevat lisensoidun materiaalin käyttöä. Epäselvyyksien välttämiseksi,
-tämä kappale ei ole osa julkisia lisenssejä.
-
+Creative Commons ei ole julkisten lisenssiensä osapuoli.
+Siitä huolimatta Creative Commons voi halutessaan soveltaa jotakin
+julkisista lisensseistään julkaisemaansa aineistoon, ja tällaisissa tapauksissa
+sitä pidetään ”lisenssinantajana”. Creative Commonsin julkisten lisenssien
+teksti on omistettu yleiseen käyttöön CC0 Public
+Domain Dedication -asiakirjalla. Lukuun ottamatta rajattua tarkoitusta, jonka mukaan ilmoitetaan, että/aineistoa jaetaan Creative Commonsin julkisella lisenssillä, tai muulla tavoin kuin
+Creative Commonsin käytännöissä sallitaan, jotka on julkaistu osoitteessa
+creativecommons.org
+policies, Creative Commons ei anna lupaa käyttää tavaramerkkiä ”Creative Commons” tai mitään muuta Creative Commonsin tavaramerkkiä tai logoa
+ilman sen etukäteen antamaa kirjallista suostumusta, mukaan lukien rajoituksetta
+yhteydessä sen julkisiin lisensseihin tehtäviin luvattomiin muutoksiin tai muihin
+lisensoidun aineiston käyttöä koskeviin järjestelyihin, yhteisymmärryksiin tai sopimuksiin. Selvyyden vuoksi todetaan, ettei tämä kappale ole osa
+julkisia lisenssejä.
 
 Creative Commonsiin voi ottaa yhteyttä osoitteessa creativecommons.org.
 

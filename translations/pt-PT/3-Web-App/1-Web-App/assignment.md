@@ -2,15 +2,17 @@
 
 ## Instruções
 
-Agora que já criou uma aplicação web utilizando um modelo de Regressão treinado, utilize um dos modelos de uma lição anterior sobre Regressão para refazer esta aplicação web. Pode manter o estilo ou desenhá-la de forma diferente para refletir os dados das abóboras. Certifique-se de alterar os inputs para corresponder ao método de treino do seu modelo.
+Agora que criou uma aplicação Web com um modelo de regressão treinado, utilize um dos modelos de uma aula anterior sobre regressão para recriar esta aplicação Web. Pode manter o estilo ou dar-lhe um design diferente que reflita os dados das abóboras. Tenha o cuidado de alterar as entradas para refletirem o método de treino do seu modelo.
 
-## Critérios de Avaliação
+## Grelha de avaliação
 
-| Critérios                  | Exemplar                                                 | Adequado                                                  | Necessita Melhorias                    |
-| -------------------------- | -------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
-| | A aplicação web funciona como esperado e está implementada na nuvem | A aplicação web contém falhas ou apresenta resultados inesperados | A aplicação web não funciona corretamente |
+| Critérios                   | Excelente                                                 | Adequado                                                  | Precisa de melhorias                      |
+| -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
+| | A aplicação Web funciona conforme esperado e está implementada na cloud | A aplicação Web contém falhas ou apresenta resultados inesperados | A aplicação Web não funciona corretamente |
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

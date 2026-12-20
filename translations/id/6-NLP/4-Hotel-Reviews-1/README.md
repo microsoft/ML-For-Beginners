@@ -1,118 +1,118 @@
-# Analisis Sentimen dengan Ulasan Hotel - Memproses Data
+# Analisis sentimen ulasan hotel - memproses data
 
-Di bagian ini, Anda akan menggunakan teknik yang telah dipelajari di pelajaran sebelumnya untuk melakukan analisis data eksplorasi pada dataset besar. Setelah memahami kegunaan berbagai kolom, Anda akan belajar:
+Di bagian ini, Anda akan menggunakan teknik dari pelajaran sebelumnya untuk melakukan analisis data eksploratif pada kumpulan data berukuran besar. Setelah memahami kegunaan berbagai kolom, Anda akan mempelajari: 
 
 - cara menghapus kolom yang tidak diperlukan
-- cara menghitung data baru berdasarkan kolom yang ada
-- cara menyimpan dataset hasil untuk digunakan dalam tantangan akhir
+- cara menghitung beberapa data baru berdasarkan kolom yang sudah ada
+- cara menyimpan kumpulan data yang dihasilkan untuk digunakan dalam tantangan akhir
 
-## [Kuis Pra-Pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Pendahuluan
 
-Sejauh ini Anda telah mempelajari bahwa data teks sangat berbeda dengan data numerik. Jika teks tersebut ditulis atau diucapkan oleh manusia, teks tersebut dapat dianalisis untuk menemukan pola dan frekuensi, sentimen, dan makna. Pelajaran ini membawa Anda ke dalam dataset nyata dengan tantangan nyata: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** yang mencakup [lisensi CC0: Domain Publik](https://creativecommons.org/publicdomain/zero/1.0/). Dataset ini diambil dari Booking.com dari sumber publik. Pembuat dataset ini adalah Jiashen Liu.
+Sejauh ini, Anda telah mempelajari bahwa data teks sangat berbeda dari data numerik. Teks yang ditulis atau diucapkan oleh manusia dapat dianalisis untuk menemukan pola dan frekuensi, sentimen, serta makna. Pelajaran ini akan membawa Anda ke kumpulan data nyata dengan tantangan nyata: **[Data 515 Ribu Ulasan Hotel di Eropa](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** dan menggunakan lisensi [CC0: Domain Publik](https://creativecommons.org/publicdomain/zero/1.0/). Data ini dikumpulkan dari sumber publik di Booking.com. Pembuat kumpulan data ini adalah Jiashen Liu.
 
 ### Persiapan
 
-Anda akan membutuhkan:
+Yang Anda perlukan:
 
-* Kemampuan untuk menjalankan notebook .ipynb menggunakan Python 3
+* Kemampuan menjalankan notebook .ipynb menggunakan Python 3
 * pandas
-* NLTK, [yang harus Anda instal secara lokal](https://www.nltk.org/install.html)
-* Dataset yang tersedia di Kaggle [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Ukurannya sekitar 230 MB setelah diekstrak. Unduh ke folder root `/data` yang terkait dengan pelajaran NLP ini.
+* NLTK, [yang perlu Anda instal secara lokal](https://www.nltk.org/install.html)
+* Kumpulan data yang tersedia di Kaggle [Data 515 Ribu Ulasan Hotel di Eropa](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Ukurannya sekitar 230 MB setelah diekstrak. Unduh ke folder akar `/data` yang terkait dengan pelajaran NLP ini.
 
-## Analisis Data Eksplorasi
+## Analisis data eksploratif
 
-Tantangan ini mengasumsikan bahwa Anda sedang membangun bot rekomendasi hotel menggunakan analisis sentimen dan skor ulasan tamu. Dataset yang akan Anda gunakan mencakup ulasan dari 1493 hotel berbeda di 6 kota.
+Tantangan ini berasumsi bahwa Anda sedang membangun bot rekomendasi hotel menggunakan analisis sentimen dan skor ulasan tamu. Kumpulan data yang akan Anda gunakan mencakup ulasan untuk 1493 hotel berbeda di 6 kota. 
 
-Menggunakan Python, dataset ulasan hotel, dan analisis sentimen NLTK, Anda dapat menemukan:
+Dengan menggunakan Python, kumpulan data ulasan hotel, dan analisis sentimen NLTK, Anda dapat mencari tahu:
 
-* Apa kata dan frasa yang paling sering digunakan dalam ulasan?
-* Apakah *tag* resmi yang menggambarkan hotel berkorelasi dengan skor ulasan (misalnya, apakah ulasan lebih negatif untuk hotel tertentu oleh *Keluarga dengan anak kecil* dibandingkan oleh *Pelancong solo*, mungkin menunjukkan bahwa hotel tersebut lebih cocok untuk *Pelancong solo*)?
-* Apakah skor sentimen NLTK 'sesuai' dengan skor numerik dari pengulas hotel?
+* Kata dan frasa apa yang paling sering digunakan dalam ulasan?
+* Apakah *tag* resmi yang menjelaskan hotel berkorelasi dengan skor ulasan (misalnya, apakah ulasan untuk hotel tertentu yang lebih negatif berasal dari tamu  *Keluarga dengan anak kecil* dibandingkan dengan *Pelancong solo*, yang mungkin menunjukkan bahwa hotel tersebut lebih cocok untuk *Pelancong solo*?)
+* Apakah skor sentimen NLTK "sesuai" dengan skor numerik dari pengulas hotel?
 
-#### Dataset
+#### Kumpulan data
 
-Mari kita eksplorasi dataset yang telah Anda unduh dan simpan secara lokal. Buka file tersebut di editor seperti VS Code atau bahkan Excel.
+Mari kita jelajahi kumpulan data yang telah Anda unduh dan simpan secara lokal. Buka file tersebut di editor seperti VS Code atau bahkan Excel.
 
-Header dalam dataset adalah sebagai berikut:
+Header dalam kumpulan data tersebut adalah:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-Berikut adalah pengelompokan yang mungkin lebih mudah untuk diperiksa: 
-##### Kolom Hotel
+Berikut kolom-kolom tersebut dikelompokkan agar lebih mudah diperiksa: 
+##### Kolom hotel
 
-* `Hotel_Name`, `Hotel_Address`, `lat` (latitude), `lng` (longitude)
-  * Dengan menggunakan *lat* dan *lng*, Anda dapat membuat peta dengan Python yang menunjukkan lokasi hotel (mungkin diberi kode warna untuk ulasan negatif dan positif)
-  * Hotel_Address tidak terlalu berguna bagi kita, dan kemungkinan akan diganti dengan negara untuk mempermudah penyortiran & pencarian
+* `Hotel_Name`, `Hotel_Address`, `lat` (garis lintang), `lng` (garis bujur)
+  * Dengan menggunakan *lat* dan *lng* Anda dapat membuat peta dengan Python yang menampilkan lokasi hotel (mungkin dengan kode warna untuk ulasan negatif dan positif)
+  * Hotel_Address tampaknya tidak terlalu berguna bagi kita, dan mungkin akan diganti dengan negara agar lebih mudah diurutkan dan dicari
 
-**Kolom Meta-Ulasan Hotel**
+**Kolom metaulasan hotel**
 
 * `Average_Score`
-  * Menurut pembuat dataset, kolom ini adalah *Skor Rata-rata hotel, dihitung berdasarkan komentar terbaru dalam satu tahun terakhir*. Ini tampaknya cara yang tidak biasa untuk menghitung skor, tetapi ini adalah data yang diambil, jadi kita mungkin menerimanya apa adanya untuk saat ini.
+  * Menurut pembuat kumpulan data, kolom ini berisi *Skor Rata-Rata hotel, dihitung berdasarkan komentar terbaru dalam satu tahun terakhir*. Cara menghitung skor ini tampaknya tidak lazim, tetapi inilah data yang dikumpulkan, jadi untuk saat ini kita dapat menerimanya apa adanya. 
   
-  ✅ Berdasarkan kolom lain dalam data ini, dapatkah Anda memikirkan cara lain untuk menghitung skor rata-rata?
+  ✅ Berdasarkan kolom lain dalam data ini, apakah Anda dapat memikirkan cara lain untuk menghitung skor rata-rata?
 
 * `Total_Number_of_Reviews`
-  * Jumlah total ulasan yang diterima hotel ini - tidak jelas (tanpa menulis kode) apakah ini merujuk pada ulasan dalam dataset.
+  * Jumlah total ulasan yang diterima hotel ini—tidak jelas (tanpa menulis kode) apakah ini merujuk pada ulasan dalam kumpulan data.
 * `Additional_Number_of_Scoring`
-  * Ini berarti skor ulasan diberikan tetapi tidak ada ulasan positif atau negatif yang ditulis oleh pengulas
+  * Artinya, skor ulasan diberikan, tetapi pengulas tidak menulis ulasan positif maupun negatif
 
-**Kolom Ulasan**
+**Kolom ulasan**
 
 - `Reviewer_Score`
-  - Ini adalah nilai numerik dengan maksimal 1 tempat desimal antara nilai minimum dan maksimum 2.5 dan 10
-  - Tidak dijelaskan mengapa 2.5 adalah skor terendah yang mungkin
+  - Ini adalah nilai numerik dengan paling banyak satu angka desimal, antara nilai minimum dan maksimum 2.5 dan 10
+  - Tidak dijelaskan mengapa 2.5 merupakan skor terendah yang mungkin
 - `Negative_Review`
-  - Jika pengulas tidak menulis apa pun, kolom ini akan memiliki "**No Negative**"
-  - Perhatikan bahwa pengulas mungkin menulis ulasan positif di kolom ulasan negatif (misalnya, "tidak ada yang buruk tentang hotel ini")
+  - Jika pengulas tidak menulis apa pun, kolom ini akan berisi "**Tidak Ada yang Negatif**"
+  - Perhatikan bahwa pengulas mungkin menulis ulasan positif di kolom ulasan negatif (misalnya, "tidak ada hal buruk tentang hotel ini")
 - `Review_Total_Negative_Word_Counts`
-  - Jumlah kata negatif yang lebih tinggi menunjukkan skor yang lebih rendah (tanpa memeriksa sentimen)
+  - Jumlah kata negatif yang lebih tinggi menunjukkan skor yang lebih rendah (tanpa memeriksa sentimennya)
 - `Positive_Review`
-  - Jika pengulas tidak menulis apa pun, kolom ini akan memiliki "**No Positive**"
-  - Perhatikan bahwa pengulas mungkin menulis ulasan negatif di kolom ulasan positif (misalnya, "tidak ada yang baik tentang hotel ini sama sekali")
+  - Jika pengulas tidak menulis apa pun, kolom ini akan berisi "**Tidak Ada yang Positif**"
+  - Perhatikan bahwa pengulas mungkin menulis ulasan negatif di kolom ulasan positif (misalnya, "tidak ada hal baik sama sekali tentang hotel ini")
 - `Review_Total_Positive_Word_Counts`
-  - Jumlah kata positif yang lebih tinggi menunjukkan skor yang lebih tinggi (tanpa memeriksa sentimen)
+  - Jumlah kata positif yang lebih tinggi menunjukkan skor yang lebih tinggi (tanpa memeriksa sentimennya)
 - `Review_Date` dan `days_since_review`
-  - Ukuran kesegaran atau keusangan mungkin diterapkan pada ulasan (ulasan yang lebih lama mungkin tidak seakurat ulasan yang lebih baru karena manajemen hotel berubah, atau renovasi telah dilakukan, atau kolam renang ditambahkan, dll.)
+  - Ukuran kebaruan atau kedaluwarsaan ulasan mungkin dapat diterapkan (ulasan lama mungkin tidak seakurat ulasan baru karena manajemen hotel telah berubah, renovasi telah dilakukan, atau kolam renang telah ditambahkan, dan sebagainya.)
 - `Tags`
-  - Ini adalah deskriptor pendek yang mungkin dipilih pengulas untuk menggambarkan jenis tamu mereka (misalnya, solo atau keluarga), jenis kamar yang mereka miliki, lama menginap, dan bagaimana ulasan dikirimkan.
-  - Sayangnya, menggunakan tag ini bermasalah, lihat bagian di bawah yang membahas kegunaannya
+  - Ini adalah deskripsi singkat yang dapat dipilih pengulas untuk menjelaskan jenis tamu mereka (misalnya, pelancong solo atau keluarga), jenis kamar yang ditempati, lama menginap, dan cara ulasan dikirimkan. 
+  - Sayangnya, penggunaan tag ini bermasalah. Lihat bagian di bawah yang membahas kegunaannya
 
-**Kolom Pengulas**
+**Kolom pengulas**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Ini mungkin menjadi faktor dalam model rekomendasi, misalnya, jika Anda dapat menentukan bahwa pengulas yang lebih produktif dengan ratusan ulasan lebih cenderung negatif daripada positif. Namun, pengulas dari ulasan tertentu tidak diidentifikasi dengan kode unik, dan oleh karena itu tidak dapat dikaitkan dengan satu set ulasan. Ada 30 pengulas dengan 100 atau lebih ulasan, tetapi sulit untuk melihat bagaimana ini dapat membantu model rekomendasi.
+  - Ini mungkin menjadi faktor dalam model rekomendasi. Misalnya, jika Anda dapat mengetahui bahwa pengulas yang lebih produktif dan telah menulis ratusan ulasan cenderung memberikan ulasan negatif daripada positif. Namun, identitas pengulas setiap ulasan tidak ditandai dengan kode unik sehingga tidak dapat ditautkan ke kumpulan ulasan tertentu. Ada 30 pengulas yang menulis 100 ulasan atau lebih, tetapi sulit melihat bagaimana hal ini dapat membantu model rekomendasi.
 - `Reviewer_Nationality`
-  - Beberapa orang mungkin berpikir bahwa kebangsaan tertentu lebih cenderung memberikan ulasan positif atau negatif karena kecenderungan nasional. Berhati-hatilah membangun pandangan anekdotal seperti itu ke dalam model Anda. Ini adalah stereotip nasional (dan terkadang rasial), dan setiap pengulas adalah individu yang menulis ulasan berdasarkan pengalaman mereka. Ulasan tersebut mungkin telah difilter melalui banyak lensa seperti pengalaman hotel sebelumnya, jarak yang ditempuh, dan temperamen pribadi mereka. Berpikir bahwa kebangsaan mereka adalah alasan untuk skor ulasan sulit untuk dibenarkan.
+  - Sebagian orang mungkin menganggap bahwa kewarganegaraan tertentu cenderung memberikan ulasan positif atau negatif karena kecenderungan nasional. Berhati-hatilah agar pandangan anekdotal seperti ini tidak terbawa ke dalam model Anda. Ini adalah stereotip nasional (dan terkadang rasial) , padahal setiap pengulas adalah individu yang menulis ulasan berdasarkan pengalaman mereka. Pengalaman itu mungkin dipengaruhi oleh banyak hal, seperti pengalaman menginap sebelumnya, jarak perjalanan, dan watak pribadi mereka. Sulit untuk membenarkan anggapan bahwa kewarganegaraan mereka menjadi alasan pemberian skor ulasan.
 
 ##### Contoh
 
-| Average  Score | Total Number   Reviews | Reviewer   Score | Negative <br />Review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positive   Review                 | Tags                                                                                      |
+| Skor Rata-Rata | Jumlah Total Ulasan | Skor Pengulas | Ulasan <br />Negatif                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Ulasan Positif                 | Tag                                                                                      |
 | -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8            | 1945                   | 2.5              | Ini saat ini bukan hotel tetapi situs konstruksi Saya diteror sejak pagi hari dan sepanjang hari dengan kebisingan bangunan yang tidak dapat diterima saat beristirahat setelah perjalanan panjang dan bekerja di kamar Orang-orang bekerja sepanjang hari dengan alat berat di kamar sebelah Saya meminta perubahan kamar tetapi tidak ada kamar yang tenang tersedia Untuk membuat keadaan lebih buruk saya dikenakan biaya berlebih Saya check out di malam hari karena saya harus pergi penerbangan sangat pagi dan menerima tagihan yang sesuai Sehari kemudian hotel membuat biaya tambahan tanpa persetujuan saya melebihi harga yang dipesan Tempat yang mengerikan Jangan menyiksa diri dengan memesan di sini | Tidak ada Tempat yang mengerikan Jauhi | Perjalanan bisnis Pasangan Kamar Double Standar Menginap 2 malam |
+| 7.8            | 1945                   | 2.5              | Saat ini tempat ini bukan hotel, melainkan lokasi konstruksi. Sejak pagi buta hingga sepanjang hari, saya diteror oleh kebisingan pembangunan yang tidak dapat diterima saat sedang beristirahat setelah perjalanan panjang dan bekerja di kamar. Orang-orang bekerja sepanjang hari, misalnya menggunakan bor beton di kamar sebelah. Saya meminta pindah kamar, tetapi tidak ada kamar yang tenang. Lebih buruk lagi, saya ditagih berlebihan. Saya check-out pada malam hari karena harus berangkat dengan penerbangan sangat pagi, dan menerima tagihan yang sesuai. Sehari kemudian, hotel melakukan tagihan lain tanpa persetujuan saya, melebihi harga yang dipesan. Tempat ini mengerikan. Jangan menyiksa diri dengan memesan kamar di sini | Tidak ada. Tempat mengerikan. Jauhi tempat ini | Perjalanan bisnis                                Pasangan Kamar Double Standar  Menginap 2 malam |
 
-Seperti yang Anda lihat, tamu ini tidak memiliki pengalaman menginap yang menyenangkan di hotel ini. Hotel ini memiliki skor rata-rata yang baik yaitu 7.8 dan 1945 ulasan, tetapi pengulas ini memberikan skor 2.5 dan menulis 115 kata tentang betapa negatifnya pengalaman mereka. Jika mereka tidak menulis apa pun di kolom Positive_Review, Anda mungkin menyimpulkan bahwa tidak ada yang positif, tetapi ternyata mereka menulis 7 kata peringatan. Jika kita hanya menghitung kata-kata tanpa memperhatikan makna atau sentimen kata-kata tersebut, kita mungkin memiliki pandangan yang bias tentang maksud pengulas. Anehnya, skor mereka 2.5 membingungkan, karena jika pengalaman menginap di hotel itu sangat buruk, mengapa memberikan poin sama sekali? Dengan menyelidiki dataset secara mendalam, Anda akan melihat bahwa skor terendah yang mungkin adalah 2.5, bukan 0. Skor tertinggi yang mungkin adalah 10.
+Seperti yang Anda lihat, tamu ini tidak menikmati masa inapnya di hotel tersebut. Hotel ini memiliki skor rata-rata yang baik, yaitu 7.8, dan 1945 ulasan, tetapi pengulas ini memberinya skor 2.5 dan menulis 115 kata tentang betapa buruknya masa inap mereka. Jika mereka tidak menulis apa pun di kolom Positive_Review ulasan positif, Anda mungkin menyimpulkan bahwa tidak ada hal positif, tetapi ternyata mereka menulis 7 kata peringatan. Jika kita hanya menghitung kata, bukan makna atau sentimennya, kita mungkin memperoleh gambaran yang menyimpang tentang maksud pengulas. Anehnya, skor 2.5 mereka membingungkan karena jika pengalaman menginap di hotel itu begitu buruk, mengapa tetap memberinya poin? Jika menyelidiki kumpulan data ini dengan saksama, Anda akan melihat bahwa skor terendah yang mungkin adalah 2.5, bukan 0. Skor tertinggi yang mungkin adalah 10.
 
-##### Tags
+##### Tag
 
-Seperti disebutkan di atas, sekilas, ide untuk menggunakan `Tags` untuk mengkategorikan data masuk akal. Sayangnya, tag ini tidak distandarisasi, yang berarti bahwa di hotel tertentu, opsinya mungkin *Single room*, *Twin room*, dan *Double room*, tetapi di hotel berikutnya, opsinya adalah *Deluxe Single Room*, *Classic Queen Room*, dan *Executive King Room*. Ini mungkin hal yang sama, tetapi ada begitu banyak variasi sehingga pilihannya menjadi:
+Seperti yang disebutkan di atas, sekilas gagasan untuk menggunakan `Tags` guna mengategorikan data tampak masuk akal. Sayangnya, tag ini tidak distandardisasi. Artinya, pada hotel tertentu, pilihannya mungkin berupa *Kamar Single*, *Kamar Twin*, dan *Kamar Double*, tetapi di hotel berikutnya, pilihannya adalah *Kamar Single Deluxe*, *Kamar Queen Klasik*, dan *Kamar King Eksekutif*. Mungkin saja ini adalah hal yang sama, tetapi variasinya sangat banyak sehingga pilihannya menjadi:
 
-1. Mencoba mengubah semua istilah menjadi satu standar, yang sangat sulit, karena tidak jelas apa jalur konversi dalam setiap kasus (misalnya, *Classic single room* dipetakan ke *Single room* tetapi *Superior Queen Room with Courtyard Garden or City View* jauh lebih sulit untuk dipetakan)
+1. Mencoba mengubah semua istilah menjadi satu standar, yang sangat sulit karena tidak jelas bagaimana konversi harus dilakukan untuk setiap kasus (misalnya, *Kamar single klasik* dipetakan ke *Kamar Single* tetapi *Kamar Queen Superior dengan Taman Halaman atau Pemandangan Kota* jauh lebih sulit dipetakan)
 
-1. Kita dapat mengambil pendekatan NLP dan mengukur frekuensi istilah tertentu seperti *Solo*, *Business Traveller*, atau *Family with young kids* saat mereka berlaku untuk setiap hotel, dan memasukkan itu ke dalam rekomendasi  
+1. Kita dapat menggunakan pendekatan NLP dan mengukur frekuensi istilah tertentu seperti *Solo*, *Pelancong Bisnis*, atau *Keluarga dengan anak kecil* yang terkait dengan setiap hotel, lalu menjadikannya faktor dalam rekomendasi  
 
-Tags biasanya (tetapi tidak selalu) merupakan satu bidang yang berisi daftar 5 hingga 6 nilai yang dipisahkan koma yang sesuai dengan *Jenis perjalanan*, *Jenis tamu*, *Jenis kamar*, *Jumlah malam*, dan *Jenis perangkat ulasan dikirimkan*. Namun, karena beberapa pengulas tidak mengisi setiap bidang (mereka mungkin meninggalkan satu kosong), nilai-nilai tersebut tidak selalu dalam urutan yang sama.
+Tag biasanya (tetapi tidak selalu) berupa satu kolom yang berisi daftar 5 hingga 6 nilai dipisahkan koma dan sesuai dengan *Jenis perjalanan*, *Jenis tamu*, *Jenis kamar*, *Jumlah malam*, dan *Jenis perangkat yang digunakan untuk mengirim ulasan*. Namun, karena sebagian pengulas tidak mengisi setiap kolom (mereka mungkin membiarkan salah satunya kosong), nilai-nilainya tidak selalu dalam urutan yang sama.
 
-Sebagai contoh, ambil *Jenis grup*. Ada 1025 kemungkinan unik di bidang ini dalam kolom `Tags`, dan sayangnya hanya beberapa di antaranya yang merujuk pada grup (beberapa adalah jenis kamar, dll.). Jika Anda memfilter hanya yang menyebutkan keluarga, hasilnya berisi banyak hasil tipe *Family room*. Jika Anda menyertakan istilah *dengan*, yaitu menghitung nilai *Family with*, hasilnya lebih baik, dengan lebih dari 80.000 dari 515.000 hasil yang berisi frasa "Family with young children" atau "Family with older children".
+Sebagai contoh, lihat *Jenis rombongan*. Ada 1025 kemungkinan unik dalam kolom `Tags` , dan sayangnya hanya beberapa di antaranya yang merujuk pada rombongan (sebagian lainnya merujuk pada jenis kamar, dan sebagainya). Jika Anda hanya menyaring tag yang menyebut keluarga, hasilnya memuat banyak hasil berjenis *Kamar keluarga* . Jika Anda menyertakan istilah *dengan*, yaitu menghitung nilai *Keluarga dengan* , hasilnya lebih baik. Lebih dari 80.000 dari 515.000 hasil memuat frasa "Keluarga dengan anak kecil" atau "Keluarga dengan anak yang lebih besar".
 
-Ini berarti kolom tags tidak sepenuhnya tidak berguna bagi kita, tetapi akan membutuhkan beberapa pekerjaan untuk membuatnya berguna.
+Artinya, kolom tag tidak sepenuhnya tidak berguna bagi kita, tetapi perlu upaya agar kolom ini bermanfaat.
 
-##### Skor Rata-rata Hotel
+##### Skor rata-rata hotel
 
-Ada sejumlah keanehan atau ketidaksesuaian dengan dataset yang tidak dapat saya pahami, tetapi diilustrasikan di sini agar Anda menyadarinya saat membangun model Anda. Jika Anda memahaminya, beri tahu kami di bagian diskusi!
+Ada sejumlah kejanggalan atau ketidaksesuaian dalam kumpulan data ini yang tidak dapat saya pahami. Namun, hal-hal tersebut ditampilkan di sini agar Anda mengetahuinya saat membuat model. Jika Anda berhasil mengetahuinya, beri tahu kami di bagian diskusi!
 
-Dataset memiliki kolom berikut yang berkaitan dengan skor rata-rata dan jumlah ulasan: 
+Kumpulan data ini memiliki kolom berikut yang berkaitan dengan skor rata-rata dan jumlah ulasan: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,22 +120,24 @@ Dataset memiliki kolom berikut yang berkaitan dengan skor rata-rata dan jumlah u
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Hotel tunggal dengan jumlah ulasan terbanyak dalam dataset ini adalah *Britannia International Hotel Canary Wharf* dengan 4789 ulasan dari 515.000. Tetapi jika kita melihat nilai `Total_Number_of_Reviews` untuk hotel ini, nilainya adalah 9086. Anda mungkin menyimpulkan bahwa ada banyak skor tanpa ulasan, jadi mungkin kita harus menambahkan nilai kolom `Additional_Number_of_Scoring`. Nilai tersebut adalah 2682, dan menambahkannya ke 4789 menghasilkan 7471 yang masih kurang 1615 dari `Total_Number_of_Reviews`. 
+Hotel dengan ulasan terbanyak dalam kumpulan data ini adalah *Britannia International Hotel Canary Wharf* dengan 4789 ulasan dari total 515.000. Namun, jika kita melihat nilai `Total_Number_of_Reviews` untuk hotel ini, nilainya 9086. Anda mungkin menyimpulkan bahwa ada banyak skor tanpa ulasan, jadi mungkin kita perlu menambahkan nilai kolom `Additional_Number_of_Scoring` . Nilai itu adalah 2682, dan jika ditambahkan ke 4789 hasilnya 7,471, yang masih kurang 1615 dari jumlah `Total_Number_of_Reviews`. 
 
-Jika Anda mengambil kolom `Average_Score`, Anda mungkin menyimpulkan bahwa itu adalah rata-rata dari ulasan dalam dataset, tetapi deskripsi dari Kaggle adalah "*Skor Rata-rata hotel, dihitung berdasarkan komentar terbaru dalam satu tahun terakhir*". Itu tampaknya tidak terlalu berguna, tetapi kita dapat menghitung rata-rata kita sendiri berdasarkan skor ulasan dalam dataset. Menggunakan hotel yang sama sebagai contoh, skor rata-rata hotel diberikan sebagai 7.1 tetapi skor yang dihitung (rata-rata skor pengulas *dalam* dataset) adalah 6.8. Ini mendekati, tetapi bukan nilai yang sama, dan kita hanya dapat menebak bahwa skor yang diberikan dalam ulasan `Additional_Number_of_Scoring` meningkatkan rata-rata menjadi 7.1. Sayangnya tanpa cara untuk menguji atau membuktikan asumsi tersebut, sulit untuk menggunakan atau mempercayai `Average_Score`, `Additional_Number_of_Scoring`, dan `Total_Number_of_Reviews` ketika mereka didasarkan pada, atau merujuk pada, data yang tidak kita miliki.
+Jika Anda melihat kolom `Average_Score` , Anda mungkin menyimpulkan bahwa ini adalah rata-rata ulasan dalam kumpulan data, tetapi deskripsi dari Kaggle menyebutkan "*Skor Rata-Rata hotel, dihitung berdasarkan komentar terbaru dalam satu tahun terakhir*". Itu tampaknya tidak terlalu berguna, tetapi kita dapat menghitung rata-rata sendiri berdasarkan skor ulasan dalam kumpulan data. Dengan menggunakan hotel yang sama sebagai contoh, skor rata-rata hotel tercatat 7.1, sedangkan skor hasil perhitungan (rata-rata skor pengulas *dalam* kumpulan data) adalah 6.8. Nilai ini mendekati, tetapi tidak sama, dan kita hanya dapat menduga bahwa skor yang diberikan dalam `Additional_Number_of_Scoring` ulasan menaikkan rata-rata menjadi 7.1. Sayangnya, tanpa cara untuk menguji atau membuktikan dugaan tersebut, sulit untuk menggunakan atau memercayai `Average_Score`, `Additional_Number_of_Scoring` dan `Total_Number_of_Reviews` jika nilainya didasarkan pada, atau merujuk ke, data yang tidak kita miliki.
 
-Untuk memperumit masalah lebih lanjut, hotel dengan jumlah ulasan tertinggi kedua memiliki skor rata-rata yang dihitung sebesar 8.12 dan dataset `Average_Score` adalah 8.1. Apakah skor ini benar adalah kebetulan atau apakah hotel pertama adalah ketidaksesuaian? 
+Untuk memperumit keadaan, hotel dengan jumlah ulasan terbanyak kedua memiliki skor rata-rata hasil perhitungan 8.12, sedangkan skor dalam kumpulan data `Average_Score` adalah 8.1. Apakah skor yang benar ini hanya kebetulan, atau hotel pertama yang memiliki ketidaksesuaian? 
 
-Dengan kemungkinan bahwa hotel-hotel ini mungkin merupakan outlier, dan bahwa mungkin sebagian besar nilai sesuai (tetapi beberapa tidak karena alasan tertentu), kita akan menulis program pendek berikutnya untuk mengeksplorasi nilai-nilai dalam dataset dan menentukan penggunaan yang benar (atau tidak digunakan) dari nilai-nilai tersebut.
-> 🚨 Catatan penting
+Dengan kemungkinan bahwa hotel-hotel ini merupakan pencilan, dan mungkin sebagian besar nilainya cocok (tetapi ada beberapa yang tidak cocok karena suatu alasan) selanjutnya kita akan menulis program singkat untuk menjelajahi nilai dalam kumpulan data dan menentukan penggunaan yang tepat (atau tidak digunakannya) nilai-nilai tersebut.
+
+> 🚨 Catatan peringatan
 >
-> Saat bekerja dengan dataset ini, Anda akan menulis kode yang menghitung sesuatu dari teks tanpa harus membaca atau menganalisis teks itu sendiri. Inilah inti dari NLP, menafsirkan makna atau sentimen tanpa harus melibatkan manusia secara langsung. Namun, ada kemungkinan Anda akan membaca beberapa ulasan negatif. Saya menyarankan Anda untuk tidak melakukannya, karena Anda tidak perlu. Beberapa ulasan tersebut mungkin konyol atau tidak relevan, seperti ulasan negatif tentang hotel yang menyebutkan "Cuacanya tidak bagus", sesuatu yang berada di luar kendali hotel, atau bahkan siapa pun. Tetapi ada sisi gelap dari beberapa ulasan juga. Kadang-kadang ulasan negatif mengandung unsur rasis, seksis, atau diskriminasi usia. Hal ini sangat disayangkan tetapi dapat dipahami mengingat dataset ini diambil dari situs web publik. Beberapa pengulas meninggalkan ulasan yang mungkin Anda anggap tidak menyenangkan, membuat tidak nyaman, atau bahkan mengganggu. Lebih baik biarkan kode yang mengukur sentimen daripada membacanya sendiri dan merasa terganggu. Meski demikian, hanya sebagian kecil yang menulis hal-hal semacam itu, tetapi mereka tetap ada.
-## Latihan - Eksplorasi Data
-### Memuat Data
+> Saat bekerja dengan himpunan data ini, Anda akan menulis kode yang menghitung sesuatu dari teks tanpa perlu membaca atau menganalisis teks itu sendiri. Inilah inti NLP: menafsirkan makna atau sentimen tanpa perlu meminta manusia melakukannya. Namun, ada kemungkinan Anda akan membaca beberapa ulasan negatif. Saya menyarankan agar Anda tidak melakukannya, karena Anda tidak perlu membacanya. Beberapa ulasan konyol atau merupakan ulasan negatif tentang hotel yang tidak relevan, seperti “Cuacanya kurang bagus”, sesuatu yang berada di luar kendali hotel, atau bahkan siapa pun. Namun, beberapa ulasan juga memiliki sisi gelap. Terkadang ulasan negatif mengandung rasisme, seksisme, atau diskriminasi usia. Hal ini disayangkan, tetapi memang sudah bisa diperkirakan pada himpunan data yang diambil dari situs web publik. Beberapa pengulas menulis ulasan yang mungkin Anda anggap tidak pantas, membuat tidak nyaman, atau menyedihkan. Sebaiknya biarkan kode mengukur sentimennya daripada membacanya sendiri lalu merasa terganggu. Meski demikian, hanya sebagian kecil yang menulis hal-hal seperti itu, tetapi mereka tetap ada. 
 
-Cukup sudah memeriksa data secara visual, sekarang saatnya menulis kode dan mendapatkan jawaban! Bagian ini menggunakan pustaka pandas. Tugas pertama Anda adalah memastikan bahwa Anda dapat memuat dan membaca data CSV. Pustaka pandas memiliki loader CSV yang cepat, dan hasilnya ditempatkan dalam dataframe, seperti yang telah dipelajari di pelajaran sebelumnya. CSV yang kita muat memiliki lebih dari setengah juta baris, tetapi hanya 17 kolom. Pandas memberikan banyak cara yang kuat untuk berinteraksi dengan dataframe, termasuk kemampuan untuk melakukan operasi pada setiap baris.
+## Latihan - Eksplorasi data
+### Muat data
 
-Mulai dari sini dalam pelajaran ini, akan ada potongan kode dan beberapa penjelasan tentang kode serta diskusi tentang apa arti hasilnya. Gunakan _notebook.ipynb_ yang disertakan untuk kode Anda.
+Cukup mengamati data secara visual; sekarang Anda akan menulis beberapa kode dan mendapatkan beberapa jawaban! Bagian ini menggunakan pustaka pandas. Tugas pertama Anda adalah memastikan bahwa Anda dapat memuat dan membaca data CSV. Pustaka pandas memiliki pemuat CSV yang cepat, dan hasilnya ditempatkan dalam dataframe, seperti pada pelajaran sebelumnya. CSV yang kita muat memiliki lebih dari setengah juta baris, tetapi hanya 17 kolom. Pandas memberi Anda banyak cara ampuh untuk berinteraksi dengan dataframe, termasuk kemampuan untuk melakukan operasi pada setiap baris. 
+
+Mulai bagian ini hingga akhir pelajaran, akan ada cuplikan kode, beberapa penjelasan tentang kode, dan pembahasan tentang makna hasilnya. Gunakan _notebook.ipynb_ yang disertakan untuk kode Anda.
 
 Mari kita mulai dengan memuat file data yang akan Anda gunakan:
 
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Setelah data dimuat, kita dapat melakukan beberapa operasi pada data tersebut. Simpan kode ini di bagian atas program Anda untuk bagian berikutnya.
+Setelah data dimuat, kita dapat melakukan beberapa operasi terhadapnya. Simpan kode ini di bagian atas program Anda untuk bagian berikutnya.
 
-## Eksplorasi Data
+## Jelajahi data
 
-Dalam kasus ini, data sudah *bersih*, artinya data siap untuk digunakan dan tidak memiliki karakter dalam bahasa lain yang dapat mengganggu algoritma yang hanya mengharapkan karakter dalam bahasa Inggris.
+Dalam kasus ini, data sudah *bersih*, artinya data siap digunakan dan tidak memiliki karakter dalam bahasa lain yang dapat mengganggu algoritme yang mengharapkan karakter bahasa Inggris saja. 
 
-✅ Anda mungkin harus bekerja dengan data yang memerlukan beberapa pemrosesan awal untuk memformatnya sebelum menerapkan teknik NLP, tetapi tidak kali ini. Jika Anda harus melakukannya, bagaimana Anda akan menangani karakter non-Inggris?
+✅ Anda mungkin harus bekerja dengan data yang memerlukan pemrosesan awal untuk memformatnya sebelum menerapkan teknik NLP, tetapi kali ini tidak. Jika harus, bagaimana Anda akan menangani karakter non-Inggris?
 
-Luangkan waktu untuk memastikan bahwa setelah data dimuat, Anda dapat mengeksplorasinya dengan kode. Sangat mudah untuk ingin fokus pada kolom `Negative_Review` dan `Positive_Review`. Kolom-kolom tersebut diisi dengan teks alami untuk diproses oleh algoritma NLP Anda. Tapi tunggu! Sebelum Anda melompat ke NLP dan analisis sentimen, Anda harus mengikuti kode di bawah ini untuk memastikan apakah nilai-nilai yang diberikan dalam dataset sesuai dengan nilai-nilai yang Anda hitung dengan pandas.
+Luangkan waktu sejenak untuk memastikan bahwa setelah data dimuat, Anda dapat menjelajahinya dengan kode. Anda mungkin ingin berfokus pada `Negative_Review` dan `Positive_Review` kolom. Kolom-kolom tersebut berisi teks alami untuk diproses oleh algoritme NLP Anda. Namun, tunggu dulu! Sebelum mulai mempelajari NLP dan sentimen, ikuti kode di bawah ini untuk memastikan apakah nilai dalam himpunan data cocok dengan nilai yang Anda hitung menggunakan pandas.
 
-## Operasi Dataframe
+## Operasi dataframe
 
-Tugas pertama dalam pelajaran ini adalah memeriksa apakah pernyataan berikut benar dengan menulis beberapa kode yang memeriksa dataframe (tanpa mengubahnya).
+Tugas pertama dalam pelajaran ini adalah memeriksa apakah pernyataan berikut benar dengan menulis kode yang memeriksa dataframe (tanpa mengubahnya).
 
-> Seperti banyak tugas pemrograman, ada beberapa cara untuk menyelesaikannya, tetapi saran yang baik adalah melakukannya dengan cara yang paling sederhana dan mudah, terutama jika akan lebih mudah dipahami saat Anda kembali ke kode ini di masa depan. Dengan dataframe, ada API yang komprehensif yang sering kali memiliki cara untuk melakukan apa yang Anda inginkan secara efisien.
+> Seperti banyak tugas pemrograman lainnya, ada beberapa cara untuk menyelesaikannya, tetapi saran yang baik adalah memilih cara yang paling sederhana dan mudah, terutama jika kode tersebut akan lebih mudah dipahami saat Anda membacanya lagi nanti. Untuk dataframe, tersedia API yang komprehensif dan sering kali memiliki cara untuk melakukan hal yang Anda inginkan secara efisien.
 
-Anggap pertanyaan berikut sebagai tugas pemrograman dan coba jawab tanpa melihat solusinya.
+Anggap pertanyaan berikut sebagai tugas pengodean dan cobalah menjawabnya tanpa melihat solusinya. 
 
-1. Cetak *shape* dari dataframe yang baru saja Anda muat (shape adalah jumlah baris dan kolom).
-2. Hitung frekuensi untuk kebangsaan reviewer:
-   1. Berapa banyak nilai yang berbeda untuk kolom `Reviewer_Nationality` dan apa saja nilainya?
-   2. Kebangsaan reviewer mana yang paling umum dalam dataset (cetak negara dan jumlah ulasan)?
-   3. Apa 10 kebangsaan yang paling sering ditemukan berikutnya, dan hitungan frekuensinya?
-3. Hotel mana yang paling sering diulas untuk masing-masing dari 10 kebangsaan reviewer teratas?
-4. Berapa banyak ulasan per hotel (hitungan frekuensi hotel) dalam dataset?
-5. Meskipun ada kolom `Average_Score` untuk setiap hotel dalam dataset, Anda juga dapat menghitung skor rata-rata (mengambil rata-rata dari semua skor reviewer dalam dataset untuk setiap hotel). Tambahkan kolom baru ke dataframe Anda dengan header kolom `Calc_Average_Score` yang berisi rata-rata yang dihitung tersebut.
-6. Apakah ada hotel yang memiliki `Average_Score` dan `Calc_Average_Score` yang sama (dibulatkan ke 1 tempat desimal)?
-   1. Coba tulis fungsi Python yang mengambil Series (baris) sebagai argumen dan membandingkan nilainya, mencetak pesan saat nilainya tidak sama. Kemudian gunakan metode `.apply()` untuk memproses setiap baris dengan fungsi tersebut.
-7. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Negative_Review` berupa "No Negative".
-8. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Positive_Review` berupa "No Positive".
-9. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Positive_Review` berupa "No Positive" **dan** nilai kolom `Negative_Review` berupa "No Negative".
+1. Cetak *shape* dari dataframe yang baru saja Anda muat (shape adalah jumlah baris dan kolom)
+2. Hitung frekuensi kewarganegaraan pengulas:
+   1. Berapa banyak nilai berbeda yang ada untuk kolom `Reviewer_Nationality` dan apa saja nilainya?
+   2. Kewarganegaraan pengulas apa yang paling umum dalam himpunan data (cetak negara dan jumlah ulasan)?
+   3. Apa 10 kewarganegaraan berikutnya yang paling sering ditemukan, dan berapa frekuensinya?
+3. Hotel apa yang paling sering diulas untuk masing-masing dari 10 kewarganegaraan pengulas teratas?
+4. Berapa jumlah ulasan untuk setiap hotel (frekuensi hotel) dalam himpunan data?
+5. Meskipun ada kolom `Average_Score` untuk setiap hotel dalam himpunan data, Anda juga dapat menghitung skor rata-rata (dengan menghitung rata-rata semua skor pengulas dalam himpunan data untuk setiap hotel). Tambahkan kolom baru ke dataframe Anda dengan tajuk kolom `Calc_Average_Score` yang berisi rata-rata hasil perhitungan tersebut. 
+6. Apakah ada hotel yang memiliki nilai (yang dibulatkan ke 1 angka desimal) `Average_Score` dan `Calc_Average_Score`?
+   1. Coba tulis fungsi Python yang menerima Series (baris) sebagai argumen dan membandingkan nilainya, lalu mencetak pesan ketika nilainya tidak sama. Kemudian gunakan metode `.apply()` untuk memproses setiap baris dengan fungsi tersebut.
+7. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Negative_Review` "No Negative" 
+8. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Positive_Review` "No Positive"
+9. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Positive_Review` "No Positive" **dan** `Negative_Review` "No Negative"
+### Jawaban kode
 
-### Jawaban Kode
-
-1. Cetak *shape* dari dataframe yang baru saja Anda muat (shape adalah jumlah baris dan kolom).
+1. Cetak *shape* dari dataframe yang baru saja Anda muat (shape adalah jumlah baris dan kolom)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Hitung frekuensi untuk kebangsaan reviewer:
+2. Hitung frekuensi kewarganegaraan pengulas:
 
-   1. Berapa banyak nilai yang berbeda untuk kolom `Reviewer_Nationality` dan apa saja nilainya?
-   2. Kebangsaan reviewer mana yang paling umum dalam dataset (cetak negara dan jumlah ulasan)?
+   1. Berapa banyak nilai berbeda yang ada untuk kolom `Reviewer_Nationality` dan apa saja nilainya?
+   2. Kewarganegaraan pengulas apa yang paling umum dalam himpunan data (cetak negara dan jumlah ulasan)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Anggap pertanyaan berikut sebagai tugas pemrograman dan coba jawab tanpa melihat
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Apa 10 kebangsaan yang paling sering ditemukan berikutnya, dan hitungan frekuensinya?
+   3. Apa 10 kewarganegaraan berikutnya yang paling sering ditemukan, dan berapa frekuensinya?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Anggap pertanyaan berikut sebagai tugas pemrograman dan coba jawab tanpa melihat
        France                        7296
       ```
 
-3. Hotel mana yang paling sering diulas untuk masing-masing dari 10 kebangsaan reviewer teratas?
+3. Hotel apa yang paling sering diulas untuk masing-masing dari 10 kewarganegaraan pengulas teratas?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Anggap pertanyaan berikut sebagai tugas pemrograman dan coba jawab tanpa melihat
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Berapa banyak ulasan per hotel (hitungan frekuensi hotel) dalam dataset?
+4. Berapa jumlah ulasan untuk setiap hotel (frekuensi hotel) dalam himpunan data?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -290,9 +291,9 @@ Anggap pertanyaan berikut sebagai tugas pemrograman dan coba jawab tanpa melihat
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Anda mungkin menyadari bahwa hasil *counted in the dataset* tidak sesuai dengan nilai di `Total_Number_of_Reviews`. Tidak jelas apakah nilai ini dalam dataset mewakili jumlah total ulasan yang dimiliki hotel, tetapi tidak semuanya di-scrape, atau perhitungan lainnya. `Total_Number_of_Reviews` tidak digunakan dalam model karena ketidakjelasan ini.
+   Anda mungkin memperhatikan bahwa *yang dihitung dalam himpunan data* hasilnya tidak cocok dengan nilai di `Total_Number_of_Reviews`. Tidak jelas apakah nilai dalam himpunan data ini menunjukkan jumlah total ulasan yang dimiliki hotel tetapi tidak semuanya diambil, atau apakah ada perhitungan lain. `Total_Number_of_Reviews` tidak digunakan dalam model karena ketidakjelasan ini.
 
-5. Meskipun ada kolom `Average_Score` untuk setiap hotel dalam dataset, Anda juga dapat menghitung skor rata-rata (mengambil rata-rata dari semua skor reviewer dalam dataset untuk setiap hotel). Tambahkan kolom baru ke dataframe Anda dengan header kolom `Calc_Average_Score` yang berisi rata-rata yang dihitung tersebut. Cetak kolom `Hotel_Name`, `Average_Score`, dan `Calc_Average_Score`.
+5. Meskipun ada kolom `Average_Score` untuk setiap hotel dalam himpunan data, Anda juga dapat menghitung skor rata-rata (dengan menghitung rata-rata semua skor pengulas dalam himpunan data untuk setiap hotel). Tambahkan kolom baru ke dataframe Anda dengan tajuk kolom `Calc_Average_Score` yang berisi rata-rata hasil perhitungan tersebut. Cetak kolom `Hotel_Name`, `Average_Score`, dan `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Anggap pertanyaan berikut sebagai tugas pemrograman dan coba jawab tanpa melihat
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Anda mungkin juga bertanya-tanya tentang nilai `Average_Score` dan mengapa kadang-kadang berbeda dari skor rata-rata yang dihitung. Karena kita tidak dapat mengetahui mengapa beberapa nilai cocok, tetapi yang lain memiliki perbedaan, yang paling aman dalam kasus ini adalah menggunakan skor ulasan yang kita miliki untuk menghitung rata-rata sendiri. Namun demikian, perbedaannya biasanya sangat kecil, berikut adalah hotel dengan deviasi terbesar dari rata-rata dataset dan rata-rata yang dihitung:
+   Anda mungkin juga bertanya-tanya tentang nilai `Average_Score` dan mengapa nilainya terkadang berbeda dari skor rata-rata hasil perhitungan. Karena kita tidak tahu mengapa beberapa nilai cocok, sementara yang lain berbeda, dalam kasus ini paling aman untuk menggunakan skor ulasan yang kita miliki dan menghitung sendiri rata-ratanya. Meski begitu, perbedaannya biasanya sangat kecil. Berikut hotel dengan penyimpangan terbesar antara rata-rata dalam himpunan data dan rata-rata hasil perhitungan:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Anggap pertanyaan berikut sebagai tugas pemrograman dan coba jawab tanpa melihat
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Dengan hanya 1 hotel yang memiliki perbedaan skor lebih besar dari 1, ini berarti kita mungkin dapat mengabaikan perbedaan tersebut dan menggunakan skor rata-rata yang dihitung.
+   Hanya satu hotel yang memiliki perbedaan skor lebih dari 1, jadi kemungkinan kita dapat mengabaikan perbedaan tersebut dan menggunakan skor rata-rata hasil perhitungan.
 
-6. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Negative_Review` berupa "No Negative".
+6. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Negative_Review` "No Negative" 
 
-7. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Positive_Review` berupa "No Positive".
+7. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Positive_Review` "No Positive"
 
-8. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Positive_Review` berupa "No Positive" **dan** nilai kolom `Negative_Review` berupa "No Negative".
+8. Hitung dan cetak berapa banyak baris yang memiliki nilai kolom `Positive_Review` "No Positive" **dan** `Negative_Review` "No Negative"
 
    ```python
    # with lambdas:
@@ -358,9 +359,9 @@ Anggap pertanyaan berikut sebagai tugas pemrograman dan coba jawab tanpa melihat
    Lambdas took 9.64 seconds
    ```
 
-## Cara Lain
+## Cara lain
 
-Cara lain untuk menghitung item tanpa Lambda, dan menggunakan sum untuk menghitung baris:
+Cara lain untuk menghitung item tanpa Lambda adalah menggunakan sum untuk menghitung baris:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,20 +384,20 @@ Cara lain untuk menghitung item tanpa Lambda, dan menggunakan sum untuk menghitu
    Sum took 0.19 seconds
    ```
 
-   Anda mungkin menyadari bahwa ada 127 baris yang memiliki nilai "No Negative" dan "No Positive" untuk kolom `Negative_Review` dan `Positive_Review` masing-masing. Artinya, reviewer memberikan skor numerik kepada hotel, tetapi tidak menulis ulasan positif maupun negatif. Untungnya ini adalah jumlah baris yang kecil (127 dari 515738, atau 0,02%), sehingga kemungkinan besar tidak akan memengaruhi model atau hasil kita ke arah tertentu, tetapi Anda mungkin tidak mengharapkan dataset ulasan memiliki baris tanpa ulasan, jadi ini layak untuk dieksplorasi.
+   Anda mungkin telah memperhatikan bahwa ada 127 baris yang memiliki nilai "No Negative" dan "No Positive" pada kolom `Negative_Review` dan `Positive_Review` masing-masing. Artinya, pengulas memberikan skor numerik kepada hotel, tetapi tidak menulis ulasan positif maupun negatif. Untungnya, jumlah baris ini sedikit (127 dari 515738, atau 0,02%), sehingga hal ini mungkin tidak akan memengaruhi model atau hasil kita ke arah tertentu. Namun, Anda mungkin tidak menyangka bahwa himpunan data ulasan memiliki baris tanpa ulasan, jadi sebaiknya jelajahi data untuk menemukan baris seperti ini.
 
-Setelah Anda mengeksplorasi dataset, dalam pelajaran berikutnya Anda akan memfilter data dan menambahkan analisis sentimen.
+Setelah menjelajahi himpunan data, pada pelajaran berikutnya Anda akan memfilter data dan menambahkan analisis sentimen.
 
 ---
 ## 🚀Tantangan
 
-Pelajaran ini menunjukkan, seperti yang kita lihat di pelajaran sebelumnya, betapa pentingnya memahami data Anda dan kekurangannya sebelum melakukan operasi pada data tersebut. Data berbasis teks, khususnya, memerlukan pengamatan yang cermat. Telusuri berbagai dataset yang kaya teks dan lihat apakah Anda dapat menemukan area yang dapat memperkenalkan bias atau sentimen yang menyimpang ke dalam model.
+Pelajaran ini menunjukkan, seperti yang telah kita lihat pada pelajaran sebelumnya, betapa pentingnya memahami data dan keunikannya sebelum melakukan operasi terhadap data tersebut. Data berbasis teks, khususnya, perlu dicermati dengan saksama. Telusuri berbagai himpunan data yang banyak memuat teks dan lihat apakah Anda dapat menemukan hal-hal yang bisa menimbulkan bias atau menggeser sentimen dalam model. 
 
-## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis pascapelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Ikuti [Learning Path tentang NLP ini](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) untuk menemukan alat yang dapat dicoba saat membangun model yang kaya teks dan ucapan.
+Ikuti [Jalur Pembelajaran NLP ini](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) untuk menemukan alat yang dapat dicoba saat membangun model yang banyak memproses ucapan dan teks.
 
 ## Tugas 
 
@@ -404,5 +405,7 @@ Ikuti [Learning Path tentang NLP ini](https://docs.microsoft.com/learn/paths/exp
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

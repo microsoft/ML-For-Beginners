@@ -1,77 +1,77 @@
-# Regresi Logistik untuk Meramal Kategori
+# Regresi logistik untuk meramalkan kategori
 
-![Infografik regresi logistik vs. regresi linear](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infografik regresi logistik berbanding regresi linear](../../../../translated_images/ms/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Kuiz Pra-Pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
 > ### [Pelajaran ini tersedia dalam R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Pengenalan
 
-Dalam pelajaran terakhir mengenai Regresi, salah satu teknik asas _klasik_ ML, kita akan melihat Regresi Logistik. Anda boleh menggunakan teknik ini untuk mengenal pasti pola bagi meramal kategori binari. Adakah gula-gula ini coklat atau tidak? Adakah penyakit ini berjangkit atau tidak? Adakah pelanggan ini akan memilih produk ini atau tidak?
+Dalam pelajaran terakhir tentang Regresi ini, salah satu teknik ML asas yang _klasik_ akan kita pelajari ialah Regresi Logistik. Teknik ini digunakan untuk menemukan corak bagi meramalkan kategori binari. Adakah gula-gula ini coklat atau bukan? Adakah penyakit ini berjangkit atau tidak? Adakah pelanggan ini akan memilih produk ini atau tidak? 
 
-Dalam pelajaran ini, anda akan belajar:
+Dalam pelajaran ini, anda akan mempelajari:
 
-- Perpustakaan baru untuk visualisasi data
+- Pustaka baharu untuk visualisasi data
 - Teknik untuk regresi logistik
 
-✅ Tingkatkan pemahaman anda tentang bekerja dengan jenis regresi ini dalam [modul pembelajaran ini](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Dalami pemahaman anda tentang penggunaan jenis regresi ini dalam [modul pembelajaran ini](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## Prasyarat
 
-Setelah bekerja dengan data labu, kita kini cukup biasa dengannya untuk menyedari bahawa terdapat satu kategori binari yang boleh kita gunakan: `Color`.
+Setelah bekerja dengan data labu, kini kita cukup mengenalinya untuk menyedari bahawa terdapat satu kategori binari yang boleh kita gunakan: `Color`.
 
-Mari bina model regresi logistik untuk meramal, berdasarkan beberapa pemboleh ubah, _warna labu yang mungkin_ (oren 🎃 atau putih 👻).
+Mari bina model regresi logistik untuk meramalkan, berdasarkan beberapa pemboleh ubah, _warna yang berkemungkinan bagi sesebuah labu_ (jingga 🎃 atau putih 👻).
 
-> Mengapa kita bercakap tentang klasifikasi binari dalam pelajaran mengenai regresi? Hanya untuk kemudahan linguistik, kerana regresi logistik adalah [sebenarnya kaedah klasifikasi](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), walaupun berasaskan linear. Ketahui cara lain untuk mengklasifikasikan data dalam kumpulan pelajaran seterusnya.
+> Mengapa kita membincangkan pengelasan binari dalam kumpulan pelajaran tentang regresi? Hanya demi kemudahan istilah, kerana regresi logistik [sebenarnya ialah kaedah pengelasan](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), walaupun berasaskan linear. Ketahui cara lain untuk mengelaskan data dalam kumpulan pelajaran seterusnya.
 
-## Tentukan Soalan
+## Tentukan soalan
 
-Untuk tujuan kita, kita akan menyatakannya sebagai binari: 'Putih' atau 'Bukan Putih'. Terdapat juga kategori 'berjalur' dalam dataset kita tetapi terdapat sedikit contoh, jadi kita tidak akan menggunakannya. Ia akan hilang apabila kita membuang nilai null daripada dataset, bagaimanapun.
+Untuk tujuan kita, kita akan menyatakannya sebagai binari: 'Putih' atau 'Bukan Putih'. Set data kita juga mempunyai kategori 'berjalur', tetapi bilangannya sedikit, jadi kita tidak akan menggunakannya. Kategori itu juga akan hilang apabila kita membuang nilai nol daripada set data.
 
-> 🎃 Fakta menarik, kita kadang-kadang memanggil labu putih sebagai labu 'hantu'. Ia tidak mudah untuk diukir, jadi ia tidak sepopular labu oren tetapi ia kelihatan menarik! Jadi kita juga boleh merumuskan semula soalan kita sebagai: 'Hantu' atau 'Bukan Hantu'. 👻
+> 🎃 Fakta menarik, kadangkala kita memanggil labu putih sebagai labu 'hantu'. Labu ini tidak begitu mudah diukir, jadi ia tidak sepopular labu jingga, tetapi rupanya menarik! Jadi, kita juga boleh merumuskan semula soalan kita sebagai: 'Hantu' atau 'Bukan Hantu'. 👻
 
-## Mengenai Regresi Logistik
+## Tentang regresi logistik
 
-Regresi logistik berbeza daripada regresi linear, yang telah anda pelajari sebelum ini, dalam beberapa cara penting.
+Regresi logistik berbeza daripada regresi linear yang telah anda pelajari sebelum ini dalam beberapa aspek penting.
 
-[![ML untuk pemula - Memahami Regresi Logistik untuk Klasifikasi Pembelajaran Mesin](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML untuk pemula - Memahami Regresi Logistik untuk Klasifikasi Pembelajaran Mesin")
+[![ML untuk pemula - Memahami Regresi Logistik untuk Pengelasan Pembelajaran Mesin](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Klik imej di atas untuk video ringkas mengenai regresi logistik.
+> 🎥 Klik imej di atas untuk melihat gambaran ringkas video tentang regresi logistik.
 
-### Klasifikasi Binari
+### Pengelasan binari
 
-Regresi logistik tidak menawarkan ciri yang sama seperti regresi linear. Yang pertama menawarkan ramalan tentang kategori binari ("putih atau bukan putih") manakala yang kedua mampu meramal nilai berterusan, contohnya berdasarkan asal labu dan masa penuaian, _berapa banyak harganya akan meningkat_.
+Regresi logistik tidak menawarkan ciri yang sama seperti regresi linear. Regresi logistik meramalkan kategori binari ("putih atau bukan putih") manakala regresi linear boleh meramalkan nilai berterusan, contohnya berdasarkan tempat asal labu dan waktu penuaian, _berapa banyak harganya akan meningkat_.
 
-![Model Klasifikasi Labu](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
+![Model Pengelasan Labu](../../../../translated_images/ms/pumpkin-classifier.562771f104ad5436.webp)
 > Infografik oleh [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Klasifikasi Lain
+### Pengelasan lain
 
 Terdapat jenis regresi logistik lain, termasuk multinomial dan ordinal:
 
-- **Multinomial**, yang melibatkan lebih daripada satu kategori - "Oren, Putih, dan Berjalur".
-- **Ordinal**, yang melibatkan kategori yang diatur, berguna jika kita ingin mengatur hasil kita secara logik, seperti labu kita yang diatur mengikut bilangan saiz terhingga (mini, sm, med, lg, xl, xxl).
+- **Multinomial**, yang melibatkan lebih daripada satu kategori - "Jingga, Putih dan Berjalur".
+- **Ordinal**, yang melibatkan kategori tersusun, berguna jika kita mahu menyusun hasil secara logik, seperti labu kita yang disusun mengikut bilangan saiz yang terhad (mini,sm,med,lg,xl,xxl).
 
-![Regresi multinomial vs ordinal](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Regresi multinomial berbanding ordinal](../../../../translated_images/ms/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Pemboleh ubah TIDAK Perlu Berkorelasi
+### Pemboleh ubah TIDAK PERLU berkorelasi
 
-Ingat bagaimana regresi linear berfungsi lebih baik dengan pemboleh ubah yang lebih berkorelasi? Regresi logistik adalah sebaliknya - pemboleh ubah tidak perlu sejajar. Ini berfungsi untuk data ini yang mempunyai korelasi yang agak lemah.
+Ingat bagaimana regresi linear berfungsi dengan lebih baik apabila pemboleh ubah lebih berkorelasi? Regresi logistik adalah sebaliknya - pemboleh ubah tidak perlu sejajar. Ini sesuai untuk data ini yang mempunyai korelasi yang agak lemah.
 
-### Anda Memerlukan Banyak Data Bersih
+### Anda memerlukan banyak data yang bersih
 
-Regresi logistik akan memberikan hasil yang lebih tepat jika anda menggunakan lebih banyak data; dataset kecil kita tidak optimum untuk tugas ini, jadi ingatlah perkara ini.
+Regresi logistik memberikan hasil yang lebih tepat jika anda menggunakan lebih banyak data; set data kecil kita tidak optimum untuk tugas ini, jadi ingatlah perkara itu.
 
-[![ML untuk pemula - Analisis dan Penyediaan Data untuk Regresi Logistik](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML untuk pemula - Analisis dan Penyediaan Data untuk Regresi Logistik")
+[![ML untuk pemula - Analisis dan Penyediaan Data untuk Regresi Logistik](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Klik imej di atas untuk video ringkas mengenai penyediaan data untuk regresi linear
+> 🎥 Klik imej di atas untuk melihat gambaran ringkas video tentang penyediaan data bagi regresi linear
 
-✅ Fikirkan jenis data yang sesuai untuk regresi logistik
+✅ Fikirkan jenis data yang sesuai digunakan dengan regresi logistik
 
-## Latihan - kemas kini data
+## Latihan - kemaskan data
 
-Mula-mula, bersihkan data sedikit, buang nilai null dan pilih hanya beberapa lajur:
+Mula-mula, bersihkan sedikit data dengan menggugurkan nilai nol dan memilih beberapa lajur sahaja:
 
 1. Tambahkan kod berikut:
 
@@ -80,10 +80,10 @@ Mula-mula, bersihkan data sedikit, buang nilai null dan pilih hanya beberapa laj
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    Anda sentiasa boleh melihat dataframe baru anda:
+    Anda sentiasa boleh melihat sepintas lalu dataframe baharu anda:
 
     ```python
     pumpkins.info
@@ -91,11 +91,11 @@ Mula-mula, bersihkan data sedikit, buang nilai null dan pilih hanya beberapa laj
 
 ### Visualisasi - plot kategori
 
-Pada masa ini anda telah memuatkan [notebook permulaan](../../../../2-Regression/4-Logistic/notebook.ipynb) dengan data labu sekali lagi dan membersihkannya untuk mengekalkan dataset yang mengandungi beberapa pemboleh ubah, termasuk `Color`. Mari visualisasikan dataframe dalam notebook menggunakan perpustakaan yang berbeza: [Seaborn](https://seaborn.pydata.org/index.html), yang dibina di atas Matplotlib yang kita gunakan sebelum ini.
+Setakat ini, anda telah memuatkan [notebook permulaan](./notebook.ipynb) dengan data labu sekali lagi dan membersihkannya supaya set data yang mengandungi beberapa pemboleh ubah dapat dikekalkan, termasuk `Color`. Mari visualisasikan dataframe dalam notebook menggunakan pustaka yang berbeza: [Seaborn](https://seaborn.pydata.org/index.html), yang dibina berasaskan Matplotlib yang telah kita gunakan sebelum ini. 
 
-Seaborn menawarkan beberapa cara menarik untuk memvisualisasikan data anda. Sebagai contoh, anda boleh membandingkan taburan data untuk setiap `Variety` dan `Color` dalam plot kategori.
+Seaborn menawarkan beberapa cara menarik untuk memvisualisasikan data anda. Contohnya, anda boleh membandingkan taburan data bagi setiap `Variety` dan `Color` dalam plot kategori.
 
-1. Buat plot sedemikian dengan menggunakan fungsi `catplot`, menggunakan data labu kita `pumpkins`, dan menentukan pemetaan warna untuk setiap kategori labu (oren atau putih):
+1. Hasilkan plot sedemikian menggunakan `catplot` fungsi itu, dengan menggunakan data labu kita `pumpkins`, serta menentukan pemetaan warna bagi setiap kategori labu (jingga atau putih):
 
     ```python
     import seaborn as sns
@@ -111,18 +111,18 @@ Seaborn menawarkan beberapa cara menarik untuk memvisualisasikan data anda. Seba
     )
     ```
 
-    ![Grid data yang divisualisasikan](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Grid data yang divisualisasikan](../../../../translated_images/ms/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Dengan memerhatikan data, anda boleh melihat bagaimana data Color berkaitan dengan Variety.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Berdasarkan plot kategori ini, apakah beberapa penerokaan menarik yang boleh anda bayangkan?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Pra-pemprosesan data: pengekodan ciri dan label
-Dataset labu kita mengandungi nilai string untuk semua lajur. Bekerja dengan data kategori adalah intuitif untuk manusia tetapi tidak untuk mesin. Algoritma pembelajaran mesin berfungsi dengan baik dengan nombor. Itulah sebabnya pengekodan adalah langkah yang sangat penting dalam fasa pra-pemprosesan data, kerana ia membolehkan kita menukar data kategori kepada data berangka, tanpa kehilangan sebarang maklumat. Pengekodan yang baik membawa kepada pembinaan model yang baik.
+### Prapemprosesan data: pengekodan ciri dan label
+Set data labu kita mengandungi nilai rentetan bagi semua lajurnya. Bekerja dengan data kategori mudah difahami oleh manusia, tetapi tidak oleh mesin. Algoritma pembelajaran mesin berfungsi dengan baik menggunakan nombor. Sebab itulah pengekodan merupakan langkah yang sangat penting dalam fasa prapemprosesan data, kerana langkah ini membolehkan kita menukar data kategori menjadi data berangka tanpa kehilangan sebarang maklumat. Pengekodan yang baik membantu membina model yang baik.
 
-Untuk pengekodan ciri terdapat dua jenis pengekod utama:
+Terdapat dua jenis utama pengekod untuk pengekodan ciri:
 
-1. Pengekod ordinal: sesuai untuk pemboleh ubah ordinal, iaitu pemboleh ubah kategori di mana datanya mengikuti susunan logik, seperti lajur `Item Size` dalam dataset kita. Ia mencipta pemetaan supaya setiap kategori diwakili oleh nombor, yang merupakan susunan kategori dalam lajur.
+1. Pengekod ordinal: sesuai untuk pemboleh ubah ordinal, iaitu pemboleh ubah kategori yang datanya mengikut susunan logik, seperti lajur `Item Size` dalam set data kita. Pengekod ini menghasilkan pemetaan supaya setiap kategori diwakili oleh nombor, iaitu kedudukan kategori dalam lajur tersebut.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -132,7 +132,7 @@ Untuk pengekodan ciri terdapat dua jenis pengekod utama:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Pengekod kategori: sesuai untuk pemboleh ubah nominal, iaitu pemboleh ubah kategori di mana datanya tidak mengikuti susunan logik, seperti semua ciri yang berbeza daripada `Item Size` dalam dataset kita. Ia adalah pengekodan satu-haba, yang bermaksud bahawa setiap kategori diwakili oleh lajur binari: pemboleh ubah yang dikodkan adalah sama dengan 1 jika labu tergolong dalam Variety itu dan 0 sebaliknya.
+2. Pengekod kategori: sesuai untuk pemboleh ubah nominal, iaitu pemboleh ubah kategori yang datanya tidak mengikut susunan logik, seperti semua ciri selain `Item Size` dalam set data kita. Ini ialah pengekodan one-hot, yang bermaksud setiap kategori diwakili oleh lajur binari: nilai pemboleh ubah yang dikodkan ialah 1 jika labu tergolong dalam Variety tersebut dan 0 jika tidak.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -140,7 +140,7 @@ Untuk pengekodan ciri terdapat dua jenis pengekod utama:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-Kemudian, `ColumnTransformer` digunakan untuk menggabungkan beberapa pengekod ke dalam satu langkah dan menerapkannya pada lajur yang sesuai.
+Kemudian, `ColumnTransformer` digunakan untuk menggabungkan berbilang pengekod menjadi satu langkah dan menerapkannya pada lajur yang sesuai.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -153,7 +153,7 @@ Kemudian, `ColumnTransformer` digunakan untuk menggabungkan beberapa pengekod ke
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-Sebaliknya, untuk mengekod label, kita menggunakan kelas `LabelEncoder` scikit-learn, yang merupakan kelas utiliti untuk membantu menormalkan label supaya ia hanya mengandungi nilai antara 0 dan n_classes-1 (di sini, 0 dan 1).
+Sebaliknya, untuk mengekod label, kita menggunakan `LabelEncoder` class daripada scikit-learn, iaitu kelas utiliti yang membantu menormalkan label supaya hanya mengandungi nilai antara 0 dengan n_classes-1 (di sini, 0 dan 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -161,17 +161,17 @@ Sebaliknya, untuk mengekod label, kita menggunakan kelas `LabelEncoder` scikit-l
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-Setelah kita mengekod ciri dan label, kita boleh menggabungkannya ke dalam dataframe baru `encoded_pumpkins`.
+Setelah ciri dan label dikodkan, kita boleh menggabungkannya ke dalam dataframe baharu `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ Apakah kelebihan menggunakan pengekod ordinal untuk lajur `Item Size`?
+✅ Apakah kelebihan menggunakan pengekod ordinal untuk lajur `Item Size` ?
 
 ### Analisis hubungan antara pemboleh ubah
 
-Sekarang kita telah memproses data kita, kita boleh menganalisis hubungan antara ciri dan label untuk mendapatkan idea tentang sejauh mana model akan dapat meramal label berdasarkan ciri.
-Cara terbaik untuk melakukan analisis jenis ini adalah dengan memplotkan data. Kita akan menggunakan semula fungsi `catplot` Seaborn, untuk memvisualisasikan hubungan antara `Item Size`, `Variety` dan `Color` dalam plot kategori. Untuk memplotkan data dengan lebih baik kita akan menggunakan lajur `Item Size` yang dikodkan dan lajur `Variety` yang tidak dikodkan.
+Kini data kita telah dipraproses, kita boleh menganalisis hubungan antara ciri dengan label untuk mendapatkan gambaran tentang sejauh mana model dapat meramalkan label berdasarkan ciri-ciri tersebut.
+Cara terbaik untuk melakukan analisis sebegini adalah dengan memplot data. Sekali lagi, kita akan menggunakan fungsi Seaborn `catplot` untuk menggambarkan hubungan antara `Item Size`,  `Variety` dan `Color` dalam plot kategori. Untuk memplot data dengan lebih baik, kita akan menggunakan lajur yang dikodkan `Item Size` dan lajur yang tidak dikodkan `Variety` .
 
 ```python
     palette = {
@@ -190,13 +190,13 @@ Cara terbaik untuk melakukan analisis jenis ini adalah dengan memplotkan data. K
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![Catplot data yang divisualisasikan](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+![Plot catplot bagi data yang divisualisasikan](../../../../translated_images/ms/pumpkins_catplot_2.87a354447880b388.webp)
 
 ### Gunakan plot swarm
 
-Oleh kerana Color adalah kategori binari (Putih atau Tidak), ia memerlukan 'pendekatan [khusus](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) untuk visualisasi'. Terdapat cara lain untuk memvisualisasikan hubungan kategori ini dengan pemboleh ubah lain.
+Memandangkan Color ialah kategori binari (Putih atau Bukan), ia memerlukan 'pendekatan [khusus](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) untuk visualisasi'. Terdapat cara lain untuk memvisualisasikan hubungan kategori ini dengan pemboleh ubah lain. 
 
-Anda boleh memvisualisasikan pemboleh ubah secara bersebelahan dengan plot Seaborn.
+Anda boleh memvisualisasikan pemboleh ubah secara bersebelahan menggunakan plot Seaborn.
 
 1. Cuba plot 'swarm' untuk menunjukkan taburan nilai:
 
@@ -208,27 +208,28 @@ Anda boleh memvisualisasikan pemboleh ubah secara bersebelahan dengan plot Seabo
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Swarm data yang divisualisasikan](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Swarm data yang divisualisasikan](../../../../translated_images/ms/swarm_2.efeacfca536c2b57.webp)
 
-**Perhatian**: kod di atas mungkin menghasilkan amaran, kerana seaborn gagal mewakili sejumlah besar titik data ke dalam plot swarm. Penyelesaian yang mungkin adalah mengurangkan saiz penanda, dengan menggunakan parameter 'size'. Walau bagaimanapun, sedar bahawa ini mempengaruhi kebolehbacaan plot.
+**Perhatian**: kod di atas mungkin mengeluarkan amaran kerana seaborn tidak dapat memaparkan terlalu banyak titik data dalam plot swarm. Satu penyelesaian yang mungkin ialah mengurangkan saiz penanda dengan menggunakan parameter 'size'. Walau bagaimanapun, ketahui bahawa tindakan ini menjejaskan kebolehbacaan plot.
 
-> **🧮 Tunjukkan Matematik**
+
+> **🧮 Tunjukkan Pengiraan Matematik**
 >
-> Regresi logistik bergantung pada konsep 'kebolehjadian maksimum' menggunakan [fungsi sigmoid](https://wikipedia.org/wiki/Sigmoid_function). Fungsi 'Sigmoid' pada plot kelihatan seperti bentuk 'S'. Ia mengambil nilai dan memetakan ke suatu tempat antara 0 dan 1. Lengkungnya juga dipanggil 'lengkung logistik'. Formula kelihatan seperti ini:
+> Regresi logistik bergantung pada konsep 'kemungkinan maksimum' dengan menggunakan [fungsi sigmoid](https://wikipedia.org/wiki/Sigmoid_function). 'Fungsi Sigmoid' pada plot berbentuk seperti huruf 'S'. Fungsi ini mengambil satu nilai lalu memetakannya ke suatu nilai antara 0 dengan 1. Lengkungnya juga dipanggil 'lengkung logistik'. Rumusnya kelihatan seperti berikut:
 >
-> ![fungsi logistik](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![fungsi logistik](../../../../translated_images/ms/sigmoid.8b7ba9d095c789cf.webp)
 >
-> di mana titik tengah sigmoid berada pada titik 0 x, L adalah nilai maksimum lengkung, dan k adalah kecuraman lengkung. Jika hasil fungsi lebih daripada 0.5, label yang dimaksudkan akan diberikan kelas '1' daripada pilihan binari. Jika tidak, ia akan diklasifikasikan sebagai '0'.
+> dengan titik tengah sigmoid berada pada titik x=0, L ialah nilai maksimum lengkung, dan k ialah kecuraman lengkung. Jika hasil fungsi melebihi 0.5, label berkenaan akan diberikan kelas '1' dalam pilihan binari itu. Jika tidak, label itu akan dikelaskan sebagai '0'.
 
 ## Bina model anda
 
-Membina model untuk mencari klasifikasi binari ini adalah agak mudah dalam Scikit-learn.
+Membina model untuk mencari pengelasan binari ini ternyata mudah dalam Scikit-learn.
 
-[![ML untuk pemula - Regresi Logistik untuk klasifikasi data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML untuk pemula - Regresi Logistik untuk klasifikasi data")
+[![ML untuk pemula - Regresi Logistik untuk pengelasan data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Klik imej di atas untuk video ringkas mengenai membina model regresi linear
+> 🎥 Klik imej di atas untuk melihat gambaran ringkas video tentang pembinaan model regresi linear
 
-1. Pilih pemboleh ubah yang ingin anda gunakan dalam model klasifikasi anda dan bahagikan set latihan dan ujian dengan memanggil `train_test_split()`:
+1. Pilih pemboleh ubah yang ingin digunakan dalam model pengelasan anda dan bahagikan set latihan dan ujian dengan memanggil `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -240,7 +241,7 @@ Membina model untuk mencari klasifikasi binari ini adalah agak mudah dalam Sciki
     
     ```
 
-2. Kini anda boleh melatih model anda, dengan memanggil `fit()` dengan data latihan anda, dan cetak hasilnya:
+2. Kini anda boleh melatih model dengan memanggil `fit()` menggunakan data latihan anda, kemudian mencetak hasilnya:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -255,7 +256,7 @@ Membina model untuk mencari klasifikasi binari ini adalah agak mudah dalam Sciki
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Lihat papan skor model anda. Ia tidak buruk, memandangkan anda hanya mempunyai kira-kira 1000 baris data:
+    Lihat papan skor model anda. Hasilnya tidak buruk, memandangkan anda hanya mempunyai kira-kira 1000 baris data:
 
     ```output
                        precision    recall  f1-score   support
@@ -278,11 +279,11 @@ Membina model untuk mencari klasifikasi binari ini adalah agak mudah dalam Sciki
 
 ## Pemahaman yang lebih baik melalui matriks kekeliruan
 
-Walaupun anda boleh mendapatkan laporan papan skor [terma](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) dengan mencetak item di atas, anda mungkin dapat memahami model anda dengan lebih mudah dengan menggunakan [matriks kekeliruan](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) untuk membantu kita memahami bagaimana model berfungsi.
+Walaupun anda boleh mendapatkan laporan papan skor [istilah](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) dengan mencetak item di atas, anda mungkin dapat memahami model dengan lebih mudah menggunakan [matriks kekeliruan](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) untuk membantu kita memahami prestasi model.
 
-> 🎓 '[Matriks kekeliruan](https://wikipedia.org/wiki/Confusion_matrix)' (atau 'matriks ralat') ialah jadual yang menyatakan positif dan negatif sebenar vs. palsu model anda, dengan itu mengukur ketepatan ramalan.
+> 🎓 Sebuah '[matriks kekeliruan](https://wikipedia.org/wiki/Confusion_matrix)' (atau 'matriks ralat') ialah jadual yang menunjukkan positif dan negatif benar berbanding positif dan negatif palsu bagi model anda, sekali gus mengukur ketepatan ramalan.
 
-1. Untuk menggunakan matriks kekeliruan, panggil `confusion_matrix()`:
+1. Untuk menggunakan metrik kekeliruan, panggil `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
@@ -296,55 +297,55 @@ Walaupun anda boleh mendapatkan laporan papan skor [terma](https://scikit-learn.
            [ 11,  22]])
     ```
 
-Dalam Scikit-learn, baris matriks kekeliruan (paksi 0) adalah label sebenar dan lajur (paksi 1) adalah label yang diramal.
+Dalam Scikit-learn, baris matriks kekeliruan (paksi 0) ialah label sebenar dan lajur (paksi 1) ialah label yang diramalkan.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Apa yang berlaku di sini? Katakan model kita diminta untuk mengklasifikasikan labu antara dua kategori binari, kategori 'putih' dan kategori 'bukan putih'.
+Apa yang berlaku di sini? Katakan model kita diminta mengelaskan labu kepada dua kategori binari, iaitu kategori 'putih' dan 'bukan putih'.
 
-- Jika model anda meramal labu sebagai bukan putih dan ia tergolong dalam kategori 'bukan putih' dalam realiti kita memanggilnya negatif benar, ditunjukkan oleh nombor kiri atas.
-- Jika model anda meramal labu sebagai putih dan ia tergolong dalam kategori 'bukan putih' dalam realiti kita memanggilnya negatif palsu, ditunjukkan oleh nombor kiri bawah. 
-- Jika model anda meramal labu sebagai bukan putih dan ia tergolong dalam kategori 'putih' dalam realiti kita memanggilnya positif palsu, ditunjukkan oleh nombor kanan atas. 
-- Jika model anda meramal labu sebagai putih dan ia tergolong dalam kategori 'putih' dalam realiti kita memanggilnya positif benar, ditunjukkan oleh nombor kanan bawah.
+- Jika model anda meramalkan labu sebagai bukan putih dan pada hakikatnya labu itu tergolong dalam kategori 'bukan putih', kita menyebutnya negatif benar, seperti yang ditunjukkan oleh nombor di bahagian atas kiri.
+- Jika model anda meramalkan labu sebagai putih sedangkan pada hakikatnya labu itu tergolong dalam kategori 'bukan putih', kita menyebutnya negatif palsu, seperti yang ditunjukkan oleh nombor di bahagian bawah kiri. 
+- Jika model anda meramalkan labu sebagai bukan putih sedangkan pada hakikatnya labu itu tergolong dalam kategori 'putih', kita menyebutnya positif palsu, seperti yang ditunjukkan oleh nombor di bahagian atas kanan. 
+- Jika model anda meramalkan labu sebagai putih dan pada hakikatnya labu itu tergolong dalam kategori 'putih', kita menyebutnya positif benar, seperti yang ditunjukkan oleh nombor di bahagian bawah kanan.
 
-Seperti yang anda mungkin telah teka, adalah lebih baik untuk mempunyai bilangan positif benar dan negatif benar yang lebih besar dan bilangan positif palsu dan negatif palsu yang lebih rendah, yang menunjukkan bahawa model berfungsi dengan lebih baik.
-Bagaimana matriks kekeliruan berkaitan dengan ketepatan dan ingatan? Ingat, laporan klasifikasi yang dicetak di atas menunjukkan ketepatan (0.85) dan ingatan (0.67).
+Seperti yang mungkin anda jangkakan, lebih baik jika bilangan positif benar dan negatif benar lebih besar, manakala bilangan positif palsu dan negatif palsu lebih kecil. Ini menunjukkan bahawa prestasi model lebih baik.
 
-Ketepatan = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
+Bagaimanakah matriks kekeliruan berkaitan dengan kejituan dan dapatan semula? Ingat, laporan pengelasan yang dicetak di atas menunjukkan kejituan (0.85) dan dapatan semula (0.67).
 
-Ingatan = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
+Kejituan = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-✅ S: Berdasarkan matriks kekeliruan, bagaimana prestasi model? J: Tidak buruk; terdapat sejumlah besar negatif benar tetapi juga beberapa negatif palsu.
+Dapatan semula = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-Mari kita ulang semula istilah yang kita lihat sebelum ini dengan bantuan pemetaan TP/TN dan FP/FN dalam matriks kekeliruan:
+✅ S: Berdasarkan matriks kekeliruan, bagaimanakah prestasi model ini? J: Tidak teruk; terdapat banyak negatif benar tetapi juga beberapa negatif palsu. 
 
-🎓 Ketepatan: TP/(TP + FP) Bahagian contoh yang relevan di antara contoh yang diambil (contohnya, label mana yang dilabel dengan baik)
+Mari kita tinjau semula istilah yang kita lihat sebelum ini dengan bantuan pemetaan matriks kekeliruan bagi TP/TN dan FP/FN:
 
-🎓 Ingatan: TP/(TP + FN) Bahagian contoh yang relevan yang diambil, sama ada dilabel dengan baik atau tidak
+🎓 Kejituan: TP/(TP + FP) Pecahan kejadian relevan dalam kalangan kejadian yang diperoleh semula (cth., label yang dilabel dengan betul)
 
-🎓 Skor f1: (2 * ketepatan * ingatan)/(ketepatan + ingatan) Purata berwajaran antara ketepatan dan ingatan, dengan yang terbaik adalah 1 dan yang terburuk adalah 0
+🎓 Kecapaian: TP/(TP + FN) Pecahan kejadian relevan yang diperoleh semula, sama ada dilabel dengan betul atau tidak
 
-🎓 Sokongan: Bilangan kejadian bagi setiap label yang diambil
+🎓 Skor F1: (2 * kejituan * kecapaian)/(kejituan + kecapaian) Purata berwajaran bagi kejituan dan kecapaian, dengan nilai terbaik ialah 1 dan nilai terburuk ialah 0
 
-🎓 Ketepatan: (TP + TN)/(TP + TN + FP + FN) Peratusan label yang diramal dengan tepat untuk satu sampel.
+🎓 Sokongan: Bilangan kemunculan setiap label yang diperoleh semula
 
-🎓 Purata Makro: Pengiraan purata metrik tanpa berat bagi setiap label, tanpa mengambil kira ketidakseimbangan label.
+🎓 Ketepatan: (TP + TN)/(TP + TN + FP + FN) Peratusan label yang diramalkan dengan tepat bagi suatu sampel.
 
-🎓 Purata Berwajaran: Pengiraan purata metrik bagi setiap label, mengambil kira ketidakseimbangan label dengan menimbangnya berdasarkan sokongan mereka (bilangan contoh benar bagi setiap label).
+🎓 Purata Makro: Pengiraan min metrik tanpa pemberat bagi setiap label, tanpa mengambil kira ketakseimbangan label.
 
-✅ Bolehkah anda fikirkan metrik mana yang perlu diperhatikan jika anda mahu model anda mengurangkan bilangan negatif palsu?
+🎓 Purata Berwajaran: Pengiraan min metrik bagi setiap label, dengan mengambil kira ketakseimbangan label melalui pemberat berdasarkan sokongannya (bilangan kejadian benar bagi setiap label).
 
-## Visualisasi lengkung ROC model ini
+✅ Bolehkah anda fikirkan metrik yang patut dipantau jika anda mahu model anda mengurangkan bilangan negatif palsu?
 
-[![ML untuk pemula - Menganalisis Prestasi Regresi Logistik dengan Lengkung ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML untuk pemula - Menganalisis Prestasi Regresi Logistik dengan Lengkung ROC")
+## Gambarkan lengkung ROC model ini
 
+[![Pembelajaran Mesin untuk Pemula - Menganalisis Prestasi Regresi Logistik dengan Lengkung ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 Klik imej di atas untuk video ringkas mengenai lengkung ROC
+> 🎥 Klik imej di atas untuk melihat gambaran ringkas tentang lengkung ROC
 
-Mari kita lakukan satu lagi visualisasi untuk melihat apa yang dipanggil 'ROC' curve:
+Mari kita hasilkan satu lagi gambaran untuk melihat lengkung yang dipanggil 'ROC':
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -364,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Menggunakan Matplotlib, plotkan [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) atau ROC model. Lengkung ROC sering digunakan untuk mendapatkan pandangan tentang output pengklasifikasi dari segi positif benar vs. positif palsu. "Lengkung ROC biasanya memaparkan kadar positif benar pada paksi Y, dan kadar positif palsu pada paksi X." Oleh itu, kecuraman lengkung dan ruang antara garis tengah dan lengkung adalah penting: anda mahukan lengkung yang cepat naik dan melepasi garis. Dalam kes kita, terdapat positif palsu pada permulaan, dan kemudian garis naik dan melepasi dengan betul:
+Dengan menggunakan Matplotlib, plotkan [Ciri Operasi Penerima](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) atau ROC. Lengkung ROC sering digunakan untuk melihat output pengelas dari segi positif benar berbanding positif palsu. “Lengkung ROC biasanya menunjukkan kadar positif benar pada paksi Y dan kadar positif palsu pada paksi X.” Oleh itu, kecerunan lengkung dan ruang antara garisan titik tengah dengan lengkung adalah penting: anda mahukan lengkung yang naik dengan cepat dan melepasi garisan itu. Dalam kes kita, terdapat positif palsu pada mulanya, kemudian garisan itu naik dan melepasi garisan tersebut dengan baik:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/ms/ROC_2.777f20cdfc4988ca.webp)
 
-Akhirnya, gunakan API [`roc_auc_score`](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) Scikit-learn untuk mengira 'Area Under the Curve' (AUC) sebenar:
+Akhir sekali, gunakan [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) Scikit-learn untuk mengira 'Luas Di Bawah Lengkung' sebenar (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Hasilnya ialah `0.9749908725812341`. Memandangkan AUC berkisar dari 0 hingga 1, anda mahukan skor yang besar, kerana model yang 100% betul dalam ramalannya akan mempunyai AUC sebanyak 1; dalam kes ini, model ini _agak baik_.
+Hasilnya ialah `0.9749908725812341`. Memandangkan AUC berada dalam julat 0 hingga 1, anda mahukan skor yang tinggi, kerana model yang ramalannya 100% tepat akan memperoleh AUC 1; dalam kes ini, model ini _agak baik_. 
 
-Dalam pelajaran masa depan mengenai klasifikasi, anda akan belajar bagaimana untuk mengulangi proses bagi meningkatkan skor model anda. Tetapi buat masa ini, tahniah! Anda telah menyelesaikan pelajaran regresi ini!
+Dalam pelajaran akan datang tentang pengelasan, anda akan belajar cara mengulangi proses untuk meningkatkan skor model anda. Namun buat masa ini, tahniah! Anda telah menamatkan pelajaran regresi ini!
 
 ---
-## 🚀Cabaran
+## 🚀 Cabaran
 
-Masih banyak lagi yang boleh diterokai mengenai regresi logistik! Tetapi cara terbaik untuk belajar adalah dengan bereksperimen. Cari dataset yang sesuai untuk jenis analisis ini dan bina model dengannya. Apa yang anda pelajari? tip: cuba [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) untuk dataset yang menarik.
+Masih banyak lagi yang boleh diterokai tentang regresi logistik! Namun, cara terbaik untuk belajar adalah dengan bereksperimen. Cari set data yang sesuai untuk jenis analisis ini dan bina model dengannya. Apakah yang anda pelajari? Petua: cuba [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) untuk mencari set data yang menarik.
 
-## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
-## Ulasan & Kajian Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Baca beberapa halaman pertama [kertas kerja dari Stanford ini](https://web.stanford.edu/~jurafsky/slp3/5.pdf) mengenai beberapa kegunaan praktikal untuk regresi logistik. Fikirkan tentang tugas yang lebih sesuai untuk satu jenis regresi berbanding yang lain yang telah kita pelajari setakat ini. Apa yang akan berfungsi dengan baik?
+Baca beberapa halaman pertama [kertas kerja ini daripada Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) tentang beberapa kegunaan praktikal regresi logistik. Fikirkan tugasan yang lebih sesuai untuk salah satu daripada jenis tugasan regresi yang telah kita kaji setakat ini. Yang manakah paling sesuai?
 
 ## Tugasan 
 
-[Ulangi regresi ini](assignment.md)
+[Cuba Semula Regresi Ini](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

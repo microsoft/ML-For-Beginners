@@ -1,147 +1,147 @@
 # Koneoppimisen historia
 
-![Yhteenveto koneoppimisen historiasta sketchnotessa](../../../../translated_images/fi/ml-history.a1bdfd4ce1f464d9.webp)
-> Sketchnote tekijältä [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Yhteenveto koneoppimisen historiasta kuvamuistiinpanona](../../../../translated_images/fi/ml-history.a1bdfd4ce1f464d9.webp)
+> Kuvamuistiinpanon teki [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Esiluentokoe](https://ff-quizzes.netlify.app/en/ml/)
-
----
-
-[![ML aloittelijoille - Koneoppimisen historia](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML aloittelijoille - Koneoppimisen historia")
-
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi lyhyen videon, joka käy tämän oppitunnin läpi.
-
-Tässä oppitunnissa käymme läpi koneoppimisen ja tekoälyn historian merkittäviä virstanpylväitä.
-
-Tekoälyn (AI) historian ala on kietoutunut koneoppimisen historian kanssa, sillä koneoppimisen perustana olevat algoritmit ja laskennalliset edistysaskeleet ovat vaikuttaneet tekoälyn kehitykseen. On hyödyllistä muistaa, että vaikka nämä alat alkoivat eriytyä tutkimuskohteina 1950-luvulla, tärkeitä [algoritmisia, tilastollisia, matemaattisia, laskennallisia ja teknisiä löytöjä](https://wikipedia.org/wiki/Timeline_of_machine_learning) tehtiin jo tätä ennen ja ne lomittuivat tähän aikaan. Itse asiassa ihmiset ovat miettineet näitä kysymyksiä jo [satojen vuosien ajan](https://wikipedia.org/wiki/History_of_artificial_intelligence): tämä artikkeli käsittelee 'ajattelevan koneen' idean historiallisia älyllisiä taustoja.
-
----
-## Merkittävät löydöt
-
-- 1763, 1812 [Bayesin teoreema](https://wikipedia.org/wiki/Bayes%27_theorem) ja sen edeltäjät. Tämä teoreema ja sen sovellukset muodostavat päättelyn perustan, kuvaillen tapahtuman todennäköisyyttä aiemman tiedon pohjalta.
-- 1805 [Vähimmän neliösumman teoria](https://wikipedia.org/wiki/Least_squares) ranskalaisen matemaatikon Adrien-Marie Legendren kehittämä. Tätä teoriaa, josta opit Regression yksikössä, käytetään datan sovittamisessa.
-- 1913 [Markovin ketjut](https://wikipedia.org/wiki/Markov_chain), nimetty venäläisen matemaatikon Andrey Markovin mukaan, kuvaa mahdollisten tapahtumien sarjaa edellisen tilan perusteella.
-- 1957 [Perceptroni](https://wikipedia.org/wiki/Perceptron) on amerikkalaisen psykologin Frank Rosenblattin keksimä lineaarinen luokitin, joka on syväoppimisen edistysten perusta.
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/quiz/3)
 
 ---
 
-- 1967 [Lähin naapuri](https://wikipedia.org/wiki/Nearest_neighbor) on algoritmi, joka alun perin suunniteltiin reittien kartoittamiseen. Koneoppimiskontekstissa sitä käytetään mallien tunnistukseen.
-- 1970 [Takaisinkytkentä](https://wikipedia.org/wiki/Backpropagation) käytetään [eteenpäin suuntautuvien neuroverkkojen](https://wikipedia.org/wiki/Feedforward_neural_network) kouluttamiseen.
-- 1982 [Toistuvat neuroverkot](https://wikipedia.org/wiki/Recurrent_neural_network) ovat tekoälyn neuroverkkoja, jotka perustuvat etenpäin suuntautuviin neuroverkkoihin ja muodostavat aikaperusteisia graafeja.
+[![Koneoppiminen aloittelijoille – koneoppimisen historia](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML for beginners - History of Machine Learning")
 
-✅ Tutustu hetki. Mitkä muut päivämäärät erottuvat koneoppimisen ja tekoälyn historiassa ratkaisevina?
+> 🎥 Katso yllä olevaa kuvaa nähdäksesi lyhyen videon, jossa tämä oppitunti käydään läpi.
+
+Tällä oppitunnilla käymme läpi koneoppimisen ja tekoälyn historian tärkeimmät virstanpylväät.
+
+Tekoälyn historia (AI) tieteenalana kietoutuu yhteen koneoppimisen historian kanssa, sillä koneoppimisen perustana olevat algoritmit ja laskennan edistysaskeleet vaikuttivat tekoälyn kehitykseen. On hyvä muistaa, että vaikka nämä tieteenalat alkoivat eriytyä tutkimuskohteikseen 1950-luvulla, merkittäviä [algoritmisia, tilastollisia, matemaattisia, laskennallisia ja teknisiä löytöjä](https://wikipedia.org/wiki/Timeline_of_machine_learning) oli tehty jo ennen tätä aikakautta, ja niitä tehtiin myös samanaikaisesti sen kanssa. Näitä kysymyksiä oli itse asiassa pohdittu jo [satojen vuosien ajan](https://wikipedia.org/wiki/History_of_artificial_intelligence): tässä artikkelissa käsitellään ”ajattelevan koneen” idean historiallista ja aatteellista taustaa.
+
+---
+## Merkittäviä löytöjä
+
+- 1763, 1812 [Bayesin teoreema](https://wikipedia.org/wiki/Bayes%27_theorem) ja sen edeltäjät. Teoreema ja sen sovellukset ovat päättelyn perustana: niiden avulla kuvataan tapahtuman todennäköisyyttä aiemman tiedon perusteella.
+- 1805 [Pienimmän neliösumman teoria](https://wikipedia.org/wiki/Least_squares) jonka kehitti ranskalainen matemaatikko Adrien-Marie Legendre. Tämä teoria, johon tutustut regressioyksikössämme, auttaa sovittamaan dataa.
+- 1913 [Markovin ketjut](https://wikipedia.org/wiki/Markov_chain), jotka on nimetty venäläisen matemaatikon Andrei Markovin mukaan, kuvaavat mahdollisten tapahtumien sarjaa aiemman tilan perusteella.
+- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) on yhdysvaltalaisen psykologin Frank Rosenblattin keksimä lineaarinen luokitin, joka loi pohjaa syväoppimisen edistysaskeleille.
+
+---
+
+- 1967 [Lähin naapuri](https://wikipedia.org/wiki/Nearest_neighbor) on algoritmi, joka suunniteltiin alun perin reittien kartoittamiseen. Koneoppimisessa sitä käytetään hahmojen tunnistamiseen.
+- 1970 [Takaisinkytkentä](https://wikipedia.org/wiki/Backpropagation) käytetään kouluttamaan [eteenpäin syöttäviä neuroverkkoja](https://wikipedia.org/wiki/Feedforward_neural_network).
+- 1982 [Rekurrentit neuroverkot](https://wikipedia.org/wiki/Recurrent_neural_network) ovat eteenpäin syöttävistä neuroverkoista johdettuja keinotekoisia neuroverkkoja, jotka luovat ajallisia graafeja.
+
+✅ Tee hieman tutkimusta. Mitkä muut päivämäärät erottuvat koneoppimisen ja tekoälyn historiassa ratkaisevina?
 
 ---
 ## 1950: Ajattelevat koneet
 
-Alan Turing, todella merkittävä henkilö, joka valittiin [yleisön toimesta vuonna 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) 1900-luvun merkittävimmäksi tiedemieheksi, on saanut tunnustusta 'ajattelevan koneen' käsitteen perustan luomisesta. Hän käsitteli epäilijöitä ja omaa tarvettaan empiiriseen todistukseen osittain luomalla [Turingin testin](https://www.bbc.com/news/technology-18475646), johon tutustut NLP-opinnoissamme.
+Alan Turing, todella poikkeuksellinen henkilö, jonka yleisö äänesti [vuonna 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) 1900-luvun suurimmaksi tiedemieheksi, sai tunnustusta siitä, että hän auttoi luomaan perustan ”ajattelevan koneen” käsitteelle. Hän kohtasi epäilijöitä ja kaipasi empiiristä näyttöä käsitteestä. Osittain tähän hän vastasi luomalla [Turingin testin](https://www.bbc.com/news/technology-18475646), johon tutustut NLP-oppitunneillamme.
 
 ---
-## 1956: Dartmouthin kesätutkimusprojekti
+## 1956: Dartmouthin kesäinen tutkimushanke
 
-"Dartmouthin kesätutkimusprojekti tekoälystä oli merkittävä tapahtuma tekoälyn alan kehityksessä", ja siellä syntyi termi 'tekoäly' ([lähde](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
+”Dartmouthin kesäinen tutkimushanke tekoälyn alalla oli tekoälyn tieteenalan kannalta käänteentekevä tapahtuma”, ja juuri siellä keksittiin termi ”tekoäly” ([lähde](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
 
-> Oppimisen jokainen osa-alue tai mikään muu älykkyyden piirre voidaan periaatteessa kuvata niin tarkasti, että kone voidaan saada simuloimaan sitä.
-
----
-
-Kärkitutkija, matematiikan professori John McCarthy, toivoi "etenemistä olettamuksen perusteella, että oppimisen jokainen osa-alue tai älykkyyden piirre voidaan periaatteessa määritellä niin tarkasti, että kone voidaan saada simuloimaan sitä." Osallistujina oli myös alan toinen tähti, Marvin Minsky.
-
-Työpajaa pidetään alkuunpanijana ja kannustajana useille keskusteluille, mukaan lukien "symbolisten menetelmien nousu, rajattuihin alueisiin keskittyneet järjestelmät (varhaiset asiantuntijajärjestelmät) sekä deduktiiviset ja induktiiviset järjestelmät." ([lähde](https://wikipedia.org/wiki/Dartmouth_workshop)).
-
----
-## 1956 - 1974: "Kultaiset vuodet"
-
-1950-luvulta 1970-luvun puoliväliin optimismi oli korkealla tekniikan kyvylle ratkaista monia ongelmia. Vuonna 1967 Marvin Minsky lausui luottavaisesti, että "Sukupolven sisällä ... 'tekoälyn' luomisen ongelma on olennaisesti ratkaistu." (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
-
-Luonnollisen kielen käsittelyn tutkimus kukoisti, haku jalostui ja tehostui, ja luotiin käsite 'mikromaailmoista', joissa yksinkertaisia tehtäviä suoritettiin tavallisilla kieliohjeilla.
+> Kaikki oppimisen tai älykkyyden muiden ominaisuuksien osa-alueet voidaan periaatteessa kuvata niin täsmällisesti, että kone voidaan saada simuloimaan niitä.
 
 ---
 
-Tutkimus sai runsaasti rahoitusta valtion toimijoilta, laskennassa ja algoritmeissa edistyttiin, ja rakennettiin älykkäiden koneiden prototyyppejä. Joitakin näistä koneista ovat:
+Tutkimuksen johtaja, matematiikan professori John McCarthy, toivoi, ”että lähtökohdaksi otetaan oletus, jonka mukaan kaikki oppimisen tai älykkyyden muiden ominaisuuksien osa-alueet voidaan periaatteessa kuvata niin täsmällisesti, että kone voidaan saada simuloimaan niitä.” Osallistujiin kuului myös toinen alan merkkihenkilö, Marvin Minsky.
 
-* [Shakey-robotti](https://wikipedia.org/wiki/Shakey_the_robot), joka kykeni liikkumaan ja päättämään tehtävien tekemisestä 'älykkäästi'.
+Työpajan katsotaan käynnistäneen ja edistäneen useita keskusteluja, muun muassa keskusteluja ”symbolisten menetelmien noususta, rajattuihin toimialueisiin keskittyvistä järjestelmistä (varhaisista asiantuntijajärjestelmistä)ja deduktiivisista järjestelmistä suhteessa induktiivisiin järjestelmiin.” ([lähde](https://wikipedia.org/wiki/Dartmouth_workshop)).
+
+---
+## 1956–1974: ”Kultaiset vuodet”
+
+1950-luvulta 1970-luvun puoliväliin optimismi oli suurta: toivottiin, että tekoäly ratkaisisi monia ongelmia. Vuonna 1967 Marvin Minsky totesi itsevarmasti: ”Sukupolven kuluessa ... ’tekoälyn’ luomisen ongelma on ratkaistu suurelta osin.” (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
+
+Luonnollisen kielen käsittelyä koskeva tutkimus kukoisti, hakumenetelmiä kehitettiin ja tehostettiin, ja syntyi ”mikromaailmojen” käsite. Niissä yksinkertaisia tehtäviä suoritettiin selkokielisten ohjeiden avulla.
+
+---
+
+Tutkimusta rahoittivat avokätisesti valtion virastot, laskenta ja algoritmit kehittyivät, ja älykkäistä koneista rakennettiin prototyyppejä. Näihin koneisiin kuuluivat muun muassa:
+
+* [Shakey-robotti](https://wikipedia.org/wiki/Shakey_the_robot), joka osasi liikkua ja päättää, miten tehtävät suoritetaan ”älykkäästi”.
 
     ![Shakey, älykäs robotti](../../../../translated_images/fi/shakey.4dc17819c447c05b.webp)
     > Shakey vuonna 1972
 
 ---
 
-* Eliza, varhainen 'chatbot', osasi keskustella ihmisten kanssa ja toimia primitiivisenä 'terapeuttina'. Opit lisää Elizasta NLP-opinnoissa.
+* Eliza, varhainen ”chattibotti”, pystyi keskustelemaan ihmisten kanssa ja toimimaan alkeellisena ”terapeuttina”. Opit lisää Elizasta NLP-oppitunneilla.
 
     ![Eliza, botti](../../../../translated_images/fi/eliza.84397454cda9559b.webp)
     > Versio Elizasta, chatbotista
 
 ---
 
-* "Blocks world" oli esimerkki mikromaailmasta, jossa palikoita voitiin pinota ja lajitella, ja koneiden päätöksenteon opettamista voitiin kokeilla. Edistysaskeleet, jotka liittyivät kirjastoihin kuten [SHRDLU](https://wikipedia.org/wiki/SHRDLU), auttoivat kielenkäsittelyn kehitystä.
+* ”Palikkamaailma” oli esimerkki mikromaailmasta, jossa palikoita voitiin pinota ja lajitella ja jossa voitiin kokeilla koneiden opettamista tekemään päätöksiä. Edistystä vauhdittivat esimerkiksi seuraavien kirjastojen avulla kehitetyt ratkaisut: [SHRDLU](https://wikipedia.org/wiki/SHRDLU) auttoi viemään kielenkäsittelyä eteenpäin.
 
-    [![blocks world ja SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world ja SHRDLU")
+    [![palikkamaailma ja SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
 
-    > 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi videon: Blocks world ja SHRDLU
-
----
-## 1974 - 1980: "Tekoälyn talvi"
-
-1970-luvun puoliväliin mennessä kävi ilmi, että 'älykkäiden koneiden' tekemisen monimutkaisuutta oli vähätelty ja sen lupaus käytettävissä olevan laskentatehon perusteella liioiteltu. Rahoitus kuivui ja alan luottamus heikkeni. Luottamusta heikensivät mm. seuraavat tekijät:
----
-- **Rajoitteet**. Laskentateho oli liian rajallinen.
-- **Yhdistelmällinen räjähdys**. Parametrien määrä, jotka piti kouluttaa, kasvoi eksponentiaalisesti sitä mukaa kun tietokoneilta vaadittiin enemmän, ilman vastaavaa laskentatehon kehitystä.
-- **Datapula**. Datapula hankaloitti algoritmien testausta, kehitystä ja hienosäätöä.
-- **Kysytäänkö oikeita kysymyksiä?**. Itseä kysymyksiä alettiin kyseenalaistaa. Tutkijat kohtasivat kritiikkiä lähestymistavoistaan:
-  - Turingin testejä kyseenalaistettiin mm. 'kiinalaishuone-teorian' avulla, joka väitti, että "digitaalisen tietokoneen ohjelmointi saattaa saada sen vaikuttamaan ymmärtävän kieltä, mutta se ei voi tuottaa aitoa ymmärrystä." ([lähde](https://plato.stanford.edu/entries/chinese-room/))
-  - Tekoälyjen, kuten 'terapeutti' ELIZAn, yhteiskuntaan tuomisen etiikkaa asetettiin kyseenalaiseksi.
+    > 🎥 Katso yllä olevaa kuvaa videolta: palikkamaailma ja SHRDLU
 
 ---
+## 1974–1980: ”Tekoälyn talvi”
 
-Samaan aikaan syntyi erilaisia tekoälyn ajatussuuntauksia. Muodostui kahtiajako ["huolimattoman" ja "siistin tekoälyn"](https://wikipedia.org/wiki/Neats_and_scruffies) käytäntöjen välillä. _Huolimattomat_ laboratoriot muokkasivat ohjelmia useita tunteja saadakseen halutut tulokset. _Siistit_ laboratoriot "keskittyivät logiikkaan ja muodolliseen ongelmanratkaisuun". ELIZA ja SHRDLU olivat tunnettuja _huolimattomia_ järjestelmiä. 1980-luvulla, kun koneoppimisjärjestelmiä alettiin vaatia toistettavaksi, _siisti_ lähestymistapa nousi etualalle, koska sen tulokset ovat helpommin selitettävissä.
+1970-luvun puoliväliin mennessä oli käynyt selväksi, että ”älykkäiden koneiden” rakentamisen monimutkaisuutta oli vähätelty ja niiden mahdollisuuksia liioiteltu käytettävissä olevaan laskentatehoon nähden. Rahoitus kuivui kokoon ja luottamus alaan hiipui. Luottamusta heikensivät muun muassa seuraavat ongelmat:
+---
+- **Rajoitukset**. Laskentateho oli liian vähäinen.
+- **Kombinatorinen räjähdys**. Koulutettavien parametrien määrä kasvoi eksponentiaalisesti, kun tietokoneilta odotettiin yhä enemmän, vaikka laskentateho ja suorituskyky eivät kehittyneet samaa tahtia.
+- **Datan niukkuus**. Datan niukkuus vaikeutti algoritmien testaamista, kehittämistä ja hiomista.
+- **Esitämmekö oikeita kysymyksiä?**. Itse kysymyksiäkin alettiin kyseenalaistaa. Tutkijat joutuivat kohtaamaan kritiikkiä lähestymistavoistaan:
+  - Turingin testit asetettiin kyseenalaisiksi muun muassa ”kiinalaisen huoneen argumentilla”, jonka mukaan ”digitaalisen tietokoneen ohjelmointi voi saada sen näyttämään siltä, että se ymmärtää kieltä, mutta se ei pysty todelliseen ymmärtämiseen.” ([lähde](https://plato.stanford.edu/entries/chinese-room/))
+  - Myös yhteiskuntaan tuotuja tekoälyjä, kuten ELIZA-terapeuttia, koskevaa etiikkaa kyseenalaistettiin.
 
 ---
-## 1980-luku Asiantuntijajärjestelmät
 
-Alan kasvaessa sen hyöty liiketoiminnalle kävi selväksi, ja 1980-luvulla asiantuntijajärjestelmät yleistyivät. "Asiantuntijajärjestelmät olivat yksi ensimmäisistä todella menestyksekkäistä tekoälysovelluksista." ([lähde](https://wikipedia.org/wiki/Expert_system)).
-
-Tämän tyyppinen järjestelmä on itse asiassa _hybridi_, joka koostuu osittain säännönohjaimesta liiketoiminnan vaatimuksia määrittelemässä ja päättelymoottorista, joka hyödyntää sääntöjärjestelmää johdellakseen uusia faktoja.
-
-Tänä aikana neuroverkkoihin kiinnitettiin myös yhä enemmän huomiota.
+Samaan aikaan alkoi muodostua erilaisia tekoälyn koulukuntia. Niiden välille vakiintui vastakkainasettelu [”sotkuisen” ja ”siistin tekoälyn”](https://wikipedia.org/wiki/Neats_and_scruffies) käytäntöjen välille. _Sotkuisen_ tekoälyn laboratorioissa ohjelmia viilattiin tuntikausia, kunnes saavutettiin halutut tulokset. _Siistin_ tekoälyn laboratoriot ”keskittyivät logiikkaan ja muodolliseen ongelmanratkaisuun”. ELIZA ja SHRDLU olivat tunnettuja _sotkuisen tekoälyn_ järjestelmiä. Kun 1980-luvulla alettiin vaatia, että koneoppimisjärjestelmien tulokset olisivat toistettavissa, _siisti_ lähestymistapa nousi vähitellen etualalle, sillä sen tulokset ovat selitettävämpiä.
 
 ---
-## 1987 - 1993: Tekoälyn 'jäähtymisaika'
+## 1980-luku: Asiantuntijajärjestelmät
 
-Asiantuntijajärjestelmien laitteiston yleistyminen johti valitettavasti niiden liialliseen erikoistumiseen. Henkilökohtaisten tietokoneiden nousu kilpaili näiden suurten, erikoistuneiden, keskitettyjen järjestelmien kanssa. Tietotekniikan demokratisoituminen oli alkanut ja se lopulta avasi tien nykyaikaiselle big datan räjähdykselle.
+Alan kasvaessa sen hyödyt yrityksille kävivät selvemmiksi, ja 1980-luvulla myös ”asiantuntijajärjestelmät” yleistyivät. ”Asiantuntijajärjestelmät olivat ensimmäisiä todella menestyksekkäitä tekoälyn muotoja (AI) ohjelmistojen joukossa.” ([lähde](https://wikipedia.org/wiki/Expert_system)).
+
+Tällainen järjestelmä on itse asiassa _hybridi_, , joka koostuu osittain liiketoiminnan vaatimukset määrittelevästä sääntömoottorista ja päättelymoottorista, joka hyödynsi sääntöjärjestelmää uusien tosiasioiden päättelemiseen.
+
+Tällä aikakaudella myös neuroverkkoihin alettiin kiinnittää yhä enemmän huomiota.
+
+---
+## 1987–1993: Tekoälyn ”viileä kausi”
+
+Erikoistuneiden asiantuntijajärjestelmien laitteistojen yleistymisen ikävänä seurauksena oli niiden liiallinen erikoistuminen. Myös henkilökohtaisten tietokoneiden yleistyminen kilpaili näiden suurten, erikoistuneiden ja keskitettyjen järjestelmien kanssa. Tietotekniikka alkoi demokratisoitua, mikä lopulta raivasi tietä big datan nykyiselle räjähdysmäiselle kasvulle.
 
 ---
 ## 1993 - 2011
 
-Tänä aikakautena koneoppiminen ja tekoäly pääsivät ratkaisemaan joitain aiempina vuosina syntyneitä ongelmia datan ja laskentatehon puutteen vuoksi. Datan määrä alkoi kasvaa nopeasti ja tuli laajemmin saataville, hyvässä ja pahassa, erityisesti älypuhelimen tulon myötä noin vuonna 2007. Laskentateho laajeni eksponentiaalisesti ja algoritmit kehittyivät sen mukana. Ala alkoi kypsyä, ja menneet vapaamieliset ajat muuttuivat oikeaksi tieteenalaksi.
+Tällä aikakaudella alkoi uusi koneoppimisen ja tekoälyn kausi, jolloin pystyttiin ratkaisemaan joitakin aiemmin datan ja laskentatehon puutteesta johtuneita ongelmia. Datan määrä alkoi kasvaa nopeasti ja sitä tuli laajemmin saataville – niin hyvässä kuin pahassakin – etenkin vuoden 2007 tienoilla yleistyneiden älypuhelinten myötä. Laskentateho kasvoi eksponentiaalisesti, ja algoritmit kehittyivät sen rinnalla. Ala alkoi kypsyä, kun menneiden aikojen kokeilunvapaus alkoi kiteytyä varsinaiseksi tieteenalaksi.
 
 ---
 ## Nykyhetki
 
-Nykyään koneoppiminen ja tekoäly koskettavat lähes kaikkia elämämme osa-alueita. Tämä aikakausi vaatii huolellista ymmärrystä näiden algoritmien riskeistä ja mahdollisista vaikutuksista ihmisten elämään. Kuten Microsoftin Brad Smith on todennut, "Tietotekniikka nostaa esiin kysymyksiä, jotka koskettavat perustavanlaatuisia ihmisoikeuksien suojia, kuten yksityisyyttä ja sananvapautta. Nämä kysymykset lisäävät vastuun määrää teknologiayrityksille, jotka luovat näitä tuotteita. Meidän näkemyksemme mukaan ne myös vaativat harkittua valtion sääntelyä ja hyväksyttävien käyttötapojen normien kehittämistä." ([lähde](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
+Nykyään koneoppiminen ja tekoäly vaikuttavat lähes kaikkiin elämämme osa-alueisiin. Tänä aikana on tärkeää ymmärtää huolellisesti, millaisia riskejä ja mahdollisia vaikutuksia näillä algoritmeilla on ihmisten elämään. Kuten Microsoftin Brad Smith on todennut: ”Tietotekniikka nostaa esiin kysymyksiä, jotka koskevat perustavanlaatuisten ihmisoikeuksien, kuten yksityisyyden ja sananvapauden, ydintä. Nämä kysymykset lisäävät näitä tuotteita luovien teknologiayritysten vastuuta. Mielestämme ne edellyttävät myös harkittua viranomaissääntelyä ja hyväksyttävää käyttöä koskevien normien kehittämistä.” ([lähde](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
 
 ---
 
-Tulevaisuus näyttää, mitä se tuo tullessaan, mutta on tärkeää ymmärtää nämä tietokonejärjestelmät sekä niiden ajama ohjelmisto ja algoritmit. Toivomme, että tämä opintokokonaisuus auttaa sinua saamaan paremman ymmärryksen, jotta voit itse päättää.
+Tulevaisuus jää nähtäväksi, mutta on tärkeää ymmärtää näitä tietokonejärjestelmiä sekä niissä käytettäviä ohjelmistoja ja algoritmeja. Toivomme, että tämä opetussuunnitelma auttaa sinua ymmärtämään niitä paremmin, jotta voit muodostaa oman näkemyksesi.
 
-[![Syväoppimisen historia](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "Syväoppimisen historia")
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi videon: Yann LeCun käsittelee syväoppimisen historiaa tässä luennossa
+[![Syväoppimisen historia](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "The history of deep learning")
+> 🎥 Katso yllä olevaa kuvaa videolta: Yann LeCun käsittelee tällä luennolla syväoppimisen historiaa
 
 ---
 ## 🚀Haaste
 
-Syvenny johonkin näistä historiallisista hetkistä ja opi lisää niitä kehittäneistä ihmisistä. Henkilöt ovat kiehtovia, eivätkä tieteelliset löydöt koskaan synny kulttuurisessa tyhjiössä. Mitä löydät?
+Perehdy yhteen näistä historiallisista hetkistä ja tutustu niiden taustalla vaikuttaneisiin ihmisiin. He ovat kiehtovia henkilöitä, eikä mikään tieteellinen löytö synny kulttuurisessa tyhjiössä. Mitä saat selville?
 
-## [Jälkiluentokoe](https://ff-quizzes.netlify.app/en/ml/)
+## [Loppukysely](https://ff-quizzes.netlify.app/en/ml/quiz/4)
 
 ---
-## Kertaus ja itsenäinen opiskelu
+## Kertaus ja itseopiskelu
 
 Tässä on katsottavaa ja kuunneltavaa:
 
-[Tämä podcaste, jossa Amy Boyd keskustelee tekoälyn kehityksestä](http://runasradio.com/Shows/Show/739)
+[Tämä podcast, jossa Amy Boyd käsittelee tekoälyn kehitystä](http://runasradio.com/Shows/Show/739)
 
-[![Tekoälyn historia, Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "Tekoälyn historia Amy Boyd")
+[![Amy Boydin tekoälyn historia](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "The history of AI by Amy Boyd")
 
 ---
 

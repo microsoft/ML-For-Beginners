@@ -1,46 +1,46 @@
-# ARIMA ile Zaman Serisi Tahmini
+# ARIMA ile zaman serisi tahmini
 
-Önceki derste, zaman serisi tahmini hakkında biraz bilgi edindiniz ve bir zaman dilimi boyunca elektrik yükündeki dalgalanmaları gösteren bir veri seti yüklediniz.
+Önceki derste zaman serisi tahmini hakkında biraz bilgi edindiniz ve belirli bir zaman aralığındaki elektrik yükü dalgalanmalarını gösteren bir veri kümesi yüklediniz.
 
-[![ARIMA'ya Giriş](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "ARIMA'ya Giriş")
+[![ARIMA'ya Giriş](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Yukarıdaki görsele tıklayarak bir video izleyebilirsiniz: ARIMA modellerine kısa bir giriş. Örnek R dilinde yapılmıştır, ancak kavramlar evrenseldir.
+> 🎥 Video için yukarıdaki görsele tıklayın: ARIMA modellerine kısa bir giriş. Örnek R dilinde hazırlanmıştır, ancak kavramlar evrenseldir.
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Giriş
 
-Bu derste, [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average) ile model oluşturmanın özel bir yolunu keşfedeceksiniz. ARIMA modelleri, özellikle [durağan olmayan](https://wikipedia.org/wiki/Stationary_process) verileri modellemek için uygundur.
+Bu derste, modeller oluşturmanın belirli bir yolunu keşfedeceksiniz: [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA modelleri özellikle durağan olmayanlık gösteren verilere uydurmak için uygundur [durağan olmama](https://wikipedia.org/wiki/Stationary_process).
 
-## Genel Kavramlar
+## Genel kavramlar
 
 ARIMA ile çalışabilmek için bilmeniz gereken bazı kavramlar vardır:
 
-- 🎓 **Durağanlık**. İstatistiksel bağlamda durağanlık, zaman içinde kaydırıldığında dağılımı değişmeyen verilere atıfta bulunur. Durağan olmayan veriler ise analiz edilebilmesi için dönüştürülmesi gereken eğilimlerden kaynaklanan dalgalanmalar gösterir. Örneğin, mevsimsellik verilerde dalgalanmalara neden olabilir ve 'mevsimsel fark alma' işlemiyle ortadan kaldırılabilir.
+- 🎓 **Durağanlık**. İstatistik bağlamında durağanlık, zaman içinde kaydırıldığında dağılımı değişmeyen verileri ifade eder. Durağan olmayan veriler, analiz edilebilmeleri için dönüştürülmesi gereken eğilimlerden kaynaklanan dalgalanmalar gösterir. Örneğin mevsimsellik, verilerde dalgalanmalara yol açabilir ve 'mevsimsel fark alma' işlemiyle giderilebilir.
 
-- 🎓 **[Fark Alma](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. İstatistiksel bağlamda fark alma, durağan olmayan verileri durağan hale getirmek için sabit olmayan eğilimi ortadan kaldırma işlemine atıfta bulunur. "Fark alma, bir zaman serisinin seviyesindeki değişiklikleri ortadan kaldırır, eğilim ve mevsimselliği yok eder ve dolayısıyla zaman serisinin ortalamasını sabitler." [Shixiong ve diğerleri tarafından yazılan makale](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Fark alma](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Yine istatistik bağlamında veri farkı alma, durağan olmayan verileri sabit olmayan eğilimlerini kaldırarak durağan hâle getirme işlemidir. "Fark alma, bir zaman serisinin düzeyindeki değişiklikleri gidererek eğilimi ve mevsimselliği ortadan kaldırır ve bunun sonucunda zaman serisinin ortalamasını kararlı hâle getirir." [Shixiong ve diğerlerinin makalesi](https://arxiv.org/abs/1904.07632)
 
-## Zaman Serisi Bağlamında ARIMA
+## Zaman serileri bağlamında ARIMA
 
-ARIMA'nın bölümlerini inceleyerek zaman serisi verilerini modellemeye nasıl yardımcı olduğunu ve tahmin yapmamıza nasıl olanak sağladığını daha iyi anlayalım.
+Zaman serilerini modellememize ve bunlara ilişkin tahminler yapmamıza nasıl yardımcı olduğunu daha iyi anlamak için ARIMA'nın bileşenlerini inceleyelim.
 
-- **AR - Otoregresif (AutoRegressive)**. Otoregresif modeller, adından da anlaşılacağı gibi, verilerinizdeki önceki değerleri analiz etmek ve bunlar hakkında varsayımlarda bulunmak için 'geçmişe' bakar. Bu önceki değerlere 'gecikmeler' denir. Örneğin, aylık kalem satışlarını gösteren bir veri. Her ayın satış toplamı, veri setinde 'gelişen bir değişken' olarak kabul edilir. Bu model, "ilgili gelişen değişkenin kendi gecikmeli (yani, önceki) değerlerine göre regresyon yapılması" ile oluşturulur. [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR — Otoregresif**. Adından da anlaşılacağı gibi otoregresif modeller, verilerinizdeki önceki değerleri incelemek ve bunlar hakkında varsayımlarda bulunmak için zamanda 'geriye' bakar. Bu önceki değerlere 'gecikmeler' denir. Buna örnek olarak aylık kalem satışlarını gösteren veriler verilebilir. Her ayın toplam satışları, veri kümesinde 'değişen bir değişken' olarak kabul edilir. Bu model, "ilgilenilen değişen değişkenin, kendi gecikmeli (yani önceki) değerleri üzerine regresyonunun alınmasıyla" oluşturulur. [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - Entegre (Integrated)**. Benzer 'ARMA' modellerinden farklı olarak, ARIMA'daki 'I', *[entegre](https://wikipedia.org/wiki/Order_of_integration)* yönüne atıfta bulunur. Veriler, durağan olmayanlığı ortadan kaldırmak için fark alma adımları uygulandığında 'entegre' hale gelir.
+- **I — Bütünleşik**. Benzer 'ARMA' modellerinin aksine ARIMA'daki 'I', modelin *[bütünleşik](https://wikipedia.org/wiki/Order_of_integration)* özelliğini ifade eder. Durağan olmama durumunu ortadan kaldırmak için fark alma adımları uygulandığında veri 'bütünleşik' hâle gelir.
 
-- **MA - Hareketli Ortalama (Moving Average)**. Bu modelin [hareketli ortalama](https://wikipedia.org/wiki/Moving-average_model) yönü, gecikmelerin mevcut ve geçmiş değerlerini gözlemleyerek belirlenen çıktı değişkenine atıfta bulunur.
+- **MA — Hareketli Ortalama**. Bu modelin [hareketli ortalama](https://wikipedia.org/wiki/Moving-average_model) özelliği, mevcut ve geçmiş gecikme değerlerini gözlemleyerek belirlenen çıktı değişkenini ifade eder.
 
-Sonuç: ARIMA, zaman serisi verilerinin özel formuna mümkün olduğunca yakın bir model oluşturmak için kullanılır.
+Özetle: ARIMA, bir modeli zaman serisi verilerinin özel biçimine mümkün olduğunca iyi uydurmak için kullanılır.
 
-## Alıştırma - ARIMA Modeli Oluşturma
+## Alıştırma — ARIMA modeli oluşturma
 
-Bu dersteki [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) klasörünü açın ve [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) dosyasını bulun.
+Bu dersteki [_/çalışma_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) klasörünü açın ve [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) dosyasını bulun.
 
-1. ARIMA modelleri için gerekli olan `statsmodels` Python kütüphanesini yüklemek için notebook'u çalıştırın.
+1. Not defterini çalıştırarak `statsmodels` Python kitaplığını yükleyin; ARIMA modelleri için buna ihtiyacınız olacak.
 
-1. Gerekli kütüphaneleri yükleyin.
+1. Gerekli kitaplıkları yükleyin
 
-1. Şimdi, verileri görselleştirmek için birkaç kütüphane daha yükleyin:
+1. Şimdi, verileri çizmek için yararlı birkaç kitaplık daha yükleyin:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Bu dersteki [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. `/data/energy.csv` dosyasındaki verileri bir Pandas veri çerçevesine yükleyin ve inceleyin:
+1. Verileri `/data/energy.csv` dosyasından yükleyerek bir Pandas dataframe'ine aktarın ve inceleyin:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Ocak 2012'den Aralık 2014'e kadar mevcut tüm enerji verilerini görselleştirin. Bu verileri önceki derste gördüğümüz için sürpriz olmamalı:
+1. Ocak 2012'den Aralık 2014'e kadar mevcut tüm enerji verilerini çizin. Sürpriz olmamalı; bu verileri önceki derste görmüştük:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -81,20 +81,18 @@ Bu dersteki [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
 
     Şimdi bir model oluşturalım!
 
-### Eğitim ve Test Veri Setleri Oluşturma
+### Eğitim ve test veri kümelerini oluşturun
 
-Verileriniz yüklendi, şimdi bunları eğitim ve test setlerine ayırabilirsiniz. Modelinizi eğitim seti üzerinde eğiteceksiniz. Her zamanki gibi, model eğitimi tamamlandıktan sonra doğruluğunu test seti kullanarak değerlendireceksiniz. Modelin gelecekteki zaman dilimlerinden bilgi edinmemesini sağlamak için test setinin eğitim setinden daha sonraki bir zaman dilimini kapsaması gerekir.
+Saatlik okumaları karıştırmadan zamana göre ayırın. Eğitim için önceki okumalarla başlayın, ardından her tahmin yapılırken henüz mevcut olmayan sonraki verilerle tahminleri karşılaştırın.
 
-1. Eğitim seti için 1 Eylül - 31 Ekim 2014 arasındaki iki aylık bir dönem ayırın. Test seti ise 1 Kasım - 31 Aralık 2014 arasındaki iki aylık dönemi içerecek:
+1. 1 Kasım ile 29 Aralık 2014 arasını eğitim için kullanın. Son 48 saati, yani 30 ve 31 Aralık'ı test için ayırın:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Bu veriler günlük enerji tüketimini yansıttığı için güçlü bir mevsimsel desen vardır, ancak tüketim en çok son günlerdeki tüketime benzer.
-
-1. Farklılıkları görselleştirin:
+1. Farkları görselleştirin:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Verileriniz yüklendi, şimdi bunları eğitim ve test setlerine ayırabilirsini
     plt.show()
     ```
 
-    ![eğitim ve test verileri](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![eğitim ve test verileri](../../../../translated_images/tr/train-test.8928d14e5b91fc94.webp)
 
-    Bu nedenle, verileri eğitmek için nispeten küçük bir zaman aralığı kullanmak yeterli olmalıdır.
+### Verileri eğitim için hazırlayın
 
-    > Not: ARIMA modelini uyarlamak için kullandığımız fonksiyon, uyarlama sırasında örnek içi doğrulama kullandığından, doğrulama verilerini atlayacağız.
+Şimdi verileri filtreleyip ölçeklendirerek eğitim için hazırlamanız gerekiyor. Veri kümenizi yalnızca ihtiyacınız olan zaman aralıklarını ve sütunları içerecek şekilde filtreleyin; verilerin 0 ile 1 aralığına yansıtılmasını sağlamak için ölçeklendirin.
 
-### Verileri Eğitime Hazırlama
-
-Şimdi, verileri filtreleme ve ölçeklendirme işlemleri yaparak eğitime hazırlamanız gerekiyor. Veri setinizi yalnızca ihtiyaç duyduğunuz zaman dilimlerini ve sütunları içerecek şekilde filtreleyin ve verilerin 0,1 aralığında projeksiyonunu sağlamak için ölçeklendirme yapın.
-
-1. Orijinal veri setini yalnızca belirtilen zaman dilimlerini ve yalnızca gerekli 'load' sütunu ile tarihi içerecek şekilde filtreleyin:
+1. Özgün veri kümesini filtreleyerek her küme için yalnızca yukarıda belirtilen zaman aralıklarını ve gereken 'load' sütunuyla tarihi içerecek hâle getirin:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -125,14 +119,14 @@ Verileriniz yüklendi, şimdi bunları eğitim ve test setlerine ayırabilirsini
     print('Test data shape: ', test.shape)
     ```
 
-    Verilerin şekline bakabilirsiniz:
+    Verilerin boyutunu görebilirsiniz:
 
     ```output
     Training data shape:  (1416, 1)
     Test data shape:  (48, 1)
     ```
 
-1. Verileri (0, 1) aralığında ölçeklendirin.
+1. Verileri şu aralıkta olacak şekilde ölçeklendirin: (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Verileriniz yüklendi, şimdi bunları eğitim ve test setlerine ayırabilirsini
     train.head(10)
     ```
 
-1. Orijinal ve ölçeklendirilmiş verileri görselleştirin:
+1. Özgün ve ölçeklendirilmiş verileri görselleştirin:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,40 +142,40 @@ Verileriniz yüklendi, şimdi bunları eğitim ve test setlerine ayırabilirsini
     plt.show()
     ```
 
-    ![orijinal](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![özgün](../../../../translated_images/tr/original.b2b15efe0ce92b87.webp)
 
-    > Orijinal veri
+    > The original data
 
-    ![ölçeklendirilmiş](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/tr/scaled.e35258ca5cd3d43f.webp)
 
-    > Ölçeklendirilmiş veri
+    > The scaled data
 
-1. Ölçeklendirilmiş verileri kalibre ettikten sonra test verilerini ölçeklendirebilirsiniz:
+1. Ölçeklendirilmiş verileri kalibre ettiğinize göre artık test verilerini de ölçeklendirebilirsiniz:
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### ARIMA'yı Uygulama
+### ARIMA'yı uygulayın
 
-Artık ARIMA'yı uygulama zamanı! Daha önce yüklediğiniz `statsmodels` kütüphanesini kullanacaksınız.
+ARIMA'yı uygulama zamanı! Şimdi daha önce yüklediğiniz `statsmodels` kitaplığını kullanacaksınız.
 
-Şimdi birkaç adımı takip etmeniz gerekiyor:
+Şimdi birkaç adımı izlemeniz gerekiyor
 
-   1. Modeli tanımlamak için `SARIMAX()` fonksiyonunu çağırın ve model parametrelerini (p, d, q ve P, D, Q parametreleri) geçirin.
-   2. Modeli eğitim verileri için hazırlamak üzere `fit()` fonksiyonunu çağırın.
-   3. Tahmin yapmak için `forecast()` fonksiyonunu çağırın ve tahmin edilecek adım sayısını (`horizon`) belirtin.
+   1. Modeli çağırarak tanımlayın: `SARIMAX()` ve model parametrelerini aktarın: p, d ve q parametreleri ile P, D ve Q parametreleri.
+   2. fit yöntemini çağırarak modeli eğitim verileri için hazırlayın() işlevi.
+   3. Şu işlevi çağırıp adım sayısını belirterek tahminlerde bulunun: `forecast()` işlevini çağırıp adım sayısını belirterek tahminlerde bulunun: (tahmin edilecek `horizon`) adım sayısı.
 
-> 🎓 Bu parametreler ne işe yarar? Bir ARIMA modelinde, bir zaman serisinin ana yönlerini modellemeye yardımcı olmak için kullanılan 3 parametre vardır: mevsimsellik, eğilim ve gürültü. Bu parametreler şunlardır:
+> 🎓 Tüm bu parametreler ne işe yarıyor? ARIMA modelinde, zaman serisinin temel özelliklerini (mevsimsellik, eğilim ve gürültü) modellemeye yardımcı olan 3 parametre kullanılır. Bu parametreler şunlardır:
 
-`p`: Modelin otoregresif yönüyle ilişkili parametre, *geçmiş* değerleri içerir.
-`d`: Modelin entegre yönüyle ilişkili parametre, bir zaman serisine uygulanacak *fark alma* miktarını etkiler (🎓 fark alma 👆 hatırlıyor musunuz?).
-`q`: Modelin hareketli ortalama yönüyle ilişkili parametre.
+`p`: modelin otoregresif yönüyle ilişkili parametre; bu parametre *geçmiş* değerleri içerir.
+`d`: modelin bütünleşik kısmıyla ilişkili parametre; bu parametre uygulanacak *fark alma* (🎓 Fark almayı hatırlıyor musunuz 👆?) miktarını etkiler.
+`q`: modelin hareketli ortalama kısmıyla ilişkili parametre.
 
-> Not: Verilerinizin mevsimsel bir yönü varsa - bu veri setinde olduğu gibi - mevsimsel ARIMA modeli (SARIMA) kullanırız. Bu durumda, `p`, `d` ve `q` ile aynı ilişkileri tanımlayan ancak modelin mevsimsel bileşenlerine karşılık gelen başka bir parametre seti (`P`, `D`, ve `Q`) kullanmanız gerekir.
+> Not: Verilerinizde mevsimsel bir özellik varsa (bu örnekte olduğu gibi) mevsimsel ARIMA modeli kullanırız: (SARIMA). Bu durumda başka bir parametre kümesi kullanmanız gerekir: `P`, `D`, ve `Q` ile aynı ilişkileri açıklayan `p`, `d`, ve `q`, ancak bunlar modelin mevsimsel bileşenlerine karşılık gelir.
 
-1. Tercih ettiğiniz horizon değerini ayarlayarak başlayın. 3 saat deneyelim:
+1. Önce tercih ettiğiniz ufuk değerini belirleyin. 3 saat deneyelim:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Artık ARIMA'yı uygulama zamanı! Daha önce yüklediğiniz `statsmodels` küt�
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Bir ARIMA modelinin parametreleri için en iyi değerleri seçmek zor olabilir çünkü bu biraz öznel ve zaman alıcıdır. [`pyramid` kütüphanesinden](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html) bir `auto_arima()` fonksiyonu kullanmayı düşünebilirsiniz.
+    Bir ARIMA modelinin parametreleri için en iyi değerleri seçmek zor olabilir; bu süreç bir ölçüde öznel ve zaman alıcıdır. Bir `auto_arima()` işlevini [`pyramid` kitaplığından](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Şimdilik iyi bir model bulmak için bazı manuel seçimler yapmayı deneyin.
+1. Şimdilik iyi bir model bulmak için elle birkaç değer seçmeyi deneyin.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Artık ARIMA'yı uygulama zamanı! Daha önce yüklediğiniz `statsmodels` küt�
     print(results.summary())
     ```
 
-    Bir sonuç tablosu yazdırılır.
+    Sonuçlar tablosu yazdırılır.
 
-İlk modelinizi oluşturdunuz! Şimdi bunu değerlendirmek için bir yol bulmamız gerekiyor.
+İlk modelinizi oluşturdunuz! Şimdi modeli değerlendirmenin bir yolunu bulmamız gerekiyor.
 
-### Modelinizi Değerlendirin
+### Modelinizi değerlendirin
 
-Modelinizi değerlendirmek için, `walk forward` doğrulama adı verilen bir yöntem uygulayabilirsiniz. Pratikte, zaman serisi modelleri her yeni veri geldiğinde yeniden eğitilir. Bu, modelin her zaman adımında en iyi tahmini yapmasını sağlar.
+Yukarıdaki özet, eğitim verilerine uydurulan modeli açıklar. Modelin sonraki saatleri ne kadar iyi tahmin ettiğini görmek için **ileriye doğru kayan değerlendirme**. Aşağıdaki döngü, en yakın 720 saatlik okumaya model uydurur ve bu saatlere ait yük değerlerini görmeden önce sonraki üç saati tahmin eder.
 
-Bu teknikle zaman serisinin başından başlayarak, modeli eğitim veri seti üzerinde eğitin. Ardından bir sonraki zaman adımında tahmin yapın. Tahmin, bilinen değerle karşılaştırılır. Eğitim seti, bilinen değeri içerecek şekilde genişletilir ve işlem tekrarlanır.
+Her tahminden sonra yalnızca yeni gözlemlenen ilk yükü ekleyin ve en eski okumayı çıkarın. Sonraki tahmin üç saat sonra değil, bir saat sonra başlar. Bu, eğitim penceresinin boyutunu sabit tutar; ancak her adımda modeli yeniden uydurmak zaman alır.
 
-> Not: Daha verimli bir eğitim için eğitim seti penceresini sabit tutmalısınız, böylece her yeni gözlemi eğitim setine eklediğinizde, setin başlangıcındaki gözlemi kaldırırsınız.
-
-Bu işlem, modelin pratikte nasıl performans göstereceğine dair daha sağlam bir tahmin sağlar. Ancak, bu kadar çok model oluşturmanın hesaplama maliyeti vardır. Veri küçükse veya model basitse bu kabul edilebilir, ancak büyük ölçeklerde sorun olabilir.
-
-Walk-forward doğrulama, zaman serisi model değerlendirmesinin altın standardıdır ve kendi projelerinizde önerilir.
-
-1. Her HORIZON adımı için bir test veri noktası oluşturun.
+1. Önce her HORIZON adımı için bir test veri noktası oluşturun.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | yük | yük+1 | yük+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Walk-forward doğrulama, zaman serisi model değerlendirmesinin altın standard�
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Veri, horizon noktasına göre yatay olarak kaydırılır.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Test verilerinizde bu kaydırma pencere yaklaşımını kullanarak bir döngü içinde tahminler yapın:
+1. Test verileriniz üzerinde, test verilerinin uzunluğu kadar döngü içinde bu kayan pencere yaklaşımını kullanarak tahminlerde bulunun:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Walk-forward doğrulama, zaman serisi model değerlendirmesinin altın standard�
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Eğitim işlemini izleyebilirsiniz:
+    Eğitimin nasıl gerçekleştiğini izleyebilirsiniz:
 
     ```output
     2014-12-30 00:00:00
@@ -284,7 +272,7 @@ Walk-forward doğrulama, zaman serisi model değerlendirmesinin altın standard�
     3 : predicted = [0.27 0.28 0.32] expected = [0.2739480752014323, 0.26812891674127126, 0.3025962399283795]
     ```
 
-1. Tahminleri gerçek yük ile karşılaştırın:
+1. Tahminleri gerçek yükle karşılaştırın:
 
     ```python
     eval_df = pd.DataFrame(predictions, columns=['t+'+str(t) for t in range(1, HORIZON+1)])
@@ -296,7 +284,7 @@ Walk-forward doğrulama, zaman serisi model değerlendirmesinin altın standard�
     ```
 
     Çıktı
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | zaman damgası | saat   | tahmin | gerçek   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,17 +292,20 @@ Walk-forward doğrulama, zaman serisi model değerlendirmesinin altın standard�
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Saatlik verilerin tahminini, gerçek yük ile karşılaştırın. Ne kadar doğru?
 
-### Model Doğruluğunu Kontrol Etme
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-Modelinizin doğruluğunu, tüm tahminler üzerindeki ortalama mutlak yüzde hatası (MAPE) ile test ederek kontrol edin.
-> **🧮 Matematiği Göster**
+### Model doğruluğunu kontrol edin
+
+Ortalama mutlak yüzde hatasını test ederek modelinizin doğruluğunu kontrol edin (MAPE) tüm tahminler üzerinden.
+
+> **🧮 Matematiği göster**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/tr/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) yukarıdaki formülle tanımlanan bir oran olarak tahmin doğruluğunu göstermek için kullanılır. Gerçek ve tahmin edilen arasındaki fark, gerçeğe bölünür. "Bu hesaplamadaki mutlak değer, her tahmin edilen zaman noktası için toplanır ve uydurulan noktaların sayısına (n) bölünür." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Kodda denklemi ifade et:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) yukarıdaki formülle tanımlanan oran olarak tahmin doğruluğunu göstermek için kullanılır. Gerçek değer<sub>t</sub> ile tahmin edilen değer<sub>t</sub> arasındaki fark, gerçek değere<sub>t</sub>bölünür. "Bu hesaplamadaki mutlak değer, tahmin edilen her zaman noktası için toplanır ve uyum sağlanan nokta sayısına (n) bölünür." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Denklemi kod olarak ifade edin:
 
     ```python
     if(HORIZON > 1):
@@ -322,15 +313,15 @@ Modelinizin doğruluğunu, tüm tahminler üzerindeki ortalama mutlak yüzde hat
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. Bir adımın MAPE'sini hesapla:
+1. Tek bir adımın MAPE değerini hesaplayın:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    Bir adım tahmin MAPE:  0.5570581332313952 %
+    Tek adımlı tahmin MAPE değeri:  0.5570581332313952 %
 
-1. Çok adımlı tahmin MAPE'sini yazdır:
+1. Çok adımlı tahminin MAPE değerini yazdırın:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -340,12 +331,12 @@ Modelinizin doğruluğunu, tüm tahminler üzerindeki ortalama mutlak yüzde hat
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Düşük bir sayı en iyisidir: Unutmayın, MAPE değeri 10 olan bir tahmin %10 oranında yanlıştır.
+    MAPE değerinin düşük olması daha iyidir. Başlangıç ölçütü olarak, her tahminde üç saatin tamamı için son gözlemlenen yükü tahmin etmeyi deneyin. Hata değerini, aynı test saatleri için modelin hatasıyla tahmin ufkuna göre karşılaştırın.
 
-1. Ancak her zaman olduğu gibi, bu tür bir doğruluk ölçümünü görsel olarak görmek daha kolaydır, hadi bunu çizelim:
+1. Ancak her zamanki gibi, bu tür bir doğruluk ölçümünü görselleştirmek daha kolaydır; öyleyse grafiğini çizelim:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -356,8 +347,8 @@ Modelinizin doğruluğunu, tüm tahminler üzerindeki ortalama mutlak yüzde hat
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -370,21 +361,21 @@ Modelinizin doğruluğunu, tüm tahminler üzerindeki ortalama mutlak yüzde hat
     plt.show()
     ```
 
-    ![bir zaman serisi modeli](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![bir zaman serisi modeli](../../../../translated_images/tr/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Çok güzel bir grafik, iyi doğruluğa sahip bir modeli gösteriyor. Tebrikler!
+Tahmin hangi noktalarda yükü yakından takip ediyor, hangi noktalarda bir tepeyi kaçırıyor?
 
 ---
 
-## 🚀Meydan Okuma
+## 🚀 Meydan okuma
 
-Bir Zaman Serisi Modelinin doğruluğunu test etmenin yollarını araştırın. Bu derste MAPE'ye değindik, ancak kullanabileceğiniz başka yöntemler var mı? Bunları araştırın ve notlar alın. Faydalı bir belge [burada](https://otexts.com/fpp2/accuracy.html) bulunabilir.
+Bir zaman serisi modelinin doğruluğunu sınama yöntemlerini araştırın. Bu derste MAPE'ye değiniyoruz; peki kullanabileceğiniz başka yöntemler var mı? Bunları araştırıp açıklama notları ekleyin. Yararlı bir belgeye [buradan](https://otexts.com/fpp2/accuracy.html)
 
-## [Ders sonrası test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Bu ders, ARIMA ile Zaman Serisi Tahmininin yalnızca temel konularına değiniyor. Bilginizi derinleştirmek için [bu depo](https://microsoft.github.io/forecasting/) ve çeşitli model türlerini inceleyerek Zaman Serisi modelleri oluşturmanın diğer yollarını öğrenmek için zaman ayırın.
+Bu ders, ARIMA ile Zaman Serisi Tahmini'nin yalnızca temel noktalarına değiniyor. Bilginizi derinleştirmek için [bu depoyu](https://microsoft.github.io/forecasting/) ve çeşitli model türlerini inceleyerek Zaman Serisi modelleri oluşturmanın başka yollarını öğrenin.
 
 ## Ödev
 
@@ -392,5 +383,7 @@ Bu ders, ARIMA ile Zaman Serisi Tahmininin yalnızca temel konularına değiniyo
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul edilmez.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,15 +2,17 @@
 
 ## Instructions
 
-Based on the exercises in this lesson, you now understand how to create a JavaScript-based web application using Onnx Runtime and a converted Onnx model. Try building a new recommender using data from these lessons or other sources (make sure to give proper credit). For example, you could design a pet recommender based on different personality traits or a music genre recommender tailored to someone's mood. Let your creativity shine!
+Given your exercises in this lesson, you now know how to build a JavaScript-based web app using Onnx Runtime and a converted Onnx model. Experiment with building a new recommender using data from these lessons or sourced elsewhere (give credit, please). You might create a pet recommender given various personality attributes, or a music genre recommender based on a person's mood. Be creative!
 
 ## Rubric
 
-| Criteria | Outstanding                                                           | Satisfactory                          | Needs Improvement                 |
-| -------- | --------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|          | A web app and notebook are provided, both well-documented and functional | One of the two is missing or has issues | Both are either missing or have issues |
+| Criteria | Exemplary                                                              | Adequate                              | Needs Improvement                 |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
+|          | A web app and notebook are presented, both well documented and running | One of those two is missing or flawed | Both are either missing or flawed |
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

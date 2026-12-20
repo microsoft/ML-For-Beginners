@@ -2,17 +2,19 @@
 
 ## Instructies
 
-Bekijk de [Linnerud dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) in Scikit-learn. Deze dataset heeft meerdere [doelen](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): 'Het bestaat uit drie oefenvariabelen (data) en drie fysiologische variabelen (doel) die zijn verzameld bij twintig middelbare mannen in een fitnessclub'.
+Bekijk de [Linnerud-dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) in Scikit-learn. Deze dataset heeft meerdere [doelwaarden](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): 'Het bestaat uit drie oefen (gegevens) en drie fysiologische (doel) variabelen die zijn verzameld bij twintig mannen van middelbare leeftijd in een fitnessclub'.
 
-Beschrijf in je eigen woorden hoe je een regressiemodel kunt maken dat de relatie weergeeft tussen de tailleomvang en het aantal uitgevoerde sit-ups. Doe hetzelfde voor de andere gegevenspunten in deze dataset.
+Beschrijf in je eigen woorden hoe je een regressiemodel maakt dat het verband tussen de tailleomvang en het aantal uitgevoerde sit-ups weergeeft. Doe hetzelfde voor de andere gegevenspunten in deze dataset.
 
-## Rubriek
+## Beoordelingsrubriek
 
-| Criteria                       | Uitmuntend                          | Voldoende                     | Verbetering nodig          |
+| Criteria                       | Uitstekend                           | Voldoende                      | Verbetering nodig          |
 | ------------------------------ | ----------------------------------- | ----------------------------- | -------------------------- |
-| Een beschrijvende paragraaf indienen | Een goed geschreven paragraaf wordt ingediend | Een paar zinnen worden ingediend | Geen beschrijving wordt geleverd |
+| Dien een beschrijvende alinea in | Er is een goed geschreven alinea ingediend | Er zijn enkele zinnen ingediend | Er is geen beschrijving gegeven |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

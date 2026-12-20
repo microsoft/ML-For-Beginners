@@ -1,31 +1,31 @@
-# 機械学習の回帰モデル
-## 地域トピック: 北米におけるカボチャ価格の回帰モデル 🎃
+# 機械学習のための回帰モデル
+## 地域のトピック：北米のカボチャ価格の回帰モデル 🎃
 
-北米では、カボチャはよくハロウィンのために怖い顔に彫られます。この魅力的な野菜についてもっと探ってみましょう！
+北米では、ハロウィーンにカボチャを怖い顔に彫ることがよくあります。この魅力的な野菜について、もっと知りましょう!
 
 ![ジャック・オー・ランタン](../../../translated_images/ja/jack-o-lanterns.181c661a9212457d.webp)
-> 写真提供: <a href="https://unsplash.com/@teutschmann?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Beth Teutschmann</a> on <a href="https://unsplash.com/s/photos/jack-o-lanterns?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> 写真提供： <a href="https://unsplash.com/@teutschmann?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Beth Teutschmann</a> 掲載先： <a href="https://unsplash.com/s/photos/jack-o-lanterns?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-## 学べること
+## 学習内容
 
-[![回帰の紹介](https://img.youtube.com/vi/5QnJtDad4iQ/0.jpg)](https://youtu.be/5QnJtDad4iQ "回帰紹介ビデオ - クリックして視聴！")
-> 🎥 上の画像をクリックして、このレッスンの簡単な紹介ビデオを視聴してください
+[![回帰入門](https://img.youtube.com/vi/5QnJtDad4iQ/0.jpg)](https://youtu.be/5QnJtDad4iQ "Regression Introduction video - Click to Watch!")
+> 🎥 上の画像をクリックして、このレッスンの概要を紹介する短い動画をご覧ください
 
-このセクションのレッスンでは、機械学習の文脈での回帰の種類を扱います。回帰モデルは変数間の_関係_を特定するのに役立ちます。このタイプのモデルは、長さ、温度、年齢などの値を予測し、データポイントを分析することで変数間の関係を明らかにします。
+このセクションのレッスンでは、機械学習におけるさまざまな種類の回帰を扱います。回帰モデルを使うと、 _関係性_ を変数間で特定できます。この種のモデルは、長さ、温度、年齢などの値を予測できるため、データポイントを分析しながら変数間の関係を明らかにできます。
 
-このレッスンシリーズでは、線形回帰とロジスティック回帰の違いを学び、それぞれをどのような場合に使うべきかを理解します。
+このレッスンシリーズでは、線形回帰とロジスティック回帰の違いや、どのような場合に一方を他方より選ぶべきかを学びます。
 
-[![初心者向け機械学習 - 回帰モデルの紹介](https://img.youtube.com/vi/XA3OaoW86R8/0.jpg)](https://youtu.be/XA3OaoW86R8 "初心者向け機械学習 - 回帰モデルの紹介")
+[![初心者向け機械学習 - 機械学習の回帰モデル入門](https://img.youtube.com/vi/XA3OaoW86R8/0.jpg)](https://youtu.be/XA3OaoW86R8 "ML for beginners - Introduction to Regression models for Machine Learning")
 
-> 🎥 上の画像をクリックして、回帰モデルの紹介ビデオを視聴してください。
+> 🎥 上の画像をクリックして、回帰モデルを紹介する短い動画をご覧ください。
 
-このレッスン群では、機械学習タスクを始めるための準備を行います。データサイエンティストの一般的な環境であるノートブックを管理するためにVisual Studio Codeを設定します。また、機械学習用ライブラリであるScikit-learnを発見し、この章では回帰モデルに焦点を当てた最初のモデルを構築します。
+この一連のレッスンでは、データサイエンティストがよく使う環境であるノートブックを管理するためにVisual Studio Codeを設定するなど、機械学習のタスクを始めるための準備をします。また、機械学習ライブラリのScikit-learnについて学び、この章では回帰モデルを中心に、初めてのモデルを構築します。
 
-> 回帰モデルを扱う方法を学ぶのに役立つ便利なローコードツールがあります。[Azure ML](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)を試してみてください。
+> 回帰モデルの扱い方を学ぶのに役立つ、ローコードのツールがあります。このタスクでは [Azure ML](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ### レッスン
 
-1. [ツールの選択](1-Tools/README.md)
+1. [使用するツール](1-Tools/README.md)
 2. [データの管理](2-Data/README.md)
 3. [線形回帰と多項式回帰](3-Linear/README.md)
 4. [ロジスティック回帰](4-Logistic/README.md)
@@ -33,13 +33,15 @@
 ---
 ### クレジット
 
-「回帰を使った機械学習」は[Jen Looper](https://twitter.com/jenlooper)によって♥️を込めて書かれました。
+「回帰を使った機械学習」は、♥️を込めて執筆しました。執筆者： [Jen Looper](https://twitter.com/jenlooper)
 
-♥️ クイズの貢献者には、[Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan)と[Ornella Altunyan](https://twitter.com/ornelladotcom)が含まれます。
+♥️ クイズへの貢献者： [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) および [Ornella Altunyan](https://twitter.com/ornelladotcom)
 
-カボチャのデータセットは[Kaggleのこのプロジェクト](https://www.kaggle.com/usda/a-year-of-pumpkin-prices)によって提案され、そのデータはアメリカ合衆国農務省が配布する[Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice)から取得されています。分布を正規化するために品種に基づいた色のポイントを追加しました。このデータはパブリックドメインに属しています。
+カボチャのデータセットは、次のものを参考にしています： [Kaggleのこのプロジェクト](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) また、そのデータは次から取得しています： [Specialty Crops Terminal Markets Standard Reports](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) 米国農務省が公開しているデータです。分布を正規化するため、品種に基づいて色に関するデータポイントをいくつか追加しました。このデータはパブリックドメインです。
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

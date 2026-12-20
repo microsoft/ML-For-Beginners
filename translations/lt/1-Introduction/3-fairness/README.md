@@ -1,46 +1,46 @@
-# Atsakingai kuriant mašininio mokymosi sprendimus naudojant dirbtinį intelektą
+# Mašininio mokymosi sprendimų kūrimas pasitelkiant atsakingąjį DI
  
-![Atsakingo DI mašininio mokymosi santrauka sketchnote formatu](../../../../translated_images/lt/ml-fairness.ef296ebec6afc98a.webp)
-> Sketchnote autorius [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Atsakingojo DI taikymas mašininiame mokymesi: santrauka eskizų pavidalu](../../../../translated_images/lt/ml-fairness.ef296ebec6afc98a.webp)
+> Eskizą sukūrė [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Pradinis viktorinos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Prieš paskaitą atliekama viktorina](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Įvadas
 
-Šiame mokymo plane pradėsite atrasti, kaip mašininis mokymasis gali ir veikia mūsų kasdienį gyvenimą. Jau dabar sistemos ir modeliai dalyvauja kasdienėse sprendimų priėmimo užduotyse, tokiose kaip sveikatos priežiūros diagnozės, paskolų suteikimas ar sukčiavimo aptikimas. Todėl svarbu, kad šie modeliai veiktų gerai ir teiktų patikimus rezultatus. Kaip ir bet kuri programinė įranga, DI sistemos gali neatitikti lūkesčių arba duoti nepageidaujamą rezultatą. Todėl būtina suprasti ir paaiškinti DI modelio elgesį. 
+Šioje mokymo programoje pradėsite aiškintis, kaip mašininis mokymasis veikia mūsų kasdienį gyvenimą ir gali jį paveikti. Jau dabar sistemos ir modeliai naudojami priimant kasdienius sprendimus, pavyzdžiui, diagnozuojant ligas, tvirtinant paskolas ar nustatant sukčiavimo atvejus. Todėl svarbu, kad šie modeliai veiktų gerai ir pateiktų patikimus rezultatus. Kaip ir bet kuri programinė įranga, DI sistemos gali neatitikti lūkesčių arba pateikti nepageidaujamų rezultatų. Todėl labai svarbu gebėti suprasti ir paaiškinti DI modelio veikimą. 
 
-Įsivaizduokite, kas gali nutikti, jei naudojami duomenys, kuriais kuriami šie modeliai, trūksta tam tikrų demografinių grupių, pavyzdžiui, rasės, lyties, politinių pažiūrų, religijos, arba kurios disproporcingai atstovauja tam tikras demografines grupes. Kas nutiks, kai modelio išvestis interpretuojama palankiai kuriam nors demografiniam ratui? Kokia yra pasekmė taikymui? Be to, kas nutinka, kai modelis duoda neigiamą rezultatą ir kenkia žmonėms? Kas yra atsakingas už DI sistemos elgesį? Šiuos klausimus aptartos šiame mokymo plane. 
+Įsivaizduokite, kas gali nutikti, jei duomenyse, kuriuos naudojate šiems modeliams kurti, trūksta tam tikrų demografinių grupių, pavyzdžiui, pagal rasę, lytį, politines pažiūras ar religiją, arba jos pateikiamos neproporcingai dažnai. O kas, jei modelio rezultatai interpretuojami taip, kad būtų palankūs kuriai nors demografinei grupei? Kokios to pasekmės programai? Be to, kas nutinka, kai modelis pateikia nepalankų rezultatą ir padaro žmonėms žalos? Kas atsako už DI sistemų veikimą? Tai keli klausimai, kuriuos nagrinėsime šioje mokymo programoje. 
 
-Šioje pamokoje jūs:
+Šioje pamokoje jūs: 
 
-- Suprasite teisingumo svarbą mašininiame mokyme ir su teisingumu susijusias žalas.
-- Susipažinsite su praktika, kaip tirti netipinius atvejus ir neįprastas situacijas, kad užtikrintumėte patikimumą ir saugumą.
-- Suprasite poreikį įgalinti visus kurti įtraukią sistemas.
-- Išnagrinėsite, kaip svarbu saugoti duomenų ir žmonių privatumą bei saugumą.
-- Matysite svarbą taikyti skaidraus (glass box) modelio požiūrį AI modelių elgesiui paaiškinti.
-- Būsime atidūs, kaip atsakomybė yra būtina kuriant pasitikėjimą DI sistemomis.
+- Geriau suprasite teisingumo mašininiame mokymesi svarbą ir su neteisingumu susijusią žalą.
+- Susipažinsite su išskirčių ir neįprastų scenarijų nagrinėjimu, siekiant užtikrinti patikimumą ir saugą.
+- Suprasite, kodėl svarbu įgalinti visus žmones kuriant įtraukiąsias sistemas.
+- Išnagrinėsite, kaip svarbu apsaugoti duomenų ir žmonių privatumą bei saugumą.
+- Suprasite, kaip svarbu taikyti „stiklinės dėžės“ principą aiškinant DI modelių veikimą.
+- Įsisąmoninsite, kad atskaitomybė yra būtina norint pelnyti pasitikėjimą DI sistemomis.
 
-## Prieš sąlygų įvertinimas
+## Būtinosios žinios
 
-Prieš pradedant, prašome išklausyti "Atsakingo DI principus" mokymosi kelią ir peržiūrėti žemiau pateiktą vaizdo įrašą šia tema:
+Prieš pradėdami, išklausykite „Responsible AI Principles“ mokymosi kelią ir peržiūrėkite toliau pateiktą vaizdo įrašą šia tema:
 
-Sužinokite daugiau apie atsakingą DI sekdami šį [Mokymosi kelią](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Sužinokite daugiau apie atsakingąjį DI, pasirinkę šį [mokymosi kelią](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![„Microsoft“ požiūris į atsakingą DI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "„Microsoft“ požiūris į atsakingą DI")
+[![„Microsoft“ požiūris į atsakingąjį DI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Paspauskite paveikslėlį aukščiau, kad žiūrėtumėte vaizdo įrašą: „Microsoft“ požiūris į atsakingą DI
+> 🎥 Spustelėkite aukščiau esantį vaizdą ir peržiūrėkite vaizdo įrašą „Microsoft“ požiūris į atsakingąjį DI
 
 ## Teisingumas
 
-DI sistemos turi visus elgtis teisingai ir vengti skirtingai paveikti panašias žmonių grupes. Pavyzdžiui, kai DI sistemos teikia patarimus dėl medicininio gydymo, paskolų prašymų ar darbo, jos turi daryti tas pačias rekomendacijas visiems su panašiais simptomais, finansine padėtimi ar profesine kvalifikacija. Kiekvienas iš mūsų kaip žmonės turi paveldėtus šališkumus, kurie veikia mūsų sprendimus ir veiksmus. Šie šališkumai gali būti matomi duomenyse, kuriais treniruojamos DI sistemos. Kartais tai nutinka neintencionaliai. Dažnai sunku sąmoningai žinoti, kada duomenyse pristatote šališkumą. 
+DI sistemos turėtų su visais elgtis teisingai ir panašių žmonių grupių nepaveikti skirtingai. Pavyzdžiui, kai DI sistemos teikia rekomendacijas dėl gydymo, paskolos paraiškų ar įdarbinimo, jos turėtų pateikti tas pačias rekomendacijas visiems, kurių simptomai, finansinė padėtis ar profesinė kvalifikacija panaši. Kiekvienas iš mūsų, žmonių, turi įgimtų šališkumų, kurie veikia mūsų sprendimus ir veiksmus. Šie šališkumai gali atsispindėti duomenyse, kuriais mokome DI sistemas. Kartais tokie iškraipymai atsiranda netyčia. Dažnai sunku sąmoningai pastebėti, kad į duomenis įtraukiate šališkumą. 
 
-**„Neteisingumas“** apima neigiamas pasekmes arba „žalas“ grupėms žmonių, pavyzdžiui, apibrėžtoms pagal rasę, lytį, amžių ar neįgalumo statusą. Pagrindines su teisingumu susijusias žalas galima priskirti: 
+**“Neteisingumas”** apima neigiamą poveikį arba „žalą“ žmonių grupei, pavyzdžiui, apibrėžtai pagal rasę, lytį, amžių ar negalią. Pagrindines su teisingumu susijusios žalos rūšis galima suskirstyti taip: 
 
-- **Skirstymas**, kai, pavyzdžiui, lyčiai arba tautybei teikiama pirmenybė prieš kitą.
-- **Paslaugos kokybė**. Jei duomenys yra treniruojami vienai specifinei situacijai, bet realybė yra daug sudėtingesnė, tai lemia prastą veikimą. Pavyzdžiui, skysto muilo dozatorius, kuris negalėjo aptikti žmonių su tamsesne oda. [Nuoroda](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Šmeižimas**. Nesąžiningas kritika ir pažymėjimas kažką ar kažką. Pavyzdžiui, vaizdų paženklinimo technologija garsiai neteisingai pažymėjo tamsiaodžių žmonių nuotraukas kaip gorilas.
-- **Per didelė arba per maža atstovybė**. Idėja yra ta, kad tam tikra grupė tam tikroje profesijoje nėra matoma, o bet kokia paslauga ar funkcija, kuri tą skatintų, prisideda prie žalos.
-- **Stereotipavimas**. Priskiriant grupei iš anksto nustatytas savybes. Pavyzdžiui, tarp anglų ir turkų kalbų vertimo sistemos gali būti netikslumų dėl žodžių, turinčių stereotipinių asociacijų su lytimi.
+- **Išteklių paskirstymas**, pavyzdžiui, kai vienai lyčiai ar etninei grupei teikiama pirmenybė kitos atžvilgiu.
+- **Paslaugų kokybė**. Jei duomenis išmokote naudodami tik vieną konkretų scenarijų, o tikrovė yra kur kas sudėtingesnė, paslauga veiks prastai. Pavyzdžiui, skysto muilo dozatorius, kuris, regis, neatpažino tamsiaodžių žmonių. [Šaltinis](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Menkinimas**. Neteisingai ką nors ar ką nors kritikuoti ir apibūdinti neigiamai. Pavyzdžiui, vaizdų žymėjimo technologija pagarsėjo tuo, kad tamsiaodžių žmonių nuotraukas klaidingai pažymėjo kaip gorilų vaizdus.
+- **Perteklinis arba nepakankamas atstovavimas**. Tam tikra grupė nėra matoma tam tikroje profesijoje, o bet kuri paslauga ar funkcija, kuri ir toliau tai skatina, daro žalą.
+- **Stereotipų kūrimas**. Tam tikros grupės siejimas su iš anksto jai priskirtais požymiais. Pavyzdžiui, anglų ir turkų kalbų vertimo sistemoje gali pasitaikyti netikslumų dėl su lytimi stereotipiškai siejamų žodžių.
 
 ![vertimas į turkų kalbą](../../../../translated_images/lt/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
 > vertimas į turkų kalbą
@@ -48,115 +48,115 @@ DI sistemos turi visus elgtis teisingai ir vengti skirtingai paveikti panašias 
 ![vertimas atgal į anglų kalbą](../../../../translated_images/lt/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > vertimas atgal į anglų kalbą
 
-Kuriant ir testuojant DI sistemas, turime užtikrinti, kad DI būtų teisingas ir nebūtų programuojamas priimti šališkus ar diskriminacinius sprendimus, kuriuos taip pat draudžiama priimti žmonėms. Užtikrinti teisingumą DI ir mašininio mokymosi srityje išlieka sudėtinga sociotechninė užduotis. 
+Kurdami ir bandydami DI sistemas turime užtikrinti, kad jos būtų teisingos ir nebūtų užprogramuotos priimti šališkų ar diskriminacinių sprendimų, kuriuos žmonėms taip pat draudžiama priimti. Teisingumo užtikrinimas DI ir mašininiame mokymesi tebėra sudėtingas sociotechninis iššūkis. 
 
-### Patikimumas ir saugumas
+### Patikimumas ir sauga
 
-Kad būtų pasitikima, DI sistemos turi būti patikimos, saugios ir nuoseklios tiek įprastomis, tiek netikėtomis sąlygomis. Svarbu žinoti, kaip DI sistemos elgsis įvairiose situacijose, ypač kai jos pateks į išskirtinius atvejus. Kuriant DI sprendimus, reikia daug dėmesio skirti, kaip spręsti platų dėmesio reikalaujančių aplinkybių spektrą, su kuriomis DI sprendimai susidurs. Pavyzdžiui, savavaldė mašina turi aukščiausiu prioritetu laikyti žmonių saugumą. Todėl mašinos veikimą valdantis DI turi atsižvelgti į visas galimas situacijas, kurias gali patirti automobilis, tokias kaip naktis, perkūnijos ar pūgos, vaikų bėgimas per gatvę, naminių gyvūnų buvimas, kelio darbai ir t.t. Koks geras DI sistema gali patikimai ir saugiai tvarkyti įvairiausias sąlygas, rodo, kiek duomenų mokslininkas ar DI kūrėjas numatė projektuodamas ar testuodamas sistemą.  
+Kad pelnytų pasitikėjimą, DI sistemos turi veikti patikimai, saugiai ir nuosekliai įprastomis bei netikėtomis sąlygomis. Svarbu žinoti, kaip DI sistemos elgsis įvairiose situacijose, ypač išskirtinėmis aplinkybėmis. Kuriant DI sprendimus, reikia itin daug dėmesio skirti tam, kaip jie tvarkysis su įvairiausiomis aplinkybėmis, su kuriomis gali susidurti. Pavyzdžiui, savaeigio automobilio svarbiausias prioritetas turi būti žmonių sauga. Todėl automobilio DI turi atsižvelgti į visus galimus scenarijus, pavyzdžiui, naktį, perkūniją ar pūgą, į gatvę išbėgančius vaikus, augintinius, kelio darbus ir kt. Tai, kaip patikimai ir saugiai DI sistema veikia įvairiomis sąlygomis, parodo, kiek duomenų mokslininkas ar DI kūrėjas numatė kurdamas ir bandydamas sistemą.  
 
-> [🎥 Spauskite čia žiūrėti vaizdo įrašą: Patikimumas ir saugumas DI srityje](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Spustelėkite čia ir peržiūrėkite vaizdo įrašą „DI patikimumas ir sauga“](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
-### Įtrauktis
+### Įtraukumas
 
-DI sistemos turi būti kuriamos taip, kad bet kuris žmogus galėtų dalyvauti ir jaustųsi įgalintas. Kuriant ir įgyvendinant DI sistemas, duomenų mokslininkai ir DI kūrėjai identifikuoja ir sprendžia galimas kliūtis, kurios netyčia gali atleisti žmones. Pavyzdžiui, pasaulyje yra 1 milijardas neįgaliųjų. Su DI pažanga jie gali lengviau prieiti prie įvairios informacijos ir galimybių kasdieniame gyvenime. Sprendžiant kliūtis, sukuriamos galimybės kurti inovacijas ir kurti DI produktus su geresne patirtimi, kurie yra naudingi visiems. 
+DI sistemos turėtų būti kuriamos taip, kad įtrauktų ir įgalintų visus. Kurdami ir diegdami DI sistemas, duomenų mokslininkai ir DI kūrėjai nustato galimas sistemos kliūtis, dėl kurių žmonės gali būti netyčia atskirti, ir jas šalina. Pavyzdžiui, pasaulyje yra 1 milijardas žmonių su negalia. Tobulėjant DI, jie gali lengviau pasiekti įvairią informaciją ir naudotis galimybėmis kasdieniame gyvenime. Šalinant kliūtis atsiranda galimybių kurti naujoves ir DI produktus, kurie suteikia geresnę patirtį ir naudingi visiems. 
 
-> [🎥 Spauskite čia žiūrėti vaizdo įrašą: Įtrauktis DI srityje](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Spustelėkite čia ir peržiūrėkite vaizdo įrašą „Įtraukumas DI srityje“](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Saugumas ir privatumas
+### Saugumas ir privatumas 
 
-DI sistemos turi būti saugios ir gerbti žmonių privatumą. Žmonės mažiau pasitiki sistemomis, kurios kelia grėsmę jų privatumui, informacijos saugumui ar gyvybei. Treniruodami mašininio mokymosi modelius, mes remiamės duomenimis, kad gautume geriausius rezultatus. Tai darant, būtina atsižvelgti į duomenų kilmę ir vientisumą. Pavyzdžiui, ar duomenys buvo pateikti naudotojo ar viešai prieinami? Darbe su duomenimis svarbu kurti DI sistemas, galinčias apsaugoti konfidencialią informaciją ir atlaikyti atakas. DI plintant, privatumo apsauga ir svarbios asmeninės bei verslo informacijos saugumas tampa itin svarbūs ir sudėtingi. Privatumo ir duomenų saugumo klausimai reikalauja ypatingo dėmesio DI srityje, nes prieiga prie duomenų yra būtina, kad DI sistemos galėtų tiksliai ir informuotai prognozuoti ir priimti sprendimus apie žmones. 
+DI sistemos turi būti saugios ir gerbti žmonių privatumą. Žmonės mažiau pasitiki sistemomis, kurios kelia pavojų jų privatumui, informacijai ar gyvybei. Mokydami mašininio mokymosi modelius, geriausiems rezultatams pasiekti naudojame duomenis. Tai darydami turime atsižvelgti į duomenų kilmę ir vientisumą. Pavyzdžiui, ar duomenis pateikė naudotojas, ar jie buvo viešai prieinami? Be to, dirbant su duomenimis labai svarbu kurti DI sistemas, kurios apsaugotų konfidencialią informaciją ir būtų atsparios atakoms. DI vis labiau plintant, privatumo apsauga ir svarbios asmeninės bei verslo informacijos saugumas tampa vis svarbesni ir sudėtingesni. DI srityje privatumo ir duomenų saugumo klausimams būtina skirti ypač daug dėmesio, nes prieiga prie duomenų yra būtina tam, kad DI sistemos galėtų tiksliai ir pagrįstai prognozuoti bei priimti sprendimus apie žmones. 
 
-> [🎥 Spauskite čia žiūrėti vaizdo įrašą: Saugumas DI srityje](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Spustelėkite čia ir peržiūrėkite vaizdo įrašą „Saugumas DI srityje“](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Pramonės sektoriuje padarėme didelių pažangų privatumo ir saugumo srityje, kurias ženkliai paskatino tokie reglamentai kaip GDPR (Bendrasis duomenų apsaugos reglamentas).
-- Vis dėlto DI sistemose privalome pripažinti įtampą tarp poreikio turėti daugiau asmeninės informacijos, kad sistemos taptų asmeniškesnės ir veiksmingesnės, ir privatumo.
-- Kaip ir prisijungusių kompiuterių su internetu gimimo metu, dabar taip pat matome didelį saugumo problemų skaičiaus augimą, susijusį su DI.
-- Tuo pačiu metu mes matome, kaip DI naudojamas saugumui gerinti. Pavyzdžiui, dauguma modernių antivirusų šiandien veikdami naudoja DI euristikas.
-- Turime užtikrinti, kad mūsų duomenų mokslo procesai harmoningai derėtųsi su naujausiomis privatumo ir saugumo praktikomis.
+- Kaip pramonės šaka padarėme didelę pažangą privatumo ir saugumo srityje, daugiausia dėl tokių reglamentų kaip BDAR (Bendrasis duomenų apsaugos reglamentas). 
+- Tačiau DI sistemose turime pripažinti įtampą tarp poreikio rinkti daugiau asmens duomenų, kad sistemos būtų labiau pritaikytos asmeniui ir veiksmingesnės, ir privatumo apsaugos. 
+- Kaip ir atsiradus prie interneto prijungtiems kompiuteriams, taip ir dabar matome, kad DI susijusių saugumo problemų skaičius smarkiai auga. 
+- Kita vertus, matome, kad DI naudojamas saugumui gerinti. Pavyzdžiui, šiandien dauguma šiuolaikinių antivirusinių skaitytuvų veikia pasitelkdami DI euristiką. 
+- Turime užtikrinti, kad mūsų duomenų mokslo procesai darniai derėtų su naujausiomis privatumo ir saugumo praktikomis. 
 
 
 ### Skaidrumas
-DI sistemos turi būti suprantamos. Svarbi skaidrumo dalis yra paaiškinti DI sistemų ir jų sudedamųjų dalių elgesį. Glaudesnis DI sistemų supratimas reikalauja, kad suinteresuotos šalys suprastų, kaip ir kodėl jos veikia, kad galėtų nustatyti galimas našumo problemas, saugumo ir privatumo rūpesčius, šališkumus, atmetimo praktikas ar nepageidaujamus rezultatus. Mes taip pat manome, kad DI sistemų naudotojai turėtų būti sąžiningi ir atviri, kada, kodėl ir kaip jie nusprendžia jas diegti. Taip pat apie naudotų sistemų ribotumus. Pavyzdžiui, jei bankas naudoja DI sistemą remti vartotojų paskolų sprendimus, svarbu patikrinti rezultatus ir suprasti, kokie duomenys veikia sistemos rekomendacijas. Vyriausybės pradėjo reguliuoti DI įvairiose pramonės šakose, todėl duomenų mokslininkai ir organizacijos turi paaiškinti, ar DI sistema atitinka reguliavimo reikalavimus, ypač jei atsiranda nepageidaujamas rezultatas.
+DI sistemos turi būti suprantamos. Svarbi skaidrumo dalis yra DI sistemų ir jų komponentų veikimo paaiškinimas. Norint geriau suprasti DI sistemas, suinteresuotosios šalys turi suvokti, kaip ir kodėl jos veikia, kad galėtų nustatyti galimas veikimo problemas, saugos ir privatumo klausimus, šališkumą, atskirtį lemiančią praktiką ar nenumatytus rezultatus. Taip pat manome, kad DI sistemų naudotojai turėtų atvirai ir sąžiningai nurodyti, kada, kodėl ir kaip nusprendžia jas naudoti, taip pat informuoti apie naudojamų sistemų apribojimus. Pavyzdžiui, jei bankas naudoja DI sistemą sprendimams dėl vartojimo paskolų priimti, svarbu išnagrinėti rezultatus ir suprasti, kokie duomenys veikia sistemos rekomendacijas. Vyriausybės pradeda reguliuoti DI įvairiose pramonės šakose, todėl duomenų mokslininkai ir organizacijos turi paaiškinti, ar DI sistema atitinka reguliavimo reikalavimus, ypač kai pasiekiamas nepageidaujamas rezultatas. 
 
-> [🎥 Spauskite čia žiūrėti vaizdo įrašą: Skaidrumas DI srityje](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Spustelėkite čia ir peržiūrėkite vaizdo įrašą „Skaidrumas DI srityje“](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Kadangi DI sistemos yra tokios sudėtingos, sunku suprasti, kaip jos veikia, ir interpretuoti rezultatus.
-- Šis suvokimo trūkumas veikia tai, kaip šios sistemos yra valdomos, įgyvendinamos ir dokumentuojamos.
-- Dar svarbiau, šis supratimo trūkumas veikia sprendimus, priimamų remiantis gautais rezultatais.
+- DI sistemos yra tokios sudėtingos, kad sunku suprasti, kaip jos veikia, ir interpretuoti jų rezultatus. 
+- Šis supratimo trūkumas veikia tai, kaip šios sistemos valdomos, eksploatuojamos ir dokumentuojamos. 
+- Dar svarbiau, šis supratimo trūkumas veikia sprendimus, priimamus remiantis šių sistemų pateikiamais rezultatais. 
 
-### Atsakomybė
+### Atskaitomybė 
  
-Žmonės, kurie kuria ir diegia DI sistemas, turi būti atsakingi už savo sistemų veikimą. Atsakomybės būtinybė ypač svarbi su jautriomis technologijomis, tokiomis kaip veidų atpažinimas. Pastaruoju metu didėja paklausa veidų atpažinimo technologijai, ypač iš teisėsaugos institucijų, kurios mato šios technologijos potencialą, pavyzdžiui, ieškant dingusių vaikų. Tačiau šios technologijos potencialiai gali būti naudojamos vyriausybės siekiant kelti pavojų piliečių pagrindinėms laisvėms, pavyzdžiui, įgalinant nuolatinį konkrečių asmenų stebėjimą. Todėl duomenų mokslininkai ir organizacijos turi būti atsakingi už tai, kaip jų DI sistema veikia žmones ar visuomenę.
+DI sistemas projektuojantys ir diegiantys žmonės turi atsakyti už tai, kaip jų sistemos veikia. Atskaitomybė ypač svarbi naudojant jautrias technologijas, tokias kaip veido atpažinimas. Pastaruoju metu veido atpažinimo technologijos paklausa auga, ypač teisėsaugos institucijose, kurios mato galimybę ją naudoti, pavyzdžiui, dingusiems vaikams surasti. Tačiau vyriausybė galėtų šias technologijas panaudoti piliečių pagrindinėms laisvėms pažeisti, pavyzdžiui, sudaryti sąlygas nuolat stebėti konkrečius asmenis. Todėl duomenų mokslininkai ir organizacijos turi atsakyti už tai, kaip jų DI sistema veikia asmenis ar visuomenę.
 
-[![Pirmaujantis DI tyrėjas įspėja apie masinį stebėjimą naudojant veidų atpažinimą](../../../../translated_images/lt/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "„Microsoft“ požiūris į atsakingą DI")
+[![Žymus DI tyrėjas įspėja apie masinį stebėjimą naudojant veido atpažinimo technologiją](../../../../translated_images/lt/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Paspauskite paveikslėlį aukščiau, kad žiūrėtumėte vaizdo įrašą: Įspėjimai apie masinį stebėjimą veidų atpažinimo dėka
+> 🎥 Spustelėkite aukščiau esantį vaizdą ir peržiūrėkite vaizdo įrašą „Įspėjimai apie masinį stebėjimą naudojant veido atpažinimo technologiją“ 
 
-Galų gale viena didžiausių mūsų kartos klausimų, kaip pirmosios kartos, diegiančios DI visuomenėje, yra tai, kaip užtikrinti, kad kompiuteriai liktų atsakingi žmonėms ir kaip užtikrinti, kad kompiuterius kuriančios žmonės liktų atsakingi visiems kitiems.
+Galiausiai vienas svarbiausių mūsų kartos, pirmosios kartos, įvedančios DI į visuomenę, klausimų yra tai, kaip užtikrinti, kad kompiuteriai liktų atskaitingi žmonėms, o kompiuterius kuriantys žmonės būtų atskaitingi visiems kitiems.
 
-## Poveikio vertinimas
+## Poveikio vertinimas 
 
-Prieš treniruojant mašininio mokymosi modelį, svarbu atlikti poveikio vertinimą, kad būtų suprasta DI sistemos paskirtis; koks yra numatytas naudojimas; kur ji bus diegiama; ir kas sąveikaus su sistema. Tai padeda peržiūrėtojams ar testuotojams įvertinti sistemą ir žinoti, kokius veiksnius reikia atsižvelgti nustatant galimas rizikas ir numatomas pasekmes.
+Prieš mokant mašininio mokymosi modelį svarbu atlikti poveikio vertinimą ir išsiaiškinti DI sistemos paskirtį, numatytą naudojimą, diegimo vietą ir tai, kas sąveikaus su sistema. Tai padeda sistemą vertinanti(ems) arba bandantiems asmenims nustatyti, į kokius veiksnius reikia atsižvelgti vertinant galimą riziką ir numatomas pasekmes.
 
-Poveikio vertinimo metu reikėtų sutelkti dėmesį į šias sritis:
+Atliekant poveikio vertinimą daugiausia dėmesio reikėtų skirti šioms sritims:
 
-* **Neigiamas poveikis asmenims**. Būtina žinoti apie bet kokius apribojimus ar reikalavimus, palaikomą ar nepalaikomą naudojimą arba žinomus sistemos atlikimo apribojimus, kad sistema nebūtų naudojama būdu, galinčiu pakenkti asmenims.
-* **Duomenų reikalavimai**. Supratimas, kaip ir kur sistema naudos duomenis, leidžia peržiūrėtojams įvertinti bet kokius duomenų reikalavimus, kurių reikia laikytis (pvz., GDPR ar HIPAA duomenų reglamentus). Taip pat reikėtų įvertinti, ar duomenų šaltinis ir kiekis yra pakankamas treniruotei.
-* **Santrauka apie poveikį**. Surinkite galimų žalos atvejų, kurie gali kilti naudojant sistemą, sąrašą. Per visą ML gyvavimo ciklą peržiūrėkite, ar identifikuotos problemos yra sumažinamos arba sprendžiamos.
-* **Taikytini tikslai** kiekvienam iš šešių pagrindinių principų. Įvertinkite, ar principų tikslai yra pasiekti ir ar yra spragų.
+* **Neigiamas poveikis asmenims**.  Norint užtikrinti, kad sistema nebūtų naudojama taip, jog galėtų pakenkti asmenims, labai svarbu žinoti visus naudojimo apribojimus ar reikalavimus, nepalaikomus naudojimo būdus ir žinomus veiksnius, trukdančius sistemai veikti.
+* **Duomenų reikalavimai**.  Supratimas, kaip ir kur sistema naudos duomenis, leidžia vertintojams išsiaiškinti, į kokius duomenų reikalavimus reikėtų atsižvelgti, (pvz., BDAR arba HIPAA duomenų reglamentus). Be to, įvertinkite, ar duomenų šaltinis ir jų kiekis yra tinkami modelio mokymui.
+* **Poveikio santrauka**.  Sudarykite galimų žalingų pasekmių, kurias galėtų sukelti sistemos naudojimas, sąrašą. Per visą mašininio mokymosi gyvavimo ciklą tikrinkite, ar nustatytos problemos yra sušvelnintos arba išspręstos.
+* **Taikomi tikslai** kiekvienam iš šešių pagrindinių principų. Įvertinkite, ar įgyvendinami kiekvieno principo tikslai ir ar yra spragų.
 
 
-## Debug'inimas su atsakingu DI  
+## Derinimas taikant atsakingojo DI principus  
 
-Panašiai kaip ir programų klaidų taisymas (debug'inimas), DI sistemos debug'inimas yra būtinas procesas, skirtas identifikuoti ir išspręsti problemas sistemoje. Daugelis veiksnių gali paveikti modelio neveikimą pagal lūkesčius ar atsakingumo principus. Dauguma tradicinių modelių našumo metrikų yra kiekybiniai agregatai, kurie nepakanka analizuoti, kaip modelis pažeidžia atsakingo DI principus. Be to, mašininio mokymosi modelis yra juodoji dėžė, todėl sunku suprasti, kas lemia jo rezultatą ar paaiškinti klaidas. Vėliau šiame kurse sužinosime, kaip naudotis Atsakingo DI informacijos suvestine, kuri padeda debug'inti DI sistemas. Ši suvestinė suteikia visapusišką įrankį duomenų mokslininkams ir DI kūrėjams atlikti:
+Kaip ir derinant programinę įrangą, DI sistemos derinimas yra būtinas procesas, padedantis nustatyti ir pašalinti sistemos problemas. Yra daug veiksnių, dėl kurių modelis gali veikti ne taip, kaip tikėtasi, arba neatsakingai. Dauguma tradicinių modelio veikimo metrikų yra kiekybiniai bendrieji modelio veikimo rodikliai, kurių nepakanka norint išanalizuoti, kaip modelis pažeidžia atsakingojo DI principus. Be to, mašininio mokymosi modelis yra „juodoji dėžė“, todėl sunku suprasti, kas lemia jo rezultatus, arba paaiškinti, kodėl jis suklydo. Vėliau šiame kurse sužinosime, kaip naudoti atsakingojo DI ataskaitų sritį DI sistemoms derinti. Ši ataskaitų sritis yra išsamus įrankis, kuriuo duomenų mokslininkai ir DI kūrėjai gali atlikti:
 
-* **Klaidų analizę**. Norint nustatyti modelio klaidų pasiskirstymą, galintį įtakoti sistemos teisingumą ar patikimumą.
-* **Modelio apžvalgą**. Norint aptikti, kur duomenų grupėse yra skirtumų modelio veikime.
-* **Duomenų analizę**. Norint suprasti duomenų pasiskirstymą ir identifikuoti galimus šališkumus, galinčius sukelti teisingumo, įtraukties ir patikimumo problemas.
-* **Modelio interpretuojamumą**. Norint suprasti, kas veikia ar įtakoja modelio prognozes. Tai padeda paaiškinti modelio elgesį, kas yra svarbu skaidrumui ir atsakomybei.
+* **Klaidų analizę**.  Nustatyti modelio klaidų pasiskirstymą, galintį paveikti sistemos teisingumą arba patikimumą.
+* **Modelio apžvalgą**. Nustatyti, kuriuose duomenų pogrupiuose skiriasi modelio veikimo rezultatai.
+* **Duomenų analizę**.  Suprasti duomenų pasiskirstymą ir nustatyti galimą duomenų šališkumą, galintį sukelti teisingumo, įtraukumo ir patikimumo problemų.
+* **Modelio interpretavimą**. Suprasti, kas veikia arba daro įtaką modelio prognozėms. Tai padeda paaiškinti modelio veikimą, o tai svarbu skaidrumui ir atskaitomybei.
 
 
 ## 🚀 Iššūkis 
  
-Siekdami išvengti žalos atsiradimo iš karto turėtume:
+Kad žala apskritai neatsirastų, turėtume: 
 
-- turėti įvairių kilmių ir perspektyvų žmones, dirbančius su sistemomis.
-- investuoti į duomenų rinkinius, atspindinčius mūsų visuomenės įvairovę.
-- tobulinti metodus per visą mašininio mokymosi gyvavimo ciklą, skirtus nepilnavertiško DI aptikimui ir taisymui, kai to reikia.
+- užtikrinti, kad sistemas kuriantys žmonės turėtų įvairios patirties ir požiūrių 
+- investuoti į duomenų rinkinius, atspindinčius mūsų visuomenės įvairovę 
+- visame mašininio mokymosi gyvavimo cikle kurti geresnius metodus neatsakingam DI aptikti ir ištaisyti, kai jis pasitaiko 
 
-Pagalvokite apie realaus gyvenimo situacijas, kuriose modelio nepatikimumas aiškiai matomas kuriant ir naudojant modelį. Ką dar reikėtų apsvarstyti?
+Pagalvokite apie realaus gyvenimo scenarijus, kuriuose modelio nepatikimumas akivaizdus jį kuriant ir naudojant. Į ką dar turėtume atsižvelgti? 
 
-## [Baigiamoji viktorina](https://ff-quizzes.netlify.app/en/ml/)
+## [Po paskaitos atliekama viktorina](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Peržiūra ir savarankiškas mokymasis  
+## Apžvalga ir savarankiškas mokymasis 
  
-Šioje pamokoje jūs sužinojote pagrindinius teisingumo ir neteisingumo mašininiame mokyme principus.  
+Šioje pamokoje sužinojote mašininio mokymosi teisingumo ir neteisingumo sampratų pagrindus.  
  
-Peržiūrėkite šią dirbtuvę, kad giliau įsigilintumėte į temas: 
+Peržiūrėkite šį seminarą ir išsamiau susipažinkite su temomis: 
 
-- Siekdami atsakingo DI: Principų įgyvendinimas, autorių Besmira Nushi, Mehrnoosh Sameki ir Amit Sharma
+- Atsakingojo DI link: principų taikymas praktikoje. Autoriai: Besmira Nushi, Mehrnoosh Sameki ir Amit Sharma
 
-[![Atsakingo DI rinkinys: Atviro kodo sistema atsakingam DI kūrimui](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "Atsakingo DI rinkinys: Atviro kodo sistema atsakingam DI kūrimui")
+[![Atsakingo DI įrankių rinkinys: atvirojo kodo sistema atsakingam DI kurti](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Spustelėkite viršutinį paveikslėlį, jei norite peržiūrėti vaizdo įrašą: RAI Toolbox: Atviro kodo sistema atsakingam DI kūrimui, autoriai Besmira Nushi, Mehrnoosh Sameki ir Amit Sharma
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą „RAI Toolbox: atvirojo kodo sistema atsakingam DI kurti“, kurį pristato Besmira Nushi, Mehrnoosh Sameki ir Amit Sharma
 
-Taip pat skaitykite:
+Taip pat skaitykite: 
 
-- „Microsoft“ atsakingo DI išteklių centras: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
+- „Microsoft“ atsakingo DI išteklių centras: [Atsakingo DI ištekliai – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- „Microsoft“ FATE tyrimų grupė: [FATE: Teisingumas, Atsakomybė, Skaidrumas ir Etika DI srityje – Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- „Microsoft“ FATE tyrimų grupė: [FATE: teisingumas, atskaitomybė, skaidrumas ir etika dirbtinio intelekto srityje – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
-Atsakingo DI rinkinys:
+RAI Toolbox: 
 
-- [Atsakingo DI rinkinio „GitHub“ saugykla](https://github.com/microsoft/responsible-ai-toolbox)
+- [Atsakingo DI įrankių rinkinio „GitHub“ saugykla](https://github.com/microsoft/responsible-ai-toolbox)
 
-Skaitykite apie „Azure Machine Learning“ įrankius, skirtus užtikrinti teisingumą:
+Sužinokite apie „Azure Machine Learning“ įrankius teisingumui užtikrinti:
 
-- [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott)
+- [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 
 ## Užduotis
 
-[Išbandykite Atsakingo DI rinkinį](assignment.md)
+[Susipažinkite su RAI Toolbox](assignment.md)
 
 ---
 

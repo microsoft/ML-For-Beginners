@@ -1,26 +1,28 @@
-# Készíts egy webalkalmazást az ML modelled használatához
+# Készíts webalkalmazást ML-modelled használatához
 
-A tananyag ezen részében egy alkalmazott gépi tanulási témával ismerkedhetsz meg: hogyan lehet a Scikit-learn modelledet fájlként elmenteni, amelyet egy webalkalmazásban használhatsz előrejelzések készítésére. Miután a modellt elmentetted, megtanulod, hogyan használd egy Flask-ben épített webalkalmazásban. Először létrehozol egy modellt egy olyan adathalmaz alapján, amely UFO-észlelésekről szól! Ezután építesz egy webalkalmazást, amely lehetővé teszi, hogy megadj egy másodpercértéket, valamint egy szélességi és hosszúsági koordinátát, hogy előre jelezd, melyik ország jelentett UFO-észlelést.
+A tananyag ezen részében egy alkalmazott gépi tanulási témával ismerkedhetsz meg: hogyan mentsd el a Scikit-learn-modelledet olyan fájlként, amely webalkalmazásban előrejelzések készítésére használható. Miután elmentetted a modellt, megtanulod, hogyan használhatod egy Flaskkel készített webalkalmazásban. Először egy, az UFO-észlelésekről szóló adatok felhasználásával modellt készítesz! Ezután olyan webalkalmazást készítesz, amelybe megadhatod a másodpercek számát, valamint egy földrajzi szélességi és hosszúsági értéket, hogy előrejelezze, melyik országból jelentettek UFO-észlelést.
 
-![UFO Parkolás](../../../3-Web-App/images/ufo.jpg)
+![UFO-parkoló](../../../translated_images/hu/ufo.9e787f5161da9d4d.webp)
 
-Fotó: <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> az <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> oldalán
+A fénykép készítője <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> az <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
-## Leckék
+## Tananyagok
 
 1. [Webalkalmazás készítése](1-Web-App/README.md)
 
 ## Köszönetnyilvánítás
 
-A "Webalkalmazás készítése" leckét ♥️-vel írta [Jen Looper](https://twitter.com/jenlooper).
+A „Webalkalmazás készítése” című leckét ♥️ írta [Jen Looper](https://twitter.com/jenlooper).
 
-♥️ A kvízeket Rohan Raj írta.
+♥️ A kvízeket Rohan Raj készítette.
 
-Az adathalmaz a [Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings) oldalról származik.
+Az adatkészlet a National UFO Reporting Centernek bejelentett UFO-észleléseket tartalmazza (NUFORC). Eredetileg a következő oldalon tették közzé: [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) (archivált példány), és ez a tároló is tartalmazza a következő néven: [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-A webalkalmazás architektúráját részben [ez a cikk](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) és [ez a repo](https://github.com/abhinavsagar/machine-learning-deployment) javasolta, amelyet Abhinav Sagar készített.
+A webalkalmazás architektúráját részben az ő munkája ihlette: [Abhinav Sagar](https://github.com/abhinavsagar).
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

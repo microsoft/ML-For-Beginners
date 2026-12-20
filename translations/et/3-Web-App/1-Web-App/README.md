@@ -1,58 +1,58 @@
-# Ehita veebirakendus ML-mudeli kasutamiseks
+# ML-mudeli kasutamiseks veebirakenduse loomine
 
-Selles tunnis treenid ML-mudelit andmekogumiga, mis on täiesti teistsugune: _UFO-vaatlused viimase sajandi jooksul_, pärinedes NUFORC-i andmebaasist.
+Selles õppetunnis treenid ML-mudeli andmestikul, mis on tõeliselt teispoolne: _viimase sajandi jooksul tehtud UFO-vaatlused_, pärinevad NUFORC-i andmebaasist.
 
 Sa õpid:
 
-- Kuidas 'marineerida' treenitud mudelit
-- Kuidas kasutada seda mudelit Flaski rakenduses
+- kuidas treenitud mudel pickle-failina salvestada
+- kuidas seda mudelit Flaski rakenduses kasutada
 
-Jätkame sülearvutite kasutamist andmete puhastamiseks ja mudeli treenimiseks, kuid võid protsessi viia sammu võrra kaugemale, uurides mudeli kasutamist "metsikus looduses", nii öelda: veebirakenduses.
+Jätkame märkmike kasutamist andmete puhastamiseks ja mudeli treenimiseks, kuid võid minna protsessiga sammu võrra edasi ja uurida, kuidas kasutada mudelit „päris maailmas” ehk veebirakenduses.
 
-Selleks pead ehitama veebirakenduse, kasutades Flaski.
+Selleks pead looma Flaski abil veebirakenduse.
 
-## [Loengu-eelne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
 ## Rakenduse loomine
 
-Masinõppe mudelite tarbimiseks veebirakenduste loomiseks on mitmeid viise. Sinu veebiarhitektuur võib mõjutada mudeli treenimise viisi. Kujuta ette, et töötad ettevõttes, kus andmeteaduse meeskond on treeninud mudeli, mida nad soovivad rakenduses kasutada.
+Masinõppemudelite kasutamiseks veebirakendustes on mitu võimalust. Veebirakenduse arhitektuur võib mõjutada seda, kuidas mudel treenitakse. Kujuta ette, et töötad ettevõttes, kus andmeteaduse rühm on treeninud mudeli, mida soovitakse rakenduses kasutada.
 
-### Mõtteainet
+### Kaalutlused
 
-On mitmeid küsimusi, mida pead endalt küsima:
+Peaksid endalt küsima mitu küsimust:
 
-- **Kas see on veebirakendus või mobiilirakendus?** Kui ehitad mobiilirakendust või vajad mudelit IoT kontekstis, võid kasutada [TensorFlow Lite](https://www.tensorflow.org/lite/) ja kasutada mudelit Androidi või iOS-i rakenduses.
-- **Kus mudel asub?** Pilves või kohapeal?
-- **Võimalus töötada võrguühenduseta.** Kas rakendus peab töötama võrguühenduseta?
+- **Kas see on veebi- või mobiilirakendus?** Kui lood mobiilirakendust või pead kasutama mudelit asjade interneti kontekstis, võid kasutada [TensorFlow Lite'i](https://www.tensorflow.org/lite/) ja kasutada mudelit Androidi või iOS-i rakenduses.
+- **Kus mudel asub?** Kas pilves või kohapeal?
+- **Võrguühenduseta kasutamine.** Kas rakendus peab töötama võrguühenduseta?
 - **Millist tehnoloogiat kasutati mudeli treenimiseks?** Valitud tehnoloogia võib mõjutada vajalikke tööriistu.
-    - **TensorFlow kasutamine.** Kui treenid mudelit TensorFlow abil, pakub see ökosüsteem võimalust konverteerida TensorFlow mudel veebirakenduses kasutamiseks, kasutades [TensorFlow.js](https://www.tensorflow.org/js/).
-    - **PyTorch kasutamine.** Kui ehitad mudelit, kasutades sellist teeki nagu [PyTorch](https://pytorch.org/), on sul võimalus eksportida see [ONNX](https://onnx.ai/) (Open Neural Network Exchange) formaadis JavaScripti veebirakenduste jaoks, mis saavad kasutada [Onnx Runtime](https://www.onnxruntime.ai/). Seda võimalust uuritakse tulevases tunnis Scikit-learniga treenitud mudeli jaoks.
-    - **Lobe.ai või Azure Custom Vision kasutamine.** Kui kasutad ML SaaS (tarkvara teenusena) süsteemi, nagu [Lobe.ai](https://lobe.ai/) või [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) mudeli treenimiseks, pakub selline tarkvara viise mudeli eksportimiseks mitmetele platvormidele, sealhulgas kohandatud API loomist, mida saab pilves päringuteks kasutada.
+    - **TensorFlow kasutamine.** Kui treenid mudelit näiteks TensorFlow abil, võimaldab see ökosüsteem teisendada TensorFlow mudeli veebirakenduses kasutamiseks, kasutades [TensorFlow.js-i](https://www.tensorflow.org/js/).
+    - **PyTorchi kasutamine.** Kui lood mudelit teegi abil, näiteks [PyTorch](https://pytorch.org/), saad selle eksportida [ONNX](https://onnx.ai/) (Open Neural Network Exchange'i) vormingus, et kasutada seda JavaScripti veebirakendustes, mis saavad kasutada [Onnx Runtime'i](https://www.onnxruntime.ai/). Seda võimalust käsitletakse tulevases õppetunnis Scikit-learniga treenitud mudeli näitel.
+    - **Lobe.ai või Azure Custom Visioni kasutamine.** Kui kasutad masinõppe tarkvara teenusena (ML SaaS) (tarkvara teenusena) süsteemi, näiteks [Lobe.ai-d](https://lobe.ai/) või [Azure Custom Visioni](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) mudeli treenimiseks, pakub selline tarkvara võimalusi mudeli eksportimiseks mitmele platvormile, sealhulgas kohandatud API loomiseks, mida sinu veebirakendus saab pilves pärida.
 
-Sul on ka võimalus ehitada terve Flaski veebirakendus, mis suudab ise mudelit veebibrauseris treenida. Seda saab teha ka JavaScripti kontekstis, kasutades TensorFlow.js-i.
+Samuti saad luua terve Flaski veebirakenduse, mis suudab mudelit veebibrauseris ise treenida. Seda saab teha ka JavaScripti kontekstis, kasutades TensorFlow.js-i.
 
-Meie eesmärkide jaoks, kuna oleme töötanud Pythonil põhinevate sülearvutitega, uurime samme, mida pead tegema, et eksportida treenitud mudel sellisest sülearvutist Pythonil ehitatud veebirakenduse jaoks loetavasse formaati.
+Kuna oleme töötanud Pythonil põhinevate märkmikega, uurime siin, mida tuleb teha treenitud mudeli eksportimiseks märkmikust vormingusse, mida saab lugeda Pythoniga loodud veebirakendus.
 
-## Tööriist
+## Tööriistad
 
-Selle ülesande jaoks vajad kahte tööriista: Flaski ja Pickle'it, mis mõlemad töötavad Pythonis.
+Selle ülesande jaoks vajad kahte Pythonis töötavat tööriista: Flaski ja Pickle'it.
 
-✅ Mis on [Flask](https://palletsprojects.com/p/flask/)? Selle loojate poolt defineeritud kui 'mikro-raamistik', pakub Flask veebiraamistike põhifunktsioone, kasutades Pythonit ja mallimootorit veebilehtede loomiseks. Vaata [seda õppe moodulit](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott), et harjutada Flaskiga ehitamist.
+✅ Mis on [Flask](https://palletsprojects.com/p/flask/)? Selle loojad nimetavad Flaski „mikroraamistikuks”. See pakub Pythoni ja mallimootori abil veebiraamistike põhifunktsioone ning võimaldab veebilehti luua. Vaata [seda Learn moodulit](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) ja harjuta Flaskiga rakenduste loomist.
 
-✅ Mis on [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 on Pythoni moodul, mis serialiseerib ja deserialiseerib Pythoni objektistruktuuri. Kui 'marineerid' mudelit, serialiseerid või lamedad selle struktuuri veebis kasutamiseks. Ole ettevaatlik: Pickle ei ole olemuselt turvaline, seega ole ettevaatlik, kui sind kutsutakse faili 'lahti marineerima'. Marineeritud failil on järelliide `.pkl`.
+✅ Mis on [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 on Pythoni moodul Pythoni objektistruktuuri serialiseerimiseks ja deserialiseerimiseks. Mudeli pickle-failina salvestamisel serialiseerid ehk tasandad selle struktuuri veebis kasutamiseks. Ole ettevaatlik: Pickle pole olemuslikult turvaline, seega ole ettevaatlik, kui sul palutakse fail pickle-failist taastada. Pickle-faili laiend on `.pkl`.
 
-## Harjutus - puhasta oma andmed
+## Harjutus – puhasta oma andmed
 
-Selles tunnis kasutad andmeid 80 000 UFO-vaatlusest, mis on kogutud [NUFORC](https://nuforc.org) (Riiklik UFO-raportite keskus) poolt. Need andmed sisaldavad huvitavaid kirjeldusi UFO-vaatlustest, näiteks:
+Selles õppetunnis kasutad 80 000 UFO-vaatluse andmeid, mille kogus [NUFORC](https://nuforc.org) (National UFO Reporting Center). Nendes andmetes on UFO-vaatluste kohta huvitavaid kirjeldusi, näiteks:
 
-- **Pikk näite kirjeldus.** "Mees ilmub valguskiirest, mis paistab öösel rohtunud väljal, ja jookseb Texas Instrumentsi parklat suunas."
-- **Lühike näite kirjeldus.** "tuled jälitasid meid."
+- **Pikk näidiskirjeldus.** „Mees väljub valguskiirest, mis valgustab öösel rohtunud välja, ning jookseb Texas Instrumentsi parkla poole.”
+- **Lühike näidiskirjeldus.** „Tuled ajasid meid taga.”
 
-[ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) tabel sisaldab veerge `city`, `state` ja `country`, kus vaatlus toimus, objekti `shape` ning selle `latitude` ja `longitude`.
+Tabel [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) sisaldab UFO-vaatlust kirjeldavaid veerge, näiteks `city`, `state` ja `country` vaatluskohta, objekti `shape` ning selle `latitude` ja `longitude`.
 
-Kaasaolevas tühjas [sülearvutis](notebook.ipynb):
+Selles õppetunnis oleva tühja [märkmiku](notebook.ipynb) abil:
 
-1. impordi `pandas`, `matplotlib` ja `numpy`, nagu tegid eelnevates tundides, ning impordi ufode tabel. Võid vaadata näidisandmekogumit:
+1. impordi `pandas`, `matplotlib`ja `numpy` nagu tegid eelmistes õppetundides, ning impordi ufos-arvutustabel. Võid tutvuda näidisandmestikuga:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ Kaasaolevas tühjas [sülearvutis](notebook.ipynb):
     ufos.head()
     ```
 
-1. Konverteeri ufode andmed väiksemaks andmeraamiks värskete pealkirjadega. Kontrolli unikaalseid väärtusi `Country` väljal.
+1. Teisenda ufos-andmed väikeseks uute veerunimedega andmeraamiks. Kontrolli välja kordumatuid väärtusi `Country` .
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,19 +70,19 @@ Kaasaolevas tühjas [sülearvutis](notebook.ipynb):
     ufos.Country.unique()
     ```
 
-1. Nüüd saad vähendada andmete hulka, millega pead tegelema, eemaldades kõik nullväärtused ja importides ainult vaatlused, mis kestavad 1-60 sekundit:
+1. Nüüd saad vähendada töödeldavate andmete hulka, jättes välja kõik puuduvate väärtustega read ja importides ainult 1–60 sekundi pikkused vaatlused:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
     ufos.info()
     ```
 
-1. Impordi Scikit-learn'i `LabelEncoder` teek, et konverteerida riikide tekstiväärtused numbriteks:
+1. Impordi Scikit-learni `LabelEncoder` teek, et teisendada riikide tekstväärtused arvudeks:
 
-    ✅ LabelEncoder kodeerib andmeid tähestikulises järjekorras
+    ✅ LabelEncoder kodeerib andmed tähestikulises järjekorras
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -103,11 +103,11 @@ Kaasaolevas tühjas [sülearvutis](notebook.ipynb):
     24	3.0		3		51.783333	-0.783333
     ```
 
-## Harjutus - ehita oma mudel
+## Harjutus – loo oma mudel
 
-Nüüd saad valmistuda mudeli treenimiseks, jagades andmed treening- ja testimisgruppi.
+Nüüd saad mudeli treenimiseks valmistuda, jagades andmed treening- ja testimisrühmaks.
 
-1. Vali kolm funktsiooni, mille põhjal soovid mudelit treenida, kui oma X vektor, ja y vektoriks saab `Country`. Soovid sisestada `Seconds`, `Latitude` ja `Longitude` ning saada riigi ID-d tagastamiseks.
+1. Vali kolm tunnust, mille põhjal soovid treenida, ja määra need X-vektoriks; y-vektoriks saab `Country`. Sisendina peaks saama anda `Seconds`, `Latitude` ja `Longitude` ning vastuseks saada riigi ID.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -120,12 +120,12 @@ Nüüd saad valmistuda mudeli treenimiseks, jagades andmed treening- ja testimis
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
     ```
 
-1. Treeni oma mudel logistilise regressiooni abil:
+1. Treeni mudelit logistilise regressiooni abil:
 
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -134,32 +134,38 @@ Nüüd saad valmistuda mudeli treenimiseks, jagades andmed treening- ja testimis
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-Täpsus pole halb **(umbes 95%)**, mis pole üllatav, kuna `Country` ja `Latitude/Longitude` korreleeruvad.
+Täpsus pole halb **(umbes 95%)**, mis pole üllatav, sest `Country` ja `Latitude/Longitude` on omavahel korrelatsioonis.
 
-Loodud mudel pole väga revolutsiooniline, kuna peaksid suutma `Country` tuletada selle `Latitude` ja `Longitude` põhjal, kuid see on hea harjutus, et proovida treenida toorandmetest, mida oled puhastanud, eksportinud ja seejärel kasutada seda mudelit veebirakenduses.
+Loodud mudel pole kuigi uudne, sest peaksid suutma `Country` järeldada `Latitude` põhjal `Longitude`, kuid see on hea harjutus puhastatud ja eksporditud algandmete põhjal mudeli treenimiseks ning seejärel mudeli kasutamiseks veebirakenduses.
 
-## Harjutus - 'marineeri' oma mudel
+## Harjutus – salvesta oma mudel pickle-failina
 
-Nüüd on aeg oma mudel _marineerida_! Seda saad teha mõne koodirea abil. Kui see on _marineeritud_, laadi oma marineeritud mudel ja testi seda näidisandmete massiivi vastu, mis sisaldab väärtusi sekundite, laius- ja pikkuskraadi kohta.
+Nüüd on aeg _pickle-failina salvestada_ oma mudel.! Selleks piisab mõnest koodireast. Kui see on _pickle-failina salvestatud_, , laadi pickle-failist mudel ja testi seda näidisandmemassiiviga, mis sisaldab sekundite, laiuskraadi ja pikkuskraadi väärtusi,
 
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
-Mudel tagastab **'3'**, mis on Ühendkuningriigi riigikood. Hämmastav! 👽
+Mudel tagastab **'3'**, mis on Ühendkuningriigi riigikood. Päris metsik!! 👽
 
-## Harjutus - ehita Flaski rakendus
+Laadi ainult enda loodud või usaldusväärsest allikast saadud pickle-faili: selle laadimine võib käivitada Pythoni koodi. Treeni ja salvesta mudel samas Pythoni keskkonnas, mida kasutad Flaski jaoks, et teekide versioonid ühtiksid.
 
-Nüüd saad ehitada Flaski rakenduse, et kutsuda oma mudelit ja tagastada sarnaseid tulemusi, kuid visuaalselt meeldivamal viisil.
+> **Kasuta seda ainult kohaliku õppe-eesmärgilise näidisena.** Rakendus määrab `debug=False`, kuid Flaski sisseehitatud arendusserver on mõeldud siiski kohalikuks harjutamiseks, mitte tootmiskeskkonda. Ära tee seda avalikult kättesaadavaks; juurutamisel järgi [Flaski tootmiskeskkonna juhiseid](https://flask.palletsprojects.com/en/stable/deploying/).
 
-1. Alusta kausta **web-app** loomisega _notebook.ipynb_ faili kõrvale, kus asub sinu _ufo-model.pkl_ fail.
+## Harjutus – loo Flaski rakendus
 
-1. Loo sellesse kausta veel kolm kausta: **static**, mille sees on kaust **css**, ja **templates**. Sul peaks nüüd olema järgmised failid ja kataloogid:
+Nüüd saad luua Flaski rakenduse, mis kutsub sinu mudelit ja tagastab sarnaseid tulemusi, kuid visuaalselt meeldivamal kujul.
+
+1. Alusta kausta loomisega nimega **web-app** faili _notebook.ipynb_ kõrvale, kus asub sinu _ufo-model.pkl_ fail.
+
+1. Loo sellesse kausta veel kolm kausta: **static**, koos kaustaga **css** selle sees ja **templates**. Nüüd peaksid sul olema järgmised failid ja kataloogid:
 
     ```output
     web-app/
@@ -170,9 +176,13 @@ Nüüd saad ehitada Flaski rakenduse, et kutsuda oma mudelit ja tagastada sarnas
     ufo-model.pkl
     ```
 
-    ✅ Vaata lahenduse kausta, et näha valmis rakenduse vaadet
+    ✅ Vaata valminud rakenduse nägemiseks lahenduse kausta
 
-1. Esimene fail, mida _web-app_ kaustas luua, on **requirements.txt** fail. Nagu _package.json_ JavaScripti rakenduses, loetleb see fail rakenduse jaoks vajalikud sõltuvused. Lisa **requirements.txt** faili read:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. Esimene fail, mis tuleb luua _web-app_ kausta, on fail **requirements.txt** . Nagu _package.json_ JavaScripti rakenduses, loetleb see fail rakenduse sõltuvused. Lisa faili **requirements.txt** järgmised read:
 
     ```text
     scikit-learn
@@ -181,25 +191,25 @@ Nüüd saad ehitada Flaski rakenduse, et kutsuda oma mudelit ja tagastada sarnas
     flask
     ```
 
-1. Nüüd käivita see fail, liikudes _web-app_ kausta:
+1. Nüüd käivita see fail, liikudes kataloogi _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. Oma terminalis kirjuta `pip install`, et installida _requirements.txt_ failis loetletud teegid:
+1. Sisesta terminalis käsk `pip install`, et installida failis _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Nüüd oled valmis looma veel kolm faili, et rakendus lõpetada:
+1. loetletud teegid.
 
     1. Loo **app.py** juurkausta.
-    2. Loo **index.html** _templates_ kataloogi.
-    3. Loo **styles.css** _static/css_ kataloogi.
+    2. Loo **index.html** kausta _templates_ .
+    3. Loo **styles.css** kausta _static/css_ .
 
-1. Täienda _styles.css_ faili mõne stiiliga:
+1. Lisa _styles.css_ faili mõni laadireegel:
 
     ```css
     body {
@@ -233,7 +243,7 @@ Nüüd saad ehitada Flaski rakenduse, et kutsuda oma mudelit ja tagastada sarnas
     }
     ```
 
-1. Järgmisena täienda _index.html_ faili:
+1. Järgmisena koosta _index.html_ fail:
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +262,9 @@ Nüüd saad ehitada Flaski rakenduse, et kutsuda oma mudelit ja tagastada sarnas
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +278,30 @@ Nüüd saad ehitada Flaski rakenduse, et kutsuda oma mudelit ja tagastada sarnas
     </html>
     ```
 
-    Vaata selle faili mallindust. Pane tähele 'vuntside' süntaksit ümber muutujate, mille rakendus esitab, nagu ennustuse tekst: `{{}}`. Seal on ka vorm, mis postitab ennustuse `/predict` marsruudile.
+    Vaata selle faili mallide kasutamist. Pane tähele muutujate ümber olevat „vuntsidega” süntaksit, näiteks ennustusteksti puhul, mille rakendus lisab: `{{}}`. Lisaks on seal vorm, mis saadab ennustuse `/predict` marsruudile.
 
-    Lõpuks oled valmis ehitama Python-faili, mis juhib mudeli tarbimist ja ennustuste kuvamist:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. Lisa `app.py` faili:
+1. Faili `app.py` lisa:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +311,29 @@ Nüüd saad ehitada Flaski rakenduse, et kutsuda oma mudelit ja tagastada sarnas
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,45 +346,50 @@ Nüüd saad ehitada Flaski rakenduse, et kutsuda oma mudelit ja tagastada sarnas
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Näpunäide: kui lisad [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) Flaski veebirakenduse käivitamisel, kajastuvad kõik muudatused, mida teed oma rakenduses, kohe, ilma et peaksid serverit taaskäivitama. Ole ettevaatlik! Ära luba seda režiimi tootmisrakenduses.
+    > 💡 Nõuanne: jäta selle näite puhul silumisrežiim välja. Flaski sisseehitatud server on mõeldud kohalikuks õppimiseks, mitte tootmiskeskkonnas majutamiseks.
 
-Kui käivitad `python app.py` või `python3 app.py` - sinu veebiserver käivitub kohapeal ja saad täita lühikese vormi, et saada vastus oma põletavale küsimusele UFO-vaatluste kohta!
+Kui käivitad `python app.py` või `python3 app.py` — käivitub sinu veebiserver kohapeal ning saad täita lühikese vormi, et saada vastus põletavale küsimusele, kus UFO-sid on nähtud!
 
-Enne seda vaata `app.py` osi:
+Enne seda vaatame, millest koosneb `app.py`:
 
-1. Kõigepealt laaditakse sõltuvused ja rakendus käivitub.
+1. Esmalt laaditakse sõltuvused ja käivitatakse rakendus.
 1. Seejärel imporditakse mudel.
-1. Seejärel renderdatakse index.html kodumarsruudil.
+1. Seejärel renderdatakse avalehe marsruudil index.html.
 
-`/predict` marsruudil juhtub mitu asja, kui vorm postitatakse:
+Marsruudil `/predict` juhtub vormi saatmisel mitu asja:
 
-1. Vormimuutujad kogutakse ja konverteeritakse numpy massiiviks. Seejärel saadetakse need mudelile ja tagastatakse ennustus.
-2. Riigid, mida soovime kuvada, renderdatakse uuesti loetava tekstina nende ennustatud riigikoodist, ja see väärtus saadetakse tagasi index.html-le, et see mallis renderdada.
+1. Rakendus kontrollib, et vorm sisaldaks täpselt üht väärtust iga nimetatud välja kohta. Sekundite väärtus peab olema vahemikus 1–60, nagu treeningandmetes; laiuskraad peab olema vahemikus –90 kuni 90 kraadi ning pikkuskraad vahemikus –180 kuni 180 kraadi. Kümnendväärtused on lubatud. Puuduvate, lisanduvate, korduvate, mittenumbriliste, lõpmatute või lubatud vahemikust välja jäävate väärtuste korral kuvatakse vorm koos selgitusega uuesti ja tagastatakse HTTP-olek `400` (vigane päring).
+1. Kehtivad väärtused paigutatakse ühe reaga DataFrame'i, mille veerunimed ja järjestus vastavad treeningandmetele: `Seconds`, `Latitude`, `Longitude`. Vormi väljade esitamise järjekord ei muuda tunnuste tähendust.
+2. Soovitud riikide nimetused kuvatakse uuesti loetava tekstina ennustatud riigikoodi põhjal ning see väärtus saadetakse tagasi faili index.html, et see mallis kuvada.
 
-Mudeli kasutamine sel viisil, Flaski ja marineeritud mudeliga, on suhteliselt lihtne. Kõige raskem on mõista, millises vormis peavad andmed olema, et neid mudelile saata ja ennustust saada. See kõik sõltub sellest, kuidas mudel treeniti. Sellel mudelil on kolm andmepunkti, mida tuleb sisestada, et saada ennustus.
+Sellisel viisil mudeli kasutamine Flaski ja pickle-failina salvestatud mudeli abil on suhteliselt lihtne. Kõige keerulisem on mõista, millise kujuga andmed tuleb mudelile ennustuse saamiseks saata. See sõltub täielikult sellest, kuidas mudel treeniti. Selle mudeli ennustuse saamiseks tuleb sisestada kolm andmepunkti.
 
-Professionaalses keskkonnas näed, kui oluline on hea kommunikatsioon nende inimeste vahel, kes mudelit treenivad, ja nende vahel, kes seda veebis või mobiilirakenduses tarbivad. Meie puhul on see ainult üks inimene, sina!
+Valminud näite kontrollimiseks käivita `python -m unittest discover -s solution/web-app -p test_app.py -v` selles õppetunnikaustas. Testid käivitavad lahenduse märkmiku Pythoni koodilahtrid ajutises koopias, loovad ise mudeli ning kontrollivad kehtivaid ennustusi, väljade järjestust, vigaseid sisendeid, mudeli asukohta ja silumisseadet. Need ei kirjuta sinu mudelit ega märkmikku üle.
+
+Töökeskkonnas näed, kui oluline on hea suhtlus mudelit treenivate inimeste ja nende vahel, kes kasutavad seda veebi- või mobiilirakenduses. Meie puhul on see üks ja sama inimene – sina!
 
 ---
 
 ## 🚀 Väljakutse
 
-Selle asemel, et töötada sülearvutis ja importida mudel Flaski rakendusse, võiksid treenida mudeli otse Flaski rakenduses! Proovi konverteerida oma Python-koodi sülearvutis, võib-olla pärast andmete puhastamist, et treenida mudelit otse rakenduses marsruudil `train`. Millised on selle meetodi plussid ja miinused?
+Selle asemel, et töötada märkmikus ja importida mudel Flaski rakendusse, võiksite mudeli treenida otse Flaski rakenduses! Proovige teisendada märkmikus olev Pythoni kood, näiteks pärast andmete puhastamist, nii et mudelit treenitaks rakenduses marsruudil nimega `train`. Millised on selle meetodi eelised ja puudused?
 
-## [Loengu-järgne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Veebirakenduse loomiseks ML-mudelite tarbimiseks on mitmeid viise. Koosta nimekiri viisidest, kuidas saaksid kasutada JavaScripti või Pythonit veebirakenduse loomiseks, et kasutada masinõpet. Mõtle arhitektuurile: kas mudel peaks jääma rakendusse või elama pilves? Kui viimane, siis kuidas sellele ligi pääseda? Joonista arhitektuurimudel rakendatud ML-veebilahenduse jaoks.
+Masinõppemudelite kasutamiseks veebirakenduses on palju võimalusi. Loetlege, kuidas saaksite veebirakenduse loomiseks kasutada JavaScripti või Pythonit, et rakendada masinõpet. Mõelge arhitektuurile: kas mudel peaks jääma rakendusse või asuma pilves? Kui see asub pilves, kuidas sellele ligi pääseksite? Joonistage rakendusliku masinõppe veebilahenduse arhitektuurimudel.
 
 ## Ülesanne
 
-[Proovi teistsugust mudelit](assignment.md)
+[Proovige teistsugust mudelit](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

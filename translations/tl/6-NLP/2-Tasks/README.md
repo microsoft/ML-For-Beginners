@@ -1,46 +1,46 @@
-# Karaniwang mga gawain at teknika sa natural language processing
+# Mga karaniwang gawain at teknik sa pagproseso ng natural na wika
 
-Para sa karamihan ng mga gawain sa *natural language processing*, ang teksto na kailangang iproseso ay kailangang hatiin, suriin, at ang mga resulta ay itabi o i-cross reference gamit ang mga patakaran at data set. Ang mga gawaing ito ay nagbibigay-daan sa programmer na matukoy ang _kahulugan_, _layunin_, o kahit ang _dalas_ ng mga termino at salita sa isang teksto.
+Para sa karamihan ng *pagproseso ng natural na wika* na gawain, kailangang hati-hatiin at suriin ang tekstong ipoproseso, at itago o iugnay sa mga tuntunin at dataset ang mga resulta. Nagbibigay-daan ang mga gawaing ito sa programmer na mahinuha ang _kahulugan_ o _layunin_ o ang _dalas_ lamang ng mga termino at salita sa isang teksto.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Tuklasin natin ang mga karaniwang teknika na ginagamit sa pagproseso ng teksto. Kapag pinagsama sa machine learning, ang mga teknika na ito ay tumutulong sa iyo na suriin ang malaking dami ng teksto nang mas epektibo. Bago gamitin ang ML sa mga gawaing ito, gayunpaman, unawain muna natin ang mga problemang kinakaharap ng isang NLP specialist.
+Tuklasin natin ang mga karaniwang teknik na ginagamit sa pagproseso ng teksto. Kapag pinagsama sa machine learning, nakatutulong ang mga teknik na ito para mahusay mong masuri ang malalaking dami ng teksto. Gayunman, bago ilapat ang ML sa mga gawaing ito, unawain muna natin ang mga problemang kinakaharap ng isang espesyalista sa NLP.
 
 ## Mga karaniwang gawain sa NLP
 
-May iba't ibang paraan upang suriin ang teksto na iyong pinagtatrabahuhan. May mga gawain na maaari mong isagawa, at sa pamamagitan ng mga gawaing ito, makakakuha ka ng mas malalim na pag-unawa sa teksto at makakagawa ng mga konklusyon. Karaniwan, isinasagawa mo ang mga gawaing ito nang sunud-sunod.
+May iba't ibang paraan para suriin ang tekstong ginagawa mo. May mga gawaing maaari mong isagawa, at sa pamamagitan ng mga ito ay mauunawaan mo ang teksto at makabubuo ng mga konklusyon. Karaniwan mong isinasagawa ang mga gawaing ito nang sunod-sunod.
 
 ### Tokenization
 
-Marahil ang unang bagay na kailangang gawin ng karamihan sa mga NLP algorithm ay hatiin ang teksto sa mga token, o mga salita. Bagama't mukhang simple ito, ang pagsasaalang-alang sa mga bantas at iba't ibang delimiters ng salita at pangungusap sa iba't ibang wika ay maaaring maging mahirap. Maaaring kailanganin mong gumamit ng iba't ibang mga pamamaraan upang matukoy ang mga hangganan.
+Malamang na unang ginagawa ng karamihan sa mga algorithm ng NLP ang paghahati ng teksto sa mga token o salita. Bagaman simple ito pakinggan, nagiging mahirap ito dahil kailangang isaalang-alang ang bantas at ang mga pananda ng salita at pangungusap sa iba't ibang wika. Maaaring kailanganin mong gumamit ng iba't ibang paraan para matukoy ang mga hangganan.
 
-![tokenization](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Tokenizing ng isang pangungusap mula sa **Pride and Prejudice**. Infographic ni [Jen Looper](https://twitter.com/jenlooper)
+![tokenization](../../../../translated_images/tl/tokenization.1641a160c66cd2d9.webp)
+> Pag-tokenize ng isang pangungusap mula sa **Pride and Prejudice**. Infograpiko ni [Jen Looper](https://twitter.com/jenlooper)
 
-### Embeddings
+### Mga embedding
 
-[Word embeddings](https://wikipedia.org/wiki/Word_embedding) ay isang paraan upang gawing numerikal ang iyong data ng teksto. Ginagawa ang embeddings sa paraang ang mga salitang may magkatulad na kahulugan o mga salitang madalas gamitin nang magkasama ay nagkakagrupo.
+[Mga word embedding](https://wikipedia.org/wiki/Word_embedding) ay isang paraan para gawing numerikal ang datos ng teksto mo. Isinasagawa ang mga embedding sa paraang pinagsasama-sama ang mga salitang magkahawig ang kahulugan o madalas gamitin nang magkasama.
 
-![word embeddings](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "I have the highest respect for your nerves, they are my old friends." - Word embeddings para sa isang pangungusap sa **Pride and Prejudice**. Infographic ni [Jen Looper](https://twitter.com/jenlooper)
+![mga word embedding](../../../../translated_images/tl/embedding.2cf8953c4b3101d1.webp)
+> “Lubos kong iginagalang ang mga nerbiyos mo; dati ko nang kaibigan ang mga ito.” — Mga word embedding para sa isang pangungusap sa **Pride and Prejudice**. Infograpiko ni [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Subukan ang [kagiliw-giliw na tool na ito](https://projector.tensorflow.org/) upang mag-eksperimento sa word embeddings. Ang pag-click sa isang salita ay nagpapakita ng mga grupo ng magkatulad na salita: 'toy' ay nagkakagrupo sa 'disney', 'lego', 'playstation', at 'console'.
+✅ Subukan [ang kawili-wiling tool na ito](https://projector.tensorflow.org/) para mag-eksperimento sa mga word embedding. Kapag nag-click sa isang salita, makikita ang mga kumpol ng magkakahawig na salita: nakapangkat ang 'toy' kasama ng 'disney', 'lego', 'playstation', at 'console'.
 
-### Parsing & Part-of-speech Tagging
+### Pag-parse at paglalagay ng mga tag ng bahagi ng pananalita
 
-Ang bawat salita na na-tokenize ay maaaring i-tag bilang bahagi ng pananalita - isang pangngalan, pandiwa, o pang-uri. Ang pangungusap na `the quick red fox jumped over the lazy brown dog` ay maaaring POS tagged bilang fox = pangngalan, jumped = pandiwa.
+Maaaring lagyan ng tag ang bawat salitang na-tokenize bilang bahagi ng pananalita—pangngalan, pandiwa, o pang-uri. Maaaring lagyan ng POS tag ang pangungusap na `the quick red fox jumped over the lazy brown dog` bilang fox = pangngalan, jumped = pandiwa.
 
-![parsing](../../../../6-NLP/2-Tasks/images/parse.png)
+![pag-parse](../../../../translated_images/tl/parse.d0c5bbe1106eae8f.webp)
 
-> Parsing ng isang pangungusap mula sa **Pride and Prejudice**. Infographic ni [Jen Looper](https://twitter.com/jenlooper)
+> Pag-parse ng isang pangungusap mula sa **Pride and Prejudice**. Infograpiko ni [Jen Looper](https://twitter.com/jenlooper)
 
-Ang parsing ay ang pagkilala kung aling mga salita ang magkakaugnay sa isang pangungusap - halimbawa, `the quick red fox jumped` ay isang adjective-noun-verb sequence na hiwalay sa `lazy brown dog` sequence.
+Ang pag-parse ay pagtukoy kung aling mga salita sa isang pangungusap ang magkakaugnay—halimbawa, ang `the quick red fox jumped` ay isang pagkakasunod-sunod na pang-uri-pangngalan-pandiwa, na naiiba sa `lazy brown dog` pagkakasunod-sunod.  
 
-### Dalas ng Salita at Parirala
+### Dalas ng mga salita at parirala
 
-Isang kapaki-pakinabang na pamamaraan kapag sinusuri ang malaking dami ng teksto ay ang paggawa ng isang diksyunaryo ng bawat salita o parirala ng interes at kung gaano kadalas ito lumalabas. Ang parirala na `the quick red fox jumped over the lazy brown dog` ay may word frequency na 2 para sa the.
+Isang kapaki-pakinabang na proseso kapag sinusuri ang malaking kalipunan ng teksto ang paggawa ng diksyunaryo ng bawat salitang o pariralang interesado kang subaybayan, kasama ang dalas ng paglitaw nito. Ang pariralang `the quick red fox jumped over the lazy brown dog` ay may dalas na 2 para sa the.
 
-Tingnan natin ang isang halimbawa ng teksto kung saan binibilang natin ang dalas ng mga salita. Ang tula ni Rudyard Kipling na The Winners ay naglalaman ng sumusunod na taludtod:
+Tingnan natin ang halimbawang teksto kung saan bibilangin natin ang dalas ng mga salita. Taglay ng tula ni Rudyard Kipling na The Winners ang sumusunod na taludtod:
 
 ```output
 What the moral? Who rides may read.
@@ -51,13 +51,13 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Dahil ang dalas ng parirala ay maaaring case insensitive o case sensitive depende sa pangangailangan, ang parirala na `a friend` ay may dalas na 2, `the` ay may dalas na 6, at `travels` ay 2.
+Dahil maaaring hindi isaalang-alang o isaalang-alang ng dalas ng parirala ang malaking titik ayon sa pangangailangan, ang pariralang `a friend` ay may dalas na 2 at ang `the` ay may dalas na 6, at ang `travels` ay 2.
 
-### N-grams
+### Mga N-gram
 
-Ang isang teksto ay maaaring hatiin sa mga sequence ng mga salita na may nakatakdang haba, isang salita (unigram), dalawang salita (bigrams), tatlong salita (trigrams), o anumang bilang ng mga salita (n-grams).
+Maaaring hatiin ang isang teksto sa mga pagkakasunod-sunod ng mga salitang may takdang haba: isang salita (unigram), dalawang salita (bigram), tatlong salita (trigram) o anumang bilang ng salita (n-gram).
 
-Halimbawa, ang `the quick red fox jumped over the lazy brown dog` na may n-gram score na 2 ay nagbubunga ng sumusunod na n-grams:
+Halimbawa, ang `the quick red fox jumped over the lazy brown dog` na may markang n-gram na 2 ay nagbibigay ng mga sumusunod na n-gram:
 
 1. the quick 
 2. quick red 
@@ -69,7 +69,7 @@ Halimbawa, ang `the quick red fox jumped over the lazy brown dog` na may n-gram 
 8. lazy brown 
 9. brown dog
 
-Mas madali itong ma-visualize bilang isang sliding box sa pangungusap. Narito ito para sa n-grams ng 3 salita, ang n-gram ay naka-bold sa bawat pangungusap:
+Mas madaling mailarawan ito bilang kahong dumudulas sa ibabaw ng pangungusap. Narito ang halimbawa para sa mga n-gram na may 3 salita; naka-bold ang n-gram sa bawat pangungusap:
 
 1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
 2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
@@ -80,49 +80,51 @@ Mas madali itong ma-visualize bilang isang sliding box sa pangungusap. Narito it
 7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
 8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
-![n-grams sliding window](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![gumagalaw na window ng mga n-gram](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-gram value na 3: Infographic ni [Jen Looper](https://twitter.com/jenlooper)
+> Halaga ng n-gram na 3: Infograpiko ni [Jen Looper](https://twitter.com/jenlooper)
 
-### Pagkuha ng Noun Phrase
+### Pagkuha ng pariralang pangngalan
 
-Sa karamihan ng mga pangungusap, mayroong pangngalan na siyang paksa o layunin ng pangungusap. Sa Ingles, madalas itong makikilala bilang may 'a', 'an', o 'the' sa unahan nito. Ang pagkilala sa paksa o layunin ng isang pangungusap sa pamamagitan ng 'pagkuha ng noun phrase' ay isang karaniwang gawain sa NLP kapag sinusubukang unawain ang kahulugan ng isang pangungusap.
+Sa karamihan ng mga pangungusap, may pangngalang nagsisilbing simuno o layon ng pangungusap. Sa Ingles, madalas itong makilala dahil nauunahan ito ng 'a', 'an', o 'the'. Karaniwang gawain sa NLP ang pagtukoy sa simuno o layon ng pangungusap sa pamamagitan ng 'pagkuha sa pariralang pangngalan', kapag sinusubukang unawain ang kahulugan ng pangungusap.
 
-✅ Sa pangungusap na "I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.", kaya mo bang tukuyin ang mga noun phrases?
+✅ Sa pangungusap na “Hindi ko matukoy ang oras, o ang lugar, o ang hitsura o mga salitang naglatag ng pundasyon. Matagal na iyon. Nasa kalagitnaan na ako bago ko nalaman na nagsimula na pala ako,” matutukoy mo ba ang mga pariralang pangngalan?
 
-Sa pangungusap na `the quick red fox jumped over the lazy brown dog` mayroong 2 noun phrases: **quick red fox** at **lazy brown dog**.
+Sa pangungusap na `the quick red fox jumped over the lazy brown dog` may 2 pariralang pangngalan: **quick red fox** at **lazy brown dog**.
 
-### Sentiment Analysis
+### Pagsusuri ng damdamin
 
-Ang isang pangungusap o teksto ay maaaring suriin para sa sentiment, o kung gaano *positibo* o *negatibo* ito. Ang sentiment ay sinusukat sa *polarity* at *objectivity/subjectivity*. Ang polarity ay sinusukat mula -1.0 hanggang 1.0 (negatibo hanggang positibo) at 0.0 hanggang 1.0 (pinaka-objective hanggang pinaka-subjective).
+Maaaring suriin ang damdaming ipinahihiwatig ng pangungusap o teksto, o kung gaano ito *positibo* o *negatibo* . Sinusukat ang damdamin batay sa *polarity* at *pagiging obhetibo/o subhetibo*. Sinusukat ang polarity mula -1.0 hanggang 1.0 (mula negatibo hanggang positibo) at mula 0.0 hanggang 1.0 (mula pinak obhetibo hanggang pinakasubhetibo).
 
-✅ Sa susunod, matututunan mo na may iba't ibang paraan upang matukoy ang sentiment gamit ang machine learning, ngunit ang isang paraan ay ang pagkakaroon ng listahan ng mga salita at parirala na ikinategorya bilang positibo o negatibo ng isang human expert at ilapat ang modelong iyon sa teksto upang kalkulahin ang polarity score. Nakikita mo ba kung paano ito gumagana sa ilang mga sitwasyon at hindi gaano sa iba?
+✅ Sa susunod, matututuhan mong may iba't ibang paraan para tukuyin ang damdamin gamit ang machine learning. Ang isang paraan ay ang paggamit ng listahan ng mga salita at pariralang inuri ng isang eksperto bilang positibo o negatibo, at ilapat ang modelong iyon sa teksto para kalkulahin ang marka ng polarity. Nakikita mo ba kung paano ito gagana sa ilang sitwasyon, ngunit hindi gaanong gagana sa iba?
 
-### Inflection
+Natututuhan ng mga tool ng NLP ang mga padron mula sa tekstong ginamit sa pagbuo sa mga ito, kaya maaaring magkakaiba ang paggana ng mga ito sa iba't ibang wika, diyalekto, at kontekstong pangkultura. Maaaring hindi mapansin ng marka ng damdamin ang panunuya, idyoma, pagtanggi, o nakapaligid na usapan. Ituring ang marka bilang pahiwatig na dapat siyasatin, hindi bilang paghatol sa isang tao.
 
-Ang inflection ay nagbibigay-daan sa iyo na kunin ang singular o plural na anyo ng isang salita.
+### Pagbabago ng anyo ng salita
+
+Nagbibigay-daan ang inflection na kunin ang isahan o maramihang anyo ng isang salita.
 
 ### Lemmatization
 
-Ang *lemma* ay ang ugat o pangunahing salita para sa isang set ng mga salita, halimbawa *flew*, *flies*, *flying* ay may lemma na pandiwa *fly*.
+Ang *lemma* ay ang ugat o pangunahing anyo ng isang pangkat ng mga salita, gaya ng *flew*, *flies*, *flying* na may lemma na pandiwang *fly*.
 
-Mayroon ding mga kapaki-pakinabang na database na magagamit para sa mga mananaliksik ng NLP, partikular:
+Mayroon ding mga kapaki-pakinabang na database para sa mga mananaliksik ng NLP, kapansin-pansin dito ang:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) ay isang database ng mga salita, kasingkahulugan, kasalungat, at maraming iba pang detalye para sa bawat salita sa iba't ibang wika. Ito ay lubos na kapaki-pakinabang kapag sinusubukang bumuo ng mga pagsasalin, spell checkers, o anumang uri ng mga tool sa wika.
+[WordNet](https://wordnet.princeton.edu/) ay isang database ng mga salita, kasingkahulugan, kasalungat, at marami pang detalye para sa bawat salita sa maraming iba't ibang wika. Lubhang kapaki-pakinabang ito sa pagbuo ng mga salin, spell checker, o anumang uri ng tool para sa wika.
 
-## Mga Aklatan ng NLP
+## Mga library ng NLP
 
-Sa kabutihang-palad, hindi mo kailangang bumuo ng lahat ng mga teknika na ito nang mag-isa, dahil mayroong mahusay na mga Python library na magagamit na ginagawang mas naa-access ang NLP sa mga developer na hindi dalubhasa sa natural language processing o machine learning. Ang mga susunod na aralin ay naglalaman ng mas maraming halimbawa ng mga ito, ngunit dito ay matututunan mo ang ilang kapaki-pakinabang na halimbawa upang matulungan ka sa susunod na gawain.
+Mabuti na lang at hindi mo kailangang ikaw mismo ang gumawa ng lahat ng teknik na ito, dahil may mahuhusay na Python library na mas nagpapadali sa paggamit nito para sa mga developer na hindi espesyalisado sa pagproseso ng natural na wika o machine learning. Maglalaman ang mga susunod na aralin ng higit pang halimbawa ng mga ito, ngunit dito ay matututuhan mo ang ilang kapaki-pakinabang na halimbawa para makatulong sa susunod na gawain.
 
-### Ehersisyo - paggamit ng `TextBlob` library
+### Ehersisyo — paggamit ng `TextBlob` library
 
-Gamitin natin ang isang library na tinatawag na TextBlob dahil naglalaman ito ng mga kapaki-pakinabang na API para sa pagharap sa ganitong uri ng mga gawain. Ang TextBlob "ay nakatayo sa malalaking balikat ng [NLTK](https://nltk.org) at [pattern](https://github.com/clips/pattern), at mahusay na nakikipaglaro sa pareho." Mayroon itong malaking dami ng ML na naka-embed sa API nito.
+Gumamit tayo ng library na tinatawag na TextBlob dahil naglalaman ito ng mga kapaki-pakinabang na API para sa mga ganitong gawain. “Nakatuntong” ang TextBlob “sa balikat ng mga higanteng [NLTK](https://nltk.org) at [pattern](https://github.com/clips/pattern), at maayos na gumagana kasama ng dalawa.” Marami itong naka-embed na ML sa API nito.
 
-> Tandaan: Isang kapaki-pakinabang na [Quick Start](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) guide ay magagamit para sa TextBlob na inirerekomenda para sa mga may karanasan na Python developer.
+> Tandaan: May kapaki-pakinabang na gabay na [Mabilisang Pagsisimula](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) para sa TextBlob, na inirerekomenda para sa mga bihasang developer ng Python 
 
-Kapag sinusubukang tukuyin ang *noun phrases*, ang TextBlob ay nag-aalok ng ilang mga opsyon ng extractors upang makahanap ng noun phrases.
+Kapag sinusubukang tukuyin ang mga *pariralang pangngalan*, nag-aalok ang TextBlob ng ilang opsyon ng extractor para hanapin ang mga pariralang pangngalan. 
 
 1. Tingnan ang `ConllExtractor`.
 
@@ -138,24 +140,24 @@ Kapag sinusubukang tukuyin ang *noun phrases*, ang TextBlob ay nag-aalok ng ilan
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Ano ang nangyayari dito? Ang [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) ay "isang noun phrase extractor na gumagamit ng chunk parsing na sinanay gamit ang ConLL-2000 training corpus." Ang ConLL-2000 ay tumutukoy sa 2000 Conference on Computational Natural Language Learning. Bawat taon ang kumperensya ay nagho-host ng workshop upang harapin ang isang mahirap na problema sa NLP, at noong 2000 ito ay noun chunking. Ang isang modelo ay sinanay sa Wall Street Journal, gamit ang "sections 15-18 bilang training data (211727 tokens) at section 20 bilang test data (47377 tokens)". Maaari mong tingnan ang mga pamamaraan na ginamit [dito](https://www.clips.uantwerpen.be/conll2000/chunking/) at ang [mga resulta](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Ano ang nangyayari rito? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) ay “isang extractor ng pariralang pangngalan na gumagamit ng chunk parsing na sinanay gamit ang training corpus ng ConLL-2000.” Tumutukoy ang ConLL-2000 sa 2000 Conference on Computational Natural Language Learning. Bawat taon, nagdaos ang kumperensiya ng workshop para lutasin ang isang mahirap na problema sa NLP; noong 2000, chunking ng pangngalan ang paksa. Sinanay ang isang modelo gamit ang Wall Street Journal, kung saan “ginamit ang mga seksyon 15–18 bilang datos ng pagsasanay (211727 token) at seksiyon 20 bilang datos ng pagsubok (47377 token)”. Mababasa mo ang [papel tungkol sa shared task](https://aclanthology.org/W00-0726/) at ang [mga resulta](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Hamon - pagpapabuti ng iyong bot gamit ang NLP
+### Hamon — pagbutihin ang iyong bot gamit ang NLP
 
-Sa nakaraang aralin, gumawa ka ng isang napakasimpleng Q&A bot. Ngayon, gagawin mong mas simpatetiko si Marvin sa pamamagitan ng pagsusuri sa iyong input para sa sentiment at pag-print ng tugon na tumutugma sa sentiment. Kailangan mo ring tukuyin ang isang `noun_phrase` at magtanong tungkol dito.
+Sa nakaraang aralin, bumuo ka ng napakasimpleng bot para sa tanong-sagot. Ngayon, gagawin mong mas madamayin nang kaunti si Marvin sa pamamagitan ng pagsusuri sa damdaming ipinahihiwatig ng iyong input at pag-print ng tugong tugma rito. Kakailanganin mo ring tumukoy ng `noun_phrase` at magtanong tungkol dito.
 
-Ang iyong mga hakbang sa paggawa ng mas mahusay na conversational bot:
+Mga hakbang sa pagbuo ng mas mahusay na bot na nakikipag-usap:
 
-1. Mag-print ng mga tagubilin na nagpapayo sa user kung paano makipag-ugnayan sa bot
+1. Mag-print ng mga tagubiling nagpapayo sa user kung paano makipag-ugnayan sa bot
 2. Simulan ang loop 
    1. Tanggapin ang input ng user
-   2. Kung ang user ay humiling na mag-exit, mag-exit
-   3. Proseso ang input ng user at tukuyin ang naaangkop na sentiment response
-   4. Kung may natukoy na noun phrase sa sentiment, gawing plural ito at magtanong ng karagdagang input tungkol sa paksa
-   5. Mag-print ng tugon
-3. Bumalik sa hakbang 2
+   2. Kung hiniling ng user na lumabas, lumabas
+   3. Iproseso ang input ng user at tukuyin ang angkop na tugon batay sa damdamin
+   4. Kung may matukoy na pariralang pangngalan sa damdamin, gawin itong maramihan at humingi ng karagdagang input tungkol sa paksang iyon
+   5. I-print ang tugon
+3. bumalik sa hakbang 2 ng loop
 
-Narito ang code snippet upang tukuyin ang sentiment gamit ang TextBlob. Tandaan na mayroong apat na *gradients* ng sentiment response (maaari kang magkaroon ng higit pa kung nais mo):
+Narito ang code snippet para tukuyin ang damdamin gamit ang TextBlob. Tandaan na apat lang ang *antas* ng tugon batay sa damdamin (maaari kang magdagdag pa kung gusto mo):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Narito ang ilang sample output upang gabayan ka (ang input ng user ay nasa mga linya na nagsisimula sa >):
+Narito ang ilang halimbawang output bilang gabay (ang input ng user ay nasa mga linyang nagsisimula sa >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Ang isang posibleng solusyon sa gawain ay [dito](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+Isang posibleng solusyon sa gawain ay [narito](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
-✅ Knowledge Check
+✅ Pagsusuri ng Kaalaman
 
-1. Sa tingin mo ba ang mga simpatetikong tugon ay maaaring 'lokohin' ang isang tao na isipin na talagang naiintindihan sila ng bot?
-2. Ang pagkilala ba sa noun phrase ay nagpapaganda sa bot na maging 'kapani-paniwala'?
-3. Bakit kapaki-pakinabang ang pagkuha ng 'noun phrase' mula sa isang pangungusap?
+1. Sa palagay mo ba, maaaring “mapaniwala” ng mga madamaying tugon ang isang tao na talagang naunawaan siya ng bot?
+2. Mas nagiging “kapani-paniwala” ba ang bot kapag natutukoy ang pariralang pangngalan?
+3. Bakit kapaki-pakinabang na kunin ang “pariralang pangngalan” mula sa isang pangungusap?
 
 ---
 
-Ipatupad ang bot sa nakaraang knowledge check at subukan ito sa isang kaibigan. Kaya ba nitong lokohin sila? Kaya mo bang gawing mas 'kapani-paniwala' ang iyong bot?
+Ipatupad ang bot sa naunang pagsusuri ng kaalaman at subukan ito sa isang kaibigan. Malilinlang ba siya nito? Magagawa mo bang mas “kapani-paniwala” ang bot mo?
 
 ## 🚀Hamon
 
-Kunin ang isang gawain sa nakaraang knowledge check at subukang ipatupad ito. Subukan ang bot sa isang kaibigan. Kaya ba nitong lokohin sila? Kaya mo bang gawing mas 'kapani-paniwala' ang iyong bot?
+Pumili ng gawain sa naunang pagsusuri ng kaalaman at subukang ipatupad ito. Subukan ang bot sa isang kaibigan. Malilinlang ba siya nito? Magagawa mo bang mas “kapani-paniwala” ang bot mo?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Sa mga susunod na aralin, matututunan mo pa ang tungkol sa sentiment analysis. Mag-research sa kagiliw-giliw na teknik na ito sa mga artikulo tulad ng mga nasa [KDNuggets](https://www.kdnuggets.com/tag/nlp)
+Sa susunod na ilang aralin, higit pa kayong matututo tungkol sa pagsusuri ng damdamin. Magsaliksik tungkol sa kawili-wiling teknik na ito sa mga artikulong gaya ng mga ito sa [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
-## Takdang Aralin 
+## Takdang-Aralin 
 
-[Pag-usapan ang bot](assignment.md)
+[Pasagutin ang bot sa pamamagitan ng pagsasalita](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

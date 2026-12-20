@@ -1,26 +1,26 @@
-# Introducere în previzionarea seriilor temporale
+# Introducere în prognoza seriilor temporale
 
-Ce este previzionarea seriilor temporale? Este vorba despre prezicerea evenimentelor viitoare prin analizarea tendințelor din trecut.
+Ce este prognoza seriilor temporale? Este vorba despre prezicerea evenimentelor viitoare prin analizarea tendințelor din trecut.
 
 ## Subiect regional: consumul mondial de energie electrică ✨
 
-În aceste două lecții, veți fi introdus în previzionarea seriilor temporale, un domeniu oarecum mai puțin cunoscut al învățării automate, dar totuși extrem de valoros pentru aplicațiile industriale și de afaceri, printre alte domenii. Deși rețelele neuronale pot fi folosite pentru a spori utilitatea acestor modele, le vom studia în contextul învățării automate clasice, deoarece modelele ajută la prezicerea performanței viitoare pe baza trecutului.
+În aceste două lecții, vei face cunoștință cu prognoza seriilor temporale, un domeniu oarecum mai puțin cunoscut al învățării automate, dar extrem de valoros pentru aplicațiile din industrie și afaceri, printre altele. Deși rețelele neuronale pot fi folosite pentru a spori utilitatea acestor modele, le vom studia în contextul învățării automate clasice, unde modelele contribuie la prezicerea performanțelor viitoare pe baza trecutului.
 
-Focusul nostru regional este utilizarea energiei electrice în lume, un set de date interesant pentru a învăța despre previzionarea consumului viitor de energie pe baza unor tipare din încărcarea anterioară. Puteți vedea cum acest tip de previzionare poate fi extrem de util într-un mediu de afaceri.
+Ne concentrăm asupra consumului de energie electrică la nivel mondial, un set de date interesant pentru a învăța să prognozăm consumul viitor de energie pe baza tiparelor din sarcina electrică din trecut. Vei vedea cum acest tip de prognoză poate fi extrem de util într-un mediu de afaceri.
 
-![electric grid](../../../translated_images/ro/electric-grid.0c21d5214db09ffa.webp)
+![rețeaua electrică](../../../translated_images/ro/electric-grid.0c21d5214db09ffa.webp)
 
-Foto de [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) cu stâlpi electrici pe un drum din Rajasthan pe [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Fotografie de [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) cu turnuri electrice de-a lungul unui drum din Rajasthan, pe [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Lecții
 
-1. [Introducere în previzionarea seriilor temporale](1-Introduction/README.md)
-2. [Construirea modelelor ARIMA pentru seriile temporale](2-ARIMA/README.md)
-3. [Construirea regresorului Support Vector pentru previzionarea seriilor temporale](3-SVR/README.md)
+1. [Introducere în prognoza seriilor temporale](1-Introduction/README.md)
+2. [Construirea modelelor ARIMA pentru serii temporale](2-ARIMA/README.md)
+3. [Construirea unui model de regresie cu vectori suport pentru prognoza seriilor temporale](3-SVR/README.md)
 
-## Mulțumiri
+## Credite
 
-"Introducere în previzionarea seriilor temporale" a fost scrisă cu ⚡️ de [Francesca Lazzeri](https://twitter.com/frlazzeri) și [Jen Looper](https://twitter.com/jenlooper). Caietele au apărut prima dată online în [repo-ul Azure "Deep Learning For Time Series"](https://github.com/Azure/DeepLearningForTimeSeriesForecasting), inițial scris de Francesca Lazzeri. Lecția despre SVR a fost scrisă de [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+„Introducere în prognoza seriilor temporale” a fost scrisă cu ⚡️ de [Francesca Lazzeri](https://twitter.com/frlazzeri) și [Jen Looper](https://twitter.com/jenlooper). Caietele au apărut prima dată online în [depozitul Azure „Deep Learning For Time Series”](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) scris inițial de Francesca Lazzeri. Lecția despre SVR a fost scrisă de [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

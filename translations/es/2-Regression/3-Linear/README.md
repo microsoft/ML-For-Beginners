@@ -8,7 +8,7 @@ Funciona al encontrar una línea recta que representa mejor la relación entre l
 En esta lección, nos centramos en comprender el concepto antes de explorar técnicas de regresión más avanzadas.
 ![Infografía sobre regresión lineal frente a regresión polinómica](../../../../translated_images/es/linear-polynomial.5523c7cb6576ccab.webp)
 > Infografía de [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ml/quiz/13)
+## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
 > ### [Esta lección está disponible en R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
 ### Introducción 
@@ -163,7 +163,7 @@ Si ahora calculamos la correlación entre `Price` y `DayOfYear` con la función 
 > Antes de entrenar un modelo de regresión lineal, es importante asegurarnos de que nuestros datos estén limpios. La regresión lineal no funciona bien con valores faltantes, por lo que conviene eliminar todas las celdas vacías:
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
 
@@ -237,7 +237,7 @@ plt.plot(X_test,pred)
 
 Otro tipo de regresión lineal es la regresión polinómica. Aunque a veces hay una relación lineal entre las variables —cuanto más grande es la calabaza en volumen, más alto es el precio—, a veces estas relaciones no se pueden representar con un plano o una línea recta. 
 
-✅ Aquí tienes [algunos ejemplos más](https://online.stat.psu.edu/stat501/lesson/9/9.8) de datos para los que se podría usar la regresión polinómica
+✅ Aquí hay [algunos ejemplos más](https://online.stat.psu.edu/stat501/Lesson09#polynomial-regression-examples) de datos que podrían usar regresión polinómica
 
 Vuelve a observar la relación entre la fecha y el precio. ¿Te parece que este diagrama de dispersión necesariamente debería analizarse con una línea recta? ¿No pueden fluctuar los precios? En este caso, puedes probar la regresión polinómica.
 
@@ -390,7 +390,7 @@ Esto debería darnos el mejor coeficiente de determinación, de casi el 97 %, y 
 
 Prueba varias variables distintas en este cuaderno para ver cómo se relaciona la correlación con la precisión del modelo.
 
-## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ml/quiz/14)
+## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
 ## Repaso y estudio autónomo
 

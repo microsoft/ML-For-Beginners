@@ -1,16 +1,18 @@
-# Tyrinėkite kitus vizualizacijos būdus klasterizavimui
+# Ištirkite kitas klasterizavimo vizualizacijas
 
 ## Instrukcijos
 
-Šioje pamokoje jūs dirbote su kai kuriomis vizualizacijos technikomis, kad geriau suprastumėte, kaip vaizduoti savo duomenis ruošiantis juos klasterizuoti. Sklaidos diagramos ypač naudingos grupių objektams surasti. Ištirkite skirtingus būdus ir bibliotekas, skirtas sklaidos diagramoms kurti, ir dokumentuokite savo darbą užrašų knygelėje. Galite naudoti duomenis iš šios pamokos, kitų pamokų arba duomenis, kuriuos patys surasite (tačiau būtinai nurodykite jų šaltinį savo užrašų knygelėje). Vaizduokite kai kuriuos duomenis naudodami sklaidos diagramas ir paaiškinkite, ką atradote.
+Šioje pamokoje išbandėte keletą vizualizavimo būdų, padedančių pasiruošti braižyti duomenis prieš juos klasterizuojant. Sklaidos diagramos ypač naudingos objektų grupėms rasti. Ištirkite įvairius būdus ir bibliotekas, skirtus sklaidos diagramoms kurti, ir aprašykite savo darbą užrašų knygelėje. Galite naudoti šios ar kitų pamokų duomenis arba duomenis, kuriuos rasite patys (tačiau užrašų knygelėje nurodykite jų šaltinį). Nubraižykite sklaidos diagramas pagal pasirinktus duomenis ir paaiškinkite, ką pastebėjote.
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai                                                        | Pakankamai                                                                             | Reikia patobulinimų                |
-| ---------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------- |
-|            | Pateikta užrašų knygelė su penkiomis gerai dokumentuotomis sklaidos diagramomis | Pateikta užrašų knygelė su mažiau nei penkiomis sklaidos diagramomis ir mažiau dokumentuota | Pateikta neužbaigta užrašų knygelė |
+| Kriterijai | Puikiai                                                      | Patenkinamai                                                                                 | Reikia tobulinti                   |
+| -------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- |
+|          | Pateikta užrašų knygelė su penkiomis išsamiai aprašytomis sklaidos diagramomis | Pateikta užrašų knygelė su mažiau nei penkiomis sklaidos diagramomis, kurios aprašytos ne taip išsamiai | Pateikta neužbaigta užrašų knygelė |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
