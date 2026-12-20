@@ -1,136 +1,136 @@
-# Vytvorte regresný model pomocou Scikit-learn: štyri spôsoby regresie
+# Vytvorte regresný model pomocou Scikit-learn: regresia štyrmi spôsobmi
 
 ## Poznámka pre začiatočníkov
 
 Lineárna regresia sa používa, keď chceme predpovedať **číselnú hodnotu** (napríklad cenu domu, teplotu alebo predaj).
-Funguje tým, že nájde priamku, ktorá najlepšie reprezentuje vzťah medzi vstupnými vlastnosťami a výstupom.
+Funguje tak, že nájde priamku, ktorá najlepšie vystihuje vzťah medzi vstupnými príznakmi a výstupom.
 
-V tejto lekcii sa zameriavame na pochopenie konceptu pred tým, ako preskúmame pokročilejšie techniky regresie.
-![Lineárna verzus polynomiálna regresia infografika](../../../../translated_images/sk/linear-polynomial.5523c7cb6576ccab.webp)
-> Infografika od [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [Prednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+V tejto lekcii sa zameriame na pochopenie konceptu pred tým, než preskúmame pokročilejšie regresné techniky.
+![Infografika: lineárna a polynomická regresia](../../../../translated_images/sk/linear-polynomial.5523c7cb6576ccab.webp)
+> Autor infografiky: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
-> ### [Táto lekcia je dostupná aj v R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
-### Úvod
+> ### [Táto lekcia je dostupná v jazyku R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
+### Úvod 
 
-Doteraz ste preskúmali, čo je regresia na vzorke dát zo súboru údajov o cenách tekvíc, ktorý budeme používať počas tejto lekcie. Tiež ste ich vizualizovali pomocou Matplotlib.
+Doteraz ste na ukážkových údajoch získaných z dátového súboru o cenách tekvíc, ktorý budeme používať počas celej tejto lekcie, skúmali, čo je regresia. Vizualizovali ste ju aj pomocou Matplotlib.
 
-Teraz ste pripravení ponoriť sa hlbšie do regresie pre strojové učenie. Kým vizualizácia vám umožní pochopiť dáta, skutočná sila strojového učenia spočíva v _trénovaní modelov_. Modely sa trénujú na historických údajoch, aby automaticky zachytili závislosti v dátach, a umožňujú vám predpovedať výsledky pre nové dáta, ktoré model ešte nevidel.
+Teraz ste pripravení podrobnejšie preskúmať regresiu v strojovom učení. Vizualizácia vám umožňuje porozumieť údajom, no skutočná sila strojového učenia spočíva v _trénovaní modelov_. Modely sa trénujú na historických údajoch, aby automaticky zachytili závislosti v údajoch. Umožňujú predpovedať výsledky pre nové údaje, s ktorými sa model predtým nestretol.
 
-V tejto lekcii sa dozviete viac o dvoch typoch regresie: _základná lineárna regresia_ a _polynomiálna regresia_, spolu s niektorou matematikou, ktorá stojí za týmito technikami. Tieto modely nám umožnia predpovedať ceny tekvíc v závislosti od rôznych vstupných dát.
+V tejto lekcii sa dozviete viac o dvoch typoch regresie: _základnej lineárnej regresii_ a _polynomickej regresii_, a tiež o matematických základoch týchto techník. Tieto modely nám umožnia predpovedať ceny tekvíc na základe rôznych vstupných údajov. 
 
-[![ML pre začiatočníkov - Pochopenie lineárnej regresie](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML pre začiatočníkov - Pochopenie lineárnej regresie")
+[![Strojové učenie pre začiatočníkov – pochopenie lineárnej regresie](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
 
-> 🎥 Kliknite na obrázok vyššie pre krátky video prehľad lineárnej regresie.
+> 🎥 Kliknutím na obrázok vyššie si pozriete krátky prehľad lineárnej regresie vo videu.
 
-> Počas celého tohto kurzu predpokladáme minimálne matematické znalosti a snažíme sa ich sprístupniť študentom z iných oblastí, preto sledujte poznámky, 🧮 upozornenia, diagramy a ďalšie učebné pomôcky, ktoré pomôžu s porozumením.
+> V celom tomto učebnom materiáli predpokladáme len minimálne matematické znalosti a snažíme sa učivo sprístupniť študentom z iných odborov. Všímajte si preto poznámky, 🧮 matematické okienka, diagramy a ďalšie pomôcky, ktoré vám pomôžu učivo pochopiť.
 
 ### Predpoklady
 
-Teraz by ste už mali byť oboznámení so štruktúrou údajov o tekviciach, ktoré skúmame. Môžete ich nájsť prednačítané a predspracované v súbore _notebook.ipynb_ tejto lekcie. V súbore je cena tekvice zobrazená za každý korc (bushel) v novom dátovom rámci. Uistite sa, že tieto notebooky môžete spustiť v prostredí Visual Studio Code.
+Teraz by ste už mali poznať štruktúru údajov o tekviciach, ktoré skúmame. Nájdete ich prednačítané a predčistené v súbore _notebook.ipynb_ . V súbore sú ceny tekvíc uvedené za bušel v novom dátovom rámci. Uistite sa, že tieto zápisníky dokážete spustiť v jadrách vo Visual Studio Code.
 
 ### Príprava
 
-Ako pripomienku, načítavate tieto dáta, aby ste mohli klásť otázky.
+Pripomíname, že tieto údaje načítavate preto, aby ste sa ich mohli pýtať na rôzne otázky. 
 
-- Kedy je najlepší čas na kúpu tekvíc?
-- Akú cenu môžem očakávať za balík mini tekvíc?
-- Mali by som ich kupovať v polkorcových košíkoch alebo v krabici s objemom 1 1/9 korca?
-Poďme sa ďalej venovať týmto dátam.
+- Kedy je najlepší čas na nákup tekvíc? 
+- Akú cenu môžem očakávať za debničku miniatúrnych tekvíc?
+- Mám ich kúpiť v košíkoch s objemom pol bušla alebo v debne s objemom 1 1/9 bušlov?
+Pokračujme v skúmaní týchto údajov.
 
-V predchádzajúcej lekcii ste vytvorili Pandas dátový rámec a naplnili ho časťou pôvodného datasetu, pričom ste štandardizovali ceny podľa korca. Týmto spôsobom ste však získali len asi 400 dátových bodov a iba za jesenné mesiace.
+V predchádzajúcej lekcii ste vytvorili dátový rámec Pandas a naplnili ho časťou pôvodného súboru údajov, pričom ste ceny prepočítali na bušel. Takto ste však získali len približne 400 dátových bodov a iba za jesenné mesiace. 
 
-Pozrite sa na údaje, ktoré sme prednačítali v sprevádzajúcom notebooku tejto lekcie. Dáta sú prednačítané a je vytvorený úvodný bodový graf, ktorý zobrazuje údaje podľa mesiacov. Možno dokážeme získať viac detailov o povahe dát ich dôkladnejším vyčistením.
+Pozrite si údaje, ktoré sme prednačítali do sprievodného zápisníka k tejto lekcii. Údaje sú prednačítané a je v ňom vytvorený úvodný bodový graf zobrazujúci údaje podľa mesiacov. Možno sa o povahe údajov dozvieme viac, ak ich dôkladnejšie vyčistíme.
 
-## Priama regresná čiara
+## Čiara lineárnej regresie
 
-Ako ste sa naučili v lekcii 1, cieľom lineárnej regresie je nakresliť priamku, ktorá:
+Ako ste sa dozvedeli v 1. lekcii, cieľom lineárnej regresie je vykresliť čiaru, ktorá umožní:
 
-- **Zobrazuje vzťahy medzi premennými**. Ukazuje vzťah medzi premennými
-- **Predpovedá**. Presne predpovedá, kde by sa nový dátový bod mohol nachádzať vzhľadom na túto priamku.
+- **Zobraziť vzťahy medzi premennými**. Zobraziť vzťah medzi premennými
+- **Vytvárať predpovede**. Presne predpovedať, kde by sa nový dátový bod nachádzal vzhľadom na túto čiaru. 
+ 
+Pre **regresiu najmenších štvorcov** je typické vykresľovať tento druh čiary. Pojem „najmenšie štvorce“ označuje postup minimalizácie celkovej chyby v našom modeli. Pre každý dátový bod meriame zvislú vzdialenosť (nazývanú rezíduum) medzi skutočným bodom a našou regresnou čiarou.  
 
-Bežne sa na toto používa **Least-Squares Regression (regresia metódou najmenších štvorcov)**. Výraz "Least-Squares" sa vzťahuje na proces minimalizácie celkovej chyby v našom modeli. Pre každý dátový bod meriame vertikálnu vzdialenosť (nazývanú reziduál) medzi skutočným bodom a našou regresnou priamkou.
+Tieto vzdialenosti umocňujeme na druhú z dvoch hlavných príčin:  
 
-Tieto vzdialenosti umocníme na druhú moc z dvoch hlavných dôvodov:
+1. **Veľkosť namiesto smeru:** Chybu -5 chceme považovať za rovnakú ako chybu +5. Umocnením na druhú získajú všetky hodnoty kladné znamienko.  
 
-1. **Veľkosť nad smerom:** Chceme, aby chyba -5 bola rovnako vážená ako chyba +5. Umocnením na druhú dostaneme všetky hodnoty kladné.
+2. **Zvýšené zohľadnenie odľahlých hodnôt:** Umocnenie na druhú prisudzuje väčšiu váhu väčším chybám a núti čiaru zostať bližšie k vzdialeným bodom.  
 
-2. **Penalizácia odľahlých hodnôt:** Umocnenie na druhú dáva väčšiu váhu väčším chybám a núti čiaru byť bližšie k bodom, ktoré sú ďaleko.
+Potom všetky tieto umocnené hodnoty sčítame. Naším cieľom je nájsť konkrétnu čiaru, pri ktorej je tento konečný súčet najmenší (najnižšia možná hodnota)— odtiaľ pochádza názov „najmenšie štvorce“.  
 
-Tieto umocnené hodnoty potom sčítame. Naším cieľom je nájsť konkrétnu priamku, pre ktorú je tento súčet najmenej možný — odtiaľ názov „Least-Squares“ (najmenších štvorcov).
-
-> **🧮 Ukážte matematiku** 
+> **🧮 Ukážte mi matematiku** 
 > 
-> Táto čiara, nazývaná _čiara najlepšieho prispôsobenia_ môže byť vyjadrená [rovnicou](https://en.wikipedia.org/wiki/Simple_linear_regression): 
+> Túto čiaru, nazývanú _čiara najlepšej zhody_ možno vyjadriť pomocou [rovnice](https://en.wikipedia.org/wiki/Simple_linear_regression): 
 > 
 > ```
 > Y = a + bX
 > ```
 >
-> `X` je 'vysvetľujúca premenná'. `Y` je 'závislá premenná'. Sklon čiary je `b` a `a` je priesečník s osou y, ktorý udáva hodnotu `Y`, keď `X = 0`.
+> `X` je „vysvetľujúca premenná“. `Y` je „závislá premenná“. Smernica čiary je `b` a `a` je priesečník s osou y, ktorý označuje hodnotu `Y` keď `X = 0`. 
 >
->![vypočítajte sklon](../../../../translated_images/sk/slope.f3c9d5910ddbfcf9.webp)
+>![výpočet smernice](../../../../translated_images/sk/slope.f3c9d5910ddbfcf9.webp)
 >
-> Najskôr vypočítajte sklon `b`. Infografika od [Jen Looper](https://twitter.com/jenlooper)
+> Najprv vypočítajte smernicu `b`. Autor infografiky: [Jen Looper](https://twitter.com/jenlooper)
 >
-> Inými slovami, a vzhľadom na pôvodnú otázku našich údajov o tekviciach: „predpovedať cenu tekvice za bushel podľa mesiaca“, `X` by označoval cenu a `Y` by označoval mesiac predaja.
+> Inými slovami, ak sa vrátime k pôvodnej otázke týkajúcej sa našich údajov o tekviciach: „predpovedať cenu tekvice za bušel podľa mesiaca“, `X` označuje cenu a `Y` označuje mesiac predaja. 
 >
->![doplnte rovnicu](../../../../translated_images/sk/calculation.a209813050a1ddb1.webp)
+>![doplnenie rovnice](../../../../translated_images/sk/calculation.a209813050a1ddb1.webp)
 >
-> Vypočítajte hodnotu y. Ak platíte okolo 4 dolárov, musí to byť apríl! Infografika od [Jen Looper](https://twitter.com/jenlooper)
+> Vypočítajte hodnotu Y. Ak platíte približne $4, musí byť apríl! Autor infografiky: [Jen Looper](https://twitter.com/jenlooper)
 >
-> Matematika, ktorá vypočítava čiaru, musí demonštrovať sklon priamky, ktorý tiež závisí od priesečníka, teda kde je `Y` umiestnené, keď `X = 0`.
+> Výpočet priamky musí zohľadňovať jej smernicu, ktorá závisí aj od priesečníka, teda od toho, kde sa nachádza `Y` keď `X = 0`.
 >
-> Metódu výpočtu týchto hodnôt môžete pozorovať na stránke [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html). Navštívte tiež [tento kalkulátor najmenších štvorcov](https://www.mathsisfun.com/data/least-squares-calculator.html) a pozrite, ako hodnoty čísel ovplyvňujú čiaru.
+> Postup výpočtu týchto hodnôt si môžete pozrieť na webovej stránke [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) . Navštívte aj [túto kalkulačku najmenších štvorcov](https://www.mathsisfun.com/data/least-squares-calculator.html) a pozrite sa, ako hodnoty čísel ovplyvňujú priamku.
 
 ## Korelácia
 
-Ešte jeden termín, ktorý treba pochopiť, je **Korelačný koeficient** medzi danými premennými X a Y. Pomocou bodového grafu môžete rýchlo vizualizovať tento koeficient. Graf, v ktorom sú body usporiadané v peknej priamke, má vysokú koreláciu, zatiaľ čo bodový graf s bodmi roztrúsenými všade medzi X a Y má nízku koreláciu.
+Ďalším pojmom, ktorému treba porozumieť, je **korelačný koeficient** medzi danými premennými X a Y. Tento koeficient si môžete rýchlo vizualizovať pomocou bodového grafu. Graf, v ktorom sú dátové body rozmiestnené v úhľadnej priamke, vykazuje vysokú koreláciu, kým graf, v ktorom sú body rozptýlené všade medzi hodnotami X a Y, vykazuje nízku koreláciu.
 
-Dobrý lineárny regresný model bude ten, ktorého Korelačný koeficient je vysoký (bližšie k 1 než k 0) pri použití metódy Least-Squares Regression s regresnou priamkou.
+Dobrý model lineárnej regresie bude mať vysoký (bližší k 1 než k 0) korelačný koeficient pri použití metódy regresie najmenších štvorcov s regresnou čiarou.
 
-✅ Spustite notebook sprevádzajúci túto lekciu a pozrite sa na bodový graf Mesiac verzus Cena. Zdá sa vám, že údaje o vzťahu Mesiac k Cene predaja tekvíc majú vysokú alebo nízku koreláciu podľa vašej vizuálnej interpretácie bodového grafu? Zmení sa to, ak použijete detailnejšie meranie namiesto `Mesiac`, napr. *deň v roku* (napríklad počet dní od začiatku roka)?
+✅ Spustite zápisník, ktorý je súčasťou tejto lekcie, a pozrite si bodový graf závislosti ceny od mesiaca. Zdá sa vám podľa vizuálneho posúdenia, že údaje o cenách tekvíc v závislosti od mesiaca predaja vykazujú vysokú alebo nízku koreláciu? Zmení sa to, ak namiesto `Month`použijete podrobnejšie meranie, napríklad *deň v roku* (t. j. počet dní od začiatku roka)?
 
-V nasledujúcom kóde predpokladáme, že sme dáta vyčistili a získali dátový rámec nazvaný `new_pumpkins`, podobný nasledujúcemu:
+V nasledujúcom kóde budeme predpokladať, že sme údaje vyčistili a získali dátový rámec s názvom `new_pumpkins`, podobný tomuto:
 
-ID | Mesiac | DeňVRoku | Odroda | Mesto | Balenie | Nízka cena | Vysoká cena | Cena
+ID | Mesiac | Deň v roku | Odroda | Mesto | Balenie | Najnižšia cena | Najvyššia cena | Cena
 ---|-------|-----------|---------|------|---------|-----------|------------|-------
-70 | 9 | 267 | TYP NA KOLÁČ | BALTIMORE | kartóny 1 1/9 korca | 15.0 | 15.0 | 13.636364
-71 | 9 | 267 | TYP NA KOLÁČ | BALTIMORE | kartóny 1 1/9 korca | 18.0 | 18.0 | 16.363636
-72 | 10 | 274 | TYP NA KOLÁČ | BALTIMORE | kartóny 1 1/9 korca | 18.0 | 18.0 | 16.363636
-73 | 10 | 274 | TYP NA KOLÁČ | BALTIMORE | kartóny 1 1/9 korca | 17.0 | 17.0 | 15.454545
-74 | 10 | 281 | TYP NA KOLÁČ | BALTIMORE | kartóny 1 1/9 korca | 15.0 | 15.0 | 13.636364
+70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/kartóny s objemom 9 bušlov | 15.0 | 15.0 | 13.636364
+71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/kartóny s objemom 9 bušlov | 18.0 | 18.0 | 16.363636
+72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/kartóny s objemom 9 bušlov | 18.0 | 18.0 | 16.363636
+73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/kartóny s objemom 9 bušlov | 17.0 | 17.0 | 15.454545
+74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/kartóny s objemom 9 bušlov | 15.0 | 15.0 | 13.636364
 
-> Kód na vyčistenie dát je dostupný v [`notebook.ipynb`](notebook.ipynb). Použili sme rovnaké čistiace kroky ako v predchádzajúcej lekcii a vypočítali sme stĺpec `DayOfYear` pomocou nasledujúceho výrazu:
+> Kód na vyčistenie údajov je dostupný v súbore [`notebook.ipynb`](notebook.ipynb). Vykonali sme rovnaké kroky čistenia ako v predchádzajúcej lekcii a vypočítali sme `DayOfYear` stĺpec pomocou nasledujúceho výrazu: 
 
 ```python
 day_of_year = pd.to_datetime(pumpkins['Date']).apply(lambda dt: (dt-datetime(dt.year,1,1)).days)
 ```
 
-Teraz keď máte pochopenie matematiky za lineárnou regresiou, vytvorme regresný model, aby sme zistili, či môžeme predpovedať, ktoré balenie tekvíc bude mať najlepšie ceny tekvíc. Niekto, kto kupuje tekvice na jesennú tekvicovú výzdobu, by mohol túto informáciu využiť na optimalizáciu svojich nákupov balení tekvíc.
+Teraz, keď rozumiete matematickým základom lineárnej regresie, vytvorme regresný model a zistime, či dokážeme predpovedať, ktoré balenie tekvíc bude mať najvýhodnejšiu cenu. Niekto, kto kupuje tekvice na sviatočnú tekvicovú dekoráciu, by tieto informácie mohol využiť na optimalizáciu nákupu balení tekvíc.
 
 ## Hľadanie korelácie
 
-[![ML pre začiatočníkov - Hľadanie korelácie: Kľúč k lineárnej regresii](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML pre začiatočníkov - Hľadanie korelácie: Kľúč k lineárnej regresii")
+[![Strojové učenie pre začiatočníkov – hľadanie korelácie: kľúč k lineárnej regresii](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
 
-> 🎥 Kliknite na obrázok vyššie pre krátky video prehľad korelácie.
+> 🎥 Kliknutím na obrázok vyššie si pozriete krátky prehľad korelácie vo videu.
 
-Z predchádzajúcej lekcie ste pravdepodobne videli, že priemerná cena za rôzne mesiace vyzerá takto:
+Z predchádzajúcej lekcie ste už pravdepodobne videli, že priemerná cena v jednotlivých mesiacoch vyzerá takto:
 
-<img alt="Priemerná cena podľa mesiaca" src="../../../../translated_images/sk/barchart.a833ea9194346d76.webp" width="50%"/>
+<img alt="Average price by month" src="../../../../translated_images/sk/barchart.a833ea9194346d76.webp" width="50%"/>
 
-To naznačuje, že by tu mala byť nejaká korelácia, a môžeme skúsiť vytrénovať lineárny regresný model, ktorý predpovie vzťah medzi `Mesiac` a `Cena` alebo medzi `DeňVRoku` a `Cena`. Tu je bodový graf, ktorý zobrazuje druhý vzťah:
+To naznačuje, že by tu mohla byť určitá korelácia, a môžeme skúsiť natrénovať model lineárnej regresie na predpovedanie vzťahu medzi `Month` a `Price`, prípadne medzi `DayOfYear` a `Price`. Tu je bodový graf znázorňujúci druhý vzťah:
 
-<img alt="Bodový graf Cena verzus Deň v roku" src="../../../../translated_images/sk/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/sk/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
 
-Pozrime sa, či tu existuje korelácia pomocou funkcie `corr`:
+Pozrime sa, či existuje korelácia, pomocou funkcie `corr` :
 
 ```python
 print(new_pumpkins['Month'].corr(new_pumpkins['Price']))
 print(new_pumpkins['DayOfYear'].corr(new_pumpkins['Price']))
 ```
 
-Zdá sa, že korelácia je pomerne malá, -0,15 podľa `Mesiac` a -0,17 podľa `DeňVRoku`, ale mohla by tu byť ďalšia dôležitá závislosť. Zdá sa, že existujú rôzne skupiny cien zodpovedajúce rôznym odrodám tekvíc. Aby sme túto hypotézu potvrdili, nakreslime každú kategóriu tekvíc použitím inej farby. Pri odovzdaní parametra `ax` do funkcie `scatter` môžeme všetky body vykresliť do rovnakého grafu:
+Zdá sa, že korelácia je pomerne nízka: -0,15 podľa `Month` a -0,17 podľa `DayOfYear`, no môže tu existovať aj iný dôležitý vzťah. Zdá sa, že rôznym odrodám tekvíc zodpovedajú rôzne cenové zhluky. Na overenie tejto domnienky vykreslíme každú kategóriu tekvíc inou farbou. Odovzdaním parametra `ax` funkcii `scatter` môžeme všetky body vykresliť v tom istom grafe:
 
 ```python
 ax=None
@@ -140,42 +140,42 @@ for i,var in enumerate(new_pumpkins['Variety'].unique()):
     ax = df.plot.scatter('DayOfYear','Price',ax=ax,c=colors[i],label=var)
 ```
 
-<img alt="Bodový graf Cena verzus Deň v roku s farbami" src="../../../../translated_images/sk/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/sk/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
 
-Náš výskum naznačuje, že druh tekvice má väčší vplyv na celkovú cenu než samotné dátum predaja. Vidíme to aj na stĺpcovom grafe:
+Naše skúmanie naznačuje, že odroda ovplyvňuje celkovú cenu viac než samotný dátum predaja. Vidíme to na stĺpcovom grafe:
 
 ```python
 new_pumpkins.groupby('Variety')['Price'].mean().plot(kind='bar')
 ```
 
-<img alt="Stĺpcový graf cena podľa druhu" src="../../../../translated_images/sk/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
+<img alt="Bar graph of price vs variety" src="../../../../translated_images/sk/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
 
-Zamerajme sa na moment len na jednu odrodu tekvice, 'pie type', a pozrime sa na vplyv dátumu na cenu:
+Zatiaľ sa zamerajme iba na jednu odrodu tekvíc, „pie type“, a pozrime sa, aký vplyv má dátum na cenu:
 
 ```python
 pie_pumpkins = new_pumpkins[new_pumpkins['Variety']=='PIE TYPE']
 pie_pumpkins.plot.scatter('DayOfYear','Price') 
 ```
-<img alt="Bodový graf Cena verzus Deň v roku" src="../../../../translated_images/sk/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/sk/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
 
-Ak teraz vypočítame koreláciu medzi `Cena` a `DeňVRoku` pomocou funkcie `corr`, dostaneme hodnotu približne `-0,27` — čo znamená, že trénovať predikčný model dáva zmysel.
+Ak teraz vypočítame koreláciu medzi `Price` a `DayOfYear` pomocou funkcie `corr` , dostaneme približne `-0.27` — to znamená, že má zmysel natrénovať prediktívny model.
 
-> Pred trénovaním lineárneho regresného modelu je dôležité sa uistiť, že naše dáta sú čisté. Lineárna regresia nefunguje dobre s chýbajúcimi hodnotami, preto je dobré odstrániť všetky prázdne bunky:
+> Pred trénovaním modelu lineárnej regresie je dôležité uistiť sa, že naše údaje sú čisté. Lineárna regresia si dobre neporadí s chýbajúcimi hodnotami, preto je vhodné odstrániť všetky prázdne bunky:
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
 
-Iným prístupom by bolo vyplniť tieto prázdne hodnoty priemernými hodnotami z príslušného stĺpca.
+Ďalším prístupom by bolo doplniť tieto prázdne hodnoty priemernými hodnotami z príslušného stĺpca.
 
 ## Jednoduchá lineárna regresia
 
-[![ML pre začiatočníkov - Lineárna a polynomiálna regresia pomocou Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML pre začiatočníkov - Lineárna a polynomiálna regresia pomocou Scikit-learn")
+[![Strojové učenie pre začiatočníkov – lineárna a polynomická regresia pomocou Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
 
-> 🎥 Kliknite na obrázok vyššie pre krátky video prehľad lineárnej a polynomiálnej regresie.
+> 🎥 Kliknutím na obrázok vyššie si pozriete krátky prehľad lineárnej a polynomickej regresie vo videu.
 
-Na natrénovanie nášho lineárneho regresného modelu použijeme knižnicu **Scikit-learn**.
+Na trénovanie nášho modelu lineárnej regresie použijeme knižnicu **Scikit-learn** .
 
 ```python
 from sklearn.linear_model import LinearRegression
@@ -183,31 +183,31 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 ```
 
-Začneme oddelením vstupných hodnôt (vlastností) a očakávaného výstupu (označenia) do samostatných numpy polí:
+Najprv rozdelíme vstupné hodnoty (príznaky) a očakávaný výstup (cieľovú premennú) do samostatných polí numpy:
 
 ```python
 X = pie_pumpkins['DayOfYear'].to_numpy().reshape(-1,1)
 y = pie_pumpkins['Price']
 ```
 
-> Upozorňujeme, že sme museli upraviť tvar vstupných údajov pomocou `reshape`, aby ich balík Linear Regression správne pochopil. Lineárna regresia očakáva vstup vo forme 2D poľa, kde každý riadok predstavuje vektor vstupných vlastností. V našom prípade, keďže máme len jeden vstup, potrebujeme pole tvaru N&times;1, kde N je veľkosť datasetu.
+> Všimnite si, že sme museli vykonať `reshape` so vstupnými údajmi, aby im balík Linear Regression správne porozumel. Linear Regression očakáva vstup v podobe 2D poľa, v ktorom každý riadok zodpovedá vektoru vstupných príznakov. Keďže v našom prípade máme iba jeden vstup, potrebujeme pole s tvarom N&times;× 1, kde N je veľkosť súboru údajov.
 
-Ďalej musíme rozdeliť dáta na trénovaciu a testovaciu množinu, aby sme po tréningu mohli overiť náš model:
+Potom musíme údaje rozdeliť na trénovaciu a testovaciu množinu, aby sme mohli po trénovaní overiť náš model:
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 ```
 
-Nakoniec samotné trénovanie lineárneho regresného modelu zaberie len dva riadky kódu. Definujeme objekt `LinearRegression` a prispôsobíme ho našim dátam pomocou metódy `fit`:
+Napokon samotné natrénovanie modelu Linear Regression vyžaduje iba dva riadky kódu. Definujeme objekt `LinearRegression` a prispôsobíme ho našim údajom pomocou metódy `fit` :
 
 ```python
 lin_reg = LinearRegression()
 lin_reg.fit(X_train,y_train)
 ```
 
-Objekt `LinearRegression` po natrénovaní obsahuje všetky koeficienty regresie, ku ktorým môžeme pristupovať pomocou vlastnosti `.coef_`. V našom prípade je len jeden koeficient, ktorý by mal byť približne `-0.017`. To znamená, že ceny sa zdajú postupne trochu znižovať s časom, ale nie príliš, asi o 2 centy za deň. Môžeme tiež získať priesečník regresie s osou Y pomocou `lin_reg.intercept_` – v našom prípade to bude približne `21`, čo naznačuje cenu na začiatku roka.
+Objekt `LinearRegression` po `fit`ovaní obsahuje všetky koeficienty regresie, ku ktorým možno pristupovať pomocou `.coef_` vlastnosti. V našom prípade je tu iba jeden koeficient, ktorý by mal byť približne `-0.017`. Znamená to, že ceny zrejme časom trochu klesajú, ale nie príliš, približne o 2 centy za deň. Pomocou `lin_reg.intercept_` získame aj priesečník regresnej priamky s osou Y – bude približne `21` v našom prípade, čo označuje cenu na začiatku roka.
 
-Aby sme videli, aká je naša modelová presnosť, môžeme predpovedať ceny na testovacej množine a potom zmerať, ako sú naše predpovede blízke očakávaným hodnotám. To môžeme urobiť pomocou metriky strednej kvadratickej chyby (RMSE), ktorá je odmocninou strednej hodnoty všetkých štvorcov rozdielov medzi očakávanou a predpovedanou hodnotou.
+Ak chceme zistiť, nakoľko je náš model presný, môžeme predikovať ceny v testovacej množine údajov a potom zmerať, nakoľko sa naše predikcie približujú očakávaným hodnotám. Na to možno použiť strednú kvadratickú chybu (RMSE) , ktorá je odmocninou z priemeru všetkých umocnených rozdielov medzi očakávanou a predikovanou hodnotou.
 
 ```python
 pred = lin_reg.predict(X_test)
@@ -215,38 +215,37 @@ pred = lin_reg.predict(X_test)
 rmse = np.sqrt(mean_squared_error(y_test,pred))
 print(f'RMSE: {rmse:3.3} ({rmse/np.mean(pred)*100:3.3}%)')
 ```
-  
-Naša chyba sa zdá byť okolo 2 bodov, čo je približne 17%. Nie veľmi dobré. Ďalším ukazovateľom kvality modelu je **koeficient determinácie**, ktorý môžeme získať takto:
+
+Naša chyba je približne 2 body, čo predstavuje ~17 %. Nie je to veľmi dobré. Ďalším ukazovateľom kvality modelu je **koeficient determinácie**, , ktorý možno vypočítať takto:
 
 ```python
 score = lin_reg.score(X_train,y_train)
 print('Model determination: ', score)
 ```
-  
-Ak je hodnota 0, znamená to, že model nezohľadňuje vstupné údaje a správa sa ako *najhorší lineárny prediktor*, ktorým je jednoducho priemerná hodnota výsledku. Hodnota 1 znamená, že môžeme perfektne predpovedať všetky očakávané výstupy. V našom prípade je koeficient okolo 0,06, čo je pomerne nízke.
+Ak je táto hodnota 0, znamená to, že model nezohľadňuje vstupné údaje a správa sa ako *najhorší lineárny prediktor*, , ktorý jednoducho vždy predikuje priemernú hodnotu výsledku. Hodnota 1 znamená, že dokážeme dokonale predpovedať všetky očakávané výstupy. V našom prípade je koeficient približne 0,06, čo je pomerne málo.
 
-Môžeme tiež vykresliť testovacie dáta spolu s regresnou čiarou, aby sme lepšie videli, ako regresia funguje v našom prípade:
+Môžeme tiež vykresliť testovacie údaje spolu s regresnou priamkou, aby sme lepšie videli, ako regresia funguje v našom prípade:
 
 ```python
 plt.scatter(X_test,y_test)
 plt.plot(X_test,pred)
 ```
-  
+
 <img alt="Linear regression" src="../../../../translated_images/sk/linear-results.f7c3552c85b0ed1c.webp" width="50%" />
 
-## Polynomická regresia
+## Polynomiálna regresia
 
-Ďalším typom lineárnej regresie je polynomická regresia. Zatiaľ čo niekedy existuje lineárny vzťah medzi premennými — čím väčšia tekvica objemom, tým vyššia cena — niekedy tieto vzťahy nemožno zobraziť rovinnou alebo priamkou.
+Ďalším typom lineárnej regresie je polynomiálna regresia. Niekedy medzi premennými existuje lineárny vzťah – čím väčšia je tekvica, tým vyššia je jej cena –, no niekedy sa tieto vzťahy nedajú znázorniť rovinou ani priamkou. 
 
-✅ Tu je [niekoľko ďalších príkladov](https://online.stat.psu.edu/stat501/lesson/9/9.8) údajov, ktoré by mohli využiť polynomickú regresiu.
+✅ Tu je [niekoľko ďalších príkladov](https://online.stat.psu.edu/stat501/Lesson09#polynomial-regression-examples) údajov, pri ktorých by sa dala použiť polynomiálna regresia
 
-Pozrite sa znova na vzťah medzi Dátumom a Cenou. Zdá sa, že tento rozptylový graf by určite mal byť analyzovaný priamkou? Nemôžu ceny kolísať? V takom prípade môžete skúsiť polynomickú regresiu.
+Pozrite sa znova na vzťah medzi dátumom a cenou. Zdá sa vám, že tento bodový graf treba nevyhnutne analyzovať priamkou? Nemôžu ceny kolísať? V tomto prípade môžete vyskúšať polynomiálnu regresiu.
 
-✅ Polynómy sú matematické výrazy, ktoré môžu obsahovať jednu alebo viac premenných a koeficientov.
+✅ Polynómy sú matematické výrazy, ktoré môžu obsahovať jednu alebo viac premenných a koeficientov
 
-Polynomická regresia vytvára zakrivenú čiaru, aby lepšie vystihla nelineárne údaje. V našom prípade, ak do vstupných údajov zahrnieme aj druhú mocninu `DayOfYear`, mali by sme byť schopní prispôsobiť naše dáta parabolickej krivke, ktorá bude mať minimum v určitom bode v rámci roka.
+Polynomiálna regresia vytvorí zakrivenú krivku, ktorá lepšie zodpovedá nelineárnym údajom. V našom prípade, ak do vstupných údajov zahrnieme premennú umocnenú na druhú `DayOfYear` stupeň, mali by sme naše údaje dokázať prispôsobiť parabolickej krivke, ktorá bude mať v určitom bode roka minimum.
 
-Scikit-learn obsahuje užitočné [API pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline), ktoré umožňuje kombinovať rôzne kroky spracovania dát. **Pipeline** je reťazec **estimatorov**. V našom prípade vytvoríme pipeline, ktorá najskôr pridá polynomické príznaky do modelu a potom natrénuje regresiu:
+Scikit-learn obsahuje užitočné rozhranie API pre [pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) , ktoré umožňuje kombinovať rôzne kroky spracovania údajov. Pipeline je **reťazec** odhadovačov **V našom prípade vytvoríme pipeline, ktorá najprv pridá do modelu polynomiálne príznaky a potom natrénuje regresiu:**. Na vykreslenie hladkej aproximačnej krivky používame
 
 ```python
 from sklearn.preprocessing import PolynomialFeatures
@@ -256,10 +255,10 @@ pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 
 pipeline.fit(X_train,y_train)
 ```
-  
-Použitie `PolynomialFeatures(2)` znamená, že zahrnieme všetky polynómy druhého stupňa zo vstupných dát. V našom prípade to bude len `DayOfYear`<sup>2</sup>, ale ak by sme mali dve vstupné premenné X a Y, pridalo by to X<sup>2</sup>, XY a Y<sup>2</sup>. Môžeme použiť aj vyššie stupne polynómov, ak chceme.
 
-Pipeliny môžeme použiť rovnako ako pôvodný objekt `LinearRegression`, t. j. môžeme `fit`-nuť pipeline a potom použiť `predict` na získanie predpovedí:
+Použitím `PolynomialFeatures(2)` zahrnieme všetky polynómy druhého stupňa zo vstupných údajov. V našom prípade to bude znamenať iba `DayOfYear`<sup>2</sup>, no pri dvoch vstupných premenných X a Y sa pridajú X<sup>2</sup>, XY a Y<sup>2</sup>. Ak chceme, môžeme použiť aj polynómy vyššieho stupňa.
+
+Pipeline možno používať rovnako ako pôvodný objekt `LinearRegression` , čiže môžeme `fit` pipeline a potom použiť `predict` na získanie výsledkov predikcie:
 
 ```python
 pred = pipeline.predict(X_test)
@@ -270,8 +269,8 @@ print(f'RMSE: {rmse:3.3} ({rmse/np.mean(pred)*100:3.3}%)')
 score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
-  
-Na vykreslenie hladkej aproximačnej krivky použijeme `np.linspace` na vytvorenie rovnomerného rozsahu vstupných hodnôt, namiesto priameho vykreslenia na neusporiadanej testovacej množine (čo by viedlo k zygzakovej čiare):
+
+Na vykreslenie hladkej aproximačnej krivky použijeme `np.linspace` na vytvorenie rovnomerného rozsahu vstupných hodnôt namiesto priameho vykreslenia neusporiadaných testovacích údajov (čo by vytvorilo cikcakovú čiaru):
 
 ```python
 X_range = np.linspace(X_test.min(), X_test.max(), 100).reshape(-1,1)
@@ -280,59 +279,59 @@ y_range = pipeline.predict(X_range)
 plt.scatter(X_test, y_test)
 plt.plot(X_range, y_range)
 ```
-  
-Tu je graf zobrazujúci testovacie dáta a aproximačnú krivku:
+
+Tu je graf zobrazujúci testovacie údaje a aproximačnú krivku:
 
 <img alt="Polynomial regression" src="../../../../translated_images/sk/poly-results.ee587348f0f1f60b.webp" width="50%" />
 
-Použitím polynomickej regresie môžeme získať o niečo nižší RMSE a vyšší koeficient determinácie, ale nie významne. Musíme zohľadniť aj ďalšie vlastnosti!
+Pomocou polynomiálnej regresie dosiahneme o niečo nižšiu hodnotu RMSE a vyšší koeficient determinácie, no rozdiel nie je výrazný. Musíme zohľadniť aj ďalšie vlastnosti!
 
-> Vidíte, že minimálne ceny tekvíc sú pozorované niekde okolo Halloweenu. Ako by ste to vysvetlili?
+> Vidíte, že najnižšie ceny tekvíc sa dosahujú niekedy okolo Halloweenu. Ako si to vysvetľujete? 
 
-🎃 Gratulujeme, práve ste vytvorili model, ktorý môže pomôcť predpovedať cenu tekvíc na koláč. Pravdepodobne tú istú procedúru môžete zopakovať pre všetky druhy tekvíc, ale to by bolo zdĺhavé. Teraz sa naučíme, ako do modelu zahrnúť odrodu tekvíc!
+🎃 Gratulujeme, práve ste vytvorili model, ktorý dokáže pomôcť predpovedať cenu tekvíc na prípravu koláča. Pravdepodobne by ste mohli zopakovať rovnaký postup pre všetky druhy tekvíc, bolo by to však zdĺhavé. Teraz sa naučíme, ako v našom modeli zohľadniť odrodu tekvice!
 
-## Kategorické vlastnosti
+## Kategorické príznaky
 
-V ideálnom svete chceme vedieť predpovedať ceny pre rôzne odrody tekvíc pomocou rovnakého modelu. Avšak stĺpec `Variety` sa trochu líši od stĺpcov ako `Month`, pretože obsahuje nečíselné hodnoty. Takéto stĺpce sa nazývajú **kategorické**.
+V ideálnom prípade by sme chceli pomocou toho istého modelu predpovedať ceny rôznych odrôd tekvíc. Stĺpec `Variety` sa však trochu líši od stĺpcov, ako je `Month`, pretože obsahuje nenumerické hodnoty. Takéto stĺpce sa nazývajú **kategorické**.
 
-[![ML pre začiatočníkov - Predikcia kategórií s lineárnou regresiou](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
+[![Strojové učenie pre začiatočníkov – predikcie kategorických príznakov pomocou lineárnej regresie](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
 
-> 🎥 Kliknite na obrázok vyššie pre krátke video o používaní kategórií vo vlastnostiach.
+> 🎥 Krátky prehľad použitia kategorických príznakov zobrazíte kliknutím na obrázok vyššie.
 
 Tu vidíte, ako priemerná cena závisí od odrody:
 
-<img alt="Priemerná cena podľa odrody" src="../../../../translated_images/sk/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
+<img alt="Average price by variety" src="../../../../translated_images/sk/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
 
-Aby sme zohľadnili odrodu, najskôr ju musíme previesť na numerickú formu, teda **zakódovať** ju. Existuje niekoľko spôsobov, ako to môžeme urobiť:
+Ak chceme zohľadniť odrodu, najprv ju musíme previesť na číselnú podobu, teda ju **zakódovať** . Môžeme to urobiť viacerými spôsobmi:
 
-* Jednoduché **číselné kódovanie** vytvorí tabuľku rôznych odrôd a potom nahradí názov odrody indexom v tejto tabuľke. To nie je najlepšie riešenie pre lineárnu regresiu, pretože lineárna regresia zoberie skutočnú číselnú hodnotu indexu a pridá ju k výsledku vynásobenú nejakým koeficientom. V našom prípade je vzťah medzi číslom indexu a cenou jasne nelineárny, aj keď zabezpečíme, že indexy budú usporiadané nejako špecificky.
-* **One-hot encoding** nahradí stĺpec `Variety` štyrmi rôznymi stĺpcami, každý pre jednu odrodu. Každý stĺpec bude obsahovať `1`, ak je daný riadok danej odrody, a `0` v opačnom prípade. To znamená, že lineárna regresia bude mať štyri koeficienty, jeden pre každú odrodu tekvíc, ktoré určujú "východiskovú cenu" (alebo skôr "prídavok k cene") pre túto konkrétnu odrodu.
+* Jednoduché **číselné kódovanie** vytvorí tabuľku rôznych odrôd a potom nahradí názov odrody indexom v tejto tabuľke. Pri lineárnej regresii to nie je najlepší nápad, pretože lineárna regresia použije skutočnú číselnú hodnotu indexu a pripočíta ju k výsledku po vynásobení určitým koeficientom. V našom prípade je vzťah medzi číslom indexu a cenou zjavne nelineárny, aj keby sme indexy usporiadali určitým spôsobom.
+* **Kódovanie one-hot** nahradí stĺpec `Variety` štyrmi rôznymi stĺpcami, po jednom pre každú odrodu. Každý stĺpec bude obsahovať hodnotu `1` ak príslušný riadok patrí danej odrode, a hodnotu `0` v opačnom prípade. Lineárna regresia tak bude mať štyri koeficienty, po jednom pre každú odrodu tekvice, ktoré určujú „východiskovú cenu“ (alebo presnejšie „dodatočnú cenu“) pre danú odrodu.
 
-Nižšie je kód, ktorý ukazuje použitie one-hot encoding pre odrodu:
+Nasledujúci kód ukazuje, ako môžeme odrodu zakódovať metódou one-hot:
 
 ```python
 pd.get_dummies(new_pumpkins['Variety'])
 ```
-  
- ID | FAIRYTALE | MINIATURE | MIXED HEIRLOOM VARIETIES | PIE TYPE  
-----|-----------|-----------|--------------------------|----------  
-70 | 0 | 0 | 0 | 1  
-71 | 0 | 0 | 0 | 1  
-... | ... | ... | ... | ...  
-1738 | 0 | 1 | 0 | 0  
-1739 | 0 | 1 | 0 | 0  
-1740 | 0 | 1 | 0 | 0  
-1741 | 0 | 1 | 0 | 0  
-1742 | 0 | 1 | 0 | 0  
 
-Aby sme natrénovali lineárnu regresiu s one-hot encoded odrodou ako vstupom, stačí správne inicializovať dáta `X` a `y`:
+ ID | ROZPRÁVKOVÁ | MINIATÚRNA | ZMES STARÝCH ODRÔD | NA KOLÁČ
+----|-----------|-----------|--------------------------|----------
+70 | 0 | 0 | 0 | 1
+71 | 0 | 0 | 0 | 1
+... | ... | ... | ... | ...
+1738 | 0 | 1 | 0 | 0
+1739 | 0 | 1 | 0 | 0
+1740 | 0 | 1 | 0 | 0
+1741 | 0 | 1 | 0 | 0
+1742 | 0 | 1 | 0 | 0
+
+Ak chceme natrénovať lineárnu regresiu so vstupom v podobe odrody zakódovanej metódou one-hot, stačí správne inicializovať `X` a správne pripraviť `y` údaje:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety'])
 y = new_pumpkins['Price']
 ```
-  
-Zvyšok kódu je rovnaký ako ten, ktorý sme použili vyššie na trénovanie lineárnej regresie. Ak to vyskúšate, uvidíte, že stredná kvadratická chyba je približne rovnaká, no koeficient determinácie je oveľa vyšší (~77 %). Pre ešte presnejšie predpovede môžeme zohľadniť aj ďalšie kategórie, ako aj numerické vlastnosti ako `Month` alebo `DayOfYear`. Na získanie jednej veľkej matice príznakov môžeme použiť `join`:
+
+Zvyšok kódu je rovnaký ako kód, ktorý sme použili vyššie na trénovanie lineárnej regresie. Ak ho vyskúšate, zistíte, že stredná kvadratická chyba je približne rovnaká, no koeficient determinácie je oveľa vyšší (~77%). Ak chceme ešte presnejšie predikcie, môžeme zohľadniť viac kategorických príznakov, ako aj číselné príznaky, napríklad `Month` alebo `DayOfYear`. Na vytvorenie jedného veľkého poľa príznakov môžeme použiť `join`:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety']) \
@@ -341,69 +340,69 @@ X = pd.get_dummies(new_pumpkins['Variety']) \
         .join(pd.get_dummies(new_pumpkins['Package']))
 y = new_pumpkins['Price']
 ```
-  
-Tu tiež berieme do úvahy `City` a typ `Package`, čo nám dáva RMSE 2.84 (10.5 %) a koeficient determinácie 0.94!
 
-## Kompletný model
+Tu zohľadňujeme aj `City` a `Package` typ, vďaka čomu dosahujeme hodnotu RMSE 2,84 (10.5%)a koeficient determinácie 0,94!
 
-Na vytvorenie najlepšieho modelu môžeme použiť kombinované (one-hot encoded kategórie + numerické) dáta z vyššie uvedeného príkladu spolu s polynomickou regresiou. Tu je kompletný kód pre vaše pohodlie:
+## Spojenie všetkých častí
+
+Najlepší model vytvoríme kombináciou (kategorických údajov zakódovaných metódou one-hot a číselných údajov) z predchádzajúceho príkladu s polynomiálnou regresiou. Pre istotu tu uvádzame celý kód:
 
 ```python
-# nastaviť trénovacie údaje
+# set up training data
 X = pd.get_dummies(new_pumpkins['Variety']) \
         .join(new_pumpkins['Month']) \
         .join(pd.get_dummies(new_pumpkins['City'])) \
         .join(pd.get_dummies(new_pumpkins['Package']))
 y = new_pumpkins['Price']
 
-# vykonať rozdelenie na trénovaciu a testovaciu množinu
+# make train-test split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 
-# nastaviť a trénovať pipeline
+# setup and train the pipeline
 pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 
-# predpovedať výsledky pre testovacie dáta
+# predict results for test data
 pred = pipeline.predict(X_test)
 
-# vypočítať RMSE a koeficient determinácie
+# calculate RMSE and determination
 rmse = mean_squared_error(y_test, pred, squared=False)
 print(f'RMSE: {rmse:3.3} ({rmse/pred.mean()*100:3.3}%)')
 
 score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
-  
-To by nám malo dať najlepší koeficient determinácie takmer 97 % a RMSE=2.23 (~8 % chyba predpovede).
 
-| Model | RMSE | Koeficient determinácie |  
-|-------|-----|-------------------------|  
-| `DayOfYear` Lineárny | 2.77 (17.2%) | 0.07 |  
-| `DayOfYear` Polynomický | 2.73 (17.0%) | 0.08 |  
-| `Variety` Lineárny | 5.24 (19.7%) | 0.77 |  
-| Všetky vlastnosti Lineárny | 2.84 (10.5%) | 0.94 |  
-| Všetky vlastnosti Polynomický | 2.23 (8.25%) | 0.97 |  
+Takto by sme mali dosiahnuť najlepší koeficient determinácie, takmer 97 %, a RMSE = 2,23 (~8 % chybu predikcie).
 
-🏆 Výborne! Vytvorili ste štyri regresné modely v jednej lekcii a vylepšili kvalitu modelu na 97 %. V záverečnej časti o regresii sa naučíte o logistickej regresii na určenie kategórií.
+| Model | RMSE | Koeficient determinácie |
+|-------|-----|---------------|
+| `DayOfYear` Lineárny | 2.77 (17.2%) | 0.07 |
+| `DayOfYear` Polynomiálny | 2.73 (17.0%) | 0.08 |
+| `Variety` Lineárny | 5.24 (19.7%) | 0.77 |
+| Lineárny so všetkými príznakmi | 2.84 (10.5%) | 0.94 |
+| Polynomiálny so všetkými príznakmi | 2.23 (8.25%) | 0.97 |
+
+🏆 Výborne! V jednej lekcii ste vytvorili štyri regresné modely a zlepšili ich kvalitu na 97 %. V záverečnej časti o regresii sa dozviete o logistickej regresii, ktorá slúži na určovanie kategórií. 
 
 ---
-## 🚀Výzva
+## 🚀 Výzva
 
-Otestujte niekoľko rôznych premenných v tomto notebooku, aby ste videli, ako korelácia súvisí s presnosťou modelu.
+V tomto notebooku otestujte niekoľko rôznych premenných a zistite, ako korelácia súvisí s presnosťou modelu.
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/)
+## [Záverečný kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samostatné štúdium
 
-V tejto lekcii sme sa naučili o lineárnej regresii. Existujú však aj iné dôležité typy regresie. Prečítajte si o technikách Stepwise, Ridge, Lasso a Elasticnet. Dobrou študijnou pomôckou je [Stanfordský kurz štatistického učenia](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
+V tejto lekcii sme sa venovali lineárnej regresii. Existujú aj ďalšie dôležité typy regresie. Prečítajte si o metódach Stepwise, Ridge, Lasso a Elasticnet. Dobrým kurzom na ďalšie štúdium je [Kurz štatistického učenia na Stanforde](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
 
-## Zadanie
+## Zadanie 
 
 [Vytvorte model](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vyhlásenie o zodpovednosti**:  
-Tento dokument bol preložený pomocou automatizovanej prekladateľskej služby AI [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď usilujeme o presnosť, buďte prosím informovaní, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Originálny dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nepreberáme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

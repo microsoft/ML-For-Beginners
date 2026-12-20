@@ -1,23 +1,25 @@
-# Postscript: Skutočné aplikácie klasického strojového učenia
+# Doslov: Aplikácie klasického strojového učenia v reálnom svete
 
-V tejto časti kurzu sa zoznámite s niektorými reálnymi aplikáciami klasického strojového učenia. Prehľadali sme internet, aby sme našli odborné články a štúdie o aplikáciách, ktoré využívajú tieto stratégie, pričom sme sa čo najviac vyhýbali neurónovým sieťam, hlbokému učeniu a umelej inteligencii. Zistite, ako sa strojové učenie používa v obchodných systémoch, ekologických aplikáciách, financiách, umení a kultúre a ďalších oblastiach.
+V tejto časti učebných osnov sa zoznámite s niektorými reálnymi aplikáciami klasického strojového učenia. Prehľadali sme internet a hľadali odborné články a príspevky o aplikáciách využívajúcich tieto stratégie, pričom sme sa snažili čo najviac vyhnúť neurónovým sieťam, hlbokému učeniu a umelej inteligencii. Zistite, ako sa strojové učenie využíva v podnikových systémoch, ekologických aplikáciách, financiách, umení a kultúre a v ďalších oblastiach.
 
-![chess](../../../9-Real-World/images/chess.jpg)
+![šachy](../../../translated_images/sk/chess.e704a268781bdad8.webp)
 
-> Foto od <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> na <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Foto: <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> na <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Lekcia
 
-1. [Reálne aplikácie strojového učenia](1-Applications/README.md)
-2. [Ladenie modelov strojového učenia pomocou komponentov Responsible AI dashboardu](2-Debugging-ML-Models/README.md)
+1. [Aplikácie strojového učenia v reálnom svete](1-Applications/README.md)
+2. [Ladenie modelov v strojovom učení pomocou komponentov panela Responsible AI](2-Debugging-ML-Models/README.md)
 
-## Kredity
+## Poďakovanie
 
-"Reálne aplikácie" napísal tím ľudí vrátane [Jen Looper](https://twitter.com/jenlooper) a [Ornella Altunyan](https://twitter.com/ornelladotcom).
+Text „Aplikácie v reálnom svete“ napísal tím ľudí, medzi ktorými boli [Jen Looper](https://twitter.com/jenlooper) a [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-"Ladenie modelov strojového učenia pomocou komponentov Responsible AI dashboardu" napísala [Ruth Yakubu](https://twitter.com/ruthieyakubu).
+Text „Ladenie modelov v strojovom učení pomocou komponentov panela Responsible AI“ napísala [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

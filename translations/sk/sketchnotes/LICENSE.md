@@ -1,25 +1,25 @@
-Creative Commons Uveďte pôvod-Zdieľaj pod rovnakými podmienkami 4.0 Medzinárodná
+Uvedenie autora – Rovnaké šírenie 4.0 Medzinárodná
 
 =======================================================================
 
-Spoločnosť Creative Commons Corporation ("Creative Commons") nie je právnickou firmou a
-neposkytuje právne služby ani právne poradenstvo. Distribúcia
-verejných licencií Creative Commons nevytvára vzťah advokát-klient ani
+Creative Commons Corporation („Creative Commons“) nie je právnická kancelária a
+neposkytuje právne služby ani právne poradenstvo. Šírením
+verejných licencií Creative Commons nevzniká vzťah medzi advokátom a klientom ani
 iný podobný vzťah. Creative Commons sprístupňuje svoje licencie a súvisiace
-informácie na báze "tak ako sú". Creative Commons neposkytuje žiadne
-záruky týkajúce sa svojich licencií, akéhokoľvek materiálu licencovaného podľa ich
-podmienok, ani akýchkoľvek súvisiacich informácií. Creative Commons
-vylučuje akúkoľvek zodpovednosť za škody vzniknuté ich použitím v
-maximálnom možnom rozsahu.
+informácie v stave „tak, ako sú“. Creative Commons neposkytuje žiadne
+záruky týkajúce sa svojich licencií, materiálov licencovaných podľa ich
+podmienok ani akýchkoľvek súvisiacich informácií. Creative Commons
+v maximálnom možnom rozsahu odmieta zodpovednosť za škody vzniknuté ich
+používaním.
 
-Použitie verejných licencií Creative Commons
+Používanie verejných licencií Creative Commons
 
-Verejné licencie Creative Commons poskytujú štandardný súbor podmienok, ktoré môžu tvorcovia a iní držitelia práv použiť na zdieľanie
-originálnych diel autorstva a iného materiálu podliehajúceho autorskému právu
-a určitým ďalším právam uvedeným v nižšie uvedenej verejnej licencii. Nasledujúce
-úvahy sú určené len na informačné účely, nie sú
+Verejné licencie Creative Commons poskytujú štandardný súbor podmienok,
+ktoré môžu tvorcovia a iní nositelia práv použiť na zdieľanie
+pôvodných autorských diel a iných materiálov, na ktoré sa vzťahujú autorské práva
+a určité ďalšie práva vymedzené vo verejnej licencii uvedenej nižšie. Nasledujúce
+informácie slúžia iba na informačné účely, nie sú
 vyčerpávajúce a nie sú súčasťou našich licencií.
-
 
      Considerations for licensors: Our public licenses are
      intended for use by those authorized to give the public
@@ -54,95 +54,95 @@ vyčerpávajúce a nie sú súčasťou našich licencií.
 
 =======================================================================
 
-Verejná licencia Creative Commons Uveďte pôvod-Zdieľaj pod rovnakými podmienkami 4.0 Medzinárodná
+Verejná licencia Creative Commons Uvedenie autora – Rovnaké šírenie 4.0 Medzinárodná
+licencia
+
+Uplatnením licencovaných práv (vymedzených nižšie), prijímate a súhlasíte
+s tým, že budete viazaní podmienkami tejto verejnej licencie Creative Commons
+Uvedenie autora – Rovnaké šírenie 4.0 Medzinárodná („Verejná
+licencia“). V rozsahu, v akom možno túto verejnú licenciu vykladať ako
+zmluvu, udeľujú sa vám licencované práva výmenou za váš
+súhlas s týmito podmienkami a poskytovateľ licencie vám udeľuje
+tieto práva výmenou za výhody, ktoré poskytovateľ licencie získava
+sprístupnením licencovaného materiálu podľa týchto
+podmienok.
 
 
-že budete viazaní podmienkami tejto verejnej licencie Creative Commons
-Uveďte pôvod-Zdieľaj pod rovnakými podmienkami 4.0 Medzinárodná ("Verejná
-licencia"). V rozsahu, v akom môže byť táto verejná licencia vykladaná ako
-zmluva, sú Vám udelené Licencované práva na základe Vášho
-prijatia týchto podmienok a Licencor Vám udeľuje
-takéto práva na základe výhod, ktoré Licencor získa
-sprístupnením licenciovaného materiálu na základe týchto podmienok.
+Článok 1 – Vymedzenie pojmov.
 
+  a. Upravený materiál je materiál, na ktorý sa vzťahujú autorské práva a podobné
+     práva a ktorý je odvodený od licencovaného materiálu alebo je na ňom založený,
+     pričom licencovaný materiál je preložený, zmenený,
+     usporiadaný, transformovaný alebo inak upravený spôsobom, ktorý si vyžaduje
+     povolenie podľa autorských práv a podobných práv, ktoré má
+     poskytovateľ licencie. Na účely tejto verejnej licencie platí, že ak je licencovaným
+     materiálom hudobné dielo, umelecký výkon alebo zvukový záznam,
+     upravený materiál vzniká vždy, keď je licencovaný materiál
+     zosynchronizovaný s pohyblivým obrazom.
 
+  b. Licencia upravovateľa je licencia, ktorú uplatňujete na svoje autorské práva
+     a podobné práva k svojim príspevkom do upraveného materiálu
+     v súlade s podmienkami tejto verejnej licencie.
 
+  c. Licencia kompatibilná s BY-SA je licencia uvedená na
+     creativecommons.org/compatiblelicenses, ktorú organizácia Creative
+     Commons schválila ako v podstate rovnocennú s touto verejnou licenciou.
 
-  a. Prispôsobený materiál znamená materiál podliehajúci autorským právam a podobným právam, ktorý je odvodený alebo založený na licenciovanom materiáli
+  d. Autorské práva a podobné práva sú autorské práva/alebo podobné práva
+     úzko súvisiace s autorskými právami vrátane, okrem iného, práv k
+     umeleckým výkonom, vysielaniu, zvukovým záznamom a práv sui generis k databázam,
+     bez ohľadu na to, ako sú tieto práva označené alebo
+     zaradené. Na účely tejto verejnej licencie práva
+     uvedené v článku 2(b)(1)-(2) nie sú autorskými právami ani podobnými
+     právami.
 
-     usporiadaný, transformovaný alebo inak upravený spôsobom vyžadujúcim
-     povolenie podľa autorských práv a podobných práv, ktoré drží
-     Licencor. Pre účely tejto verejnej licencie, ak je licenciovaný
-     materiál hudobným dielom, výkonom alebo zvukovým záznamom,
-     prispôsobený materiál vzniká vždy, keď je licenciovaný materiál
-     synchronizovaný v časovej súvislosti s pohyblivým obrazom.
+  e. Účinné technologické opatrenia sú opatrenia, ktoré bez príslušného oprávnenia
+     nemožno obísť podľa právnych predpisov, ktorými sa plnia
+     povinnosti vyplývajúce z článku 11 Zmluvy WIPO o autorskom práve,
+     prijatej 20. decembra 1996, a/alebo podobných medzinárodných
+     dohôd.
 
-  b. Licencia prispôsobiteľa znamená licenciu, ktorú uplatňujete na svoje autorské práva
-     a podobné práva na svoje príspevky do prispôsobeného materiálu
+  f. Výnimky a obmedzenia sú spravodlivé použitie, spravodlivé nakladanie a/alebo
+     akékoľvek iné výnimky alebo obmedzenia autorských práv a podobných práv,
+     ktoré sa vzťahujú na vaše používanie licencovaného materiálu.
 
+  g. Prvky licencie sú atribúty licencie uvedené v názve
+     verejnej licencie Creative Commons. Prvkami tejto
+     verejnej licencie sú Uvedenie autora a Rovnaké šírenie.
 
-  c. Licencia kompatibilná s BY-SA znamená licenciu uvedenú na
-     creativecommons.org/compatiblelicenses, schválenú Creative Commons
+  h. Licencovaný materiál je umelecké alebo literárne dielo, databáza
+     alebo iný materiál, na ktorý poskytovateľ licencie uplatnil túto verejnú
+     licenciu.
 
+  i. Licencované práva sú práva, ktoré sa vám udeľujú na základe
+     podmienok tejto verejnej licencie a ktoré sú obmedzené na
+     všetky autorské práva a podobné práva vzťahujúce sa na vaše používanie
+     licencovaného materiálu a na ktorých udeľovanie má poskytovateľ licencie oprávnenie.
 
-  d. Autorské práva a podobné práva znamenajú autorské práva a/alebo podobné práva
-     úzko súvisiace s autorskými právami vrátane, bez obmedzenia,
-
-     bez ohľadu na to, ako sú práva označené alebo
-     kategorizované. Pre účely tejto verejnej licencie práva špecifikované
-     v časti 2(b)(1)-(2) nie sú autorskými právami a podobnými právami.
-
-  e. Účinné technologické opatrenia znamenajú opatrenia, ktoré sa
-     bez riadneho povolenia nesmú obchádzať v súlade s právnymi predpismi
-     plniacimi záväzky podľa článku 11 Zmluvy o autorskom práve
-
-     dohodami.
-
-  f. Výnimky a obmedzenia znamenajú spravodlivé použitie, spravodlivé zaobchádzanie a/alebo
-     akúkoľvek inú výnimku alebo obmedzenie autorských práv a podobných práv
-     ktoré sa vzťahuje na Vaše použitie licenciovaného materiálu.
-
-  g. Prvky licencie znamenajú atribúty licencie uvedené v názve
-     verejnej licencie Creative Commons. Prvky licencie tejto
-     verejnej licencie sú Uveďte pôvod a Zdieľaj pod rovnakými podmienkami.
-
-  h. Licencovaný materiál znamená umelecké alebo literárne dielo, databázu,
-     alebo iný materiál, na ktorý Licencor uplatnil túto
-     verejnú licenciu.
-
-  i. Licencované práva znamenajú práva udelené Vám podliehajúce
-     podmienkam tejto verejnej licencie, ktoré sú obmedzené na
-     všetky autorské práva a podobné práva vzťahujúce sa na Vaše použitie
-
-
-  j. Licencor znamená jednotlivca alebo subjekty udeľujúce práva
+  j. Poskytovateľ licencie je fyzická osoba(alebo fyzické osoby) alebo právnická osoba(alebo právnické osoby) udeľujúca práva
      podľa tejto verejnej licencie.
 
+  k. Zdieľať znamená sprístupňovať materiál verejnosti akýmkoľvek spôsobom alebo
+     postupom, ktorý si vyžaduje povolenie podľa licencovaných práv, ako je
+     napríklad rozmnožovanie, verejné vystavovanie, verejné predvádzanie, šírenie,
+     rozosielanie, oznamovanie alebo dovoz materiálu a sprístupňovanie
+     materiálu verejnosti vrátane spôsobov, ktorými môžu členovia
+     verejnosti získať prístup k materiálu z miesta a v čase,
+     ktoré si zvolia.
 
-     procesom, ktorý vyžaduje povolenie podľa licencovaných práv, ako je
-     reprodukcia, verejné zobrazovanie, verejné vystúpenie, distribúcia,
+  l. Práva sui generis k databázam sú práva odlišné od autorských práv,
+     vyplývajúce zo smernice 96/9/ES Európskeho parlamentu a
+     Rady z 11. marca 1996 o právnej ochrane databáz,
+     v znení zmien a/alebo nahrádzajúcich ju predpisov, ako aj iné v podstate
+     rovnocenné práva kdekoľvek na svete.
 
-     vrátane spôsobov, ktoré umožňujú jednotlivcom z verejnosti pristupovať k
-     materiálu z miesta a v čase vami vybranom.
-
-  l. Sui generis práva k databáze znamenajú práva iné ako autorské práva
-     vyplývajúce z Nariadenia 96/9/ES Európskeho parlamentu a Rady zo
-     11. marca 1996 o právnej ochrane databáz,
-     v znení jeho neskorších zmien a/alebo nahradení, ako aj iné v podstate
-
-  l. Práva sui generis k databázam znamenajú práva okrem autorských práv,
-     vyplývajúce z Smernice 96/9/ES Európskeho parlamentu a Rady zo
-     11. marca 1996 o právnej ochrane databáz,
-     v znení neskorších predpisov a/alebo náhrady, ako aj iné podstatné
-     ekvivalentné práva kdekoľvek na svete.
-
-  m. „Vy“ znamená jednotlivca alebo subjekt vykonávajúci licencované práva
-     podľa tejto verejnej licencie. „Vaše“ má zodpovedajúci význam.
+  m. Vy znamená fyzickú alebo právnickú osobu uplatňujúcu licencované práva
+     podľa tejto verejnej licencie. Privlastňovacie zámeno „váš“ má zodpovedajúci význam.
 
 
-Časť 2 -- Rozsah.
+Článok 2 – Rozsah.
 
-  a. Poskytnutie licencie.
+  a. Udelenie licencie.
 
        1. Subject to the terms and conditions of this Public License,
           the Licensor hereby grants You a worldwide, royalty-free,
@@ -202,7 +202,7 @@ sprístupnením licenciovaného materiálu na základe týchto podmienok.
           the Licensor or others designated to receive attribution as
           provided in Section 3(a)(1)(A)(i).
 
-  b. Iné práva.
+  b. Ostatné práva.
 
        1. Moral rights, such as the right of integrity, are not
           licensed under this Public License, nor are publicity,
@@ -223,10 +223,10 @@ sprístupnením licenciovaného materiálu na základe týchto podmienok.
           reserves any right to collect such royalties.
 
 
-Časť 3 -- Podmienky licencie.
+Článok 3 – Podmienky licencie.
 
-Vaše vykonávanie licencovaných práv je výslovne podmienené
-nasledujúcimi podmienkami.
+Uplatňovanie licencovaných práv výslovne podlieha
+nasledujúcim podmienkam.
 
   a. Uvedenie autora.
 
@@ -270,7 +270,7 @@ nasledujúcimi podmienkami.
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. Rovnaký režim zdieľania.
+  b. Rovnaké šírenie.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ nasledujúcimi podmienkami.
           rights granted under the Adapter's License You apply.
 
 
-Časť 4 -- Výlučné práva na datábázy.
+Článok 4 – Práva sui generis k databázam.
 
-Ak licencované práva zahŕňajú výlučné práva na databázy, ktoré
-sa vzťahujú na Vaše použitie licencovaného materiálu:
+Ak licencované práva zahŕňajú práva sui generis k databázam, ktoré
+sa vzťahujú na vaše používanie licencovaného materiálu:
 
-  a. pre odstránenie pochybností, časť 2(a)(1) Vám udeľuje právo
-     vyberať, znovu používať, reprodukovať a zdieľať celú alebo podstatnú
-     časť obsahu databázy;
+  a. na vylúčenie pochybností, článok 2(a)(1) vám udeľuje právo
+     vyťažiť, opätovne použiť, rozmnožovať a zdieľať celý obsah databázy alebo jeho podstatnú
+     časť;
 
-  b. ak zahrniete celú alebo podstatnú časť obsahu databázy
-     do databázy, v ktorej máte výlučné práva na databázy,
-     databáza, v ktorej máte výlučné práva na databázy (ale nie jej jednotlivý obsah),
-     je upravený materiál,
+  b. ak zahrniete celý obsah databázy alebo jeho podstatnú časť
+     do databázy, ku ktorej máte práva sui generis k databázam, potom databáza,
+     ku ktorej máte práva sui generis k databázam,
+     ale nie jej jednotlivý obsah, (je) upraveným materiálom,
 
      including for purposes of Section 3(b); and
-  c. Musíte dodržiavať podmienky v časti 3(a), ak zdieľate
-     celú alebo podstatnú časť obsahu databázy.
+  c. pri zdieľaní(a) celého obsahu databázy alebo jeho podstatnej časti
+     musíte dodržiavať podmienky článku 3.
 
-Pre odstránenie pochybností, táto časť 4 dopĺňa a nenahrádza
-Vaše povinnosti podľa tejto verejnej licencie, ak licencované
-práva zahŕňajú iné autorské práva a podobné práva.
+Na vylúčenie pochybností, tento článok 4 dopĺňa a nenahrádza
+vaše povinnosti vyplývajúce z tejto verejnej licencie, ak licencované
+práva zahŕňajú aj iné autorské práva a podobné práva.
 
 
-Časť 5 -- Vylúčenie záruk a obmedzenie zodpovednosti.
+Článok 5 – Vylúčenie záruk a obmedzenie zodpovednosti.
 
-  a. POKIAĽ NIE JE LICENČNÝM POSKYTNUTÍM OSOBITNE ZARUČENÉ INAK, DO
-     MOŽNEJ MIERY LICENČNÝ POSKYTOVATEĽ PONÚKA LICENCOVANÝ MATERIÁL TAKÝ,
-     AKÝ JE, A AKÝ JE K DISPOZÍCII, A NEPOSKYTUJE ŽIADNE PREHLÁSENIA ANI ZÁRUKY
+  AK POSKYTOVATEĽ LICENCIE NEPREVZAL INÉ ZÁVÄZKY, POSKYTOVATEĽ LICENCIE
+     V MAXIMÁLNOM MOŽNOM ROZSAHU PONÚKA LICENCOVANÝ MATERIÁL V STAVE, V AKOM JE,
+     A V AKOM JE DOSTUPNÝ, A NEPOSKYTUJE ŽIADNE VYHLÁSENIA ANI ZÁRUKY
      AKÉHOKOĽVEK DRUHU TÝKAJÚCE SA LICENCOVANÉHO MATERIÁLU, ČI UŽ VÝSLOVNÉ,
-     IMPLICITNÉ, ZÁKONNÉ ALEBO INÉ. TO ZAHŔŇA, BEZ OBMEDZENIA,
-     ZÁRUKY VLASTNÍCTVA, PREDAJNOSTI, VHODNOSTI NA KONKRÉTNY
-     ÚČEL, NEPORUŠENIA, NEPRÍTOMNOSTI SKRYTÝCH ALEBO INÝCH VAD,
-     PRESNOSTI ALEBO PRÍTOMNOSTI ALEBO NEPRÍTOMNOSTI CHÝB, ČI UŽ
-     ZNÁMYCH ALEBO OBJAVITEĽNÝCH. KDE VYLOÚČENIA ZÁRUK NIE SÚ
-     POVOLENÉ CELOKOVO ALEBO ČIASTKOVO, TOTO VYLOÚČENIE SA NA VÁS
+     IMPLICITNÉ, ZÁKONNÉ ALEBO INÉ. TÝKA SA TO OKREM INÉHO
+     ZÁRUKY VLASTNÍCKEHO PRÁVA, OBCHODOVATEĽNOSTI, VHODNOSTI NA KONKRÉTNY
+     ÚČEL, NEPORUŠENIA PRÁV, NEPRÍTOMNOSTI SKRYTÝCH ALEBO INÝCH VÁD,
+     PRESNOSTI ALEBO PRÍTOMNOSTI ČI NEPRÍTOMNOSTI CHÝB, BEZ OHĽADU NA TO, ČI SÚ
+     ZNÁME ALEBO ZISTITEĽNÉ. AK NIE JE ÚPLNÉ ALEBO ČIASTOČNÉ VYLÚČENIE ZÁRUK
+     DOVOLENÉ, TOTO VYLÚČENIE SA NA VÁS NEMUSÍ VZŤAHOVAŤ.
+
+  b. V MAXIMÁLNOM MOŽNOM ROZSAHU POSKYTOVATEĽ LICENCIE V ŽIADNOM PRÍPADE
+     NEBUDE VOČI VÁM ZODPOVEDAŤ NA ZÁKLADE ŽIADNEJ PRÁVNEJ TEÓRIE, (VRÁTANE, OKREM INÉHO,
+     NEDBANLIVOSTI,) ANI INAK, ZA ŽIADNE PRIAME, OSOBITNÉ, NEPRIAME,
+     NÁHODNÉ, NÁSLEDNÉ, REPRESÍVNE, EXEMPLÁRNE ANI INÉ STRATY,
+     NÁKLADY, VÝDAVKY ALEBO ŠKODY VYPLÝVAJÚCE Z TEJTO VEREJNEJ LICENCIE ALEBO
+     Z POUŽÍVANIA LICENCOVANÉHO MATERIÁLU, A TO ANI V PRÍPADE, ŽE BOL POSKYTOVATEĽ LICENCIE
+     UPOZORNENÝ NA MOŽNOSŤ VZNIKU TAKÝCHTO STRÁT, NÁKLADOV, VÝDAVKOV ALEBO
+     ŠKÔD. AK NIE JE ÚPLNÉ ALEBO ČIASTOČNÉ OBMEDZENIE ZODPOVEDNOSTI DOVOLENÉ,
+     TOTO OBMEDZENIE SA NA VÁS NEMUSÍ VZŤAHOVAŤ.
+
+  c. Vylúčenie záruk a obmedzenie zodpovednosti uvedené
+     vyššie sa vykladajú spôsobom, ktorý sa v maximálnom možnom rozsahu
+     čo najviac približuje úplnému vylúčeniu záruk a
+     vzdaniu sa akejkoľvek zodpovednosti.
 
 
-  b. DO MOŽNEJ MIERY, LICENČNÝ POSKYTOVATEĽ V ŽIADNOM PRÍPADE
-     NEBUDE ZODPOVEDNÝ VOČI VÁM NA ŽIADNEJ PRÁVNEJ TEÓRII (VRÁTANE, ALE
-     NIE VÝLUČNE, NEDBALOSTI) ALEBO INAK ZA AKÉKOĽVEK PRIAME, ŠPECIÁLNE,
-     NEPRIAME, NÁHODNÉ, NÁSLEDNÉ, TRESTNÉ, PRÍKLADNÉ ALEBO INÉ STRATY,
-     NÁKLADY, VÝDAVKY ALEBO ŠKODY VZHAĽADOM NA TÚTO VEREJNÚ LICENCIU ALEBO
-     POUŽITIE LICENCOVANÉHO MATERIÁLU, AJ KEĎ BOL LICENČNÝ POSKYTOVATEĽ
-     UPOZORNENÝ NA MOŽNOSŤ TAKÝCH STRÁT, NÁKLADOV, VÝDAVKOV ALEBO
-     ŠKÔD. KDE OBMEDZENIE ZODPOVEDNOSTI NIE JE POVOLENÉ CELOKOVO ALEBO
+Článok 6 – Doba platnosti a ukončenie.
 
+  a. Táto verejná licencia platí počas celej doby trvania autorských práv a
+     podobných práv, na ktoré sa vzťahuje. Ak však nedodržíte
+     túto verejnú licenciu, vaše práva podľa tejto verejnej licencie
+     automaticky zanikajú.
 
-  c. Vyššie uvedené vylúčenie záruk a obmedzenie zodpovednosti sa bude
-     vykladať spôsobom, ktorý do mojej možnej miery
-     najviac približuje absolútne vylúčenie a odmietnutie akejkoľvek
-
-
-
-
-
-  a. Táto verejná licencia platí počas doby trvania licencií na autorské a
-     podobné práva licencované tu. Ak však nedodržíte túto verejnú licenciu,
-     Vaše práva podľa tejto verejnej licencie automaticky zaniknú.
-
-  b. Ak Vaše právo na používanie licencovaného materiálu zanikne podľa
-     časti 6(a), obnoví sa:
+  b. Ak vaše právo používať licencovaný materiál zaniklo podľa
+     článku 6(a), obnoví sa:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ práva zahŕňajú iné autorské práva a podobné práva.
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Pre odstránenie pochybností, licencujúci môže taktiež ponúknuť
-     licencovaný materiál za samostatných podmienok alebo prestať
-     distribuovať licencovaný materiál kedykoľvek; toto však
-     nezruší túto verejnú licenciu.
+  c. Na vylúčenie pochybností, poskytovateľ licencie môže licencovaný materiál ponúkať aj
+     za osobitných podmienok alebo môže kedykoľvek prestať
+     licencovaný materiál šíriť; takéto konanie však
+     nespôsobí ukončenie tejto verejnej licencie.
 
-  d. Časti 1, 5, 6, 7 a 8 prežívajú ukončenie tejto verejnej licencie.
-
-
-
+  d. Články 1, 5, 6, 7 a 8 zostávajú v platnosti aj po ukončení tejto verejnej
+     licencie.
 
 
-     podmienkami, ktoré ste oznámili, pokiaľ nie sú výslovne dohodnuté.
+Článok 7 – Ostatné podmienky.
+
+  a. Poskytovateľa licencie nezaväzujú žiadne dodatočné ani odlišné
+     podmienky, ktoré mu oznámite, pokiaľ s nimi výslovne nesúhlasí.
+
+  b. Akékoľvek dohody, porozumenia alebo dojednania týkajúce sa
+     licencovaného materiálu, ktoré nie sú uvedené v tomto dokumente, sú oddelené od
+     podmienok tejto verejnej licencie a nezávislé od nich.
 
 
-     licencovaného materiálu, ktoré nie sú uvedené tu, sú samostatné a
-     nezávislé od podmienok a ustanovení tejto verejnej licencie.
+Článok 8 – Výklad.
+
+  a. Na vylúčenie pochybností, táto verejná licencia neznižuje, neobmedzuje ani
+     nezužuje žiadne používanie licencovaného materiálu, ktoré možno zákonne uskutočniť
+     bez povolenia podľa tejto verejnej licencie, ani na takéto používanie neukladá
+     podmienky a ani sa takto nebude vykladať.
+
+  b. Ak sa niektoré ustanovenie tejto verejnej licencie považuje za nevymáhateľné,
+     automaticky sa upraví v minimálnom rozsahu potrebnom na to, aby bolo vymáhateľné.
+     Ak ustanovenie
+     nemožno upraviť, oddelí sa od tejto verejnej licencie
+     bez toho, aby to malo vplyv na vymáhateľnosť zostávajúcich podmienok
+     a ustanovení.
+
+  c. Žiadna podmienka tejto verejnej licencie sa nepovažuje za odpustenú a žiadne
+     nedodržanie sa nepovažuje za schválené, pokiaľ s tým výslovne nesúhlasí
+     poskytovateľ licencie.
+
+  d. Nič v tejto verejnej licencii nepredstavuje ani sa nesmie vykladať
+     ako obmedzenie alebo vzdanie sa akýchkoľvek výsad a imunít,
+     ktoré sa vzťahujú na poskytovateľa licencie alebo na vás, a to ani vo vzťahu k právnym
+     konaniam akejkoľvek jurisdikcie alebo orgánu.
 
 
+=======================================================================
 
-
-
-     neukladá ani neustanovuje podmienky na žiadne použitie licencovaného
-     materiálu, ktoré by mohlo byť zákonne vykonané bez povolenia podľa
-     tejto verejnej licencie.
-
-
-     vyhlásené za nevynútiteľné sa automaticky upraví na minimálny rozsah
-     potrebný na jeho vynútiteľnosť. Ak sa ustanovenie nedá upraviť,
-     oddelí sa od tejto verejnej licencie bez vplyvu na vynútiteľnosť
-     zostávajúcich podmienok a ustanovení.
-
-  c. Žiadne ustanovenie tejto verejnej licencie nebude odpustené a žiadne
-
-     licencujúci.
-
-  d. Nič v tejto verejnej licencii nepredstavuje ani nemôže byť vykladané
-
-     ktoré sa vzťahujú na licencujúceho alebo vás, vrátane právnych
-     procesov akejkoľvek jurisdikcie alebo orgánu.
-
-
-
-
-Creative Commons nie je stranou svojich verejných
-
-svojich verejných licencií na materiál, ktorý publikuje, a v týchto prípadoch
-bude považovaný za „licencujúceho.“ Text verejných licencií Creative Commons
-je venovaný verejnej doméne podľa CC0 Public
-Domain Dedication. Okrem obmedzeného účelu poukazovať na to, že
-materiál je zdieľaný pod verejnou licenciou Creative Commons alebo ako
-je to inak povolené politikami Creative Commons publikovanými na
-creativecommons.org/policies, Creative Commons nesprávňuje použitie
-ochranných známok „Creative Commons“ alebo akýchkoľvek iných ochranných
-známok či log Creative Commons bez predchádzajúceho písomného súhlasu,
-vrátane bez obmedzenia v spojitosti s akýmikoľvek neoprávnenými úpravami
-ktorýchkoľvek jeho verejných licencií alebo akýchkoľvek iných usporiadaní,
-porozumení alebo dohôd o používaní licencovaného materiálu. Pre odstránenie
-pochybností, tento odsek nie je súčasťou
+Creative Commons nie je zmluvnou stranou svojich verejných
+licencií. Napriek tomu môže Creative Commons rozhodnúť, že uplatní niektorú zo svojich
+verejných licencií na materiál, ktorý zverejňuje, a v takých prípadoch sa
+bude považovať za „poskytovateľa licencie“. Text verejných licencií Creative Commons
+je venovaný verejnej doméne na základe vyhlásenia CC0 o venovaní do verejnej
+domény. S výnimkou obmedzeného účelu označenia, že
+materiál sa zdieľa na základe verejnej licencie Creative Commons, alebo
+prípadov, ktoré inak povoľujú zásady Creative Commons zverejnené na
+creativecommons.org/policies, Creative Commons nepovoľuje
+používanie ochrannej známky „Creative Commons“ ani žiadnej inej ochrannej známky či loga
+Creative Commons bez predchádzajúceho písomného súhlasu, a to ani
+v súvislosti s akýmikoľvek nepovolenými úpravami
+ktorejkoľvek z jej verejných licencií ani s inými dojednaniami,
+porozumeniami alebo dohodami o používaní licencovaného materiálu. Na
+vylúčenie pochybností, tento odsek nie je súčasťou
 verejných licencií.
 
 Creative Commons možno kontaktovať na adrese creativecommons.org.
-
-S Creative Commons je možné kontaktovať na creativecommons.org.
 
 ---
 

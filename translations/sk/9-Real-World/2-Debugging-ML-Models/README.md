@@ -1,175 +1,174 @@
-# Postscript: Ladenie modelov v strojovom učení pomocou komponentov panela Responsible AI
+# Doslov: Ladenie modelov v strojovom učení pomocou komponentov ovládacieho panela Responsible AI
  
 
-## [Prednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ml/)
  
 ## Úvod
 
-Strojové učenie ovplyvňuje náš každodenný život. AI sa dostáva do niektorých z najdôležitejších systémov, ktoré ovplyvňujú nás ako jednotlivcov, ako aj našu spoločnosť, od zdravotnej starostlivosti, financií, vzdelávania až po zamestnanosť. Napríklad systémy a modely sa podieľajú na každodenných rozhodovacích úlohách, ako sú zdravotné diagnózy alebo detekcia podvodov. Vývoj v oblasti AI spolu s rýchlym zavádzaním sú sprevádzané rastúcimi spoločenskými očakávaniami a reguláciou v reakcii na to. Neustále vidíme oblasti, kde systémy AI nespĺňajú očakávania; prinášajú nové výzvy; a vlády začínajú regulovať AI riešenia. Preto je dôležité tieto modely analyzovať s cieľom zabezpečiť spravodlivé, spoľahlivé, inkluzívne, transparentné a zodpovedné výsledky pre všetkých.
+Strojové učenie ovplyvňuje náš každodenný život. Umelá inteligencia si nachádza cestu do niektorých z najdôležitejších systémov, ktoré vplývajú na nás ako jednotlivcov aj na našu spoločnosť, od zdravotníctva, financií, vzdelávania až po zamestnanosť. Systémy a modely sa napríklad podieľajú na každodenných rozhodovacích úlohách, ako je diagnostika ochorení alebo odhaľovanie podvodov. Pokrok v oblasti umelej inteligencie a jej zrýchľujúce sa zavádzanie sa preto stretávajú s meniacimi sa spoločenskými očakávaniami a rastúcou reguláciou. Neustále vidíme oblasti, v ktorých systémy umelej inteligencie naďalej nesplňujú očakávania; prinášajú nové výzvy a vlády začínajú regulovať riešenia umelej inteligencie. Preto je dôležité tieto modely analyzovať, aby poskytovali spravodlivé, spoľahlivé, inkluzívne a transparentné výsledky, za ktoré možno niesť zodpovednosť.
 
-V tomto kurze sa pozrieme na praktické nástroje, ktoré možno použiť na posúdenie, či model má problémy zodpovedného AI. Tradičné techniky ladenia strojového učenia sú zvyčajne založené na kvantitatívnych výpočtoch, ako je súhrnná presnosť alebo priemerná chyba. Predstavte si, čo sa stane, keď dáta, ktoré používate na vytvorenie týchto modelov, obsahujú menej určitých demografických skupín, ako napríklad rasa, pohlavie, politické názory, náboženstvo, alebo ak takéto skupiny neprimerane zastupujú. Čo ak výstup modelu interpretujete tak, že uprednostňuje niektorú demografickú skupinu? To môže viesť k nadmernému alebo nedostatočnému zastúpeniu týchto citlivých skupín, čo spôsobí problémy so spravodlivosťou, inkluzivitou alebo spoľahlivosťou modelu. Ďalším faktorom je, že modely strojového učenia sa považujú za čierne skrinky, čo sťažuje pochopenie a vysvetlenie, čo ovplyvňuje predikciu modelu. Toto sú výzvy, ktorým čelia dátoví vedci a vývojári AI, keď nemajú dostatočné nástroje na ladenie a posúdenie spravodlivosti alebo spoľahlivosti modelu.
+V tomto učebnom programe sa pozrieme na praktické nástroje, pomocou ktorých možno posúdiť, či má model problémy z hľadiska zodpovednej umelej inteligencie. Tradičné techniky ladenia modelov strojového učenia sa zvyčajne opierajú o kvantitatívne výpočty, ako sú súhrnná presnosť alebo priemerná chyba. Predstavte si, čo sa môže stať, keď v údajoch použitých na vytvorenie modelov chýbajú určité demografické skupiny, napríklad podľa rasy, pohlavia, politického názoru či náboženstva, alebo sú v nich tieto skupiny neprimerane zastúpené. Čo ak sa výstup modelu interpretuje tak, že uprednostňuje niektorú demografickú skupinu? To môže viesť k nadmernému alebo nedostatočnému zastúpeniu skupín citlivých atribútov, čo spôsobuje problémy so spravodlivosťou, inkluzívnosťou alebo spoľahlivosťou modelu. Ďalším faktorom je, že modely strojového učenia sa považujú za čierne skrinky, čo sťažuje pochopenie a vysvetlenie toho, čo ovplyvňuje predikciu modelu. S takýmito výzvami sa stretávajú dátoví vedci a vývojári umelej inteligencie, keď nemajú k dispozícii dostatočné nástroje na ladenie a posudzovanie spravodlivosti či dôveryhodnosti modelu.
 
-V tejto lekcii sa naučíte ladiť svoje modely pomocou:
+V tejto lekcii sa naučíte ladiť modely pomocou:
 
--	**Analýza chýb**: identifikujte, kde v distribúcii dát má model vysoké miery chýb.
--	**Prehľad modelu**: vykonajte porovnávaciu analýzu medzi rôznymi dátovými kohortami, aby ste odhalili rozdiely vo výkonových metrikách modelu.
--	**Analýza dát**: preskúmajte, kde môže dôjsť k nadmernému alebo nedostatočnému zastúpeniu vašich dát, čo môže model skresliť v prospech jednej demografickej skupiny oproti druhej.
--	**Dôležitosť atribútov**: pochopte, ktoré atribúty ovplyvňujú predikcie modelu na globálnej alebo lokálnej úrovni.
+-	**Analýza chýb**: určiť, v ktorých častiach rozdelenia údajov má model vysokú mieru chýb.
+-	**Prehľad modelu**: vykonať porovnávaciu analýzu rôznych skupín údajov a odhaliť rozdiely v metrikách výkonnosti modelu.
+-	**Analýza údajov**: preskúmať, či nie sú niektoré časti údajov nadmerne alebo nedostatočne zastúpené, čo môže viesť k tomu, že model uprednostní jednu demografickú skupinu pred inou.
+-	**Dôležitosť príznakov**: pochopiť, ktoré príznaky ovplyvňujú predikcie modelu na globálnej alebo lokálnej úrovni.
 
-## Predpoklady
+## Požiadavka
 
-Ako predpoklad si prosím prejdite prehľad [Responsible AI tools for developers](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Ako prípravu si, prosím, preštudujte materiál [Nástroje Responsible AI pre vývojárov](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif o nástrojoch Responsible AI](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF o nástrojoch Responsible AI](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Analýza chýb
 
-Tradičné metriky výkonu modelu používané na meranie presnosti sú väčšinou založené na výpočtoch správnych a nesprávnych predikcií. Napríklad určiť, že model je presný 89 % času s chybou 0,001, možno považovať za dobrý výkon. Chyby však často nie sú rovnomerne rozložené v základnej dátovej sade. Môžete mať skóre presnosti modelu 89 %, ale zistiť, že existujú určité časti dát, kde model zlyháva 42 % času. Následky týchto vzorcov zlyhaní v určitých dátových skupinách môžu viesť k problémom so spravodlivosťou alebo spoľahlivosťou. Je nevyhnutné pochopiť oblasti, kde model dobre funguje alebo nie. Dátové oblasti s vysokým počtom nepresností v modeli môžu byť dôležitou dátovou demografickou skupinou.
+Tradičné metriky výkonnosti modelu používané na meranie presnosti sa väčšinou počítajú na základe správnych a nesprávnych predikcií. Napríklad model s presnosťou 89 % a chybou 0,001 možno považovať za výkonný. Chyby často nie sú v podkladovom súbore údajov rozložené rovnomerne. Model môže dosahovať presnosť 89 %, no napriek tomu môžete zistiť, že v rôznych oblastiach údajov zlyháva v 42 % prípadov. Takéto vzorce zlyhaní v určitých skupinách údajov môžu viesť k problémom so spravodlivosťou alebo spoľahlivosťou. Je nevyhnutné porozumieť oblastiam, v ktorých model funguje dobre alebo zle. Oblasti údajov, v ktorých sa model často mýli, sa môžu ukázať ako dôležitá demografická skupina.  
 
-![Analyzujte a ladi chybné predikcie modelu](../../../../translated_images/sk/ea-error-distribution.117452e1177c1dd8.webp)
+![Analyzujte a ladte chyby modelu](../../../../translated_images/sk/ea-error-distribution.117452e1177c1dd8.webp)
 
-Komponent Analýza chýb na paneli RAI zobrazuje, ako je zlyhanie modelu rozložené naprieč rôznymi kohortami pomocou stromovej vizualizácie. To je užitočné pri identifikovaní atribútov alebo oblastí s vysokou chybovosťou vo vašich dátach. Keď vidíte, odkiaľ prichádza väčšina nepresností modelu, môžete začať vyšetrovací proces. Tiež môžete vytvárať dátové kohorty na vykonanie analýzy. Tieto dátové kohorty pomáhajú pri ladení, aby ste zistili, prečo model funguje dobre v jednej kohorte, ale zle v druhej.
+Komponent Analýza chýb na ovládacom paneli RAI zobrazuje pomocou stromovej vizualizácie, ako sú zlyhania modelu rozložené v rôznych skupinách údajov. Pomáha identifikovať príznaky alebo oblasti, v ktorých je v súbore údajov vysoká miera chýb. Keď zistíte, odkiaľ pochádza väčšina nepresností modelu, môžete začať skúmať ich hlavnú príčinu. Môžete tiež vytvárať skupiny údajov, ktoré chcete analyzovať. Tieto skupiny pomáhajú pri ladení a určovaní, prečo model v jednej skupine funguje dobre, no v inej robí chyby.   
 
 ![Analýza chýb](../../../../translated_images/sk/ea-error-cohort.6886209ea5d438c4.webp)
 
-Vizualizačné indikátory na stromovej mape pomáhajú rýchlejšie lokalizovať problémové oblasti. Napríklad, tmavší odtieň červenej farby uzla stromu znamená vyššiu mieru chýb.
+Vizuálne indikátory v stromovej mape pomáhajú rýchlejšie nájsť problémové oblasti. Napríklad čím tmavší odtieň červenej má uzol stromu, tým vyššia je miera chýb.  
 
-Heatmapa je ďalšia vizualizačná funkcia, ktorú používatelia môžu použiť na vyšetrovanie miery chýb pomocou jedného alebo dvoch atribútov s cieľom nájsť príčinu chýb modelu naprieč celou dátovou sadou alebo kohortami.
+Ďalšou vizualizačnou funkciou je tepelná mapa. Používatelia pomocou nej môžu skúmať mieru chýb podľa jedného alebo dvoch príznakov a hľadať príčiny chýb modelu v celom súbore údajov alebo v jednotlivých skupinách.
 
-![Heatmapa analýzy chýb](../../../../translated_images/sk/ea-heatmap.8d27185e28cee383.webp)
+![Tepelná mapa analýzy chýb](../../../../translated_images/sk/ea-heatmap.8d27185e28cee383.webp)
 
-Používajte analýzu chýb, keď potrebujete:
+Analýzu chýb použite, keď potrebujete:
 
-* Získať hlboké pochopenie, ako sú zlyhania modelu rozložené naprieč dátovou sadou a rôznymi vstupnými a atribútovými rozmermi.
-* Rozčleniť súhrnné metriky výkonu na automatické odhalenie chybových kohort na informovanie o cieľových krokoch zmierňovania.
+* Dôkladne porozumieť tomu, ako sú zlyhania modelu rozložené v súbore údajov a naprieč viacerými vstupnými a príznakovými dimenziami.
+* Rozložiť súhrnné metriky výkonnosti a automaticky odhaliť skupiny s chybami, aby ste mohli cielene naplánovať ich zmiernenie.
 
 ## Prehľad modelu
 
-Hodnotenie výkonu modelu strojového učenia vyžaduje celostné pochopenie jeho správania. To možno dosiahnuť prezeraním viacerých metrík, ako sú miera chýb, presnosť, recall, presnosť alebo MAE (Mean Absolute Error), aby sa odhalili rozdiely medzi výkonovými metrikami. Jedna metrika môže vyzerať skvele, ale nepresnosti môže odhaliť iná metrika. Porovnávanie metrík naprieč celou dátovou sadou alebo kohortami pomáha objasniť, kde model funguje dobre alebo nie. Toto je obzvlášť dôležité pri sledovaní výkonu modelu medzi citlivými a necitlivými atribútmi (napríklad rasa pacienta, pohlavie alebo vek) na odhalenie potenciálnej nespravodlivosti modelu. Napríklad zistenie, že model je chybnejší v kohorte s citlivými atribútmi, môže odhaliť potenciálnu nespravodlivosť modelu.
+Vyhodnotenie výkonnosti modelu strojového učenia si vyžaduje celostné pochopenie jeho správania. To možno dosiahnuť posúdením viacerých metrík, napríklad miery chýb, presnosti, úplnosti, precíznosti alebo MAE (stredná absolútna chyba) a odhalením rozdielov medzi metrikami výkonnosti. Jedna metrika môže vyzerať výborne, no nepresnosti sa môžu prejaviť v inej metrike. Porovnávanie metrík naprieč celým súborom údajov alebo jednotlivými skupinami navyše pomáha objasniť, kde model funguje dobre a kde nie. Je to dôležité najmä pri hodnotení výkonnosti modelu v skupinách s citlivými a bez citlivých príznakov (napr. rasa, pohlavie alebo vek pacienta) a pri odhaľovaní možnej nespravodlivosti modelu. Napríklad zistenie, že model robí viac chýb v skupine s citlivými príznakmi, môže poukazovať na možnú nespravodlivosť modelu.
 
-Komponent Prehľad modelu na paneli RAI pomáha nielen pri analýze výkonových metrík dátovej reprezentácie v kohorte, ale poskytuje používateľom možnosť porovnávať správanie modelu naprieč rôznymi kohortami.
+Komponent Prehľad modelu na ovládacom paneli RAI pomáha analyzovať nielen metriky výkonnosti zastúpenia údajov v skupine, ale používateľom umožňuje aj porovnávať správanie modelu v rôznych skupinách.
 
-![Dátové kohorty - prehľad modelu na RAI paneli](../../../../translated_images/sk/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
+![Skupiny údajov – prehľad modelu na ovládacom paneli RAI](../../../../translated_images/sk/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-Funkcia analýzy založenej na atribútoch komponentu umožňuje používateľom zúžiť dátové podskupiny v rámci konkrétneho atribútu na identifikáciu anomálií na detailnej úrovni. Napríklad panel má vstavanú inteligenciu na automatické generovanie kohort pre používateľom zvolený atribút (napr. *„time_in_hospital < 3“* alebo *„time_in_hospital >= 7“*). Toto umožňuje používateľovi izolovať konkrétny atribút zo širšej dátovej skupiny, aby zistil, či je kľúčovým faktorom ovplyvňujúcim chybné výstupy modelu.
+Funkcia analýzy podľa príznakov umožňuje používateľom zúžiť výber na podskupiny údajov v rámci konkrétneho príznaku a identifikovať anomálie na podrobnej úrovni. Ovládací panel napríklad dokáže automaticky vytvárať skupiny podľa príznaku vybraného používateľom (napr. *"time_in_hospital < 3"* alebo *"time_in_hospital >= 7"*). Používateľ tak môže oddeliť konkrétny príznak od väčšej skupiny údajov a zistiť, či významne prispieva k chybným výsledkom modelu.
 
-![Kohorty atribútov - prehľad modelu na RAI paneli](../../../../translated_images/sk/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
+![Skupiny podľa príznakov – prehľad modelu na ovládacom paneli RAI](../../../../translated_images/sk/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Komponent Prehľad modelu podporuje dve triedy metrík disparity:
+Komponent Prehľad modelu podporuje dva typy metrík rozdielov:
 
-**Disparita vo výkone modelu**: Tieto metriky vypočítavajú rozdiel (disparitu) v hodnotách vybranej výkonovej metriky naprieč podsúbormi dát. Tu je niekoľko príkladov:
+**Rozdiely vo výkonnosti modelu**: Tieto metriky počítajú rozdiel (odchýlku) hodnôt vybranej metriky výkonnosti medzi podskupinami údajov. Tu je niekoľko príkladov:
 
-* Disparita v miere presnosti
-* Disparita v miere chýb
-* Disparita v presnosti (precision)
-* Disparita v recall
-* Disparita v priemernej absolútnej chybe (MAE)
+* Rozdiel v miere presnosti
+* Rozdiel v miere chýb
+* Rozdiel v precíznosti
+* Rozdiel v úplnosti
+* Rozdiel v strednej absolútnej chybe (MAE)
 
-**Disparita v miere výberu**: Táto metrika obsahuje rozdiel v miere výberu (priaznivej predikcie) medzi podsúbormi. Príkladom je disparita v schvaľovaní úverov. Miera výberu znamená zlomok dátových bodov v každej triede klasifikovaných ako 1 (v binárnej klasifikácii) alebo rozloženie predikčných hodnôt (v regresii).
+**Rozdiel v miere výberu**: Táto metrika vyjadruje rozdiel v miere výberu (priaznivej predikcie) medzi podskupinami. Príkladom je rozdiel v miere schválenia úverov. Miera výberu označuje podiel dátových bodov v každej triede klasifikovaných ako 1 (pri binárnej klasifikácii) alebo rozdelenie hodnôt predikcie (pri regresii).
 
-## Analýza dát
+## Analýza údajov
 
-> „Ak budete dostatočne dlho mučiť dáta, priznajú všetko“ - Ronald Coase
+> „Ak budete údaje dostatočne dlho mučiť, priznajú sa k čomukoľvek.“ – Ronald Coase
 
-Toto tvrdenie znie extrémne, ale je pravda, že dáta možno manipulovať tak, aby podporili akýkoľvek záver. Takáto manipulácia sa niekedy deje neúmyselne. Ako ľudia máme všetci predsudky a často je ťažké vedome si uvedomiť, kedy ich do dát vnášame. Zaručiť spravodlivosť v AI a strojovom učení zostáva zložitou výzvou.
+Toto tvrdenie znie prehnane, no je pravda, že s údajmi možno manipulovať tak, aby podporovali akýkoľvek záver. Niekedy môže k takejto manipulácii dôjsť neúmyselne. Všetci máme svoje predsudky a často je ťažké uvedomiť si, kedy ich do údajov vnášame. Zabezpečenie spravodlivosti v umelej inteligencii a strojovom učení zostáva zložitou výzvou. 
 
-Dáta sú veľkým slepým miestom pre tradičné metriky výkonu modelu. Môžete mať vysoké skóre presnosti, ale to neodráža základnú dátovú zaujatost, ktorá môže byť vo vašej dataset. Napríklad, ak má dataset zamestnancov 27 % žien na vedúcich pozíciách a 73 % mužov na rovnakej úrovni, AI model na inzerovanie pracovných miest vycvičený na týchto dátach môže cieliť prevažne na mužskú časť publika pre vedúce pozície. Táto nevyváženosť v dátach skreslila predikciu modelu v prospech jedného pohlavia. Odhaľuje to problém spravodlivosti, kde v AI modeli existuje genderová zaujatost.
+Údaje predstavujú veľké slepé miesto tradičných metrík výkonnosti modelu. Model môže dosahovať vysokú presnosť, no tá nemusí vždy odrážať skryté skreslenie údajov v súbore. Ak napríklad v súbore údajov o zamestnancoch zastáva výkonné pozície vo firme 27 % žien a 73 % mužov, model umelej inteligencie na cielenie pracovnej reklamy trénovaný na týchto údajoch môže reklamu na vyššie pracovné pozície zobrazovať prevažne mužskému publiku. Táto nerovnováha v údajoch skreslila predikciu modelu v prospech jedného pohlavia. Ide o problém spravodlivosti, keďže model umelej inteligencie vykazuje rodové skreslenie.  
 
-Komponent Analýza dát na paneli RAI pomáha identifikovať oblasti, kde dochádza k nadmernému alebo nedostatočnému zastúpeniu v datasetoch. Pomáha používateľom diagnostikovať príčinu chýb a problémov so spravodlivosťou spôsobených nerovnováhou dát alebo nedostatočným zastúpením konkrétnej dátovej skupiny. Umožňuje používateľom vizualizovať dataset na základe predikovaných a skutočných výsledkov, skupín chýb a špecifických atribútov. Niekedy objavenie podzastúpenej dátovej skupiny môže tiež odhaliť, že model sa neučí dobre, a preto dochádza k veľkému počtu nepresností. Model, ktorý má dátovú zaujatost, nie je len otázkou spravodlivosti, ale tiež ukazuje, že model nie je inkluzívny ani spoľahlivý.
+Komponent Analýza údajov na ovládacom paneli RAI pomáha identifikovať oblasti, v ktorých sú niektoré skupiny v súbore údajov nadmerne alebo nedostatočne zastúpené. Používateľom pomáha určiť hlavnú príčinu chýb a problémov so spravodlivosťou spôsobených nerovnováhou údajov alebo nedostatočným zastúpením určitej skupiny. Používatelia tak môžu vizualizovať súbory údajov podľa predikovaných a skutočných výsledkov, skupín chýb a konkrétnnych príznakov. Niekedy môže odhalenie nedostatočne zastúpenej skupiny ukázať aj to, že sa model nedokáže dobre učiť, čo vedie k vysokej miere nepresností. Skreslené údaje v modeli nepredstavujú len problém spravodlivosti, ale poukazujú aj na to, že model nie je inkluzívny ani spoľahlivý.
 
-![Komponent Analýza dát na RAI paneli](../../../../translated_images/sk/dataanalysis-cover.8d6d0683a70a5c1e.webp)
+![Komponent Analýza údajov na ovládacom paneli RAI](../../../../translated_images/sk/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
 
-Používajte analýzu dát, keď potrebujete:
+Analýzu údajov použite, keď potrebujete:
 
-* Preskúmať štatistiky datasetu výberom rôznych filtrov na rozdelenie dát do rôznych dimenzií (známych tiež ako kohorty).
-* Pochopiť rozloženie datasetu medzi rôznymi kohortami a atribútovými skupinami.
-* Určiť, či sú zistenia týkajúce sa spravodlivosti, analýzy chýb a kauzality (získané z iných komponentov panela) dôsledkom distribúcie datasetu.
-* Rozhodnúť, v ktorých oblastiach je potrebné zozbierať viac dát na zmiernenie chýb vyplývajúcich z problémov so zastúpením, šumu v označeniach, šumu v atribútoch, zaujatosti v označeniach a podobných faktorov.
+* Preskúmať štatistiky súboru údajov pomocou rôznych filtrov, ktoré rozdelia údaje podľa rozličných dimenzií (známych aj ako skupiny).
+* Pochopiť rozloženie súboru údajov v rôznych skupinách a skupinách príznakov.
+* Zistiť, či vaše zistenia týkajúce sa spravodlivosti, analýzy chýb a príčinnej súvislosti (odvodené z iných komponentov ovládacieho panela) vyplývajú z rozloženia údajov v súbore.
+* Rozhodnúť, v ktorých oblastiach zhromaždiť viac údajov na zmiernenie chýb spôsobených problémami so zastúpením, šumom v označeniach, šumom v príznakoch, skreslením označení a podobnými faktormi.
 
 ## Interpretovateľnosť modelu
 
-Modely strojového učenia majú tendenciu byť čiernymi skrinkami. Pochopenie, ktoré kľúčové atribúty dát ovplyvňujú predikciu modelu, môže byť náročné. Je dôležité zabezpečiť transparentnosť, prečo model vykonal určitú predikciu. Napríklad, ak AI systém predpovedá, že diabetický pacient je ohrozený opätovným prijatím do nemocnice do 30 dní, mal by byť schopný poskytnúť podporné dáta, ktoré viedli k tejto predikcii. Mať takéto dátové indikátory prináša transparentnosť, ktorá pomáha lekárom alebo nemocniciam robiť dobre informované rozhodnutia. Okrem toho, schopnosť vysvetliť, prečo model vykonal predikciu pre konkrétneho pacienta, umožňuje zodpovednosť v súlade so zdravotnými predpismi. Keď používate modely strojového učenia spôsobmi, ktoré ovplyvňujú životy ľudí, je kľúčové pochopiť a vysvetliť, čo ovplyvňuje správanie modelu. Vysvetliteľnosť a interpretovateľnosť modelu pomáha odpovedať na otázky v scenároch ako:
+Modely strojového učenia bývajú čiernymi skrinkami. Pochopiť, ktoré kľúčové príznaky údajov ovplyvňujú predikciu modelu, môže byť náročné. Je dôležité transparentne vysvetliť, prečo model vytvára určitú predikciu. Ak napríklad systém umelej inteligencie predpovedá, že diabetickému pacientovi hrozí opätovná hospitalizácia do 30 dní, mal by vedieť poskytnúť podklady, ktoré k predikcii viedli. Takéto ukazovatele založené na podkladoch zvyšujú transparentnosť a pomáhajú lekárom či nemocniciam prijímať informované rozhodnutia. Možnosť vysvetliť, prečo model vytvoril predikciu pre konkrétneho pacienta, navyše umožňuje niesť zodpovednosť v súlade so zdravotníckymi predpismi. Pri používaní modelov strojového učenia spôsobom, ktorý ovplyvňuje životy ľudí, je zásadné pochopiť a vysvetliť, čo ovplyvňuje správanie modelu. Vysvetliteľnosť a interpretovateľnosť modelu pomáhajú odpovedať na otázky v situáciách, ako sú:
 
 * Ladenie modelu: Prečo môj model urobil túto chybu? Ako môžem model zlepšiť?
-* Spolupráca človek-AI: Ako môžem porozumieť a dôverovať rozhodnutiam modelu?
-* Súlad s reguláciou: Spĺňa môj model zákonné požiadavky?
+* Spolupráca človeka a umelej inteligencie: Ako môžem pochopiť rozhodnutia modelu a dôverovať im?
+* Súlad s predpismi: Spĺňa môj model zákonné požiadavky?
 
-Komponent Dôležitosť atribútov na paneli RAI vám pomáha ladiť a získať komplexné pochopenie, ako model robí predikcie. Je to tiež užitočný nástroj pre profesionálov v oblasti strojového učenia a rozhodovacích činiteľov na vysvetlenie a preukázanie vplyvu atribútov na správanie modelu v súlade s reguláciami. Ďalej môžu používatelia preskúmať globálne aj lokálne vysvetlenia, aby overili, ktoré atribúty ovplyvňujú predikciu modelu. Globálne vysvetlenia uvádzajú najdôležitejšie atribúty, ktoré ovplyvnili celkové predikcie modelu. Lokálne vysvetlenia zobrazujú, ktoré atribúty viedli k predikcii modelu v konkrétnom prípade. Schopnosť vyhodnocovať lokálne vysvetlenia je užitočná aj pri ladení alebo audite konkrétneho prípadu na lepšie pochopenie a interpretáciu, prečo model vykonal presnú alebo nepresnú predikciu.
+Komponent Dôležitosť príznakov na ovládacom paneli RAI vám pomáha ladiť model a komplexne pochopiť, ako vytvára predikcie. Je tiež užitočným nástrojom pre odborníkov na strojové učenie a osoby s rozhodovacou právomocou, ktoré potrebujú vysvetliť a doložiť, ako príznaky ovplyvňujú správanie modelu, aby sa zabezpečil súlad s predpismi. Používatelia potom môžu preskúmať globálne aj lokálne vysvetlenia a overiť, ktoré príznaky ovplyvňujú predikciu modelu. Globálne vysvetlenia uvádzajú hlavné príznaky, ktoré ovplyvnili celkovú predikciu modelu. Lokálne vysvetlenia zobrazujú príznaky, ktoré viedli k predikcii modelu v konkrétnom prípade. Možnosť vyhodnocovať lokálne vysvetlenia je užitočná aj pri ladení alebo audite konkrétneho prípadu, aby bolo možné lepšie pochopiť a interpretovať, prečo model vytvoril správnu alebo nesprávnu predikciu. 
 
-![Komponent Dôležitosť atribútov na RAI paneli](../../../../translated_images/sk/9-feature-importance.cd3193b4bba3fd4b.webp)
+![Komponent Dôležitosť príznakov na ovládacom paneli RAI](../../../../translated_images/sk/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Globálne vysvetlenia: Napríklad, ktoré atribúty ovplyvňujú celkové správanie modelu na predikciu opätovného prijatia diabetických pacientov do nemocnice?
-* Lokálne vysvetlenia: Napríklad, prečo bol diabetický pacient nad 60 rokov s predchádzajúcimi hospitalizáciami predpovedaný byť prijatý alebo neprijatý späť do nemocnice do 30 dní?
+* Globálne vysvetlenia: Ktoré príznaky napríklad ovplyvňujú celkové správanie modelu predpovedajúceho opätovnú hospitalizáciu pacientov s cukrovkou?
+* Lokálne vysvetlenia: Prečo sa napríklad predpokladalo, že pacient s cukrovkou starší ako 60 rokov, ktorý bol už predtým hospitalizovaný, bude alebo nebude do 30 dní opätovne hospitalizovaný?
 
-Pri ladení modelu a skúmaní jeho výkonu naprieč rôznymi kohortami, Dôležitosť atribútov ukazuje, aký vplyv má atribút v rámci kohôrt. Pomáha odhaliť anomálie pri porovnávaní úrovne vplyvu atribútu na chybné predikcie modelu. Komponent Dôležitosť atribútov môže zobraziť, ktoré hodnoty v atribúte pozitívne alebo negatívne ovplyvnili výsledok modelu. Napríklad, ak model urobil nepresnú predikciu, komponent vám umožňuje presne určiť, ktoré atribúty alebo hodnoty atribútov viedli k tejto predikcii. Táto úroveň detailov pomáha nielen pri ladení, ale prináša aj transparentnosť a zodpovednosť pri audite. Nakoniec komponent môže pomôcť identifikovať problémy so spravodlivosťou. Ilustračným príkladom je, ak citlivý atribút ako etnická príslušnosť alebo pohlavie má vysoký vplyv na predikciu modelu, môže to byť znakom rasovej alebo genderovej zaujatosti v modeli.
+Pri ladení a skúmaní výkonnosti modelu v rôznych skupinách ukazuje Dôležitosť príznakov, do akej miery príznak ovplyvňuje jednotlivé skupiny. Pomáha odhaľovať anomálie pri porovnávaní toho, ako silno príznak prispieva k chybným predikciám modelu. Komponent Dôležitosť príznakov dokáže ukázať, ktoré hodnoty príznaku pozitívne alebo negatívne ovplyvnili výsledok modelu. Ak napríklad model vytvoril nesprávnu predikciu, komponent umožňuje podrobne preskúmať a určiť, ktoré príznaky alebo ich hodnoty k nej viedli. Táto úroveň podrobností pomáha nielen pri ladení, ale zabezpečuje aj transparentnosť a zodpovednosť pri auditoch. Komponent napokon môže pomôcť identifikovať problémy so spravodlivosťou. Ak napríklad citlivý príznak, ako je etnický pôvod alebo pohlavie, výrazne ovplyvňuje predikciu modelu, môže to signalizovať rasové alebo rodové skreslenie modelu.
 
-![Dôležitosť atribútov](../../../../translated_images/sk/9-features-influence.3ead3d3f68a84029.webp)
+![Dôležitosť príznakov](../../../../translated_images/sk/9-features-influence.3ead3d3f68a84029.webp)
 
-Používajte interpretovateľnosť, keď potrebujete:
+Interpretovateľnosť použite, keď potrebujete:
 
-* Určiť, do akej miery sú predikcie vášho AI systému dôveryhodné tým, že pochopíte, ktoré atribúty sú pre predikcie najdôležitejšie.
-* Pristúpiť k ladeniu modelu tak, že najprv pochopíte model a zistíte, či používa zdravé atribúty alebo iba falošné korelácie.
-* Odhaľovať potenciálne zdroje nespravodlivosti tým, že pochopíte, či model zakladá predikcie na citlivých atribútoch alebo na atribútoch, ktoré s nimi silne korelujú.
-* Budovať dôveru používateľov v rozhodnutia modelu generovaním lokálnych vysvetlení na ilustráciu ich výsledkov.
-* Dokončiť regulačný audit AI systému na validáciu modelov a monitorovanie vplyvu rozhodnutí modelu na ľudí.
+* Zistiť, nakoľko sú predikcie systému umelej inteligencie dôveryhodné, a to pochopením toho, ktoré príznaky sú pri ich tvorbe najdôležitejšie.
+* Ladiť model tak, že ho najprv pochopíte a overíte, či používa zmysluplné príznaky, alebo sa spolieha iba na falošné korelácie.
+* Odhaľovať možné zdroje nespravodlivosti a zistiť, či model zakladá predikcie na citlivých príznakoch alebo na príznakoch, ktoré s nimi úzko súvisia.
+* Budovať dôveru používateľov v rozhodnutia modelu vytváraním lokálnych vysvetlení, ktoré objasňujú ich výsledky.
+* Dokončiť regulačný audit systému umelej inteligencie a overiť modely aj monitorovať vplyv rozhodnutí modelu na ľudí.
 
 ## Záver
 
-Všetky komponenty panela RAI sú praktické nástroje, ktoré vám pomáhajú vytvárať modely strojového učenia, ktoré sú menej škodlivé a spoľahlivejšie pre spoločnosť. Zlepšujú prevenciu hrozieb ľudským právam; diskrimináciu alebo vylučovanie určitých skupín z životných príležitostí; a riziko fyzického alebo psychického poškodenia. Tiež pomáhajú budovať dôveru v rozhodnutia vášho modelu generovaním lokálnych vysvetlení, ktoré ilustrujú ich výsledky. Niektoré z potenciálnych škôd možno klasifikovať ako:
+Všetky komponenty ovládacieho panela RAI sú praktické nástroje, ktoré vám pomáhajú vytvárať modely strojového učenia, ktoré sú pre spoločnosť menej škodlivé a dôveryhodnejšie. Prispievajú k predchádzaniu ohrozeniu ľudských práv, diskriminácii alebo vylučovaniu určitých skupín z príležitostí a riziku fyzickej či psychickej ujmy. Pomáhajú tiež budovať dôveru v rozhodnutia modelu vytváraním lokálnych vysvetlení, ktoré objasňujú ich výsledky. Medzi možné druhy ujmy patria:
 
-- **Alokácia**, ak je napríklad preferované pohlavie alebo etnický pôvod pred iným.
-- **Kvalita služby**. Ak trénujete dáta iba na jeden konkrétny scenár, ale realita je oveľa zložitejšia, vedie to k zlému výkonu služby.
-- **Stereotypizácia**. Spájanie danej skupiny s predpokladanými atribútmi.
-
-- **Znehodnocovanie**. Nespravodlivo kritizovať a označovať niečo alebo niekoho.
-- **Nadmerné alebo nedostatočné zastúpenie**. Myšlienka je, že určitá skupina nie je viditeľná v určitom povolaní, a akákoľvek služba alebo funkcia, ktorá to naďalej propaguje, prispieva k škode.
+- **Pridelenie**, ak sa napríklad uprednostňuje jedno pohlavie alebo etnická skupina pred inou.
+- **Kvalita služieb**. Ak model trénujete na jednom konkrétnom scenári, no skutočnosť je oveľa zložitejšia, výsledkom sú nekvalitné služby.
+- **Stereotypizácia**. Pripisovanie vopred stanovených vlastností určitej skupine.
+- **Znevažovanie**. Nespravodlivé kritizovanie a označovanie niečoho alebo niekoho.
+- **Nadmerné alebo nedostatočné zastúpenie**. Ide o to, že určitá skupina nie je zastúpená v určitom povolaní a každá služba či funkcia, ktorá to naďalej podporuje, prispieva k škodám.
 
 ### Azure RAI dashboard
  
-[Azure RAI dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) je postavený na open-source nástrojoch vyvinutých vedúcimi akademickými inštitúciami a organizáciami vrátane Microsoftu, ktoré sú kľúčové pre dátových vedcov a vývojárov AI lepšie pochopiť správanie modelu, objaviť a zmierniť neželané problémy z AI modelov.
+[Azure RAI dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) je založený na open-source nástrojoch vyvinutých poprednými akademickými inštitúciami a organizáciami vrátane Microsoftu, ktoré pomáhajú dátovým vedcom a vývojárom AI lepšie porozumieť správaniu modelov a odhaľovať a zmierňovať nežiaduce problémy v modeloch AI.
 
-- Naučte sa používať rôzne komponenty s pomocou dokumentácie pre RAI dashboard [docs.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
+- Zistite, ako používať jednotlivé komponenty v [dokumentácii k panelu RAI.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Pozrite si niektoré vzorové RAI dashboard [sample notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) na ladenie zodpovednejších AI scenárov v Azure Machine Learning.
+- Pozrite si niekoľko [ukážkových zápisníkov panela RAI](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) na ladenie ďalších scenárov zodpovednej AI v Azure Machine Learning. 
   
 ---
-## 🚀 Výzva
+## 🚀 Výzva 
  
-Aby sme predišli zavádzaniu štatistických alebo dátových predsudkov už na začiatku, mali by sme:
+Aby sme hneď na začiatku zabránili vzniku štatistických alebo dátových skreslení, mali by sme: 
 
-- mať rôznorodé zázemie a perspektívy medzi ľuďmi pracujúcimi na systémoch
-- investovať do datasetov, ktoré odrážajú rozmanitosť našej spoločnosti
-- vyvíjať lepšie metódy na odhaľovanie a opravovanie predsudkov, keď vzniknú
+- zabezpečiť rozmanité zázemie a názory ľudí pracujúcich na systémoch 
+- investovať do súborov údajov, ktoré odrážajú rozmanitosť našej spoločnosti 
+- vyvíjať lepšie metódy na zisťovanie a nápravu skreslení, keď sa vyskytnú 
 
-Zamyslite sa nad reálnymi situáciami, kde je nespravodlivosť zjavná pri tvorbe a používaní modelov. Čo ďalšie by sme mali zvážiť?
+Zamyslite sa nad skutočnými situáciami, v ktorých sa pri vytváraní a používaní modelov prejavuje nespravodlivosť. Čo ďalšie by sme mali zvážiť? 
 
 ## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/)
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium 
  
-V tejto lekcii ste sa naučili niektoré praktické nástroje na začlenenie zodpovednej AI v strojovom učení.
+V tejto lekcii ste sa oboznámili s niektorými praktickými nástrojmi na začlenenie zodpovednej AI do strojového učenia.  
 
-Pozrite si tento workshop a ponorte sa hlbšie do tém:
+Pozrite si tento workshop a podrobnejšie sa oboznámte s témami: 
 
-- Responsible AI Dashboard: Všetko na jednom mieste pre uvedenie RAI do praxe od Besmira Nushi a Mehrnoosh Sameki
+- Panel zodpovednej AI: komplexné riešenie na zavádzanie zodpovednej AI do praxe od Besmiry Nushi a Mehrnoosh Sameki
 
-[![Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
+[![Panel zodpovednej AI: komplexné riešenie na zavádzanie zodpovednej AI do praxe](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-> 🎥 Kliknite na obrázok vyššie pre video: Responsible AI Dashboard: Všetko na jednom mieste pre uvedenie RAI do praxe od Besmira Nushi a Mehrnoosh Sameki
+> 🎥 Kliknutím na obrázok vyššie si pozrite video: Panel zodpovednej AI: komplexné riešenie na zavádzanie zodpovednej AI do praxe od Besmiry Nushi a Mehrnoosh Sameki
  
-Prečítajte si nasledujúce materiály a naučte sa viac o zodpovednej AI a ako budovať dôveryhodnejšie modely:
+Viac informácií o zodpovednej AI a o tom, ako vytvárať dôveryhodnejšie modely, nájdete v týchto materiáloch: 
 
-- Nástroje Microsoft RAI dashboard na ladenie ML modelov: [Responsible AI tools resources](https://aka.ms/rai-dashboard)
+- Nástroje panela RAI od Microsoftu na ladenie modelov ML: [Zdroje o nástrojoch zodpovednej AI](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
-- Preskúmajte sadu nástrojov Responsible AI: [Github](https://github.com/microsoft/responsible-ai-toolbox)
+- Preskúmajte súpravu nástrojov zodpovednej AI: [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-- Microsoft RAI resource center: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
+- Centrum zdrojov RAI od Microsoftu: [Zdroje o zodpovednej AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Výskumná skupina Microsoft FATE: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Výskumná skupina FATE spoločnosti Microsoft: [FATE: Spravodlivosť, zodpovednosť, transparentnosť a etika v AI – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Zadanie
 
-[Preskúmať RAI dashboard](assignment.md)
+[Preskúmajte panel RAI](assignment.md)
 
 ---
 

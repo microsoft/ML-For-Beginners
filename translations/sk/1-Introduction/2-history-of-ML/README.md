@@ -1,147 +1,147 @@
 # História strojového učenia
 
-![Zhrnutie histórie strojového učenia v sketchnote](../../../../translated_images/sk/ml-history.a1bdfd4ce1f464d9.webp)
+![Súhrn histórie strojového učenia v sketchnote](../../../../translated_images/sk/ml-history.a1bdfd4ce1f464d9.webp)
 > Sketchnote od [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Prednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/3)
 
 ---
 
-[![ML pre začiatočníkov - História strojového učenia](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML pre začiatočníkov - História strojového učenia")
+[![Strojové učenie pre začiatočníkov – história strojového učenia](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML for beginners - History of Machine Learning")
 
-> 🎥 Kliknite na obrázok vyššie pre krátke video, ktoré prejde touto lekciou.
+> 🎥 Kliknutím na obrázok vyššie si pozriete krátke video, ktoré vás prevedie touto lekciou.
 
 V tejto lekcii si prejdeme hlavné míľniky v histórii strojového učenia a umelej inteligencie.
 
-História umelej inteligencie (AI) ako odboru je prepojená s históriou strojového učenia, pretože algoritmy a výpočtové pokroky, ktoré sú základom ML, prispeli k rozvoju AI. Je užitočné si zapamätať, že hoci sa tieto oblasti ako samostatné oblasti skúmania začali formovať v 50. rokoch 20. storočia, dôležité [algoritmické, štatistické, matematické, výpočtové a technické objavy](https://wikipedia.org/wiki/Timeline_of_machine_learning) predchádzali a prekrývali toto obdobie. V skutočnosti ľudia premýšľajú o týchto otázkach už [stovky rokov](https://wikipedia.org/wiki/History_of_artificial_intelligence): tento článok diskutuje o historických intelektuálnych základoch myšlienky „mysliaceho stroja“.
+História umelej inteligencie (AI) ako odbor je úzko spätá s históriou strojového učenia, keďže algoritmy a výpočtové pokroky, na ktorých je strojové učenie založené, prispeli k rozvoju AI. Je dobré si uvedomiť, že hoci sa tieto oblasti ako samostatné predmety skúmania začali vyhraňovať v 50. rokoch 20. storočia, dôležité [algoritmické, štatistické, matematické, výpočtové a technické objavy](https://wikipedia.org/wiki/Timeline_of_machine_learning) predchádzali tomuto obdobiu aj prekrývali sa s ním. Ľudia sa nad týmito otázkami zamýšľali [stovky rokov](https://wikipedia.org/wiki/History_of_artificial_intelligence): tento článok rozoberá historické intelektuálne základy myšlienky „mysliaceho stroja“.
 
 ---
 ## Významné objavy
 
-- 1763, 1812 [Bayesova veta](https://wikipedia.org/wiki/Bayes%27_theorem) a jej predchodcovia. Táto veta a jej aplikácie stoja za inferenciou, opisuje pravdepodobnosť výskytu udalosti na základe predchádzajúcich znalostí.
-- 1805 [Teória najmenších štvorcov](https://wikipedia.org/wiki/Least_squares) francúzskeho matematika Adriena-Marie Legendrea. Túto teóriu, o ktorej sa dozviete v našej sade o regresii, pomáha pri prispôsobovaní údajov.
-- 1913 [Markovove reťazce](https://wikipedia.org/wiki/Markov_chain), pomenované podľa ruského matematika Andreja Markova, sa používajú na opis sekvencie možných udalostí na základe predchádzajúceho stavu.
-- 1957 [Perceptrón](https://wikipedia.org/wiki/Perceptron) je typ lineárneho klasifikátora, ktorý vynašiel americký psychológ Frank Rosenblatt a stojí za pokrokom v hlbokom učení.
+- 1763, 1812 [Bayesova veta](https://wikipedia.org/wiki/Bayes%27_theorem) a jej predchodcovia. Táto veta a jej použitia sú základom usudzovania a opisujú pravdepodobnosť výskytu udalosti na základe predchádzajúcich poznatkov.
+- 1805 [Teória najmenších štvorcov](https://wikipedia.org/wiki/Least_squares) francúzskeho matematika Adriena-Marieho Legendrea. Táto teória, o ktorej sa dozviete v lekcii o regresii, pomáha pri prispôsobovaní dát.
+- 1913 [Markovove reťazce](https://wikipedia.org/wiki/Markov_chain), pomenované po ruskom matematikovi Andrejovi Markovovi, sa používajú na opis postupnosti možných udalostí na základe predchádzajúceho stavu.
+- 1957 [Perceptrón](https://wikipedia.org/wiki/Perceptron) je typ lineárneho klasifikátora, ktorý vynašiel americký psychológ Frank Rosenblatt a ktorý tvorí základ pokroku v oblasti hlbokého učenia.
 
 ---
 
-- 1967 [Najbližší sused](https://wikipedia.org/wiki/Nearest_neighbor) je algoritmus pôvodne navrhnutý na mapovanie ciest. V kontexte ML sa používa na detekciu vzorov.
+- 1967 [Metóda najbližšieho suseda](https://wikipedia.org/wiki/Nearest_neighbor) je algoritmus pôvodne navrhnutý na plánovanie trás. V kontexte strojového učenia sa používa na rozpoznávanie vzorov.
 - 1970 [Spätné šírenie chyby](https://wikipedia.org/wiki/Backpropagation) sa používa na trénovanie [dopredných neurónových sietí](https://wikipedia.org/wiki/Feedforward_neural_network).
 - 1982 [Rekurentné neurónové siete](https://wikipedia.org/wiki/Recurrent_neural_network) sú umelé neurónové siete odvodené od dopredných neurónových sietí, ktoré vytvárajú časové grafy.
 
-✅ Urobte si malý prieskum. Ktoré ďalšie dátumy v histórii ML a AI považujete za kľúčové?
+✅ Trochu si zapátrajte. Ktoré ďalšie dátumy považujete za kľúčové v histórii strojového učenia a AI?
 
 ---
 ## 1950: Stroje, ktoré myslia
 
-Alan Turing, naozaj pozoruhodná osobnosť, ktorá bola [verejnosťou v roku 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) zvolená za najväčšieho vedca 20. storočia, je pripisovaný zásluhy za pomoc pri položení základov konceptu „stroja, ktorý môže myslieť.“ Bojoval s odporcami a vlastnou potrebou empirických dôkazov tohto konceptu čiastočne vytvorením [Turingovho testu](https://www.bbc.com/news/technology-18475646), ktorý preskúmate v našich lekciách o NLP.
+Alan Turing, skutočne výnimočný človek, ktorého verejnosť v roku 2019 zvolila [za najväčšieho vedca 20. storočia](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) sa zaslúžil o položenie základov konceptu „stroja, ktorý dokáže myslieť“. Potýkal sa s pochybovačmi aj s vlastnou potrebou empirických dôkazov o tomto koncepte; jedným zo spôsobov bolo vytvorenie [Turingovho testu](https://www.bbc.com/news/technology-18475646), ktorému sa budete venovať v lekciách o NLP.
 
 ---
-## 1956: Letný výskumný projekt Dartmouth
+## 1956: Letný výskumný projekt v Dartmouthe
 
-„Letný výskumný projekt Dartmouth na umelú inteligenciu bol prielomovou udalosťou pre oblasť umelej inteligencie,“ a práve tu vznikol termín 'umelá inteligencia' ([zdroj](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
+„Letný výskumný projekt v Dartmouthe o umelej inteligencii bol prelomovou udalosťou pre umelú inteligenciu ako odbor“ a práve tu vznikol termín „umelá inteligencia“ ([zdroj](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
 
-> Každý aspekt učenia alebo akákoľvek iná vlastnosť inteligencie môže byť v princípe tak presne opísaná, že stroj ju môže simulovať.
-
----
-
-Vedúci výskumník, profesor matematiky John McCarthy, dúfal „postupovať na základe predpokladu, že každý aspekt učenia alebo akákoľvek iná vlastnosť inteligencie môže byť v princípe tak presne opísaná, že stroj ju bude schopný simulovať.“ Účastníkmi bol ďalší významný odborník v odbore, Marvin Minsky.
-
-Workshop je pripisovaný za iniciovanie a podporu niekoľkých diskusií vrátane „vzostupu symbolických metód, systémov zameraných na obmedzené oblasti (raných expertných systémov) a deduktívnych systémov verzus induktívne systémy.“ ([zdroj](https://wikipedia.org/wiki/Dartmouth_workshop)).
-
----
-## 1956 - 1974: „Zlaté roky“
-
-Od 50. rokov do polovice 70. rokov panoval veľký optimizmus, že AI dokáže vyriešiť mnohé problémy. V roku 1967 Marvin Minsky smelo vyhlásil, že „Do jednej generácie ... bude problém vytvorenia 'umelej inteligencie' do veľkej miery vyriešený.“ (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
-
-Výskum spracovania prirodzeného jazyka kvitol, vyhľadávanie bolo zdokonalené a zosilnené a vznikol koncept „mikrosvetov,“ kde sa jednoduché úlohy vykonávali pomocou jednoduchých jazykových pokynov.
+> Každý aspekt učenia alebo akejkoľvek inej vlastnosti inteligencie možno v zásade opísať tak presne, že stroj možno vytvoriť tak, aby ho simuloval.
 
 ---
 
-Výskum bol dobre financovaný vládnymi agentúrami, urobili sa pokroky v počítačovej technike a algoritmoch a boli postavené prototypy inteligentných strojov. Medzi tieto stroje patrili:
+Vedúci výskumník, profesor matematiky John McCarthy, dúfal, že „sa bude vychádzať z predpokladu, že každý aspekt učenia alebo akejkoľvek inej vlastnosti inteligencie možno v zásade opísať tak presne, že stroj možno vytvoriť tak, aby ho simuloval“. Medzi účastníkmi bola aj ďalšia významná osobnosť tohto odboru, Marvin Minsky.
 
-* [Shakey, robot](https://wikipedia.org/wiki/Shakey_the_robot), ktorý sa dokázal pohybovať a rozhodovať, ako vykonať úlohy 'inteligentne'.
+Workshopu sa pripisuje zásluha za začatie a podnietenie viacerých diskusií vrátane „nástupu symbolických metód, systémov zameraných na obmedzené oblasti (raných expertných systémov)a deduktívnych systémov v porovnaní s induktívnymi systémami“. ([zdroj](https://wikipedia.org/wiki/Dartmouth_workshop)).
+
+---
+## 1956 – 1974: „Zlaté roky“
+
+Od 50. rokov do polovice 70. rokov prevládal optimizmus a nádej, že AI dokáže vyriešiť mnoho problémov. V roku 1967 Marvin Minsky sebavedomo vyhlásil: „V priebehu jednej generácie ... bude problém vytvorenia ‚umelej inteligencie‘ do značnej miery vyriešený.“ (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N. J.: Prentice-Hall)
+
+Výskum spracovania prirodzeného jazyka prekvital, vyhľadávanie sa zdokonaľovalo a bolo výkonnejšie a vznikol koncept „mikrosvetov“, v ktorých sa jednoduché úlohy vykonávali pomocou pokynov v bežnom jazyku.
+
+---
+
+Výskum bol dobre financovaný vládnymi agentúrami, výpočtová technika a algoritmy napredovali a vznikali prototypy inteligentných strojov. Patrili k nim napríklad:
+
+* [Robot Shakey](https://wikipedia.org/wiki/Shakey_the_robot), ktorý dokázal manévrovať a rozhodovať sa, ako vykonávať úlohy „inteligentne“.
 
     ![Shakey, inteligentný robot](../../../../translated_images/sk/shakey.4dc17819c447c05b.webp)
     > Shakey v roku 1972
 
 ---
 
-* Eliza, jeden z prvých „chatterbotov“, dokázala viesť rozhovor s ľuďmi a vystupovať ako prímityvny „terapeut“. O Elize sa naučíte viac v lekciách NLP.
+* Eliza, raný „chatbot“, dokázala viesť rozhovory s ľuďmi a vystupovať ako primitívna „terapeutka“. O Elize sa dozviete viac v lekciách o NLP.
 
-    ![Eliza, bot](../../../../translated_images/sk/eliza.84397454cda9559b.webp)
-    > Verzia Elizy, chatbot
-
----
-
-* „Svet blokov“ bol príkladom mikrosveta, kde sa bloky mohli ukladať na seba a triediť a kde sa dali testovať experimenty so strojmi, ktoré sa učia robiť rozhodnutia. Pokroky vytvorené pomocou knižníc ako [SHRDLU](https://wikipedia.org/wiki/SHRDLU) pomohli posunúť spracovanie jazyka vpred.
-
-    [![svet blokov so SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "svet blokov so SHRDLU")
-
-    > 🎥 Kliknite na obrázok vyššie pre video: Svet blokov so SHRDLU
+    ![Eliza, chatbot](../../../../translated_images/sk/eliza.84397454cda9559b.webp)
+    > Verzia Elizy, chatbota
 
 ---
-## 1974 - 1980: „Zima AI“
 
-Do polovice 70. rokov sa ukázalo, že zložitosť vytvárania „inteligentných strojov“ bola podceňovaná a sľuby, berúc do úvahy dostupný výpočtový výkon, boli nadmerne nadhodnotené. Financovanie vyschlo a dôvera v odbor oslabila. Niektoré problémy, ktoré ovplyvnili dôveru, zahŕňali:
+* „Svet kociek“ bol príkladom mikrosveta, v ktorom sa kocky dali skladať na seba a triediť a bolo možné testovať pokusy s učením strojov rozhodovať sa. Pokroky založené na knižniciach, ako napríklad [SHRDLU](https://wikipedia.org/wiki/SHRDLU) , pomohli posunúť spracovanie jazyka vpred.
+
+    [![Svet kociek so SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
+
+    > 🎥 Kliknutím na obrázok vyššie si pozriete video: Svet kociek so SHRDLU
+
+---
+## 1974 – 1980: „Zima umelej inteligencie“
+
+V polovici 70. rokov sa ukázalo, že zložitosť tvorby „inteligentných strojov“ bola podcenená a že ich prísľuby boli vzhľadom na dostupný výpočtový výkon prehnané. Financovanie vyschlo a dôvera v tento odbor opadla. K poklesu dôvery prispeli okrem iného tieto problémy:
 ---
 - **Obmedzenia**. Výpočtový výkon bol príliš obmedzený.
-- **Kombinatorický výbuch**. Množstvo parametrov, ktoré bolo potrebné trénovať, rástlo exponenciálne, ako sa na počítače kládli vyššie požiadavky, bez paralelného vývoja výpočtovej kapacity a schopností.
-- **Nedostatok dát**. Nedostatok dát bránil procesu testovania, vývoja a zdokonaľovania algoritmov.
-- **Pýtame sa správne otázky?**. Začali sa spochybňovať samotné otázky, ktoré sa kládli. Výskumníci čelili kritike svojich prístupov:
-  - Turingove testy boli spochybnené napríklad teóriou „čínskej miestnosti“, ktorá tvrdila, že „programovanie digitálneho počítača môže pôsobiť, že rozumie jazyku, ale nemôže vytvoriť skutočné porozumenie.“ ([zdroj](https://plato.stanford.edu/entries/chinese-room/))
-  - Výzva na etiku zavádzania umelej inteligencie ako „terapeuta“ ELIZA do spoločnosti.
+- **Kombinatorická explózia**. Počet parametrov, ktoré bolo potrebné natrénovať, rástol exponenciálne s tým, ako sa od počítačov očakávalo viac, no výpočtový výkon a schopnosti sa tomu neprispôsobovali rovnakým tempom.
+- **Nedostatok údajov**. Nedostatok údajov brzdil testovanie, vývoj a zdokonaľovanie algoritmov.
+- **Kladieme si správne otázky?**. Začali sa spochybňovať aj samotné otázky, ktoré sa kládli. Výskumníci čelili kritike svojich prístupov:
+  - Turingove testy sa začali spochybňovať, okrem iného aj pomocou „teórie čínskej izby“, podľa ktorej „programovanie digitálneho počítača môže navodiť dojem, že rozumie jazyku, nedokáže však vytvoriť skutočné porozumenie“. ([zdroj](https://plato.stanford.edu/entries/chinese-room/))
+  - Spochybňovala sa etika zavádzania umelej inteligencie, ako bola „terapeutka“ ELIZA, do spoločnosti.
 
 ---
 
-Súčasne sa začali formovať rôzne školy myslenia AI. Vznikla dichotómia medzi ["špinavou" a "upratanou AI"](https://wikipedia.org/wiki/Neats_and_scruffies) praxou. _Špinavé_ laboratória upravovali programy hodiny až dosiahli požadované výsledky. _Upratané_ laboratóriá „sa zameriavali na logiku a formálne riešenie problémov.“ ELIZA a SHRDLU boli známe _špinavé_ systémy. V 80. rokoch, keď sa objavila potreba spraviť ML systémy reprodukovateľné, sa postupne dostal do popredia _uprataný_ prístup, pretože jeho výsledky sú viac vysvetliteľné.
+Zároveň sa začali formovať rôzne myšlienkové smery v oblasti AI. Vytvoril sa protiklad medzi prístupmi [„neučesanej“ a „úhľadnej AI“](https://wikipedia.org/wiki/Neats_and_scruffies) . _Neučesané_ laboratóriá celé hodiny dolaďovali programy, kým nedosiahli želané výsledky. _Úhľadné_ laboratóriá sa „zameriavali na logiku a formálne riešenie problémov“. ELIZA a SHRDLU boli známe _neučesanými_ systémami. V 80. rokoch, keď sa objavila požiadavka na reprodukovateľnosť systémov strojového učenia, sa do popredia postupne dostával _úhľadný_ prístup, pretože jeho výsledky sa dajú lepšie vysvetliť.
 
 ---
-## 80. roky: Expertné systémy
+## Expertné systémy v 80. rokoch
 
-S rastom odboru bolo čoraz jasnejšie jeho využitie v podnikaní a v 80. rokoch sa rozšírili „expertné systémy“. „Expertné systémy boli medzi prvými skutočne úspešnými formami softvéru umelej inteligencie (AI).“ ([zdroj](https://wikipedia.org/wiki/Expert_system)).
+Ako sa tento odbor rozvíjal, čoraz jasnejšie sa ukazovali jeho prínosy pre podnikanie a v 80. rokoch sa rozšírili aj „expertné systémy“. „Expertné systémy patrili medzi prvé skutočne úspešné formy softvéru umelej inteligencie (AI) .“ ([zdroj](https://wikipedia.org/wiki/Expert_system)).
 
-Tento typ systému je vlastne _hybridný_, čiastočne pozostávajúci z pravidlového motora definujúceho obchodné požiadavky a záverného motora, ktorý využíval pravidlový systém na odvodenie nových faktov.
+Tento typ systému je v skutočnosti _hybridný_, a čiastočne pozostáva z pravidlového modulu, ktorý definuje obchodné požiadavky, a z inferenčného modulu, ktorý využíva systém pravidiel na odvodzovanie nových faktov.
 
-Táto éra tiež priniesla zvýšenú pozornosť venovanú neurónovým sieťam.
+V tomto období sa zvýšila aj pozornosť venovaná neurónovým sieťam.
 
 ---
-## 1987 - 1993: „Chladenie“ AI
+## 1987 – 1993: Ochladenie záujmu o AI
 
-Rozmach špecializovaného hardvéru pre expertné systémy mal nešťastný efekt prílišnej špecializácie. Vzostup osobných počítačov tiež konkuroval týmto veľkým, špecializovaným, centralizovaným systémom. Demokratizácia výpočtovej techniky sa začala a nakoniec pripravila cestu pre moderný výbuch veľkých dát.
+Rozšírenie špecializovaného hardvéru pre expertné systémy malo neblahý dôsledok: systémy sa stali príliš špecializovanými. S nástupom osobných počítačov začali týmto veľkým, špecializovaným a centralizovaným systémom konkurovať. Začala sa demokratizácia výpočtovej techniky, ktorá napokon pripravila pôdu pre moderný prudký nárast objemu veľkých dát.
 
 ---
 ## 1993 - 2011
 
-Táto epocha priniesla novú éru pre ML a AI, ktoré dokázali vyriešiť niektoré problémy, ktoré predtým vznikli kvôli nedostatku dát a výpočtového výkonu. Množstvo dát začalo rýchlo rásť a stalo sa dostupnejším, na dobré aj zlé, najmä s príchodom smartfónov okolo roku 2007. Výpočtový výkon rástol exponenciálne a algoritmy sa vyvíjali paralelne. Odbor začal zrieť, keď sa dni voľného experimentovania z minulosti začali premieňať na skutočnú disciplínu.
+V tomto období sa začala nová éra, v ktorej mohli strojové učenie a AI riešiť niektoré problémy spôsobené predchádzajúcim nedostatkom údajov a výpočtového výkonu. Množstvo údajov začalo rýchlo rásť a údaje boli čoraz dostupnejšie, v dobrom aj zlom, najmä s nástupom smartfónov okolo roku 2007. Výpočtový výkon rástol exponenciálne a algoritmy sa vyvíjali spolu s ním. Tento odbor začal dozrievať a nespútané obdobie minulosti sa postupne pretváralo na skutočnú disciplínu.
 
 ---
-## Teraz
+## Súčasnosť
 
-Dnes sa strojové učenie a umelá inteligencia dotýkajú takmer každej časti nášho života. Táto éra si vyžaduje dôkladné porozumenie rizík a potenciálnych dopadov týchto algoritmov na ľudské životy. Ako uviedol Brad Smith z Microsoftu, „Informačné technológie prinášajú otázky, ktoré zasahujú do základných ochrán ľudských práv, ako sú súkromie a sloboda prejavu. Tieto otázky zvyšujú zodpovednosť technologických spoločností, ktoré vytvárajú tieto produkty. Z nášho pohľadu tiež vyžadujú uváženú vládnu reguláciu a rozvoj noriem o prijateľných využitiach“ ([zdroj](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
+Strojové učenie a AI sa dnes dotýkajú takmer každej oblasti nášho života. Táto éra si vyžaduje dôkladné pochopenie rizík a potenciálnych vplyvov týchto algoritmov na ľudské životy. Ako uviedol Brad Smith zo spoločnosti Microsoft: „Informačné technológie prinášajú otázky, ktoré sa týkajú samotného jadra základných záruk ľudských práv, ako sú súkromie a sloboda prejavu. Tieto otázky zvyšujú zodpovednosť technologických spoločností, ktoré vytvárajú takéto produkty. Podľa nás si vyžadujú aj premyslenú reguláciu zo strany štátu a vytvorenie noriem týkajúcich sa prijateľného používania.“ ([zdroj](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
 
 ---
 
-Zostáva otázkou, čo prinesie budúcnosť, ale je dôležité rozumieť týmto počítačovým systémom a softvéru a algoritmom, ktoré v nich bežia. Dúfame, že tento učebný plán vám pomôže lepšie porozumieť, aby ste si mohli vytvoriť vlastný názor.
+Uvidíme, čo prinesie budúcnosť, no je dôležité porozumieť týmto počítačovým systémom, softvéru a algoritmom, ktoré využívajú. Dúfame, že vám tieto učebné materiály pomôžu lepšie porozumieť tejto téme, aby ste sa mohli rozhodnúť sami.
 
-[![História hlbokého učenia](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "História hlbokého učenia")
-> 🎥 Kliknite na obrázok vyššie pre video: Yann LeCun diskutuje históriu hlbokého učenia v tejto prednáške
+[![História hlbokého učenia](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "The history of deep learning")
+> 🎥 Kliknutím na obrázok vyššie si pozriete video, v ktorom Yann LeCun v prednáške hovorí o histórii hlbokého učenia
 
 ---
 ## 🚀Výzva
 
-Ponorte sa do jedného z týchto historických momentov a zistite viac o ľuďoch za nimi. Sú to fascinujúce osobnosti a žiadny vedecký objav nebol vytvorený v kultúrnej vákuu. Čo zistíte?
+Preskúmajte jeden z týchto historických momentov a zistite viac o ľuďoch, ktorí za ním stoja. Sú to fascinujúce osobnosti a nijaký vedecký objav nevznikol v kultúrnom vákuu. Čo ste zistili?
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ml/quiz/4)
 
 ---
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium
 
-Tu sú položky na sledovanie a počúvanie:
+Tu sú materiály na pozeranie a počúvanie:
 
-[Tento podcast, kde Amy Boyd diskutuje o evolúcii AI](http://runasradio.com/Shows/Show/739)
+[Tento podcast, v ktorom Amy Boyd hovorí o vývoji AI](http://runasradio.com/Shows/Show/739)
 
-[![História AI podľa Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "História AI podľa Amy Boyd")
+[![História AI od Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "The history of AI by Amy Boyd")
 
 ---
 

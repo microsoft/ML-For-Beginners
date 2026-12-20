@@ -1,18 +1,18 @@
 # Ghid de depanare
 
-Acest ghid te ajută să rezolvi problemele comune întâlnite în lucrul cu curriculumul Machine Learning for Beginners. Dacă nu găsești o soluție aici, verifică [Discuțiile pe Discord](https://aka.ms/foundry/discord) sau [deschide o problemă](https://github.com/microsoft/ML-For-Beginners/issues).
+Acest ghid vă ajută să rezolvați problemele frecvente întâlnite când lucrați cu programa Machine Learning for Beginners. Dacă nu găsiți aici o soluție, consultați [Discuțiile de pe Discord](https://aka.ms/foundry/discord) sau [deschideți o solicitare](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Cuprins
 
-- [Probleme de instalare](../..)
-- [Probleme cu Jupyter Notebook](../..)
-- [Probleme cu pachetele Python](../..)
-- [Probleme cu mediul R](../..)
-- [Probleme cu aplicația de quiz](../..)
-- [Probleme cu datele și căile fișierelor](../..)
-- [Mesaje de eroare comune](../..)
-- [Probleme de performanță](../..)
-- [Mediu și configurare](../..)
+- [Probleme de instalare](#installation-issues)
+- [Probleme cu notebookurile Jupyter](#jupyter-notebook-issues)
+- [Probleme cu pachetele Python](#python-package-issues)
+- [Probleme cu mediul R](#r-environment-issues)
+- [Probleme cu aplicația de teste](#quiz-application-issues)
+- [Probleme cu datele și căile fișierelor](#data-and-file-path-issues)
+- [Mesaje de eroare frecvente](#common-error-messages)
+- [Probleme de performanță](#performance-issues)
+- [Mediu și configurare](#environment-and-configuration)
 
 ---
 
@@ -23,11 +23,11 @@ Acest ghid te ajută să rezolvi problemele comune întâlnite în lucrul cu cur
 **Problemă**: `python: command not found`
 
 **Soluție**:
-1. Instalează Python 3.8 sau o versiune mai nouă de pe [python.org](https://www.python.org/downloads/)
-2. Verifică instalarea: `python --version` sau `python3 --version`
-3. Pe macOS/Linux, poate fi necesar să folosești `python3` în loc de `python`
+1. Instalați Python 3.11 sau o versiune ulterioară de pe [python.org](https://www.python.org/downloads/)
+2. Verificați instalarea: `python --version` sau `python3 --version`
+3. pe macOS/Linux, poate fi necesar să folosiți `python3` în loc de `python`
 
-**Problemă**: Versiuni multiple de Python cauzează conflicte
+**Problemă**: Mai multe versiuni Python provoacă conflicte
 
 **Soluție**:
 ```bash
@@ -47,11 +47,11 @@ source ml-env/bin/activate
 
 **Soluție**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -74,9 +74,10 @@ jupyter notebook --browser=chrome
 
 **Soluție**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
@@ -93,71 +94,71 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Probleme cu Jupyter Notebook
+## Probleme cu notebookurile Jupyter
 
-### Probleme cu kernel-ul
+### Probleme cu nucleul
 
-**Problemă**: Kernel-ul continuă să se oprească sau să se restarteze
-
-**Soluție**:
-1. Restartează kernel-ul: `Kernel → Restart`
-2. Șterge output-ul și restartează: `Kernel → Restart & Clear Output`
-3. Verifică problemele de memorie (vezi [Probleme de performanță](../..))
-4. Rulează celulele individual pentru a identifica codul problematic
-
-**Problemă**: Kernel-ul Python greșit selectat
+**Problemă**: Nucleul se oprește sau repornește în mod repetat
 
 **Soluție**:
-1. Verifică kernel-ul curent: `Kernel → Change Kernel`
-2. Selectează versiunea corectă de Python
-3. Dacă kernel-ul lipsește, creează-l:
+1. Reporniți nucleul: `Kernel → Restart`
+2. Ștergeți rezultatele și reporniți: `Kernel → Restart & Clear Output`
+3. Verificați dacă există probleme de memorie (consultați [Probleme de performanță](#performance-issues))
+4. Încercați să rulați celulele individual pentru a identifica codul problematic
+
+**Problemă**: Este selectat nucleul Python greșit
+
+**Soluție**:
+1. Verificați nucleul curent: `Kernel → Change Kernel`
+2. Selectați versiunea Python corectă
+3. Dacă lipsește nucleul, creați-l:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Problemă**: Kernel-ul nu pornește
+**Problemă**: Nucleul nu pornește
 
 **Soluție**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Probleme cu celulele notebook-ului
+### Probleme cu celulele notebookului
 
-**Problemă**: Celulele rulează, dar nu afișează output
-
-**Soluție**:
-1. Verifică dacă celula încă rulează (caută indicatorul `[*]`)
-2. Restartează kernel-ul și rulează toate celulele: `Kernel → Restart & Run All`
-3. Verifică consola browserului pentru erori JavaScript (F12)
-
-**Problemă**: Nu pot rula celulele - nu există răspuns la clic pe "Run"
+**Problemă**: Celulele rulează, dar rezultatul nu este afișat
 
 **Soluție**:
-1. Verifică dacă serverul Jupyter încă rulează în terminal
-2. Reîmprospătează pagina browserului
-3. Închide și redeschide notebook-ul
-4. Restartează serverul Jupyter
+1. Verificați dacă celula încă rulează (căutați `[*]` indicatorul)
+2. Reporniți nucleul și rulați toate celulele: `Kernel → Restart & Run All`
+3. Verificați în consola browserului dacă există erori JavaScript (F12)
+
+**Problemă**: Nu pot rula celulele — nu se întâmplă nimic când fac clic pe „Run”
+
+**Soluție**:
+1. Verificați dacă serverul Jupyter încă rulează în terminal
+2. Reîmprospătați pagina din browser
+3. Închideți și redeschideți notebookul
+4. Reporniți serverul Jupyter
 
 ---
 
 ## Probleme cu pachetele Python
 
-### Erori de import
+### Erori la import
 
 **Problemă**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **Soluție**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Problemă**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Soluție**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -181,24 +182,26 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Problemă**: `pip install` eșuează cu erori de permisiune
+**Problemă**: `pip install` eșuează cu erori de permisiuni
 
 **Soluție**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### Probleme la încărcarea datelor
@@ -224,7 +227,7 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ### Instalarea pachetelor
 
-**Problemă**: Instalarea pachetelor eșuează cu erori de compilare
+**Problemă**: Instalarea pachetului eșuează cu erori de compilare
 
 **Soluție**:
 ```r
@@ -244,38 +247,34 @@ R.version.string
 
 **Soluție**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### Probleme cu RMarkdown
 
-**Problemă**: RMarkdown nu se renderizează
+**Problemă**: RMarkdown nu se generează
 
 **Soluție**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Probleme cu aplicația de quiz
+## Probleme cu aplicația de teste
 
-### Construire și instalare
+### Compilare și instalare
 
 **Problemă**: `npm install` eșuează
 
@@ -310,7 +309,7 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Erori de construire
+### Erori de compilare
 
 **Problemă**: `npm run build` eșuează
 
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Problemă**: Erori de linting împiedică construirea
+**Problemă**: Erorile de linting împiedică compilarea
 
 **Soluție**:
 ```bash
@@ -343,16 +342,16 @@ npm run lint -- --fix
 
 ### Probleme cu căile
 
-**Problemă**: Fișierele de date nu sunt găsite la rularea notebook-urilor
+**Problemă**: Fișierele de date nu sunt găsite la rularea notebookurilor
 
 **Soluție**:
-1. **Rulează întotdeauna notebook-urile din directorul lor conținător**
+1. **Rulați întotdeauna notebookurile din directorul în care se află**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **Verifică căile relative în cod**
+2. **Verificați căile relative din cod**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,7 +359,7 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Folosește căi absolute dacă este necesar**
+3. **Folosiți căi absolute dacă este necesar**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
@@ -369,23 +368,23 @@ npm run lint -- --fix
 
 ### Fișiere de date lipsă
 
-**Problemă**: Fișierele dataset lipsesc
+**Problemă**: Lipsesc fișierele setului de date
 
 **Soluție**:
-1. Verifică dacă datele ar trebui să fie în repository - majoritatea dataset-urilor sunt incluse
-2. Unele lecții pot necesita descărcarea datelor - verifică README-ul lecției
-3. Asigură-te că ai tras ultimele modificări:
+1. Verificați dacă datele ar trebui să fie în depozit — majoritatea seturilor de date sunt incluse
+2. Unele lecții pot necesita descărcarea datelor — consultați README-ul lecției
+3. Asigurați-vă că ați preluat cele mai recente modificări:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## Mesaje de eroare comune
+## Mesaje de eroare frecvente
 
 ### Erori de memorie
 
-**Eroare**: `MemoryError` sau kernel-ul se oprește la procesarea datelor
+**Eroare**: `MemoryError` sau nucleul se oprește la procesarea datelor
 
 **Soluție**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### Avertismente de convergență
+### Avertismente privind convergența
 
 **Avertisment**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Probleme de afișare grafică
+### Probleme cu graficele
 
-**Problemă**: Graficele nu se afișează în Jupyter
+**Problemă**: Graficele nu sunt afișate în Jupyter
 
 **Soluție**:
 ```python
@@ -443,11 +442,11 @@ plt.show()
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Erori de Unicode/codificare
+### Unicode/Erori de codare
 
 **Problemă**: `UnicodeDecodeError` la citirea fișierelor
 
@@ -467,25 +466,25 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Probleme de performanță
 
-### Execuție lentă a notebook-urilor
+### Executarea lentă a notebookului
 
-**Problemă**: Notebook-urile rulează foarte lent
+**Problemă**: Notebookurile rulează foarte lent
 
 **Soluție**:
-1. **Restartează kernel-ul pentru a elibera memoria**: `Kernel → Restart`
-2. **Închide notebook-urile neutilizate** pentru a elibera resurse
-3. **Folosește mostre de date mai mici pentru testare**:
+1. **Reporniți nucleul pentru a elibera memoria**: `Kernel → Restart`
+2. **Închideți notebookurile nefolosite** pentru a elibera resurse
+3. **Folosiți eșantioane mai mici de date pentru testare**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Profilează codul** pentru a identifica punctele slabe:
+4. **Analizați performanța codului** pentru a găsi blocajele:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### Utilizare mare de memorie
+### Utilizare ridicată a memoriei
 
 **Problemă**: Sistemul rămâne fără memorie
 
@@ -509,7 +508,7 @@ for batch in np.array_split(df, 10):
 
 ## Mediu și configurare
 
-### Probleme cu mediul virtual
+### Probleme cu mediile virtuale
 
 **Problemă**: Mediul virtual nu se activează
 
@@ -533,7 +532,7 @@ which python  # Should point to venv python
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Probleme cu Git
 
-**Problemă**: Nu pot trage ultimele modificări - conflicte de îmbinare
+**Problemă**: Nu pot prelua cele mai recente modificări — conflicte de îmbinare
 
 **Soluție**:
 ```bash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### Integrarea cu VS Code
 
-**Problemă**: Notebook-urile Jupyter nu se deschid în VS Code
+**Problemă**: Notebookurile Jupyter nu se deschid în VS Code
 
 **Soluție**:
-1. Instalează extensia Python în VS Code
-2. Instalează extensia Jupyter în VS Code
-3. Selectează interpretul Python corect: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. Restartează VS Code
+1. Instalați extensia Python în VS Code
+2. Instalați extensia Jupyter în VS Code
+3. Selectați interpretorul Python corect: `Ctrl+Shift+P` → „Python: Select Interpreter”
+4. Reporniți VS Code
 
 ---
 
 ## Resurse suplimentare
 
-- **Discuții pe Discord**: [Pune întrebări și împărtășește soluții în canalul #ml-for-beginners](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [Module ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Tutoriale video**: [Playlist YouTube](https://aka.ms/ml-beginners-videos)
-- **Tracker de probleme**: [Raportează erori](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Discuțiile de pe Discord**: [Adresați întrebări și împărtășiți soluții în canalul #ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Modulele ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Tutoriale video**: [Listă de redare YouTube](https://aka.ms/ml-beginners-videos)
+- **Sistem de urmărire a problemelor**: [Raportați erori](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## Încă ai probleme?
+## Încă aveți probleme?
 
-Dacă ai încercat soluțiile de mai sus și încă întâmpini probleme:
+Dacă ați încercat soluțiile de mai sus și întâmpinați în continuare probleme:
 
-1. **Caută probleme existente**: [Probleme pe GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Verifică discuțiile pe Discord**: [Discuții pe Discord](https://aka.ms/foundry/discord)
-3. **Deschide o problemă nouă**: Include:
-   - Sistemul de operare și versiunea
-   - Versiunea Python/R
-   - Mesajul de eroare (traceback complet)
+1. **Căutați problemele existente**: [Probleme GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Consultați discuțiile de pe Discord**: [Discuțiile de pe Discord](https://aka.ms/foundry/discord)
+3. **Deschideți o solicitare nouă**: Includeți:
+   - Sistemul de operare și versiunea acestuia
+   - versiunea Python/versiunea R
+   - Mesajul de eroare (urma completă a erorii)
    - Pașii pentru reproducerea problemei
-   - Ce ai încercat deja
+   - Ce ați încercat deja
 
-Suntem aici să te ajutăm! 🚀
+Suntem aici să vă ajutăm! 🚀
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

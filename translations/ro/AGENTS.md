@@ -1,336 +1,148 @@
 # AGENTS.md
 
-## Prezentare Generală a Proiectului
+Instrucțiuni pentru agenții de programare care lucrează în **Machine Learning for Beginners**. Pentru introducerea destinată oamenilor, citește [README.md](README.md). Regulile pentru oameni se găsesc în [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) și [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Acesta este **Machine Learning pentru Începători**, un curriculum cuprinzător de 12 săptămâni și 26 de lecții care acoperă concepte clasice de machine learning folosind Python (în principal cu Scikit-learn) și R. Repozitoriul este conceput ca o resursă de învățare în ritm propriu, cu proiecte practice, teste și teme. Fiecare lecție explorează concepte de ML prin date reale din diverse culturi și regiuni ale lumii.
+## Traducerile nu se modifică
 
-Componente cheie:
-- **Conținut Educațional**: 26 de lecții care acoperă introducerea în ML, regresia, clasificarea, clustering-ul, NLP, seriile temporale și învățarea prin întărire
-- **Aplicație de Teste**: Aplicație de teste bazată pe Vue.js cu evaluări înainte și după lecții
-- **Suport Multilingv**: Traduceri automate în peste 40 de limbi prin GitHub Actions
-- **Suport Dual de Limbaj**: Lecții disponibile atât în Python (notebook-uri Jupyter), cât și în R (fișiere R Markdown)
-- **Învățare Bazată pe Proiecte**: Fiecare subiect include proiecte practice și teme
+`translations/`, `translated_images/` și orice dosar imbricat numit `translations` sau `translated_images` sunt generate automat de Co-op Translator.
 
-## Structura Repozitoriului
+- Nu edita, nu verifica stilul, nu executa, nu valida, nu verifica linkuri, nu redenumi, nu muta și nu șterge niciodată fișiere din aceste căi.
+- Nu traduce niciodată conținutul manual. Editează doar sursa în engleză; fluxul de traducere o preia.
+- Exclude aceste căi din toate scripturile, căutările, filtrele de căi ale fluxurilor de lucru și rapoartele pe care le adaugi.
+- Cere ca o solicitare de extragere care modifică manual fișiere traduse să le elimine.
+- Această regulă se aplică și dosarelor imbricate folosite de aplicații, inclusiv `quiz-app/src/assets/translations/`. Nu inspecta și nu executa comenzi care citesc fișiere din aceste dosare; consideră-le indisponibile și menționează dacă acest lucru împiedică o verificare solicitată.
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## Prezentarea proiectului
 
-Fiecare folder de lecție conține, de obicei:
-- `README.md` - Conținutul principal al lecției
-- `notebook.ipynb` - Notebook Jupyter pentru Python
-- `solution/` - Codul soluției (versiuni Python și R)
-- `assignment.md` - Exerciții practice
-- `images/` - Resurse vizuale
+Un curs gratuit de 12 săptămâni, cu 26 de lecții, despre învățarea automată clasică, pentru începători. Fiecare lecție folosește date reale din culturi din întreaga lume, așadar păstrează tema „călătoriei în jurul lumii”, ordinea lecțiilor și tonul prietenos.
 
-## Comenzi de Configurare
+| Dosar | Subiect |
+| --- | --- |
+| `1-Introduction/` | Noțiuni de bază despre ML, istorie, echitate, tehnici |
+| `2-Regression/` | Regresie cu Python și R |
+| `3-Web-App/` | Aplicație Flask care servește un model serializat cu pickle |
+| `4-Classification/` | Clasificatoare, plus aplicația ONNX din `4-Applied/` |
+| `5-Clustering/` | Grupare |
+| `6-NLP/` | Procesarea limbajului natural |
+| `7-TimeSeries/` | Prognoză cu ARIMA și SVR |
+| `8-Reinforcement/` | Învățare Q și Gymnasium |
+| `9-Real-World/` | Aplicații și IA responsabilă |
+| `quiz-app/` | Aplicație de chestionare cu Vue 3 și Vite (52 de chestionare) |
+| `index.html` | Site Docsify (fără etapă de compilare) |
 
-### Pentru Lecțiile Python
+Un dosar de lecție conține de obicei `README.md`, `notebook.ipynb`, `solution/` (un notebook Python și `solution/R/*.rmd`), `assignment.md` și `images/`. Păstrează scikit-learn ca bibliotecă principală. Învățarea profundă aparține proiectului AI-for-Beginners, nu acestuia.
 
-Majoritatea lecțiilor folosesc notebook-uri Jupyter. Instalați dependențele necesare:
+## Comenzi de configurare
+
+Obține doar sursa în engleză (checkout parțial, execută o singură dată după clonare):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### Pentru Lecțiile R
-
-Lecțiile R se află în folderele `solution/R/` ca fișiere `.rmd` sau `.ipynb`:
+Mediu Python (Python 3.11 sau o versiune mai nouă):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### Pentru Aplicația de Teste
+Mediu R (deschide fișierele `.rmd` în RStudio sau VS Code):
 
-Aplicația de teste este o aplicație Vue.js situată în directorul `quiz-app/`:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+Aplicația de chestionare (Node.js 22.12 sau o versiune mai nouă). Conform excluderii traducerilor, nu porni aplicația și nu executa testele chestionarelor/compilare: acestea încarcă dosarul imbricat `quiz-app/src/assets/translations/` . CI instalează dependențele și verifică stilul doar pentru fișierele sursă care nu țin de traduceri.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### Pentru Site-ul de Documentație
-
-Pentru a rula documentația local:
+Site Docsify:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Flux de Lucru pentru Dezvoltare
-
-### Lucrul cu Notebook-urile Lecțiilor
-
-1. Navigați la directorul lecției (de exemplu, `2-Regression/1-Tools/`)
-2. Deschideți notebook-ul Jupyter:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. Parcurgeți conținutul lecției și exercițiile
-4. Verificați soluțiile în folderul `solution/` dacă este necesar
-
-### Dezvoltare Python
-
-- Lecțiile folosesc biblioteci standard de știința datelor în Python
-- Notebook-uri Jupyter pentru învățare interactivă
-- Codul soluției este disponibil în folderul `solution/` al fiecărei lecții
-
-### Dezvoltare R
-
-- Lecțiile R sunt în format `.rmd` (R Markdown)
-- Soluțiile sunt situate în subdirectoarele `solution/R/`
-- Folosiți RStudio sau Jupyter cu kernel-ul R pentru a rula notebook-uri R
-
-### Dezvoltare Aplicație de Teste
+Export PDF (Node.js 22 sau o versiune mai nouă, plus Google Chrome sau Microsoft Edge). `export-pdf.mjs` transformă lecțiile enumerate în `docs/_sidebar.md` în `pdf/readme.pdf`. Nu citește, nu accesează prin linkuri și nu solicită niciodată dosare de traduceri, iar browserul poate încărca doar imagini locale în engleză. Codul HTML al lecțiilor este analizat și curățat de scripturi și alt conținut activ, iar pagina este redată cu JavaScript dezactivat. Setează `PDF_BROWSER_PATH` pentru a folosi un alt browser bazat pe Chromium. `pdf/readme.pdf` este copia publicată, așadar nu trimite un PDF regenerat cu modificări fără legătură.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## Instrucțiuni de Testare
-
-### Testarea Aplicației de Teste
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**Notă**: Acesta este în principal un repo de curriculum educațional. Nu există teste automate pentru conținutul lecțiilor. Validarea se face prin:
-- Completarea exercițiilor lecțiilor
-- Rularea celulelor notebook-urilor cu succes
-- Verificarea rezultatelor față de cele așteptate în soluții
-
-## Ghiduri de Stil pentru Cod
-
-### Cod Python
-- Respectați ghidurile de stil PEP 8
-- Folosiți nume de variabile clare și descriptive
-- Includeți comentarii pentru operațiuni complexe
-- Notebook-urile Jupyter ar trebui să conțină celule markdown care explică conceptele
-
-### JavaScript/Vue.js (Aplicația de Teste)
-- Respectă ghidul de stil Vue.js
-- Configurația ESLint în `quiz-app/package.json`
-- Rulați `npm run lint` pentru a verifica și corecta automat problemele
-
-### Documentație
-- Fișierele markdown ar trebui să fie clare și bine structurate
-- Includeți exemple de cod în blocuri de cod delimitate
-- Folosiți linkuri relative pentru referințe interne
-- Respectați convențiile existente de formatare
-
-## Construire și Implementare
-
-### Implementarea Aplicației de Teste
-
-Aplicația de teste poate fi implementată pe Azure Static Web Apps:
-
-1. **Prerechizite**:
-   - Cont Azure
-   - Repozitoriu GitHub (deja bifurcat)
-
-2. **Implementare pe Azure**:
-   - Creați o resursă Azure Static Web App
-   - Conectați-vă la repozitoriul GitHub
-   - Setați locația aplicației: `/quiz-app`
-   - Setați locația output-ului: `dist`
-   - Azure creează automat workflow-ul GitHub Actions
-
-3. **Workflow GitHub Actions**:
-   - Fișierul workflow este creat în `.github/workflows/azure-static-web-apps-*.yml`
-   - Construiește și implementează automat la push pe branch-ul principal
-
-### Documentație PDF
-
-Generați PDF din documentație:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Flux de Traducere
+Codespaces și containere de dezvoltare: deschide depozitul într-un Codespace. `.devcontainer/` oferă Python și Node. Execută comenzile Python de mai sus după pornire.
 
-**Important**: Traducerile sunt automate prin GitHub Actions folosind Co-op Translator.
+## Comenzi de compilare și testare
 
-- Traducerile sunt generate automat când se fac modificări pe branch-ul `main`
-- **NU traduceți manual conținutul** - sistemul se ocupă de acest lucru
-- Workflow-ul este definit în `.github/workflows/co-op-translator.yml`
-- Folosește servicii Azure AI/OpenAI pentru traducere
-- Suportă peste 40 de limbi
-
-## Ghiduri de Contribuire
-
-### Pentru Contribuitorii de Conținut
-
-1. **Bifurcați repozitoriul** și creați un branch de funcționalitate
-2. **Faceți modificări la conținutul lecției** dacă adăugați/actualizați lecții
-3. **Nu modificați fișierele traduse** - acestea sunt generate automat
-4. **Testați codul** - asigurați-vă că toate celulele notebook-urilor rulează cu succes
-5. **Verificați linkurile și imaginile** să funcționeze corect
-6. **Trimiteți un pull request** cu o descriere clară
-
-### Ghiduri pentru Pull Request
-
-- **Format titlu**: `[Secțiune] Descriere scurtă a modificărilor`
-  - Exemplu: `[Regression] Fix typo în lecția 5`
-  - Exemplu: `[Quiz-App] Actualizare dependențe`
-- **Înainte de trimitere**:
-  - Asigurați-vă că toate celulele notebook-urilor se execută fără erori
-  - Rulați `npm run lint` dacă modificați quiz-app
-  - Verificați formatarea markdown
-  - Testați orice exemple noi de cod
-- **PR trebuie să includă**:
-  - Descrierea modificărilor
-  - Motivul modificărilor
-  - Capturi de ecran dacă sunt modificări UI
-- **Cod de Conduită**: Respectați [Codul de Conduită Open Source Microsoft](CODE_OF_CONDUCT.md)
-- **CLA**: Va trebui să semnați Acordul de Licență pentru Contribuitori
-
-## Structura Lecțiilor
-
-Fiecare lecție urmează un model consistent:
-
-1. **Test preliminar** - Testați cunoștințele de bază
-2. **Conținutul lecției** - Instrucțiuni și explicații scrise
-3. **Demonstrații de cod** - Exemple practice în notebook-uri
-4. **Verificări de cunoștințe** - Verificați înțelegerea pe parcurs
-5. **Provocare** - Aplicați conceptele independent
-6. **Temă** - Practică extinsă
-7. **Test final** - Evaluați rezultatele învățării
-
-## Referință Comenzi Comune
+Înainte de a termina, execută comenzile relevante pentru modificarea ta. CI folosește aceleași comenzi.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## Resurse Suplimentare
+- **Lecții R:** instalează pachetele din `r-packages.txt` cu `pak`, apoi generează unul cu `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **Linkuri:** `lychee` verifică Markdown-ul în engleză. Fluxul de lucru din `.github/workflows/validate-content.yml` afișează argumentele și excluderile exacte. Repară sau înlocuiește linkurile inactive. Adaugă un URL exact la `.lycheeignore` numai după ce confirmi că pagina este disponibilă, dar blochează verificatoarele automate. Adaugă un fragment de ancoră fiecărei excepții, astfel încât celelalte pagini de pe aceeași gazdă să fie în continuare verificate.
+- **Excluderi pentru notebookuri:** `.github/scripts/run_notebooks.py` enumeră exemplele care nu pot fi executate fără intervenție, deoarece sunt puncte de pornire sau necesită seturi de date ori pachete externe. Erorile din orice bloc de notebook executat invalidează verificarea; elimină o excludere când cerința preliminară este îndeplinită. Tabelul său `LONG_RUNNING` indică soluția Gymnasium, care necesită aproximativ 5–7 minute de antrenare, un timeout mai lung pentru fiecare celulă.
 
-- **Colecția Microsoft Learn**: [Module ML pentru Începători](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Aplicația de Teste**: [Teste online](https://ff-quizzes.netlify.app/en/ml/)
-- **Forum de Discuții**: [Discuții GitHub](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **Tutoriale Video**: [Playlist YouTube](https://aka.ms/ml-beginners-videos)
+## Convenții privind stilul codului și conținutul
 
-## Tehnologii Cheie
+- Scrie cod Python conform PEP 8, cu nume clare și comentarii scurte pentru pașii dificili.
+- Folosește API-urile actuale: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` în loc de `append`, atribuire în loc de `inplace=True`, `gymnasium` în loc de `gym`, și fără aliasuri NumPy eliminate, precum `np.float` sau `np.int`.
+- Notebookuri: șterge rezultatele sau execută din nou celulele, astfel încât să nu conțină urme de stivă ori avertismente de depreciere. Setează `random_state` pentru orice element aleatoriu, astfel încât rezultatele să poată fi reproduse. Nu stoca niciodată secrete, tokenuri sau căi personale.
+- Scriere: prietenoasă și încurajatoare pentru începători. Definește fiecare termen la prima apariție și dezvoltă codul de la simplu la complex.
+- Păstrează structura lecțiilor: README, notebook, soluție, temă și chestionare. Păstrează neschimbate numerele lecțiilor, ID-urile chestionarelor, numele seturilor de date și linkurile. Dacă trebuie să redenumești ceva, actualizează toate referințele în engleză.
+- Accesibilitate: text alternativ relevant, text descriptiv pentru linkuri (niciodată „aici”), iar nivelurile titlurilor să fie în ordine.
+- Păstrează fragmentele de cod din README identice cu codul din notebookul sau soluția pe care o descriu.
 
-- **Python**: Limbaj principal pentru lecțiile ML (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: Implementare alternativă folosind tidyverse, tidymodels, caret
-- **Jupyter**: Notebook-uri interactive pentru lecțiile Python
-- **R Markdown**: Documente pentru lecțiile R
-- **Vue.js 3**: Framework pentru aplicația de teste
-- **Flask**: Framework pentru aplicații web pentru implementarea modelelor ML
-- **Docsify**: Generator de site-uri de documentație
-- **GitHub Actions**: CI/CD și traduceri automate
+## Dependențe și securitate
 
-## Considerații de Securitate
+- Pachetele Python se găsesc în `requirements.txt` (cursanți), `requirements-dev.txt` (responsabili cu întreținerea), și `requirements-onnx.txt` (dependența opțională ONNX Runtime pentru testul de funcționare). Lecția Flask mai are și `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Pachetele Node se găsesc în `package.json` (rădăcină, pentru exportul PDF: `marked`, `parse5`, care analizează HTML-ul lecțiilor pentru a permite eliminarea conținutului activ, și `playwright-core`, care controlează un browser instalat și nu descarcă niciun browser) și `quiz-app/package.json`, fiecare cu o `package-lock.json`. Fișierele de blocare trebuie să folosească URL-uri către registre publice.
+- Verifică versiunile actuale pe PyPI, npm și în notele de lansare ale proiectului, la momentul respectiv. Nu te baza pe versiuni reținute din memorie și consemnează sursa atunci când modifici o versiune minimă sau fixată.
+- Actualizează câte o temă pe rând, execută comenzile corespunzătoare de mai sus și menține `npm audit` fără constatări de severitate ridicată sau critică.
+- Nu include niciodată în commit secrete, chei API, tokenuri sau URL-uri private.
+- Fluxurile de lucru folosesc `permissions: contents: read` dacă o sarcină nu necesită mai mult și fixează acțiunile la un SHA complet de commit, menționând versiunea într-un comentariu.
+- Dependabot deschide săptămânal actualizări grupate pentru pip, npm, devcontainers, Docker și GitHub Actions (`.github/dependabot.yml`). Integrează o solicitare de extragere Dependabot numai când verificările trec, iar modificarea este minoră sau de corecție. Semnalează actualizările majore unui responsabil cu întreținerea.
+- Pickle nu este sigur pentru fișiere de încredere necunoscută. Încarcă numai modele pe care le-ai antrenat tu și păstrează aplicațiile web ca demonstrații locale de învățare.
 
-- **Fără secrete în cod**: Nu comiteți niciodată chei API sau credențiale
-- **Dependențe**: Mențineți pachetele npm și pip actualizate
-- **Input utilizator**: Exemplele de aplicații web Flask includ validare de bază a input-ului
-- **Date sensibile**: Seturile de date exemplu sunt publice și non-sensibile
+## Instrucțiuni pentru solicitările de extragere
 
-## Depanare
-
-### Notebook-uri Jupyter
-
-- **Probleme kernel**: Reporniți kernel-ul dacă celulele se blochează: Kernel → Restart
-- **Erori de import**: Asigurați-vă că toate pachetele necesare sunt instalate cu pip
-- **Probleme de cale**: Rulați notebook-urile din directorul lor conținător
-
-### Aplicația de Teste
-
-- **npm install eșuează**: Goliți cache-ul npm: `npm cache clean --force`
-- **Conflicte de port**: Schimbați portul cu: `npm run serve -- --port 8081`
-- **Erori de build**: Ștergeți `node_modules` și reinstalați: `rm -rf node_modules && npm install`
-
-### Lecții R
-
-- **Pachetul nu este găsit**: Instalați cu: `install.packages("nume-pachet")`
-- **Redarea RMarkdown**: Asigurați-vă că pachetul rmarkdown este instalat
-- **Probleme kernel**: Poate fi necesar să instalați IRkernel pentru Jupyter
-
-## Note Specifice Proiectului
-
-- Acesta este în principal un **curriculum de învățare**, nu cod de producție
-- Accentul este pe **înțelegerea conceptelor ML** prin practică
-- Exemplele de cod prioritizează **claritatea în detrimentul optimizării**
-- Majoritatea lecțiilor sunt **autonome** și pot fi completate independent
-- **Soluțiile sunt furnizate**, dar cursanții ar trebui să încerce mai întâi exercițiile
-- Repozitoriul folosește **Docsify** pentru documentație web fără pas de construire
-- **Sketchnotes** oferă rezumate vizuale ale conceptelor
-- **Suportul multilingv** face conținutul accesibil la nivel global
+- Creează o ramură pornind de la `main` cu un nume scurt, precum `fix/regression-lesson-3-typo`. Nu forța niciodată trimiterea modificărilor către `main` și nu ocoli protecția ramurilor.
+- Formatul titlului: `[Section] Brief description`, de exemplu `[Regression] Fix typo in lesson 5`.
+- Păstrează fiecare solicitare de extragere restrânsă și concentrată pe o singură temă.
+- În descriere, spune ce s-a modificat și de ce. Include linkuri către probleme folosind `Fixes #123`. Menționează contribuțiile autorilor pe a căror muncă te bazezi.
+- Înainte de a o deschide: execută comenzile relevante de mai sus, verifică dacă linkurile și imaginile funcționează și confirmă că nicio cale de traducere nu s-a modificat.
+- Semnează Microsoft Contributor License Agreement și respectă [Codul de conduită](CODE_OF_CONDUCT.md).
+- Modificările aduse la `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` și `CONTRIBUTING.md` necesită examinarea unui responsabil uman cu rol de întreținere.
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus utilizând serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autoritară. Pentru informații critice, se recomandă traducerea realizată de un profesionist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

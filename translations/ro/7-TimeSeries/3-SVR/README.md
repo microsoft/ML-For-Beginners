@@ -1,32 +1,32 @@
-# Predicția seriilor temporale cu Support Vector Regressor
+# Prognoza seriilor temporale cu un regresor cu vectori de suport
 
-În lecția anterioară, ai învățat cum să folosești modelul ARIMA pentru a face predicții ale seriilor temporale. Acum vei explora modelul Support Vector Regressor, un model de regresie utilizat pentru a prezice date continue.
+În lecția anterioară, ați învățat cum să utilizați modelul ARIMA pentru a face predicții ale seriilor temporale. Acum veți analiza modelul Support Vector Regressor, un model de regresie utilizat pentru a prezice date continue.
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/) 
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Introducere
 
-În această lecție, vei descoperi o metodă specifică de a construi modele cu [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) pentru regresie, sau **SVR: Support Vector Regressor**. 
+În această lecție, veți descoperi o modalitate specifică de a construi modele cu [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) pentru regresie, sau **SVR: regresor cu vectori de suport**. 
 
 ### SVR în contextul seriilor temporale [^1]
 
-Înainte de a înțelege importanța SVR în predicția seriilor temporale, iată câteva concepte importante pe care trebuie să le cunoști:
+Înainte de a înțelege importanța SVR în predicția seriilor temporale, iată câteva concepte importante pe care trebuie să le cunoașteți:
 
-- **Regresie:** Tehnică de învățare supravegheată pentru a prezice valori continue dintr-un set dat de intrări. Ideea este de a ajusta o curbă (sau o linie) în spațiul caracteristicilor care să includă cât mai multe puncte de date. [Click aici](https://en.wikipedia.org/wiki/Regression_analysis) pentru mai multe informații.
-- **Support Vector Machine (SVM):** Un tip de model de învățare automată supravegheat utilizat pentru clasificare, regresie și detectarea anomaliilor. Modelul este un hiperplan în spațiul caracteristicilor, care, în cazul clasificării, acționează ca o graniță, iar în cazul regresiei, acționează ca linia de ajustare optimă. În SVM, o funcție Kernel este utilizată în general pentru a transforma setul de date într-un spațiu cu un număr mai mare de dimensiuni, astfel încât să fie mai ușor separabil. [Click aici](https://en.wikipedia.org/wiki/Support-vector_machine) pentru mai multe informații despre SVM.
-- **Support Vector Regressor (SVR):** Un tip de SVM, utilizat pentru a găsi linia de ajustare optimă (care, în cazul SVM, este un hiperplan) ce include cât mai multe puncte de date.
+- **Regresie:** Tehnică de învățare supravegheată pentru a prezice valori continue dintr-un set dat de date de intrare. Ideea este de a ajusta o curbă (sau o dreaptă) în spațiul caracteristicilor, care să cuprindă numărul maxim de puncte de date. [Faceți clic aici](https://en.wikipedia.org/wiki/Regression_analysis) pentru mai multe informații.
+- **Mașină cu vectori de suport (SVM):** Un tip de model de învățare automată supravegheată utilizat pentru clasificare, regresie și detectarea valorilor aberante. Modelul este un hiperplan în spațiul caracteristicilor, care, în cazul clasificării, acționează ca o frontieră, iar în cazul regresiei, ca dreapta care se potrivește cel mai bine datelor. În SVM, o funcție kernel este utilizată în general pentru a transforma setul de date într-un spațiu cu mai multe dimensiuni, astfel încât datele să poată fi separate mai ușor. [Faceți clic aici](https://en.wikipedia.org/wiki/Support-vector_machine) pentru mai multe informații despre SVM.
+- **Regresor cu vectori de suport (SVR):** Un tip de SVM utilizat pentru a găsi dreapta care se potrivește cel mai bine datelor (care, în cazul SVM, este un hiperplan) și care cuprinde numărul maxim de puncte de date.
 
 ### De ce SVR? [^1]
 
-În lecția anterioară ai învățat despre ARIMA, care este o metodă statistică liniară foarte eficientă pentru a prezice datele seriilor temporale. Totuși, în multe cazuri, datele seriilor temporale prezintă *non-liniaritate*, care nu poate fi modelată de metodele liniare. În astfel de cazuri, abilitatea SVM de a considera non-liniaritatea datelor pentru sarcinile de regresie face ca SVR să fie eficient în predicția seriilor temporale.
+În lecția anterioară ați învățat despre ARIMA, o metodă statistică liniară foarte eficientă pentru prognoza datelor din serii temporale. Totuși, în multe cazuri, datele din seriile temporale prezintă *neliniaritate*, care nu poate fi reprezentată prin modele liniare. În astfel de cazuri, capacitatea SVM de a ține cont de neliniaritatea datelor în sarcinile de regresie face ca SVR să fie eficient în prognoza seriilor temporale.
 
-## Exercițiu - construirea unui model SVR
+## Exercițiu - construiți un model SVR
 
-Primele câteva etape pentru pregătirea datelor sunt aceleași ca în lecția anterioară despre [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
+Primii pași pentru pregătirea datelor sunt aceiași ca în lecția anterioară despre [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Deschide folderul [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) din această lecție și găsește fișierul [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb). [^2]
+Deschideți folderul [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) din această lecție și găsiți fișierul [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) .[^2]
 
-1. Rulează notebook-ul și importă bibliotecile necesare: [^2]
+1. Rulați notebookul și importați bibliotecile necesare:  [^2]
 
    ```python
    import sys
@@ -47,13 +47,13 @@ Deschide folderul [_/working_](https://github.com/microsoft/ML-For-Beginners/tre
    from common.utils import load_data, mape
    ```
 
-2. Încarcă datele din fișierul `/data/energy.csv` într-un dataframe Pandas și analizează-le: [^2]
+2. Încărcați datele din fișierul `/data/energy.csv` într-un DataFrame Pandas și examinați-le:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
    ```
 
-3. Plotează toate datele disponibile despre energie din ianuarie 2012 până în decembrie 2014: [^2]
+3. Reprezentați grafic toate datele disponibile despre consumul de energie din ianuarie 2012 până în decembrie 2014: [^2]
 
    ```python
    energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -62,22 +62,22 @@ Deschide folderul [_/working_](https://github.com/microsoft/ML-For-Beginners/tre
    plt.show()
    ```
 
-   ![date complete](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![toate datele](../../../../translated_images/ro/full-data.a82ec9957e580e97.webp)
 
    Acum, să construim modelul SVR.
 
-### Crearea seturilor de date pentru antrenare și testare
+### Creați seturile de date de antrenare și de testare
 
-Acum datele tale sunt încărcate, așa că le poți separa în seturi de antrenare și testare. Apoi vei rearanja datele pentru a crea un set de date bazat pe pași de timp, necesar pentru SVR. Vei antrena modelul pe setul de antrenare. După ce modelul a terminat antrenarea, îi vei evalua acuratețea pe setul de antrenare, setul de testare și apoi pe întregul set de date pentru a vedea performanța generală. Trebuie să te asiguri că setul de testare acoperă o perioadă ulterioară în timp față de setul de antrenare pentru a te asigura că modelul nu obține informații din perioadele viitoare [^2] (o situație cunoscută sub numele de *Overfitting*).
+Împărțiți cronologic citirile orare înainte de a crea ferestrele de intrare. Antrenați modelul pe citirile mai vechi și testați-l pe cele mai recente. Amestecarea citirilor înainte de împărțire ar putea permite modelului să învețe din date care s-ar fi aflat încă în viitor în momentul realizării unei prognoze. [^2]
 
-1. Alocă o perioadă de două luni, de la 1 septembrie până la 31 octombrie 2014, pentru setul de antrenare. Setul de testare va include perioada de două luni de la 1 noiembrie până la 31 decembrie 2014: [^2]
+1. Utilizați perioada 1 noiembrie–29 decembrie 2014 pentru antrenare. Păstrați ultimele 48 de ore, din 30 și 31 decembrie, pentru testare: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. Vizualizează diferențele: [^2]
+2. Vizualizați diferențele: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -88,13 +88,15 @@ Acum datele tale sunt încărcate, așa că le poți separa în seturi de antren
    plt.show()
    ```
 
-   ![date de antrenare și testare](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![date de antrenare și de testare](../../../../translated_images/ro/train-test.ead0cecbfc341921.webp)
 
-### Pregătirea datelor pentru antrenare
 
-Acum trebuie să pregătești datele pentru antrenare prin filtrarea și scalarea acestora. Filtrează setul de date pentru a include doar perioadele de timp și coloanele necesare, și scalează datele pentru a te asigura că sunt proiectate în intervalul 0,1.
 
-1. Filtrează setul de date original pentru a include doar perioadele de timp menționate anterior pentru fiecare set și doar coloana necesară 'load' plus data: [^2]
+### Pregătiți datele pentru antrenare
+
+Acum trebuie să pregătiți datele pentru antrenare prin filtrarea și scalarea lor. Filtrați setul de date astfel încât să includă doar perioadele și coloanele necesare și scalați-l pentru a vă asigura că datele sunt proiectate în intervalul 0,1.
+
+1. Filtrați setul de date original astfel încât fiecare set să includă doar perioadele menționate anterior și numai coloana necesară 'load', plus data: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,22 +111,22 @@ Acum trebuie să pregătești datele pentru antrenare prin filtrarea și scalare
    Test data shape:  (48, 1)
    ```
    
-2. Scalează datele de antrenare pentru a fi în intervalul (0, 1): [^2]
+2. Scalați datele de antrenare astfel încât să se încadreze în intervalul (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
    train['load'] = scaler.fit_transform(train)
    ```
    
-4. Acum scalează datele de testare: [^2]
+4. Acum scalați datele de testare: [^2]
 
    ```python
    test['load'] = scaler.transform(test)
    ```
 
-### Crearea datelor cu pași de timp [^1]
+### Creați date cu pași temporali [^1]
 
-Pentru SVR, transformi datele de intrare în forma `[batch, timesteps]`. Așadar, rearanjezi `train_data` și `test_data` existente astfel încât să existe o nouă dimensiune care se referă la pașii de timp. 
+Pentru SVR, transformați datele de intrare astfel încât să aibă forma `[batch, timesteps]`. Astfel, modificați forma datelor existente `train_data` și `test_data` astfel încât să existe o nouă dimensiune care se referă la pașii temporali. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-Pentru acest exemplu, luăm `timesteps = 5`. Așadar, intrările modelului sunt datele pentru primii 4 pași de timp, iar ieșirea va fi datele pentru al 5-lea pas de timp.
+Pentru acest exemplu, luăm `timesteps = 5`. Astfel, datele de intrare ale modelului sunt datele pentru primii 4 pași temporali, iar rezultatul va fi reprezentat de datele pentru al 5-lea pas temporal.
 
 ```python
 timesteps=5
 ```
 
-Conversia datelor de antrenare într-un tensor 2D folosind list comprehension:
+Conversia datelor de antrenare într-un tensor 2D folosind comprehensiuni de liste imbricate:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Selectarea intrărilor și ieșirilor din datele de antrenare și testare:
+ Selectarea datelor de intrare și de ieșire din seturile de antrenare și de testare:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -175,21 +177,21 @@ print(x_test.shape, y_test.shape)
 (44, 4) (44, 1)
 ```
 
-### Implementarea SVR [^1]
+### Implementați SVR [^1]
 
-Acum este momentul să implementezi SVR. Pentru a citi mai multe despre această implementare, poți consulta [această documentație](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Pentru implementarea noastră, urmăm acești pași:
+Acum este momentul să implementați SVR. Pentru a afla mai multe despre această implementare, puteți consulta [această documentație](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Pentru implementarea noastră, urmăm acești pași:
 
-  1. Definim modelul apelând `SVR()` și trecând hiperparametrii modelului: kernel, gamma, c și epsilon
-  2. Pregătim modelul pentru datele de antrenare apelând funcția `fit()`
-  3. Facem predicții apelând funcția `predict()`
+  1. Definiți modelul apelând `SVR()` și transmițând hiperparametrii modelului: kernel, gamma, c și epsilon
+  2. Pregătiți modelul pentru datele de antrenare apelând funcția `fit()` corespunzătoare
+  3. Faceți predicții apelând funcția `predict()` corespunzătoare
 
-Acum creăm un model SVR. Aici folosim [kernelul RBF](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel) și setăm hiperparametrii gamma, C și epsilon la 0.5, 10 și 0.05 respectiv.
+Acum creăm un model SVR. Aici folosim [kernelul RBF](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel)și setăm hiperparametrii gamma, C și epsilon la 0.5, 10 și, respectiv, 0.05.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Antrenează modelul pe datele de antrenare [^1]
+#### Antrenați modelul pe datele de antrenare [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -200,7 +202,7 @@ SVR(C=10, cache_size=200, coef0=0.0, degree=3, epsilon=0.05, gamma=0.5,
     kernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False)
 ```
 
-#### Realizează predicții cu modelul [^1]
+#### Faceți predicții cu modelul [^1]
 
 ```python
 y_train_pred = model.predict(x_train).reshape(-1,1)
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Ai construit modelul SVR! Acum trebuie să-l evaluăm.
+`y_train_pred` conține valorile ajustate: predicții pentru aceleași ferestre din care a învățat modelul. `y_test_pred` conține 44 de prognoze separate, fiecare pentru o oră în avans. Fiecare folosește cele patru valori precedente ale consumului **observat** astfel că nu este vorba despre o singură prognoză pe 44 de ore.
 
-### Evaluează modelul [^1]
+### Evaluați modelul [^1]
 
-Pentru evaluare, mai întâi vom scala înapoi datele la scara originală. Apoi, pentru a verifica performanța, vom plota graficul seriei temporale originale și prezise și vom afișa rezultatul MAPE.
+Pentru evaluare, mai întâi vom readuce datele la scara inițială. Apoi, pentru a verifica performanța, vom reprezenta grafic seriile temporale originale și prezise și vom afișa rezultatul MAPE.
 
-Scalează ieșirea prezisă și cea originală:
+Readuceți la scara inițială valorile de ieșire prezise și originale:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Verifică performanța modelului pe datele de antrenare și testare [^1]
+#### Verificați performanța modelului pe datele de antrenare și de testare [^1]
 
-Extragem marcajele temporale din setul de date pentru a le afișa pe axa x a graficului nostru. Observă că folosim primele ```timesteps-1``` valori ca intrare pentru prima ieșire, astfel încât marcajele temporale pentru ieșire vor începe după aceea.
+Extragem marcajele temporale din setul de date pentru a le afișa pe axa x a graficului. Rețineți că folosim primele ```timesteps-1``` valori ca date de intrare pentru primul rezultat, astfel încât marcajele temporale pentru rezultate vor începe după acestea.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-Plotează predicțiile pentru datele de antrenare:
+Reprezentați grafic predicțiile pentru datele de antrenare:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![predicția datelor de antrenare](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![predicția pentru datele de antrenare](../../../../translated_images/ro/train-data-predict.3c4ef4e78553104f.webp)
 
-Afișează MAPE pentru datele de antrenare
+Afișați MAPE pentru datele de antrenare
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-Plotează predicțiile pentru datele de testare
+Reprezentați grafic predicțiile pentru datele de testare
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![predicția datelor de testare](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![predicția pentru datele de testare](../../../../translated_images/ro/test-data-predict.8afc47ee7e52874f.webp)
 
-Afișează MAPE pentru datele de testare
+Afișați MAPE pentru datele de testare
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Ai obținut un rezultat foarte bun pe setul de date de testare!
+Ar da rezultate la fel de bune simpla folosire a celei mai recente valori a consumului ca predicție? Pentru fiecare fereastră de testare, folosiți a patra valoare a consumului pentru a o prezice pe a cincea. Comparați MAPE pentru această metodă de referință cu MAPE pentru SVR pe aceleași 44 de ore de testare, folosind unitățile originale ale consumului.
 
-### Verifică performanța modelului pe întregul set de date [^1]
+### Verificați performanța modelului pe întregul set de date [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![predicția datelor complete](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![predicția pentru toate datele](../../../../translated_images/ro/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Grafice foarte frumoase, care arată un model cu o acuratețe bună. Felicitări!
+
+
+Graficul întregii serii vă ajută să identificați perioadele în care modelul nu surprinde schimbările de consum. MAPE pentru întreaga serie include datele de antrenare, așa că folosiți scorul separat de testare pentru a evalua cât de bine a prognozat modelul orele ulterioare.
 
 ---
 
 ## 🚀Provocare
 
-- Încearcă să ajustezi hiperparametrii (gamma, C, epsilon) în timp ce creezi modelul și evaluează-l pe date pentru a vedea care set de hiperparametri oferă cele mai bune rezultate pe datele de testare. Pentru a afla mai multe despre acești hiperparametri, poți consulta documentul [aici](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Încearcă să folosești funcții kernel diferite pentru model și analizează performanțele acestora pe setul de date. Un document util poate fi găsit [aici](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Încearcă să folosești valori diferite pentru `timesteps` pentru ca modelul să privească înapoi pentru a face predicții.
+- Pentru a încerca diferite setări, rezervați ultima parte a perioadei de antrenare pentru validare. Antrenați modelul pe partea anterioară și folosiți orele de validare pentru a alege gamma, C și epsilon. Păstrați perioada de testare pentru o verificare finală după alegerea setărilor. [Aflați mai multe despre acești hiperparametri](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Încercați să utilizați diferite funcții kernel pentru model și analizați performanța lor pe setul de date. Un document util poate fi găsit [aici](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Încercați să utilizați valori diferite pentru `timesteps` pentru a modifica intervalul de date anterioare folosit de model pentru predicție.
 
-## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
 ## Recapitulare și studiu individual
 
-Această lecție a fost pentru a introduce aplicația SVR pentru predicția seriilor temporale. Pentru a citi mai multe despre SVR, poți consulta [acest blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Această [documentație despre scikit-learn](https://scikit-learn.org/stable/modules/svm.html) oferă o explicație mai cuprinzătoare despre SVM-uri în general, [SVR-uri](https://scikit-learn.org/stable/modules/svm.html#regression) și, de asemenea, alte detalii de implementare, cum ar fi diferitele [funcții kernel](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) care pot fi utilizate și parametrii acestora.
+Această lecție a prezentat aplicarea SVR în prognoza seriilor temporale. Pentru a afla mai multe despre SVR, puteți consulta [acest blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Această [documentație scikit-learn](https://scikit-learn.org/stable/modules/svm.html) oferă o explicație mai detaliată despre SVM în general, [SVR](https://scikit-learn.org/stable/modules/svm.html#regression) precum și despre alte detalii de implementare, cum ar fi diferitele [funcții kernel](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) care pot fi utilizate și parametrii lor.
 
 ## Temă
 
 [Un nou model SVR](assignment.md)
 
-## Credite
 
-[^1]: Textul, codul și rezultatele din această secțiune au fost contribuite de [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+
+## Contribuții
+
+
+[^1]: Textul, codul și rezultatele din această secțiune au fost furnizate de [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
 [^2]: Textul, codul și rezultatele din această secțiune au fost preluate din [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

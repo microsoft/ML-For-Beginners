@@ -1,115 +1,115 @@
-# Introducere în clustering
+# Introducere în clusterizare
 
-Clustering este un tip de [Învățare nesupravegheată](https://wikipedia.org/wiki/Unsupervised_learning) care presupune că un set de date este neetichetat sau că intrările sale nu sunt asociate cu ieșiri predefinite. Utilizează diverse algoritmi pentru a parcurge datele neetichetate și a oferi grupări în funcție de tiparele pe care le distinge în date. 
+Clusterizarea este un tip de [învățare nesupravegheată](https://wikipedia.org/wiki/Unsupervised_learning) care presupune că un set de date nu este etichetat sau că intrările sale nu sunt asociate cu rezultate prestabilite. Folosește diverși algoritmi pentru a parcurge datele neetichetate și a le grupa în funcție de tiparele pe care le identifică în date. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You de PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Dați clic pe imaginea de mai sus pentru un videoclip. În timp ce studiați învățarea automată cu clustering, bucurați-vă de niște piese de Nigerian Dance Hall - acesta este un cântec foarte apreciat din 2014 de PSquare.
+> 🎥 Dați clic pe imaginea de mai sus pentru a viziona un videoclip. În timp ce studiați învățarea automată prin clusterizare, bucurați-vă de câteva melodii Nigerian Dance Hall — aceasta este o piesă foarte apreciată din 2014, interpretată de PSquare.
 
-## [Chestionar pre-lectură](https://ff-quizzes.netlify.app/en/ml/)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Introducere
 
-[Clustering](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) este foarte util pentru explorarea datelor. Să vedem dacă poate ajuta la descoperirea tendințelor și tiparelor în modul în care publicul nigerian consumă muzică.
+[Clusterizarea](https://doi.org/10.1007/978-0-387-30164-8_124) este foarte utilă pentru explorarea datelor. Să vedem dacă ne poate ajuta să descoperim tendințe și tipare în modul în care publicul nigerian consumă muzică.
 
-✅ Luați un minut să vă gândiți la utilizările clusteringului. În viața reală, clusteringul se întâmplă ori de câte ori aveți un maldăr de rufe și trebuie să sortați hainele membrilor familiei 🧦👕👖🩲. În știința datelor, clusteringul apare când încercați să analizați preferințele unui utilizator sau să determinați caracteristicile unui set de date neetichetat. Clusteringul, într-un fel, ajută la înțelegerea haosului, ca un sertar cu șosete.
+✅ Luați-vă un minut să vă gândiți la utilizările clusterizării. În viața reală, gruparea are loc ori de câte ori aveți un morman de rufe și trebuie să sortați hainele membrilor familiei 🧦👕👖🩲. În știința datelor, clusterizarea are loc atunci când încercați să analizați preferințele unui utilizator sau să determinați caracteristicile unui set de date neetichetat. Într-un fel, clusterizarea ajută la organizarea haosului, asemenea unui sertar cu șosete.
 
-[![Introducere în ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introducere în clustering")
+[![Introducere în ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Dați clic pe imaginea de mai sus pentru un videoclip: John Guttag de la MIT introduce clusteringul
+> 🎥 Dați clic pe imaginea de mai sus pentru un videoclip: John Guttag de la MIT prezintă clusterizarea
 
-Într-un mediu profesional, clusteringul poate fi folosit pentru a determina lucruri precum segmentarea pieței, identificând ce grupuri de vârstă cumpără ce articole, de exemplu. O altă utilizare ar fi detectarea anomaliilor, poate pentru detectarea fraudelor dintr-un set de date cu tranzacții cu carduri de credit. Sau ați putea folosi clusteringul pentru a identifica tumori într-un lot de scanări medicale.
+Într-un cadru profesional, clusterizarea poate fi folosită pentru a determina lucruri precum segmentarea pieței, de exemplu ce grupe de vârstă cumpără anumite produse. O altă utilizare ar fi detectarea anomaliilor, poate pentru a detecta fraude într-un set de date cu tranzacții cu cardul de credit. Sau ați putea folosi clusterizarea pentru a identifica tumori într-un lot de imagini medicale. 
 
-✅ Gândiți-vă un minut cum ați putea să fi întâlnit clustering 'în libertate', într-un mediu bancar, de comerț electronic sau de afaceri.
+✅ Gândiți-vă un minut la situațiile în care ați putea întâlni clusterizarea „în lumea reală”, într-un context bancar, de comerț electronic sau de afaceri.
 
-> 🎓 Interesant, analiza clusterelor a apărut în domeniile Antropologiei și Psihologiei în anii 1930. Vă puteți imagina cum ar fi fost folosită?
+> 🎓 Interesant este că analiza clusterelor își are originea în domeniile antropologiei și psihologiei, în anii 1930. Vă puteți imagina cum ar fi putut fi folosită?
 
-Alternativ, ați putea să îl folosiți pentru gruparea rezultatelor căutării - după linkuri de cumpărături, imagini sau recenzii, de exemplu. Clusteringul este util când aveți un set de date mare pe care doriți să-l reduceți și pe care doriți să faceți o analiză mai granulară, astfel încât tehnica poate fi folosită pentru a învăța despre date înainte ca alte modele să fie construite.
+Alternativ, ați putea s-o folosiți pentru a grupa rezultatele căutării — de exemplu, după linkuri către magazine, imagini sau recenzii. Clusterizarea este utilă când aveți un set mare de date pe care doriți să-l reduceți și asupra căruia doriți să efectuați o analiză mai detaliată; astfel, tehnica poate fi folosită pentru a înțelege datele înainte de construirea altor modele.
 
-✅ Odată ce datele dvs. sunt organizate în clustere, le atribuiți un ID de cluster, iar această tehnică poate fi utilă pentru păstrarea confidențialității unui set de date; puteți să vă referiți la un punct de date prin ID-ul clusterului, în loc de date identificabile mai revelatoare. Puteți să vă gândiți la alte motive pentru care ați folosi ID-ul unui cluster în loc de alte elemente ale clusterului pentru a-l identifica?
+✅ După ce datele sunt organizate în clustere, le atribuiți un ID de cluster, iar această tehnică poate fi utilă pentru păstrarea confidențialității unui set de date; puteți face referire la un punct de date prin ID-ul clusterului său, în loc să folosiți date de identificare mai revelatoare. Vă puteți gândi la alte motive pentru care ați face referire la un ID de cluster, în locul altor elemente ale clusterului, pentru a-l identifica?
 
-Adânciți-vă înțelegerea tehnicilor de clustering în acest [modul Learn](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
-## Primii pași în clustering
+Aprofundați-vă înțelegerea tehnicilor de clusterizare în acest [modul de învățare](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Noțiuni introductive despre clusterizare
 
-[Scikit-learn oferă o gamă largă](https://scikit-learn.org/stable/modules/clustering.html) de metode pentru a efectua clustering. Tipul pe care îl alegeți va depinde de cazul dvs. de utilizare. Conform documentației, fiecare metodă are diferite avantaje. Iată un tabel simplificat al metodelor acceptate de Scikit-learn și cazurile lor de utilizare adecvate:
+[Scikit-learn oferă o gamă largă](https://scikit-learn.org/stable/modules/clustering.html) de metode pentru efectuarea clusterizării. Tipul pe care îl alegeți depinde de cazul dumneavoastră de utilizare. Potrivit documentației, fiecare metodă are diverse avantaje. Iată un tabel simplificat cu metodele acceptate de Scikit-learn și cazurile de utilizare potrivite pentru acestea:
 
-| Numele metodei               | Caz de utilizare                                                     |
-| :--------------------------- | :------------------------------------------------------------------ |
-| K-Means                      | scop general, inductiv                                              |
-| Propagarea afinității        | multe clustere inegale, inductiv                                    |
-| Mean-shift                   | multe clustere inegale, inductiv                                    |
-| Clustering spectral          | puține clustere egale, transductiv                                  |
-| Clustering ierarhic Ward     | multe clustere constrânse, transductiv                              |
-| Clustering aglomerativ       | multe, constrâns, distanțe non euclidiene, transductiv              |
-| DBSCAN                       | geometrie non-plană, clustere inegale, transductiv                  |
-| OPTICS                       | geometrie non-plană, clustere inegale cu densitate variabilă, transductiv |
-| Amestecuri gaussiane         | geometrie plană, inductiv                                           |
-| BIRCH                        | set de date mare cu outlieri, inductiv                             |
+| Numele metodei                  | Caz de utilizare                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | de uz general, inductiv                                             |
+| Propagarea afinității         | multe clustere neuniforme, inductiv                                       |
+| Mean-shift                   | multe clustere neuniforme, inductiv                                       |
+| Clusterizare spectrală          | puține clustere uniforme, transductiv                                       |
+| Clusterizare ierarhică Ward | multe clustere cu constrângeri, transductiv                               |
+| Clusterizare aglomerativă     | multe clustere cu constrângeri, distanțe non-euclidiene, transductiv               |
+| DBSCAN                       | geometrie non-plană, clustere neuniforme, transductiv                       |
+| OPTICS                       | geometrie non-plană, clustere neuniforme cu densitate variabilă, transductiv |
+| Amestecuri gaussiene            | geometrie plană, inductiv                                               |
+| BIRCH                        | set mare de date cu valori aberante, inductiv                                 |
 
-> 🎓 Modul în care creăm clustere are mult de-a face cu modul în care grupăm punctele de date. Să dezvoltăm puțin vocabularul:
+> 🎓 Modul în care creăm clustere are mult de-a face cu modul în care grupăm punctele de date. Să clarificăm câțiva termeni:
 >
-> 🎓 ['Transductiv' vs. 'inductiv'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [„Transductiv” versus „inductiv”](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Inferența transductivă este derivată din cazuri de antrenament observate care se mapează pe cazuri de test specifice. Inferența inductivă este derivată din cazuri de antrenament care se mapează pe reguli generale care apoi sunt aplicate cazurilor de test.
+> Inferența transductivă este dedusă din exemple de antrenare observate, care corespund unor exemple de testare specifice. Inferența inductivă este dedusă din exemple de antrenare, din care rezultă reguli generale, aplicate abia apoi exemplelor de testare. 
 > 
-> Un exemplu: Imaginați-vă că aveți un set de date parțial etichetat. Unele lucruri sunt 'discuri', altele 'cd-uri', iar unele sunt necompletate. Sarcina dvs. este să atribuiți etichete celor necompletate. Dacă alegeți o abordare inductivă, ați antrena un model să caute 'discuri' și 'cd-uri' și să aplice aceste etichete datelor neetichetate. Această abordare va avea probleme în clasificarea lucrurilor care sunt de fapt 'casete'. O abordare transductivă, pe de altă parte, gestionează mai eficient aceste date necunoscute, deoarece lucrează să grupeze elementele similare împreună și apoi aplică o etichetă grupului. În acest caz, clusterele ar putea reflecta 'lucruri muzicale rotunde' și 'lucruri muzicale pătrate'.
+> Un exemplu: Imaginați-vă că aveți un set de date etichetat doar parțial. Unele elemente sunt „discuri de vinil”, altele „CD-uri”, iar unele nu au etichetă. Treaba dumneavoastră este să atribuiți etichete elementelor neetichetate. Dacă alegeți o abordare inductivă, veți antrena un model care să caute „discuri de vinil” și „CD-uri”, apoi veți aplica aceste etichete datelor neetichetate. Această abordare va avea dificultăți în clasificarea elementelor care sunt, de fapt, „casete”. Pe de altă parte, o abordare transductivă gestionează mai eficient aceste date necunoscute, deoarece grupează elementele similare și apoi atribuie o etichetă grupului. În acest caz, clusterele ar putea reprezenta „obiecte muzicale rotunde” și „obiecte muzicale pătrate”. 
 > 
-> 🎓 ['Geometrie non-plană vs. plană'](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [Geometrie „non-plană” versus „plană”](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Derivată din terminologia matematică, geometria non-plană vs. plană se referă la măsurarea distanțelor dintre puncte prin metode geometrice 'plane' ([Euclidiană](https://wikipedia.org/wiki/Euclidean_geometry)) sau 'non-plane' (non-Euclidiană).
+> Derivați din terminologia matematică, termenii geometrie non-plană și geometrie plană se referă la măsurarea distanțelor dintre puncte folosind metode „plane” ([euclidiene](https://wikipedia.org/wiki/Euclidean_geometry)) sau „non-plane” (neeuclidiene) geometrice. 
 >
-> 'Plană' în acest context se referă la geometria euclidiană (părți din care se predau ca geometrie 'plană'), iar non-plană se referă la geometria non-euclidiană. Ce legătură are geometria cu învățarea automată? Ei bine, ca două domenii care au rădăcini în matematică, trebuie să existe o metodă comună de a măsura distanțele dintre punctele din clustere, iar aceasta se poate face într-un mod 'plan' sau 'non-plan', în funcție de natura datelor. [Distanțele euclidiene](https://wikipedia.org/wiki/Euclidean_distance) sunt măsurate ca lungimea unui segment de linie între două puncte. [Distanțele non-euclidiene](https://wikipedia.org/wiki/Non-Euclidean_geometry) sunt măsurate de-a lungul unei curbe. Dacă datele dvs., vizualizate, par să nu existe pe un plan, este posibil să aveți nevoie să folosiți un algoritm specializat pentru a le gestiona.
+>„Plană” se referă aici la geometria euclidiană (ale cărei noțiuni sunt predate ca geometrie „plană”), iar non-plană se referă la geometria neeuclidiană. Ce legătură are geometria cu învățarea automată? Ei bine, fiind două domenii cu rădăcini în matematică, trebuie să existe o modalitate comună de a măsura distanțele dintre punctele din clustere, iar aceasta poate fi plană sau non-plană, în funcție de natura datelor. [Distanțele euclidiene](https://wikipedia.org/wiki/Euclidean_distance) se măsoară ca lungimea unui segment de dreaptă dintre două puncte. [Distanțele neeuclidiene](https://wikipedia.org/wiki/Non-Euclidean_geometry) se măsoară de-a lungul unei curbe. Dacă datele dumneavoastră, reprezentate vizual, par să nu se afle pe un plan, poate fi necesar să folosiți un algoritm specializat pentru a le gestiona.
 >
-![Flat vs Nonflat Geometry Infographic](../../../../translated_images/ro/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infografic de [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Infografic despre geometria plană și non-plană](../../../../translated_images/ro/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infografic realizat de [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Distanțe'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [„Distanțe”](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Clusterele sunt definite prin matricea lor de distanțe, de exemplu distanțele dintre puncte. Această distanță poate fi măsurată în câteva moduri. Clusterele euclidiene sunt definite prin media valorilor punctelor și conțin un 'centroid' sau punct central. Distanțele sunt astfel măsurate față de acel centroid. Distanțele non-euclidiene se referă la 'clustroizi', punctele cele mai apropiate de alte puncte. Clustroizii, la rândul lor, pot fi definiți în diferite moduri.
+> Clusterele sunt definite de matricea distanțelor lor, de exemplu distanțele dintre puncte. Această distanță poate fi măsurată în câteva moduri. Clusterele euclidiene sunt definite de media valorilor punctelor și conțin un „centroid” sau un punct central. Prin urmare, distanțele sunt măsurate față de acel centroid. Distanțele neeuclidiene se referă la „clustroizi”, punctele cele mai apropiate de celelalte puncte. Clustroizii pot fi definiți, la rândul lor, în diverse moduri.
 > 
-> 🎓 ['Constrâns'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [„Cu constrângeri”](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Clusteringul constrâns](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) introduce învățarea 'semi-supervizată' în această metodă nesupravegheată. Relațiile dintre puncte sunt marcate ca 'nu se pot lega' sau 'trebuie legate', astfel că anumite reguli sunt impuse setului de date.
+> [Clusterizarea cu constrângeri](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) introduce în această metodă nesupravegheată învățarea „semi-supervizată”. Relațiile dintre puncte sunt marcate drept „nu pot fi conectate” sau „trebuie conectate”, astfel încât setului de date i se impun anumite reguli.
 >
-> Un exemplu: Dacă un algoritm este lăsat liber pe un set de date neetichetat sau semi-etichetat, clusterele pe care le produce pot fi de calitate scăzută. În exemplul de mai sus, clusterele ar putea grupa 'lucruri muzicale rotunde' și 'lucruri muzicale pătrate' și 'lucruri triunghiulare' și 'biscuiți'. Dacă i se dau niște constrângeri sau reguli de urmat ("obiectul trebuie să fie făcut din plastic", "obiectul trebuie să poată produce muzică") acestea pot ajuta algoritmul să ia decizii mai bune.
+>Un exemplu: Dacă un algoritm este lăsat să analizeze un lot de date neetichetate sau etichetate parțial, clusterele pe care le produce pot fi de slabă calitate. În exemplul de mai sus, clusterele ar putea grupa „obiecte muzicale rotunde”, „obiecte muzicale pătrate”, „obiecte triunghiulare” și „fursecuri”. Dacă i se impun anumite constrângeri sau reguli de urmat („obiectul trebuie să fie fabricat din plastic”, „obiectul trebuie să poată produce muzică”) acest lucru poate ajuta la „constrângerea” algoritmului, astfel încât să facă alegeri mai bune.
 > 
-> 🎓 'Densitate'
+> 🎓 „Densitate”
 > 
-> Datele considerate 'zgomotoase' sunt considerate 'dense'. Distanțele dintre punctele din fiecare cluster, după examinare, pot fi mai mult sau mai puțin dense sau 'aglomerate', iar aceste date trebuie analizate cu metoda de clustering potrivită. [Acest articol](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) demonstrează diferența dintre utilizarea clusteringului K-Means vs. HDBSCAN pentru explorarea unui set de date zgomotos cu densitate neuniformă a clusterului.
+> Datele „zgomotoase” sunt considerate „dense”. La examinare, distanțele dintre punctele fiecărui cluster se pot dovedi mai mult sau mai puțin dense, adică „aglomerate”, așa că aceste date trebuie analizate cu metoda de clusterizare potrivită. [Acest articol](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) demonstrează diferența dintre utilizarea clusterizării K-Means și a algoritmilor HDBSCAN pentru explorarea unui set de date zgomotos, cu densități neuniforme ale clusterelor.
 
-## Algoritmi de clustering
+## Algoritmi de clusterizare
 
-Există peste 100 de algoritmi de clustering, iar utilizarea lor depinde de natura datelor la îndemână. Să discutăm unii dintre cei mai importanți:
+Există peste 100 de algoritmi de clusterizare, iar utilizarea lor depinde de natura datelor disponibile. Să discutăm despre câțiva dintre cei mai importanți:
 
-- **Clustering ierarhic**. Dacă un obiect este clasificat după proximitatea sa față de un obiect apropiat, în loc de unul mai îndepărtat, clusterele sunt formate pe baza distanței membrilor lor către și de la alte obiecte. Clusteringul aglomerativ din Scikit-learn este ierarhic.
+- **Clusterizare ierarhică**. Dacă un obiect este clasificat în funcție de proximitatea față de un obiect din apropiere, și nu față de unul mai îndepărtat, clusterele se formează pe baza distanței dintre membrii lor și celelalte obiecte. Clusterizarea aglomerativă din Scikit-learn este ierarhică.
 
-   ![Hierarchical clustering Infographic](../../../../translated_images/ro/hierarchical.bf59403aa43c8c47.webp)
-   > Infografic de [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografic despre clusterizarea ierarhică](../../../../translated_images/ro/hierarchical.bf59403aa43c8c47.webp)
+   > Infografic realizat de [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Clustering centroid**. Acest algoritm popular necesită alegerea lui 'k', sau numărul de clustere de format, după care algoritmul determină punctul central al unui cluster și grupează datele în jurul acelui punct. [Clusteringul K-means](https://wikipedia.org/wiki/K-means_clustering) este o versiune populară a clusteringului centroid. Centrul este determinat de media cea mai apropiată, de unde și numele. Distanța pătratică față de cluster este minimizată.
+- **Clusterizare centroidală**. Acest algoritm popular presupune alegerea lui „k”, adică a numărului de clustere care trebuie formate; apoi, algoritmul determină punctul central al unui cluster și grupează datele în jurul acelui punct. [Clusterizarea K-means](https://wikipedia.org/wiki/K-means_clustering) este o variantă populară de clusterizare centroidală. Centrul este determinat de media cea mai apropiată, de unde și numele. Distanța pătratică față de cluster este minimizată.
 
-   ![Centroid clustering Infographic](../../../../translated_images/ro/centroid.097fde836cf6c918.webp)
-   > Infografic de [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografic despre clusterizarea centroidală](../../../../translated_images/ro/centroid.097fde836cf6c918.webp)
+   > Infografic realizat de [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Clustering bazat pe distribuție**. Bazat pe modelarea statistică, clusteringul bazat pe distribuție se concentrează pe determinarea probabilității ca un punct de date să aparțină unui cluster și pe atribuirea sa corespunzătoare. Metodele cu amestec gaussian fac parte din acest tip.
+- **Clusterizare bazată pe distribuție**. Bazată pe modelarea statistică, clusterizarea bazată pe distribuție se concentrează pe determinarea probabilității ca un punct de date să aparțină unui cluster și îl atribuie în consecință. Metodele cu amestecuri gaussiene fac parte din acest tip.
 
-- **Clustering bazat pe densitate**. Punctele de date sunt atribuite clusterelor în funcție de densitatea lor sau de gruparea în jurul unul altuia. Punctele de date departe de grup sunt considerate outlieri sau zgomot. DBSCAN, Mean-shift și OPTICS fac parte din acest tip de clustering.
+- **Clusterizare bazată pe densitate**. Punctele de date sunt atribuite clusterelor în funcție de densitatea lor sau de gruparea lor în jurul altor puncte. Punctele de date aflate departe de grup sunt considerate valori aberante sau zgomot. DBSCAN, Mean-shift și OPTICS fac parte din acest tip de clusterizare.
 
-- **Clustering pe bază de grilă**. Pentru seturi de date multidimensionale, se creează o grilă iar datele sunt împărțite între celulele grilei, creând astfel clustere.
+- **Clusterizare bazată pe grilă**. Pentru seturile de date multidimensionale, se creează o grilă, iar datele sunt împărțite între celulele grilei, formând astfel clustere.
 
-## Exercițiu - clustrează-ți datele
+## Exercițiu — grupați-vă datele
 
-Clusteringul ca tehnică este foarte ajutat de o vizualizare corectă, așa că să începem prin a vizualiza datele noastre muzicale. Acest exercițiu ne va ajuta să decidem care dintre metodele de clustering ar trebui să folosim cel mai eficient pentru natura acestor date.
+Clusterizarea este o tehnică ce beneficiază mult de o vizualizare adecvată, așa că haideți să începem prin a vizualiza datele noastre muzicale. Acest exercițiu ne va ajuta să decidem care dintre metodele de clusterizare este cea mai potrivită pentru natura acestor date.
 
-1. Deschideți fișierul [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) din acest folder.
+1. Deschideți fișierul [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) din acest dosar.
 
-1. Importați pachetul `Seaborn` pentru o vizualizare bună a datelor.
+1. Importați pachetul `Seaborn` pentru o vizualizare eficientă a datelor.
 
     ```python
     !pip install seaborn
     ```
 
-1. Adăugați datele melodiilor din [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Încărcați un dataframe cu câteva date despre melodii. Pregătiți-vă să explorați aceste date importând bibliotecile și afișând datele:
+1. Adăugați datele despre melodii din fișierul [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Încărcați un dataframe cu câteva date despre melodii. Pregătiți-vă să explorați aceste date importând bibliotecile și afișând datele:
 
     ```python
     import matplotlib.pyplot as plt
@@ -119,7 +119,7 @@ Clusteringul ca tehnică este foarte ajutat de o vizualizare corectă, așa că 
     df.head()
     ```
 
-    Verificați primele câteva linii de date:
+    Verificați primele câteva rânduri de date:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -129,13 +129,13 @@ Clusteringul ca tehnică este foarte ajutat de o vizualizare corectă, așa că 
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Obțineți câteva informații despre dataframe, apelând `info()`:
+1. Obțineți câteva informații despre dataframe apelând `info()`:
 
     ```python
     df.info()
     ```
 
-   Ieșirea arată astfel:
+   Rezultatul arată astfel:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -163,7 +163,7 @@ Clusteringul ca tehnică este foarte ajutat de o vizualizare corectă, așa că 
     memory usage: 66.4+ KB
     ```
 
-1. Verificați din nou pentru valori nule, apelând `isnull()` și verificând dacă suma este 0:
+1. Verificați din nou dacă există valori nule, apelând `isnull()` și verificând dacă suma este 0:
 
     ```python
     df.isnull().sum()
@@ -208,11 +208,11 @@ Clusteringul ca tehnică este foarte ajutat de o vizualizare corectă, așa că 
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Dacă lucrăm cu clustering, o metodă nesupravegheată care nu necesită date etichetate, de ce afișăm aceste date cu etichete? În faza de explorare a datelor, acestea sunt utile, dar nu sunt necesare pentru funcționarea algoritmilor de clustering. Ați putea foarte bine să eliminați anteturile coloanelor și să vă referiți la date după numărul coloanei.
+> 🤔 Dacă lucrăm cu clustering, o metodă nesupravegheată care nu necesită date etichetate, de ce afișăm aceste date cu etichete? În etapa de explorare a datelor, acestea sunt utile, dar nu sunt necesare pentru ca algoritmii de clustering să funcționeze. La fel de bine, ai putea elimina antetele coloanelor și să te referi la date după numărul coloanei. 
 
-Uitați-vă la valorile generale ale datelor. Rețineți că popularitatea poate fi '0', ceea ce arată cântece care nu au nicio clasare. Să le eliminăm în curând.
+Analizați valorile generale ale datelor. Rețineți că popularitatea poate fi „0”, ceea ce indică melodii care nu au niciun clasament. Le vom elimina în curând.
 
-1. Folosiți un barplot pentru a afla care sunt cele mai populare genuri:
+1. Folosiți o diagramă cu bare pentru a afla care sunt cele mai populare genuri:
 
     ```python
     import seaborn as sns
@@ -224,13 +224,13 @@ Uitați-vă la valorile generale ale datelor. Rețineți că popularitatea poate
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/ro/popular.9c48d84b3386705f.webp)
+    ![cele mai populare](../../../../translated_images/ro/popular.9c48d84b3386705f.webp)
 
-✅ Dacă doriți să vedeți mai multe valori de top, schimbați `[:5]` la o valoare mai mare sau eliminați-l pentru a vedea tot.
+✅ Dacă doriți să vedeți mai multe valori de top, schimbați valoarea pentru `[:5]` într-una mai mare sau eliminați-o pentru a le vedea pe toate.
 
-Notă, când genul de top este descris ca „Missing”, asta înseamnă că Spotify nu l-a clasificat, deci să scăpăm de el.
+Rețineți că, atunci când genul de top este descris ca „Missing”, înseamnă că Spotify nu l-a clasificat, așa că hai să-l eliminăm.
 
-1. Scăpați de datele lipsă filtrându-le
+1. Eliminați datele lipsă filtrându-le
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -245,11 +245,13 @@ Notă, când genul de top este descris ca „Missing”, asta înseamnă că Spo
 
     ![most popular](../../../../translated_images/ro/all-genres.1d56ef06cefbfcd6.webp)
 
-1. De departe, primele trei genuri domină acest set de date. Să ne concentrăm pe `afro dancehall`, `afropop` și `nigerian pop`, de asemenea filtrăm setul de date pentru a elimina orice are valoarea 0 la popularitate (însemnând că nu a fost clasificat cu o popularitate în setul de date și poate fi considerat zgomot pentru scopurile noastre):
+1. Primele trei genuri domină de departe acest set de date. Să ne concentrăm asupra genurilor `afro dancehall`, `afropop`și `nigerian pop`și, în plus, să filtrăm setul de date pentru a elimina orice valoare cu popularitatea 0 (ceea ce înseamnă că nu a fost clasificată în funcție de popularitate în setul de date și poate fi considerată zgomot în scopurile noastre):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Notă, când genul de top este descris ca „Missing”, asta înseamnă că Spo
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Faceți un test rapid pentru a vedea dacă datele corelează în vreun mod deosebit de puternic:
+1. Faceți un test rapid pentru a vedea dacă datele sunt corelate într-un mod deosebit de puternic:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -265,21 +267,21 @@ Notă, când genul de top este descris ca „Missing”, asta înseamnă că Spo
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/ro/correlation.a9356bb798f5eea5.webp)
+    ![corelații](../../../../translated_images/ro/correlation.a9356bb798f5eea5.webp)
 
-    Singura corelație puternică este între `energy` și `loudness`, ceea ce nu este prea surprinzător, având în vedere că muzica tare este de obicei destul de energică. În rest, corelațiile sunt relativ slabe. Va fi interesant să vedem ce poate face un algoritm de clustering cu aceste date.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Rețineți că corelația nu implică cauzalitate! Avem dovezi ale corelației, dar nu avem dovezi ale cauzalității. Un [site amuzant](https://tylervigen.com/spurious-correlations) are niște vizualizări care subliniază acest punct.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Există vreo convergență în acest set de date în jurul popularității percepute a unui cântec și a dansabilității? Un FacetGrid arată că există cercuri concentrice care se aliniază, indiferent de gen. Ar putea fi ca gusturile nigeriene să convergă la un anumit nivel de dansabilitate pentru acest gen?
+Există o convergență în acest set de date în ceea ce privește popularitatea percepută și dansabilitatea unei melodii? Un FacetGrid arată că există cercuri concentrice aliniate indiferent de gen. Oare preferințele nigeriene converg către un anumit nivel de dansabilitate pentru acest gen?  
 
-✅ Încercați diferite puncte de date (energie, volum, expresivitate vocală) și mai multe sau alte genuri muzicale. Ce puteți descoperi? Aruncați o privire la tabelul `df.describe()` pentru a vedea răspândirea generală a datelor.
+✅ Încercați alte puncte de date (energy, loudness, speechiness) și alte genuri muzicale sau mai multe genuri. Ce puteți descoperi? Aruncați o privire asupra `df.describe()` tabelului pentru a vedea distribuția generală a punctelor de date.
 
 ### Exercițiu - distribuția datelor
 
-Sunt aceste trei genuri semnificativ diferite în percepția dansabilității lor, pe baza popularității?
+Sunt aceste trei genuri semnificativ diferite în ceea ce privește percepția dansabilității lor, în funcție de popularitate?
 
-1. Examinați distribuția datelor pentru cele trei genuri de top în ceea ce privește popularitatea și dansabilitatea pe axe x și y date.
+1. Examinați distribuția popularității și a dansabilității pentru datele celor mai importante trei genuri, de-a lungul unor axe x și y.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,15 +293,15 @@ Sunt aceste trei genuri semnificativ diferite în percepția dansabilității lo
     )
     ```
 
-    Puteți descoperi cercuri concentrice în jurul unui punct general de convergență, arătând distribuția punctelor.
+    Puteți observa cercuri concentrice în jurul unui punct general de convergență, care arată distribuția punctelor.
 
-    > 🎓 Rețineți că acest exemplu folosește un grafic KDE (Kernel Density Estimate) care reprezintă datele folosind o curbă de densitate de probabilitate continuă. Aceasta ne permite să interpretăm datele când lucrăm cu distribuții multiple.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    În general, cele trei genuri se aliniază vag în ceea ce privește popularitatea și dansabilitatea. Determinarea clusterelor în aceste date vag aliniate va fi o provocare:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/ro/distribution.9be11df42356ca95.webp)
 
-1. Creați un grafic scatter:
+1. Creați o diagramă de dispersie:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -307,27 +309,27 @@ Sunt aceste trei genuri semnificativ diferite în percepția dansabilității lo
        .add_legend()
     ```
 
-    Un grafic scatter pe aceleași axe arată un model similar de convergență
+    O diagramă de dispersie cu aceleași axe arată un tipar de convergență similar
 
     ![Facetgrid](../../../../translated_images/ro/facetgrid.9b2e65ce707eba1f.webp)
 
-În general, pentru clustering, puteți folosi grafice scatter pentru a arăta clustere de date, așa că stăpânirea acestui tip de vizualizare este foarte utilă. În lecția următoare, vom lua aceste date filtrate și vom folosi clustering k-means pentru a descoperi grupuri în aceste date care par să se suprapună în mod interesant.
+În general, pentru clustering, puteți folosi diagrame de dispersie pentru a afișa grupuri de date, așadar stăpânirea acestui tip de vizualizare este foarte utilă. În următoarea lecție, vom folosi aceste date filtrate și clusteringul k-means pentru a descoperi grupuri care par să se suprapună în moduri interesante.
 
 ---
 
-## 🚀Provocare
+## 🚀 Provocare
 
-Ca pregătire pentru următoarea lecție, faceți un grafic despre diferiții algoritmi de clustering pe care îi puteți descoperi și folosi într-un mediu de producție. Ce tipuri de probleme încearcă să rezolve clusteringul?
+În pregătirea pentru următoarea lecție, creați o diagramă despre diferiții algoritmi de clustering pe care i-ați putea descoperi și utiliza într-un mediu de producție. Ce fel de probleme încearcă să rezolve clusteringul?
 
-## [Chestionar post-lectură](https://ff-quizzes.netlify.app/en/ml/)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Recenzie & Studiu individual
+## Recapitulare și studiu individual
 
-Înainte de a aplica algoritmi de clustering, așa cum am învățat, este o idee bună să înțelegeți natura setului dvs. de date. Citiți mai multe pe această temă [aici](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Înainte de a aplica algoritmi de clustering, după cum am învățat, este o idee bună să înțelegeți natura setului de date. Citiți mai multe despre acest subiect [aici](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Acest articol util](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) vă ghidează prin diferitele comportamente ale algoritmilor de clustering, în funcție de formele diferite ale datelor.
+[Acest articol util](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) vă prezintă diferitele moduri în care se comportă diverși algoritmi de clustering, în funcție de formele diferite ale datelor.
 
-## Tema pentru acasă
+## Temă
 
 [Cercetați alte vizualizări pentru clustering](assignment.md)
 

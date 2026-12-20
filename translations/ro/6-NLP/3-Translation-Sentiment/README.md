@@ -1,109 +1,124 @@
-# Traducere și analiză a sentimentelor cu ML
+# Traducerea și analiza sentimentelor cu ML
 
-În lecțiile anterioare ai învățat cum să construiești un bot de bază folosind `TextBlob`, o bibliotecă care încorporează ML în culise pentru a efectua sarcini NLP de bază, cum ar fi extragerea frazelor nominale. O altă provocare importantă în lingvistica computațională este traducerea _exactă_ a unei propoziții dintr-o limbă vorbită sau scrisă în alta.
+În lecțiile anterioare ai învățat cum să construiești un bot de bază folosind `TextBlob`, o bibliotecă ce încorporează ML în fundal pentru a efectua sarcini NLP de bază, precum extragerea sintagmelor nominale. O altă provocare importantă în lingvistica computațională este _traducerea_ exactă a unei propoziții dintr-o limbă vorbită sau scrisă în alta.
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Traducerea este o problemă foarte dificilă, complicată de faptul că există mii de limbi, fiecare având reguli gramaticale foarte diferite. O abordare este să convertești regulile gramaticale formale ale unei limbi, cum ar fi engleza, într-o structură independentă de limbă și apoi să o traduci prin conversia înapoi într-o altă limbă. Această abordare presupune următorii pași:
+Traducerea este o problemă foarte dificilă, complicată de faptul că există mii de limbi, fiecare cu reguli gramaticale foarte diferite. O abordare constă în convertirea regulilor gramaticale formale ale unei limbi, precum engleza, într-o structură independentă de limbă, apoi traducerea prin reconvertirea acesteia într-o altă limbă. Această abordare presupune următorii pași:
 
 1. **Identificare**. Identifică sau etichetează cuvintele din limba de intrare ca substantive, verbe etc.
-2. **Crearea traducerii**. Produce o traducere directă a fiecărui cuvânt în formatul limbii țintă.
+2. **Crearea traducerii**. Produce o traducere directă a fiecărui cuvânt, conform formatului limbii țintă.
 
-### Exemplu de propoziție, engleză în irlandeză
+### Exemplu de propoziție, din engleză în irlandeză
 
-În 'engleză', propoziția _I feel happy_ are trei cuvinte în ordinea:
+În „engleză”, propoziția _Mă simt fericit_ are trei cuvinte, în această ordine:
 
-- **subiect** (I)
-- **verb** (feel)
-- **adjectiv** (happy)
+- **subiect** (eu)
+- **verb** (simt)
+- **adjectiv** (fericit)
 
-Totuși, în limba 'irlandeză', aceeași propoziție are o structură gramaticală foarte diferită - emoțiile precum "*happy*" sau "*sad*" sunt exprimate ca fiind *asupra* ta.
+Totuși, în limba „irlandeză”, aceeași propoziție are o structură gramaticală foarte diferită — emoții precum "*fericit*" sau "*trist*" sunt exprimate ca fiind *asupra* ta.
 
-Fraza engleză `I feel happy` în irlandeză ar fi `Tá athas orm`. O traducere *literală* ar fi `Happy is upon me`.
+Expresia engleză `I feel happy` în irlandeză ar fi `Tá athas orm`. O *literală* traducere ar fi `Happy is upon me`.
 
 Un vorbitor de irlandeză care traduce în engleză ar spune `I feel happy`, nu `Happy is upon me`, deoarece înțelege sensul propoziției, chiar dacă cuvintele și structura propoziției sunt diferite.
 
-Ordinea formală pentru propoziția în irlandeză este:
+Ordinea formală a propoziției în irlandeză este:
 
-- **verb** (Tá sau is)
-- **adjectiv** (athas, sau happy)
-- **subiect** (orm, sau upon me)
+- **verb** (Tá sau este)
+- **adjectiv** (áthas, adică fericit)
+- **subiect** (orm, adică asupra mea)
 
-## Traducere
+## Traducerea
 
 Un program de traducere naiv ar putea traduce doar cuvintele, ignorând structura propoziției.
 
-✅ Dacă ai învățat o a doua (sau a treia sau mai multe) limbă ca adult, probabil ai început prin a gândi în limba ta maternă, traducând un concept cuvânt cu cuvânt în mintea ta în a doua limbă și apoi exprimând traducerea. Acest lucru este similar cu ceea ce fac programele de traducere naive. Este important să depășești această fază pentru a atinge fluența!
+✅ Dacă ai învățat o a doua (sau o a treia ori mai multe) limbi ca adult, este posibil să fi început prin a gândi în limba ta maternă, traducând în minte, cuvânt cu cuvânt, un concept în a doua limbă, apoi rostind traducerea. Așa funcționează și programele de traducere computerizată naive. Este important să depășești această etapă pentru a ajunge la fluență!
 
-Traducerea naivă duce la traduceri greșite (și uneori amuzante): `I feel happy` se traduce literal în `Mise bhraitheann athas` în irlandeză. Asta înseamnă (literal) `me feel happy` și nu este o propoziție validă în irlandeză. Chiar dacă engleza și irlandeza sunt limbi vorbite pe două insule vecine, ele sunt foarte diferite, având structuri gramaticale diferite.
+Traducerea naivă duce la traduceri greșite (și uneori hilare) : `I feel happy` se traduce literal prin `Mise bhraitheann athas` în irlandeză. Asta înseamnă (literal) `me feel happy` și nu este o propoziție validă în irlandeză. Deși engleza și irlandeza sunt limbi vorbite pe două insule foarte apropiate, sunt limbi foarte diferite, cu structuri gramaticale diferite.
 
-> Poți viziona câteva videoclipuri despre tradițiile lingvistice irlandeze, cum ar fi [acesta](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Poți urmări câteva videoclipuri despre tradițiile lingvistice irlandeze, precum [acesta](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
 ### Abordări bazate pe învățarea automată
 
-Până acum, ai învățat despre abordarea regulilor formale în procesarea limbajului natural. O altă abordare este să ignori sensul cuvintelor și _în schimb să folosești învățarea automată pentru a detecta modele_. Acest lucru poate funcționa în traducere dacă ai multe texte (un *corpus*) sau texte (*corpora*) în ambele limbi, de origine și țintă.
+Până acum, ai învățat despre abordarea procesării limbajului natural bazată pe reguli formale. O altă abordare este să ignori sensul cuvintelor și _să folosești în schimb învățarea automată pentru a detecta tipare_. Aceasta poate funcționa în traducere dacă ai multe texte (un *corpus*) sau texte (*corpusuri*) atât în limbile-sursă, cât și în limbile-țintă.
 
-De exemplu, consideră cazul *Mândrie și Prejudecată*, un roman bine-cunoscut scris de Jane Austen în 1813. Dacă consulți cartea în engleză și o traducere umană a cărții în *franceză*, ai putea detecta fraze în una care sunt traduse _idiomatic_ în cealaltă. Vei face asta în curând.
+De exemplu, să luăm cazul romanului *Mândrie și prejudecată*, un roman englezesc celebru, scris de Jane Austen în 1813. Dacă consulți cartea în engleză și traducerea ei realizată de un om în *franceză*, ai putea identifica expresii dintr-o limbă care sunt _traduse idiomatic_ în cealaltă. Vei face asta în curând.
 
-De exemplu, când o frază engleză precum `I have no money` este tradusă literal în franceză, ar putea deveni `Je n'ai pas de monnaie`. "Monnaie" este un 'fals cognat' francez complicat, deoarece 'money' și 'monnaie' nu sunt sinonime. O traducere mai bună pe care ar putea-o face un om ar fi `Je n'ai pas d'argent`, deoarece transmite mai bine sensul că nu ai bani (mai degrabă decât 'mărunțiș', care este sensul lui 'monnaie').
+De exemplu, când o expresie engleză precum `I have no money` este tradusă literal în franceză, ar putea deveni `Je n'ai pas de monnaie`. „Monnaie” este un fals prieten înșelător în franceză, deoarece „money” și „monnaie” nu sunt sinonime. O traducere mai bună, pe care ar putea-o face un om, ar fi `Je n'ai pas d'argent`, deoarece transmite mai bine sensul că nu ai bani (și nu „mărunțiș”, care este sensul cuvântului „monnaie”).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/ro/monnaie.606c5fa8369d5c3b.webp)
 
-> Imagine de [Jen Looper](https://twitter.com/jenlooper)
+> Imagine realizată de [Jen Looper](https://twitter.com/jenlooper)
 
-Dacă un model ML are suficiente traduceri umane pentru a construi un model, poate îmbunătăți acuratețea traducerilor prin identificarea modelelor comune în texte care au fost traduse anterior de vorbitori experți ai ambelor limbi.
+Dacă un model ML are suficiente traduceri realizate de oameni pe care să se bazeze, poate îmbunătăți acuratețea traducerilor identificând tipare comune în texte traduse anterior de vorbitori experți ai ambelor limbi.
 
-### Exercițiu - traducere
+### Exercițiu opțional – traducere automată
 
-Poți folosi `TextBlob` pentru a traduce propoziții. Încearcă celebra primă frază din **Mândrie și Prejudecată**:
+`TextBlob.translate()` a fost eliminat din TextBlob 0.18.0. Exercițiile locale despre sentiment de mai jos folosesc `TextBlob` și nu au nevoie de un serviciu de traducere. Dacă vrei să explorezi traducerea automată, poți folosi opțional `GoogleTranslator` din biblioteca `deep-translator` .
+
+Traducerea în direct este opțională. Dacă ai acces la internet și Google Translate este disponibil, instalează bibliotecile în mediul Python activ:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Încearcă prima replică celebră din **Mândrie și prejudecată**. Rularea acestui exemplu trimite propoziția către serviciul extern de traducere Google, așa că folosește doar acest text publicat de Jane Austen, niciodată texte personale, private sau sensibile:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` face o treabă destul de bună la traducere: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate poate produce o traducere precum: „C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!”. Acesta este un exemplu ilustrativ, nu rezultatul rulării tale curente; rezultatul exact se poate schimba pe măsură ce serviciul este actualizat.
 
-Se poate argumenta că traducerea lui TextBlob este mult mai exactă, de fapt, decât traducerea franceză din 1932 a cărții de V. Leconte și Ch. Pressoir:
+Compar-o cu traducerea franceză a cărții din 1932, realizată de V. Leconte și Ch. Pressoir:
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+„C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles.”
 
-În acest caz, traducerea informată de ML face o treabă mai bună decât traducătorul uman care pune inutil cuvinte în gura autorului original pentru 'claritate'.
+Versiunea din 1932 include detalii care nu apar în propoziția originală. Folosește exemplele pentru a reflecta la felul în care alegerile de traducere pot afecta sensul și contextul; nici traducerea automată, nici cea realizată de oameni nu este întotdeauna mai bună.
 
-> Ce se întâmplă aici? și de ce este TextBlob atât de bun la traducere? Ei bine, în culise, folosește Google Translate, o inteligență artificială sofisticată capabilă să analizeze milioane de fraze pentru a prezice cele mai bune șiruri pentru sarcina în cauză. Nu se întâmplă nimic manual aici și ai nevoie de o conexiune la internet pentru a folosi `blob.translate`.
+> Ce se întâmplă aici? În fundal, `GoogleTranslator` folosește Google Translate, o inteligență artificială sofisticată, capabilă să analizeze milioane de expresii pentru a prezice cele mai potrivite șiruri de text pentru sarcina respectivă. Acest exemplu necesită o conexiune la internet, dar nu și o cheie API. Trimite textul către un serviciu extern, așa că nu folosi texte sensibile sau private. Disponibilitatea serviciului și limitele de solicitări pot afecta exercițiul.
 
-✅ Încearcă câteva propoziții. Care este mai bună, traducerea ML sau cea umană? În ce cazuri?
+Dacă nu poți accesa Google Translate sau serviciul nu este disponibil ori a fost atinsă limita de solicitări, sari peste exemplul în direct și folosește cele două exemple de mai sus. Nu trebuie să cunoști franceza sau să instalezi o bibliotecă: propoziția engleză spune că se așteaptă ca un bărbat bogat și necăsătorit să-și dorească o soție. Pasajul din 1932 continuă descriind vecinii care îl consideră un posibil soț pentru fiicele lor. Acest context te ajută să discuți despre sens, dar lungimea singură nu indică acuratețea sau tonul. Apoi gândește-te la următoarele:
+
+- Ce idei din propoziția engleză apar în fiecare exemplu? Ce idee suplimentară apare în pasajul din 1932?
+- Cum afectează contextul adăugat sensul și acuratețea?
+- Ce poți observa în privința lungimii și a formulării? Ce aprecieri despre sensul exact sau ton ar necesita cunoașterea limbii franceze?
+- Adăugarea de detalii face automat ca o traducere să fie mai bună? De ce da sau de ce nu?
+
+✅ Dacă traducerea în direct este disponibilă, încearcă și alte propoziții. Compară rezultatele cu exemplele oferite și discută când ar putea fi utile diferite alegeri de traducere.
 
 ## Analiza sentimentelor
 
-Un alt domeniu în care învățarea automată poate funcționa foarte bine este analiza sentimentelor. O abordare non-ML a sentimentului este identificarea cuvintelor și frazelor care sunt 'pozitive' și 'negative'. Apoi, dat fiind un nou text, se calculează valoarea totală a cuvintelor pozitive, negative și neutre pentru a identifica sentimentul general. 
+Un alt domeniu în care învățarea automată poate funcționa foarte bine este analiza sentimentelor. O abordare a sentimentelor care nu folosește ML constă în identificarea cuvintelor și expresiilor „pozitive” și „negative”. Apoi, pentru un text nou, se calculează valoarea totală a cuvintelor pozitive, negative și neutre pentru a identifica sentimentul general. 
 
-Această abordare poate fi ușor păcălită, așa cum ai văzut în sarcina Marvin - propoziția `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` este o propoziție sarcastică, cu sentiment negativ, dar algoritmul simplu detectează 'great', 'wonderful', 'glad' ca pozitive și 'waste', 'lost' și 'dark' ca negative. Sentimentul general este influențat de aceste cuvinte contradictorii.
+Această abordare poate fi ușor păcălită, după cum ai văzut în sarcina despre Marvin — propoziția `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` exprimă sarcasm și un sentiment negativ, dar algoritmul simplu detectează „grozav”, „minunat” și „bucuros” ca pozitive, iar „risipă”, „pierdut” și „întunecat” ca negative. Sentimentul general este influențat de aceste cuvinte contradictorii.
 
-✅ Oprește-te un moment și gândește-te cum transmitem sarcasmul ca vorbitori umani. Inflecția tonului joacă un rol important. Încearcă să spui fraza "Well, that film was awesome" în moduri diferite pentru a descoperi cum vocea ta transmite sensul.
+✅ Oprește-te o clipă și gândește-te cum transmitem sarcasmul atunci când vorbim. Intonația joacă un rol important. Încearcă să rostești expresia „Ei bine, filmul acela a fost grozav” în moduri diferite și observă cum transmite vocea ta sensul.
 
 ### Abordări ML
 
-Abordarea ML ar fi să aduni manual texte negative și pozitive - tweet-uri, recenzii de filme sau orice altceva unde omul a dat un scor *și* o opinie scrisă. Apoi, tehnicile NLP pot fi aplicate opiniilor și scorurilor, astfel încât să apară modele (de exemplu, recenziile pozitive ale filmelor tind să aibă fraza 'Oscar worthy' mai mult decât recenziile negative ale filmelor, sau recenziile pozitive ale restaurantelor spun 'gourmet' mult mai des decât 'disgusting').
+Abordarea ML ar presupune colectarea manuală a unor texte negative și pozitive — postări pe Twitter, recenzii de filme sau orice altceva căruia oamenii i-au dat un punctaj *și* o opinie scrisă. Apoi se pot aplica tehnici NLP opiniilor și punctajelor, astfel încât să apară tipare (de exemplu, recenziile pozitive de filme conțin mai des expresia „demn de Oscar” decât cele negative, iar recenziile pozitive ale restaurantelor folosesc mult mai des cuvântul „rafinat” decât „dezgustător”).
 
-> ⚖️ **Exemplu**: Dacă ai lucra în biroul unui politician și s-ar dezbate o nouă lege, alegătorii ar putea scrie biroului cu e-mailuri de susținere sau e-mailuri împotriva legii respective. Să presupunem că ești însărcinat să citești e-mailurile și să le sortezi în 2 grămezi, *pentru* și *împotrivă*. Dacă ar fi multe e-mailuri, ai putea fi copleșit încercând să le citești pe toate. Nu ar fi minunat dacă un bot ar putea să le citească pe toate pentru tine, să le înțeleagă și să îți spună în ce grămadă aparține fiecare e-mail? 
+> ⚖️ **Exemplu**: Dacă ai lucra în biroul unui politician și s-ar dezbate o lege nouă, alegătorii ar putea trimite biroului e-mailuri în favoarea sau împotriva legii. Să presupunem că ți s-a cerut să citești e-mailurile și să le sortezi în două grămezi, *în favoarea* și *împotrivă*. Dacă ar fi multe e-mailuri, te-ai putea simți copleșit încercând să le citești pe toate. N-ar fi bine dacă un bot le-ar putea citi pe toate în locul tău, le-ar putea înțelege și ți-ar spune în care grămadă se încadrează fiecare e-mail? 
 > 
-> O modalitate de a realiza acest lucru este să folosești învățarea automată. Ai antrena modelul cu o parte din e-mailurile *împotrivă* și o parte din e-mailurile *pentru*. Modelul ar tinde să asocieze fraze și cuvinte cu partea împotrivă și partea pentru, *dar nu ar înțelege niciunul dintre conținuturi*, doar că anumite cuvinte și modele erau mai susceptibile să apară într-un e-mail *împotrivă* sau *pentru*. Ai putea să-l testezi cu câteva e-mailuri pe care nu le-ai folosit pentru a antrena modelul și să vezi dacă ajunge la aceeași concluzie ca tine. Apoi, odată ce ești mulțumit de acuratețea modelului, ai putea procesa e-mailurile viitoare fără a fi nevoie să le citești pe fiecare.
+> O modalitate de a realiza acest lucru este să folosești învățarea automată. Ai antrena modelul cu o parte dintre *mesajele de opoziție* și o parte dintre *mesajele de susținere* . Modelul ar tinde să asocieze expresii și cuvinte cu opoziția și cu susținerea, *dar nu ar înțelege conținutul*, ci doar că anumite cuvinte și tipare sunt mai susceptibile să apară într-un mesaj *de opoziție* sau într-un mesaj *de susținere* . Ai putea să-l testezi cu e-mailuri pe care nu le-ai folosit la antrenarea modelului și să vezi dacă ajunge la aceeași concluzie ca tine. Apoi, când ești mulțumit de acuratețea modelului, ai putea procesa e-mailurile viitoare fără să fie nevoie să le citești pe fiecare.
 
 ✅ Acest proces seamănă cu procesele pe care le-ai folosit în lecțiile anterioare?
 
-## Exercițiu - propoziții sentimentale
+## Exercițiu – propoziții cu sentiment
 
-Sentimentul este măsurat cu o *polaritate* de -1 la 1, ceea ce înseamnă că -1 este cel mai negativ sentiment, iar 1 este cel mai pozitiv. Sentimentul este de asemenea măsurat cu un scor de 0 - 1 pentru obiectivitate (0) și subiectivitate (1).
+Sentimentul este măsurat printr-o *polaritate* de la -1 la 1, unde -1 indică cel mai negativ sentiment, iar 1 cel mai pozitiv. Sentimentul este măsurat și printr-un scor de la 0 la 1 pentru obiectivitate (0) și subiectivitate (1).
 
-Aruncă o altă privire la *Mândrie și Prejudecată* de Jane Austen. Textul este disponibil aici la [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Exemplul de mai jos arată un scurt program care analizează sentimentul primelor și ultimelor propoziții din carte și afișează polaritatea sentimentului și scorul de subiectivitate/obiectivitate.
+Aruncă din nou o privire asupra romanului lui Jane Austen *Mândrie și prejudecată*. Textul este disponibil aici, la [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Exemplul de mai jos prezintă un program scurt care analizează sentimentul primei și ultimei propoziții din carte și afișează polaritatea și subiectivitatea sentimentului/și scorul de obiectivitate.
 
-Ar trebui să folosești biblioteca `TextBlob` (descrisă mai sus) pentru a determina `sentimentul` (nu trebuie să scrii propriul calculator de sentiment) în următoarea sarcină.
+Acest exercițiu rulează local cu TextBlob, inclus în [cerințele cursului](../../../../requirements.txt). Dacă faci doar acest exercițiu, instalează-l cu `python -m pip install textblob` în mediul tău activ. Nu ai nevoie să descarci cartea și nici `deep-translator` să calculezi scorul acestor două propoziții.
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Vezi următorul output:
+Citește valorile `polarity` și `subjectivity` afișate lângă fiecare propoziție. Care propoziție este evaluată de TextBlob ca fiind mai pozitivă? Compară alegerea cu felul în care interpretezi cuvintele *noroc* și *cea mai caldă recunoștință*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## Provocare – verifică polaritatea sentimentului
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
-
-## Provocare - verifică polaritatea sentimentului
-
-Sarcina ta este să determini, folosind polaritatea sentimentului, dacă *Mândrie și Prejudecată* are mai multe propoziții absolut pozitive decât absolut negative. Pentru această sarcină, poți presupune că un scor de polaritate de 1 sau -1 este absolut pozitiv sau negativ, respectiv.
+Sarcina ta este să determini, folosind polaritatea sentimentului, dacă *Mândrie și prejudecată* conține mai multe propoziții absolut pozitive decât absolut negative. Pentru această sarcină, poți presupune că un scor de polaritate de 1 sau -1 indică un sentiment absolut pozitiv, respectiv negativ.
 
 **Pași:**
 
-1. Descarcă o [copie a Mândrie și Prejudecată](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) de la Project Gutenberg ca fișier .txt. Elimină metadatele de la începutul și sfârșitul fișierului, lăsând doar textul original
-2. Deschide fișierul în Python și extrage conținutul ca șir
-3. Creează un TextBlob folosind șirul cărții
-4. Analizează fiecare propoziție din carte într-un loop
-   1. Dacă polaritatea este 1 sau -1, stochează propoziția într-un array sau listă de mesaje pozitive sau negative
-5. La final, afișează toate propozițiile pozitive și negative (separat) și numărul fiecăreia.
+1. Alege **Text simplu UTF-8** de pe [pagina cărții de pe Project Gutenberg](https://www.gutenberg.org/ebooks/1342). Salveaz-o ca `pride.txt` lângă notebookul pe care îl vei rula. Elimină metadatele de la început și de la sfârșit, păstrând doar textul cărții. Pentru acest exercițiu care folosește întreaga carte, TextBlob are nevoie și de tokenizerul de propoziții în engleză din NLTK: rulează `python -m nltk.downloader punkt_tab` o dată în mediul tău activ.
+2. Deschide fișierul în Python și extrage conținutul ca șir de caractere
+3. Creează un TextBlob folosind șirul care conține cartea
+4. Analizează fiecare propoziție din carte într-o buclă
+   1. Dacă polaritatea este 1 sau -1, stochează propoziția într-un tablou sau într-o listă de mesaje pozitive sau negative
+5. La final, afișează toate propozițiile pozitive și negative (separat) precum și numărul fiecăreia.
 
-Iată o [soluție](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
+Iată un exemplu de [soluție](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
-✅ Verificare cunoștințe
+✅ Verificarea cunoștințelor
 
-1. Sentimentul se bazează pe cuvintele folosite în propoziție, dar codul *înțelege* cuvintele?
-2. Crezi că polaritatea sentimentului este exactă, sau cu alte cuvinte, *ești de acord* cu scorurile?
-   1. În special, ești de acord sau nu cu polaritatea absolut **pozitivă** a următoarelor propoziții?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. Sentimentul se bazează pe cuvintele folosite în propoziție, dar oare codul *înțelege* cuvintele?
+2. Crezi că polaritatea sentimentului este exactă sau, cu alte cuvinte, *ești de acord* cu scorurile?
+   1. Mai ales, ești de acord sau nu cu polaritatea absolut **pozitivă** a următoarelor propoziții?
+      * „Ce tată minunat aveți, fetelor!”, spuse ea după ce ușa se închise.
+      * „Presupun că ți-ai încheiat examinarea domnului Darcy”, spuse domnișoara Bingley; „și, te rog, care este rezultatul?” „Sunt pe deplin convinsă că domnul Darcy nu are niciun defect.”
+      * Cât de minunat se întâmplă astfel de lucruri!
+      * Detest din tot sufletul astfel de lucruri.
+      * Charlotte este, fără îndoială, o gospodină excelentă.
+      * „Este într-adevăr încântător”!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. Următoarele 3 propoziții au fost evaluate cu un sentiment absolut pozitiv, dar la o lectură atentă, ele nu sunt propoziții pozitive. De ce analiza sentimentului a considerat că sunt propoziții pozitive?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Ești de acord sau nu cu polaritatea absolut **negativă** a următoarelor propoziții?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. Următoarele 3 propoziții au primit un scor de sentiment absolut pozitiv, dar, la o lectură atentă, nu sunt propoziții pozitive. De ce a considerat analiza sentimentului că sunt pozitive?
+      * Mă voi bucura nespus când șederea lui la Netherfield se va încheia!” „Aș vrea să pot spune ceva ca să te consolez”, a răspuns Elizabeth; „dar este cu totul în afara puterilor mele.
+      * Dacă aș putea doar să te văd fericită!
+      * Suferința noastră, draga mea Lizzy, este foarte mare.
+   3. Ești de acord sau nu cu caracterul absolut **negativ** al polarității următoarelor propoziții?
+      - Toată lumea este dezgustată de mândria lui.
+      - „Aș vrea să știu cum se poartă printre străini.” „Atunci vei auzi — dar pregătește-te pentru ceva foarte îngrozitor.”
+      - Pauza i s-a părut îngrozitoare lui Elizabeth.
+      - Ar fi îngrozitor!
 
-✅ Orice pasionat de Jane Austen va înțelege că ea folosește adesea cărțile sale pentru a critica aspectele mai ridicole ale societății engleze din perioada Regenței. Elizabeth Bennett, personajul principal din *Mândrie și Prejudecată*, este un observator social atent (la fel ca autoarea) și limbajul ei este adesea puternic nuanțat. Chiar și Mr. Darcy (interesul romantic din poveste) observă utilizarea jucăușă și ironică a limbajului de către Elizabeth: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ Orice admirator al lui Jane Austen va înțelege că ea își folosește adesea cărțile pentru a critica aspectele mai ridicole ale societății engleze din perioada Regenței. Elizabeth Bennett, personajul principal din *Mândrie și prejudecată*, este o observatoare socială perspicace (ca autoarea) iar limbajul ei este adesea bogat în nuanțe. Chiar și dl. Darcy (personajul de care se îndrăgostește în poveste) remarcă felul jucăuș și ironic în care Elizabeth folosește limbajul: „Am avut plăcerea să vă cunosc suficient de mult ca să știu că vă bucurați foarte mult când susțineți, din când în când, opinii care, de fapt, nu vă aparțin.”
 
 ---
 
 ## 🚀Provocare
 
-Poți face Marvin și mai bun prin extragerea altor caracteristici din inputul utilizatorului?
+Poți îmbunătăți și mai mult Marvin extrăgând alte caracteristici din datele introduse de utilizator?
 
-## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Test după prelegere](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## Recapitulare și auto-studiu
-Există multe modalități de a extrage sentimentul din text. Gândește-te la aplicațiile de afaceri care ar putea folosi această tehnică. Reflectează asupra modului în care aceasta poate da greș. Citește mai multe despre sisteme sofisticate, pregătite pentru întreprinderi, care analizează sentimentul, cum ar fi [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Testează câteva dintre propozițiile din Mândrie și Prejudecată de mai sus și vezi dacă poate detecta nuanțele.
+## Recapitulare și studiu individual
 
-## Temă
+Există multe modalități de a estima sentimentul unui text. Gândiți-vă la aplicații de afaceri care ar putea folosi această tehnică și la felul în care ar putea da greș. Revedeți exemplele din *Mândrie și prejudecată* de mai sus: ce context sau nuanță nu surprinde un scor bazat pe cuvinte?
+
+## Temă 
 
 [Licență poetică](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți de faptul că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
