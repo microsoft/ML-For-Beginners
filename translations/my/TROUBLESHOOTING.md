@@ -1,35 +1,35 @@
-# ပြဿနာဖြေရှင်းလမ်းညွှန်
+# ပြဿနာဖြေရှင်းခြင်း လမ်းညွှန်
 
-ဤလမ်းညွှန်သည် Machine Learning for Beginners သင်ခန်းစာများနှင့်အလုပ်လုပ်နေစဉ်တွင် ကြုံတွေ့ရသော ပုံမှန်ပြဿနာများကို ဖြေရှင်းရန် ကူညီပေးပါသည်။ ဤနေရာတွင် ဖြေရှင်းချက်မတွေ့ပါက [Discord Discussions](https://aka.ms/foundry/discord) သို့မဟုတ် [open an issue](https://github.com/microsoft/ML-For-Beginners/issues) တွင် စစ်ဆေးပါ။
+ဤလမ်းညွှန်သည် Machine Learning for Beginners သင်ရိုးညွှန်းတမ်းကို အသုံးပြုရာတွင် ကြုံတွေ့ရလေ့ရှိသော ပြဿနာများကို ဖြေရှင်းနိုင်ရန် ကူညီပေးပါသည်။ ဤနေရာတွင် ဖြေရှင်းနည်းကို မတွေ့ပါက၊ ကျွန်ုပ်တို့၏ [Discord ဆွေးနွေးမှုများ](https://aka.ms/foundry/discord) သို့မဟုတ် [ပြဿနာတစ်ခု တင်ပြပါ](https://github.com/microsoft/ML-For-Beginners/issues).
 
-## အကြောင်းအရာများဇယား
+## မာတိကာ
 
-- [Installation Issues](../..)
-- [Jupyter Notebook Issues](../..)
-- [Python Package Issues](../..)
-- [R Environment Issues](../..)
-- [Quiz Application Issues](../..)
-- [Data and File Path Issues](../..)
-- [Common Error Messages](../..)
-- [Performance Issues](../..)
-- [Environment and Configuration](../..)
+- [တပ်ဆင်ခြင်းဆိုင်ရာ ပြဿနာများ](#installation-issues)
+- [Jupyter Notebook ဆိုင်ရာ ပြဿနာများ](#jupyter-notebook-issues)
+- [Python ပက်ကေ့ချ်ဆိုင်ရာ ပြဿနာများ](#python-package-issues)
+- [R ပတ်ဝန်းကျင်ဆိုင်ရာ ပြဿနာများ](#r-environment-issues)
+- [မေးခွန်းလွှာအက်ပ်ဆိုင်ရာ ပြဿနာများ](#quiz-application-issues)
+- [ဒေတာနှင့် ဖိုင်လမ်းကြောင်းဆိုင်ရာ ပြဿနာများ](#data-and-file-path-issues)
+- [အဖြစ်များသော အမှားသတင်းစကားများ](#common-error-messages)
+- [စွမ်းဆောင်ရည်ဆိုင်ရာ ပြဿနာများ](#performance-issues)
+- [ပတ်ဝန်းကျင်နှင့် ဖွဲ့စည်းပုံသတ်မှတ်ခြင်း](#environment-and-configuration)
 
 ---
 
-## Installation Issues
+## တပ်ဆင်ခြင်းဆိုင်ရာ ပြဿနာများ
 
-### Python Installation
+### Python တပ်ဆင်ခြင်း
 
 **ပြဿနာ**: `python: command not found`
 
-**ဖြေရှင်းချက်**:
-1. [python.org](https://www.python.org/downloads/) မှ Python 3.8 သို့မဟုတ် အထက်ကို ထည့်သွင်းပါ။
-2. ထည့်သွင်းမှုကို စစ်ဆေးပါ: `python --version` သို့မဟုတ် `python3 --version`
-3. macOS/Linux တွင် `python` အစား `python3` ကို အသုံးပြုရန် လိုအပ်နိုင်သည်။
+**ဖြေရှင်းနည်း**:
+1. Python 3.11 သို့မဟုတ် ၎င်းထက်မြင့်သော ဗားရှင်းကို [python.org](https://www.python.org/downloads/)
+2. မှ တပ်ဆင်ပါ။ တပ်ဆင်မှုကို စစ်ဆေးရန်: `python --version` သို့မဟုတ် `python3 --version`
+3. macOS/Linux တွင် `python3` ကို အသုံးပြုရန် လိုအပ်နိုင်သည်။ `python`
 
-**ပြဿနာ**: Python ဗားရှင်းများစွာကြောင့် အကျိုးသက်ရောက်မှုရှိခြင်း
+**ပြဿနာ**: Python ဗားရှင်းများစွာကြောင့် ပဋိပက္ခများ ဖြစ်ပေါ်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Use virtual environments to isolate projects
 python -m venv ml-env
@@ -41,25 +41,25 @@ ml-env\Scripts\activate
 source ml-env/bin/activate
 ```
 
-### Jupyter Installation
+### Jupyter တပ်ဆင်ခြင်း
 
 **ပြဿနာ**: `jupyter: command not found`
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**ပြဿနာ**: Jupyter ကို browser တွင် မဖွင့်နိုင်ခြင်း
+**ပြဿနာ**: Jupyter ကို ဘရောက်ဆာတွင် ဖွင့်မရခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Try specifying the browser
 jupyter notebook --browser=chrome
@@ -68,23 +68,24 @@ jupyter notebook --browser=chrome
 # Look for: http://localhost:8888/?token=...
 ```
 
-### R Installation
+### R တပ်ဆင်ခြင်း
 
-**ပြဿနာ**: R packages မထည့်သွင်းနိုင်ခြင်း
+**ပြဿနာ**: R ပက်ကေ့ချ်များကို တပ်ဆင်မရခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**ပြဿနာ**: IRkernel ကို Jupyter တွင် မရရှိနိုင်ခြင်း
+**ပြဿနာ**: Jupyter တွင် IRkernel မရရှိခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```r
 # In R console
 install.packages('IRkernel')
@@ -93,119 +94,121 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Jupyter Notebook Issues
+## Jupyter Notebook ဆိုင်ရာ ပြဿနာများ
 
-### Kernel Issues
+### Kernel ဆိုင်ရာ ပြဿနာများ
 
-**ပြဿနာ**: Kernel သေသွားခြင်း သို့မဟုတ် ပြန်စတင်ခြင်း
+**ပြဿနာ**: Kernel သည် အဆက်မပြတ် ရပ်တန့်ခြင်း သို့မဟုတ် ပြန်လည်စတင်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 1. Kernel ကို ပြန်စတင်ပါ: `Kernel → Restart`
-2. Output ကို ရှင်းပြီး ပြန်စတင်ပါ: `Kernel → Restart & Clear Output`
-3. memory ပြဿနာများကို စစ်ဆေးပါ ([Performance Issues](../..) ကို ကြည့်ပါ)
-4. ပြဿနာရှိ code ကို ရှာဖွေရန် cell များကို တစ်ခုချင်းစီ run လုပ်ပါ
+2. အထွက်ကို ရှင်းလင်းပြီး ပြန်စတင်ပါ: `Kernel → Restart & Clear Output`
+3. မှတ်ဉာဏ်ဆိုင်ရာ ပြဿနာများ ရှိမရှိ စစ်ဆေးပါ (ကို ကြည့်ပါ [စွမ်းဆောင်ရည်ဆိုင်ရာ ပြဿနာများ](#performance-issues))
+4. ပြဿနာဖြစ်စေသော ကုဒ်ကို ရှာဖွေရန် ဆဲလ်များကို တစ်ခုချင်းစီ လုပ်ဆောင်ကြည့်ပါ
 
-**ပြဿနာ**: မှားသော Python kernel ကို ရွေးချယ်ထားခြင်း
+**ပြဿနာ**: Python kernel မှားယွင်းစွာ ရွေးချယ်ထားခြင်း
 
-**ဖြေရှင်းချက်**:
-1. လက်ရှိ kernel ကို စစ်ဆေးပါ: `Kernel → Change Kernel`
+**ဖြေရှင်းနည်း**:
+1. လက်ရှိ kernel ကို စစ်ဆေးရန်: `Kernel → Change Kernel`
 2. မှန်ကန်သော Python ဗားရှင်းကို ရွေးချယ်ပါ
-3. Kernel မရှိပါက ထည့်သွင်းပါ:
+3. Kernel မရှိပါက ၎င်းကို ဖန်တီးပါ:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**ပြဿနာ**: Kernel မစတင်နိုင်ခြင်း
+**ပြဿနာ**: Kernel စတင်မရခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook Cell Issues
+### Notebook ဆဲလ်ဆိုင်ရာ ပြဿနာများ
 
-**ပြဿနာ**: Cell များ run လုပ်နေသော်လည်း output မပေါ်ခြင်း
+**ပြဿနာ**: ဆဲလ်များ လုပ်ဆောင်နေသော်လည်း အထွက် မပေါ်ခြင်း
 
-**ဖြေရှင်းချက်**:
-1. Cell သည် run လုပ်နေဆဲဖြစ်ကြောင်း စစ်ဆေးပါ (`[*]` indicator ကို ကြည့်ပါ)
-2. Kernel ကို ပြန်စတင်ပြီး Cell အားလုံးကို run လုပ်ပါ: `Kernel → Restart & Run All`
-3. Browser console တွင် JavaScript error များကို စစ်ဆေးပါ (F12)
+**ဖြေရှင်းနည်း**:
+1. ဆဲလ်သည် လုပ်ဆောင်နေဆဲ ဟုတ်မဟုတ် စစ်ဆေးပါ (ကို ရှာကြည့်ပါ `[*]` ညွှန်ပြချက်)
+2. Kernel ကို ပြန်စတင်ပြီး ဆဲလ်အားလုံးကို လုပ်ဆောင်ပါ: `Kernel → Restart & Run All`
+3. JavaScript အမှားများရှိမရှိ ဘရောက်ဆာ ကွန်ဆိုးလ်ကို စစ်ဆေးပါ (F12)
 
-**ပြဿနာ**: "Run" ကို click လုပ်သောအခါ Cell မ run လုပ်နိုင်ခြင်း
+**ပြဿနာ**: ဆဲလ်များကို လုပ်ဆောင်မရခြင်း — "Run" ကို နှိပ်သော်လည်း တုံ့ပြန်မှုမရှိခြင်း
 
-**ဖြေရှင်းချက်**:
-1. Jupyter server သည် terminal တွင် run လုပ်နေဆဲဖြစ်ကြောင်း စစ်ဆေးပါ
-2. Browser page ကို refresh လုပ်ပါ
+**ဖြေရှင်းနည်း**:
+1. Jupyter ဆာဗာသည် terminal တွင် ဆက်လက်လည်ပတ်နေသေးသလား စစ်ဆေးပါ
+2. ဘရောက်ဆာစာမျက်နှာကို ပြန်လည်ဖွင့်ပါ
 3. Notebook ကို ပိတ်ပြီး ပြန်ဖွင့်ပါ
-4. Jupyter server ကို ပြန်စတင်ပါ
+4. Jupyter ဆာဗာကို ပြန်စတင်ပါ
 
 ---
 
-## Python Package Issues
+## Python ပက်ကေ့ချ်ဆိုင်ရာ ပြဿနာများ
 
-### Import Errors
+### တင်သွင်းမှုဆိုင်ရာ အမှားများ
 
 **ပြဿနာ**: `ModuleNotFoundError: No module named 'sklearn'`
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **ပြဿနာ**: `ImportError: cannot import name 'X' from 'sklearn'`
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### Version Conflicts
+### ဗားရှင်း ပဋိပက္ခများ
 
-**ပြဿနာ**: Package version မတူညီမှု error များ
+**ပြဿနာ**: ပက်ကေ့ချ်ဗားရှင်း မကိုက်ညီမှု အမှားများ
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Create a new virtual environment
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**ပြဿနာ**: `pip install` သည် permission error များဖြင့် မအောင်မြင်ခြင်း
+**ပြဿနာ**: `pip install` ခွင့်ပြုချက်ဆိုင်ရာ အမှားများကြောင့် မအောင်မြင်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Data Loading Issues
+### ဒေတာဖတ်ယူခြင်းဆိုင်ရာ ပြဿနာများ
 
-**ပြဿနာ**: CSV ဖိုင်များကို load လုပ်သောအခါ `FileNotFoundError`
+**ပြဿနာ**: `FileNotFoundError` CSV ဖိုင်များကို ဖတ်သည့်အခါ
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```python
 import os
 # Check current working directory
@@ -220,13 +223,13 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## R Environment Issues
+## R ပတ်ဝန်းကျင်ဆိုင်ရာ ပြဿနာများ
 
-### Package Installation
+### ပက်ကေ့ချ် တပ်ဆင်ခြင်း
 
-**ပြဿနာ**: Package installation သည် compilation error များဖြင့် မအောင်မြင်ခြင်း
+**ပြဿနာ**: စုစည်းမှုဆိုင်ရာ အမှားများကြောင့် ပက်ကေ့ချ် တပ်ဆင်မှု မအောင်မြင်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```r
 # Install binary version (Windows/macOS)
 install.packages("package-name", type = "binary")
@@ -240,46 +243,42 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**ပြဿနာ**: `tidyverse` မထည့်သွင်းနိုင်ခြင်း
+**ပြဿနာ**: `tidyverse` တပ်ဆင်မရခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### RMarkdown Issues
+### RMarkdown ဆိုင်ရာ ပြဿနာများ
 
-**ပြဿနာ**: RMarkdown မ render လုပ်နိုင်ခြင်း
+**ပြဿနာ**: RMarkdown ကို render လုပ်မရခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Quiz Application Issues
+## မေးခွန်းလွှာအက်ပ်ဆိုင်ရာ ပြဿနာများ
 
-### Build and Installation
+### တည်ဆောက်ခြင်းနှင့် တပ်ဆင်ခြင်း
 
 **ပြဿနာ**: `npm install` မအောင်မြင်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Clear npm cache
 npm cache clean --force
@@ -294,9 +293,9 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**ပြဿနာ**: Port 8080 သည် အသုံးပြုနေပြီးဖြစ်ခြင်း
+**ပြဿနာ**: Port 8080 ကို အသုံးပြုနေပြီးဖြစ်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Use different port
 npm run serve -- --port 8081
@@ -310,11 +309,11 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Build Errors
+### တည်ဆောက်မှုဆိုင်ရာ အမှားများ
 
 **ပြဿနာ**: `npm run build` မအောင်မြင်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Check Node.js version (should be 14+)
 node --version
@@ -326,9 +325,9 @@ npm install
 npm run build
 ```
 
-**ပြဿနာ**: Linting error များကြောင့် build မလုပ်နိုင်ခြင်း
+**ပြဿနာ**: တည်ဆောက်မှုကို တားဆီးနေသော Linting အမှားများ
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Fix auto-fixable issues
 npm run lint -- --fix
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## Data and File Path Issues
+## ဒေတာနှင့် ဖိုင်လမ်းကြောင်းဆိုင်ရာ ပြဿနာများ
 
-### Path Problems
+### လမ်းကြောင်းဆိုင်ရာ ပြဿနာများ
 
-**ပြဿနာ**: Notebook များ run လုပ်သောအခါ data ဖိုင်များ မတွေ့ရှိခြင်း
+**ပြဿနာ**: Notebook များကို လုပ်ဆောင်သည့်အခါ ဒေတာဖိုင်များကို ရှာမတွေ့ခြင်း
 
-**ဖြေရှင်းချက်**:
-1. **Notebook များကို ၎င်းတို့ရှိသော directory မှ run လုပ်ပါ**
+**ဖြေရှင်းနည်း**:
+1. **Notebook များကို ၎င်းတို့ရှိရာ လမ်းညွှန်မှ အမြဲတမ်း လုပ်ဆောင်ပါ**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **Code တွင် relative path များကို စစ်ဆေးပါ**
+2. **ကုဒ်အတွင်းရှိ relative path များကို စစ်ဆေးပါ**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -367,27 +366,27 @@ npm run lint -- --fix
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### Missing Data Files
+### ပျောက်ဆုံးနေသော ဒေတာဖိုင်များ
 
-**ပြဿနာ**: Dataset ဖိုင်များ မရှိခြင်း
+**ပြဿနာ**: ဒေတာအစုဖိုင်များ ပျောက်ဆုံးနေခြင်း
 
-**ဖြေရှင်းချက်**:
-1. Data သည် repository တွင် ရှိသင့်ကြောင်း စစ်ဆေးပါ - dataset များအများစုကို ထည့်သွင်းထားသည်။
-2. အချို့သော သင်ခန်းစာများတွင် data ကို download လုပ်ရန် လိုအပ်နိုင်သည် - lesson README ကို စစ်ဆေးပါ။
-3. နောက်ဆုံး update များကို pull လုပ်ထားကြောင်း သေချာပါ:
+**ဖြေရှင်းနည်း**:
+1. ဒေတာများကို repository ထဲတွင် ရှိသင့်မရှိ စစ်ဆေးပါ — ဒေတာအစုအများစုကို ထည့်သွင်းထားပါသည်
+2. သင်ခန်းစာအချို့တွင် ဒေတာကို ဒေါင်းလုဒ်လုပ်ရန် လိုအပ်နိုင်သည် — သင်ခန်းစာ README ကို စစ်ဆေးပါ
+3. နောက်ဆုံးပြင်ဆင်ချက်များကို ရယူထားကြောင်း သေချာပါစေ:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## Common Error Messages
+## အဖြစ်များသော အမှားသတင်းစကားများ
 
-### Memory Errors
+### မှတ်ဉာဏ်ဆိုင်ရာ အမှားများ
 
-**Error**: `MemoryError` သို့မဟုတ် kernel သေသွားခြင်း
+**အမှား**: `MemoryError` သို့မဟုတ် ဒေတာကို လုပ်ဆောင်နေစဉ် kernel ရပ်တန့်သွားခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```python
 # Load data in chunks
 for chunk in pd.read_csv('large_file.csv', chunksize=10000):
@@ -402,11 +401,11 @@ import gc
 gc.collect()
 ```
 
-### Convergence Warnings
+### ပေါင်းစည်းမှုဆိုင်ရာ သတိပေးချက်များ
 
-**Warning**: `ConvergenceWarning: Maximum number of iterations reached`
+**သတိပေးချက်**: `ConvergenceWarning: Maximum number of iterations reached`
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```python
 from sklearn.linear_model import LogisticRegression
 
@@ -419,11 +418,11 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Plotting Issues
+### ပုံဆွဲခြင်းဆိုင်ရာ ပြဿနာများ
 
-**ပြဿနာ**: Jupyter တွင် plot မပေါ်ခြင်း
+**ပြဿနာ**: Jupyter တွင် ပုံများ မပေါ်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```python
 # Enable inline plotting
 %matplotlib inline
@@ -436,22 +435,22 @@ plt.plot(data)
 plt.show()
 ```
 
-**ပြဿနာ**: Seaborn plot များကွဲပြားခြင်း သို့မဟုတ် error ပေးခြင်း
+**ပြဿနာ**: Seaborn ပုံများသည် ကွဲပြားစွာ ပေါ်လာခြင်း သို့မဟုတ် အမှားများ ဖြစ်ပေါ်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Unicode/Encoding Errors
+### ယူနီကုဒ်/ကုဒ်ပြောင်းလဲမှုဆိုင်ရာ အမှားများ
 
-**ပြဿနာ**: ဖိုင်များကို ဖတ်သောအခါ `UnicodeDecodeError`
+**ပြဿနာ**: `UnicodeDecodeError` ဖိုင်များကို ဖတ်သည့်အခါ
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```python
 # Specify encoding explicitly
 df = pd.read_csv('file.csv', encoding='utf-8')
@@ -465,31 +464,31 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ---
 
-## Performance Issues
+## စွမ်းဆောင်ရည်ဆိုင်ရာ ပြဿနာများ
 
-### Slow Notebook Execution
+### Notebook လုပ်ဆောင်မှု နှေးကွေးခြင်း
 
-**ပြဿနာ**: Notebook များ run လုပ်ရန် အလွန်နှေးကွေးခြင်း
+**ပြဿနာ**: Notebook များ လုပ်ဆောင်ရန် အလွန်နှေးခြင်း
 
-**ဖြေရှင်းချက်**:
-1. **Memory ကို လွတ်လပ်စေရန် Kernel ကို ပြန်စတင်ပါ**: `Kernel → Restart`
-2. **အသုံးမပြုသော notebook များကို ပိတ်ပါ** memory ကို လွတ်လပ်စေရန်
-3. **စမ်းသပ်ရန် data sample များကို သေးငယ်သောအတိုင်း အသုံးပြုပါ**:
+**ဖြေရှင်းနည်း**:
+1. **မှတ်ဉာဏ်ကို လွတ်စေရန် kernel ကို ပြန်စတင်ပါ**: `Kernel → Restart`
+2. **အသုံးမပြုသော notebook များကို ပိတ်ပါ** အရင်းအမြစ်များကို လွတ်စေရန်
+3. **စမ်းသပ်ရာတွင် ဒေတာနမူနာ အသေးများကို အသုံးပြုပါ**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Code ကို profile လုပ်ပါ** bottleneck များကို ရှာဖွေရန်:
+4. **သင့်ကုဒ်၏ စွမ်းဆောင်ရည်ကို စိစစ်ပါ** နှေးကွေးစေသော အပိုင်းများကို ရှာဖွေရန်:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### High Memory Usage
+### မှတ်ဉာဏ် အသုံးပြုမှု မြင့်မားခြင်း
 
-**ပြဿနာ**: System memory မလုံလောက်ခြင်း
+**ပြဿနာ**: စနစ်၏ မှတ်ဉာဏ် ကုန်ခါနီးဖြစ်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```python
 # Check memory usage
 df.info(memory_usage='deep')
@@ -507,13 +506,13 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## Environment and Configuration
+## ပတ်ဝန်းကျင်နှင့် ဖွဲ့စည်းပုံသတ်မှတ်ခြင်း
 
-### Virtual Environment Issues
+### Virtual environment ဆိုင်ရာ ပြဿနာများ
 
-**ပြဿနာ**: Virtual environment မ activate လုပ်နိုင်ခြင်း
+**ပြဿနာ**: Virtual environment ကို အသက်သွင်းမရခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Windows
 python -m venv venv
@@ -527,23 +526,23 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**ပြဿနာ**: Package များကို ထည့်သွင်းထားသော်လည်း notebook တွင် မတွေ့ရှိခြင်း
+**ပြဿနာ**: ပက်ကေ့ချ်များ တပ်ဆင်ပြီးသော်လည်း notebook တွင် ရှာမတွေ့ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### Git Issues
+### Git ဆိုင်ရာ ပြဿနာများ
 
-**ပြဿနာ**: နောက်ဆုံး update များကို pull လုပ်၍ မရနိုင်ခြင်း - merge conflict
+**ပြဿနာ**: နောက်ဆုံးပြင်ဆင်ချက်များကို ဆွဲယူမရခြင်း — merge conflict များ ဖြစ်ပေါ်ခြင်း
 
-**ဖြေရှင်းချက်**:
+**ဖြေရှင်းနည်း**:
 ```bash
 # Stash your changes
 git stash
@@ -559,43 +558,45 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### VS Code Integration
+### VS Code နှင့် ပေါင်းစည်းအသုံးပြုခြင်း
 
-**ပြဿနာ**: Jupyter notebook များကို VS Code တွင် မဖွင့်နိုင်ခြင်း
+**ပြဿနာ**: VS Code တွင် Jupyter notebook များကို ဖွင့်မရခြင်း
 
-**ဖြေရှင်းချက်**:
-1. VS Code တွင် Python extension ကို ထည့်သွင်းပါ
-2. VS Code တွင် Jupyter extension ကို ထည့်သွင်းပါ
+**ဖြေရှင်းနည်း**:
+1. VS Code တွင် Python extension ကို တပ်ဆင်ပါ
+2. VS Code တွင် Jupyter extension ကို တပ်ဆင်ပါ
 3. မှန်ကန်သော Python interpreter ကို ရွေးချယ်ပါ: `Ctrl+Shift+P` → "Python: Select Interpreter"
 4. VS Code ကို ပြန်စတင်ပါ
 
 ---
 
-## အပိုဆောင်းအရင်းအမြစ်များ
+## ထပ်ဆောင်း အရင်းအမြစ်များ
 
-- **Discord Discussions**: [#ml-for-beginners channel တွင် မေးခွန်းများမေးပြီး ဖြေရှင်းချက်များမျှဝေပါ](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML for Beginners modules](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Video Tutorials**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
-- **Issue Tracker**: [Report bugs](https://github.com/microsoft/ML-For-Beginners/issues)
-
----
-
-## မသေချာသေးပါက?
-
-အထက်ပါ ဖြေရှင်းချက်များကို စမ်းသပ်ပြီး ပြဿနာများ ဆက်လက်ဖြစ်ပေါ်နေပါက-
-
-1. **ရှိပြီးသား issue များကို ရှာဖွေပါ**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Discord Discussions တွင် ဆွေးနွေးချက်များကို စစ်ဆေးပါ**: [Discord Discussions](https://aka.ms/foundry/discord)
-3. **Issue အသစ်တစ်ခုကို ဖွင့်ပါ**: အပါအဝင်-
-   - သင့် operating system နှင့် version
-   - Python/R version
-   - Error message (full traceback)
-   - ပြဿနာကို ပြန်လည်ဖြစ်ပေါ်စေသော လုပ်ဆောင်မှုများ
-   - သင်စမ်းသပ်ပြီးဖြစ်သောအရာများ
-
-ကျွန်ုပ်တို့ကူညီပေးပါမည်! 🚀
+- **Discord ဆွေးနွေးမှုများ**: [မေးခွန်းများ မေးမြန်းပြီး ဖြေရှင်းနည်းများကို မျှဝေရန် #ml-for-beginners ချန်နယ်တွင်](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [စတင်သူများအတွက် ML မော်ဂျူးများ](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **ဗီဒီယို သင်ခန်းစာများ**: [YouTube အစီအစဉ်](https://aka.ms/ml-beginners-videos)
+- **ပြဿနာခြေရာခံစနစ်**: [ချို့ယွင်းချက်များကို တင်ပြရန်](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+## ပြဿနာများ ဆက်လက်ရှိနေသေးပါသလား။
+
+အထက်ပါဖြေရှင်းနည်းများကို စမ်းကြည့်ပြီးနောက်တွင်လည်း ပြဿနာများ ကြုံတွေ့နေရပါက:
+
+1. **တင်ပြထားပြီးသော ပြဿနာများကို ရှာဖွေပါ**: [GitHub ပြဿနာများ](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Discord ရှိ ဆွေးနွေးမှုများကို စစ်ဆေးပါ**: [Discord ဆွေးနွေးမှုများ](https://aka.ms/foundry/discord)
+3. **ပြဿနာအသစ်တစ်ခု တင်ပြပါ**: အောက်ပါတို့ကို ထည့်သွင်းပါ:
+   - သင့်လည်ပတ်မှုစနစ်နှင့် ဗားရှင်း
+   - Python/R ဗားရှင်း
+   - အမှားသတင်းစကား (အမှားဖြစ်စဉ် အပြည့်အစုံ)
+   - ပြဿနာကို ပြန်လည်ဖြစ်ပေါ်စေသည့် အဆင့်များ
+   - သင် စမ်းကြည့်ပြီးသောအရာများ
+
+ကူညီပေးဖို့ ကျွန်ုပ်တို့ အသင့်ရှိပါတယ်! 🚀
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

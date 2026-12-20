@@ -1,26 +1,26 @@
-# Laiko eilučių prognozavimo įvadas
+# Įvadas į laiko eilučių prognozavimą
 
-Kas yra laiko eilučių prognozavimas? Tai yra būsimų įvykių numatymas analizuojant praeities tendencijas.
+Kas yra laiko eilučių prognozavimas? Tai būsimų įvykių numatymas analizuojant praeities tendencijas.
 
-## Regioninė tema: pasaulinis elektros vartojimas ✨
+## Regioninė tema: pasaulinis elektros energijos suvartojimas ✨
 
-Šiuose dviejuose pamokose būsite supažindinti su laiko eilučių prognozavimu, santykinai mažiau žinoma mašininio mokymosi sritimi, kuri vis dėlto yra labai vertinga pramonės ir verslo taikymuose bei kituose sektoriuose. Nors neuroniniai tinklai gali būti naudojami šių modelių naudingumui didinti, mes juos studijuosime klasikiniame mašininio mokymosi kontekste, nes modeliai padeda numatyti būsimą našumą remiantis praeitimi.
+Šiose dviejose pamokose susipažinsite su laiko eilučių prognozavimu – kiek mažiau žinoma, tačiau itin vertinga mašininio mokymosi sritimi, pritaikoma pramonėje, versle ir kitose srityse. Nors neuroniniai tinklai gali padidinti šių modelių naudingumą, juos nagrinėsime klasikinio mašininio mokymosi kontekste: modeliai padeda prognozuoti būsimus rezultatus remiantis praeities duomenimis.
 
-Mūsų regioninis dėmesys skiriamas pasauliniam elektros naudojimui, įdomi duomenų rinkinio tema, leidžianti mokytis prognozuojant būsimą elektros vartojimą remiantis praeities apkrovos modeliais. Matote, kaip tokio tipo prognozavimas gali būti itin naudingas verslo aplinkoje.
+Daugiausia dėmesio skirsime elektros energijos suvartojimui pasaulyje – įdomiam duomenų rinkiniui, kuris padės išmokti prognozuoti būsimą elektros energijos suvartojimą pagal ankstesnės apkrovos dėsningumus. Pamatysite, kaip tokios prognozės gali būti itin naudingos verslo aplinkoje.
 
-![electric grid](../../../translated_images/lt/electric-grid.0c21d5214db09ffa.webp)
+![elektros tinklas](../../../translated_images/lt/electric-grid.0c21d5214db09ffa.webp)
 
-Nuotrauka: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) elektros bokštų keliame Rajasthane [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Nuotrauka [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) – elektros perdavimo bokštų prie kelio Radžastane, paskelbta svetainėje [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Pamokos
 
-1. [Laiko eilučių prognozavimo įvadas](1-Introduction/README.md)
+1. [Įvadas į laiko eilučių prognozavimą](1-Introduction/README.md)
 2. [ARIMA laiko eilučių modelių kūrimas](2-ARIMA/README.md)
-3. [Vektorinės atramos regresoriaus kūrimas laiko eilučių prognozavimui](3-SVR/README.md)
+3. [Atraminiais vektoriais pagrįsto regresijos modelio kūrimas laiko eilučių prognozavimui](3-SVR/README.md)
 
-## Autoriai
+## Padėkos
 
-„Laiko eilučių prognozavimo įvadas“ buvo sukurtas ⚡️ kartu su [Francesca Lazzeri](https://twitter.com/frlazzeri) ir [Jen Looper](https://twitter.com/jenlooper). Užrašų knygelės pirmą kartą pasirodė internete [Azure „Giluminis mokymasis laiko eilutėms“ repozitorijoje](https://github.com/Azure/DeepLearningForTimeSeriesForecasting), originaliai parašyto Francesca Lazzeri. SVR pamoką parengė [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+„Įvadas į laiko eilučių prognozavimą“ parašė ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) ir [Jen Looper](https://twitter.com/jenlooper). Užrašinės pirmą kartą buvo paskelbtos internete [„Azure“ saugykloje „Deep Learning For Time Series“](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) kurią iš pradžių parašė Francesca Lazzeri. Pamoką apie SVR parašė [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

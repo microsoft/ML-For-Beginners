@@ -1,105 +1,105 @@
-# Įvadas į natūralios kalbos apdorojimą
+# Įvadas į natūraliosios kalbos apdorojimą
 
-Ši pamoka apima trumpą istoriją ir svarbias *natūralios kalbos apdorojimo* (NLP), kuris yra *kompiuterinės lingvistikos* posritis, sąvokas.
+Šioje pamokoje trumpai apžvelgiama istorija ir svarbios sąvokos, susijusios su *natūraliosios kalbos apdorojimu*, kompiuterinės lingvistikos *pokrypiu*.
 
-## [Prieš paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Įvadas
 
-NLP, kaip dažnai vadinama, yra viena geriausiai žinomų sričių, kuriose mašininis mokymasis buvo pritaikytas ir naudojamas gamybos programinėje įrangoje.
+NLP, kaip ji paprastai vadinama, yra viena žinomiausių sričių, kurioje mašininis mokymasis taikomas ir naudojamas gamybinėje programinėje įrangoje.
 
-✅ Ar galite pagalvoti apie programinę įrangą, kurią naudojate kasdien ir kurioje greičiausiai yra integruotas NLP? O kaip dėl jūsų teksto redagavimo programų ar mobiliųjų programėlių, kurias naudojate reguliariai?
+✅ Ar galite prisiminti programinę įrangą, kurią naudojate kasdien ir kurioje tikriausiai įdiegta NLP? O kaip dėl tekstų rengyklės ar mobiliųjų programėlių, kurias reguliariai naudojate?
 
-Jūs sužinosite apie:
+Sužinosite apie:
 
-- **Kalbų idėją**. Kaip kalbos vystėsi ir kokios buvo pagrindinės tyrimų sritys.
-- **Apibrėžimus ir sąvokas**. Taip pat sužinosite apibrėžimus ir sąvokas apie tai, kaip kompiuteriai apdoroja tekstą, įskaitant sintaksės analizę, gramatiką ir daiktavardžių bei veiksmažodžių identifikavimą. Šioje pamokoje yra keletas kodavimo užduočių, ir pristatomos kelios svarbios sąvokos, kurias vėliau išmoksite programuoti kitose pamokose.
+- **Kalbų sampratą**. Kaip vystėsi kalbos ir kokios buvo pagrindinės jų tyrimų sritys.
+- **Apibrėžtis ir sąvokas**. Taip pat sužinosite apibrėžtis ir sąvokas, susijusias su tekstų apdorojimu kompiuteriais, įskaitant sintaksinę analizę, gramatiką ir daiktavardžių bei veiksmažodžių atpažinimą. Šioje pamokoje bus kelios programavimo užduotys ir pristatytos kelios svarbios sąvokos, kurias išmoksite programuoti vėlesnėse pamokose.
 
 ## Kompiuterinė lingvistika
 
-Kompiuterinė lingvistika yra tyrimų ir plėtros sritis, kuri per daugelį dešimtmečių nagrinėjo, kaip kompiuteriai gali dirbti su kalbomis, jas suprasti, versti ir net komunikuoti. Natūralios kalbos apdorojimas (NLP) yra susijusi sritis, orientuota į tai, kaip kompiuteriai gali apdoroti „natūralias“, arba žmonių, kalbas.
+Kompiuterinė lingvistika – tai daugelį dešimtmečių vykdoma tyrimų ir plėtros sritis, nagrinėjanti, kaip kompiuteriai gali apdoroti kalbas ir net jas suprasti, versti bei jomis bendrauti. Natūraliosios kalbos apdorojimas (NLP) yra susijusi sritis, kurioje daugiausia dėmesio skiriama tam, kaip kompiuteriai apdoroja „natūralias“, arba žmonių, kalbas.
 
-### Pavyzdys - diktavimas telefonu
+### Pavyzdys – diktavimas telefonu
 
-Jei kada nors diktavote savo telefonui vietoj rašymo arba uždavėte klausimą virtualiam asistentui, jūsų kalba buvo konvertuota į tekstinę formą ir tada apdorota arba *analizuota* iš kalbos, kuria kalbėjote. Aptikti raktiniai žodžiai buvo apdoroti į formatą, kurį telefonas ar asistentas galėjo suprasti ir pagal kurį veikti.
+Jei kada nors diktavote tekstą telefonui, užuot jį rašę, arba uždavėte klausimą virtualiajam asistentui, jūsų kalba buvo paversta tekstu, tada apdorota arba *išanalizuota* pagal kalbos, kuria kalbėjote, taisykles. Tada aptikti raktiniai žodžiai buvo paversti formatu, kurį telefonas ar asistentas galėjo suprasti ir pagal kurį galėjo atlikti veiksmus.
 
-![supratimas](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
-> Tikras lingvistinis supratimas yra sudėtingas! Vaizdas sukurtas [Jen Looper](https://twitter.com/jenlooper)
+![supratimas](../../../../translated_images/lt/comprehension.619708fc5959b0f6.webp)
+> Tikras kalbinis supratimas yra sudėtingas! Paveikslėlio autorė [Jen Looper](https://twitter.com/jenlooper)
 
-### Kaip ši technologija tapo įmanoma?
+### Kaip veikia ši technologija?
 
-Tai tapo įmanoma, nes kažkas parašė kompiuterinę programą, kad tai atliktų. Prieš kelis dešimtmečius kai kurie mokslinės fantastikos rašytojai prognozavo, kad žmonės daugiausia kalbės su savo kompiuteriais, o kompiuteriai visada tiksliai supras, ką jie turi omenyje. Deja, paaiškėjo, kad tai yra sudėtingesnė problema, nei daugelis įsivaizdavo, ir nors ši problema šiandien yra daug geriau suprantama, vis dar yra didelių iššūkių pasiekti „tobulą“ natūralios kalbos apdorojimą, kai kalbama apie sakinio prasmės supratimą. Tai ypač sudėtinga, kai reikia suprasti humorą ar aptikti emocijas, tokias kaip sarkazmas, sakinyje.
+Tai įmanoma todėl, kad kažkas parašė tam skirtą kompiuterinę programą. Prieš kelis dešimtmečius kai kurie mokslinės fantastikos rašytojai prognozavo, kad žmonės dažniausiai kalbėsis su kompiuteriais, o šie visada tiksliai supras, ką žmonės turi omenyje. Deja, paaiškėjo, kad ši problema sudėtingesnė, nei daugelis įsivaizdavo. Nors šiandien ji suprantama kur kas geriau, siekiant „tobulai“ apdoroti natūraliąją kalbą vis dar kyla didelių iššūkių, ypač bandant suprasti sakinio prasmę. Tai ypač sudėtinga, kai reikia suprasti humorą ar atpažinti sakinyje tokias emocijas kaip sarkazmas.
 
-Šiuo metu galbūt prisimenate mokyklos pamokas, kuriose mokytojas aptarė sakinio gramatikos dalis. Kai kuriose šalyse mokiniai mokomi gramatikos ir lingvistikos kaip atskiro dalyko, tačiau daugelyje šių temų mokoma kaip kalbos mokymosi dalis: arba pirmosios kalbos pradinėje mokykloje (mokymasis skaityti ir rašyti), o galbūt antrosios kalbos vidurinėje mokykloje. Nesijaudinkite, jei nesate ekspertas, skiriantis daiktavardžius nuo veiksmažodžių ar prieveiksmius nuo būdvardžių!
+Galbūt dabar prisiminėte mokyklos pamokas, kuriose mokytojas aiškino sakinio gramatines dalis. Kai kuriose šalyse mokiniai gramatikos ir lingvistikos mokosi kaip atskiro dalyko, tačiau daugelyje šalių šios temos įtrauktos į kalbos mokymąsi: tiek mokantis gimtosios kalbos pradinėje mokykloje, (mokantis skaityti ir rašyti,) tiek galbūt mokantis antrosios kalbos pagrindinėje ar vidurinėje mokykloje. Nesijaudinkite, jei nesate įgudę atskirti daiktavardžių nuo veiksmažodžių ar prieveiksmių nuo būdvardžių!
 
-Jei jums sunku atskirti *paprastąjį esamąjį laiką* nuo *esamojo progresyvaus*, jūs nesate vieni. Tai sudėtingas dalykas daugeliui žmonių, net gimtakalbiams. Geros naujienos yra tai, kad kompiuteriai yra labai geri taikant formaliąsias taisykles, ir jūs išmoksite rašyti kodą, kuris gali *analizuoti* sakinį taip pat gerai, kaip žmogus. Didžiausias iššūkis, kurį vėliau nagrinėsite, yra suprasti sakinio *prasmę* ir *nuotaiką*.
+Jei jums sunku atskirti *paprastąjį esamąjį laiką* nuo *esamojo tęstinio laiko,*, jūs ne vieni. Daugeliui žmonių, net ir tiems, kuriems ši kalba yra gimtoji, tai sudėtinga. Gera žinia ta, kad kompiuteriai puikiai taiko formaliąsias taisykles, o jūs išmoksite rašyti kodą, kuris gali *atlikti sintaksinę analizę* taip pat gerai kaip žmogus. Vėliau nagrinėsite didesnį iššūkį – suprasti sakinio *reikšmę*, ir *nuotaiką*, .
 
-## Reikalavimai
+## Būtinosios žinios
 
-Šiai pamokai pagrindinis reikalavimas yra gebėjimas skaityti ir suprasti šios pamokos kalbą. Nėra matematikos užduočių ar lygčių, kurias reikėtų spręsti. Nors originalus autorius parašė šią pamoką anglų kalba, ji taip pat išversta į kitas kalbas, todėl jūs galite skaityti vertimą. Yra pavyzdžių, kuriuose naudojamos kelios skirtingos kalbos (norint palyginti skirtingų kalbų gramatikos taisykles). Šios kalbos *nėra* išverstos, tačiau aiškinamasis tekstas yra, todėl prasmė turėtų būti aiški.
+Pagrindinė šios pamokos būtinoji sąlyga – gebėti skaityti ir suprasti kalbą, kuria ji parašyta. Nereikės spręsti matematinių uždavinių ar lygčių. Nors pradinis autorius šią pamoką parašė anglų kalba, ji išversta ir į kitas kalbas, todėl galbūt skaitote vertimą. Pateikiama pavyzdžių, kuriuose lyginamos kelių skirtingų kalbų gramatikos taisyklės (ir nagrinėjami jų skirtumai). Šie pavyzdžiai *nėra* išversti, tačiau aiškinamasis tekstas yra, todėl prasmė turėtų būti aiški.
 
-Kodavimo užduotims atlikti naudosite Python, o pavyzdžiai pateikti naudojant Python 3.8.
+Programavimo užduotims naudosite Python, o pavyzdžiai parašyti naudojant Python 3.8.
 
-Šioje dalyje jums reikės ir naudosite:
+Šiame skyriuje jums reikės ir naudosite:
 
-- **Python 3 supratimas**. Programavimo kalbos supratimas Python 3, ši pamoka naudoja įvestį, ciklus, failų skaitymą, masyvus.
-- **Visual Studio Code + plėtinys**. Naudosime Visual Studio Code ir jo Python plėtinį. Taip pat galite naudoti bet kurį Python IDE pagal savo pasirinkimą.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) yra supaprastinta teksto apdorojimo biblioteka Python. Sekite instrukcijas TextBlob svetainėje, kad ją įdiegtumėte savo sistemoje (taip pat įdiekite korpusus, kaip parodyta žemiau):
+- **Python 3 pagrindų**.  Python 3 programavimo kalbos pagrindų: šioje pamokoje naudojama įvestis, ciklai, failų skaitymas ir masyvai.
+- **Visual Studio Code ir plėtinio**. Naudosime Visual Studio Code ir jos Python plėtinį. Taip pat galite naudoti bet kurią pasirinktą Python IDE.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) yra supaprastinta tekstų apdorojimo biblioteka, skirta Python. Vadovaudamiesi TextBlob svetainėje pateiktomis instrukcijomis įdiekite ją savo sistemoje (taip pat įdiekite korpusus, kaip parodyta toliau):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Patarimas: Python galite paleisti tiesiai VS Code aplinkose. Peržiūrėkite [dokumentaciją](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) norėdami gauti daugiau informacijos.
+> 💡 Patarimas: Python galite vykdyti tiesiogiai VS Code aplinkose. Daugiau informacijos rasite [dokumentacijoje](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) .
 
-## Kalbėjimas su mašinomis
+## Pokalbiai su kompiuteriais
 
-Istorija apie bandymus priversti kompiuterius suprasti žmonių kalbą siekia dešimtmečius, o vienas iš ankstyviausių mokslininkų, svarstęs natūralios kalbos apdorojimą, buvo *Alanas Turingas*.
+Bandymų išmokyti kompiuterius suprasti žmonių kalbą istorija siekia kelis dešimtmečius, o vienas pirmųjų mokslininkų, nagrinėjusių natūraliosios kalbos apdorojimą, buvo *Alan Turing*.
 
-### „Turingo testas“
+### Tiuringo testas
 
-Kai Turingas 1950-aisiais tyrinėjo *dirbtinį intelektą*, jis svarstė, ar pokalbio testas galėtų būti pateiktas žmogui ir kompiuteriui (per rašytinę korespondenciją), kur žmogus pokalbyje nebūtų tikras, ar bendrauja su kitu žmogumi, ar su kompiuteriu.
+Kai Turingas XX a. šeštajame dešimtmetyje tyrinėjo *dirbtinį intelektą,* jis svarstė, ar žmogui ir kompiuteriui būtų galima surengti pokalbį (susirašinėjant tekstu,) kurio metu žmogus nežinotų, ar bendrauja su kitu žmogumi, ar su kompiuteriu.
 
-Jei po tam tikro pokalbio laiko žmogus negalėtų nustatyti, ar atsakymai yra iš kompiuterio, ar ne, ar tada kompiuteris galėtų būti laikomas *mąstančiu*?
+Jei po tam tikro pokalbio žmogus negalėtų nustatyti, ar atsakymus pateikė kompiuteris, ar ne, ar būtų galima sakyti, kad kompiuteris *mąsto*?
 
-### Įkvėpimas - „imitacijos žaidimas“
+### Įkvėpimo šaltinis – „imitacijos žaidimas“
 
-Ši idėja kilo iš vakarėlio žaidimo, vadinamo *Imitacijos žaidimu*, kur tardytojas yra vienas kambaryje ir turi nustatyti, kurie iš dviejų žmonių (kitame kambaryje) yra vyras ir moteris. Tardytojas gali siųsti užrašus ir turi stengtis sugalvoti klausimus, kurių rašytiniai atsakymai atskleistų paslaptingo žmogaus lytį. Žinoma, žaidėjai kitame kambaryje stengiasi suklaidinti tardytoją, atsakydami į klausimus taip, kad suklaidintų ar supainiotų tardytoją, tuo pačiu suteikdami įspūdį, kad atsako sąžiningai.
+Šios idėjos šaltinis buvo vakarėlių žaidimas, vadinamas *„Imitacijos žaidimu“,* kuriame tardytojas būna vienas kambaryje ir turi nustatyti, kuris iš dviejų žmonių (yra kitame kambaryje,) yra vyras, o kuris – moteris. Tardytojas gali siųsti raštelius ir turi sugalvoti klausimų, į kuriuos pateikti rašytiniai atsakymai atskleistų paslaptingo asmens lytį. Žinoma, kitame kambaryje esantys žaidėjai stengiasi suklaidinti tardytoją: atsako taip, kad jį apgautų ar supainiotų, kartu sudarydami įspūdį, jog atsako nuoširdžiai.
 
-### Eliza kūrimas
+### Elizos kūrimas
 
-1960-aisiais MIT mokslininkas *Joseph Weizenbaum* sukūrė [*Eliza*](https://wikipedia.org/wiki/ELIZA), kompiuterinį „terapeutą“, kuris užduodavo žmogui klausimus ir sudarydavo įspūdį, kad supranta jų atsakymus. Tačiau, nors Eliza galėjo analizuoti sakinį ir identifikuoti tam tikras gramatines struktūras bei raktinius žodžius, kad pateiktų tinkamą atsakymą, negalima sakyti, kad ji *suprato* sakinį. Jei Eliza buvo pateiktas sakinys, atitinkantis formatą „**Aš esu** <u>liūdnas</u>“, ji galėjo pertvarkyti ir pakeisti žodžius sakinyje, kad suformuotų atsakymą „Kaip ilgai **jūs buvote** <u>liūdnas</u>?“.
+XX a. septintajame dešimtmetyje MIT mokslininkas, vardu *Joseph Weizenbaum,* sukūrė [*Elizą*](https://wikipedia.org/wiki/ELIZA)– kompiuterinę „terapeutę“, kuri užduodavo žmogui klausimus ir sudarydavo įspūdį, kad supranta jo atsakymus. Tačiau nors Eliza galėjo atlikti sakinio sintaksinę analizę, atpažinti tam tikras gramatines konstrukcijas ir raktinius žodžius bei pateikti tinkamą atsakymą, negalima sakyti, kad ji *suprato* sakinį. Jei Elizai būtų pateiktas šabloną atitinkantis sakinys "**Aš esu** <u>liūdnas</u>“, ji galėtų pakeisti žodžių tvarką ir pakeisti kai kuriuos sakinio žodžius, kad atsakytų: „Kiek laiko jūs **jau esate buvęs** <u>liūdnas?“</u>". 
 
-Tai sudarė įspūdį, kad Eliza suprato teiginį ir uždavė tęstinį klausimą, nors iš tikrųjų ji keitė laiką ir pridėjo keletą žodžių. Jei Eliza negalėjo identifikuoti raktinio žodžio, kuriam turėjo atsakymą, ji vietoj to pateikdavo atsitiktinį atsakymą, kuris galėjo būti taikomas daugeliui skirtingų teiginių. Eliza galėjo būti lengvai apgauta, pavyzdžiui, jei vartotojas parašė „**Tu esi** <u>dviratis</u>“, ji galėjo atsakyti „Kaip ilgai **aš buvau** <u>dviratis</u>?“, užuot pateikusi labiau pagrįstą atsakymą.
+Taip susidarydavo įspūdis, kad Eliza suprato teiginį ir uždavė su juo susijusį klausimą, nors iš tikrųjų ji tik pakeitė laiką ir pridėjo kelis žodžius. Jei Eliza neatpažindavo raktinio žodžio, į kurį turėjo atsakymą, ji pateikdavo atsitiktinį atsakymą, tinkantį daugeliui skirtingų teiginių. Elizą buvo lengva apgauti: pavyzdžiui, jei naudotojas parašydavo "**Tu esi** dviratis <u>“</u>, ji galėtų atsakyti: „Kiek laiko aš **jau esu buvęs** dviratis <u>?“</u>užuot pateikusi labiau apgalvotą atsakymą.
 
-[![Pokalbis su Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Pokalbis su Eliza")
+[![Pokalbis su Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Spustelėkite aukščiau esančią nuotrauką, kad pamatytumėte vaizdo įrašą apie originalią ELIZA programą
+> 🎥 Spustelėkite aukščiau esantį paveikslėlį, jei norite žiūrėti vaizdo įrašą apie originalią ELIZA programą
 
-> Pastaba: Galite perskaityti originalų [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) aprašymą, paskelbtą 1966 m., jei turite ACM paskyrą. Arba skaitykite apie Eliza [wikipedia](https://wikipedia.org/wiki/ELIZA)
+> Pastaba. Jei turite ACM paskyrą, galite perskaityti originalų [Elizos](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) aprašymą, paskelbtą 1966 m. Taip pat galite paskaityti apie Elizą [Vikipedijoje](https://wikipedia.org/wiki/ELIZA)
 
-## Užduotis - sukurti paprastą pokalbių botą
+## Praktinė užduotis – paprasto pokalbių roboto programavimas
 
-Pokalbių botas, kaip Eliza, yra programa, kuri gauna vartotojo įvestį ir atrodo, kad supranta bei atsako protingai. Skirtingai nei Eliza, mūsų botas neturės kelių taisyklių, kurios suteiktų jam išvaizdą, kad jis turi protingą pokalbį. Vietoj to, mūsų botas turės tik vieną gebėjimą - tęsti pokalbį su atsitiktiniais atsakymais, kurie galėtų veikti beveik bet kokiame trivialiame pokalbyje.
+Pokalbių robotas, kaip Eliza, yra programa, kuri gauna naudotojo įvestį ir, regis, ją supranta bei protingai atsako. Kitaip nei Eliza, mūsų robotas neturės kelių taisyklių, kurios sudarytų įspūdį, kad jis geba protingai bendrauti. Vietoj to jis turės tik vieną gebėjimą – palaikyti pokalbį atsitiktiniais atsakymais, kurie gali tikti beveik bet kokiam paprastam pokalbiui.
 
-### Planas
+### Planavimas
 
-Jūsų žingsniai kuriant pokalbių botą:
+Pokalbių roboto kūrimo veiksmai:
 
-1. Atspausdinkite instrukcijas, patariančias vartotojui, kaip bendrauti su botu
+1. Parodykite instrukcijas, kuriose naudotojui paaiškinama, kaip bendrauti su robotu
 2. Pradėkite ciklą
-   1. Priimkite vartotojo įvestį
-   2. Jei vartotojas paprašė išeiti, tada išeikite
-   3. Apdorokite vartotojo įvestį ir nustatykite atsakymą (šiuo atveju atsakymas yra atsitiktinis pasirinkimas iš galimų bendrų atsakymų sąrašo)
-   4. Atspausdinkite atsakymą
-3. Grįžkite į 2 žingsnį
+   1. Priimkite naudotojo įvestį
+   2. Jei naudotojas nori išeiti, užbaikite ciklą
+   3. Apdorokite naudotojo įvestį ir parinkite atsakymą (šiuo atveju atsakymas atsitiktinai parenkamas iš bendrinių atsakymų sąrašo)
+   4. Parodykite atsakymą
+3. grįžkite prie 2 veiksmo
 
-### Boto kūrimas
+### Roboto kūrimas
 
-Sukurkime botą. Pradėsime apibrėždami keletą frazių.
+Dabar sukurkime robotą. Pradėsime nuo kelių frazių apibrėžimo.
 
-1. Sukurkite šį botą patys Python kalba su šiais atsitiktiniais atsakymais:
+1. Sukurkite šį robotą patys, naudodami Python ir šiuos atsitiktinius atsakymus:
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Sukurkime botą. Pradėsime apibrėždami keletą frazių.
                         "Did you catch the game last night?"]
     ```
 
-    Štai keletas pavyzdinių rezultatų, kurie padės jums (vartotojo įvestis yra eilutėse, prasidedančiose `>`):
+    Štai pavyzdinė išvestis, kuria galite vadovautis (naudotojo įvestis pateikta eilutėse, prasidedančiose `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,38 +133,40 @@ Sukurkime botą. Pradėsime apibrėždami keletą frazių.
     It was nice talking to you, goodbye!
     ```
 
-    Vienas galimas užduoties sprendimas yra [čia](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    Vienas iš galimų užduoties sprendimų pateiktas [čia](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Sustokite ir apsvarstykite
+    ✅ Stop and consider
 
-    1. Ar manote, kad atsitiktiniai atsakymai galėtų „apgauti“ ką nors, kad jie manytų, jog botas iš tikrųjų juos supranta?
-    2. Kokios funkcijos botui būtų reikalingos, kad jis būtų efektyvesnis?
-    3. Jei botas iš tikrųjų galėtų „suprasti“ sakinio prasmę, ar jam reikėtų „prisiminti“ ankstesnių sakinių prasmę pokalbyje?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
-## 🚀Iššūkis
+## 🚀 Iššūkis
 
-Pasirinkite vieną iš aukščiau pateiktų „sustokite ir apsvarstykite“ elementų ir pabandykite jį įgyvendinti kode arba parašykite sprendimą popieriuje naudodami pseudokodą.
+Pasirinkite vieną iš pirmiau pateiktų skirsnių „Sustokite ir pagalvokite“ ir pabandykite tai įgyvendinti kodu arba užrašykite sprendimą popieriuje, naudodami pseudokodą.
 
-Kitoje pamokoje sužinosite apie daugybę kitų natūralios kalbos analizės ir mašininio mokymosi metodų.
+Kitoje pamokoje sužinosite apie kelis kitus natūraliosios kalbos sintaksinės analizės ir mašininio mokymosi metodus.
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Peržiūrėkite toliau pateiktas nuorodas kaip papildomas skaitymo galimybes.
+Peržiūrėkite toliau pateiktus šaltinius ir pasinaudokite jais kaip papildoma literatūra.
 
-### Nuorodos
+### Šaltiniai
 
-1. Schubert, Lenhart, "Kompiuterinė lingvistika", *The Stanford Encyclopedia of Philosophy* (2020 m. pavasario leidimas), Edward N. Zalta (red.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Prinstono universitetas "Apie WordNet." [WordNet](https://wordnet.princeton.edu/). Prinstono universitetas. 2010. 
+1. Schubert, Lenhart, „Computational Linguistics“, *Stanfordo filosofijos enciklopedija* (2020 m. pavasario leidimas), Edward N. Zalta (red.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Princeton University „About WordNet“. [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010 m. 
 
 ## Užduotis 
 
-[Suraskite botą](assignment.md)
+[Paieškokite pokalbių roboto](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,31 +1,31 @@
-# Кластеризаційні моделі для машинного навчання
+# Моделі кластеризації для машинного навчання
 
-Кластеризація — це завдання машинного навчання, яке передбачає пошук схожих об’єктів і групування їх у групи, що називаються кластерами. Те, що відрізняє кластеризацію від інших підходів у машинному навчанні, це те, що все відбувається автоматично, фактично, можна сказати, що це навпаки до навчання з учителем.
+Кластеризація — це завдання машинного навчання, у якому потрібно знаходити схожі об’єкти та об’єднувати їх у групи, які називаються кластерами. Кластеризація відрізняється від інших підходів у машинному навчанні тим, що все відбувається автоматично. Фактично, можна сказати, що це протилежність навчання з учителем.
 
-## Регіональна тема: кластеризаційні моделі для музичних вподобань нігерійської аудиторії 🎧
+## Тема регіону: моделі кластеризації для дослідження музичних смаків аудиторії Нігерії 🎧
 
-Різноманітна аудиторія Нігерії має різні музичні вподобання. Використовуючи дані, зібрані зі Spotify (натхнені [цією статтею](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), подивімося на музику, популярну в Нігерії. Цей набір даних включає інформацію про такі показники пісень, як «танцювальність», «акустичність», гучність, «мовність», популярність і енергійність. Було б цікаво виявити закономірності в цих даних!
+Музичні смаки різноманітної аудиторії Нігерії теж різноманітні. Використовуючи дані, зібрані зі Spotify (за мотивами [цієї статті](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), розгляньмо деякі популярні в Нігерії музичні композиції. Цей набір даних містить відомості про різні пісні: показники «танцювальності», «акустичності», гучності, «розбірливості мовлення», популярності та енергійності. Буде цікаво виявити закономірності в цих даних!
 
-![Прокрутка платівки](../../../translated_images/uk/turntable.f2b86b13c53302dc.webp)
+![Програвач вінілових платівок](../../../translated_images/uk/turntable.f2b86b13c53302dc.webp)
 
-> Фото від <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Марсели Лаоськи</a> на <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Фото: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> на <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-У цій серії уроків ви відкриєте нові способи аналізу даних за допомогою методів кластеризації. Кластеризація особливо корисна, коли ваш набір даних не має міток. Якщо ж мітки є, тоді техніки класифікації, яких ви навчалися в попередніх уроках, можуть бути більш корисними. Але у випадках, коли потрібно згрупувати немарковані дані, кластеризація — це чудовий спосіб виявити закономірності.
+У цій серії уроків ви дізнаєтеся про нові способи аналізу даних за допомогою методів кластеризації. Кластеризація особливо корисна, коли ваш набір даних не має міток. Якщо мітки є, то можуть бути кориснішими методи класифікації, які ви вивчали на попередніх уроках. Але коли потрібно згрупувати дані без міток, кластеризація — чудовий спосіб виявити закономірності.
 
-> Існують корисні інструменти з низьким кодом, які допоможуть вам навчитися працювати з кластеризаційними моделями. Спробуйте [Azure ML для цього завдання](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Є корисні інструменти з мінімальним обсягом коду, які допоможуть вам навчитися працювати з моделями кластеризації. Спробуйте [Azure ML для цього завдання](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Уроки
 
 1. [Вступ до кластеризації](1-Visualize/README.md)
-2. [Кластеризація K-середніх](2-K-Means/README.md)
+2. [Кластеризація методом K-Means](2-K-Means/README.md)
 
-## Автори
+## Подяки
 
-Ці уроки були створені з 🎶 [Джен Лупер](https://www.twitter.com/jenlooper) за допомогою корисних відгуків від [Рішита Даглі](https://rishit_dagli/) та [Мухаммада Сакіба Хана Інан](https://twitter.com/Sakibinan).
+Ці уроки створені за музичного супроводу 🎶 [Jen Looper](https://www.twitter.com/jenlooper) за цінні відгуки дякуємо [Rishit Dagli](https://twitter.com/rishit_dagli) та [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-Набір даних [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) було взято з Kaggle, зібраний зі Spotify.
+Набір даних [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) зібрано на Kaggle на основі даних зі Spotify.
 
-Корисні приклади K-середніх, які допомогли створити цей урок, включають це [дослідження ірисів](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), цей [вступний блокнот](https://www.kaggle.com/prashant111/k-means-clustering-with-python) та цей [гіпотетичний приклад неурядової організації](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+До корисних прикладів використання K-Means, які допомогли створити цей урок, належать [аналіз набору даних Iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), цей [вступний ноутбук](https://www.kaggle.com/prashant111/k-means-clustering-with-python), а також гіпотетичний приклад НУО від користувача Kaggle ankandash, який більше недоступний.
 
 ---
 

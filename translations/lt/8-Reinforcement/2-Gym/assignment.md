@@ -1,46 +1,49 @@
-# Treniruokite „Mountain Car“
+# Mountain Car aplinkos mokymas
 
-[OpenAI Gym](http://gym.openai.com) sukurta taip, kad visi aplinkos modeliai turėtų vienodą API – t. y. tuos pačius metodus `reset`, `step` ir `render`, bei tas pačias **veiksmų erdvės** ir **stebėjimo erdvės** abstrakcijas. Todėl turėtų būti įmanoma pritaikyti tuos pačius stiprinamojo mokymosi algoritmus skirtingoms aplinkoms su minimaliomis kodo pakeitimais.
+[Gymnasium](https://gymnasium.farama.org/) sukurta taip, kad visos aplinkos teiktų tą pačią API, t. y. tuos pačius metodus `reset`, `step` ir `render`ir tas pačias **veiksmų erdvės** ir **stebėjimų erdvės**. Konkrečiai, `reset()` grąžina `(observation, info)`, `step(action)` grąžina `(observation, reward, terminated, truncated, info)`, o atvaizdavimas konfigūruojamas naudojant `render_mode` kviečiant `gym.make(...)`. Taigi turėtų būti įmanoma pritaikyti tuos pačius mokymosi pastiprinimu algoritmus skirtingoms aplinkoms, atlikus minimalius kodo pakeitimus.
 
-## „Mountain Car“ aplinka
+## Mountain Car aplinka
 
-[„Mountain Car“ aplinka](https://gym.openai.com/envs/MountainCar-v0/) apima automobilį, įstrigusį slėnyje:
+[Mountain Car aplinkoje](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) yra automobilis, įstrigęs slėnyje:
 
-Tikslas yra išvažiuoti iš slėnio ir pasiekti vėliavą, atliekant vieną iš šių veiksmų kiekviename žingsnyje:
+<img src="../../../../translated_images/lt/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
 
-| Reikšmė | Reikšmė |
+Tikslas – išvažiuoti iš slėnio ir pasiekti vėliavą, kiekviename žingsnyje atliekant vieną iš šių veiksmų:
+
+| Reikšmė | Aprašymas |
 |---|---|
-| 0 | Pagreitinti į kairę |
-| 1 | Nepagreitinti |
-| 2 | Pagreitinti į dešinę |
+| 0 | Greitėti į kairę |
+| 1 | Nespartėti |
+| 2 | Greitėti į dešinę |
 
-Pagrindinis šios problemos triukas yra tas, kad automobilio variklis nėra pakankamai galingas, kad užvažiuotų ant kalno vienu bandymu. Todėl vienintelis būdas pasiekti tikslą yra važiuoti pirmyn ir atgal, kad sukauptumėte pagreitį.
+Tačiau pagrindinis šios užduoties keblumas tas, kad automobilio variklis nėra pakankamai galingas, kad vienu bandymu įveiktų kalną. Todėl vienintelis būdas pasiekti tikslą – važiuoti pirmyn ir atgal, kad būtų sukauptas pagreitis.
 
-Stebėjimo erdvė susideda tik iš dviejų reikšmių:
+Stebėjimų erdvę sudaro tik dvi reikšmės:
 
-| Nr. | Stebėjimas  | Min | Maks |
+| Nr. | Stebėjimas  | Min. | Maks. |
 |-----|--------------|-----|-----|
-|  0  | Automobilio pozicija | -1.2| 0.6 |
+|  0  | Automobilio padėtis | -1.2| 0.6 |
 |  1  | Automobilio greitis | -0.07 | 0.07 |
 
-Atlygio sistema „Mountain Car“ aplinkoje yra gana sudėtinga:
+Atlygio sistema kalnų automobiliui yra gana kebli:
 
- * Atlygis 0 suteikiamas, jei agentas pasiekė vėliavą (pozicija = 0.5) ant kalno viršūnės.
- * Atlygis -1 suteikiamas, jei agento pozicija yra mažesnė nei 0.5.
+ * Agentas gauna atlygį, lygų `-1` kiekvienu laiko žingsniu, kol epizodas baigiasi, taip skatinamas pasiekti vėliavą per kuo mažiau žingsnių (registruota atlygio riba yra `-110`).
 
-Epizodas baigiasi, jei automobilio pozicija yra didesnė nei 0.5 arba epizodo ilgis viršija 200.
+Epizodas baigiasi, kai automobilis pasiekia vėliavą padėtyje `>= 0.5` (`terminated=True`), arba kai pasiekiama 200 žingsnių laiko riba (`truncated=True`).
 ## Instrukcijos
 
-Pritaikykite mūsų stiprinamojo mokymosi algoritmą, kad išspręstumėte „Mountain Car“ problemą. Pradėkite nuo esamo [notebook.ipynb](notebook.ipynb) kodo, pakeiskite aplinką, pakeiskite būsenos diskretizavimo funkcijas ir pabandykite priversti esamą algoritmą mokytis su minimaliomis kodo modifikacijomis. Optimizuokite rezultatą koreguodami hiperparametrus.
+Pritaikykite mūsų mokymosi pastiprinimu algoritmą kalnų automobilio problemai išspręsti. Pradėkite nuo esamo [notebook.ipynb](notebook.ipynb) kodo, pakeiskite aplinką, pakeiskite būsenų diskretizavimo funkcijas ir pamėginkite išmokyti esamą algoritmą atlikę kuo mažiau kodo pakeitimų. Optimizuokite rezultatą koreguodami hiperparametrus.
 
-> **Pastaba**: Hiperparametrų koregavimas greičiausiai bus reikalingas, kad algoritmas susikoncentruotų. 
+> **Pastaba**: Gali tekti koreguoti hiperparametrus, kad algoritmas konverguotų. 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai | Pakankamai | Reikia patobulinimų |
+| Kriterijai | Puikiai | Pakankamai | Reikia tobulinti |
 | -------- | --------- | -------- | ----------------- |
-|          | Q-Learning algoritmas sėkmingai pritaikytas iš „CartPole“ pavyzdžio su minimaliomis kodo modifikacijomis, kuris sugeba išspręsti vėliavos pasiekimo problemą per mažiau nei 200 žingsnių. | Naujas Q-Learning algoritmas buvo pritaikytas iš interneto, tačiau gerai dokumentuotas; arba esamas algoritmas pritaikytas, bet nepasiekia norimų rezultatų. | Studentas nesugebėjo sėkmingai pritaikyti jokio algoritmo, tačiau padarė reikšmingus žingsnius sprendimo link (įgyvendino būsenos diskretizavimą, Q-lentelės duomenų struktūrą ir pan.). |
+|          | Q-Learning algoritmas sėkmingai pritaikytas pagal CartPole pavyzdį, atlikus minimalius kodo pakeitimus, ir geba išspręsti vėliavos pasiekimo problemą per mažiau nei 200 žingsnių. | Iš interneto paimtas naujas Q-Learning algoritmas, tačiau jis gerai dokumentuotas; arba pritaikytas esamas algoritmas, bet juo nepasiekiami norimi rezultatai | Mokiniui nepavyko sėkmingai pritaikyti jokio algoritmo, tačiau jis žengė reikšmingų žingsnių sprendimo link (įgyvendino būsenų diskretizavimą, Q lentelės duomenų struktūrą ir kt.) |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojame kreiptis į profesionalius vertėjus. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,18 @@
-# Ieškokite boto
+# Ieškok boto
 
 ## Instrukcijos
 
-Botai yra visur. Jūsų užduotis: suraskite vieną ir „įsivaikinkite“! Juos galite rasti interneto svetainėse, bankų programėlėse ar telefonu, pavyzdžiui, kai skambinate finansinių paslaugų įmonėms dėl patarimų ar paskyros informacijos. Išanalizuokite botą ir pažiūrėkite, ar galite jį suklaidinti. Jei galite suklaidinti botą, kodėl, jūsų manymu, taip nutiko? Parašykite trumpą rašinį apie savo patirtį.
+Botų yra visur. Tavo užduotis: surask vieną ir pradėk juo naudotis! Jų galite rasti svetainėse, bankų programėlėse ir telefonu, pavyzdžiui, paskambinę finansinių paslaugų bendrovėms ir paprašę patarimo ar informacijos apie sąskaitą. Išanalizuokite botą ir pažiūrėkite, ar galite jį suklaidinti. Jei galite, kodėl, jūsų manymu, taip nutiko? Parašykite trumpą darbą apie savo patirtį.
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai                                                                                                     | Pakankamai                                  | Reikia patobulinimų   |
-| ---------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------- | --------------------- |
-|            | Parašytas pilnas puslapio rašinys, paaiškinantis numatomą boto architektūrą ir aprašantis jūsų patirtį su juo | Rašinys yra neišsamus arba nepakankamai ištirtas | Rašinys nepateiktas  |
+| Kriterijai | Puikiai                                                                                                     | Patenkinamai                                     | Reikia patobulinti     |
+| -------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------- |
+|          | Parašytas viso puslapio darbas, kuriame paaiškinama numanoma boto architektūra ir aprašoma darbo su juo patirtis | Darbas nebaigtas arba nepakankamai išsamiai ištirtas | Darbas nepateiktas |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

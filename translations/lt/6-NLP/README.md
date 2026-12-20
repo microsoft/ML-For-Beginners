@@ -1,29 +1,31 @@
-# Pradžia su natūralios kalbos apdorojimu
+# Darbo su natūralios kalbos apdorojimu pradžia
 
-Natūralios kalbos apdorojimas (NLP) – tai kompiuterinės programos gebėjimas suprasti žmogaus kalbą, kaip ji yra kalbama ir rašoma, vadinamą natūralia kalba. Tai dirbtinio intelekto (AI) komponentas. NLP egzistuoja jau daugiau nei 50 metų ir turi šaknis lingvistikos srityje. Visa sritis yra skirta padėti mašinoms suprasti ir apdoroti žmogaus kalbą. Tai gali būti naudojama atliekant užduotis, tokias kaip rašybos tikrinimas ar mašininis vertimas. NLP turi daugybę realaus pasaulio pritaikymo galimybių įvairiose srityse, įskaitant medicinos tyrimus, paieškos sistemas ir verslo analitiką.
+Natūralios kalbos apdorojimas (NLP) yra kompiuterinės programos gebėjimas suprasti žmonių kalbą, kai ji kalbama ir rašoma, – tai vadinama natūraliąja kalba. Tai yra dirbtinio intelekto (AI). NLP gyvuoja jau daugiau nei 50 metų, o jo šaknys glūdi lingvistikoje. Visa ši sritis skirta padėti mašinoms suprasti ir apdoroti žmonių kalbą. Šias galimybes galima panaudoti atliekant tokias užduotis kaip rašybos tikrinimas ar mašininis vertimas. NLP taikomas daugelyje realaus pasaulio sričių, įskaitant medicininius tyrimus, paieškos sistemas ir verslo analitiką.
 
-## Regioninė tema: Europos kalbos, literatūra ir romantiški viešbučiai Europoje ❤️
+## Regioninė tema: Europos kalbos ir literatūra bei romantiški Europos viešbučiai ❤️
 
-Šioje mokymo programos dalyje susipažinsite su vienu iš plačiausiai naudojamų mašininio mokymosi pritaikymų: natūralios kalbos apdorojimu (NLP). Kilęs iš kompiuterinės lingvistikos, šis dirbtinio intelekto kategorija yra tiltas tarp žmonių ir mašinų per balso ar tekstinę komunikaciją.
+Šioje mokymo programos dalyje susipažinsite su vienu iš labiausiai paplitusių mašininio mokymosi taikymo būdų: natūralios kalbos apdorojimu (NLP). Ši dirbtinio intelekto sritis, kilusi iš kompiuterinės lingvistikos, yra tiltas tarp žmonių ir mašinų, leidžiantis jiems bendrauti balsu arba tekstu.
 
-Šiose pamokose išmoksime NLP pagrindus, kurdami mažus pokalbių robotus, kad suprastume, kaip mašininis mokymasis padeda šiuos pokalbius padaryti vis „protingesnius“. Keliausite atgal laiku, bendraudami su Elizabeth Bennett ir ponu Darcy iš Jane Austen klasikinio romano **Puikybė ir prietarai**, išleisto 1813 metais. Vėliau gilinsite savo žinias, mokydamiesi apie sentimentų analizę per viešbučių apžvalgas Europoje.
+Šiose pamokose išmoksime NLP pagrindų, kurdami nedidelius pokalbių robotus, ir sužinosime, kaip mašininis mokymasis padeda šiems pokalbiams tapti vis „išmanesniems“. Nukeliausite į praeitį ir pabendrausite su Elizabeth Bennett ir ponu Darcy iš klasikinio Jane Austen romano, **Puikybė ir prietarai**, išleisto 1813 m. Tada dar pagilinsite žinias ir išmoksite atlikti nuotaikų analizę, nagrinėdami Europos viešbučių atsiliepimus.
 
-![Puikybė ir prietarai knyga ir arbata](../../../translated_images/lt/p&p.279f1c49ecd88941.webp)
-> Nuotrauka <a href="https://unsplash.com/@elaineh?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Elaine Howlin</a> iš <a href="https://unsplash.com/s/photos/pride-and-prejudice?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![Knyga „Puikybė ir prietarai“ ir arbata](../../../translated_images/lt/p&p.279f1c49ecd88941.webp)
+> Nuotrauka: <a href="https://unsplash.com/@elaineh?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Elaine Howlin</a> iš <a href="https://unsplash.com/s/photos/pride-and-prejudice?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Pamokos
 
 1. [Įvadas į natūralios kalbos apdorojimą](1-Introduction-to-NLP/README.md)
-2. [Dažniausios NLP užduotys ir technikos](2-Tasks/README.md)
-3. [Vertimas ir sentimentų analizė naudojant mašininį mokymąsi](3-Translation-Sentiment/README.md)
+2. [Dažniausios NLP užduotys ir metodai](2-Tasks/README.md)
+3. [Mašininis mokymasis: vertimas ir nuotaikų analizė](3-Translation-Sentiment/README.md)
 4. [Duomenų paruošimas](4-Hotel-Reviews-1/README.md)
-5. [NLTK sentimentų analizei](5-Hotel-Reviews-2/README.md)
+5. [Nuotaikų analizė naudojant NLTK](5-Hotel-Reviews-2/README.md)
 
-## Kreditas 
+## Padėkos 
 
-Šios natūralios kalbos apdorojimo pamokos buvo parašytos su ☕ [Stephen Howell](https://twitter.com/Howell_MSFT)
+Šias natūralios kalbos apdorojimo pamokas prie ☕ parašė [Stephen Howell](https://twitter.com/Howell_MSFT)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,17 @@
-# Kartojame regresiją
+# Dar kartą išbandome regresiją
 
 ## Instrukcijos
 
-Pamokoje naudojote moliūgų duomenų dalį. Dabar grįžkite prie originalių duomenų ir pabandykite panaudoti juos visus, išvalytus ir standartizuotus, kad sukurtumėte logistinės regresijos modelį.
-
+Pamokoje naudojote tik dalį moliūgų duomenų. Dabar grįžkite prie pradinių duomenų ir pabandykite panaudoti juos visus, išvalytus ir standartizuotus, kad sukurtumėte logistinę regresijos modelį.
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai                                                                  | Pakankamai                                                  | Reikia patobulinimų                                        |
-| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-|            | Pateiktas užrašų failas su gerai paaiškintu ir gerai veikiančiu modeliu | Pateiktas užrašų failas su minimaliai veikiančiu modeliu   | Pateiktas užrašų failas su prastai veikiančiu modeliu arba jo nėra |
+| Kriterijai | Puikiai                                                               | Pakankamai                                                     | Reikia tobulinti                                           |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+|          | Pateikiama užrašinė su gerai paaiškintu ir gerai veikiančiu modeliu | Pateikiama užrašinė su minimaliai veikiančiu modeliu | Pateikiama užrašinė su prastai veikiančiu modeliu arba be modelio |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

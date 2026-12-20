@@ -1,20 +1,28 @@
 # Prisidėjimas
 
-Šis projektas kviečia prisidėti ir teikti pasiūlymus. Dauguma indėlių reikalauja, kad jūs
-sutiktumėte su Contributor License Agreement (CLA), patvirtindami, kad turite teisę ir iš tikrųjų suteikiate mums teises naudoti jūsų indėlį. Daugiau informacijos rasite adresu
+Daugumai indėlių reikia, kad jūs
+sutiktumėte su Indėlio licencijos sutartimi (CLA) pareikšdami, kad turite teisę
+ir iš tikrųjų suteikiate mums teisę naudoti jūsų indėlį. Daugiau informacijos rasite
 https://cla.microsoft.com.
 
-> Svarbu: verčiant tekstą šiame repozitoriume, įsitikinkite, kad nenaudojate mašininio vertimo. Mes patikrinsime vertimus per bendruomenę, todėl savanoriaukite tik toms kalboms, kuriose esate kompetentingi.
+> Svarbu: versdami tekstą šiame repo, nenaudokite automatinio vertimo. Vertimus tikrins bendruomenė, todėl prisidėkite tik prie tų kalbų vertimo, kurias gerai mokate.
 
-Kai pateikiate pull request, CLA-bot automatiškai nustatys, ar jums reikia
-pateikti CLA ir atitinkamai pažymės PR (pvz., pridės etiketę, komentarą). Tiesiog vykdykite
-bot'o pateiktas instrukcijas. Tai reikės padaryti tik vieną kartą visiems repozitorijams, kurie naudoja mūsų CLA.
+Kai pateiksite užklausą dėl pakeitimų, CLA-bot automatiškai nustatys, ar jums reikia
+pateikti CLA, ir atitinkamai pažymės PR (pvz., pridės etiketę ar komentarą). Tiesiog vykdykite
+boto pateiktas instrukcijas. Tai reikės atlikti tik vieną kartą visose mūsų CLA naudojančiose saugyklose.
 
-Šis projektas priėmė [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-Daugiau informacijos rasite [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-arba susisiekite su [opencode@microsoft.com](mailto:opencode@microsoft.com), jei turite papildomų klausimų ar komentarų.
+Šis projektas yra priėmęs [„Microsoft“ atvirojo kodo elgesio kodeksą](https://opensource.microsoft.com/codeofconduct/).
+Daugiau informacijos rasite [elgesio kodekso DUK](https://opensource.microsoft.com/codeofconduct/faq/)
+arba susisiekite [opencode@microsoft.com](mailto:opencode@microsoft.com) jei turite papildomų klausimų ar pastabų.
+
+## R pamokos HTML generavimas iš naujo
+
+Atvaizdavę R Markdown pamoką, atlikite nurodytus [R HTML sustiprinimo veiksmus](docs/r-html-hardening.md)
+ir tik tada pateikite iš naujo sugeneruotą HTML.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

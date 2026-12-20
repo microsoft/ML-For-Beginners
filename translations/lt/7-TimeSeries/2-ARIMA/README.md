@@ -1,46 +1,46 @@
 # Laiko eilučių prognozavimas naudojant ARIMA
 
-Ankstesnėje pamokoje sužinojote apie laiko eilučių prognozavimą ir įkėlėte duomenų rinkinį, rodantį elektros apkrovos svyravimus per tam tikrą laikotarpį.
+Ankstesnėje pamokoje šiek tiek sužinojote apie laiko eilučių prognozavimą ir įkėlėte duomenų rinkinį, kuriame vaizduojami elektros energijos apkrovos svyravimai per tam tikrą laikotarpį.
 
-[![Įvadas į ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Įvadas į ARIMA")
+[![Įvadas į ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Spustelėkite aukščiau esančią nuotrauką, kad peržiūrėtumėte vaizdo įrašą: Trumpas ARIMA modelių pristatymas. Pavyzdys pateiktas R kalba, tačiau koncepcijos yra universalios.
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą: trumpą įvadą į ARIMA modelius. Pavyzdys pateiktas su R, tačiau sąvokos yra universalios.
 
-## [Prieš paskaitą - testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Įvadas
 
-Šioje pamokoje sužinosite, kaip kurti modelius naudojant [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA modeliai ypač tinka analizuoti duomenis, kurie pasižymi [ne-stacionarumu](https://wikipedia.org/wiki/Stationary_process).
+Šioje pamokoje sužinosite apie konkretų būdą kurti modelius naudojant [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA modeliai ypač tinka duomenims, kuriems būdingas [nestacionarumas](https://wikipedia.org/wiki/Stationary_process).
 
-## Bendros sąvokos
+## Bendrosios sąvokos
 
-Norint dirbti su ARIMA, reikia suprasti keletą pagrindinių sąvokų:
+Kad galėtumėte dirbti su ARIMA, turite žinoti kelias sąvokas:
 
-- 🎓 **Stacionarumas**. Statistiniame kontekste stacionarumas reiškia duomenis, kurių pasiskirstymas nesikeičia laiko atžvilgiu. Ne-stacionarūs duomenys rodo svyravimus dėl tendencijų, kurias reikia transformuoti, kad būtų galima analizuoti. Pavyzdžiui, sezoniškumas gali sukelti duomenų svyravimus, kuriuos galima pašalinti taikant „sezoninį diferencijavimą“.
+- 🎓 **Stacionarumas**. Statistikoje stacionarumas reiškia, kad duomenų skirstinys nekinta, kai duomenys paslenkami laike. Taigi nestacionarių duomenų svyravimus lemia tendencijos, kurias reikia pašalinti, kad duomenis būtų galima analizuoti. Pavyzdžiui, sezoniškumas gali sukelti duomenų svyravimus, kuriuos galima pašalinti „sezoninio diferencijavimo“ procesu.
 
-- 🎓 **[Diferencijavimas](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Diferencijavimas – tai procesas, kurio metu ne-stacionarūs duomenys transformuojami į stacionarius, pašalinant jų nekonstantinę tendenciją. „Diferencijavimas pašalina laiko eilutės lygio pokyčius, eliminuoja tendencijas ir sezoniškumą, taip stabilizuodamas laiko eilutės vidurkį.“ [Shixiong et al straipsnis](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Diferencijavimas](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Statistikoje duomenų diferencijavimas – tai nestacionarių duomenų transformavimas į stacionarius pašalinant nekintančią tendenciją. „Diferencijavimas pašalina laiko eilutės lygio pokyčius, eliminuoja tendenciją ir sezoniškumą, todėl laiko eilutės vidurkis stabilizuojasi.“ [Shixiong ir kt. straipsnis](https://arxiv.org/abs/1904.07632)
 
 ## ARIMA laiko eilučių kontekste
 
-Išskaidykime ARIMA dalis, kad geriau suprastume, kaip šis modelis padeda analizuoti laiko eilutes ir atlikti prognozes.
+Išskaidykime ARIMA dalis, kad geriau suprastume, kaip šis metodas padeda modeliuoti laiko eilutes ir pagal jas prognozuoti.
 
-- **AR - autoregresija**. Autoregresiniai modeliai analizuoja ankstesnes jūsų duomenų reikšmes ir daro prielaidas apie jas. Šios ankstesnės reikšmės vadinamos „atsilikimais“ (lags). Pavyzdžiui, duomenys, rodantys mėnesinius pieštukų pardavimus. Kiekvieno mėnesio pardavimų suma būtų laikoma „besivystančiu kintamuoju“ duomenų rinkinyje. Šis modelis kuriamas taip, kad „besivystantis kintamasis yra regresuojamas pagal savo ankstesnes reikšmes“. [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR – autoregresinis modelis**. Autoregresiniai modeliai, kaip sufleruoja pavadinimas, analizuoja ankstesnes duomenų reikšmes, žvelgdami atgal laike, ir daro apie jas prielaidas. Šios ankstesnės reikšmės vadinamos vėliniais. Pavyzdžiui, duomenys gali rodyti mėnesinius pieštukų pardavimo rodiklius. Kiekvieno mėnesio bendras pardavimų skaičius duomenų rinkinyje būtų laikomas kintamuoju, kuris kinta laikui bėgant. Šis modelis sudaromas taip: „dominantis kintamasis regresuojamas pagal savo paties vėluojančias ((t. y. ankstesnes) reikšmes“. [Vikipedija](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - integravimas**. Skirtingai nuo panašių 'ARMA' modelių, 'I' ARIMA modelyje reiškia jo *[integruotą](https://wikipedia.org/wiki/Order_of_integration)* aspektą. Duomenys yra „integruojami“, kai taikomi diferencijavimo žingsniai, siekiant pašalinti ne-stacionarumą.
+- **I – integruotasis modelis**. Skirtingai nei panašiuose ARMA modeliuose, ARIMA raidė I nurodo *[integruotąją](https://wikipedia.org/wiki/Order_of_integration)* modelio dalį. Duomenys yra integruoti, kai atliekami diferencijavimo veiksmai, siekiant pašalinti nestacionarumą.
 
-- **MA - slenkamasis vidurkis**. [Slenkamojo vidurkio](https://wikipedia.org/wiki/Moving-average_model) aspektas reiškia, kad išvesties kintamasis nustatomas stebint dabartines ir ankstesnes atsilikimų reikšmes.
+- **MA – slenkamasis vidurkis**. Šio modelio [slenkamojo vidurkio](https://wikipedia.org/wiki/Moving-average_model) dalis nurodo išvesties kintamąjį, kuris nustatomas stebint dabartines ir ankstesnes vėlinių reikšmes.
 
-Esmė: ARIMA naudojamas tam, kad modelis kuo tiksliau atitiktų specifinę laiko eilučių duomenų formą.
+Trumpai tariant, ARIMA naudojamas modelio pritaikymui prie specifinės laiko eilučių duomenų formos kuo tiksliau.
 
-## Užduotis - sukurkite ARIMA modelį
+## Praktinė užduotis – sukurti ARIMA modelį
 
-Atidarykite šios pamokos [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) aplanką ir suraskite [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) failą.
+Atidarykite šios pamokos [_/darbinį_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) aplanką ir raskite failą [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Paleiskite užrašinę, kad įkeltumėte `statsmodels` Python biblioteką; jos prireiks ARIMA modeliams.
+1. Paleiskite bloknotą, kad įkeltumėte `statsmodels` Python biblioteką; jos reikės ARIMA modeliams.
 
-1. Įkelkite reikalingas bibliotekas.
+1. Įkelkite reikiamas bibliotekas
 
-1. Dabar įkelkite dar kelias bibliotekas, naudingas duomenų vizualizavimui:
+1. Dabar įkelkite dar kelias bibliotekas, naudingas duomenims braižyti:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Atidarykite šios pamokos [_/working_](https://github.com/microsoft/ML-For-Begin
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Įkelkite duomenis iš `/data/energy.csv` failo į Pandas duomenų rėmelį ir peržiūrėkite:
+1. Įkelkite duomenis iš `/data/energy.csv` failo į Pandas duomenų rėmelį ir peržiūrėkite juos:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Nubraižykite visus turimus energijos duomenis nuo 2012 m. sausio iki 2014 m. gruodžio. Neturėtų būti jokių netikėtumų, nes šiuos duomenis matėme ankstesnėje pamokoje:
+1. Pavaizduokite visus turimus energijos duomenis nuo 2012 m. sausio iki 2014 m. gruodžio. Staigmenų neturėtų būti, nes šiuos duomenis matėme ankstesnėje pamokoje:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -83,18 +83,16 @@ Atidarykite šios pamokos [_/working_](https://github.com/microsoft/ML-For-Begin
 
 ### Sukurkite mokymo ir testavimo duomenų rinkinius
 
-Dabar, kai jūsų duomenys įkelti, galite juos padalyti į mokymo ir testavimo rinkinius. Modelį treniruosite naudodami mokymo rinkinį. Kaip įprasta, kai modelis baigs mokymąsi, jo tikslumą įvertinsite naudodami testavimo rinkinį. Turite užtikrinti, kad testavimo rinkinys apimtų vėlesnį laikotarpį nei mokymo rinkinys, kad modelis negautų informacijos iš ateities laikotarpių.
+Padalykite valandinius rodmenis pagal laiką, jų nepermaišydami. Mokymui naudokite ankstesnius rodmenis, tada patikrinkite prognozes pagal vėlesnius rodmenis, kurie dar nebuvo prieinami prognozavimo metu.
 
-1. Paskirkite dviejų mėnesių laikotarpį nuo 2014 m. rugsėjo 1 d. iki spalio 31 d. mokymo rinkiniui. Testavimo rinkinys apims dviejų mėnesių laikotarpį nuo 2014 m. lapkričio 1 d. iki gruodžio 31 d.:
+1. Mokymui naudokite laikotarpį nuo 2014 m. lapkričio 1 d. iki gruodžio 29 d. Testavimui palikite paskutines 48 valandas – gruodžio 30 ir 31 d.:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Kadangi šie duomenys atspindi kasdienį energijos suvartojimą, yra stiprus sezoniškumo modelis, tačiau suvartojimas labiausiai panašus į suvartojimą artimiausiomis dienomis.
-
-1. Vizualizuokite skirtumus:
+1. Pavaizduokite skirtumus:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Dabar, kai jūsų duomenys įkelti, galite juos padalyti į mokymo ir testavimo 
     plt.show()
     ```
 
-    ![mokymo ir testavimo duomenys](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
-
-    Todėl, naudojant santykinai mažą laiko langą duomenų mokymui, turėtų pakakti.
-
-    > Pastaba: Kadangi funkcija, kurią naudojame ARIMA modeliui pritaikyti, naudoja vidinį validavimą mokymo metu, validavimo duomenų nenaudosime.
+    ![mokymo ir testavimo duomenys](../../../../translated_images/lt/train-test.8928d14e5b91fc94.webp)
 
 ### Paruoškite duomenis mokymui
 
-Dabar reikia paruošti duomenis mokymui, atlikdami filtravimą ir duomenų mastelio keitimą. Filtruokite savo duomenų rinkinį, kad jis apimtų tik reikalingus laikotarpius ir stulpelius, o mastelio keitimas užtikrins, kad duomenys būtų pateikti intervale 0,1.
+Dabar reikia paruošti duomenis mokymui – atlikti jų filtravimą ir mastelio keitimą. Išfiltruokite duomenų rinkinį, kad liktų tik reikiami laikotarpiai ir stulpeliai, o tada pakeiskite duomenų mastelį, kad reikšmės patektų į intervalą nuo 0 iki 1.
 
-1. Filtruokite pradinį duomenų rinkinį, kad jis apimtų tik minėtus laikotarpius ir tik reikalingą stulpelį „load“ bei datą:
+1. Išfiltruokite pradinį duomenų rinkinį, kad kiekvienam rinkiniui liktų tik minėti laikotarpiai ir reikiamas „load“ stulpelis bei data:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -125,14 +119,14 @@ Dabar reikia paruošti duomenis mokymui, atlikdami filtravimą ir duomenų maste
     print('Test data shape: ', test.shape)
     ```
 
-    Galite matyti duomenų formą:
+    Matote duomenų formą:
 
     ```output
     Training data shape:  (1416, 1)
     Test data shape:  (48, 1)
     ```
 
-1. Mastelio keitimas, kad duomenys būtų intervale (0, 1).
+1. Pakeiskite duomenų mastelį, kad reikšmės būtų intervale (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Dabar reikia paruošti duomenis mokymui, atlikdami filtravimą ir duomenų maste
     train.head(10)
     ```
 
-1. Vizualizuokite pradinius ir mastelio keistus duomenis:
+1. Pavaizduokite pradinius ir pakeisto mastelio duomenis:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,15 +142,15 @@ Dabar reikia paruošti duomenis mokymui, atlikdami filtravimą ir duomenų maste
     plt.show()
     ```
 
-    ![pradiniai](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![pradiniai duomenys](../../../../translated_images/lt/original.b2b15efe0ce92b87.webp)
 
-    > Pradiniai duomenys
+    > The original data
 
-    ![mastelio keisti](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/lt/scaled.e35258ca5cd3d43f.webp)
 
-    > Mastelio keisti duomenys
+    > The scaled data
 
-1. Dabar, kai sukalibravote mastelio keistus duomenis, galite mastelio keisti testavimo duomenis:
+1. Dabar, kai pakeitėte mokymo duomenų mastelį, galite pakeisti ir testavimo duomenų mastelį:
 
     ```python
     test['load'] = scaler.transform(test)
@@ -165,23 +159,23 @@ Dabar reikia paruošti duomenis mokymui, atlikdami filtravimą ir duomenų maste
 
 ### Įgyvendinkite ARIMA
 
-Atėjo laikas įgyvendinti ARIMA! Dabar naudosite anksčiau įdiegtą `statsmodels` biblioteką.
+Laikas įgyvendinti ARIMA! Dabar naudosite `statsmodels` biblioteką, kurią įdiegėte anksčiau.
 
-Dabar reikia atlikti kelis žingsnius:
+Dabar atlikite kelis veiksmus
 
-   1. Apibrėžkite modelį, iškviesdami `SARIMAX()` ir perduodami modelio parametrus: p, d ir q parametrus bei P, D ir Q parametrus.
-   2. Paruoškite modelį mokymo duomenims, iškviesdami `fit()` funkciją.
-   3. Atlikite prognozes, iškviesdami `forecast()` funkciją ir nurodydami žingsnių skaičių (prognozės „horizontą“).
+   1. Apibrėžkite modelį iškviesdami `SARIMAX()` ir perduodami modelio parametrus: p, d ir q, taip pat P, D ir Q.
+   2. Paruoškite modelį mokymo duomenims iškviesdami fit() funkciją.
+   3. Pateikite prognozes iškviesdami `forecast()` funkciją ir nurodydami žingsnių skaičių (kurį `horizon`) prognozuoti.
 
-> 🎓 Ką reiškia visi šie parametrai? ARIMA modelyje yra 3 parametrai, kurie padeda modeliuoti pagrindinius laiko eilutės aspektus: sezoniškumą, tendenciją ir triukšmą. Šie parametrai yra:
+> 🎓 Kam skirti visi šie parametrai? ARIMA modelyje naudojami 3 parametrai, padedantys modeliuoti pagrindinius laiko eilutės aspektus: sezoniškumą, tendenciją ir triukšmą. Šie parametrai yra:
 
-`p`: parametras, susijęs su autoregresiniu modelio aspektu, kuris įtraukia *praeities* reikšmes.  
-`d`: parametras, susijęs su integruota modelio dalimi, kuris veikia *diferencijavimo* (🎓 prisiminkite diferencijavimą 👆?) kiekį, taikomą laiko eilutei.  
+`p`: parametras, susijęs su autoregresine modelio dalimi, į kurią įtraukiamos *ankstesnės* reikšmės.
+`d`: parametras, susijęs su integruotąja modelio dalimi, nuo kurios priklauso, kiek kartų atlikti *diferencijavimą* (🎓 prisimenate diferencijavimą 👆?) laiko eilutei.
 `q`: parametras, susijęs su slenkamojo vidurkio modelio dalimi.
 
-> Pastaba: Jei jūsų duomenys turi sezoniškumo aspektą – kaip šie duomenys – naudojame sezoninį ARIMA modelį (SARIMA). Tokiu atveju reikia naudoti kitą parametrų rinkinį: `P`, `D` ir `Q`, kurie apibūdina tuos pačius ryšius kaip `p`, `d` ir `q`, tačiau atitinka modelio sezoniškumo komponentus.
+> Pastaba. Jei jūsų duomenys pasižymi sezoniškumu, kaip ir šis duomenų rinkinys, naudojame sezoninį ARIMA modelį (SARIMA). Tokiu atveju reikia naudoti dar vieną parametrų rinkinį: `P`, `D`, ir `Q` kurie apibūdina tas pačias sąsajas kaip `p`, `d`, ir `q`, tačiau atitinka sezoninius modelio komponentus.
 
-1. Pradėkite nustatydami pageidaujamą horizonto reikšmę. Pabandykime 3 valandas:
+1. Pirmiausia nustatykite pageidaujamą prognozavimo horizontą. Pabandykime 3 valandas:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Dabar reikia atlikti kelis žingsnius:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Pasirinkti geriausias ARIMA modelio parametrų reikšmes gali būti sudėtinga, nes tai šiek tiek subjektyvu ir užima daug laiko. Galite apsvarstyti galimybę naudoti `auto_arima()` funkciją iš [`pyramid` bibliotekos](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Parinkti tinkamiausias ARIMA modelio parametrų reikšmes gali būti sudėtinga, nes tai gana subjektyvus ir daug laiko užimantis darbas. Galite apsvarstyti galimybę naudoti `auto_arima()` funkciją iš [`pyramid` bibliotekos](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Kol kas pabandykite rankiniu būdu pasirinkti tinkamus parametrus.
+1. Kol kas pabandykite kelias reikšmes parinkti rankiniu būdu, kad rastumėte tinkamą modelį.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Dabar reikia atlikti kelis žingsnius:
     print(results.summary())
     ```
 
-    Spausdinama rezultatų lentelė.
+    Išvedama rezultatų lentelė.
 
-Jūs sukūrėte savo pirmąjį modelį! Dabar reikia rasti būdą jį įvertinti.
+Sukūrėte savo pirmąjį modelį! Dabar reikia rasti būdą jį įvertinti.
 
 ### Įvertinkite savo modelį
 
-Norėdami įvertinti savo modelį, galite atlikti vadinamąjį `walk forward` validavimą. Praktikoje laiko eilučių modeliai yra pertreniruojami kiekvieną kartą, kai atsiranda naujų duomenų. Tai leidžia modeliui atlikti geriausią prognozę kiekviename laiko žingsnyje.
+Aukščiau pateikta suvestinė apibūdina mokymo duomenims pritaikytą modelį. Norėdami sužinoti, kaip gerai modelis prognozuoja vėlesnes valandas, naudokite **slenkamąjį vertinimą**. Toliau pateiktame cikle modelis pritaikomas pagal paskutinius 720 valandinių rodmenų ir prognozuojamos kitos trys valandos, dar nežinant nė vienos iš jų apkrovos reikšmės.
 
-Pradėdami nuo laiko eilutės pradžios, naudodami šią techniką, treniruokite modelį naudodami mokymo duomenų rinkinį. Tada atlikite prognozę kitam laiko žingsniui. Prognozė įvertinama pagal žinomą reikšmę. Mokymo rinkinys tada išplečiamas, įtraukiant žinomą reikšmę, ir procesas kartojamas.
+Po kiekvienos prognozės pridėkite tik pirmąją naujai stebėtą apkrovos reikšmę ir pašalinkite seniausią rodmenį. Kita prognozė pradedama po vienos, o ne trijų valandų. Taip mokymo lango dydis išlieka toks pats, nors kiekviename žingsnyje iš naujo pritaikyti modelį užtrunka.
 
-> Pastaba: Siekiant efektyvesnio mokymo, turėtumėte išlaikyti fiksuotą mokymo rinkinio langą, kad kiekvieną kartą, kai pridedate naują stebėjimą prie mokymo rinkinio, pašalintumėte stebėjimą iš rinkinio pradžios.
-
-Šis procesas suteikia tikslesnį modelio veikimo praktikoje įvertinimą. Tačiau tai kainuoja daugiau skaičiavimo išteklių, nes reikia sukurti tiek daug modelių. Tai priimtina, jei duomenys yra maži arba modelis yra paprastas, tačiau gali būti problema didesnio masto projektuose.
-
-`Walk-forward` validavimas yra aukso standartas laiko eilučių modelių vertinimui ir rekomenduojamas jūsų projektams.
-
-1. Pirmiausia sukurkite testavimo duomenų tašką kiekvienam HORIZON žingsniui.
+1. Pirmiausia kiekvienam HORIZON žingsniui sukurkite po vieną testavimo duomenų tašką.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | apkrova | apkrova+1 | apkrova+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Pradėdami nuo laiko eilutės pradžios, naudodami šią techniką, treniruokite
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Duomenys yra horizontaliai paslinkti pagal jų horizonto tašką.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Atlikite prognozes savo testavimo duomenims, naudodami šį slenkantį langą cikle, kurio dydis lygus testavimo duomenų ilgiui:
+1. Atlikite testavimo duomenų prognozes naudodami šį slankiojo lango metodą ir ciklą, kurio ilgis lygus testavimo duomenų ilgiui:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Pradėdami nuo laiko eilutės pradžios, naudodami šią techniką, treniruokite
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Galite stebėti mokymo procesą:
+    Galite stebėti, kaip vyksta mokymas:
 
     ```output
     2014-12-30 00:00:00
@@ -295,8 +283,8 @@ Pradėdami nuo laiko eilutės pradžios, naudodami šią techniką, treniruokite
     eval_df.head()
     ```
 
-    Rezultatas:
-    |     |            | timestamp | h   | prediction | actual   |
+    Išvestis
+    |     |            | laiko žyma | val.   | prognozė | faktinė reikšmė   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,19 +292,20 @@ Pradėdami nuo laiko eilutės pradžios, naudodami šią techniką, treniruokite
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Stebėkite valandinius duomenis: prognozę, palyginti su faktine apkrova. Koks tikslumas?
+
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
 ### Patikrinkite modelio tikslumą
 
-Patikrinkite savo modelio tikslumą, apskaičiuodami vidutinę absoliučią procentinę klaidą (MAPE) visoms prognozėms.
-> **🧮 Parodyk matematiką**
+Patikrinkite modelio tikslumą apskaičiuodami vidutinę absoliutinę procentinę paklaidą (MAPE) pagal visas prognozes.
+
+> **🧮 Parodykite matematiką**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/lt/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) naudojamas parodyti prognozės tikslumą kaip santykį, apibrėžtą aukščiau pateikta formule. Skirtumas tarp faktinių ir prognozuotų reikšmių yra padalijamas iš faktinių reikšmių.
->
-> „Šioje skaičiavimo formulėje absoliuti vertė yra sumuojama kiekvienam prognozuotam taškui laike ir padalijama iš pritaikytų taškų skaičiaus n.“ [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Išreikškite lygtį kode:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) naudojamas prognozės tikslumui parodyti kaip santykis, apibrėžtas aukščiau pateikta formule. Skirtumas tarp faktinės<sub>t</sub> ir prognozuotos<sub>t</sub> reikšmės dalijamas iš faktinės<sub>t</sub>. „Šio skaičiavimo absoliučiosios vertės susumuojamos kiekvienam prognozuotam laiko momentui ir padalijamos iš pritaikytų taškų skaičiaus n.“ [Vikipedija](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Užrašykite lygtį kode:
 
     ```python
     if(HORIZON > 1):
@@ -330,9 +319,9 @@ Patikrinkite savo modelio tikslumą, apskaičiuodami vidutinę absoliučią proc
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    Vieno žingsnio prognozės MAPE:  0.5570581332313952 %
+    Vieno žingsnio prognozės MAPE: 0.5570581332313952 %
 
-1. Atspausdinkite kelių žingsnių prognozės MAPE:
+1. Išveskite kelių žingsnių prognozės MAPE:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -342,12 +331,12 @@ Patikrinkite savo modelio tikslumą, apskaičiuodami vidutinę absoliučią proc
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Geriausia, kai skaičius yra mažas: turėkite omenyje, kad prognozė su 10 MAPE reiškia, jog paklaida yra 10%.
+    Kuo mažesnė MAPE reikšmė, tuo geriau. Palyginimui pabandykite visas tris kiekvienos prognozės valandas prognozuoti pagal paskutinę stebėtą apkrovą. Palyginkite šios prognozės paklaidą su modelio paklaida toms pačioms testavimo valandoms, po vieną prognozavimo horizontą.
 
-1. Tačiau, kaip visada, tokį tikslumo matavimą lengviau suprasti vizualiai, todėl nubraižykime grafiką:
+1. Tačiau, kaip visada, tokį tikslumo matą lengviau suprasti jį pavaizdavus, tad nubraižykime jį:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -358,8 +347,8 @@ Patikrinkite savo modelio tikslumą, apskaičiuodami vidutinę absoliučią proc
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -372,21 +361,21 @@ Patikrinkite savo modelio tikslumą, apskaičiuodami vidutinę absoliučią proc
     plt.show()
     ```
 
-    ![laiko eilučių modelis](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![laiko eilučių modelis](../../../../translated_images/lt/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Labai gražus grafikas, rodantis modelį su geru tikslumu. Puikiai padirbėta!
+Kur prognozė tiksliai atitinka apkrovą, o kur nepataiko į piką?
 
 ---
 
 ## 🚀Iššūkis
 
-Pasigilinkite į būdus, kaip patikrinti laiko eilučių modelio tikslumą. Šioje pamokoje aptarėme MAPE, tačiau ar yra kitų metodų, kuriuos galėtumėte naudoti? Atlikite tyrimą ir pateikite pastabas. Naudingą dokumentą galite rasti [čia](https://otexts.com/fpp2/accuracy.html)
+Išsamiau panagrinėkite laiko eilučių modelio tikslumo testavimo būdus. Šioje pamokoje aptarėme MAPE, tačiau galbūt galima naudoti ir kitus metodus? Išsiaiškinkite ir aprašykite juos. Naudingą dokumentą rasite [čia](https://otexts.com/fpp2/accuracy.html)
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-Šioje pamokoje aptariami tik pagrindai apie laiko eilučių prognozavimą naudojant ARIMA. Skirkite laiko gilinti savo žinias, peržiūrėdami [šį saugyklą](https://microsoft.github.io/forecasting/) ir įvairius modelių tipus, kad sužinotumėte kitus būdus, kaip kurti laiko eilučių modelius.
+Šioje pamokoje aptariami tik ARIMA laiko eilučių prognozavimo pagrindai. Skirkite laiko pagilinti savo žinias, gilindamiesi į [šią saugyklą](https://microsoft.github.io/forecasting/) ir įvairius jos modelių tipus, kad sužinotumėte kitų būdų, kaip kurti laiko eilučių modelius.
 
 ## Užduotis
 
@@ -394,5 +383,7 @@ Pasigilinkite į būdus, kaip patikrinti laiko eilučių modelio tikslumą. Šio
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

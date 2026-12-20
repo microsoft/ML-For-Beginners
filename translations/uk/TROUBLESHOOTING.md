@@ -1,33 +1,33 @@
-# Посібник з усунення несправностей
+# Посібник з усунення неполадок
 
-Цей посібник допоможе вам вирішити поширені проблеми під час роботи з навчальним курсом "Машинне навчання для початківців". Якщо ви не знайдете рішення тут, перевірте наші [обговорення в Discord](https://aka.ms/foundry/discord) або [створіть нову проблему](https://github.com/microsoft/ML-For-Beginners/issues).
+Цей посібник допоможе вам розв’язати поширені проблеми під час роботи з навчальною програмою Machine Learning for Beginners. Якщо тут ви не знайдете розв’язання, перегляньте наші [Обговорення в Discord](https://aka.ms/foundry/discord) або [створіть issue](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Зміст
 
-- [Проблеми з установкою](../..)
-- [Проблеми з Jupyter Notebook](../..)
-- [Проблеми з Python-пакетами](../..)
-- [Проблеми з середовищем R](../..)
-- [Проблеми з додатком для тестів](../..)
-- [Проблеми з даними та шляхами до файлів](../..)
-- [Поширені повідомлення про помилки](../..)
-- [Проблеми з продуктивністю](../..)
-- [Середовище та конфігурація](../..)
+- [Проблеми з інсталяцією](#installation-issues)
+- [Проблеми з ноутбуками Jupyter](#jupyter-notebook-issues)
+- [Проблеми з пакетами Python](#python-package-issues)
+- [Проблеми із середовищем R](#r-environment-issues)
+- [Проблеми із застосунком вікторин](#quiz-application-issues)
+- [Проблеми з даними та шляхами до файлів](#data-and-file-path-issues)
+- [Поширені повідомлення про помилки](#common-error-messages)
+- [Проблеми з продуктивністю](#performance-issues)
+- [Середовище та конфігурація](#environment-and-configuration)
 
 ---
 
-## Проблеми з установкою
+## Проблеми з інсталяцією
 
-### Установка Python
+### Інсталяція Python
 
 **Проблема**: `python: command not found`
 
 **Рішення**:
-1. Встановіть Python 3.8 або новішу версію з [python.org](https://www.python.org/downloads/)
-2. Перевірте установку: `python --version` або `python3 --version`
-3. На macOS/Linux можливо, доведеться використовувати `python3` замість `python`
+1. Установіть Python 3.11 або новішої версії з [python.org](https://www.python.org/downloads/)
+2. Перевірте інсталяцію: `python --version` або `python3 --version`
+3. У macOS/Linux може знадобитися використовувати `python3` замість `python`
 
-**Проблема**: Конфлікти через кілька версій Python
+**Проблема**: Кілька версій Python спричиняють конфлікти
 
 **Рішення**:
 ```bash
@@ -41,23 +41,23 @@ ml-env\Scripts\activate
 source ml-env/bin/activate
 ```
 
-### Установка Jupyter
+### Інсталяція Jupyter
 
 **Проблема**: `jupyter: command not found`
 
 **Рішення**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**Проблема**: Jupyter не відкривається в браузері
+**Проблема**: Jupyter не запускається у браузері
 
 **Рішення**:
 ```bash
@@ -68,15 +68,16 @@ jupyter notebook --browser=chrome
 # Look for: http://localhost:8888/?token=...
 ```
 
-### Установка R
+### Інсталяція R
 
-**Проблема**: R-пакети не встановлюються
+**Проблема**: Не вдається встановити пакети R
 
 **Рішення**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
@@ -93,24 +94,24 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Проблеми з Jupyter Notebook
+## Проблеми з ноутбуками Jupyter
 
 ### Проблеми з ядром
 
-**Проблема**: Ядро постійно завершує роботу або перезапускається
+**Проблема**: Ядро постійно аварійно завершує роботу або перезапускається
 
 **Рішення**:
 1. Перезапустіть ядро: `Kernel → Restart`
-2. Очистіть вивід і перезапустіть: `Kernel → Restart & Clear Output`
-3. Перевірте проблеми з пам'яттю (див. [Проблеми з продуктивністю](../..))
-4. Запускайте клітинки окремо, щоб знайти проблемний код
+2. Очистьте вивід і перезапустіть: `Kernel → Restart & Clear Output`
+3. Перевірте, чи немає проблем із пам’яттю (див. [Проблеми з продуктивністю](#performance-issues))
+4. Спробуйте запускати комірки окремо, щоб знайти проблемний код
 
 **Проблема**: Вибрано неправильне ядро Python
 
 **Рішення**:
 1. Перевірте поточне ядро: `Kernel → Change Kernel`
 2. Виберіть правильну версію Python
-3. Якщо ядро відсутнє, створіть його:
+3. Якщо ядра немає, створіть його:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
@@ -120,33 +121,33 @@ python -m ipykernel install --user --name=ml-env
 **Рішення**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Проблеми з клітинками в ноутбуці
+### Проблеми з комірками ноутбука
 
-**Проблема**: Клітинки виконуються, але не показують результат
+**Проблема**: Комірки виконуються, але вивід не відображається
 
 **Рішення**:
-1. Перевірте, чи клітинка все ще виконується (шукайте індикатор `[*]`)
-2. Перезапустіть ядро і виконайте всі клітинки: `Kernel → Restart & Run All`
+1. Перевірте, чи комірка ще виконується (знайдіть `[*]` індикатор)
+2. Перезапустіть ядро й виконайте всі комірки: `Kernel → Restart & Run All`
 3. Перевірте консоль браузера на наявність помилок JavaScript (F12)
 
-**Проблема**: Клітинки не виконуються - немає реакції на натискання "Run"
+**Проблема**: Не вдається виконати комірки — натискання кнопки «Run» не дає результату
 
 **Рішення**:
-1. Перевірте, чи сервер Jupyter все ще працює в терміналі
+1. Перевірте, чи сервер Jupyter досі працює в терміналі
 2. Оновіть сторінку браузера
-3. Закрийте та знову відкрийте ноутбук
+3. Закрийте й знову відкрийте ноутбук
 4. Перезапустіть сервер Jupyter
 
 ---
 
-## Проблеми з Python-пакетами
+## Проблеми з пакетами Python
 
 ### Помилки імпорту
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **Рішення**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Проблема**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Рішення**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -181,29 +182,31 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Проблема**: `pip install` не працює через помилки дозволів
+**Проблема**: `pip install` завершується з помилками доступу
 
 **Рішення**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Проблеми з завантаженням даних
+### Проблеми із завантаженням даних
 
-**Проблема**: `FileNotFoundError` при завантаженні CSV-файлів
+**Проблема**: `FileNotFoundError` під час завантаження файлів CSV
 
 **Рішення**:
 ```python
@@ -220,11 +223,11 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## Проблеми з середовищем R
+## Проблеми із середовищем R
 
-### Установка пакетів
+### Інсталяція пакетів
 
-**Проблема**: Установка пакета завершується помилками компіляції
+**Проблема**: Не вдається встановити пакет через помилки компіляції
 
 **Рішення**:
 ```r
@@ -244,40 +247,36 @@ R.version.string
 
 **Рішення**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### Проблеми з RMarkdown
 
-**Проблема**: RMarkdown не рендериться
+**Проблема**: Не вдається сформувати документ RMarkdown
 
 **Рішення**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Проблеми з додатком для тестів
+## Проблеми із застосунком вікторин
 
-### Збірка та установка
+### Збірка та інсталяція
 
-**Проблема**: `npm install` не працює
+**Проблема**: `npm install` завершується невдало
 
 **Рішення**:
 ```bash
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**Проблема**: Порт 8080 вже зайнятий
+**Проблема**: Порт 8080 уже використовується
 
 **Рішення**:
 ```bash
@@ -312,7 +311,7 @@ taskkill /PID <PID> /F
 
 ### Помилки збірки
 
-**Проблема**: `npm run build` не працює
+**Проблема**: `npm run build` завершується невдало
 
 **Рішення**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Проблема**: Помилки лінтингу заважають збірці
+**Проблема**: Помилки лінтингу перешкоджають збірці
 
 **Рішення**:
 ```bash
@@ -341,12 +340,12 @@ npm run lint -- --fix
 
 ## Проблеми з даними та шляхами до файлів
 
-### Проблеми з шляхами
+### Проблеми зі шляхами
 
-**Проблема**: Дані не знайдено при виконанні ноутбуків
+**Проблема**: Не знайдено файли даних під час запуску ноутбуків
 
 **Рішення**:
-1. **Завжди запускайте ноутбуки з їхньої директорії**
+1. **Завжди запускайте ноутбуки з каталогу, у якому вони містяться**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
@@ -360,7 +359,7 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Використовуйте абсолютні шляхи, якщо потрібно**
+3. **За потреби використовуйте абсолютні шляхи**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
@@ -369,12 +368,12 @@ npm run lint -- --fix
 
 ### Відсутні файли даних
 
-**Проблема**: Файли з даними відсутні
+**Проблема**: Файли набору даних відсутні
 
 **Рішення**:
-1. Перевірте, чи дані повинні бути в репозиторії - більшість наборів даних включені
-2. Деякі уроки можуть вимагати завантаження даних - перевірте README уроку
-3. Переконайтеся, що ви завантажили останні зміни:
+1. Перевірте, чи мають дані бути в репозиторії — більшість наборів даних уже включено
+2. Для деяких уроків може знадобитися завантажити дані — перегляньте README уроку
+3. Переконайтеся, що отримали останні зміни:
    ```bash
    git pull origin main
    ```
@@ -383,9 +382,9 @@ npm run lint -- --fix
 
 ## Поширені повідомлення про помилки
 
-### Помилки пам'яті
+### Помилки пам’яті
 
-**Помилка**: `MemoryError` або ядро завершує роботу при обробці даних
+**Помилка**: `MemoryError` або ядро завершує роботу під час обробки даних
 
 **Рішення**:
 ```python
@@ -436,20 +435,20 @@ plt.plot(data)
 plt.show()
 ```
 
-**Проблема**: Графіки Seaborn виглядають інакше або викликають помилки
+**Проблема**: Графіки Seaborn виглядають інакше або спричиняють помилки
 
 **Рішення**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Помилки кодування/Unicode
+### Unicode/Помилки кодування
 
-**Проблема**: `UnicodeDecodeError` при читанні файлів
+**Проблема**: `UnicodeDecodeError` під час читання файлів
 
 **Рішення**:
 ```python
@@ -467,27 +466,27 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Проблеми з продуктивністю
 
-### Повільне виконання ноутбуків
+### Повільне виконання ноутбука
 
 **Проблема**: Ноутбуки виконуються дуже повільно
 
 **Рішення**:
-1. **Перезапустіть ядро, щоб звільнити пам'ять**: `Kernel → Restart`
-2. **Закрийте невикористовувані ноутбуки**, щоб звільнити ресурси
-3. **Використовуйте менші вибірки даних для тестування**:
+1. **Перезапустіть ядро, щоб звільнити пам’ять**: `Kernel → Restart`
+2. **Закрийте невикористовувані ноутбуки** щоб звільнити ресурси
+3. **Для тестування використовуйте менші вибірки даних**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Профілюйте ваш код**, щоб знайти вузькі місця:
+4. **Профілюйте код** щоб знайти вузькі місця:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### Високе використання пам'яті
+### Високе споживання пам’яті
 
-**Проблема**: Система вичерпує пам'ять
+**Проблема**: У системі закінчується пам’ять
 
 **Рішення**:
 ```python
@@ -511,7 +510,7 @@ for batch in np.array_split(df, 10):
 
 ### Проблеми з віртуальним середовищем
 
-**Проблема**: Віртуальне середовище не активується
+**Проблема**: Не вдається активувати віртуальне середовище
 
 **Рішення**:
 ```bash
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Проблема**: Пакети встановлені, але не знайдені в ноутбуці
+**Проблема**: Пакети встановлено, але їх не знайдено в ноутбуці
 
 **Рішення**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Проблеми з Git
 
-**Проблема**: Неможливо завантажити останні зміни - конфлікти злиття
+**Проблема**: Не вдається отримати останні зміни — конфлікти злиття
 
 **Рішення**:
 ```bash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### Інтеграція з VS Code
 
-**Проблема**: Jupyter ноутбуки не відкриваються в VS Code
+**Проблема**: Не вдається відкрити ноутбуки Jupyter у VS Code
 
 **Рішення**:
-1. Встановіть розширення Python у VS Code
-2. Встановіть розширення Jupyter у VS Code
-3. Виберіть правильний інтерпретатор Python: `Ctrl+Shift+P` → "Python: Select Interpreter"
+1. Установіть розширення Python у VS Code
+2. Установіть розширення Jupyter у VS Code
+3. Виберіть правильний інтерпретатор Python: `Ctrl+Shift+P` → «Python: Select Interpreter»
 4. Перезапустіть VS Code
 
 ---
 
 ## Додаткові ресурси
 
-- **Обговорення в Discord**: [Ставте запитання та діліться рішеннями в каналі #ml-for-beginners](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [Модулі "Машинне навчання для початківців"](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Відеоуроки**: [Плейлист на YouTube](https://aka.ms/ml-beginners-videos)
-- **Трекер проблем**: [Повідомляйте про помилки](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Обговорення в Discord**: [Ставте запитання й діліться рішеннями в каналі #ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Модулі ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Відеоуроки**: [Плейлист YouTube](https://aka.ms/ml-beginners-videos)
+- **Система відстеження проблем**: [Повідомити про помилки](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## Все ще виникають проблеми?
+## Проблеми не зникли?
 
-Якщо ви спробували наведені вище рішення і все ще стикаєтеся з проблемами:
+Якщо ви спробували наведені вище рішення, але проблеми досі виникають:
 
-1. **Шукайте існуючі проблеми**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Перевірте обговорення в Discord**: [Discord Discussions](https://aka.ms/foundry/discord)
-3. **Створіть нову проблему**: Включіть:
-   - Вашу операційну систему та її версію
-   - Версію Python/R
-   - Повідомлення про помилку (повний стек трасування)
+1. **Пошукайте серед наявних проблем**: [Проблеми на GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Перегляньте обговорення в Discord**: [Обговорення в Discord](https://aka.ms/foundry/discord)
+3. **Створіть новий issue**: Додайте таку інформацію:
+   - Ваша операційна система та її версія
+   - Версія Python/Версія R
+   - Повідомлення про помилку (повний журнал трасування)
    - Кроки для відтворення проблеми
-   - Що ви вже спробували
+   - Що ви вже пробували
 
-Ми тут, щоб допомогти! 🚀
+Ми готові допомогти! 🚀
 
 ---
 
-**Відмова від відповідальності**:  
-Цей документ був перекладений за допомогою сервісу автоматичного перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, звертаємо вашу увагу, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ на його рідній мові слід вважати авторитетним джерелом. Для критичної інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Відмова від відповідальності**:
+Цей документ було перекладено за допомогою сервісу штучного інтелекту для перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ рідною мовою слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

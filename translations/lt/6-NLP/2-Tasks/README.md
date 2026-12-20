@@ -1,46 +1,46 @@
-# Dažniausios natūralios kalbos apdorojimo užduotys ir technikos
+# Įprastos natūraliosios kalbos apdorojimo užduotys ir metodai
 
-Daugumai *natūralios kalbos apdorojimo* užduočių tekstas, kurį reikia apdoroti, turi būti suskaidytas, išanalizuotas, o rezultatai saugomi arba lyginami su taisyklėmis ir duomenų rinkiniais. Šios užduotys leidžia programuotojui išgauti _prasmę_, _ketinimą_ arba tiesiog _terminų ir žodžių dažnį_ tekste.
+Daugumai *natūraliosios kalbos apdorojimo* užduočių tekstą, kurį reikia apdoroti, būtina suskaidyti, išanalizuoti, o rezultatus išsaugoti arba susieti su taisyklėmis ir duomenų rinkiniais. Šios užduotys leidžia programuotojui nustatyti _prasmę_ arba _intenciją_ arba tik _dažnį_ tekste vartojamų terminų ir žodžių.
 
-## [Prieš paskaitą – testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Pažvelkime į dažniausiai naudojamas technikas tekstui apdoroti. Kartu su mašininio mokymosi metodais šios technikos padeda efektyviai analizuoti didelius tekstų kiekius. Tačiau prieš taikant ML šioms užduotims, svarbu suprasti problemas, su kuriomis susiduria NLP specialistas.
+Susipažinkime su įprastais teksto apdorojimo metodais. Kartu su mašininiu mokymusi šie metodai padeda efektyviai analizuoti didelius teksto kiekius. Tačiau prieš taikydami mašininį mokymąsi šioms užduotims atlikti, aptarkime problemas, su kuriomis susiduria natūraliosios kalbos apdorojimo specialistai.
 
-## Dažniausios NLP užduotys
+## Įprastos natūraliosios kalbos apdorojimo užduotys
 
-Yra įvairių būdų analizuoti tekstą, su kuriuo dirbate. Yra užduočių, kurias galite atlikti, ir per jas galite suprasti tekstą bei padaryti išvadas. Paprastai šios užduotys atliekamos nuosekliai.
+Yra įvairių būdų analizuoti tekstą, su kuriuo dirbate. Galite atlikti įvairias užduotis, kurios padės suprasti tekstą ir padaryti išvadas. Paprastai šias užduotis atliekate nuosekliai.
 
-### Tokenizacija
+### Tokenizavimas
 
-Tikriausiai pirmas dalykas, kurį dauguma NLP algoritmų turi padaryti, yra suskaidyti tekstą į tokenus arba žodžius. Nors tai skamba paprastai, reikia atsižvelgti į skyrybos ženklus ir skirtingų kalbų žodžių bei sakinių ribas, todėl tai gali būti sudėtinga. Gali tekti naudoti įvairius metodus, kad nustatytumėte ribas.
+Tikriausiai pirmiausia dauguma natūraliosios kalbos apdorojimo algoritmų turi suskaidyti tekstą į žetonus arba žodžius. Nors tai skamba paprastai, dėl skyrybos ženklų ir skirtingų kalbų žodžių bei sakinių skirtukų tenka spręsti keblią užduotį. Riboms nustatyti gali tekti taikyti įvairius metodus.
 
-![tokenizacija](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Sakinių iš **Puikybė ir prietarai** tokenizacija. Infografiką sukūrė [Jen Looper](https://twitter.com/jenlooper)
+![tokenizavimas](../../../../translated_images/lt/tokenization.1641a160c66cd2d9.webp)
+> Sakinio iš **Puikybės ir prietarų**. Infografiką parengė [Jen Looper](https://twitter.com/jenlooper)
 
-### Įterpimai
+### Įterpiniai
 
-[Žodžių įterpimai](https://wikipedia.org/wiki/Word_embedding) yra būdas konvertuoti tekstinius duomenis į skaitinę formą. Įterpimai atliekami taip, kad žodžiai, turintys panašią prasmę arba dažnai naudojami kartu, būtų grupuojami.
+[Žodžių įterpiniai](https://wikipedia.org/wiki/Word_embedding) yra būdas skaitmeniniu pavidalu pateikti tekstinius duomenis. Įterpiniai sudaromi taip, kad panašios reikšmės arba kartu vartojami žodžiai būtų sugrupuoti.
 
-![žodžių įterpimai](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "Aš labai gerbiu jūsų nervus, jie yra mano seni draugai." - Žodžių įterpimai sakiniui iš **Puikybė ir prietarai**. Infografiką sukūrė [Jen Looper](https://twitter.com/jenlooper)
+![žodžių įterpiniai](../../../../translated_images/lt/embedding.2cf8953c4b3101d1.webp)
+> „Labai gerbiu jūsų nervus, jie – seni mano bičiuliai.“ – sakinio iš „Puikybės ir prietarų“ žodžių įterpiniai **Puikybė ir prietarai**. Infografiką parengė [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Išbandykite [šį įdomų įrankį](https://projector.tensorflow.org/), kad eksperimentuotumėte su žodžių įterpimais. Paspaudus ant vieno žodžio, rodomos panašių žodžių grupės: 'žaislas' grupuojasi su 'disney', 'lego', 'playstation' ir 'konsolė'.
+✅ Išbandykite [šį įdomų įrankį](https://projector.tensorflow.org/) ir eksperimentuokite su žodžių įterpiniais. Spustelėjus žodį, parodomos panašių žodžių grupės: „toy“ grupuojamas su „disney“, „lego“, „playstation“ ir „console“.
 
-### Analizė ir kalbos dalių žymėjimas
+### Sintaksinė analizė ir kalbos dalių žymėjimas
 
-Kiekvienas tokenizuotas žodis gali būti pažymėtas kaip kalbos dalis – daiktavardis, veiksmažodis ar būdvardis. Pavyzdžiui, sakinys `greitas raudonas lapė peršoko per tingų rudą šunį` gali būti pažymėtas kaip lapė = daiktavardis, peršoko = veiksmažodis.
+Kiekvienam tokenizuotam žodžiui galima priskirti kalbos dalies žymą – daiktavardžio, veiksmažodžio ar būdvardžio. Sakinys `the quick red fox jumped over the lazy brown dog` galėtų būti pažymėtas taip: fox = daiktavardis, jumped = veiksmažodis.
 
-![analizė](../../../../6-NLP/2-Tasks/images/parse.png)
+![sintaksinė analizė](../../../../translated_images/lt/parse.d0c5bbe1106eae8f.webp)
 
-> Sakinių iš **Puikybė ir prietarai** analizė. Infografiką sukūrė [Jen Looper](https://twitter.com/jenlooper)
+> Sakinio iš **Puikybės ir prietarų**. Infografiką parengė [Jen Looper](https://twitter.com/jenlooper)
 
-Analizė yra procesas, kai nustatoma, kurie žodžiai sakinyje yra susiję vienas su kitu – pavyzdžiui, `greitas raudonas lapė peršoko` yra būdvardžio-daiktavardžio-veiksmažodžio seka, kuri yra atskirta nuo `tingus rudas šuo` sekos.
+Sintaksinė analizė padeda atpažinti, kurie sakinio žodžiai susiję tarpusavyje, pavyzdžiui, `the quick red fox jumped` yra būdvardžio, daiktavardžio ir veiksmažodžio seka, atskirta nuo `lazy brown dog` sekos.  
 
 ### Žodžių ir frazių dažniai
 
-Naudingas procesas analizuojant didelį tekstų kiekį yra sukurti žodžių ar frazių, kurios jus domina, žodyną ir nustatyti, kaip dažnai jos pasirodo. Pavyzdžiui, frazė `greitas raudonas lapė peršoko per tingų rudą šunį` turi žodžio "the" dažnį 2.
+Naudinga procedūra analizuojant didelį teksto kiekį – sudaryti visų dominančių žodžių ar frazių žodyną ir nurodyti, kaip dažnai jie pasitaiko. Frazės `the quick red fox jumped over the lazy brown dog` dažnis yra 2, skaičiuojant „the“.
 
-Pažvelkime į pavyzdinį tekstą, kuriame skaičiuojame žodžių dažnį. Rudyard Kipling eilėraštis "The Winners" turi šią eilutę:
+Panagrinėkime pavyzdinį tekstą ir suskaičiuokime žodžių dažnius. Rudyard Kiplingo eilėraštyje „The Winners“ yra tokia strofa:
 
 ```output
 What the moral? Who rides may read.
@@ -51,74 +51,80 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Kadangi frazių dažniai gali būti jautrūs arba nejautrūs didžiosioms raidėms, frazė `draugas` turi dažnį 2, `the` – 6, o `keliauja` – 2.
+Kadangi frazių dažniai gali būti skaičiuojami neatsižvelgiant į didžiąsias ir mažąsias raides arba į jas atsižvelgiant, frazė `a friend` pasitaiko 2 kartus, o frazė `the` pasitaiko 6 kartus, o frazė `travels` – 2 kartus.
 
 ### N-gramos
 
-Tekstas gali būti suskaidytas į tam tikro ilgio žodžių sekas: vieno žodžio (unigramos), dviejų žodžių (bigramos), trijų žodžių (trigramos) ar bet kokio žodžių skaičiaus (n-gramos).
+Tekstą galima suskaidyti į nustatyto ilgio žodžių sekas: vienas žodis vadinamas (vienžode n-grama), du žodžiai – (dvižode n-grama), trys žodžiai – (trižode n-grama) ar bet koks žodžių skaičius – (n-grama).
 
-Pavyzdžiui, `greitas raudonas lapė peršoko per tingų rudą šunį` su n-gramų skaičiumi 2 sukuria šias n-gramas:
+Pavyzdžiui, `the quick red fox jumped over the lazy brown dog` kai n-gramos įvertis yra 2, gaunamos šios n-gramos:
 
-1. greitas raudonas  
-2. raudonas lapė  
-3. lapė peršoko  
-4. peršoko per  
-5. per tingų  
-6. tingus rudas  
-7. rudas šuo  
+1. the quick 
+2. quick red 
+3. red fox
+4. fox jumped 
+5. jumped over 
+6. over the 
+7. the lazy 
+8. lazy brown 
+9. brown dog
 
-Tai galima lengviau vizualizuoti kaip slankų langelį per sakinį. Štai kaip tai atrodo su 3 žodžių n-gramomis, n-grama paryškinta kiekviename sakinyje:
+Tai galima lengviau įsivaizduoti kaip slankų langelį, judantį per sakinį. Štai kaip atrodo 3 žodžių n-gramos; kiekviename sakinyje n-grama paryškinta:
 
-1.   <u>**greitas raudonas lapė**</u> peršoko per tingų rudą šunį  
-2.   greitas **<u>raudonas lapė peršoko</u>** per tingų rudą šunį  
-3.   greitas raudonas **<u>lapė peršoko per</u>** tingų rudą šunį  
-4.   greitas raudonas lapė **<u>peršoko per tingų</u>** rudą šunį  
-5.   greitas raudonas lapė peršoko **<u>per tingų rudą</u>** šunį  
-6.   greitas raudonas lapė peršoko per <u>**tingų rudą šunį**</u>  
+1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
+2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
+3.   the quick **<u>red fox jumped</u>** over the lazy brown dog
+4.   the quick red **<u>fox jumped over</u>** the lazy brown dog
+5.   the quick red fox **<u>jumped over the</u>** lazy brown dog
+6.   the quick red fox jumped **<u>over the lazy</u>** brown dog
+7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
+8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
-![n-gramų slankus langelis](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![n-gramų slankusis langas](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-gramų reikšmė 3: Infografiką sukūrė [Jen Looper](https://twitter.com/jenlooper)
+> 3 n-gramos reikšmė: infografiką parengė [Jen Looper](https://twitter.com/jenlooper)
 
-### Daiktavardžių frazių ištraukimas
+### Daiktavardinių frazių išskyrimas
 
-Daugumoje sakinių yra daiktavardis, kuris yra sakinio subjektas arba objektas. Anglų kalboje jis dažnai identifikuojamas kaip turintis 'a', 'an' arba 'the' prieš jį. Subjekto ar objekto identifikavimas sakinyje, ištraukiant daiktavardžių frazę, yra dažna NLP užduotis, kai siekiama suprasti sakinio prasmę.
+Daugumoje sakinių yra daiktavardis, kuris yra sakinio veiksnys arba papildinys. Anglų kalboje prieš jį dažnai eina „a“, „an“ arba „the“. Sakinio veiksnio arba papildinio nustatymas „išskiriant daiktavardinę frazę“ yra įprasta natūraliosios kalbos apdorojimo užduotis, kai siekiama suprasti sakinio reikšmę.
 
-✅ Sakinys "Aš negaliu prisiminti valandos, vietos, žvilgsnio ar žodžių, kurie padėjo pagrindą. Tai buvo per seniai. Aš buvau viduryje, kol supratau, kad pradėjau." Ar galite identifikuoti daiktavardžių frazes?
+✅ Ar šiame sakinyje galite nustatyti daiktavardines frazes: „Negaliu tiksliai prisiminti nei valandos, nei vietos, nei žvilgsnio, nei žodžių, padėjusių pamatus. Tai buvo taip seniai. Jau buvau įsitraukusi į visa tai, dar nesupratusi, kad pradėjau.“?
 
-Sakinyje `greitas raudonas lapė peršoko per tingų rudą šunį` yra 2 daiktavardžių frazės: **greitas raudonas lapė** ir **tingus rudas šuo**.
+Sakinyje `the quick red fox jumped over the lazy brown dog` yra 2 daiktavardinės frazės: **quick red fox** ir **lazy brown dog**.
 
-### Nuotaikos analizė
+### Sentimentų analizė
 
-Sakinys ar tekstas gali būti analizuojamas pagal nuotaiką, arba kaip *pozityvus* ar *negatyvus* jis yra. Nuotaika matuojama *poliarumu* ir *objektyvumu/subjektyvumu*. Poliarumas matuojamas nuo -1.0 iki 1.0 (nuo negatyvaus iki pozityvaus), o objektyvumas/subjektyvumas – nuo 0.0 iki 1.0 (nuo labiausiai objektyvaus iki labiausiai subjektyvaus).
+Sakinį ar tekstą galima analizuoti siekiant nustatyti jo sentimentą, t. y. ar jis yra *teigiamas* ar *neigiamas* . Sentimentas vertinamas pagal *poliarumą* ir *objektyvumą/subjektyvumą*. Poliarumas vertinamas nuo -1.0 iki 1.0 (nuo neigiamo iki teigiamo) o nuo 0.0 iki 1.0 (nuo objektyviausio iki subjektyviausio).
 
-✅ Vėliau sužinosite, kad yra įvairių būdų nustatyti nuotaiką naudojant mašininį mokymąsi, tačiau vienas būdas yra turėti žodžių ir frazių sąrašą, kurį žmogaus ekspertas priskyrė kaip pozityvų arba negatyvų, ir taikyti tą modelį tekstui, kad apskaičiuotumėte poliarumo balą. Ar matote, kaip tai galėtų veikti kai kuriose situacijose, o kitose – ne taip gerai?
+✅ Vėliau sužinosite, kad sentimentą mašininiu mokymusi galima nustatyti įvairiais būdais. Vienas iš jų – turėti teigiamais arba neigiamais žmogaus eksperto priskirtų žodžių ir frazių sąrašą ir taikyti šį modelį tekstui, kad būtų apskaičiuotas poliarumo įvertis. Ar įžvelgiate, kokiais atvejais tai veiktų gerai, o kokiais – prasčiau?
 
-### Linksniavimas
+Natūraliosios kalbos apdorojimo įrankiai išmoksta šablonus iš tekstų, kuriems kurti jie buvo naudojami, todėl skirtingose kalbose, tarmėse ir kultūriniuose kontekstuose gali veikti nevienodai. Sentimento įvertis gali neaptikti sarkazmo, idiomų, neiginių ar pokalbio konteksto. Laikykite jį užuomina, kurią verta panagrinėti, o ne žmogaus vertinimu.
 
-Linksniavimas leidžia paimti žodį ir gauti jo vienaskaitą arba daugiskaitą.
+### Žodžių formų kaita
 
-### Lemmatizacija
+Žodžių formų kaitos analizė leidžia gauti žodžio vienaskaitos arba daugiskaitos formą.
 
-*Lema* yra šakninis arba pagrindinis žodis žodžių rinkiniui, pavyzdžiui, *skrido*, *skrenda*, *skraidymas* turi lematą – veiksmažodį *skristi*.
+### Lematizavimas
 
-Taip pat yra naudingų duomenų bazių NLP tyrėjams, ypač:
+Žodžio *lemma* yra žodžių grupės šaknis arba antraštinis žodis, pavyzdžiui, *flew*, *flies*, *flying* turi veiksmažodžio *fly*.
+
+lemma. Natūraliosios kalbos apdorojimo tyrėjams taip pat prieinamos naudingos duomenų bazės, ypač:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) yra žodžių, sinonimų, antonimų ir daugelio kitų detalių duomenų bazė kiekvienam žodžiui įvairiomis kalbomis. Ji yra nepaprastai naudinga, kai siekiama kurti vertimus, rašybos tikrintuvus ar bet kokio tipo kalbos įrankius.
+[WordNet](https://wordnet.princeton.edu/) yra duomenų bazė, kurioje pateikiami žodžiai, sinonimai, antonimai ir daug kitos informacijos apie įvairių kalbų žodžius. Ji itin naudinga kuriant vertimo, rašybos tikrinimo ar bet kokius kitus kalbos įrankius.
 
-## NLP bibliotekos
+## Natūraliosios kalbos apdorojimo bibliotekos
 
-Laimei, jums nereikia kurti visų šių technikų patiems, nes yra puikių Python bibliotekų, kurios daro NLP daug prieinamesnį programuotojams, nespecializuojantiems natūralios kalbos apdorojime ar mašininio mokymosi srityje. Kitose pamokose bus pateikta daugiau pavyzdžių, tačiau čia sužinosite keletą naudingų pavyzdžių, kurie padės atlikti kitą užduotį.
+Laimei, jums nereikia patiems kurti visų šių metodų, nes yra puikių Python bibliotekų, kurios gerokai palengvina darbą kūrėjams, nespecializuojantiems natūraliosios kalbos apdorojimo ar mašininio mokymosi srityje. Kitose pamokose pateikiama daugiau jų pavyzdžių, o čia sužinosite kelis naudingus pavyzdžius, padėsiančius atlikti kitą užduotį.
 
-### Užduotis – naudojant `TextBlob` biblioteką
+### Praktinė užduotis – naudokite `TextBlob` biblioteką
 
-Naudokime biblioteką TextBlob, nes ji turi naudingų API, skirtų šioms užduotims spręsti. TextBlob "remiasi [NLTK](https://nltk.org) ir [pattern](https://github.com/clips/pattern) pagrindais ir gerai veikia su abiem." Ji turi nemažai ML integruoto į savo API.
+Naudokime biblioteką TextBlob, nes joje yra naudingų API, skirtų tokioms užduotims atlikti. TextBlob „remiasi milžinų pečiais – [NLTK](https://nltk.org) ir [pattern](https://github.com/clips/pattern), be to, puikiai dera su abiem.“ Jo API yra integruota nemažai mašininio mokymosi funkcijų.
 
-> Pastaba: Naudingas [Greito starto](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) vadovas yra prieinamas TextBlob ir rekomenduojamas patyrusiems Python programuotojams.
+> Pastaba. Patyrusiems Python kūrėjams skirtas naudingas [greitos pradžios](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) vadovas, rekomenduojamas naudoti su TextBlob 
 
-Kai siekiama identifikuoti *daiktavardžių frazes*, TextBlob siūlo kelias ištraukimo parinktis.
+Bandant nustatyti *daiktavardines frazes,*, TextBlob siūlo kelis išskyriklius, kuriais galima rasti daiktavardines frazes. 
 
 1. Pažvelkite į `ConllExtractor`.
 
@@ -134,24 +140,24 @@ Kai siekiama identifikuoti *daiktavardžių frazes*, TextBlob siūlo kelias išt
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Kas čia vyksta? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) yra "Daiktavardžių frazių ištraukiklis, naudojantis ConLL-2000 mokymo korpusą." ConLL-2000 reiškia 2000 metų Konferenciją apie kompiuterinį natūralios kalbos mokymąsi. Kiekvienais metais konferencija rengė dirbtuves, skirtas sudėtingai NLP problemai spręsti, o 2000 m. tai buvo daiktavardžių frazių ištraukimas. Modelis buvo apmokytas naudojant Wall Street Journal, su "15-18 sekcijomis kaip mokymo duomenimis (211727 tokenų) ir 20 sekcija kaip testavimo duomenimis (47377 tokenų)". Procedūras galite peržiūrėti [čia](https://www.clips.uantwerpen.be/conll2000/chunking/) ir [rezultatus](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Kas čia vyksta? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) yra „daiktavardinių frazių išskyriklis, kuriame naudojama skaidinių analizė, išmokyta naudojant ConLL-2000 mokymo korpusą“. ConLL-2000 – tai 2000 m. vykusi konferencija „Conference on Computational Natural Language Learning“. Kasmet konferencijoje rengtos dirbtuvės, skirtos sudėtingoms natūraliosios kalbos apdorojimo problemoms spręsti, o 2000 m. tema buvo daiktavardinių grupių išskyrimas. Modelis buvo išmokytas naudojant „Wall Street Journal“ duomenis: „15–18 skyriai buvo mokymo duomenys (211727 žetonai) o 20 skyrius – testavimo duomenys (47377 žetonai)“. Galite perskaityti [bendros užduoties straipsnį](https://aclanthology.org/W00-0726/) ir [rezultatus](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Iššūkis – patobulinti savo botą naudojant NLP
+### Iššūkis – patobulinkite savo pokalbių robotą naudodami natūraliosios kalbos apdorojimą
 
-Ankstesnėje pamokoje sukūrėte labai paprastą klausimų-atsakymų botą. Dabar padarykite Marviną šiek tiek empatiškesnį, analizuodami jūsų įvestį pagal nuotaiką ir pateikdami atsakymą, atitinkantį nuotaiką. Taip pat turėsite identifikuoti `daiktavardžių frazę` ir paklausti apie ją.
+Ankstesnėje pamokoje sukūrėte labai paprastą klausimų ir atsakymų robotą. Dabar padarykite Marviną šiek tiek supratingesnį: analizuokite įvesties sentimentą ir pateikite jį atitinkantį atsakymą. Taip pat turėsite nustatyti `noun_phrase` ir apie jį paklausti.
 
-Jūsų žingsniai kuriant geresnį pokalbių botą:
+Geresnio pokalbių roboto kūrimo etapai:
 
-1. Atspausdinkite instrukcijas, patariančias vartotojui, kaip bendrauti su botu  
-2. Pradėkite ciklą  
-   1. Priimkite vartotojo įvestį  
-   2. Jei vartotojas paprašė išeiti, tada išeikite  
-   3. Apdorokite vartotojo įvestį ir nustatykite tinkamą nuotaikos atsakymą  
-   4. Jei nuotaikoje aptinkama daiktavardžių frazė, padarykite ją daugiskaitą ir paprašykite daugiau informacijos apie tą temą  
-   5. Atspausdinkite atsakymą  
-3. Grįžkite į 2 žingsnį  
+1. Pateikite instrukcijas, kaip naudotis robotu
+2. Pradėkite ciklą 
+   1. Priimkite naudotojo įvestį
+   2. Jei naudotojas nori išeiti, išeikite
+   3. Apdorokite naudotojo įvestį ir nustatykite tinkamą atsakymą pagal sentimentą
+   4. Jei sentimente aptinkama daiktavardinė frazė, paverskite ją daugiskaita ir paprašykite daugiau informacijos šia tema
+   5. Pateikite atsakymą
+3. grįžkite prie 2 veiksmo
 
-Štai kodo fragmentas, skirtas nustatyti nuotaiką naudojant TextBlob. Atkreipkite dėmesį, kad yra tik keturi *nuotaikos atsako gradientai* (galite pridėti daugiau, jei norite):
+Štai kodo fragmentas, kuriuo naudojant TextBlob nustatomas sentimentas. Atkreipkite dėmesį, kad yra tik keturi *laipsniai* sentimentą atitinkančio atsakymo (jų galite sukurti ir daugiau, jei norite):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -164,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Štai pavyzdinė išvestis, kuri gali jus nukreipti (vartotojo įvestis yra eilutėse, prasidedančiose >):
+Štai pavyzdinė išvestis, kuria galite vadovautis (naudotojo įvestis pateikiama eilutėse, prasidedančiose >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -183,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Viena galimų užduoties sprendimų yra [čia](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+Vienas iš galimų užduoties sprendimų yra [čia](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
 ✅ Žinių patikrinimas
 
-1. Ar manote, kad empatiški atsakymai galėtų 'apgauti' žmogų, kad botas iš tikrųjų jį supranta?  
-2. Ar daiktavardžių frazės identifikavimas daro botą labiau 'įtikinamą'?  
-3. Kodėl daiktavardžių frazės ištraukimas iš sakinio yra naudingas dalykas?  
+1. Ar manote, kad supratingi atsakymai galėtų „apgauti“ žmogų ir priversti jį manyti, jog robotas iš tiesų jį suprato?
+2. Ar daiktavardinės frazės nustatymas padaro robotą „įtikinamesnį“?
+3. Kodėl gali būti naudinga iš sakinio išskirti „daiktavardinę frazę“?
 
 ---
 
-Įgyvendinkite botą iš ankstesnio žinių patikrinimo ir išbandykite jį su draugu. Ar jis gali juos apgauti? Ar galite padaryti savo botą labiau 'įtikinamą'?
+Įgyvendinkite ankstesniame žinių patikrinime aptartą robotą ir išbandykite jį su draugu. Ar jis gali draugą apgauti? Ar galite padaryti robotą „įtikinamesnį“?
 
-## 🚀Iššūkis
+## 🚀 Iššūkis
 
-Pasirinkite užduotį iš ankstesnio žinių patikrinimo ir pabandykite ją įgyvendinti. Išbandykite botą su draugu. Ar jis gali juos apgauti? Ar galite padaryti savo botą labiau 'įtikinamą'?
+Pasirinkite ankstesnio žinių patikrinimo užduotį ir pabandykite ją įgyvendinti. Išbandykite robotą su draugu. Ar jis gali draugą apgauti? Ar galite padaryti robotą „įtikinamesnį“?
 
-## [Po paskaitos – testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Kitose pamokose sužinosite daugiau apie nuotaikos analizę. Tyrinėkite šią įdomią techniką straipsniuose, tokiuose kaip šie [KDNuggets](https://www.kdnuggets.com/tag/nlp)
+Per kelias kitas pamokas daugiau sužinosite apie sentimento analizę. Panagrinėkite šį įdomų metodą, pavyzdžiui, šiuose straipsniuose, paskelbtuose svetainėje [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## Užduotis 
 
-[Padarykite botą, kuris atsako](assignment.md)
+[Priverskite robotą atsakyti](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

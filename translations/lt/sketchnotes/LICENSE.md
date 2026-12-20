@@ -1,24 +1,24 @@
-Pripažinimas-AtskleidimasPagalTąPačiąLicenciją 4.0 Tarptautinė
+Priskyrimas–Analogiškas platinimas 4.0 tarptautinė
 
 =======================================================================
 
 Creative Commons korporacija („Creative Commons“) nėra advokatų kontora ir
-nesuteikia teisinių paslaugų ar teisinių patarimų. Creative Commons viešųjų licencijų
-platinimas nesukuria advokato-kliento ar
-kitos panašios teisinių santykių. Creative Commons suteikia savo licencijas ir susijusią
-informaciją „tokias, kokios yra“ pagrindu. Creative Commons neduoda
-jokių garantijų dėl savo licencijų, bet kokios medžiagos, licencijuotos pagal jų
-sąlygas, ar bet kokios susijusios informacijos. Creative Commons
-atsisako bet kokios atsakomybės už žalą, kylančią dėl jų naudojimo,
-didžiausia įmanoma apimtimi.
+neteikia teisinių paslaugų ar teisinių konsultacijų. Platinant
+Creative Commons viešąsias licencijas, nesukuriami advokato ir kliento ar
+kiti santykiai. Creative Commons savo licencijas ir susijusią
+informaciją teikia „tokią, kokia yra“. Creative Commons neteikia jokių
+garantijų dėl licencijų, pagal jų sąlygas licencijuojamos medžiagos
+ar bet kokios susijusios informacijos. Creative Commons
+kiek įmanoma atsisako bet kokios atsakomybės už žalą, atsiradusią dėl jų naudojimo,
+visa apimtimi.
 
 Creative Commons viešųjų licencijų naudojimas
 
-Creative Commons viešosios licencijos suteikia standartinį sąlygų rinkinį,
-kurių autoriai ir kiti teisių turėtojai gali naudoti, kad dalytųsi
-originaliais autoriaus darbais ir kita medžiaga, kurią saugo autorinės teisės
-ir tam tikros kitos teisės, nurodytos žemiau pateiktoje viešojoje licencijoje. Šios
-pastabos yra tik informacinio pobūdžio ir nėra
+Creative Commons viešosiose licencijose pateikiamas standartinis sąlygų
+rinkinys, kurį kūrėjai ir kiti teisių turėtojai gali naudoti dalydamiesi
+originaliais autoriniais kūriniais ir kita medžiaga, kuriai taikomos autorių teisės
+ir tam tikros kitos toliau pateiktoje viešojoje licencijoje nurodytos teisės. Toliau
+pateikti aspektai yra tik informacinio pobūdžio, nėra
 išsamūs ir nėra mūsų licencijų dalis.
 
      Considerations for licensors: Our public licenses are
@@ -54,93 +54,93 @@ išsamūs ir nėra mūsų licencijų dalis.
 
 =======================================================================
 
-Creative Commons Attribution-ShareAlike 4.0 Tarptautinė viešoji
+Creative Commons Priskyrimo–Analogiško platinimo 4.0 tarptautinė viešoji
 licencija
 
-Naudodamiesi Licencijuotomis teisėmis (žr. žemiau), Jūs sutinkate ir
-įsipareigojate laikytis šios Creative Commons Attribution-ShareAlike 4.0
-Tarptautinės viešosios licencijos ("Viešoji licencija") sąlygų. Jeigu ši
-Viešoji licencija gali būti interpretuojama kaip sutartis, Jums suteikiamos
-Licencijuotos teisės mainais už Jūsų šių sąlygų priėmimą, o Licencijų suteikėjas
-Jums suteikia tokias teises už naudą, kurią Licencijų suteikėjas gauna leisdamas
-naudoti Licencijuotą medžiagą šių sąlygų ir nuostatų pagrindu.
+Naudodamiesi Licencijuotomis teisėmis (kaip apibrėžta toliau), Jūs sutinkate
+laikytis šios Creative Commons
+Priskyrimo–Analogiško platinimo 4.0 tarptautinės viešosios licencijos („Viešoji
+licencija“). Jeigu ši Viešoji licencija gali būti aiškinama kaip
+sutartis, Jums suteikiamos Licencijuotos teisės mainais į Jūsų
+sutikimą su šiomis sąlygomis, o Licencijos teikėjas suteikia Jums
+šias teises mainais į naudą, kurią Licencijos teikėjas gauna
+Licencijuotą medžiagą pateikdamas pagal šias
+sąlygas.
 
 
+1 skyrius. Apibrėžtys.
+
+  a. Adaptuota medžiaga – autorių teisių ir gretutinių
+     teisių saugoma medžiaga, išvesta iš Licencijuotos medžiagos arba ja pagrįsta,
+     kurioje Licencijuota medžiaga yra išversta, pakeista,
+     išdėstyta, transformuota ar kitaip modifikuota taip, kad tam reikalingas
+     Licencijos teikėjui priklausančių autorių teisių ir gretutinių teisių
+     leidimas. Šios Viešosios licencijos tikslais, jeigu Licencijuota
+     medžiaga yra muzikinis kūrinys, atlikimas ar garso įrašas,
+     Adaptuota medžiaga visada sukuriama, kai Licencijuota medžiaga
+     sinchronizuojama su judančiu vaizdu pagal laiko seką.
+
+  b. Adaptuotojo licencija – licencija, kurią Jūs taikote savo autorių
+     teisėms ir gretutinėms teisėms į savo indėlį į Adaptuotą medžiagą
+     pagal šios Viešosios licencijos sąlygas.
+
+  c. Su BY-SA suderinama licencija – licencija, nurodyta adresu
+     creativecommons.org/compatiblelicenses, kurią Creative
+     Commons patvirtino kaip iš esmės lygiavertę šiai Viešajai licencijai.
+
+  d. Autorių teisės ir gretutinės teisės – autorių teisės/ir (arba) panašios teisės,
+     glaudžiai susijusios su autorių teisėmis, įskaitant, bet neapsiribojant,
+     atlikimo, transliavimo, garso įrašų ir sui generis duomenų bazės
+     teises, neatsižvelgiant į tai, kaip teisės pavadintos ar
+     suskirstytos į kategorijas. Šios Viešosios licencijos tikslais 2 skyriaus
+     2(b)(1)-(2) punkte nurodytos teisės nėra autorių teisės ar gretutinės
+     teisės.
+
+  e. Veiksmingos technologinės priemonės – priemonės, kurių, neturint tinkamo leidimo,
+     negalima apeiti pagal įstatymus, kuriais įgyvendinami
+     1996 m. gruodžio 20 d. priimtos PINO autorių teisių
+     sutarties 11 straipsnio įsipareigojimai ir/(arba) panašūs tarptautiniai
+     susitarimai.
+
+  f. Išimtys ir apribojimai – sąžiningas naudojimas, sąžiningas elgesys ir/(arba)
+     bet kokia kita autorių teisių ir gretutinių teisių išimtis ar apribojimas,
+     taikomi Jūsų naudojimuisi Licencijuota medžiaga.
+
+  g. Licencijos elementai – Creative Commons viešosios licencijos pavadinime
+     išvardytos licencijos savybės. Šios
+     Viešosios licencijos elementai yra Priskyrimas ir Analogiškas platinimas.
+
+  h. Licencijuota medžiaga – meno ar literatūros kūrinys, duomenų bazė
+     ar kita medžiaga, kuriai Licencijos teikėjas pritaikė šią Viešąją
+     licenciją.
+
+  i. Licencijuotos teisės – Jums suteiktos teisės, kurioms taikomos
+     šios Viešosios licencijos sąlygos ir kurios apima tik
+     visas autorių teises ir gretutines teises, taikomas Jums naudojantis
+     Licencijuota medžiaga ir kurias Licencijos teikėjas turi teisę licencijuoti.
+
+  j. Licencijos teikėjas – fizinis asmuo(arba fiziniai asmenys) arba juridinis asmuo(arba juridiniai asmenys) , suteikiantis arba suteikiantys teises
+     pagal šią Viešąją licenciją.
+
+  k. Dalytis – bet kokiu būdu ar procesu pateikti medžiagą visuomenei,
+     jeigu tam reikia leidimo pagal Licencijuotas teises, pavyzdžiui,
+     atkurti, viešai rodyti, viešai atlikti, platinti,
+     skleisti, viešai paskelbti ar importuoti medžiagą ir padaryti ją
+     prieinamą visuomenei, įskaitant būdus, kuriais visuomenės nariai
+     gali pasiekti medžiagą iš savo pasirinktos vietos ir
+     savo pasirinktu laiku.
+
+  l. Sui generis duomenų bazės teisės – kitos nei autorių teisės
+     teisės, kylančios iš Europos Parlamento ir Tarybos direktyvos 96/9/EB
+     1996 m. kovo 11 d. dėl duomenų bazių teisinės apsaugos,
+     su pakeitimais ir/(arba) ją pakeitusių aktų, taip pat kitos iš esmės
+     lygiavertės teisės bet kurioje pasaulio vietoje.
+
+  m. Jūs – fizinis ar juridinis asmuo, besinaudojantis Licencijuotomis teisėmis
+     pagal šią Viešąją licenciją. „Jūsų“ turi atitinkamą reikšmę.
 
 
-  a. Adaptuota medžiaga reiškia medžiagą, apsaugotą autorių teisėmis ir panašiomis
-
-     Licencijuota medžiaga yra išversta, pakeista, sutvarkyta, transformuota ar
-     kitaip modifikuota tokiu būdu, kuriam reikalinga leidimo pagal Licencijų
-     suteikėjo turimas autorių teises ir panašias teises. Šios Viešosios licencijos
-     tikslais, kai Licencijuota medžiaga yra muzikinis kūrinys, pasirodymas ar
-     garso įrašas, Adaptuota medžiaga visada susidaro, kai Licencijuota medžiaga
-     sinchronizuojama su judančiu vaizdu.
-
-  b. Adaptatoriaus licencija reiškia licenciją, kurią Jūs taikote savo autorių
-     teisėms ir panašioms teisėms savo indėlyje į Adaptuotą medžiagą pagal šios
-
-
-  c. BY-SA suderinama licencija reiškia licenciją, nurodytą
-     creativecommons.org/compatiblelicenses, kurią patvirtino Creative Commons ir
-
-
-  d. Autorių teisės ir panašios teisės reiškia autorių teises ir (arba) panašias teises,
-     glaudžiai susijusias su autorių teisėmis, įskaitant, be apribojimų,
-
-     nepriklausomai nuo to, kaip šios teisės yra pavadintos ar klasifikuojamos. Šios
-     Viešosios licencijos tikslais teisės, nurodytos 2 skyriuje (b)(1)-(2), nėra
-     autorių teisės ir panašios teisės.
-
-  e. Efektyvios technologinės priemonės reiškia tuo atveju, kai nėra tinkamos
-     valdžios, pagal įstatymus, įgyvendinančius 1996 m. gruodžio 20 d. WIPO
-     autorių teisių sutarties 11 straipsnį ir (arba) panašius tarptautinius susitarimus,
-
-
-  f. Išimtys ir apribojimai reiškia sąžiningą naudojimą, sąžiningą sutartį ir (arba)
-     bet kokią kitą išimtį ar apribojimą autorių teisėms ir panašioms teisėms,
-     taikomą Jūsų naudojimuisi Licencijuota medžiaga.
-
-
-     viešosios licencijos pavadinime. Šios Viešosios licencijos Licencijos elementai
-     yra Attribucija ir Panašiai dalijimasis.
-
-
-     kitą medžiagą, kuriai Licencijų suteikėjas pritaikė šią Viešąją licenciją.
-
-  i. Licencijuotos teisės reiškia teises, suteiktas Jums pagal šios Viešosios licencijos
-
-     taikomomis Jūsų naudojimui Licencijuota medžiaga ir kuriomis Licencijų suteikėjas
-     turi įgaliojimus licencijuoti.
-
-
-     Viešąją licenciją.
-
-  k. Dalijimasis reiškia medžiagos viešą pateikimą bet kokiu būdu ar procesu, kuriam
-     reikalingas leidimas pagal Licencijuotas teises, pavyzdžiui, kopijavimą, viešą
-
-     medžiagos padarymą viešai prieinamą taip, kad visuomenės nariai galėtų prieiti prie
-     medžiagos iš vietos ir laiko, kuriuos jie pasirenka individualiai.
-
-  l. Sui generis duomenų bazės teisės reiškia teises, kitas nei autorių teisės,
-     atsirandančias pagal Europos Parlamento ir Tarybos direktyvą 96/9/EB.
-     kaip atkūrimas, viešas rodymas, vieša atlikimas, platinimas,
-     paskleidimas, komunikacija ar importavimas, ir daryti medžiagą
-     prieinamą visuomenei, taip pat būdais, kuriuos visuomenės nariai
-     gali pasiekti medžiagą vietoje ir laiku, kuriuos jie pasirenka
-     individualiai.
-
-  l. Sui Generis duomenų bazės teisės reiškia teises, kitas nei autorinės teisės,
-     atsirandančias pagal Europos Parlamento ir Tarybos Direktyvą 96/9/EB
-     1996 m. kovo 11 d. Tarybos direktyva dėl duomenų bazių teisinės apsaugos,
-     su pakeitimais ir/ar įgyvendinimais, taip pat kitos iš esmės
-     lygiaverčios teisės bet kurioje pasaulio vietoje.
-
-  m. Jūs reiškia asmenį arba juridinį asmenį, kuris naudojasi Licencijuotomis teisėmis
-     pagal šią viešąją licenciją. Jūsų turi atitinkamą prasmę.
-
-
-2 skyrius -- Apimtis.
+2 skyrius. Taikymo sritis.
 
   a. Licencijos suteikimas.
 
@@ -223,12 +223,12 @@ naudoti Licencijuotą medžiagą šių sąlygų ir nuostatų pagrindu.
           reserves any right to collect such royalties.
 
 
-3 skyrius -- Licencijos sąlygos.
+3 skyrius. Licencijos sąlygos.
 
-Jūsų Licencijuotų teisių vykdymas yra aiškiai susietas su
-ščiomis sąlygomis.
+Jūsų naudojimuisi Licencijuotomis teisėmis aiškiai taikomos
+toliau nurodytos sąlygos.
 
-  a. Pripažinimas.
+  a. Priskyrimas.
 
        1. If You Share the Licensed Material (including in modified
           form), You must:
@@ -270,7 +270,7 @@ Jūsų Licencijuotų teisių vykdymas yra aiškiai susietas su
           information required by Section 3(a)(1)(A) to the extent
           reasonably practicable.
 
-  b. Dalinimasis tokiomis pačiomis sąlygomis.
+  b. Analogiškas platinimas.
 
      In addition to the conditions in Section 3(a), if You Share
      Adapted Material You produce, the following conditions also apply.
@@ -290,67 +290,67 @@ Jūsų Licencijuotų teisių vykdymas yra aiškiai susietas su
           rights granted under the Adapter's License You apply.
 
 
-4 skyrius -- Sui Generis duomenų bazių teisės.
+4 skyrius. Sui generis duomenų bazės teisės.
 
-Jeigu Licencijuotos teisės apima Sui Generis duomenų bazių teises,
-kurios taikomos Jūsų Licencijuotos medžiagos naudojimui:
+Jeigu Licencijuotos teisės apima sui generis duomenų bazės teises,
+taikomas Jūsų naudojimuisi Licencijuota medžiaga:
 
-  a. nekelia abejonių, kad 2(a)(1) skyrius suteikia Jums teisę
-     išgauti, pakartotinai naudoti, atkurti ir Dalintis visa arba didžia
-     dalimi duomenų bazės turinio;
+  a. siekiant išvengti abejonių, 2 skyriaus(a)(1) punktas suteikia Jums teisę
+     išgauti, pakartotinai naudoti, atkurti ir platinti visą arba didelę
+     duomenų bazės turinio dalį;
 
-  b. jei jūs įtraukiate visą arba didžiąją dalį duomenų bazės
-     turinio į duomenų bazę, kuriai turite Sui Generis duomenų bazių
-     teises, tuomet ši duomenų bazė, kuriai turite Sui Generis duomenų bazių
-     teises (bet ne jos atskirą turinį) yra adaptuota medžiaga,
+  b. jeigu visą arba didelę duomenų bazės turinio dalį įtraukiate
+     į duomenų bazę, kuriai Jums priklauso sui generis duomenų bazės
+     teisės, tuomet duomenų bazė, kuriai Jums priklauso sui generis duomenų bazės
+     teisės, (bet ne atskiri jos duomenys,) yra Adaptuota medžiaga;
 
      including for purposes of Section 3(b); and
-  c. Jūs turite laikytis 3 skyriaus (a) punktuose nurodytų sąlygų, jei Jūs dalijatės
-     visa ar didžiąja dalimi duomenų bazės turinio.
+  c. jeigu Dalijatės(a) punktą turite įvykdyti
+     platindami visą arba didelę duomenų bazės turinio dalį.
 
-Siekiant išvengti abejonių, šis 4 skyrius papildo ir nepakeičia Jūsų įsipareigojimų pagal šią Viešąją licenciją, jei Licencijuotos teisės apima kitas autorių teises ir panašias teises.
-
-
-
-
+Siekiant išvengti abejonių, šis 4 skyrius papildo, bet nepakeičia
+Jūsų įsipareigojimų pagal šią Viešąją licenciją, kai Licencijuotos
+teisės apima kitas autorių teises ir gretutines teises.
 
 
-     LICENCIJOS SUTEIKĖJAS PATEIKIA LICENCIJUOTĄ MEDŽIAGĄ TOKIĄ, KOKIA YRA,
-     IR TOKIA, KOKIA PASIEKIAMA, IR NEŽADA NEI TIEK AIŠKIAI, NEI TIESIOGIAI,
-     NEI NETIESIOGIAI, NEI STATUTIŠKAI AR KITOKIAI GARANTIJŲ DĖL LICENCIJUOTOS MEDŽIAGOS.
-     TAI APIMA, BET NEAPSIRIBA, NUOSAVYBĖS TEISIŲ, TINKAMUMO KOMERCIJA,
-     TINKAMUMO KONKREČIAI PASKIRČIAI GARANTIJAS, NEPAKĖLIMO GARANTIJAS,
-     PAKITIMŲ AR KLAIDŲ TRŪKUMĄ, TIKSLUMĄ, AR KLAIDŲ BUVIMĄ AR NEBUVIMĄ,
-     NEPRIKLAUSOMAI AR JIE YRA ŽINOMI AR GALIMI ATRASTI. TEN, KUR GARANTIJŲ ATSISAKYMAS
-     YRA NEĮSTATYMAS VISU MASTU AR DALIAI, ŠIS ATSISAKYMAS JUMS GALĖTI NEBŪTI
-     TAIKOMAS.
+5 skyrius. Garantijų atsisakymas ir atsakomybės apribojimas.
+
+  JEIGU LICENCIJOS TEIKĖJAS ATSKIRAI NEPRISIĖMĖ KITOKIŲ ĮSIPAREIGOJIMŲ, KIEK
+     ĮMANOMA, LICENCIJOS TEIKĖJAS TEIKIA LICENCIJUOTĄ MEDŽIAGĄ TOKIĄ, KOKIA YRA
+     IR TOKIĄ, KOKIA PRIEINAMA, IR NETEIKIA JOKIŲ PAREIŠKIMŲ AR GARANTIJŲ
+     DĖL LICENCIJUOTOS MEDŽIAGOS, TIEK AIŠKIŲ, TIEK NUMANOMŲ, ĮSTATYMINIŲ
+     AR KITOKIŲ. Tai apima, bet neapsiriboja,
+     nuosavybės, tinkamumo prekybai, tinkamumo konkrečiam
+     tikslui, teisių nepažeidimo, paslėptų ar kitokių trūkumų nebuvimo,
+     tikslumo arba klaidų buvimo ar nebuvimo garantijomis, nepaisant to, ar jos
+     žinomos, ar gali būti nustatytos. JEIGU GARANTIJŲ ATSISAKYMAS
+     NELEIDŽIAMAS VISA APIMTIMI AR IŠ DALIES, ŠIS ATSISAKYMAS JUMS GALI BŪTI NETAIKOMAS.
+
+  b. KIEK ĮMANOMA, LICENCIJOS TEIKĖJAS JOKIU ATVEJU NEATSAKO
+     JUMS PAGAL JOKIĄ TEISINĘ TEORIJĄ, (ĮSKAITANT, BET NEAPSIRIBOJANT,
+     DĖL APLAIDUMO,) AR KITAIP, UŽ TIESIOGINIUS, SPECIALIUS, NETIESIOGINIUS,
+     ATSITIKTINIUS, IŠVESTINIUS, BAUDŽIAMUOSIUS, PAVYZDINIUS AR KITOKIUS NUOSTOLIUS,
+     IŠLAIDAS, SĄNAUDAS AR ŽALĄ, ATSIRADUSIUS DĖL ŠIOS VIEŠOSIOS LICENCIJOS AR
+     LICENCIJUOTOS MEDŽIAGOS NAUDOJIMO, NET JEIGU LICENCIJOS TEIKĖJAS BUVO
+     ĮSPĖTAS APIE TIKIMYBĘ PATIRTI TOKIŲ NUOSTOLIŲ, IŠLAIDŲ, SĄNAUDŲ AR
+     ŽALOS. JEIGU ATSAKOMYBĖS APRIBOJIMAS NELEIDŽIAMAS VISA APIMTIMI AR
+     IŠ DALIES, ŠIS APRIBOJIMAS JUMS GALI BŪTI NETAIKOMAS.
+
+  c. Pirmiau pateiktas garantijų atsisakymas ir atsakomybės apribojimas
+     turi būti aiškinami taip, kad kiek
+     įmanoma, labiausiai atitiktų visišką atsakomybės atsisakymą ir
+     visos atsakomybės atsisakymą.
 
 
-     JUMS UŽ JOKIĄ TEISINĘ PRIEŽASTĮ (ĮSKAITANT, BET NEAPSIRIBOJANT
-     NEAPDIDĖJIMĄ) AR KITAI UŽ JOKIUS TIESIOGINIUS, SPECIALIUS, NETIESIOGINIUS,
-     ATSITIKTINUSIUS, KONSEKVENTINIUS, BAUSMINIUS, PAVYZDINIUS AR KITUS NUOSTOLIUS,
-     IŠLAIDAS, IŠLAIDŲ AR ŽALAS, KURIE IŠKYLA IŠ ŠIOS VIEŠOSIOS LICENCIJOS
-     AR LICENCIJUOTOS MEDŽIAGOS NAUDOJIMO, NET JEI LICENCIJOS SUTEIKĖJAS BUVO
-     INFORMUOTAS APIE TOKIŲ NUOSTOLIŲ, IŠLAIDŲ AR ŽALŲ GALIMYBĘ. TEN, KUR
-     ATSISAKYMAS AR APRIBOJIMAS YRA NEĮSTATYMAS VISU MASTU AR DALIAI, ŠIS
-     APRIBOJIMAS JUMS GALĖTI NEBŪTI TAIKOMAS.
+6 skyrius. Galiojimo terminas ir nutraukimas.
 
+  a. Ši Viešoji licencija galioja čia licencijuojamų autorių teisių ir
+     gretutinių teisių galiojimo laikotarpiu. Tačiau, jeigu nesilaikote
+     šios Viešosios licencijos, Jūsų teisės pagal ją
+     automatiškai pasibaigia.
 
-     aiškinamas taip, kad, kiek įmanoma, labiausiai atitiktų absoliutų garantijų
-     atsisakymą ir atsakomybės nutraukimą.
-
-
-
-
-  a. Ši Viešoji licencija galioja tiek, kiek galioja čia licencijuotos autorių
-
-     Jūsų teisės pagal šią Viešąją licenciją nutraukiamos automatiškai.
-
-  b. Ten, kur Jūsų teisė naudoti Licencijuotą medžiagą nutraukta pagal
-     6 skyriaus (a) punktą, ji atstatoma:
-
-  b. Jei Jūsų teisė naudoti Licencijuotą medžiagą yra nutraukta pagal
-     6 skyriaus (a) punktą, ji atstatoma:
+  b. Jeigu Jūsų teisė naudoti Licencijuotą medžiagą pasibaigė pagal
+     6 skyriaus(a)punktą, ji atkuriama:
 
        1. automatically as of the date the violation is cured, provided
           it is cured within 30 days of Your discovery of the
@@ -362,69 +362,69 @@ Siekiant išvengti abejonių, šis 4 skyrius papildo ir nepakeičia Jūsų įsip
      right the Licensor may have to seek remedies for Your violations
      of this Public License.
 
-  c. Siekiant išvengti abejonių, Licencijos davėjas taip pat gali pasiūlyti
-     Licencijuotą medžiagą pagal atskiras sąlygas arba bet kada nutraukti
-     Licencijuotos medžiagos platinimą; tačiau tai nesukels šios viešosios
-     licencijos nutraukimo.
+  c. Siekiant išvengti abejonių, Licencijos teikėjas taip pat gali siūlyti
+     Licencijuotą medžiagą pagal atskiras sąlygas arba bet kuriuo metu nutraukti
+     Licencijuotos medžiagos platinimą; tačiau tai
+     nenutraukia šios Viešosios licencijos galiojimo.
 
-  d. Skirsniai 1, 5, 6, 7 ir 8 išlieka galiojantys po šios viešosios licencijos
-     nutraukimo.
-
-
-7 skyrius -- Kitos sąlygos ir nuostatos.
-
-  a. Licencijos davėjas nebus įpareigotas jokiomis papildomomis ar kitokiomis
-     sąlygomis, kurias Jūs jam pateiktumėte, nebent tai būtų aiškiai sutikta.
-
-  b. Bet kokie susitarimai, supratimai ar susitarimai dėl
-     Licencijuotos medžiagos, nenurodyti čia, yra atskiri ir
-     nepriklausomi nuo šios viešosios licencijos nuostatų ir sąlygų.
+  d. 1, 5, 6, 7 ir 8 skyriai lieka galioti pasibaigus šios Viešosios
+     licencijos galiojimui.
 
 
-8 skyrius -- Interpretacija.
+7 skyrius. Kitos sąlygos.
 
-  a. Siekiant pašalinti abejones, ši viešoji licencija nenurodo ir
-     neturi būti interpretuojama kaip apribojanti, ribojanti ar taikanti
-     sąlygas bet kokiam Licencijuotos medžiagos naudojimui, kurį būtų galima
-     teisėtai vykdyti be leidimo pagal šią viešąją licenciją.
+  a. Licencijos teikėjui neprivalomos jokios papildomos ar kitokios
+     sąlygos, apie kurias pranešate Jūs, nebent su jomis aiškiai sutinkama.
 
-  b. Kiek įmanoma, jei bet kuri šios viešosios licencijos nuostata yra
-     laikoma neįgyvendinama, ji automatiškai bus pakeista iki
-     minimalios reikiamos apimties, kad taptų įgyvendinama. Jei nuostatos
-     pakeisti neįmanoma, ji bus atskirta nuo šios viešosios licencijos
-     neįtakojant likusių sąlygų ir nuostatų galiojimo.
+  b. Bet kokie susitarimai, supratimai ar susitarimo dokumentai dėl
+     Licencijuotos medžiagos, kurie čia nenurodyti, yra atskiri nuo šios
+     Viešosios licencijos sąlygų ir nuo jų nepriklauso.
 
 
-  c. Nei viena šios viešosios licencijos sąlyga nebus atsisakyta, taip pat
-     jokiam nesilaikymui nebus sutikta nebent aiškiai sutikta Licencijos davėjo.
+8 skyrius. Aiškinimas.
+
+  a. Siekiant išvengti abejonių, ši Viešoji licencija nesumažina,
+     neapriboja, nevaržo ir nenustato sąlygų jokiam Licencijuotos medžiagos naudojimui,
+     kurį galima teisėtai atlikti be leidimo pagal šią Viešąją licenciją, ir
+     neturi būti taip aiškinama.
+
+  b. Kiek įmanoma, jeigu kuri nors šios Viešosios licencijos nuostata
+     pripažįstama neįgyvendinama, ji automatiškai pakeičiama tiek,
+     kiek būtina, kad taptų įgyvendinama. Jeigu nuostatos
+     neįmanoma pakeisti, ji atskiriama nuo šios Viešosios licencijos
+     nedarant poveikio likusių sąlygų
+     įgyvendinamumui.
+
+  c. Jokia šios Viešosios licencijos sąlyga neatsisakoma ir joks
+     nesilaikymas nelaikomas priimtinu, nebent su tuo aiškiai sutinka
+     Licencijos teikėjas.
+
+  d. Niekas šioje Viešojoje licencijoje nėra ir negali būti aiškinama
+     kaip Licencijos teikėjui ar Jums taikomų privilegijų ir imunitetų
+     apribojimas ar atsisakymas, įskaitant privilegijas ir imunitetus, kylančius iš bet kurios jurisdikcijos ar institucijos
+     teisinių procedūrų.
 
 
-     kaip apribojimas ar atsisakymas bet kokių privilegijų ir imunitetų,
-     kurie taikomi Licencijos davėjui ar Jums, įskaitant teisminius procesus bet
-     kurioje jurisdikcijoje ar valdžioje.
+=======================================================================
 
-
-
-
-
-Creative Commons gali pasirinkti taikyti vieną iš savo viešųjų licencijų medžiagai,
-kurią ji skelbia, ir tokiais atvejais bus laikoma „Licencijos davėju.“ Creative Commons
-viešųjų licencijų tekstas skirtas viešajam domenui pagal CC0 viešojo domeno skyrimą.
-Išskyrus ribotą tikslą nurodyti, kad medžiaga dalijama pagal Creative Commons
-viešąją licenciją arba kaip kitaip leidžiama Creative Commons politikose, paskelbtose
-creativecommons.org/policies, Creative Commons neleidžia savo prekės ženklo „Creative Commons“
-ar bet kokio kito Creative Commons prekių ženklo ar logotipo naudojimo be išankstinio raštiško sutikimo,
-įskaitant, be apribojimų, bet kokius neautorizuotus jos viešųjų licencijų pakeitimus arba kitus susitarimus,
-supratimus ar susitarimus dėl licencijuotos medžiagos naudojimo. Siekiant išvengti abejonių,
-šis skyrius nėra viešųjų licencijų dalis.
+Creative Commons nėra savo viešųjų licencijų šalis.
+Nepaisant to, Creative Commons gali nuspręsti taikyti vieną iš
+savo viešųjų licencijų savo skelbiamai medžiagai; tokiais atvejais ji
+bus laikoma „Licencijos teikėju“. Creative Commons viešųjų licencijų
+tekstas yra skirtas viešajam naudojimui pagal CC0 viešojo naudojimo
+skyrimo aktą. Išskyrus ribotą tikslą nurodyti, kad
+medžiaga platinama pagal Creative Commons viešąją licenciją, arba
+kitus atvejus, leidžiamus Creative Commons politikoje, paskelbtoje adresu
+creativecommons.org/policies, Creative Commons neleidžia naudoti
+prekių ženklo „Creative Commons“ ar bet kurio kito Creative Commons prekių ženklo ar logotipo
+be išankstinio rašytinio sutikimo, įskaitant,
+bet neapsiribojant, naudojimą, susijusį su bet kokiais neleistinais
+jos viešųjų licencijų pakeitimais ar kitais susitarimais,
+supratimais ar susitarimais dėl licencijuotos medžiagos naudojimo. Siekiant
+išvengti abejonių, ši pastraipa nėra viešųjų
+licencijų dalis.
 
 Su Creative Commons galima susisiekti adresu creativecommons.org.
-su bet kuria jo viešąja licencija ar bet kokiomis kitomis sutartimis,
-supratimais ar susitarimais, susijusiais su licencijuoto turinio naudojimu. Kad
-būtų aiškiau, šis punktas nėra viešųjų licencijų dalis.
-
-
-Su "Creative Commons" galima susisiekti adresu creativecommons.org.
 
 ---
 

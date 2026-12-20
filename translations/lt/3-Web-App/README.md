@@ -1,26 +1,28 @@
-# Sukurkite internetinę programą, kad galėtumėte naudoti savo ML modelį
+# Sukurkite žiniatinklio programą savo ML modeliui naudoti
 
-Šioje mokymo programos dalyje susipažinsite su praktiniu ML aspektu: kaip išsaugoti savo Scikit-learn modelį kaip failą, kurį galima naudoti prognozėms internetinėje programoje. Kai modelis bus išsaugotas, sužinosite, kaip jį naudoti internetinėje programoje, sukurtoje naudojant Flask. Pirmiausia sukursite modelį naudodami duomenis apie NSO stebėjimus! Tada sukursite internetinę programą, kuri leis įvesti sekundžių skaičių, platumos ir ilgumos reikšmes, kad būtų galima prognozuoti, kuri šalis pranešė apie NSO stebėjimą.
+Šioje mokymo programos dalyje susipažinsite su praktine mašininio mokymosi tema: kaip išsaugoti Scikit-learn modelį faile, kurį galima naudoti prognozėms žiniatinklio programoje. Išsaugoję modelį, išmoksite jį naudoti Flask sukurtoje žiniatinklio programoje. Pirmiausia sukursite modelį naudodami duomenis apie NSO stebėjimus! Tada sukursite žiniatinklio programą, kurioje galėsite įvesti sekundžių skaičių, platumos ir ilgumos reikšmes, kad būtų galima nuspėti, kuri šalis pranešė apie pastebėtą NSO.
 
 ![NSO stovėjimo aikštelė](../../../translated_images/lt/ufo.9e787f5161da9d4d.webp)
 
-Nuotrauka <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> iš <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+Nuotraukos autorius <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> svetainėje <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
 ## Pamokos
 
-1. [Sukurkite internetinę programą](1-Web-App/README.md)
+1. [Sukurkite žiniatinklio programą](1-Web-App/README.md)
 
-## Kreditas
+## Padėka
 
-„Sukurkite internetinę programą“ buvo parašyta su ♥️ [Jen Looper](https://twitter.com/jenlooper).
+„Sukurkite žiniatinklio programą“ parašė su ♥️ [Jen Looper](https://twitter.com/jenlooper).
 
-♥️ Testus parašė Rohan Raj.
+♥️ Viktorinas parašė Rohan Raj.
 
-Duomenų rinkinys paimtas iš [Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings).
+Duomenų rinkinyje pateikiami Nacionaliniam NSO pranešimų centrui pateikti pranešimai apie NSO stebėjimus (NUFORC). Iš pradžių jis buvo paskelbtas svetainėje [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) (archyvuota kopija), o šiame saugyklos projekte jis pateikiamas kaip [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-Internetinės programos architektūra iš dalies buvo pasiūlyta [šiame straipsnyje](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) ir [šiame repozitoriume](https://github.com/abhinavsagar/machine-learning-deployment) autoriaus Abhinav Sagar.
+Žiniatinklio programos architektūra iš dalies pasiūlyta remiantis [Abhinav Sagar darbu](https://github.com/abhinavsagar).
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

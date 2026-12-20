@@ -2,15 +2,16 @@
 
 ## Instrukcijos
 
-Dabar, kai jau sukūrėte ARIMA modelį, sukurkite naują naudodami naujus duomenis (pabandykite vieną iš [šių Duke duomenų rinkinių](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Pažymėkite savo darbą užrašų knygoje, vizualizuokite duomenis ir savo modelį, bei patikrinkite jo tikslumą naudodami MAPE.
-
+Dabar, kai sukūrėte ARIMA modelį, sukurkite naują, naudodami naujus duomenis (išbandykite vieną iš [šių Duke duomenų rinkinių](http://www2.stat.duke.edu/~mw/ts_data_sets.html). Savo darbą komentuokite užrašinėje, vizualizuokite duomenis ir modelį bei patikrinkite jo tikslumą naudodami MAPE.
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai                                                                                                           | Pakankamai                                              | Reikia patobulinimų                |
-| ---------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------- |
-|            | Užrašų knyga pateikta su nauju ARIMA modeliu, kuris yra sukurtas, išbandytas ir paaiškintas su vizualizacijomis bei nurodytu tikslumu. | Užrašų knyga pateikta be anotacijų arba su klaidomis    | Pateikta neužbaigta užrašų knyga    |
+| Kriterijai | Puikiai                                                                                                           | Pakankamai                                                 | Reikia tobulinti                   |
+| -------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
+|          | Pateikiama užrašinė su sukurtu, išbandytu ir vizualizacijomis paaiškintu nauju ARIMA modeliu, nurodant jo tikslumą. | Pateikta užrašinė nėra komentuota arba joje yra klaidų | Pateikiama neužbaigta užrašinė |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

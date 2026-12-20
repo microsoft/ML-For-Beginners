@@ -1,44 +1,44 @@
-# K-Means clustering
+# K-Means အစုဖွဲ့ခြင်း
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [သင်ခန်းစာမတိုင်မီ ဖြေဆိုရန် ဉာဏ်စမ်းမေးခွန်း](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-ဒီသင်ခန်းစာမှာ Scikit-learn နဲ့ နိုင်ဂျီးရီးယားဂီတဒေတာစနစ်ကို အသုံးပြုပြီး cluster တွေဖန်တီးနည်းကို သင်ယူပါမယ်။ K-Means Clustering ရဲ့ အခြေခံကို လေ့လာပါမယ်။ အရင်သင်ခန်းစာမှာ သင်ယူခဲ့သလို၊ cluster တွေကို အလုပ်လုပ်စေဖို့ နည်းလမ်းများစွာရှိပြီး သင့်ဒေတာပေါ်မူတည်ပြီး သင့်လျော်တဲ့နည်းလမ်းကို ရွေးချယ်ရပါမယ်။ K-Means က အများဆုံးအသုံးပြုတဲ့ clustering နည်းလမ်းဖြစ်တဲ့အတွက် အခုနည်းလမ်းကို စမ်းကြည့်ပါမယ်။ စလိုက်ကြစို့!
+ဤသင်ခန်းစာတွင် Scikit-learn နှင့် ယခင်က ထည့်သွင်းထားသော နိုင်ဂျီးရီးယားဂီတဒေတာအစုကို အသုံးပြု၍ အစုများ မည်သို့ဖန်တီးရမည်ကို သင်လေ့လာမည်။ အစုဖွဲ့ခြင်းအတွက် K-Means ၏ အခြေခံများကို လေ့လာကြမည်။ ယခင်သင်ခန်းစာတွင် သင်လေ့လာခဲ့သည့်အတိုင်း အစုများနှင့် အလုပ်လုပ်ရန် နည်းလမ်းများစွာရှိပြီး အသုံးပြုသည့်နည်းလမ်းသည် သင့်ဒေတာပေါ် မူတည်ကြောင်း သတိပြုပါ။ K-Means သည် အသုံးအများဆုံး အစုဖွဲ့နည်းလမ်းဖြစ်သောကြောင့် ၎င်းကို စမ်းသုံးကြည့်မည်။ စလိုက်ကြရအောင်!
 
-သင်လေ့လာရမယ့်အကြောင်းအရာများ:
+သင်လေ့လာရမည့် ဝေါဟာရများမှာ-
 
-- Silhouette scoring
-- Elbow method
+- Silhouette အမှတ်တွက်ချက်ခြင်း
+- တံတောင်ဆစ်နည်းလမ်း
 - Inertia
-- Variance
+- ကွဲလွဲမှု
 
-## Introduction
+## နိဒါန်း
 
-[K-Means Clustering](https://wikipedia.org/wiki/K-means_clustering) က signal processing နယ်ပယ်ကနေ ဆင်းသက်လာတဲ့ နည်းလမ်းတစ်ခုဖြစ်ပါတယ်။ ဒါကို 'k' cluster တွေထဲမှာ observation တွေကို အသုံးပြုပြီး ဒေတာအုပ်စုတွေကို ခွဲခြားဖို့ အသုံးပြုပါတယ်။ observation တစ်ခုစီက cluster ရဲ့ center point (mean) နီးစပ်ဆုံးနေရာကို group ဖွဲ့ဖို့ အလုပ်လုပ်ပါတယ်။
+[K-Means အစုဖွဲ့ခြင်း](https://wikipedia.org/wiki/K-means_clustering) သည် signal processing နယ်ပယ်မှ ဆင်းသက်လာသော နည်းလမ်းတစ်ခုဖြစ်သည်။ လေ့လာချက်များစွာကို အသုံးပြု၍ ဒေတာအုပ်စုများကို 'k' အစုများအဖြစ် ခွဲဝေရန်နှင့် ပိုင်းခြားရန် အသုံးပြုသည်။ လေ့လာချက်တစ်ခုစီသည် သတ်မှတ်ထားသော ဒေတာအမှတ်ကို အနီးဆုံး 'ပျမ်းမျှတန်ဖိုး' သို့မဟုတ် အစုတစ်ခု၏ ဗဟိုအမှတ်နှင့် အနီးဆုံးဖြစ်အောင် အုပ်စုဖွဲ့ပေးသည်။
 
-ဒီ cluster တွေကို [Voronoi diagrams](https://wikipedia.org/wiki/Voronoi_diagram) အနေနဲ့ visualization လုပ်နိုင်ပါတယ်။ Voronoi diagram တွေမှာ point (seed) နဲ့ region တွေပါဝင်ပါတယ်။
+အစုများကို မြင်သာအောင် ဖော်ပြနိုင်သည်၊ ၎င်းတို့မှာ [Voronoi ပုံများ](https://wikipedia.org/wiki/Voronoi_diagram)ဖြစ်ပြီး ၎င်းတို့တွင် အမှတ်တစ်ခု (သို့မဟုတ် 'အစေ့') နှင့် ၎င်းနှင့်သက်ဆိုင်သော နယ်မြေ ပါဝင်သည်။ 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronoi ပုံ](../../../../translated_images/my/voronoi.1dc1613fb0439b95.webp)
 
-> infographic by [Jen Looper](https://twitter.com/jenlooper)
+> အချက်အလက်ပုံကို ဖန်တီးသူ [Jen Looper](https://twitter.com/jenlooper)
 
-K-Means clustering process [သုံးအဆင့်ဖြင့် အလုပ်လုပ်ပါတယ်](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+K-Means အစုဖွဲ့ခြင်း လုပ်ငန်းစဉ် [ကို အဆင့်သုံးဆင့်ဖြင့် လုပ်ဆောင်သည်](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algorithm က dataset ထဲကနေ k-number center points ကို ရွေးချယ်ပါတယ်။ အဲဒီနောက် loop လုပ်ပါတယ်:
-    1. Sample တစ်ခုစီကို နီးစပ်ဆုံး centroid ကို assign လုပ်ပါတယ်။
-    2. အရင် centroid တွေကို assign လုပ်ထားတဲ့ sample တွေကို mean value အနေနဲ့ အသစ်သော centroid တွေဖန်တီးပါတယ်။
-    3. အဟောင်း centroid နဲ့ အသစ် centroid တွေကြားက အကွာအဝေးကိုတွက်ပြီး centroid တွေတည်ငြိမ်တဲ့အထိ ထပ်လုပ်ပါတယ်။
+1. အယ်လဂိုရီသမ်သည် ဒေတာအစုမှ နမူနာယူ၍ ဗဟိုအမှတ် k ခုကို ရွေးချယ်သည်။ ထို့နောက် အောက်ပါအတိုင်း ထပ်ခါတလဲလဲ လုပ်ဆောင်သည်-
+    1. နမူနာတစ်ခုစီကို အနီးဆုံး centroid သို့ သတ်မှတ်ပေးသည်။
+    2. ယခင် centroid များသို့ သတ်မှတ်ထားသော နမူနာအားလုံး၏ ပျမ်းမျှတန်ဖိုးကို တွက်ချက်ပြီး centroid အသစ်များ ဖန်တီးသည်။
+    3. ထို့နောက် centroid အသစ်များနှင့် အဟောင်းများကြား ကွာခြားချက်ကို တွက်ချက်ပြီး centroid များ တည်ငြိမ်သွားသည်အထိ ထပ်လုပ်သည်။
 
-K-Means ရဲ့ အားနည်းချက်တစ်ခုက 'k' (centroid အရေအတွက်) ကို သတ်မှတ်ဖို့လိုပါတယ်။ ကံကောင်းစွာ 'elbow method' က 'k' ရဲ့ စတင်အရေအတွက်ကို ခန့်မှန်းဖို့ ကူညီပေးပါတယ်။ အခုလိုလုပ်ကြည့်ပါမယ်။
+K-Means ကို အသုံးပြုရာတွင် အားနည်းချက်တစ်ခုမှာ 'k'၊ ဆိုလိုသည်မှာ centroid အရေအတွက်ကို ကြိုတင်သတ်မှတ်ရန် လိုအပ်ခြင်းဖြစ်သည်။ ကံကောင်းစွာဖြင့် 'တံတောင်ဆစ်နည်းလမ်း' သည် 'k' အတွက် သင့်လျော်သော အစတန်ဖိုးကို ခန့်မှန်းပေးနိုင်သည်။ ခဏအကြာတွင် ၎င်းကို စမ်းသုံးကြည့်မည်။
 
-## Prerequisite
+## လိုအပ်ချက်
 
-ဒီသင်ခန်းစာရဲ့ [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) ဖိုင်မှာ အရင်သင်ခန်းစာမှာလုပ်ခဲ့တဲ့ data import နဲ့ preliminary cleaning ပါဝင်ပါတယ်။
+ဤသင်ခန်းစာတွင် [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) ဖိုင်ကို အသုံးပြုမည်ဖြစ်ပြီး၊ ထိုဖိုင်တွင် ဒေတာထည့်သွင်းခြင်းနှင့် ယခင်သင်ခန်းစာတွင် သင်ပြုလုပ်ခဲ့သော အခြေခံသန့်စင်ခြင်းတို့ ပါဝင်သည်။
 
-## Exercise - preparation
+## လေ့ကျင့်ခန်း - ပြင်ဆင်ခြင်း
 
-သီချင်းဒေတာကို ပြန်ကြည့်ပါ။
+သီချင်းဒေတာကို နောက်တစ်ကြိမ် ပြန်ကြည့်ခြင်းဖြင့် စတင်ပါ။
 
-1. Column တစ်ခုစီအတွက် `boxplot()` ကိုခေါ်ပြီး boxplot တစ်ခုဖန်တီးပါ:
+1. ကော်လံတစ်ခုစီအတွက် `boxplot()` ဟုခေါ်၍ boxplot တစ်ခု ဖန်တီးပါ-
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ K-Means ရဲ့ အားနည်းချက်တစ်ခုက 'k' (centr
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    ဒီဒေတာက noise အနည်းငယ်ပါဝင်ပါတယ်။ Column တစ်ခုစီကို boxplot အနေနဲ့ကြည့်ပြီး outlier တွေကိုတွေ့နိုင်ပါတယ်။
+    ဤဒေတာတွင် အနည်းငယ် ဆူညံမှုရှိသည်။ ကော်လံတစ်ခုစီကို boxplot အဖြစ် ကြည့်ခြင်းဖြင့် အလွန်ကွာခြားသော တန်ဖိုးများကို မြင်နိုင်သည်။
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/my/boxplots.8228c29dabd0f292.webp)
 
-ဒေတာထဲက outlier တွေကို ဖယ်ရှားနိုင်ပေမယ့် ဒေတာအရေအတွက်က နည်းသွားနိုင်ပါတယ်။
+ဒေတာအစုကို စစ်ဆေးပြီး ဤအလွန်ကွာခြားသော တန်ဖိုးများကို ဖယ်ရှားနိုင်သော်လည်း ထိုသို့လုပ်လျှင် ဒေတာအလွန်နည်းသွားမည်။
 
-1. Clustering exercise အတွက် သုံးမယ့် column တွေကို ရွေးချယ်ပါ။ အတူတူ range ရှိတဲ့ column တွေကို ရွေးပြီး `artist_top_genre` column ကို numeric data အနေနဲ့ encode လုပ်ပါ:
+1. ယခုအတွက် အစုဖွဲ့လေ့ကျင့်ခန်းတွင် အသုံးပြုမည့် ကော်လံများကို ရွေးပါ။ အပိုင်းအခြားတူညီသည့် ကော်လံများကို ရွေးပြီး `artist_top_genre` ကော်လံကို ကိန်းဂဏန်းဒေတာအဖြစ် ကုဒ်ပြောင်းပါ-
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ K-Means ရဲ့ အားနည်းချက်တစ်ခုက 'k' (centr
     y = le.transform(y)
     ```
 
-1. Cluster အရေအတွက်ကို ရွေးချယ်ဖို့လိုပါတယ်။ Dataset ထဲက သီချင်းအမျိုးအစား 3 ခုရှိတာကိုသိပြီးသားဖြစ်တဲ့အတွက် 3 ကိုစမ်းကြည့်ပါ:
+1. ယခု သင်ရည်ရွယ်ထားသော အစုအရေအတွက်ကို ရွေးချယ်ရန် လိုအပ်သည်။ ဒေတာအစုမှ သီချင်းအမျိုးအစား 3 မျိုးကို ခွဲထုတ်ထားကြောင်း သိထားသဖြင့် 3 ကို စမ်းကြည့်ကြပါစို့-
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ K-Means ရဲ့ အားနည်းချက်တစ်ခုက 'k' (centr
     y_cluster_kmeans
     ```
 
-Dataframe ရဲ့ row တစ်ခုစီအတွက် (0, 1, 2) cluster တွေကို ခန့်မှန်းထားတဲ့ array ကို print ထုတ်ကြည့်နိုင်ပါတယ်။
+ခန့်မှန်းထားသော အစုများကို ပြသသည့် အခင်းအကျင်းတစ်ခုကို မြင်ရမည် (0၊ 1 သို့မဟုတ် 2) ဒေတာဘောင်၏ အတန်းတစ်ခုစီအတွက်။
 
-1. ဒီ array ကို အသုံးပြုပြီး 'silhouette score' ကိုတွက်ပါ:
+1. ဤအခင်းအကျင်းကို အသုံးပြု၍ 'silhouette အမှတ်' ကို တွက်ချက်ပါ-
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Dataframe ရဲ့ row တစ်ခုစီအတွက် (0, 1, 2) cluster �
     score
     ```
 
-## Silhouette score
+## Silhouette အမှတ်
 
-Silhouette score 1 နီးစပ်တဲ့အရေအတွက်ကို ရှာပါ။ ဒီ score က -1 မှ 1 အထိရှိပြီး score 1 ဆို cluster က အထူးသီးသန့်ပြီး အခြား cluster တွေထဲက sample တွေကို ကောင်းစွာခွဲခြားထားပါတယ်။ 0 နီးစပ်တဲ့ value က cluster တွေ overlap ဖြစ်ပြီး sample တွေက decision boundary နီးစပ်နေတဲ့အခြေအနေကို ဖော်ပြပါတယ်။ [(Source)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+1 နှင့် ပိုနီးသော silhouette အမှတ်ကို ရှာပါ။ ဤအမှတ်သည် -1 မှ 1 အထိ ကွဲပြားပြီး အမှတ် 1 ဖြစ်လျှင် အစုသည် သိပ်သည်းကာ အခြားအစုများနှင့် ကောင်းစွာကွဲပြားနေသည်။ 0 နှင့်နီးသော တန်ဖိုးသည် ဆုံးဖြတ်ချက်နယ်နိမိတ်အနီးတွင် နမူနာများရှိနေသည့် ထပ်နေသောအစုများကို ကိုယ်စားပြုသည်။ [(ရင်းမြစ်)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-ကျွန်တော်တို့ရဲ့ score က **.53** ဖြစ်ပြီး အလယ်တန်းမှာရှိပါတယ်။ ဒါက ဒီ data က ဒီလို clustering နည်းလမ်းအတွက် သင့်လျော်မှုမရှိတာကို ဖော်ပြပါတယ်။ ဒါပေမယ့် ဆက်လုပ်ကြည့်ပါမယ်။
+ကျွန်ုပ်တို့၏အမှတ်မှာ **.53**, ဖြစ်၍ အလယ်တည့်တည့်တွင် ရှိနေသည်။ ဤအချက်က ကျွန်ုပ်တို့၏ဒေတာသည် ဤအစုဖွဲ့နည်းလမ်းအတွက် အထူးသင့်လျော်ခြင်းမရှိကြောင်း ညွှန်ပြသော်လည်း ဆက်လုပ်ကြည့်ကြပါစို့။
 
-### Exercise - build a model
+### လေ့ကျင့်ခန်း - မော်ဒယ်တစ်ခု တည်ဆောက်ခြင်း
 
-1. `KMeans` ကို import လုပ်ပြီး clustering process ကို စတင်ပါ။
+1. ထည့်သွင်းပါ `KMeans` ပြီး အစုဖွဲ့ခြင်းလုပ်ငန်းစဉ်ကို စတင်ပါ။
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ Silhouette score 1 နီးစပ်တဲ့အရေအတွက်ကို 
     
     ```
 
-    ဒီမှာ အဓိကအချက်အချို့ကိုရှင်းပြပါမယ်။
+    ဤနေရာတွင် ရှင်းပြသင့်သည့် အပိုင်းအချို့ ရှိသည်။
 
-    > 🎓 range: Clustering process ရဲ့ iteration တွေ
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Centroid initialization အတွက် random number generation ကို သတ်မှတ်ပါတယ်။" [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "within-cluster sums of squares" က cluster centroid နဲ့ cluster ထဲမှာရှိတဲ့ point တွေကြားက squared average distance ကိုတိုင်းတာပါတယ်။ [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inertia: K-Means algorithm တွေက 'inertia' ကို လျှော့ချဖို့ centroid တွေကို ရွေးချယ်ဖို့ကြိုးစားပါတယ်။ "Cluster တွေ internally coherent ဖြစ်မှုကိုတိုင်းတာတဲ့အချက်" [Source](https://scikit-learn.org/stable/modules/clustering.html). WCSS variable ထဲကို iteration တစ်ခုစီမှာ value ကိုထည့်သွင်းပါတယ်။
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) မှာ 'k-means++' optimization ကို အသုံးပြုနိုင်ပြီး "Centroid တွေကို အချင်းချင်းဝေးဝေးနေဖို့ initialize လုပ်ပြီး random initialization ထက်ပိုကောင်းတဲ့ရလဒ်ရဖို့ အကောင်းဆုံးဖြစ်နိုင်ပါတယ်။"
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Elbow method
+### တံတောင်ဆစ်နည်းလမ်း
 
-အရင်က သီချင်းအမျိုးအစား 3 ခုကို target လုပ်ထားတဲ့အတွက် cluster 3 ခုကို ရွေးချယ်သင့်တယ်လို့ ခန့်မှန်းထားပါတယ်။ ဒါပေမယ့် အဲဒါမှန်ပါသလား?
+ယခင်က သင်သတ်မှတ်ခဲ့သည့်အတိုင်း သီချင်းအမျိုးအစား 3 မျိုးကို ရည်ရွယ်ထားသောကြောင့် အစု 3 ခုကို ရွေးချယ်သင့်သည်ဟု ခန့်မှန်းခဲ့သည်။ သို့သော် အမှန်တကယ်လည်း ထိုသို့ဖြစ်ပါသလား။
 
-1. 'elbow method' ကို အသုံးပြုပြီး သေချာစေပါ။
+1. 'တံတောင်ဆစ်နည်းလမ်း' ကို အသုံးပြု၍ သေချာအောင်လုပ်ပါ။
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Silhouette score 1 နီးစပ်တဲ့အရေအတွက်ကို 
     plt.show()
     ```
 
-    အရင်အဆင့်မှာ တည်ဆောက်ထားတဲ့ `wcss` variable ကို အသုံးပြုပြီး elbow graph ရဲ့ 'bend' ကိုဖော်ပြတဲ့ chart တစ်ခုဖန်တီးပါ။ ဒီနေရာက optimum cluster အရေအတွက်ကို ဖော်ပြပါတယ်။ 3 ဖြစ်နိုင်ပါတယ်!
+    ယခင်အဆင့်တွင် သင်ဖန်တီးခဲ့သော `wcss` ကိန်းရှင်ကို အသုံးပြုပြီး တံတောင်ဆစ်၏ 'ကွေးနေသောနေရာ' ကို ပြသသည့် ဇယားတစ်ခု ဖန်တီးပါ။ ၎င်းက အကောင်းဆုံး အစုအရေအတွက်ကို ညွှန်ပြသည်။ ဖြစ်နိုင်သည်မှာ ၎င်း **ဖြစ်သည်** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/my/elbow.72676169eed744ff.webp)
 
-## Exercise - display the clusters
+## လေ့ကျင့်ခန်း - အစုများကို ပြသခြင်း
 
-1. Process ကို ထပ်လုပ်ပြီး cluster 3 ခုကို သတ်မှတ်ပြီး scatterplot အနေနဲ့ cluster တွေကို ဖော်ပြပါ:
+1. လုပ်ငန်းစဉ်ကို ထပ်မံစမ်းကြည့်ပါ။ ယခုတစ်ကြိမ်တွင် အစုသုံးခု သတ်မှတ်ပြီး အစုများကို scatterplot အဖြစ် ပြသပါ-
 
     ```python
     from sklearn.cluster import KMeans
@@ -195,7 +195,7 @@ Silhouette score 1 နီးစပ်တဲ့အရေအတွက်ကို 
     plt.show()
     ```
 
-1. Model ရဲ့ accuracy ကိုစစ်ပါ:
+1. မော်ဒယ်၏ တိကျမှုကို စစ်ဆေးပါ-
 
     ```python
     labels = kmeans.labels_
@@ -207,46 +207,48 @@ Silhouette score 1 နီးစပ်တဲ့အရေအတွက်ကို 
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    ဒီ model ရဲ့ accuracy က မကောင်းပါဘူး။ Cluster တွေ၏ shape က အကြောင်းပြချက်ကို ဖော်ပြပါတယ်။
+    ဤမော်ဒယ်၏ တိကျမှုမှာ မကောင်းလှပါ၊ အစုများ၏ ပုံသဏ္ဌာန်က အကြောင်းရင်းကို အရိပ်အမြွက်ပြသည်။ 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/my/clusters.b635354640d8e4fd.webp)
 
-    ဒီ data က အလွန်မညီမျှမှုရှိပြီး column value တွေကြား variance များလွန်းတဲ့အတွက် cluster တွေကောင်းစွာဖွဲ့မရနိုင်ပါဘူး။ အမှန်တကယ် cluster တွေက အထက်မှာ သတ်မှတ်ထားတဲ့ genre category 3 ခုကြောင့် skew ဖြစ်နေပါတယ်။ ဒါက သင်ယူမှုဖြစ်ပါတယ်!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    Scikit-learn ရဲ့ documentation မှာ cluster တွေကောင်းစွာခွဲခြားမရတဲ့ model တစ်ခုက 'variance' ပြဿနာရှိတယ်လို့ ဖော်ပြထားပါတယ်။
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
+    ![problem models](../../../../translated_images/my/problems.f7fb539ccd80608e.webp)
     > Infographic from Scikit-learn
 
-## Variance
+## ကွဲလွဲမှု
 
-Variance ကို "Mean နဲ့ အကွာအဝေး squared differences ရဲ့ အလယ်တန်း" အနေနဲ့ သတ်မှတ်ထားပါတယ် [(Source)](https://www.mathsisfun.com/data/standard-deviation.html). Clustering problem ရဲ့ အခြေအနေမှာ ဒေတာက mean နဲ့ အကွာအဝေးများလွန်းတာကို ဖော်ပြပါတယ်။
+ကွဲလွဲမှုကို “ပျမ်းမျှတန်ဖိုးမှ ကွာခြားချက်များ၏ နှစ်ထပ်ကိန်းများ၏ ပျမ်းမျှ” ဟု သတ်မှတ်သည် [(ရင်းမြစ်)](https://www.mathsisfun.com/data/standard-deviation.html)။ ဤအစုဖွဲ့ခြင်းပြဿနာအရ ဆိုလိုသည်မှာ ကျွန်ုပ်တို့၏ဒေတာအစုရှိ ကိန်းဂဏန်းများသည် ပျမ်းမျှတန်ဖိုးမှ အနည်းငယ်များစွာ ကွာဟနေတတ်ခြင်းဖြစ်သည်။ 
 
-✅ ဒီအချိန်မှာ ဒီပြဿနာကို ဖြေရှင်းဖို့ နည်းလမ်းတွေကို စဉ်းစားဖို့ အချိန်ကောင်းတစ်ခုဖြစ်ပါတယ်။ ဒေတာကို နည်းနည်းပိုပြီး ပြင်ဆင်မလား? Column အခြားတစ်ခုကို အသုံးပြုမလား? Algorithm အခြားတစ်ခုကို စမ်းမလား? Hint: [ဒေတာကို scale လုပ်](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/)ပြီး normalize လုပ်ပြီး column အခြားတစ်ခုကို စမ်းကြည့်ပါ။
+✅ ဤပြဿနာကို မည်သို့ပြင်ဆင်နိုင်မည်ဆိုသည်ကို စဉ်းစားရန် အချိန်ကောင်းတစ်ခုဖြစ်သည်။ ဒေတာကို နောက်ထပ် အနည်းငယ် ပြင်ဆင်မလား။ ကော်လံအခြားများကို အသုံးပြုမလား။ အယ်လဂိုရီသမ်တစ်ခု ပြောင်းသုံးမလား။ အရိပ်အမြွက်- [ဒေတာကို စကေးညှိကြည့်ပါ](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) ၎င်းကို ပုံမှန်ဖြစ်အောင်ပြုလုပ်ပြီး အခြားကော်လံများကို စမ်းသပ်ကြည့်ပါ။
 
-> '[variance calculator](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' ကို အသုံးပြုပြီး concept ကို နားလည်ပါ။
-
----
-
-## 🚀Challenge
-
-ဒီ notebook ကို အချိန်ယူပြီး parameter တွေကို ပြင်ဆင်ပါ။ ဒေတာကို ပိုပြီးသန့်စင် (outlier တွေဖယ်ရှားခြင်း) လုပ်ပြီး model ရဲ့ accuracy ကို တိုးမြှင့်နိုင်ပါသလား? Weight တွေကို အသုံးပြုပြီး data sample တစ်ခုချင်းစီကို ပိုအလေးထားနိုင်ပါတယ်။ Cluster တွေကို ပိုကောင်းစွာဖန်တီးဖို့ ဘာတွေလုပ်နိုင်မလဲ?
-
-Hint: ဒေတာကို scale လုပ်ကြည့်ပါ။ Notebook ထဲမှာ commented code ရှိပြီး standard scaling ကိုထည့်သွင်းထားပါတယ်။ ဒါက data column တွေကို range အနေနဲ့ ပိုနီးစပ်စေပါတယ်။ Silhouette score က ကျသွားပေမယ့် elbow graph ရဲ့ 'kink' က smooth ဖြစ်သွားပါတယ်။ ဒေတာကို unscaled ထားရင် variance နည်းတဲ့ data က ပိုအလေးထားခံရပါတယ်။ ဒီပြဿနာအကြောင်းကို [ဒီမှာ](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226) ဖတ်ပါ။
-
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-
-## Review & Self Study
-
-K-Means Simulator [ဒီလို](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/) တစ်ခုကို ကြည့်ပါ။ ဒီ tool ကို အသုံးပြုပြီး sample data point တွေကို visualization လုပ်ပြီး centroid တွေကို သတ်မှတ်နိုင်ပါတယ်။ ဒေတာရဲ့ randomness, cluster အရေအတွက်နဲ့ centroid အရေအတွက်ကို ပြင်ဆင်နိုင်ပါတယ်။ ဒေတာကို group ဖွဲ့နည်းကို နားလည်ဖို့ ကူညီပါသလား?
-
-Stanford ရဲ့ [ဒီ K-Means handout](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) ကိုလည်း ကြည့်ပါ။
-
-## Assignment
-
-[Clustering နည်းလမ်းအခြားတစ်ခုကို စမ်းကြည့်ပါ](assignment.md)
+> ဤ '[ကွဲလွဲမှုတွက်ချက်စက်](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' ကို စမ်းသုံး၍ သဘောတရားကို ပိုမိုနားလည်အောင်လုပ်ပါ။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+## 🚀 စိန်ခေါ်မှု
+
+ဤမှတ်စုစာအုပ်ကို အချိန်ယူလေ့လာပြီး ပါရာမီတာများကို ပြင်ဆင်ကြည့်ပါ။ ဒေတာကို ပိုမိုသန့်စင်ခြင်းဖြင့် မော်ဒယ်၏ တိကျမှုကို မြှင့်တင်နိုင်ပါသလား (ဥပမာ၊ အလွန်ကွာခြားသော တန်ဖိုးများကို ဖယ်ရှားခြင်းဖြင့်)? သတ်မှတ်ထားသော ဒေတာနမူနာများကို ပိုမိုအလေးပေးရန် weight များကို အသုံးပြုနိုင်သည်။ ပိုမိုကောင်းမွန်သော အစုများ ဖန်တီးရန် အခြားဘာလုပ်နိုင်သေးသနည်း။
+
+အရိပ်အမြွက်- ဒေတာကို စကေးညှိကြည့်ပါ။ မှတ်စုစာအုပ်တွင် မှတ်ချက်ပိတ်ထားသော ကုဒ်တစ်ခုရှိပြီး ၎င်းသည် ဒေတာကော်လံများ၏ အပိုင်းအခြားများ ပိုမိုနီးစပ်စေရန် standard scaling ကို ထည့်သွင်းပေးသည်။ silhouette အမှတ် ကျဆင်းသွားသော်လည်း တံတောင်ဆစ်ဂရပ်ရှိ 'ကွေးနေသောနေရာ' ပိုမိုချောမွေ့သွားသည်ကို သင်တွေ့ရမည်။ အကြောင်းမှာ ဒေတာကို စကေးမညှိဘဲထားခြင်းဖြင့် ကွဲလွဲမှုနည်းသော ဒေတာကို ပိုမိုအလေးပေးစေသောကြောင့် ဖြစ်သည်။ ဤပြဿနာအကြောင်း နောက်ထပ်ဖတ်ရှုရန် [ဤနေရာတွင်](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+
+## [သင်ခန်းစာပြီးနောက် ဖြေဆိုရန် ဉာဏ်စမ်းမေးခွန်း](https://ff-quizzes.netlify.app/en/ml/quiz/30)
+
+## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
+
+K-Means Simulator တစ်ခုကို လေ့လာကြည့်ပါ [ဥပမာ ဤတစ်ခု](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/)။ ဤကိရိယာကို အသုံးပြုပြီး နမူနာဒေတာအမှတ်များကို မြင်သာအောင်ပြသကာ ၎င်းတို့၏ centroid များကို သတ်မှတ်နိုင်သည်။ ဒေတာ၏ ကျပန်းဖြစ်မှု၊ အစုအရေအတွက်နှင့် centroid အရေအတွက်တို့ကို ပြင်ဆင်နိုင်သည်။ ဒေတာကို မည်သို့အုပ်စုဖွဲ့နိုင်ကြောင်း နားလည်ရန် ၎င်းက အထောက်အကူပြုပါသလား။
+
+ထို့အပြင် [K-Means အကြောင်း ဤလက်ကမ်းစာစောင်ကို](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) Stanford မှ ထုတ်ဝေထားသည်။
+
+## တာဝန်
+
+[အစုဖွဲ့နည်းလမ်းအမျိုးမျိုးကို စမ်းသပ်ကြည့်ပါ](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

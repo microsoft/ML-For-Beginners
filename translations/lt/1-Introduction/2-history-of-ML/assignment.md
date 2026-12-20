@@ -2,15 +2,17 @@
 
 ## Instrukcijos
 
-Naudodami [šį repozitoriją](https://github.com/Digital-Humanities-Toolkit/timeline-builder), sukurkite laiko juostą, susijusią su algoritmų, matematikos, statistikos, dirbtinio intelekto ar mašininio mokymosi istorija, arba jų deriniu. Galite susitelkti į vieną asmenį, vieną idėją arba ilgą mąstymo laikotarpį. Nepamirškite pridėti multimedijos elementų.
+Naudodami [šią saugyklą](https://github.com/Digital-Humanities-Toolkit/timeline-builder), sukurkite laiko juostą, vaizduojančią tam tikrą algoritmų, matematikos, statistikos, dirbtinio intelekto ar mašininio mokymosi istorijos aspektą arba jų derinį. Galite sutelkti dėmesį į vieną asmenį, vieną idėją arba ilgą minčių raidos laikotarpį. Nepamirškite įtraukti daugialypės terpės elementų.
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai atlikta                                  | Pakankamai gerai                       | Reikia patobulinimų                                              |
-| ---------- | ------------------------------------------------ | --------------------------------------- | ---------------------------------------------------------------- |
-|            | Pateikta laiko juosta kaip GitHub puslapis       | Kodas yra nebaigtas ir nepaskelbtas     | Laiko juosta yra nebaigta, prastai ištirta ir nepaskelbta        |
+| Kriterijai | Puikiai                                         | Patenkinamai                                | Reikia tobulinti                                                |
+| -------- | ------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+|          | Paskelbta laiko juosta pateikiama kaip GitHub puslapis | Kodas neužbaigtas ir nepaskelbtas | Laiko juosta neužbaigta, nepakankamai išsamiai ištirta ir nepaskelbta |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

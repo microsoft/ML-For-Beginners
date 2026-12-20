@@ -1,44 +1,44 @@
-# K-Means klasterizacija
+# K-Means klasterizavimas
 
-## [Prieš paskaitą - testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Viktorina prieš pamoką](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-Šioje pamokoje išmoksite kurti klasterius naudodami Scikit-learn ir anksčiau importuotą Nigerijos muzikos duomenų rinkinį. Aptarsime K-Means klasterizacijos pagrindus. Atminkite, kad, kaip sužinojote ankstesnėje pamokoje, yra daug būdų dirbti su klasteriais, o pasirinktas metodas priklauso nuo jūsų duomenų. Išbandysime K-Means, nes tai yra dažniausiai naudojama klasterizacijos technika. Pradėkime!
+Šioje pamokoje išmoksite kurti klasterius naudodami Scikit-learn ir anksčiau importuotą Nigerijos muzikos duomenų rinkinį. Aptarsime K-Means klasterizavimo pagrindus. Turėkite omenyje, kad, kaip sužinojote ankstesnėje pamokoje, su klasteriais galima dirbti įvairiais būdais, o naudojamas metodas priklauso nuo jūsų duomenų. Išbandysime K-Means, nes tai dažniausiai naudojamas klasterizavimo metodas. Pradėkime!
 
-Sąvokos, apie kurias sužinosite:
+Sąvokos, kurias išmoksite:
 
-- Silueto įvertinimas
+- Silueto koeficientas
 - Alkūnės metodas
 - Inercija
 - Dispersija
 
 ## Įvadas
 
-[K-Means klasterizacija](https://wikipedia.org/wiki/K-means_clustering) yra metodas, kilęs iš signalų apdorojimo srities. Jis naudojamas duomenų grupėms padalyti ir suskirstyti į „k“ klasterius, remiantis stebėjimų serija. Kiekvienas stebėjimas padeda priskirti duomenų tašką artimiausiam „vidurkiui“ arba klasterio centrui.
+[K-Means klasterizavimas](https://wikipedia.org/wiki/K-means_clustering) yra iš signalų apdorojimo srities kilęs metodas. Jis naudojamas duomenų grupėms suskirstyti į „k“ klasterių, remiantis stebėjimų seka. Kiekvienas stebėjimas padeda priskirti duomenų tašką artimiausiam „vidurkiui“ arba klasterio centrui.
 
-Klasteriai gali būti vizualizuojami kaip [Voronoi diagramos](https://wikipedia.org/wiki/Voronoi_diagram), kurios apima tašką (arba „sėklą“) ir atitinkamą regioną.
+Klasterius galima pavaizduoti kaip [Voronojaus diagramas](https://wikipedia.org/wiki/Voronoi_diagram), kuriose yra taškas (arba „sėkla“) ir ją atitinkanti sritis. 
 
-![voronoi diagrama](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronojaus diagrama](../../../../translated_images/lt/voronoi.1dc1613fb0439b95.webp)
 
-> Infografikas sukurtas [Jen Looper](https://twitter.com/jenlooper)
+> infografikos autorius [Jen Looper](https://twitter.com/jenlooper)
 
-K-Means klasterizacijos procesas [vykdomas trijų žingsnių procesu](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+K-Means klasterizavimo procesas [vyksta trimis etapais](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algoritmas pasirenka k skaičių centrinių taškų, imdamas mėginius iš duomenų rinkinio. Po to jis kartoja:
-    1. Priskiria kiekvieną mėginį artimiausiam centroidui.
-    2. Sukuria naujus centroidus, apskaičiuodamas visų ankstesniems centroidams priskirtų mėginių vidurkį.
-    3. Tada apskaičiuoja skirtumą tarp naujų ir senų centroidų ir kartoja, kol centroidai stabilizuojasi.
+1. Algoritmas iš duomenų rinkinio atrenka k centrų taškų. Tada kartoja šiuos veiksmus:
+    1. Kiekvieną imties elementą jis priskiria artimiausiam centroidui.
+    2. Jis sukuria naujus centroidus apskaičiuodamas visų ankstesniems centroidams priskirtų imties elementų vidurkį.
+    3. Tada apskaičiuoja skirtumą tarp naujų ir senų centroidų ir kartoja veiksmus, kol centroidų padėtys stabilizuojasi.
 
-Vienas iš K-Means trūkumų yra tas, kad reikia nustatyti „k“, t. y. centrinių taškų skaičių. Laimei, „alkūnės metodas“ padeda įvertinti gerą pradinę „k“ reikšmę. Netrukus tai išbandysite.
+Vienas K-Means trūkumas yra tas, kad reikia nustatyti „k“, t. y. centroidų skaičių. Laimei, „alkūnės metodas“ padeda įvertinti tinkamą pradinę „k“ reikšmę. Jį netrukus išbandysite.
 
 ## Būtinos žinios
 
-Šioje pamokoje dirbsite su [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) failu, kuriame yra duomenų importavimas ir preliminarus valymas, atliktas ankstesnėje pamokoje.
+Šioje pamokoje dirbsite su failu [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) , kuriame yra duomenų importavimo ir pirminio valymo kodas, parengtas ankstesnėje pamokoje.
 
-## Užduotis - pasiruošimas
+## Praktinė užduotis – pasiruošimas
 
 Pradėkite dar kartą peržiūrėdami dainų duomenis.
 
-1. Sukurkite dėžutės diagramą, iškviesdami `boxplot()` kiekvienai stulpelio reikšmei:
+1. Sukurkite dėžutės diagramą, iškviesdami `boxplot()` kiekvienam stulpeliui:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Pradėkite dar kartą peržiūrėdami dainų duomenis.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Šie duomenys yra šiek tiek triukšmingi: stebėdami kiekvieną stulpelį kaip dėžutės diagramą, galite pastebėti išskirtis.
+    Šie duomenys šiek tiek triukšmingi: peržiūrėję kiekvieną stulpelį dėžutės diagramoje, pastebėsite išskirčių.
 
-    ![išskirtys](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/lt/boxplots.8228c29dabd0f292.webp)
 
-Galėtumėte peržiūrėti duomenų rinkinį ir pašalinti šias išskirtis, tačiau tai padarytų duomenis gana minimaliais.
+Galėtumėte pereiti per duomenų rinkinį ir pašalinti šias išskirtis, bet tuomet duomenų liktų gana mažai.
 
-1. Šiuo metu pasirinkite, kuriuos stulpelius naudosite klasterizacijos užduočiai. Pasirinkite tuos, kurių reikšmės yra panašaus diapazono, ir užkoduokite `artist_top_genre` stulpelį kaip skaitinius duomenis:
+1. Kol kas pasirinkite, kuriuos stulpelius naudosite klasterizavimo užduotyje. Rinkitės stulpelius, kurių reikšmių intervalai panašūs, ir užkoduokite `artist_top_genre` stulpelį kaip skaitinius duomenis:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Galėtumėte peržiūrėti duomenų rinkinį ir pašalinti šias išskirtis, ta�
     y = le.transform(y)
     ```
 
-1. Dabar turite nuspręsti, kiek klasterių taikysite. Žinote, kad duomenų rinkinyje yra 3 dainų žanrai, todėl pabandykime 3:
+1. Dabar reikia pasirinkti, į kiek klasterių skirstyti duomenis. Žinote, kad duomenų rinkinyje išskyrėme 3 dainų žanrus, tad išbandykime 3:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Galėtumėte peržiūrėti duomenų rinkinį ir pašalinti šias išskirtis, ta�
     y_cluster_kmeans
     ```
 
-Matote išspausdintą masyvą su numatytais klasteriais (0, 1 arba 2) kiekvienai duomenų rėmelio eilutei.
+Išspausdinamas masyvas su numatytų klasterių reikšmėmis (0, 1 arba 2) kiekvienai duomenų lentelės eilutei.
 
-1. Naudokite šį masyvą, kad apskaičiuotumėte „silueto įvertinimą“:
+1. Naudokite šį masyvą „silueto koeficientui“ apskaičiuoti:
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Matote išspausdintą masyvą su numatytais klasteriais (0, 1 arba 2) kiekvienai
     score
     ```
 
-## Silueto įvertinimas
+## Silueto koeficientas
 
-Siekite silueto įvertinimo, artimo 1. Šis įvertinimas svyruoja nuo -1 iki 1, ir jei įvertinimas yra 1, klasteris yra tankus ir gerai atskirtas nuo kitų klasterių. Reikšmė, artima 0, reiškia persidengiančius klasterius, kurių mėginiai yra labai arti kaimyninių klasterių sprendimo ribos. [(Šaltinis)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Siekite, kad silueto koeficientas būtų kuo arčiau 1. Jo reikšmė svyruoja nuo -1 iki 1. Jei ji lygi 1, klasteris yra tankus ir aiškiai atskirtas nuo kitų klasterių. Reikšmė, artima 0, reiškia persidengiančius klasterius, kurių imties elementai yra labai arti gretimų klasterių sprendimo ribos. [(Šaltinis)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Mūsų įvertinimas yra **0.53**, taigi vidutinis. Tai rodo, kad mūsų duomenys nėra ypač tinkami šio tipo klasterizacijai, tačiau tęskime.
+Mūsų rezultatas yra **.53**, taigi, beveik per vidurį. Tai rodo, kad mūsų duomenys nėra itin tinkami šiam klasterizavimo metodui, tačiau tęskime.
 
-### Užduotis - modelio kūrimas
+### Praktinė užduotis – sukurti modelį
 
-1. Importuokite `KMeans` ir pradėkite klasterizacijos procesą.
+1. Importuokite `KMeans` ir pradėkite klasterizavimo procesą.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ Mūsų įvertinimas yra **0.53**, taigi vidutinis. Tai rodo, kad mūsų duomenys
     
     ```
 
-    Čia yra keletas dalių, kurias verta paaiškinti.
+    Keletą šios dalies aspektų verta paaiškinti.
 
-    > 🎓 range: Tai yra klasterizacijos proceso iteracijos.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: „Nustato atsitiktinių skaičių generavimą centroidų inicializavimui.“ [Šaltinis](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: „klasterio viduje esančių kvadratų suma“ matuoja vidutinį kvadratinį atstumą tarp visų taškų klasteryje ir klasterio centro. [Šaltinis](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inercija: K-Means algoritmai bando pasirinkti centroidus, kad sumažintų „inerciją“, „matuojančią, kaip viduje klasteriai yra nuoseklūs“. [Šaltinis](https://scikit-learn.org/stable/modules/clustering.html). Reikšmė pridedama prie wcss kintamojo kiekvienoje iteracijoje.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: Naudojant [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means), galite naudoti „k-means++“ optimizaciją, kuri „inicializuoja centroidus taip, kad jie būtų (paprastai) nutolę vienas nuo kito, o tai dažniausiai duoda geresnius rezultatus nei atsitiktinė inicializacija“.
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
 ### Alkūnės metodas
 
-Anksčiau nusprendėte, kad, kadangi taikote 3 dainų žanrus, turėtumėte pasirinkti 3 klasterius. Bet ar tikrai?
+Anksčiau padarėte išvadą, kad, kadangi pasirinkote 3 dainų žanrus, reikėtų rinktis 3 klasterius. Bet ar tikrai?
 
-1. Naudokite „alkūnės metodą“, kad įsitikintumėte.
+1. Pasinaudokite „alkūnės metodu“ ir įsitikinkite.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Anksčiau nusprendėte, kad, kadangi taikote 3 dainų žanrus, turėtumėte pasi
     plt.show()
     ```
 
-    Naudokite `wcss` kintamąjį, kurį sukūrėte ankstesniame žingsnyje, kad sukurtumėte diagramą, rodančią, kur yra „alkūnės“ lenkimas, kuris nurodo optimalų klasterių skaičių. Galbūt tai **tikrai** yra 3!
+    Naudokite `wcss` kintamąjį, kurį sukūrėte ankstesniame žingsnyje, kad nubraižytumėte diagramą ir pamatytumėte, kur yra alkūnės „lūžis“, nurodantis optimalų klasterių skaičių. Galbūt jis **yra** 3!
 
-    ![alkūnės metodas](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/lt/elbow.72676169eed744ff.webp)
 
-## Užduotis - klasterių atvaizdavimas
+## Praktinė užduotis – pavaizduoti klasterius
 
-1. Pakartokite procesą, šį kartą nustatydami tris klasterius, ir atvaizduokite juos kaip sklaidos diagramą:
+1. Pakartokite procesą, šį kartą nustatydami tris klasterius, ir pavaizduokite juos sklaidos diagramoje:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,46 +207,48 @@ Anksčiau nusprendėte, kad, kadangi taikote 3 dainų žanrus, turėtumėte pasi
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Šio modelio tikslumas nėra labai geras, o klasterių forma leidžia suprasti, kodėl.
+    Šio modelio tikslumas nėra labai geras, o klasterių forma leidžia suprasti kodėl. 
 
-    ![klasteriai](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/lt/clusters.b635354640d8e4fd.webp)
 
-    Šie duomenys yra per daug nesubalansuoti, per mažai susiję, o stulpelių reikšmių dispersija yra per didelė, kad būtų galima gerai klasterizuoti. Iš tiesų, susiformavę klasteriai tikriausiai yra stipriai paveikti arba iškreipti trijų žanrų kategorijų, kurias apibrėžėme aukščiau. Tai buvo mokymosi procesas!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    Scikit-learn dokumentacijoje galite matyti, kad modelis, kaip šis, su prastai apibrėžtais klasteriais, turi „dispersijos“ problemą:
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![probleminiai modeliai](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografikas iš Scikit-learn
+    ![problem models](../../../../translated_images/lt/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Dispersija
 
-Dispersija apibrėžiama kaip „vidutinė kvadratinių skirtumų nuo vidurkio reikšmė“ [(Šaltinis)](https://www.mathsisfun.com/data/standard-deviation.html). Šios klasterizacijos problemos kontekste tai reiškia, kad mūsų duomenų reikšmės per daug nutolsta nuo vidurkio.
+Dispersija apibrėžiama kaip „vidutinis kvadratinių nuokrypių nuo vidurkio dydis“ [(Šaltinis)](https://www.mathsisfun.com/data/standard-deviation.html). Šio klasterizavimo uždavinio kontekste tai reiškia, kad mūsų duomenų rinkinio skaitinės reikšmės pernelyg nutolusios nuo vidurkio. 
 
-✅ Tai puikus momentas pagalvoti apie visus būdus, kaip galėtumėte išspręsti šią problemą. Patobulinti duomenis? Naudoti kitus stulpelius? Išbandyti kitą algoritmą? Užuomina: pabandykite [normalizuoti savo duomenis](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) ir išbandyti kitus stulpelius.
+✅ Puikus metas pagalvoti, kaip galėtumėte išspręsti šią problemą. Dar šiek tiek pakoreguoti duomenis? Naudoti kitus stulpelius? Išbandyti kitą algoritmą? Užuomina: pabandykite [normalizuoti duomenis keičiant jų mastelį](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) ir išbandyti kitus stulpelius.
 
-> Išbandykite šį '[dispersijos skaičiuoklę](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)', kad geriau suprastumėte šią sąvoką.
+> Išbandykite šį „[dispersijos skaičiuotuvą](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)“, kad geriau suprastumėte šią sąvoką.
 
 ---
 
 ## 🚀Iššūkis
 
-Praleiskite šiek tiek laiko su šiuo užrašų knygeliu, keisdami parametrus. Ar galite pagerinti modelio tikslumą, dar labiau išvalydami duomenis (pavyzdžiui, pašalindami išskirtis)? Galite naudoti svorius, kad suteiktumėte daugiau reikšmės tam tikriems duomenų mėginiams. Ką dar galite padaryti, kad sukurtumėte geresnius klasterius?
+Skirkite laiko šiai užrašinei ir koreguokite parametrus. Ar galite pagerinti modelio tikslumą dar ((pavyzdžiui, pašalindami išskirtis))? Galite naudoti svorius, kad tam tikriems duomenų imties elementams suteiktumėte didesnę reikšmę. Ką dar galite padaryti, kad klasteriai būtų geresni?
 
-Užuomina: pabandykite normalizuoti savo duomenis. Užrašų knygelėje yra pakomentuotas kodas, kuris prideda standartinį mastelio keitimą, kad duomenų stulpeliai būtų panašesni pagal diapazoną. Pastebėsite, kad nors silueto įvertinimas sumažėja, „alkūnės“ grafiko lenkimas tampa lygesnis. Taip yra todėl, kad palikus duomenis nenormalizuotus, mažesnės dispersijos duomenys turi didesnę įtaką. Plačiau apie šią problemą skaitykite [čia](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Užuomina: pabandykite pakeisti duomenų mastelį. Užrašinėje yra užkomentuotas kodas, kuris pritaiko standartinį mastelio keitimą, kad stulpelių reikšmių intervalai būtų panašesni. Pastebėsite, kad silueto koeficientui sumažėjus, alkūnės diagramos „lūžis“ tampa lygesnis. Taip nutinka todėl, kad nekeičiant duomenų mastelio, mažesnės dispersijos duomenys įgauna didesnį svorį. Daugiau apie šią problemą skaitykite [čia](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Po paskaitos - testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Viktorina po pamokos](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Pažvelkite į K-Means simuliatorių [tokį kaip šis](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Naudodami šį įrankį galite vizualizuoti pavyzdinius duomenų taškus ir nustatyti jų centroidus. Galite redaguoti duomenų atsitiktinumą, klasterių skaičių ir centroidų skaičių. Ar tai padeda geriau suprasti, kaip duomenys gali būti grupuojami?
+Peržiūrėkite K-Means simuliatorių [pavyzdžiui, šį](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Šiuo įrankiu galite vizualizuoti duomenų taškų pavyzdžius ir nustatyti jų centroidus. Galite keisti duomenų atsitiktinumą, klasterių skaičių ir centroidų skaičių. Ar tai padeda suprasti, kaip galima grupuoti duomenis?
 
-Taip pat peržiūrėkite [šį Stanfordo K-Means vadovą](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html).
+Taip pat peržiūrėkite [šią K-Means atmintinę](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) iš Stanfordo universiteto.
 
 ## Užduotis
 
-[Išbandykite skirtingus klasterizacijos metodus](assignment.md)
+[Išbandykite skirtingus klasterizavimo metodus](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

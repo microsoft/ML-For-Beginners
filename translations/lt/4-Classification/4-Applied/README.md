@@ -1,32 +1,32 @@
-# Sukurkite virtuvės rekomendacijų žiniatinklio programą
+# Sukurkite kulinarijos rekomendavimo žiniatinklio programą
 
-Šioje pamokoje sukursite klasifikavimo modelį, naudodami kai kurias technikas, kurias išmokote ankstesnėse pamokose, ir skanų virtuvės duomenų rinkinį, naudotą visoje šioje serijoje. Be to, sukursite nedidelę žiniatinklio programą, kuri naudos išsaugotą modelį, pasitelkdama Onnx žiniatinklio vykdymo aplinką.
+Šioje pamokoje sukursite klasifikavimo modelį, pasitelkę kai kuriuos ankstesnėse pamokose išmoktus metodus ir gardžių patiekalų duomenų rinkinį, naudotą visoje šioje pamokų serijoje. Be to, sukursite nedidelę žiniatinklio programą, kurioje bus naudojamas išsaugotas modelis, pasitelkiant Onnx žiniatinklio vykdymo aplinką.
 
-Vienas iš naudingiausių praktinių mašininio mokymosi pritaikymų yra rekomendacijų sistemų kūrimas, ir šiandien galite žengti pirmąjį žingsnį šia kryptimi!
+Vienas iš naudingiausių praktinių mašininio mokymosi pritaikymo būdų yra rekomendavimo sistemų kūrimas, o šiandien galite žengti pirmąjį žingsnį šia kryptimi!
 
-[![Šios žiniatinklio programos pristatymas](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Taikomas ML")
+[![Pristatome šią žiniatinklio programą](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Spustelėkite aukščiau esančią nuotrauką, kad peržiūrėtumėte vaizdo įrašą: Jen Looper kuria žiniatinklio programą, naudodama klasifikuotus virtuvės duomenis
+> 🎥 Spustelėkite aukščiau esantį vaizdą ir peržiūrėkite vaizdo įrašą: Jen Looper kuria žiniatinklio programą, naudodama klasifikuotus patiekalų duomenis
 
-## [Prieš pamoką - testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
-Šioje pamokoje išmoksite:
+Šioje pamokoje sužinosite:
 
-- Kaip sukurti modelį ir išsaugoti jį kaip Onnx modelį
-- Kaip naudoti Netron modelio peržiūrai
-- Kaip naudoti savo modelį žiniatinklio programoje prognozėms
+- Kaip sukurti modelį ir išsaugoti jį Onnx formatu
+- Kaip naudoti Netron modeliui apžiūrėti
+- Kaip naudoti modelį išvadoms žiniatinklio programoje gauti
 
 ## Sukurkite savo modelį
 
-Taikomosios ML sistemos kūrimas yra svarbi šių technologijų pritaikymo jūsų verslo sistemoms dalis. Modelius galite naudoti savo žiniatinklio programose (taigi, jei reikia, juos galima naudoti ir neprisijungus) pasitelkdami Onnx.
+Taikomųjų mašininio mokymosi sistemų kūrimas yra svarbi šių technologijų pritaikymo verslo sistemose dalis. Modelius galite naudoti savo žiniatinklio programose (ir, jei reikia, naudoti juos neprisijungę prie interneto) pasitelkdami Onnx.
 
-[Ankstesnėje pamokoje](../../3-Web-App/1-Web-App/README.md) sukūrėte regresijos modelį apie NSO stebėjimus, „marinuotą“ jį ir panaudojote Flask programoje. Nors ši architektūra yra labai naudinga, tai yra pilnos apimties Python programa, o jūsų reikalavimai gali apimti JavaScript programos naudojimą.
+Ankstesnėje [pamokoje](../../3-Web-App/1-Web-App/README.md)sukūrėte regresijos modelį apie NSO stebėjimus, jį „užkonservavote“ ir panaudojote Flask programoje. Nors šią architektūrą naudinga išmanyti, tai yra visos grandinės Python programa, o jūsų poreikiams gali prireikti JavaScript programos. 
 
-Šioje pamokoje galite sukurti pagrindinę JavaScript pagrįstą sistemą prognozėms. Tačiau pirmiausia turite išmokyti modelį ir konvertuoti jį naudoti su Onnx.
+Šioje pamokoje galite sukurti paprastą JavaScript pagrįstą išvadų sistemą. Tačiau pirmiausia turite išmokyti modelį ir konvertuoti jį, kad jį būtų galima naudoti su Onnx.
 
-## Užduotis - išmokykite klasifikavimo modelį
+## Pratimas – išmokykite klasifikavimo modelį
 
-Pirmiausia išmokykite klasifikavimo modelį, naudodami išvalytą virtuvės duomenų rinkinį, kurį naudojome.
+Pirmiausia išmokykite klasifikavimo modelį, naudodami išvalytą patiekalų duomenų rinkinį, kurį naudojome anksčiau. 
 
 1. Pradėkite importuodami naudingas bibliotekas:
 
@@ -35,23 +35,23 @@ Pirmiausia išmokykite klasifikavimo modelį, naudodami išvalytą virtuvės duo
     import pandas as pd 
     ```
 
-    Jums reikės '[skl2onnx](https://onnx.ai/sklearn-onnx/)', kad padėtų konvertuoti jūsų Scikit-learn modelį į Onnx formatą.
+    Jums reikia '[skl2onnx](https://onnx.ai/sklearn-onnx/)' , kad galėtumėte konvertuoti Scikit-learn modelį į Onnx formatą.
 
-1. Tada dirbkite su savo duomenimis taip, kaip darėte ankstesnėse pamokose, skaitydami CSV failą naudodami `read_csv()`:
+1. Tada dirbkite su duomenimis taip pat, kaip ankstesnėse pamokose, nuskaitydami CSV failą naudodami `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Pašalinkite pirmas dvi nereikalingas stulpelius ir išsaugokite likusius duomenis kaip 'X':
+1. Pašalinkite pirmus du nereikalingus stulpelius, o likusius duomenis išsaugokite kaip „X“:
 
     ```python
     X = data.iloc[:,2:]
     X.head()
     ```
 
-1. Išsaugokite etiketes kaip 'y':
+1. Išsaugokite žymas kaip „y“:
 
     ```python
     y = data[['cuisine']]
@@ -59,11 +59,11 @@ Pirmiausia išmokykite klasifikavimo modelį, naudodami išvalytą virtuvės duo
     
     ```
 
-### Pradėkite mokymo procesą
+### Pradėkite mokymo procedūrą
 
-Naudosime 'SVC' biblioteką, kuri pasižymi geru tikslumu.
+Naudosime „SVC“ biblioteką, kuri pasižymi geru tikslumu.
 
-1. Importuokite tinkamas bibliotekas iš Scikit-learn:
+1. Importuokite atitinkamas bibliotekas iš Scikit-learn:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,13 +72,19 @@ Naudosime 'SVC' biblioteką, kuri pasižymi geru tikslumu.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Atskirkite mokymo ir testavimo rinkinius:
+1. Atskirkite mokymo ir testavimo rinkinius, išlaikydami klasių proporcijas, o tada subalansuokite tik mokymo rinkinį:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Sukurkite SVC klasifikavimo modelį, kaip darėte ankstesnėje pamokoje:
+    Taikant SMOTE prieš padalijimą, informacija gali nutekėti ir vertinimo balai gali būti dirbtinai padidinti. Testavimo rinkinio nekeiskite: jame turi būti tik originalūs receptai ir natūralus klasių pasiskirstymas.
+
+1. Sukurkite SVC klasifikavimo modelį, kaip tai darėte ankstesnėje pamokoje:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
@@ -91,33 +97,33 @@ Naudosime 'SVC' biblioteką, kuri pasižymi geru tikslumu.
     y_pred = model.predict(X_test)
     ```
 
-1. Išveskite klasifikavimo ataskaitą, kad patikrintumėte modelio kokybę:
+1. Atspausdinkite klasifikavimo ataskaitą ir patikrinkite modelio kokybę:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    Kaip matėme anksčiau, tikslumas yra geras:
+    Štai pavyzdinė ataskaita apie pradinius testavimo receptus (rezultatai gali skirtis, priklausomai nuo bibliotekų versijų):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ### Konvertuokite savo modelį į Onnx
 
-Įsitikinkite, kad konvertavimas atliekamas su tinkamu tensorių skaičiumi. Šiame duomenų rinkinyje yra 380 ingredientų, todėl turite nurodyti šį skaičių `FloatTensorType`:
+Konvertuodami nurodykite tinkamą Tensor skaičių. Šiame duomenų rinkinyje išvardyta 380 ingredientų, todėl šį skaičių turite nurodyti `FloatTensorType`:
 
-1. Konvertuokite, naudodami tensorių skaičių 380.
+1. Konvertuokite nurodydami 380 Tensor skaičių.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Naudosime 'SVC' biblioteką, kuri pasižymi geru tikslumu.
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Sukurkite onx ir išsaugokite kaip failą **model.onnx**:
+1. Sukurkite onx ir išsaugokite jį kaip failą **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Naudosime 'SVC' biblioteką, kuri pasižymi geru tikslumu.
         f.write(onx.SerializeToString())
     ```
 
-    > Pastaba: galite perduoti [parinktis](https://onnx.ai/sklearn-onnx/parameterized.html) savo konvertavimo skripte. Šiuo atveju mes nustatėme 'nocl' kaip True ir 'zipmap' kaip False. Kadangi tai yra klasifikavimo modelis, turite galimybę pašalinti ZipMap, kuris sukuria žodynų sąrašą (nereikalinga). `nocl` reiškia, kad klasės informacija įtraukta į modelį. Sumažinkite savo modelio dydį, nustatydami `nocl` kaip 'True'.
+    > Atkreipkite dėmesį, kad galite perduoti [parinktis](https://onnx.ai/sklearn-onnx/parameterized.html) konvertavimo scenarijui. Šiuo atveju „nocl“ nustatėme į True, o „zipmap“ – į False. Kadangi tai klasifikavimo modelis, galite pašalinti ZipMap, kuris sukuria žodynų sąrašą (tai nebūtina). `nocl` nurodo, kad modelyje pateikiama informacija apie klases. Sumažinkite modelio dydį nustatydami `nocl` į „True“. 
 
-Vykdydami visą užrašų knygelę dabar sukursite Onnx modelį ir išsaugosite jį šiame aplanke.
+Paleidus visą bloknotą, bus sukurtas Onnx modelis ir išsaugotas šiame aplanke.
 
 ## Peržiūrėkite savo modelį
 
-Onnx modeliai nėra labai matomi Visual Studio Code, tačiau yra labai gera nemokama programinė įranga, kurią daugelis tyrėjų naudoja modelio vizualizavimui, kad įsitikintų, jog jis tinkamai sukurtas. Atsisiųskite [Netron](https://github.com/lutzroeder/Netron) ir atidarykite savo model.onnx failą. Galite pamatyti savo paprastą modelį, vizualizuotą su 380 įvestimis ir klasifikatoriumi:
+Onnx modeliai Visual Studio Code aplinkoje nėra labai aiškiai matomi, tačiau yra puiki nemokama programinė įranga, kurią daugelis tyrėjų naudoja modeliams vizualizuoti ir įsitikinti, kad jie tinkamai sukurti. Atsisiųskite [Netron](https://github.com/lutzroeder/Netron) ir atidarykite failą model.onnx. Galėsite peržiūrėti paprastą modelį, kuriame pateikta 380 įvesčių ir klasifikatorius:
 
-![Netron vizualizacija](../../../../4-Classification/4-Applied/images/netron.png)
+![Netron vizualizacija](../../../../translated_images/lt/netron.a05f39410211915e.webp)
 
-Netron yra naudingas įrankis modelių peržiūrai.
+Netron – patogus įrankis modeliams peržiūrėti.
 
-Dabar esate pasiruošę naudoti šį puikų modelį žiniatinklio programoje. Sukurkime programą, kuri bus naudinga, kai žiūrėsite į savo šaldytuvą ir bandysite suprasti, kokią kombinaciją likusių ingredientų galite naudoti, kad pagamintumėte tam tikrą virtuvės patiekalą, kaip nustatyta jūsų modeliu.
+Dabar galite panaudoti šį puikų modelį žiniatinklio programoje. Sukurkime programą, kuri pravers pasižvalgius šaldytuve ir bandant išsiaiškinti, kokį patiekalą galima pagaminti iš turimų ingredientų likučių derinio, kaip nustatė jūsų modelis.
 
-## Sukurkite rekomendacijų žiniatinklio programą
+## Sukurkite rekomendavimo žiniatinklio programą
 
-Galite tiesiogiai naudoti savo modelį žiniatinklio programoje. Ši architektūra taip pat leidžia ją paleisti vietoje ir net neprisijungus, jei reikia. Pradėkite kurdami `index.html` failą tame pačiame aplanke, kuriame išsaugojote savo `model.onnx` failą.
+Modelį galite naudoti tiesiogiai žiniatinklio programoje. Ši architektūra taip pat leidžia jį paleisti vietoje ir, jei reikia, net neprisijungus prie interneto. Pradėkite kurdami `index.html` failą tame pačiame aplanke, kuriame išsaugojote savo `model.onnx` failą.
 
-1. Šiame faile _index.html_ pridėkite šį žymėjimą:
+1. Šiame faile _index.html_, pridėkite šį žymėjimą:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Galite tiesiogiai naudoti savo modelį žiniatinklio programoje. Ši architektū
     </html>
     ```
 
-1. Dabar, dirbdami tarp `body` žymių, pridėkite šiek tiek žymėjimo, kad parodytumėte sąrašą žymimųjų langelių, atspindinčių kai kuriuos ingredientus:
+1. Dabar, dirbdami su `body` žymomis, pridėkite šiek tiek žymėjimo, kad būtų rodomas žymimųjų langelių, atitinkančių kai kuriuos ingredientus, sąrašas:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,9 +218,9 @@ Galite tiesiogiai naudoti savo modelį žiniatinklio programoje. Ši architektū
             </div> 
     ```
 
-    Atkreipkite dėmesį, kad kiekvienam žymimajam langeliui priskiriama vertė. Tai atspindi indeksą, kuriame ingredientas yra pagal duomenų rinkinį. Pavyzdžiui, obuolys šiame abėcėliniame sąraše užima penktą stulpelį, todėl jo vertė yra '4', nes pradedame skaičiuoti nuo 0. Galite pasikonsultuoti su [ingredientų skaičiuokle](../../../../4-Classification/data/ingredient_indexes.csv), kad sužinotumėte tam tikro ingrediento indeksą.
+    Atkreipkite dėmesį, kad kiekvienam žymimajam langeliui priskirta reikšmė. Ji nurodo duomenų rinkinio vietą, kurioje randamas ingredientas. Pavyzdžiui, šiame abėcėliniame sąraše obuolys yra penktame stulpelyje, todėl jo reikšmė yra „4“, nes skaičiuoti pradedame nuo 0. Norėdami sužinoti konkretaus ingrediento indeksą, galite peržiūrėti [ingredientų skaičiuoklę](../../../../4-Classification/data/ingredient_indexes.csv) .
 
-    Tęsdami darbą index.html faile, pridėkite scenarijaus bloką, kuriame modelis bus iškviestas po paskutinės uždaromos `</div>` žymės.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
 1. Pirmiausia importuokite [Onnx Runtime](https://www.onnxruntime.ai/):
 
@@ -222,9 +228,9 @@ Galite tiesiogiai naudoti savo modelį žiniatinklio programoje. Ši architektū
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime naudojamas, kad būtų galima paleisti jūsų Onnx modelius įvairiose aparatinės įrangos platformose, įskaitant optimizacijas ir API naudojimą.
+    > Onnx Runtime leidžia paleisti Onnx modelius įvairiose aparatinės įrangos platformose, pasitelkiant optimizavimą ir naudojant tam skirtą API.
 
-1. Kai Runtime yra vietoje, galite jį iškviesti:
+1. Įdiegę Runtime, galite ją iškviesti:
 
     ```html
     <script>
@@ -278,33 +284,32 @@ Galite tiesiogiai naudoti savo modelį žiniatinklio programoje. Ši architektū
 
 Šiame kode vyksta keli dalykai:
 
-1. Sukūrėte 380 galimų verčių masyvą (1 arba 0), kuris bus nustatytas ir išsiųstas modeliui prognozėms, priklausomai nuo to, ar žymimasis langelis pažymėtas.
-2. Sukūrėte žymimųjų langelių masyvą ir būdą nustatyti, ar jie buvo pažymėti, funkcijoje `init`, kuri iškviečiama, kai programa paleidžiama. Kai žymimasis langelis pažymėtas, masyvas `ingredients` pakeičiamas, kad atspindėtų pasirinktą ingredientą.
-3. Sukūrėte funkciją `testCheckboxes`, kuri tikrina, ar pažymėtas bent vienas žymimasis langelis.
-4. Naudojate funkciją `startInference`, kai paspaudžiamas mygtukas, ir, jei pažymėtas bent vienas žymimasis langelis, pradedate prognozavimą.
-5. Prognozavimo rutina apima:
-   1. Asinchroninį modelio įkėlimą
-   2. Tensor struktūros sukūrimą, kuri bus išsiųsta modeliui
-   3. „Feeds“ sukūrimą, kuris atspindi `float_input` įvestį, kurią sukūrėte mokydami savo modelį (galite naudoti Netron, kad patikrintumėte šį pavadinimą)
-   4. Šių „feeds“ siuntimą modeliui ir atsakymo laukimą
+1. Sukūrėte 380 galimų reikšmių masyvą (1 arba 0) kurias reikia nustatyti ir perduoti modeliui išvadoms gauti, atsižvelgiant į tai, ar pažymėtas ingrediento žymimasis langelis.
+2. Sukūrėte žymimųjų langelių masyvą ir būdą nustatyti, ar jie pažymėti, naudodami `init` funkciją, kuri iškviečiama paleidus programą. Kai pažymimas žymimasis langelis, `ingredients` masyvas pakeičiamas, kad jame atsispindėtų pasirinktas ingredientas.
+3. Sukūrėte `testCheckboxes` funkciją, kuri patikrina, ar pažymėtas bent vienas žymimasis langelis.
+4. Naudojate `startInference` funkciją, kai paspaudžiamas mygtukas, ir, jei pažymėtas bent vienas žymimasis langelis, pradedate gauti išvadas.
+5. Išvadų gavimo procedūrą sudaro:
+   1. Asinchroninio modelio įkėlimo nustatymas
+   2. Tensor struktūros, kuri bus perduota modeliui, sukūrimas
+   3. „feeds“ objektų, atitinkančių `float_input` įvestį, kurią sukūrėte mokydami modelį, sukūrimas (šį pavadinimą galite patikrinti naudodami Netron)
+   4. Šių „feeds“ objektų perdavimas modeliui ir atsakymo laukimas
 
 ## Išbandykite savo programą
 
-Atidarykite terminalo sesiją Visual Studio Code aplanke, kuriame yra jūsų index.html failas. Įsitikinkite, kad turite [http-server](https://www.npmjs.com/package/http-server) įdiegtą globaliai, ir įveskite `http-server` komandoje. Turėtų atsidaryti localhost, ir galėsite peržiūrėti savo žiniatinklio programą. Patikrinkite, kokia virtuvė rekomenduojama pagal įvairius ingredientus:
+Atidarykite terminalą Visual Studio Code aplinkoje, aplanke, kuriame yra jūsų index.html failas. Įsitikinkite, kad [http-server](https://www.npmjs.com/package/http-server) įdiegta globaliai, ir įveskite `http-server` komandų eilutėje. Turėtų atsidaryti vietinis serveris, kuriame galėsite peržiūrėti savo žiniatinklio programą. Išbandykite, kokį patiekalą ji rekomenduoja pagal įvairius ingredientus:
 
-![ingredientų žiniatinklio programa](../../../../4-Classification/4-Applied/images/web-app.png)
+![ingredientų žiniatinklio programa](../../../../translated_images/lt/web-app.4c76450cabe20036.webp)
 
-Sveikiname, sukūrėte „rekomendacijų“ žiniatinklio programą su keliais laukais. Skirkite šiek tiek laiko šios sistemos plėtojimui!
-
+Sveikiname sukūrus „rekomendavimo“ žiniatinklio programą su keliais laukais. Skirkite laiko šiai sistemai išplėsti!
 ## 🚀Iššūkis
 
-Jūsų žiniatinklio programa yra labai minimali, todėl toliau ją plėtokite, naudodami ingredientus ir jų indeksus iš [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) duomenų. Kokios skonio kombinacijos tinka tam tikram nacionaliniam patiekalui sukurti?
+Jūsų žiniatinklio programa labai paprasta, tad patobulinkite ją naudodami ingredientus ir jų indeksus iš [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) duomenų. Kokie skonių deriniai tinka konkrečiam nacionaliniam patiekalui?
 
-## [Po pamokos - testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Nors ši pamoka tik trumpai palietė maisto ingredientų rekomendacijų sistemos kūrimo naudingumą, ši ML pritaikymo sritis yra labai turtinga pavyzdžiais. Skaitykite daugiau apie tai, kaip šios sistemos kuriamos:
+Šioje pamokoje tik trumpai aptarėme, kaip naudinga kurti maisto ingredientų rekomendavimo sistemą, tačiau šioje mašininio mokymosi taikymo srityje gausu pavyzdžių. Paskaitykite daugiau apie tai, kaip kuriamos tokios sistemos:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
@@ -312,9 +317,11 @@ Nors ši pamoka tik trumpai palietė maisto ingredientų rekomendacijų sistemos
 
 ## Užduotis 
 
-[Sukurkite naują rekomendacijų sistemą](assignment.md)
+[Sukurkite naują rekomendavimo sistemą](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

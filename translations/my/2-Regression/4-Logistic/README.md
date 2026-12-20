@@ -1,101 +1,101 @@
-# Logistic regression ဖြင့် အမျိုးအစားများခန့်မှန်းခြင်း
+# အမျိုးအစားများကို ခန့်မှန်းရန် လော့ဂျစ်တစ် ရီဂရက်ရှင်း
 
-![Logistic vs. linear regression infographic](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![လော့ဂျစ်တစ်နှင့် လီနီယာ ရီဂရက်ရှင်း နှိုင်းယှဉ်ပုံအချက်အလက်ပြပုံ](../../../../translated_images/my/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [သင်ခန်းစာမတိုင်မီ စမ်းမေးခွန်း](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [ဒီသင်ခန်းစာကို R မှာလည်းရနိုင်ပါတယ်!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [ဤသင်ခန်းစာကို R ဖြင့် လေ့လာနိုင်သည်!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
-## အကျဉ်းချုပ်
+## နိဒါန်း
 
-Regression အပေါ် သင်ခန်းစာများ၏ နောက်ဆုံးပိုင်းတွင်, _classic_ ML နည်းလမ်းများထဲမှ တစ်ခုဖြစ်သော Logistic Regression ကို လေ့လာပါမည်။ Binary အမျိုးအစားများကို ခန့်မှန်းရန် ပုံစံများကို ရှာဖွေဖို့ ဒီနည်းလမ်းကို သုံးနိုင်ပါတယ်။ ဥပမာ - ဒီချောကလက်က ချောကလက်လား မဟုတ်ဘူးလား? ဒီရောဂါက ကူးစက်နိုင်လား မဟုတ်ဘူးလား? ဒီဖောက်သည်က ဒီထုတ်ကုန်ကို ရွေးချယ်မလား မဟုတ်ဘူးလား?
+ရီဂရက်ရှင်းအကြောင်း နောက်ဆုံးသင်ခန်းစာတွင် အခြေခံကျသော _ဂန္ထဝင်_ ML နည်းစနစ်များထဲမှ တစ်ခုဖြစ်သည့် လော့ဂျစ်တစ် ရီဂရက်ရှင်းကို လေ့လာကြမည်။ နှစ်မျိုးခွဲခြားနိုင်သော အမျိုးအစားများကို ခန့်မှန်းရန် ပုံစံများကို ရှာဖွေတွေ့ရှိရာတွင် ဤနည်းစနစ်ကို အသုံးပြုနိုင်သည်။ ဒီသကြားလုံးက ချောကလက်လား၊ မဟုတ်ဘူးလား။ ဒီရောဂါက ကူးစက်တတ်သလား၊ မတတ်ဘူးလား။ ဒီဖောက်သည်က ဒီထုတ်ကုန်ကို ရွေးချယ်မလား၊ မရွေးဘူးလား။ 
 
-ဒီသင်ခန်းစာတွင် သင်လေ့လာရမည့်အရာများမှာ:
+ဤသင်ခန်းစာတွင် အောက်ပါတို့ကို လေ့လာရမည်-
 
-- ဒေတာကို မြင်သာစေဖို့ အသစ်သော library
-- Logistic regression နည်းလမ်းများ
+- ဒေတာကို မြင်သာအောင်ပြသရန် စာကြည့်တိုက်အသစ်တစ်ခု
+- လော့ဂျစ်တစ် ရီဂရက်ရှင်း နည်းစနစ်များ
 
-✅ ဒီ [Learn module](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott) မှာ ဒီ regression အမျိုးအစားကို ပိုမိုနားလည်စေပါ။
+ဤရီဂရက်ရှင်းအမျိုးအစားနှင့် လုပ်ဆောင်ပုံကို ပိုမိုနားလည်စေရန် ဤ [သင်ယူမှု မော်ဂျူး](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## ကြိုတင်လိုအပ်ချက်
 
-Pumpkin data ကို အသုံးပြုပြီးနောက်, `Color` ဆိုတဲ့ binary အမျိုးအစားကို လုပ်ဆောင်နိုင်မယ်ဆိုတာ နားလည်လာပါပြီ။
+ရွှေဖရုံသီးဒေတာကို ကိုင်တွယ်လုပ်ဆောင်ပြီးနောက်၊ ၎င်းနှင့် ရင်းနှီးလာပြီဖြစ်သဖြင့် လုပ်ဆောင်နိုင်သည့် နှစ်မျိုးခွဲ အမျိုးအစားတစ်ခုရှိကြောင်း သိလာရသည်- `Color`.
 
-အဲဒီအမျိုးအစားကို ခန့်မှန်းဖို့ Logistic regression model တစ်ခု တည်ဆောက်ကြမယ်။ _ပုံမှန်အားဖြင့် ဖရဲသီးရဲ့ အရောင်က ဘယ်လိုဖြစ်နိုင်မလဲ_ (လိမ္မော်ရောင် 🎃 သို့မဟုတ် အဖြူရောင် 👻) ဆိုတာကို ခန့်မှန်းပါမည်။
+ကိန်းရှင်အချို့ကို ထည့်သွင်းစဉ်းစားပြီး _ရွှေဖရုံသီးတစ်လုံး၏ ဖြစ်နိုင်ခြေရှိသော အရောင်_ (လိမ္မော်ရောင် 🎃 သို့မဟုတ် အဖြူရောင် 👻).
 
-> Regression အပေါ် သင်ခန်းစာတွင် Binary classification ကို ဘာကြောင့် ထည့်သွင်းပြောဆိုနေရတာလဲ? ဒါဟာ စကားလုံးအသုံးအနှုန်းအဆင်ပြေမှုအတွက်သာဖြစ်ပြီး Logistic regression က [အမှန်တကယ်တော့ classification နည်းလမ်း](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression) ဖြစ်ပါတယ်။ Linear-based classification ဖြစ်ပေမယ့်, ဒေတာကို အခြားနည်းလမ်းများဖြင့် classify လုပ်နည်းကို နောက်သင်ခန်းစာတွင် လေ့လာပါမည်။
+> ရီဂရက်ရှင်းအကြောင်း သင်ခန်းစာအုပ်စုတွင် နှစ်မျိုးခွဲခြားမှုကို ဘာကြောင့် ပြောနေရတာလဲ။ လော့ဂျစ်တစ် ရီဂရက်ရှင်းက [တကယ်တော့ အမျိုးအစားခွဲခြားနည်းတစ်ခု](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression)ဖြစ်ပြီး၊ လီနီယာနည်းကို အခြေခံထားတာကြောင့်သာ ဝေါဟာရအသုံးအနှုန်းအဆင်ပြေစေရန် ရီဂရက်ရှင်းအုပ်စုတွင် ထည့်သွင်းထားခြင်းဖြစ်သည်။ နောက်သင်ခန်းစာအုပ်စုတွင် ဒေတာအမျိုးအစားခွဲခြားရန် အခြားနည်းလမ်းများကို လေ့လာပါ။
 
 ## မေးခွန်းကို သတ်မှတ်ပါ
 
-ဒီအတွက်, 'White' သို့မဟုတ် 'Not White' ဆိုတဲ့ binary အနေနဲ့ ဖော်ပြပါမည်။ Dataset မှာ 'striped' ဆိုတဲ့ အမျိုးအစားလည်း ပါဝင်ပေမယ့်, အဲဒီအမျိုးအစားက နည်းနည်းပဲရှိတာကြောင့် မသုံးပါဘူး။ Null values တွေကို ဖယ်ရှားလိုက်တဲ့အခါ, အဲဒီအမျိုးအစားက dataset မှာ မပါတော့ပါဘူး။
+ကျွန်ုပ်တို့၏ ရည်ရွယ်ချက်အတွက် ၎င်းကို 'အဖြူရောင်' သို့မဟုတ် 'အဖြူရောင်မဟုတ်' ဟူ၍ နှစ်မျိုးခွဲထားမည်။ ကျွန်ုပ်တို့၏ ဒေတာအစုတွင် 'အစင်းပါ' အမျိုးအစားလည်းရှိသော်လည်း ထိုအမျိုးအစား၏ နမူနာများမှာ အလွန်နည်းသောကြောင့် အသုံးမပြုပါ။ မည်သို့ပင်ဖြစ်စေ ဒေတာအစုမှ null တန်ဖိုးများကို ဖယ်ရှားလိုက်သည့်အခါ ၎င်းအမျိုးအစားလည်း ပျောက်ကွယ်သွားသည်။
 
-> 🎃 စိတ်ဝင်စားစရာကောင်းတဲ့ အချက် - အဖြူရောင်ဖရဲသီးတွေကို 'ghost' ဖရဲသီးတွေ လို့ခေါ်တတ်ကြပါတယ်။ အဲဒီဖရဲသီးတွေကို ပုံဖော်ဖို့ မလွယ်ကူလို့, လိမ္မော်ရောင်ဖရဲသီးတွေလို လူကြိုက်များတာမဟုတ်ပေမယ့်, အလှတရားရှိပါတယ်! ဒါကြောင့်, မေးခွန်းကို 'Ghost' သို့မဟုတ် 'Not Ghost' 👻 လို့ ပြန်ဖော်ပြနိုင်ပါတယ်။
+> 🎃 စိတ်ဝင်စားစရာအချက်တစ်ခုက အဖြူရောင်ရွှေဖရုံသီးတွေကို တစ်ခါတစ်ရံ 'သရဲ' ရွှေဖရုံသီးတွေလို့ ခေါ်ကြတာပါ။ ထွင်းဖို့ သိပ်မလွယ်တာကြောင့် လိမ္မော်ရောင်ရွှေဖရုံသီးတွေလို လူကြိုက်မများပေမယ့် ကြည့်ရတာတော့ မိုက်ပါတယ်! ဒါကြောင့် ကျွန်ုပ်တို့ရဲ့ မေးခွန်းကို 'သရဲ' သို့မဟုတ် 'သရဲမဟုတ်' လို့လည်း ပြန်လည်ဖော်ပြနိုင်ပါတယ်။ 👻
 
-## Logistic regression အကြောင်း
+## လော့ဂျစ်တစ် ရီဂရက်ရှင်းအကြောင်း
 
-Logistic regression က Linear regression နဲ့ အရေးကြီးတဲ့ အချက်အချို့မှာ ကွဲပြားပါတယ်။
+လော့ဂျစ်တစ် ရီဂရက်ရှင်းသည် ယခင်က သင်လေ့လာခဲ့သည့် လီနီယာ ရီဂရက်ရှင်းနှင့် အရေးကြီးသည့် နည်းလမ်းအချို့တွင် ကွဲပြားသည်။
 
-[![ML for beginners - Understanding Logistic Regression for Machine Learning Classification](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
+[![စတင်လေ့လာသူများအတွက် ML - စက်သင်ယူမှု အမျိုးအစားခွဲခြားခြင်းအတွက် လော့ဂျစ်တစ် ရီဂရက်ရှင်းကို နားလည်ခြင်း](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Logistic regression အကြောင်း အကျဉ်းချုပ်ဗီဒီယိုကို ကြည့်ရန် အထက်ပါပုံကို နှိပ်ပါ။
+> 🎥 လော့ဂျစ်တစ် ရီဂရက်ရှင်းအကြောင်း အကျဉ်းချုပ်ဗီဒီယိုကို ကြည့်ရန် အပေါ်ကပုံကို နှိပ်ပါ။
 
-### Binary classification
+### နှစ်မျိုးခွဲခြားခြင်း
 
-Logistic regression က Linear regression နဲ့ တူညီတဲ့ feature များ မပေးပါဘူး။ Logistic regression က binary အမျိုးအစား ("white or not white") ကို ခန့်မှန်းနိုင်သလို, Linear regression ကတော့ ဆက်လက်တိုးတက်နေတဲ့ အချက်အလက်များကို ခန့်မှန်းနိုင်ပါတယ်။ ဥပမာ - ဖရဲသီးရဲ့ မူလနေရာနဲ့ ခူးဆွတ်ချိန်အပေါ် မူတည်ပြီး _ဈေးနှုန်းဘယ်လောက်တက်မလဲ_ ဆိုတာကို ခန့်မှန်းနိုင်ပါတယ်။
+လော့ဂျစ်တစ် ရီဂရက်ရှင်းတွင် လီနီယာ ရီဂရက်ရှင်းကဲ့သို့ လုပ်ဆောင်ချက်များ မပါဝင်ပါ။ လော့ဂျစ်တစ် ရီဂရက်ရှင်းသည် နှစ်မျိုးခွဲ အမျိုးအစားတစ်ခုအတွက် ခန့်မှန်းချက်ကို ပေးသည် ("အဖြူရောင် သို့မဟုတ် အဖြူရောင်မဟုတ်") လီနီယာ ရီဂရက်ရှင်းကမူ အဆက်မပြတ်တန်ဖိုးများကို ခန့်မှန်းနိုင်သည်။ ဥပမာအားဖြင့် ရွှေဖရုံသီး၏ မူလနေရာနှင့် ရိတ်သိမ်းချိန်ကို သိထားလျှင် _၎င်း၏ဈေးနှုန်း ဘယ်လောက်မြင့်တက်မည်ကို_.
 
-![Pumpkin classification Model](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
-> Infographic by [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![ရွှေဖရုံသီး အမျိုးအစားခွဲခြားမှု မော်ဒယ်](../../../../translated_images/my/pumpkin-classifier.562771f104ad5436.webp)
+> အချက်အလက်ပြပုံကို ဖန်တီးသူ [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### အခြား classification များ
+### အခြားအမျိုးအစားခွဲခြားမှုများ
 
-Logistic regression ရဲ့ အခြားအမျိုးအစားများလည်း ရှိပါတယ်၊ Multinomial နဲ့ Ordinal အပါအဝင်:
+လော့ဂျစ်တစ် ရီဂရက်ရှင်းတွင် မျိုးစုံအမျိုးအစားနှင့် အစဉ်လိုက်အမျိုးအစား အပါအဝင် အခြားအမျိုးအစားများလည်း ရှိသည်-
 
-- **Multinomial** - အမျိုးအစားများစွာ ပါဝင်သောအခါ ("Orange, White, and Striped").
-- **Ordinal** - အမျိုးအစားများကို အစီအစဉ်အလိုက် စီရင်သောအခါ, ဥပမာ - ဖရဲသီးများကို အရွယ်အစား (mini, sm, med, lg, xl, xxl) အလိုက် စီရင်ခြင်း။
+- **မျိုးစုံအမျိုးအစား**, အမျိုးအစားတစ်မျိုးထက်ပိုပါဝင်သည့် အမျိုးအစားဖြစ်ပြီး - "လိမ္မော်ရောင်၊ အဖြူရောင်၊ အစင်းပါ"။
+- **အစဉ်လိုက်အမျိုးအစား**, အစဉ်လိုက်စီထားသော အမျိုးအစားများဖြစ်သည်။ ရလဒ်များကို ယုတ္တိရှိရှိ စီစဉ်လိုသည့်အခါ အသုံးဝင်သည်။ ဥပမာ ရွှေဖရုံသီးများကို အကန့်အသတ်ရှိသော အရွယ်အစားအဆင့်များအလိုက် စီစဉ်ထားသကဲ့သို့ (အသေးဆုံး၊ အသေး၊ အလတ်၊ ကြီး၊ အလွန်ကြီး၊ အကြီးဆုံး).
 
-![Multinomial vs ordinal regression](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![မျိုးစုံအမျိုးအစားနှင့် အစဉ်လိုက်အမျိုးအစား ရီဂရက်ရှင်း နှိုင်းယှဉ်ချက်](../../../../translated_images/my/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Variables များ correlation မလိုအပ်ပါ
+### ကိန်းရှင်များ ဆက်စပ်နေရန် မလိုအပ်ပါ
 
-Linear regression က correlation များရှိတဲ့ variables တွေကို ပိုကောင်းစွာ အလုပ်လုပ်နိုင်ပါတယ်။ Logistic regression ကတော့ ဆန့်ကျင်ဘက်ဖြစ်ပြီး - variables တွေ alignment မလိုအပ်ပါဘူး။ ဒါက correlation များအားနည်းတဲ့ ဒီဒေတာအတွက် အဆင်ပြေပါတယ်။
+လီနီယာ ရီဂရက်ရှင်းသည် ပိုမိုဆက်စပ်သော ကိန်းရှင်များဖြင့် ပိုကောင်းစွာ အလုပ်လုပ်ခဲ့တာကို မှတ်မိပါသလား။ လော့ဂျစ်တစ် ရီဂရက်ရှင်းမှာတော့ ဆန့်ကျင်ဘက်ဖြစ်ပြီး ကိန်းရှင်များသည် တစ်ခုနှင့်တစ်ခု ကိုက်ညီနေရန် မလိုပါ။ ဆက်စပ်မှု အားနည်းသည့် ဤဒေတာအတွက် ထိုအချက်က အဆင်ပြေသည်။
 
-### သန့်ရှင်းတဲ့ ဒေတာများ များများလိုအပ်ပါတယ်
+### သန့်ရှင်းသော ဒေတာများစွာ လိုအပ်သည်
 
-Logistic regression က ဒေတာများ များများသုံးရင် ပိုမိုတိကျတဲ့ ရလဒ်တွေ ပေးနိုင်ပါတယ်။ ကျွန်တော်တို့ dataset က သေးငယ်တဲ့အတွက်, ဒီ task အတွက် အကောင်းဆုံးမဟုတ်ပါဘူး၊ ဒါကို သတိထားပါ။
+ဒေတာပိုများများ အသုံးပြုလျှင် လော့ဂျစ်တစ် ရီဂရက်ရှင်းက ပိုမိုတိကျသော ရလဒ်များကို ပေးမည်။ ဤလုပ်ငန်းအတွက် ကျွန်ုပ်တို့၏ ဒေတာအစုက သေးငယ်လွန်းပြီး အကောင်းဆုံးမဟုတ်ကြောင်း သတိပြုပါ။
 
-[![ML for beginners - Data Analysis and Preparation for Logistic Regression](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
+[![စတင်လေ့လာသူများအတွက် ML - လော့ဂျစ်တစ် ရီဂရက်ရှင်းအတွက် ဒေတာ ခွဲခြမ်းစိတ်ဖြာခြင်းနှင့် ပြင်ဆင်ခြင်း](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Linear regression အတွက် ဒေတာကို ပြင်ဆင်ခြင်းအကြောင်း အကျဉ်းချုပ်ဗီဒီယိုကို ကြည့်ရန် အထက်ပါပုံကို နှိပ်ပါ။
+> 🎥 လီနီယာ ရီဂရက်ရှင်းအတွက် ဒေတာပြင်ဆင်ပုံ အကျဉ်းချုပ်ဗီဒီယိုကို ကြည့်ရန် အပေါ်ကပုံကို နှိပ်ပါ
 
-✅ Logistic regression အတွက် သင့်လျော်တဲ့ ဒေတာအမျိုးအစားများကို စဉ်းစားပါ
+✅ လော့ဂျစ်တစ် ရီဂရက်ရှင်းနှင့် ကောင်းစွာကိုက်ညီမည့် ဒေတာအမျိုးအစားများကို စဉ်းစားကြည့်ပါ
 
-## လေ့ကျင့်ခန်း - ဒေတာကို tidy လုပ်ပါ
+## လေ့ကျင့်ခန်း - ဒေတာကို စနစ်တကျပြင်ဆင်ပါ
 
-ပထမဦးဆုံး, null values တွေကို ဖယ်ရှားပြီး column အချို့ကိုသာ ရွေးချယ်ပါ:
+ပထမဦးစွာ null တန်ဖိုးများကို ဖယ်ရှားပြီး ကော်လံအချို့ကိုသာ ရွေးချယ်ကာ ဒေတာကို အနည်းငယ် သန့်စင်ပါ-
 
-1. အောက်ပါ code ကို ထည့်ပါ:
+1. အောက်ပါကုဒ်ကို ထည့်ပါ-
 
     ```python
   
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    သင့် dataframe အသစ်ကို အမြဲကြည့်ရှုနိုင်ပါတယ်:
+    ဒေတာဖရိမ်အသစ်ကို အမြဲတမ်း အမြန်ကြည့်ရှုနိုင်ပါသည်-
 
     ```python
     pumpkins.info
     ```
 
-### Visualization - categorical plot
+### မြင်သာအောင်ပြသခြင်း - အမျိုးအစားအလိုက် ပုံပြဇယား
 
-Starter notebook [starter notebook](../../../../2-Regression/4-Logistic/notebook.ipynb) ကို pumpkin data နဲ့ ပြန်တင်ပြီး, `Color` အပါအဝင် variables အချို့ကို ထိန်းသိမ်းထားတဲ့ dataset ကို သန့်စင်ပြီးဖြစ်ပါပြီ။ Notebook မှာ dataframe ကို visualized လုပ်ဖို့ Seaborn [Seaborn](https://seaborn.pydata.org/index.html) ဆိုတဲ့ library အသစ်ကို အသုံးပြုပါမည်။ 
+ယခုအချိန်တွင် သင်သည် ရွှေဖရုံသီးဒေတာပါသော [အစပြုသူ မှတ်စုစာအုပ်](./notebook.ipynb) ကို ထပ်မံဖွင့်ပြီး ကိန်းရှင်အချို့ပါဝင်သော ဒေတာအစုကို ထိန်းသိမ်းနိုင်ရန် သန့်စင်ထားပြီးဖြစ်သည်။ ၎င်းတို့ထဲတွင် `Color`လည်း ပါဝင်သည်။ မတူညီသော စာကြည့်တိုက်တစ်ခုကို အသုံးပြု၍ မှတ်စုစာအုပ်ထဲရှိ ဒေတာဖရိမ်ကို မြင်သာအောင် ပြသကြည့်ရအောင်- [Seaborn](https://seaborn.pydata.org/index.html)သည် ယခင်က အသုံးပြုခဲ့သော Matplotlib ကို အခြေခံထားသည်။ 
 
-Seaborn က ဒေတာကို visualized လုပ်ဖို့ အဆင်ပြေတဲ့ နည်းလမ်းများ ပေးပါတယ်။ ဥပမာ - `Variety` နဲ့ `Color` တို့ရဲ့ distribution ကို categorical plot မှာ နှိုင်းယှဉ်နိုင်ပါတယ်။
+Seaborn တွင် ဒေတာကို မြင်သာအောင်ပြသရန် အသုံးဝင်သော နည်းလမ်းအချို့ရှိသည်။ ဥပမာအားဖြင့်၊ ဒေတာ၏ ဖြန့်ဝေမှုများကို တစ်ခုစီအလိုက် နှိုင်းယှဉ်နိုင်သည် `Variety` နှင့် `Color` အမျိုးအစားအလိုက် ပုံပြဇယားတစ်ခုတွင်။
 
-1. Pumpkin data `pumpkins` ကို အသုံးပြုပြီး, ဖရဲသီး category (orange or white) တစ်ခုစီအတွက် အရောင် mapping ကို သတ်မှတ်ပြီး `catplot` function ကို အသုံးပြုပါ:
+1. ထိုသို့သော ပုံပြဇယားကို ဖန်တီးရန် `catplot` လုပ်ဆောင်ချက်ကို အသုံးပြုပြီး ကျွန်ုပ်တို့၏ ရွှေဖရုံသီးဒေတာကို ထည့်သွင်းကာ `pumpkins`ရွှေဖရုံသီးအမျိုးအစားတစ်ခုစီအတွက် အရောင်သတ်မှတ်ပေးပါ (လိမ္မော်ရောင် သို့မဟုတ် အဖြူရောင်):
 
     ```python
     import seaborn as sns
@@ -111,18 +111,18 @@ Seaborn က ဒေတာကို visualized လုပ်ဖို့ အဆင�
     )
     ```
 
-    ![A grid of visualized data](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![မြင်သာအောင် ပြသထားသော ဒေတာဇယားကွက်](../../../../translated_images/my/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    ဒေတာကို ကြည့်ရှုခြင်းအားဖြင့်, Color data က Variety နဲ့ ဘယ်လိုဆက်စပ်နေသလဲဆိုတာကို တွေ့နိုင်ပါတယ်။
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ ဒီ categorical plot ကို ကြည့်ပြီး, စိတ်ဝင်စားစရာ အခြေခံအချက်များကို စဉ်းစားပါ
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Data pre-processing: feature and label encoding
-Pumpkins dataset မှာ column အားလုံး string values ပါဝင်ပါတယ်။ Categorical data ကို လူတွေ အလွယ်တကူ နားလည်နိုင်ပေမယ့်, machine learning algorithms တွေကတော့ numbers နဲ့ ပိုကောင်းစွာ အလုပ်လုပ်နိုင်ပါတယ်။ ဒါကြောင့် encoding က data pre-processing အဆင့်မှာ အရေးကြီးတဲ့ အဆင့်ဖြစ်ပါတယ်။ ဒါက categorical data ကို numerical data အဖြစ် ပြောင်းနိုင်စေပြီး, အချက်အလက်မဆုံးရှုံးစေပါဘူး။ ကောင်းမွန်တဲ့ encoding က ကောင်းမွန်တဲ့ model တည်ဆောက်နိုင်စေပါတယ်။
+### ဒေတာကို ကြိုတင်ပြင်ဆင်ခြင်း- အင်္ဂါရပ်နှင့် အညွှန်း ကုဒ်ပြောင်းခြင်း
+ကျွန်ုပ်တို့၏ ရွှေဖရုံသီးဒေတာအစုရှိ ကော်လံအားလုံးတွင် string တန်ဖိုးများ ပါဝင်သည်။ အမျိုးအစားအလိုက် ဒေတာများကို လူသားများက အလွယ်တကူ နားလည်နိုင်သော်လည်း စက်များအတွက်တော့ မလွယ်ကူပါ။ စက်သင်ယူမှု အယ်လဂိုရစ်သမ်များသည် ကိန်းဂဏန်းများနှင့် ကောင်းစွာအလုပ်လုပ်သည်။ ထို့ကြောင့် ဒေတာကြိုတင်ပြင်ဆင်မှုအဆင့်တွင် ကုဒ်ပြောင်းခြင်းသည် အလွန်အရေးကြီးသည်။ ၎င်းကြောင့် အချက်အလက်တစ်စုံတစ်ရာ မဆုံးရှုံးဘဲ အမျိုးအစားအလိုက် ဒေတာများကို ကိန်းဂဏန်းဒေတာအဖြစ် ပြောင်းလဲနိုင်သည်။ ကုဒ်ပြောင်းခြင်းကောင်းမွန်ပါက မော်ဒယ်ကောင်းတစ်ခု တည်ဆောက်နိုင်သည်။
 
-Feature encoding အတွက် အဓိက encoder အမျိုးအစားနှစ်မျိုးရှိပါတယ်:
+အင်္ဂါရပ်များကို ကုဒ်ပြောင်းရန် ကုဒ်ပြောင်းကိရိယာ အမျိုးအစား အဓိကနှစ်မျိုးရှိသည်-
 
-1. Ordinal encoder: Ordinal variables အတွက် သင့်လျော်ပါတယ်။ Ordinal variables ဆိုတာ logical ordering ရှိတဲ့ categorical variables ဖြစ်ပါတယ်။ ဥပမာ - dataset ရဲ့ `Item Size` column. Ordinal encoder က mapping တစ်ခု ဖန်တီးပြီး, category တစ်ခုစီကို column ရဲ့ အစီအစဉ်အလိုက် နံပါတ်တစ်ခုဖြင့် ကိုယ်စားပြုပါတယ်။
+1. အစဉ်လိုက် ကုဒ်ပြောင်းကိရိယာ- ဒေတာများကို ယုတ္တိရှိသော အစဉ်အတိုင်း စီထားသည့် အမျိုးအစားကိန်းရှင်များအတွက် သင့်တော်သည်။ ဥပမာ ကျွန်ုပ်တို့၏ ဒေတာအစုရှိ `Item Size` ကော်လံကဲ့သို့ ဖြစ်သည်။ ၎င်းသည် အမျိုးအစားတစ်ခုစီကို ကော်လံအတွင်းရှိ အမျိုးအစား၏ အစဉ်အလိုက် ကိန်းဂဏန်းတစ်ခုဖြင့် ကိုယ်စားပြုသည့် မြေပုံတစ်ခု ဖန်တီးပေးသည်။
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -132,7 +132,7 @@ Feature encoding အတွက် အဓိက encoder အမျိုးအစ�
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Categorical encoder: Nominal variables အတွက် သင့်လျော်ပါတယ်။ Nominal variables ဆိုတာ logical ordering မရှိတဲ့ categorical variables ဖြစ်ပါတယ်။ One-hot encoding ဖြစ်ပြီး, category တစ်ခုစီကို binary column ဖြင့် ကိုယ်စားပြုပါတယ်။ Encoded variable က ဖရဲသီးက အဲဒီ Variety ကိုယ်စားပြုရင် 1 ဖြစ်ပြီး, မဟုတ်ရင် 0 ဖြစ်ပါတယ်။
+2. အမျိုးအစား ကုဒ်ပြောင်းကိရိယာ- ဒေတာများကို ယုတ္တိရှိသော အစဉ်အတိုင်း မစီထားသည့် အမျိုးအစားကိန်းရှင်များအတွက် သင့်တော်သည်။ ကျွန်ုပ်တို့၏ ဒေတာအစုတွင် `Item Size` နှင့်မတူသော အင်္ဂါရပ်အားလုံးသည် ထိုသို့ဖြစ်သည်။ ၎င်းသည် one-hot encoding နည်းလမ်းဖြစ်ပြီး အမျိုးအစားတစ်ခုစီကို binary ကော်လံတစ်ခုဖြင့် ကိုယ်စားပြုသည်။ ရွှေဖရုံသီးသည် ထို Variety အမျိုးအစားထဲတွင် ပါဝင်လျှင် ကုဒ်ပြောင်းထားသော ကိန်းရှင်၏တန်ဖိုးသည် 1 ဖြစ်ပြီး၊ မပါဝင်လျှင် 0 ဖြစ်သည်။
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -140,7 +140,7 @@ Feature encoding အတွက် အဓိက encoder အမျိုးအစ�
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-ပြီးနောက်, `ColumnTransformer` ကို အသုံးပြုပြီး, encoder များစွာကို တစ်ခုတည်းသောအဆင့်အဖြစ် ပေါင်းစည်းပြီး သင့် columns များကို အကျိုးသက်ရောက်စေပါမည်။
+ထို့နောက်၊ `ColumnTransformer` ကုဒ်ပြောင်းကိရိယာများစွာကို အဆင့်တစ်ခုတည်းအဖြစ် ပေါင်းစပ်ကာ သင့်လျော်သော ကော်လံများတွင် အသုံးပြုရန် ၎င်းကို အသုံးပြုသည်။
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -153,7 +153,7 @@ Feature encoding အတွက် အဓိက encoder အမျိုးအစ�
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-Label ကို encode လုပ်ဖို့, scikit-learn ရဲ့ `LabelEncoder` class ကို အသုံးပြုပါမည်။ LabelEncoder က labels တွေကို normalize လုပ်ပြီး, 0 နဲ့ n_classes-1 (ဒီမှာ 0 နဲ့ 1) အကြားရှိတဲ့ values တွေကိုသာ ပါဝင်စေပါတယ်။
+တစ်ဖက်တွင် အညွှန်းကို ကုဒ်ပြောင်းရန် scikit-learn ၏ `LabelEncoder` အတန်းအစားကို အသုံးပြုသည်။ ၎င်းသည် အညွှန်းများတွင် 0 နှင့် n_classes-1 (ကြားရှိ တန်ဖိုးများသာ ပါဝင်စေရန် ပုံမှန်ပြုလုပ်ရာတွင် ကူညီပေးသော အသုံးဝင်သည့် အတန်းအစားဖြစ်သည်။ ဤနေရာတွင် 0 နှင့် 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -161,16 +161,17 @@ Label ကို encode လုပ်ဖို့, scikit-learn ရဲ့ `LabelEn
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-Features နဲ့ label ကို encode လုပ်ပြီးနောက်, `encoded_pumpkins` ဆိုတဲ့ dataframe အသစ်တစ်ခုအဖြစ် ပေါင်းစည်းနိုင်ပါတယ်။
+အင်္ဂါရပ်များနှင့် အညွှန်းကို ကုဒ်ပြောင်းပြီးပါက ၎င်းတို့ကို ဒေတာဖရိမ်အသစ်တစ်ခုအဖြစ် ပေါင်းစည်းနိုင်သည် `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ `Item Size` column အတွက် ordinal encoder ကို အသုံးပြုခြင်းရဲ့ အကျိုးကျေးဇူးများက ဘာတွေလဲ?
+✅ `Item Size` ကော်လံအတွက် အစဉ်လိုက် ကုဒ်ပြောင်းကိရိယာကို အသုံးပြုခြင်း၏ အားသာချက်များက ဘာတွေလဲ။
 
-### Variables များအကြား ဆက်နွယ်မှုများကို ချဉ်းကပ်ပါ
+### ကိန်းရှင်များအကြား ဆက်နွယ်မှုများကို ဆန်းစစ်ပါ
 
-Data pre-processing ပြီးနောက်, features နဲ့ label အကြား ဆက်နွယ်မှုများကို ချဉ်းကပ်နိုင်ပါပြီ။ Model က features တွေကို အသုံးပြုပြီး label ကို ခန့်မှန်းနိုင်မယ့် အခြေအနေကို နားလည်ရန်, ဒေတာကို plot လုပ်ခြင်းက အကောင်းဆုံးနည်းလမ်းဖြစ်ပါတယ်။ Seaborn ရဲ့ `catplot` function ကို အသုံးပြုပြီး, `Item Size`, `Variety` နဲ့ `Color` တို့ရဲ့ ဆက်နွယ်မှုကို categorical plot မှာ visualized လုပ်ပါမည်။ Encoded `Item Size` column နဲ့ unencoded `Variety` column ကို အသုံးပြုပါမည်။
+ယခုအခါ ကျွန်ုပ်တို့၏ ဒေတာကို ကြိုတင်ပြင်ဆင်ပြီးဖြစ်သဖြင့် အင်္ဂါရပ်များနှင့် အညွှန်းအကြား ဆက်နွယ်မှုများကို ဆန်းစစ်ကာ အင်္ဂါရပ်များကို သိရှိထားသည့်အခါ မော်ဒယ်က အညွှန်းကို မည်မျှကောင်းစွာ ခန့်မှန်းနိုင်မည်ကို အကြမ်းဖျင်း သိရှိနိုင်သည်။
+ဤသို့သော ဆန်းစစ်မှုကို ပြုလုပ်ရန် အကောင်းဆုံးနည်းလမ်းမှာ ဒေတာကို ပုံဖော်ပြသခြင်းဖြစ်သည်။ Seaborn ၏ `catplot` လုပ်ဆောင်ချက်ကို ထပ်မံအသုံးပြုပြီး ဆက်နွယ်မှုများကို မြင်သာအောင် ပြသမည် `Item Size`,  `Variety` နှင့် `Color` အမျိုးအစားအလိုက် ပုံပြဇယားတစ်ခုတွင်။ ဒေတာကို ပိုမိုကောင်းမွန်စွာ ပုံဖော်ရန် ကုဒ်ပြောင်းထားသော `Item Size` ကော်လံနှင့် ကုဒ်မပြောင်းရသေးသော `Variety` ကော်လံကို အသုံးပြုမည်
 
 ```python
     palette = {
@@ -189,15 +190,15 @@ Data pre-processing ပြီးနောက်, features နဲ့ label အက
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![A catplot of visualized data](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+![မြင်သာအောင်ပြထားသော ဒေတာ၏ catplot](../../../../translated_images/my/pumpkins_catplot_2.87a354447880b388.webp)
 
-### Swarm plot ကို အသုံးပြုပါ
+### swarm plot ကို အသုံးပြုပါ
 
-Color က binary category (White or Not) ဖြစ်တဲ့အတွက်, 'a [specialized approach](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) to visualization' လိုအပ်ပါတယ်။ Category နဲ့ အခြား variables တွေကြား ဆက်နွယ်မှုကို visualized လုပ်ဖို့ အခြားနည်းလမ်းများလည်း ရှိပါတယ်။
+Color သည် နှစ်မျိုးခွဲ အမျိုးအစားဖြစ်သောကြောင့် (အဖြူရောင် သို့မဟုတ် အဖြူရောင်မဟုတ်)၊ ၎င်းအတွက် [အထူးပြုထားသော နည်းလမ်းတစ်ခု](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) လိုအပ်သည်။ ဤအမျိုးအစားနှင့် အခြားကိန်းရှင်များအကြား ဆက်နွယ်မှုကို မြင်သာအောင်ပြသရန် အခြားနည်းလမ်းများလည်း ရှိသည်။ 
 
-Seaborn plots ကို အသုံးပြုပြီး, variables တွေကို side-by-side visualized လုပ်နိုင်ပါတယ်။
+Seaborn ပုံပြဇယားများဖြင့် ကိန်းရှင်များကို ဘေးချင်းယှဉ်၍ မြင်သာအောင် ပြသနိုင်သည်။
 
-1. Values တွေ distribution ကို ပြသဖို့ 'swarm' plot ကို စမ်းသုံးပါ:
+1. တန်ဖိုးများ၏ ဖြန့်ဝေမှုကို ပြသရန် 'swarm' plot တစ်ခုကို စမ်းကြည့်ပါ-
 
     ```python
     palette = {
@@ -207,27 +208,28 @@ Seaborn plots ကို အသုံးပြုပြီး, variables တွ�
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![A swarm of visualized data](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![မြင်သာအောင်ပြထားသော swarm plot](../../../../translated_images/my/swarm_2.efeacfca536c2b57.webp)
 
-**သတိထားပါ**: အထက်ပါ code က warning တစ်ခု ဖြစ်စေနိုင်ပါတယ်၊ အကြောင်းကတော့ seaborn က datapoints များစွာကို swarm plot မှာ represent လုပ်ဖို့ မအောင်မြင်တာကြောင့် ဖြစ်ပါတယ်။ Marker size ကို 'size' parameter ဖြင့် လျှော့ချခြင်းက ဖြေရှင်းနည်းတစ်ခုဖြစ်နိုင်ပါတယ်။ သို့သော်, ဒါက plot ရဲ့ readability ကို ထိခိုက်စေနိုင်တာကို သတိထားပါ။
+**သတိပြုရန်**: အထက်ပါကုဒ်သည် သတိပေးစာတစ်ခု ထုတ်ပေးနိုင်သည်။ အကြောင်းမှာ seaborn သည် ဤမျှများပြားသော ဒေတာအမှတ်များကို swarm plot တစ်ခုတွင် ဖော်ပြရန် အခက်အခဲရှိသောကြောင့်ဖြစ်သည်။ ဖြစ်နိုင်သော ဖြေရှင်းနည်းတစ်ခုမှာ 'size' ပါရာမီတာကို အသုံးပြုပြီး အမှတ်အသား၏ အရွယ်အစားကို လျှော့ချခြင်းဖြစ်သည်။ သို့သော် ၎င်းက ပုံပြဇယားကို ဖတ်ရှုရလွယ်ကူမှုအပေါ် သက်ရောက်မည်ကို သတိပြုပါ။
+
 
 > **🧮 သင်္ချာကို ပြပါ**
 >
-> Logistic regression က 'maximum likelihood' concept ကို [sigmoid functions](https://wikipedia.org/wiki/Sigmoid_function) အသုံးပြုပါတယ်။ 'Sigmoid Function' ဟာ plot မှာ 'S' ပုံစံရှိပါတယ်။ Value တစ်ခုကို 0 နဲ့ 1 အကြား map လုပ်ပါတယ်။ Curve ကို 'logistic curve' လို့လည်း ခေါ်ပါတယ်။ Formula က ဒီလိုပုံစံရှိပါတယ်:
+> လော့ဂျစ်တစ် ရီဂရက်ရှင်းသည် 'အများဆုံးဖြစ်နိုင်ခြေ' သဘောတရားကို အခြေခံပြီး [sigmoid လုပ်ဆောင်ချက်များ](https://wikipedia.org/wiki/Sigmoid_function)ကို အသုံးပြုသည်။ ပုံပေါ်ရှိ 'Sigmoid Function' သည် 'S' ပုံသဏ္ဌာန်ရှိသည်။ ၎င်းသည် တန်ဖိုးတစ်ခုကို ယူပြီး 0 နှင့် 1 ကြားရှိ တန်ဖိုးတစ်ခုအဖြစ် ပြောင်းလဲပေးသည်။ ၎င်း၏မျဉ်းကွေးကို 'logistic curve' ဟုလည်း ခေါ်သည်။ ၎င်း၏ ဖော်မြူလာမှာ အောက်ပါအတိုင်းဖြစ်သည်-
 >
-> ![logistic function](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![လော့ဂျစ်တစ် လုပ်ဆောင်ချက်](../../../../translated_images/my/sigmoid.8b7ba9d095c789cf.webp)
 >
-> Sigmoid ရဲ့ midpoint က x ရဲ့ 0 point မှာ ရှိပြီး, L က curve ရဲ့ အများဆုံး value ဖြစ်ပါတယ်။ k က curve ရဲ့ steepness ဖြစ်ပါတယ်။ Function ရဲ့ result က 0.5 ထက်ပိုရင်, label ကို binary choice ရဲ့ '1' class အဖြစ် assign လုပ်ပါမည်။ မဟုတ်ရင်, '0' အဖြစ် classify လုပ်ပါမည်။
+> sigmoid ၏ အလယ်မှတ်သည် x ၏ 0 နေရာတွင်ရှိပြီး L သည် မျဉ်းကွေး၏ အမြင့်ဆုံးတန်ဖိုးဖြစ်ကာ k သည် မျဉ်းကွေး၏ မတ်စောက်မှုဖြစ်သည်။ လုပ်ဆောင်ချက်၏ ရလဒ်သည် 0.5 ထက်ကြီးပါက သက်ဆိုင်ရာ အညွှန်းကို နှစ်မျိုးခွဲရွေးချယ်မှု၏ '1' အတန်းအစားတွင် ထည့်သွင်းမည်။ မဟုတ်ပါက '0' အဖြစ် အမျိုးအစားခွဲမည်။
 
-## Model ကို တည်ဆောက်ပါ
+## သင့်မော်ဒယ်ကို တည်ဆောက်ပါ
 
-Binary classification တွေကို ရှာဖွေဖို့ model တစ်ခု တည်ဆောက်ခြင်းက Scikit-learn မှာ အလွယ်ကူပါတယ်။
+ဤနှစ်မျိုးခွဲ အမျိုးအစားခွဲခြားမှုကို ရှာဖွေရန် မော်ဒယ်တစ်ခု တည်ဆောက်ခြင်းသည် Scikit-learn တွင် အံ့ဩစရာကောင်းလောက်အောင် ရိုးရှင်းသည်။
 
-[![ML for beginners - Logistic Regression for classification of data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
+[![စတင်လေ့လာသူများအတွက် ML - ဒေတာအမျိုးအစားခွဲခြားရန် လော့ဂျစ်တစ် ရီဂရက်ရှင်း](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Linear regression model တည်ဆောက်ခြင်းအကြောင်း အကျဉ်းချုပ်ဗီဒီယိုကို ကြည့်ရန် အထက်ပါပုံကို နှိပ်ပါ။
+> 🎥 လီနီယာ ရီဂရက်ရှင်း မော်ဒယ်တည်ဆောက်ခြင်းအကြောင်း အကျဉ်းချုပ်ဗီဒီယိုကို ကြည့်ရန် အပေါ်ကပုံကို နှိပ်ပါ
 
-1. Classification model မှာ အသုံးပြုလိုတဲ့ variables တွေကို ရွေးချယ်ပြီး, `train_test_split()` ကို ခေါ်ပြီး training နဲ့ test sets ကို ခွဲပါ:
+1. သင့်အမျိုးအစားခွဲခြားမှု မော်ဒယ်တွင် အသုံးပြုလိုသော ကိန်းရှင်များကို ရွေးချယ်ပြီး training နှင့် test အစုများကို ခွဲရန် အောက်ပါတို့ကို ခေါ်ပါ `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -239,7 +241,7 @@ Binary classification တွေကို ရှာဖွေဖို့ model �
     
     ```
 
-2. Model ကို training data နဲ့ `fit()` ကို ခေါ်ပြီး train လုပ်ပါ၊ ရလဒ်ကို print လုပ်ပါ:
+2. ယခု သင့်မော်ဒယ်ကို လေ့ကျင့်ပေးရန် အောက်ပါတို့ကို ခေါ်နိုင်သည် `fit()` သင့် training ဒေတာကို ထည့်သွင်းပြီး ရလဒ်ကို ထုတ်ပြပါ-
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -254,7 +256,7 @@ Binary classification တွေကို ရှာဖွေဖို့ model �
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Model ရဲ့ scoreboard ကို ကြည့်ပါ။ ဒေတာ 1000 rows လောက်ပဲ ရှိတာကို တွေးမိရင်, အဆင်ပြေပါတယ်:
+    သင့်မော်ဒယ်၏ ရလဒ်အကျဉ်းချုပ်ကို ကြည့်ပါ။ ဒေတာအတန်းရေ 1000 ခန့်သာ ရှိသည့်အတွက် ရလဒ်က မဆိုးပါဘူး-
 
     ```output
                        precision    recall  f1-score   support
@@ -275,73 +277,75 @@ Binary classification တွေကို ရှာဖွေဖို့ model �
         F1-score:  0.7457627118644068
     ```
 
-## Confusion matrix ဖြင့် ပိုမိုနားလည်မှုရရှိပါ
+## confusion matrix ဖြင့် ပိုမိုနားလည်ခြင်း
 
-အထက်ပါ items တွေကို print လုပ်ပြီး, [terms](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) ရဲ့ scoreboard report ကို ရနိုင်ပါတယ်။ သို့သော်, model ကို ပိုမိုနားလည်စေရန်, [confusion matrix](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) ကို အသုံးပြုပါ။
+ရလဒ်အကျဉ်းချုပ်အစီရင်ခံစာကို [အချက်များ](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) ကို အထက်ပါအရာများကို ပုံနှိပ်ဖော်ပြခြင်းဖြင့် ရယူနိုင်သော်လည်း၊ မော်ဒယ်၏ လုပ်ဆောင်ပုံကို ပိုမိုလွယ်ကူစွာ နားလည်ရန် [confusion matrix](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) ကို အသုံးပြုနိုင်သည်။
 
-> 🎓 '[confusion matrix](https://wikipedia.org/wiki/Confusion_matrix)' (သို့မဟုတ် 'error matrix') က model ရဲ့ true vs. false positives နဲ့ negatives ကို table အနေနဲ့ ဖော်ပြပြီး, ခန့်မှန်းမှုရဲ့ တိကျမှုကို တိုင်းတာပါတယ်။
+> 🎓 '[confusion matrix](https://wikipedia.org/wiki/Confusion_matrix)' (သို့မဟုတ် 'error matrix') သည် မော်ဒယ်၏ မှန်ကန်သောနှင့် မှားယွင်းသော positive နှင့် negative ရလဒ်များကို ဖော်ပြသည့် ဇယားဖြစ်ပြီး ခန့်မှန်းချက်များ၏ တိကျမှုကို တိုင်းတာပေးသည်။
 
-1. Confusion matrix ကို အသုံးပြုဖို့, `confusion_matrix()` ကို ခေါ်ပါ:
+1. confusion metrics ကို အသုံးပြုရန် အောက်ပါတို့ကို ခေါ်ပါ `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Model ရဲ့ confusion matrix ကို ကြည့်ပါ:
+    သင့်မော်ဒယ်၏ confusion matrix ကို ကြည့်ပါ-
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-Scikit-learn မှာ confusion matrices ရဲ့ Rows (axis 0) က actual labels ဖြစ်ပြီး, Columns (axis 1) က predicted labels ဖြစ်ပါတယ်။
+Scikit-learn တွင် confusion matrix ၏ အတန်း (ဝင်ရိုး 0) သည် အမှန်တကယ်ရှိသော အညွှန်းများဖြစ်ပြီး ကော်လံများ (ဝင်ရိုး 1) သည် ခန့်မှန်းထားသော အညွှန်းများဖြစ်သည်။
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
-|  
-အကြောင်းအရာများနှင့် Precision နှင့် Recall တို့သည် Confusion Matrix နှင့် ဘယ်လိုဆက်စပ်နေသလဲ? အထက်တွင် ဖော်ပြထားသော Classification Report မှ Precision (0.85) နှင့် Recall (0.67) ကို ပြထားသည်။
+|   1   |  FN   |  TP   |
+
+ဒီမှာ ဘာဖြစ်နေတာလဲ။ ကျွန်ုပ်တို့၏ မော်ဒယ်ကို 'အဖြူရောင်' နှင့် 'အဖြူရောင်မဟုတ်' ဟူသော နှစ်မျိုးခွဲ အမျိုးအစားများအဖြစ် ရွှေဖရုံသီးများကို အမျိုးအစားခွဲရန် ခိုင်းသည်ဟု ဆိုပါစို့။
+
+- သင့်မော်ဒယ်က ရွှေဖရုံသီးတစ်လုံးကို အဖြူရောင်မဟုတ်ဟု ခန့်မှန်းပြီး အမှန်တကယ်လည်း 'အဖြူရောင်မဟုတ်' အမျိုးအစားတွင် ပါဝင်ပါက ၎င်းကို true negative ဟု ခေါ်ပြီး အပေါ်ဘယ်ဘက်ရှိ ကိန်းဂဏန်းဖြင့် ပြထားသည်။
+- သင့်မော်ဒယ်က ရွှေဖရုံသီးတစ်လုံးကို အဖြူရောင်ဟု ခန့်မှန်းသော်လည်း အမှန်တကယ် 'အဖြူရောင်မဟုတ်' အမျိုးအစားတွင် ပါဝင်ပါက ၎င်းကို false negative ဟု ခေါ်ပြီး အောက်ဘယ်ဘက်ရှိ ကိန်းဂဏန်းဖြင့် ပြထားသည်။ 
+- သင့်မော်ဒယ်က ရွှေဖရုံသီးတစ်လုံးကို အဖြူရောင်မဟုတ်ဟု ခန့်မှန်းသော်လည်း အမှန်တကယ် 'အဖြူရောင်' အမျိုးအစားတွင် ပါဝင်ပါက ၎င်းကို false positive ဟု ခေါ်ပြီး အပေါ်ညာဘက်ရှိ ကိန်းဂဏန်းဖြင့် ပြထားသည်။ 
+- သင့်မော်ဒယ်က ရွှေဖရုံသီးတစ်လုံးကို အဖြူရောင်ဟု ခန့်မှန်းပြီး အမှန်တကယ်လည်း 'အဖြူရောင်' အမျိုးအစားတွင် ပါဝင်ပါက ၎င်းကို true positive ဟု ခေါ်ပြီး အောက်ညာဘက်ရှိ ကိန်းဂဏန်းဖြင့် ပြထားသည်။
+
+ခန့်မှန်းမိသည့်အတိုင်း true positive နှင့် true negative အရေအတွက်များပြီး false positive နှင့် false negative အရေအတွက်နည်းခြင်းက ပိုကောင်းသည်။ ၎င်းက မော်ဒယ်၏ စွမ်းဆောင်ရည် ပိုကောင်းကြောင်း ဖော်ပြသည်။
+
+confusion matrix သည် precision နှင့် recall တို့နှင့် ဘယ်လိုဆက်စပ်သလဲ။ အထက်တွင် ထုတ်ပြထားသော အမျိုးအစားခွဲခြားမှု အစီရင်ခံစာတွင် precision (0.85) နှင့် recall ကို ပြထားသည် (0.67).
 
 Precision = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
 Recall = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ Q: Confusion Matrix အရ မော်ဒယ်က ဘယ်လိုလုပ်ဆောင်ခဲ့သလဲ?  
-A: မဆိုးပါဘူး၊ true negatives များစွာရှိပြီး false negatives အနည်းငယ်လည်းရှိပါတယ်။
+✅ မေး။ Confusion matrix အရ မော်ဒယ်က ဘယ်လောက်ကောင်းခဲ့သလဲ။ ဖြေ။ မဆိုးပါဘူး။ မှန်ကန်စွာ negative ဟု ခန့်မှန်းထားသောအရေအတွက် များသော်လည်း false negative အချို့လည်း ရှိသည်။ 
 
-Confusion Matrix မှ TP/TN နှင့် FP/FN mapping ကို အသုံးပြု၍ အရင်တွေ့ခဲ့သော အကြောင်းအရာများကို ပြန်လည်သုံးသပ်ကြမယ်။
+အစောပိုင်းက တွေ့ခဲ့သော ဝေါဟာရများကို confusion matrix တွင် TP/TN နှင့် FP/FN တို့ကို ပြထားပုံ၏ အကူအညီဖြင့် ပြန်လည်လေ့လာကြည့်ကြစို့။
 
-🎓 Precision: TP/(TP + FP)  
-Retrieved ဖြစ်သော instances တွင် Relevant ဖြစ်သော instances ရဲ့ အချိုး (ဥပမာ- label များကို မှန်ကန်စွာ label လုပ်ထားသည်)
+🎓 Precision: TP/(TP + FP) ပြန်လည်ရယူထားသော အရာများအနက် သက်ဆိုင်ရာအရာများ၏ အချိုးအစား (ဥပမာ၊ မှန်ကန်စွာ အညွှန်းတပ်ထားသော label များ)
 
-🎓 Recall: TP/(TP + FN)  
-Relevant ဖြစ်သော instances တွေကို Retrieved လုပ်ထားသော အချိုး (မှန်ကန်စွာ label လုပ်ထားခြင်းဖြစ်စေ၊ မဖြစ်စေ)
+🎓 Recall: TP/(TP + FN) သက်ဆိုင်သည်ဖြစ်စေ မသက်ဆိုင်သည်ဖြစ်စေ၊ ပြန်လည်ရယူထားသော သက်ဆိုင်ရာအရာများ၏ အချိုးအစား
 
-🎓 f1-score: (2 * precision * recall)/(precision + recall)  
-Precision နှင့် Recall ရဲ့ Weighted Average (အကောင်းဆုံး 1 ဖြစ်ပြီး အဆိုးဆုံး 0 ဖြစ်သည်)
+🎓 f1-score: (2 * precision * recall)/(precision + recall) Precision နှင့် recall တို့၏ အလေးပေးပျမ်းမျှတန်ဖိုးဖြစ်ပြီး အကောင်းဆုံးတန်ဖိုးမှာ 1၊ အဆိုးဆုံးတန်ဖိုးမှာ 0 ဖြစ်သည်
 
-🎓 Support:  
-Retrieved လုပ်ထားသော label တစ်ခုချင်းစီရဲ့ ဖြစ်ပေါ်မှုအရေအတွက်
+🎓 Support: ပြန်လည်ရယူထားသော label တစ်ခုစီ၏ ပေါ်ပေါက်မှုအရေအတွက်
 
-🎓 Accuracy: (TP + TN)/(TP + TN + FP + FN)  
-Sample တစ်ခုအတွက် label များကို မှန်ကန်စွာ ခန့်မှန်းထားသော ရာခိုင်နှုန်း
+🎓 Accuracy: (TP + TN)/(TP + TN + FP + FN) နမူနာတစ်ခုအတွက် မှန်ကန်စွာ ခန့်မှန်းထားသော label များ၏ ရာခိုင်နှုန်း။
 
-🎓 Macro Avg:  
-Label များရဲ့ Imbalance ကို မထည့်သွင်းစဉ်းစားဘဲ Label တစ်ခုချင်းစီအတွက် Unweighted Mean Metrics တွေကို တွက်ချက်ထားခြင်း
+🎓 Macro Avg: label မညီမျှမှုကို ထည့်မတွက်ဘဲ label တစ်ခုစီအတွက် မက်ထရစ်တန်ဖိုးများ၏ အလေးမပေးသော ပျမ်းမျှကို တွက်ချက်ခြင်း။
 
-🎓 Weighted Avg:  
-Label များရဲ့ Imbalance ကို Support (label တစ်ခုချင်းစီရဲ့ true instances အရေအတွက်) ဖြင့် weighting လုပ်ပြီး Mean Metrics တွေကို တွက်ချက်ထားခြင်း
+🎓 Weighted Avg: label တစ်ခုစီအတွက် မက်ထရစ်တန်ဖိုးများ၏ ပျမ်းမျှကို တွက်ချက်ရာတွင် Support အလိုက် အလေးချိန်ပေးခြင်းဖြင့် label မညီမျှမှုကို ထည့်တွက်ခြင်း (label တစ်ခုစီအတွက် မှန်ကန်သော နမူနာအရေအတွက်).
 
-✅ Q: False negatives အရေအတွက်ကို လျှော့ချချင်ရင် မော်ဒယ်ရဲ့ ဘယ် Metric ကို အဓိကကြည့်သင့်သလဲ?
+✅ false negative အရေအတွက်ကို လျှော့ချလိုပါက မည်သည့်မက်ထရစ်ကို စောင့်ကြည့်သင့်သည်ဟု သင်ထင်သနည်း။
 
-## မော်ဒယ်ရဲ့ ROC Curve ကို Visualize လုပ်ပါ
+## ဤမော်ဒယ်၏ ROC curve ကို မြင်သာအောင်ဖော်ပြခြင်း
 
-[![ML for beginners - Analyzing Logistic Regression Performance with ROC Curves](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
+[![စတင်သူများအတွက် ML - ROC Curves များဖြင့် Logistic Regression စွမ်းဆောင်ရည်ကို ဆန်းစစ်ခြင်း](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 အထက်ပါပုံကို Click လုပ်ပြီး ROC Curves အကြောင်း ရှင်းလင်းထားသော ဗီဒီယိုကို ကြည့်ပါ
+> 🎥 ROC curves များအကြောင်း အကျဉ်းချုပ်ဗီဒီယိုကို ကြည့်ရန် အပေါ်ကပုံကို နှိပ်ပါ
 
-"ROC" Curve ကို ကြည့်ရှုရန် Visualization တစ်ခုကို ပြုလုပ်ကြမယ်။
+'ROC' curve ဟုခေါ်သည့် နောက်ထပ်ပုံဖော်မှုတစ်ခု ပြုလုပ်ကြည့်ကြစို့။
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -361,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Matplotlib ကို အသုံးပြု၍ မော်ဒယ်ရဲ့ [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) (ROC) ကို Plot လုပ်ပါ။ ROC curves ကို Classifier ရဲ့ True vs. False Positives output ကို ကြည့်ရှုရန် အများအားဖြင့် အသုံးပြုသည်။ "ROC curves တွင် Y axis တွင် True Positive Rate ကို feature လုပ်ပြီး X axis တွင် False Positive Rate ကို feature လုပ်သည်။" Curve ရဲ့ steepness နှင့် Midpoint Line နှင့် Curve အကြားရှိနေသော နေရာသည် အရေးကြီးသည်။ Curve က မြန်မြန် Heading Up လုပ်ပြီး Line အပေါ်ကို ရောက်သင့်သည်။ ကျွန်ုပ်တို့ရဲ့ မော်ဒယ်တွင် False Positives များစွာရှိပြီး Line က Heading Up လုပ်ပြီး အပေါ်ကို ရောက်သွားသည်။
+Matplotlib ကို အသုံးပြုပြီး မော်ဒယ်၏ [လက်ခံသူ လုပ်ဆောင်ချက် သွင်ပြင်လက္ခဏာ](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) သို့မဟုတ် ROC ကို ပုံဖော်ပါ။ Classifier တစ်ခု၏ ရလဒ်ကို true positive နှင့် false positive များအရ ကြည့်ရှုရန် ROC curves များကို မကြာခဏ အသုံးပြုကြသည်။ “ROC curves များတွင် ပုံမှန်အားဖြင့် Y ဝင်ရိုးပေါ်၌ true positive rate နှင့် X ဝင်ရိုးပေါ်၌ false positive rate ကို ပြသထားသည်။” ထို့ကြောင့် မျဉ်းကွေး၏ မတ်စောက်မှုနှင့် အလယ်မှတ်မျဉ်းနှင့် မျဉ်းကွေးအကြားရှိ အကွာအဝေးတို့သည် အရေးကြီးသည်။ မျဉ်းကွေးသည် အပေါ်ဘက်သို့ လျင်မြန်စွာတက်ပြီး မျဉ်းကို ကျော်သွားစေလိုသည်။ ကျွန်ုပ်တို့၏အခြေအနေတွင် အစပိုင်း၌ false positive များရှိပြီးနောက် မျဉ်းသည် အပေါ်ဘက်သို့တက်ကာ မှန်ကန်စွာ မျဉ်းကို ကျော်သွားသည်။
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/my/ROC_2.777f20cdfc4988ca.webp)
 
-နောက်ဆုံးတွင် Scikit-learn ရဲ့ [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) ကို အသုံးပြု၍ 'Area Under the Curve' (AUC) ကို တွက်ချက်ပါ။
+နောက်ဆုံးတွင် Scikit-learn ၏ [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) ကို အသုံးပြုပြီး အမှန်တကယ်ရှိသော 'Area Under the Curve' ကို တွက်ချက်ပါ (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
-```  
-ရလဒ်မှာ `0.9749908725812341` ဖြစ်သည်။ AUC သည် 0 မှ 1 အထိ ရှိနိုင်ပြီး Prediction များကို 100% မှန်ကန်စွာ ခန့်မှန်းနိုင်သော မော်ဒယ်သည် AUC 1 ရှိမည်။ ဒီအခါမှာတော့ မော်ဒယ်က _တော်တော်လေးကောင်းပါတယ်_။
+```
+ရလဒ်မှာ `0.9749908725812341`ဖြစ်သည်။ AUC သည် 0 မှ 1 အထိ ရှိနိုင်သောကြောင့် ရမှတ်မြင့်လေလေ ကောင်းလေလေဖြစ်သည်။ ခန့်မှန်းချက်များအားလုံး 100% မှန်ကန်သော မော်ဒယ်တစ်ခု၏ AUC သည် 1 ဖြစ်မည်ဖြစ်ပြီး၊ ဤအခြေအနေတွင် မော်ဒယ်သည် _တော်တော်ကောင်းသည်_. 
 
-အနာဂတ် Classifications သင်ခန်းစာများတွင် မော်ဒယ်ရဲ့ Score များကို တိုးတက်အောင် Iteration လုပ်နည်းကို သင်ယူရမည်။ ဒါပေမယ့် အခုအချိန်မှာ Congratulations! Regression သင်ခန်းစာများကို ပြီးမြောက်စွာ လုပ်ဆောင်နိုင်ပါပြီ!
-
----
-## 🚀Challenge
-
-Logistic Regression အကြောင်းမှာ သင်ယူစရာများစွာ ရှိနေဆဲပါ။ သို့သော် အကောင်းဆုံး သင်ယူနည်းက စမ်းသပ်ခြင်းဖြစ်သည်။ ဒီအမျိုးအစား Analysis အတွက် သင့်လျော်သော Dataset တစ်ခုကို ရှာဖွေပြီး မော်ဒယ်တစ်ခုကို တည်ဆောက်ပါ။ သင်ဘာတွေ သင်ယူရမလဲ? tip: [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) မှ စိတ်ဝင်စားဖွယ် Dataset များကို စမ်းကြည့်ပါ။
-
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-
-## Review & Self Study
-
-Stanford မှ [ဒီစာတမ်း](https://web.stanford.edu/~jurafsky/slp3/5.pdf) ရဲ့ ပထမပိုင်းစာမျက်နှာများကို ဖတ်ပါ။ Logistic Regression ရဲ့ လက်တွေ့အသုံးချမှုများအကြောင်းတွင် စဉ်းစားပါ။ ကျွန်ုပ်တို့ သင်ယူခဲ့သော Regression အမျိုးအစားများအနက် ဘယ်အမျိုးအစားက သင့်လျော်မလဲဆိုတာကို စဉ်းစားပါ။
-
-## Assignment 
-
-[Retrying this regression](assignment.md)
+အမျိုးအစားခွဲခြားခြင်းဆိုင်ရာ နောက်လာမည့်သင်ခန်းစာများတွင် မော်ဒယ်၏ရမှတ်များကို မြှင့်တင်ရန် ထပ်ခါတလဲလဲ ပြင်ဆင်လုပ်ဆောင်ပုံကို သင်လေ့လာရမည်။ သို့သော် ယခုအတွက် ဂုဏ်ယူပါတယ်! ဤ regression သင်ခန်းစာများကို သင်ပြီးမြောက်သွားပါပြီ!
 
 ---
+## 🚀စိန်ခေါ်မှု
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေပါသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်ဆိုမှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို ကျေးဇူးပြု၍ သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူလဘာသာစကားဖြင့် အာဏာတည်သောရင်းမြစ်အဖြစ် သတ်မှတ်ရန် လိုအပ်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူကောင်းမွန်သော ပရော်ဖက်ရှင်နယ်ဘာသာပြန်ဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုမှားများ သို့မဟုတ် အဓိပ္ပာယ်မှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+Logistic regression နှင့်ပတ်သက်၍ ဆက်လက်လေ့လာစရာများစွာ ရှိသေးသည်! သို့သော် လေ့လာရန် အကောင်းဆုံးနည်းလမ်းမှာ ကိုယ်တိုင်စမ်းသပ်ကြည့်ခြင်းဖြစ်သည်။ ဤဆန်းစစ်မှုအမျိုးအစားနှင့် ကိုက်ညီသော dataset တစ်ခုကို ရှာဖွေပြီး ၎င်းဖြင့် မော်ဒယ်တစ်ခု တည်ဆောက်ပါ။ ဘာတွေသင်ယူရသလဲ။ အကြံပြုချက် - [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) တွင် စိတ်ဝင်စားဖွယ် dataset များကို ရှာကြည့်ပါ။
+
+## [သင်ခန်းစာပြီးနောက် မေးခွန်းလွှာ](https://ff-quizzes.netlify.app/en/ml/quiz/16)
+
+## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
+
+ပထမစာမျက်နှာအနည်းငယ်ကို ဖတ်ပါ [Stanford မှ ဤစာတမ်း](https://web.stanford.edu/~jurafsky/slp3/5.pdf) ထဲတွင် logistic regression ကို လက်တွေ့အသုံးချနိုင်ပုံအချို့ကို ဖော်ပြထားသည်။ ယခုအချိန်အထိ ကျွန်ုပ်တို့လေ့လာခဲ့သော regression အမျိုးအစားများထဲမှ မည်သည့်အမျိုးအစားက မည်သည့်လုပ်ငန်းတာဝန်များအတွက် ပိုသင့်တော်သည်ကို စဉ်းစားပါ။ ဘယ်အမျိုးအစားက အကောင်းဆုံးဖြစ်မလဲ။
+
+## တာဝန် 
+
+[ဤ regression သင်ခန်းစာကို ပြန်လည်ကြိုးစားရန်](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

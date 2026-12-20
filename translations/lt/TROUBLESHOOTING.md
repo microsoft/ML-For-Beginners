@@ -1,18 +1,18 @@
 # Trikčių šalinimo vadovas
 
-Šis vadovas padės išspręsti dažniausiai pasitaikančias problemas, susijusias su „Machine Learning for Beginners“ mokymo programa. Jei čia nerandate sprendimo, apsilankykite mūsų [Discord diskusijose](https://aka.ms/foundry/discord) arba [atidarykite problemą](https://github.com/microsoft/ML-For-Beginners/issues).
+Šis vadovas padės išspręsti dažnas problemas, kylančias dirbant su „Machine Learning for Beginners“ mokymo programa. Jei čia nerandate sprendimo, apsilankykite mūsų [Discord diskusijose](https://aka.ms/foundry/discord) arba [praneškite apie problemą](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Turinys
 
-- [Diegimo problemos](../..)
-- [Jupyter Notebook problemos](../..)
-- [Python paketų problemos](../..)
-- [R aplinkos problemos](../..)
-- [Klausimynų programos problemos](../..)
-- [Duomenų ir failų kelių problemos](../..)
-- [Dažnos klaidų žinutės](../..)
-- [Našumo problemos](../..)
-- [Aplinka ir konfigūracija](../..)
+- [Diegimo problemos](#installation-issues)
+- [Jupyter Notebook problemos](#jupyter-notebook-issues)
+- [Python paketų problemos](#python-package-issues)
+- [R aplinkos problemos](#r-environment-issues)
+- [Testų programos problemos](#quiz-application-issues)
+- [Duomenų ir failų kelių problemos](#data-and-file-path-issues)
+- [Dažniausi klaidų pranešimai](#common-error-messages)
+- [Našumo problemos](#performance-issues)
+- [Aplinkos ir konfigūracijos nustatymai](#environment-and-configuration)
 
 ---
 
@@ -23,11 +23,11 @@
 **Problema**: `python: command not found`
 
 **Sprendimas**:
-1. Įdiekite Python 3.8 ar naujesnę versiją iš [python.org](https://www.python.org/downloads/)
-2. Patikrinkite diegimą: `python --version` arba `python3 --version`
-3. macOS/Linux sistemose gali reikėti naudoti `python3` vietoj `python`
+1. Įdiekite Python 3.11 arba naujesnę versiją iš [python.org](https://www.python.org/downloads/)
+2. Patikrinkite, ar įdiegta: `python --version` arba `python3 --version`
+3. macOS sistemoje/Linux sistemoje gali reikėti naudoti `python3` vietoj `python`
 
-**Problema**: Konfliktai dėl kelių Python versijų
+**Problema**: Dėl kelių Python versijų kyla konfliktų
 
 **Sprendimas**:
 ```bash
@@ -47,17 +47,17 @@ source ml-env/bin/activate
 
 **Sprendimas**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**Problema**: Jupyter neatidaro naršyklėje
+**Problema**: Jupyter nepasileidžia naršyklėje
 
 **Sprendimas**:
 ```bash
@@ -70,19 +70,20 @@ jupyter notebook --browser=chrome
 
 ### R diegimas
 
-**Problema**: R paketai neįdiegiami
+**Problema**: Nepavyksta įdiegti R paketų
 
 **Sprendimas**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**Problema**: IRkernel nėra Jupyter aplinkoje
+**Problema**: Jupyter aplinkoje nėra IRkernel
 
 **Sprendimas**:
 ```r
@@ -97,52 +98,52 @@ IRkernel::installspec(user = TRUE)
 
 ### Branduolio problemos
 
-**Problema**: Branduolys nuolat miršta arba persikrauna
+**Problema**: Branduolys nuolat užstringa arba pasileidžia iš naujo
 
 **Sprendimas**:
-1. Perkraukite branduolį: `Kernel → Restart`
-2. Išvalykite išvestį ir perkraukite: `Kernel → Restart & Clear Output`
-3. Patikrinkite atminties problemas (žr. [Našumo problemos](../..))
-4. Bandykite vykdyti langelius po vieną, kad nustatytumėte probleminį kodą
+1. Paleiskite branduolį iš naujo: `Kernel → Restart`
+2. Išvalykite išvestį ir paleiskite iš naujo: `Kernel → Restart & Clear Output`
+3. Patikrinkite, ar nėra atminties problemų (žr. [Našumo problemos](#performance-issues))
+4. Pabandykite vykdyti langelius po vieną, kad nustatytumėte probleminį kodą
 
-**Problema**: Pasirinktas neteisingas Python branduolys
+**Problema**: Pasirinktas netinkamas Python branduolys
 
 **Sprendimas**:
-1. Patikrinkite esamą branduolį: `Kernel → Change Kernel`
+1. Patikrinkite dabartinį branduolį: `Kernel → Change Kernel`
 2. Pasirinkite tinkamą Python versiją
 3. Jei branduolio nėra, sukurkite jį:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Problema**: Branduolys neprasideda
+**Problema**: Branduolio nepavyksta paleisti
 
 **Sprendimas**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook langelių problemos
+### Užrašinės langelių problemos
 
-**Problema**: Langeliai vykdomi, bet nerodo išvesties
+**Problema**: Langelių kodas vykdomas, bet išvestis nerodoma
 
 **Sprendimas**:
 1. Patikrinkite, ar langelis vis dar vykdomas (ieškokite `[*]` indikatoriaus)
-2. Perkraukite branduolį ir vykdykite visus langelius: `Kernel → Restart & Run All`
-3. Patikrinkite naršyklės konsolę dėl JavaScript klaidų (F12)
+2. Paleiskite branduolį iš naujo ir vykdykite visus langelius: `Kernel → Restart & Run All`
+3. Patikrinkite, ar naršyklės konsolėje nėra JavaScript klaidų (F12)
 
-**Problema**: Negalima vykdyti langelių – nėra reakcijos paspaudus „Run“
+**Problema**: Nepavyksta vykdyti langelių – spustelėjus „Run“ nieko nevyksta
 
 **Sprendimas**:
 1. Patikrinkite, ar Jupyter serveris vis dar veikia terminale
 2. Atnaujinkite naršyklės puslapį
-3. Uždarykite ir vėl atidarykite užrašų knygelę
-4. Perkraukite Jupyter serverį
+3. Uždarykite ir vėl atidarykite užrašinę
+4. Paleiskite Jupyter serverį iš naujo
 
 ---
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **Sprendimas**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Problema**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Sprendimas**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### Versijų konfliktai
 
-**Problema**: Paketų versijų nesuderinamumo klaidos
+**Problema**: Nesuderinamos paketų versijos
 
 **Sprendimas**:
 ```bash
@@ -181,24 +182,26 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
 **Problema**: `pip install` nepavyksta dėl leidimų klaidų
 
 **Sprendimas**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### Duomenų įkėlimo problemos
@@ -224,7 +227,7 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ### Paketų diegimas
 
-**Problema**: Paketų diegimas nepavyksta dėl kompiliavimo klaidų
+**Problema**: Diegiant paketą kyla kompiliavimo klaidų
 
 **Sprendimas**:
 ```r
@@ -240,40 +243,36 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**Problema**: `tidyverse` neįdiegiama
+**Problema**: `tidyverse` nepavyksta įdiegti
 
 **Sprendimas**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### RMarkdown problemos
 
-**Problema**: RMarkdown nerenderuoja
+**Problema**: Nepavyksta generuoti RMarkdown dokumento
 
 **Sprendimas**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Klausimynų programos problemos
+## Testų programos problemos
 
 ### Kūrimas ir diegimas
 
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**Problema**: Uostas 8080 jau naudojamas
+**Problema**: 8080 prievadas jau naudojamas
 
 **Sprendimas**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Problema**: Linting klaidos trukdo kurti
+**Problema**: Dėl lintavimo klaidų nepavyksta atlikti kūrimo
 
 **Sprendimas**:
 ```bash
@@ -343,10 +342,10 @@ npm run lint -- --fix
 
 ### Kelių problemos
 
-**Problema**: Duomenų failai nerandami vykdant užrašų knygeles
+**Problema**: Vykdant užrašines nerandami duomenų failai
 
 **Sprendimas**:
-1. **Visada vykdykite užrašų knygeles iš jų aplanko**
+1. **Visada vykdykite užrašines iš katalogo, kuriame jos yra**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
@@ -360,32 +359,32 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Naudokite absoliučius kelius, jei reikia**
+3. **Jei reikia, naudokite absoliučiuosius kelius**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### Trūkstami duomenų failai
+### Trūksta duomenų failų
 
-**Problema**: Trūksta duomenų rinkinių failų
+**Problema**: Trūksta duomenų rinkinio failų
 
 **Sprendimas**:
 1. Patikrinkite, ar duomenys turėtų būti saugykloje – dauguma duomenų rinkinių yra įtraukti
-2. Kai kurios pamokos gali reikalauti atsisiųsti duomenis – patikrinkite pamokos README
-3. Įsitikinkite, kad atsisiuntėte naujausius pakeitimus:
+2. Kai kuriose pamokose gali reikėti atsisiųsti duomenis – patikrinkite pamokos README failą
+3. Įsitikinkite, kad gavote naujausius pakeitimus:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## Dažnos klaidų žinutės
+## Dažniausi klaidų pranešimai
 
 ### Atminties klaidos
 
-**Klaida**: `MemoryError` arba branduolys miršta apdorojant duomenis
+**Klaida**: `MemoryError` arba apdorojant duomenis užstringa branduolys
 
 **Sprendimas**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### Konvergencijos įspėjimai
+### Konvergavimo įspėjimai
 
 **Įspėjimas**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Vaizdavimo problemos
+### Grafikų braižymo problemos
 
-**Problema**: Grafikai nerodomi Jupyter aplinkoje
+**Problema**: Jupyter aplinkoje nerodomi grafikai
 
 **Sprendimas**:
 ```python
@@ -436,15 +435,15 @@ plt.plot(data)
 plt.show()
 ```
 
-**Problema**: Seaborn grafikai atrodo kitaip arba meta klaidas
+**Problema**: Seaborn grafikai atrodo kitaip arba pateikia klaidų
 
 **Sprendimas**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
 ### Unicode/kodavimo klaidos
@@ -467,19 +466,19 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Našumo problemos
 
-### Lėtas užrašų knygelių vykdymas
+### Lėtas užrašinių vykdymas
 
-**Problema**: Užrašų knygelės vykdomos labai lėtai
+**Problema**: Užrašinės vykdomos labai lėtai
 
 **Sprendimas**:
-1. **Perkraukite branduolį, kad atlaisvintumėte atmintį**: `Kernel → Restart`
-2. **Uždarykite nenaudojamas užrašų knygeles**, kad atlaisvintumėte resursus
-3. **Naudokite mažesnius duomenų pavyzdžius testavimui**:
+1. **Paleiskite branduolį iš naujo, kad atlaisvintumėte atmintį**: `Kernel → Restart`
+2. **Uždarykite nenaudojamas užrašines** kad atlaisvintumėte išteklių
+3. **Bandymams naudokite mažesnius duomenų pavyzdžius**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Profilinkite savo kodą**, kad rastumėte našumo problemas:
+4. **Profiluokite savo kodą** kad rastumėte našumo kliūtis:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
@@ -487,7 +486,7 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ### Didelis atminties naudojimas
 
-**Problema**: Sistema išnaudoja visą atmintį
+**Problema**: Sistemai trūksta atminties
 
 **Sprendimas**:
 ```python
@@ -507,11 +506,11 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## Aplinka ir konfigūracija
+## Aplinkos ir konfigūracijos nustatymai
 
-### Virtualios aplinkos problemos
+### Virtualiosios aplinkos problemos
 
-**Problema**: Virtuali aplinka neaktyvuojama
+**Problema**: Nepavyksta aktyvinti virtualiosios aplinkos
 
 **Sprendimas**:
 ```bash
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Problema**: Paketai įdiegti, bet nerandami užrašų knygelėje
+**Problema**: Paketai įdiegti, bet užrašinėje nerandami
 
 **Sprendimas**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Git problemos
 
-**Problema**: Nepavyksta atsisiųsti naujausių pakeitimų – susijungimo konfliktai
+**Problema**: Nepavyksta gauti naujausių pakeitimų – kyla suliejimo konfliktų
 
 **Sprendimas**:
 ```bash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### VS Code integracija
 
-**Problema**: Jupyter užrašų knygelės neatidaromos VS Code
+**Problema**: VS Code nepavyksta atidaryti Jupyter užrašinių
 
 **Sprendimas**:
-1. Įdiekite Python plėtinį VS Code
-2. Įdiekite Jupyter plėtinį VS Code
+1. Įdiekite Python plėtinį programoje VS Code
+2. Įdiekite Jupyter plėtinį programoje VS Code
 3. Pasirinkite tinkamą Python interpretatorių: `Ctrl+Shift+P` → „Python: Select Interpreter“
-4. Perkraukite VS Code
+4. Paleiskite VS Code iš naujo
 
 ---
 
 ## Papildomi ištekliai
 
-- **Discord diskusijos**: [Užduokite klausimus ir dalinkitės sprendimais #ml-for-beginners kanale](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML for Beginners moduliai](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Vaizdo pamokos**: [YouTube grojaraštis](https://aka.ms/ml-beginners-videos)
-- **Problemų sekimo įrankis**: [Praneškite apie klaidas](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Discord diskusijos**: [Užduokite klausimų ir dalykitės sprendimais kanale #ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [„ML for Beginners“ moduliai](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Mokomieji vaizdo įrašai**: [YouTube grojaraštis](https://aka.ms/ml-beginners-videos)
+- **Problemų sekimo sistema**: [Praneškite apie klaidas](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
 ## Vis dar kyla problemų?
 
-Jei išbandėte aukščiau pateiktus sprendimus ir vis dar susiduriate su problemomis:
+Jei išbandėte pirmiau pateiktus sprendimus, bet problemos vis dar neišsprendėte:
 
-1. **Ieškokite esamų problemų**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Patikrinkite diskusijas Discord**: [Discord diskusijos](https://aka.ms/foundry/discord)
-3. **Atidarykite naują problemą**: Įtraukite:
-   - Savo operacinę sistemą ir versiją
-   - Python/R versiją
-   - Klaidos pranešimą (pilną atsekimo informaciją)
-   - Žingsnius, kaip atkurti problemą
+1. **Paieškokite esamų problemų**: [GitHub problemos](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Peržiūrėkite diskusijas Discord serveryje**: [Discord diskusijos](https://aka.ms/foundry/discord)
+3. **Praneškite apie naują problemą**: Nurodykite:
+   - Operacinę sistemą ir jos versiją
+   - Python versiją/R versiją
+   - Klaidos pranešimą (visą klaidos seką)
+   - Problemos atkūrimo veiksmus
    - Ką jau bandėte
 
-Mes pasiruošę padėti! 🚀
+Esame pasiruošę padėti! 🚀
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

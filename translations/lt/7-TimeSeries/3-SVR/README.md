@@ -1,32 +1,32 @@
-# Laiko eilučių prognozavimas naudojant Support Vector Regressor
+# Laiko eilučių prognozavimas naudojant atraminių vektorių regresorių
 
-Ankstesnėje pamokoje sužinojote, kaip naudoti ARIMA modelį laiko eilučių prognozėms. Dabar susipažinsite su Support Vector Regressor modeliu, kuris yra regresijos modelis, skirtas tęstiniams duomenims prognozuoti.
+Praeitoje pamokoje išmokote naudoti ARIMA modelį laiko eilutėms prognozuoti. Dabar susipažinsite su atraminių vektorių regresoriaus modeliu, kuris naudojamas tolydiesiems duomenims prognozuoti.
 
-## [Prieš paskaitos testas](https://ff-quizzes.netlify.app/en/ml/) 
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Įvadas
 
-Šioje pamokoje sužinosite, kaip kurti modelius naudojant [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) regresijai, arba **SVR: Support Vector Regressor**.
+Šioje pamokoje sužinosite, kaip kurti modelius naudojant [**SVM**: **A**traminių **v**ektorių **m**ašiną](https://en.wikipedia.org/wiki/Support-vector_machine) regresijai, arba **SVR: atraminių vektorių regresorių**. 
 
 ### SVR laiko eilučių kontekste [^1]
 
-Prieš suprantant SVR svarbą laiko eilučių prognozėse, pateikiame keletą svarbių sąvokų, kurias reikia žinoti:
+Prieš suprasdami SVR svarbą prognozuojant laiko eilutes, susipažinkite su keliomis svarbiomis sąvokomis:
 
-- **Regresija:** Prižiūrimo mokymosi technika, skirta tęstinėms reikšmėms prognozuoti pagal pateiktą įvesties duomenų rinkinį. Idėja yra pritaikyti kreivę (arba liniją) funkcijų erdvėje, kurioje yra maksimalus duomenų taškų skaičius. [Spauskite čia](https://en.wikipedia.org/wiki/Regression_analysis) norėdami sužinoti daugiau.
-- **Support Vector Machine (SVM):** Prižiūrimo mašininio mokymosi modelio tipas, naudojamas klasifikacijai, regresijai ir anomalijų aptikimui. Modelis yra hiperplokštuma funkcijų erdvėje, kuri klasifikacijos atveju veikia kaip riba, o regresijos atveju kaip geriausiai tinkanti linija. SVM dažnai naudojama branduolio funkcija, skirta transformuoti duomenų rinkinį į aukštesnės dimensijos erdvę, kad jie būtų lengviau atskiriami. [Spauskite čia](https://en.wikipedia.org/wiki/Support-vector_machine) norėdami sužinoti daugiau apie SVM.
-- **Support Vector Regressor (SVR):** SVM tipas, skirtas rasti geriausiai tinkamą liniją (SVM atveju tai yra hiperplokštuma), kurioje yra maksimalus duomenų taškų skaičius.
+- **Regresija:** Prižiūrimo mokymosi metodas, skirtas tolydžiosioms reikšmėms prognozuoti pagal pateiktą įvesčių rinkinį. Idėja – pritaikyti kreivę (arba tiesę) požymių erdvėje taip, kad ji eitų per kuo daugiau duomenų taškų. [Spustelėkite čia](https://en.wikipedia.org/wiki/Regression_analysis) jei norite sužinoti daugiau.
+- **Atraminių vektorių mašina (SVM):** Prižiūrimo mašininio mokymosi modelio tipas, naudojamas klasifikavimui, regresijai ir išskirčių aptikimui. Šis modelis požymių erdvėje yra hiperplokštuma: klasifikavimo atveju ji veikia kaip riba, o regresijos atveju – kaip geriausiai duomenis atitinkanti tiesė. SVM modelyje duomenų rinkiniui transformuoti į didesnio matmenų skaičiaus erdvę paprastai naudojama branduolio funkcija, kad duomenis būtų lengviau atskirti. [Spustelėkite čia](https://en.wikipedia.org/wiki/Support-vector_machine) jei norite sužinoti daugiau apie SVM.
+- **Atraminių vektorių regresorius (SVR):** SVM tipas, kuriuo nustatoma geriausiai duomenis atitinkanti tiesė (kuri SVM atveju yra hiperplokštuma) ir eina per kuo daugiau duomenų taškų.
 
 ### Kodėl SVR? [^1]
 
-Ankstesnėje pamokoje sužinojote apie ARIMA, kuris yra labai sėkmingas statistinis linijinis metodas laiko eilučių duomenims prognozuoti. Tačiau daugeliu atvejų laiko eilučių duomenys turi *nelinijiškumą*, kurio negali apdoroti linijiniai modeliai. Tokiais atvejais SVM gebėjimas atsižvelgti į duomenų nelinijiškumą regresijos užduotyse daro SVR sėkmingą laiko eilučių prognozėse.
+Praeitoje pamokoje sužinojote apie ARIMA – labai sėkmingą statistinį tiesinį metodą laiko eilutėms prognozuoti. Tačiau dažnai laiko eilučių duomenys pasižymi *netiesiškumu*, kurio tiesiniai modeliai negali perteikti. Tokiais atvejais SVM gebėjimas atsižvelgti į duomenų netiesiškumą atliekant regresijos užduotis lemia SVR sėkmę prognozuojant laiko eilutes.
 
-## Užduotis - sukurti SVR modelį
+## Praktinė užduotis – sukurti SVR modelį
 
-Pirmieji keli duomenų paruošimo žingsniai yra tokie patys kaip ankstesnėje pamokoje apie [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
+Pirmieji duomenų paruošimo žingsniai tokie patys kaip ankstesnėje pamokoje apie [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Atidarykite [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) aplanką šioje pamokoje ir suraskite [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) failą.[^2]
+Atidarykite šios pamokos [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) aplanką ir raskite [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) failą.[^2]
 
-1. Paleiskite užrašų knygelę ir importuokite reikalingas bibliotekas: [^2]
+1. Paleiskite užrašinę ir importuokite reikiamas bibliotekas:  [^2]
 
    ```python
    import sys
@@ -47,13 +47,13 @@ Atidarykite [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
    from common.utils import load_data, mape
    ```
 
-2. Įkelkite duomenis iš `/data/energy.csv` failo į Pandas duomenų rėmelį ir peržiūrėkite: [^2]
+2. Įkelkite duomenis iš `/data/energy.csv` failo į Pandas duomenų rėmelį ir peržiūrėkite juos:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
    ```
 
-3. Nubraižykite visus turimus energijos duomenis nuo 2012 m. sausio iki 2014 m. gruodžio: [^2]
+3. Pavaizduokite visus turimus energijos duomenis nuo 2012 m. sausio iki 2014 m. gruodžio: [^2]
 
    ```python
    energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -62,22 +62,22 @@ Atidarykite [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
    plt.show()
    ```
 
-   ![visi duomenys](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![visus duomenis](../../../../translated_images/lt/full-data.a82ec9957e580e97.webp)
 
    Dabar sukurkime SVR modelį.
 
 ### Sukurkite mokymo ir testavimo duomenų rinkinius
 
-Dabar jūsų duomenys yra įkelti, todėl galite juos padalyti į mokymo ir testavimo rinkinius. Tada pertvarkysite duomenis, kad sukurtumėte laiko žingsnių pagrindu sudarytą duomenų rinkinį, kuris bus reikalingas SVR. Modelį treniruosite su mokymo rinkiniu. Baigus modelio mokymą, įvertinsite jo tikslumą mokymo rinkinyje, testavimo rinkinyje ir visame duomenų rinkinyje, kad pamatytumėte bendrą našumą. Turite užtikrinti, kad testavimo rinkinys apimtų vėlesnį laikotarpį nei mokymo rinkinys, kad modelis negautų informacijos iš ateities laikotarpių [^2] (situacija, vadinama *perdėtu pritaikymu*).
+Prieš kurdami įvesties langus, suskaidykite valandinius rodmenis pagal laiką. Mokykite modelį su ankstesniais rodmenimis, o testuokite su vėlesniais. Jei prieš skaidymą rodmenys būtų sumaišyti, modelis galėtų mokytis iš datų, kurios prognozės sudarymo metu dar būtų buvusios ateityje. [^2]
 
-1. Skirkite dviejų mėnesių laikotarpį nuo 2014 m. rugsėjo 1 d. iki spalio 31 d. mokymo rinkiniui. Testavimo rinkinys apims dviejų mėnesių laikotarpį nuo 2014 m. lapkričio 1 d. iki gruodžio 31 d.: [^2]
+1. Mokymui naudokite laikotarpį nuo 2014 m. lapkričio 1 d. iki gruodžio 29 d. Paskutines 48 valandas – gruodžio 30 ir 31 d. – palikite testavimui: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. Vizualizuokite skirtumus: [^2]
+2. Pavaizduokite skirtumus: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -88,13 +88,15 @@ Dabar jūsų duomenys yra įkelti, todėl galite juos padalyti į mokymo ir test
    plt.show()
    ```
 
-   ![mokymo ir testavimo duomenys](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![mokymo ir testavimo duomenys](../../../../translated_images/lt/train-test.ead0cecbfc341921.webp)
+
+
 
 ### Paruoškite duomenis mokymui
 
-Dabar turite paruošti duomenis mokymui, atlikdami filtravimą ir mastelio keitimą. Filtruokite savo duomenų rinkinį, kad būtų įtraukti tik reikalingi laikotarpiai ir stulpeliai, ir mastelio keitimas, kad duomenys būtų pateikti intervale 0,1.
+Dabar turite paruošti duomenis mokymui, juos filtruodami ir normalizuodami. Išfiltruokite duomenų rinkinį, kad liktų tik reikiami laikotarpiai ir stulpeliai, o duomenis normalizuokite, kad jų reikšmės patektų į intervalą nuo 0 iki 1.
 
-1. Filtruokite originalų duomenų rinkinį, kad būtų įtraukti tik minėti laikotarpiai kiekvienam rinkiniui ir tik reikalingas stulpelis 'load' bei data: [^2]
+1. Išfiltruokite pradinį duomenų rinkinį: palikite tik anksčiau nurodytus kiekvieno rinkinio laikotarpius ir reikiamą stulpelį „load“ bei datą: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,14 +111,14 @@ Dabar turite paruošti duomenis mokymui, atlikdami filtravimą ir mastelio keiti
    Test data shape:  (48, 1)
    ```
    
-2. Mastelio keitimas mokymo duomenims, kad jie būtų intervale (0, 1): [^2]
+2. Normalizuokite mokymo duomenis, kad jų reikšmės patektų į intervalą (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
    train['load'] = scaler.fit_transform(train)
    ```
    
-4. Dabar mastelio keitimas testavimo duomenims: [^2]
+4. Dabar normalizuokite testavimo duomenis: [^2]
 
    ```python
    test['load'] = scaler.transform(test)
@@ -124,7 +126,7 @@ Dabar turite paruošti duomenis mokymui, atlikdami filtravimą ir mastelio keiti
 
 ### Sukurkite duomenis su laiko žingsniais [^1]
 
-SVR atveju transformuojate įvesties duomenis į formą `[batch, timesteps]`. Taigi, pertvarkote esamus `train_data` ir `test_data`, kad atsirastų nauja dimensija, kuri nurodo laiko žingsnius.
+Naudojant SVR, įvesties duomenys transformuojami į tokią formą `[batch, timesteps]`. Taigi, pertvarkykite esamus `train_data` ir `test_data` taip, kad atsirastų naujas matmuo, nurodantis laiko žingsnius. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-Šiame pavyzdyje pasirenkame `timesteps = 5`. Taigi, modelio įvestys yra duomenys pirmiems 4 laiko žingsniams, o išvestis bus duomenys 5-ajam laiko žingsniui.
+Šiame pavyzdyje pasirenkame `timesteps = 5`. Taigi, modelio įvestis yra pirmųjų 4 laiko žingsnių duomenys, o išvestis – 5-ojo laiko žingsnio duomenys.
 
 ```python
 timesteps=5
 ```
 
-Mokymo duomenų konvertavimas į 2D tensorą naudojant įdėtą sąrašų supratimą:
+Mokymo duomenų konvertavimas į 2D tenzorių naudojant įdėtą sąrašo generavimo išraišką:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -149,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-Testavimo duomenų konvertavimas į 2D tensorą:
+Testavimo duomenų konvertavimas į 2D tenzorių:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Įvesties ir išvesties pasirinkimas iš mokymo ir testavimo duomenų:
+ Įvesčių ir išvesčių parinkimas iš mokymo ir testavimo duomenų:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -177,19 +179,19 @@ print(x_test.shape, y_test.shape)
 
 ### Įgyvendinkite SVR [^1]
 
-Dabar laikas įgyvendinti SVR. Norėdami sužinoti daugiau apie šį įgyvendinimą, galite perskaityti [šią dokumentaciją](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Mūsų įgyvendinimui laikomės šių žingsnių:
+Dabar metas įgyvendinti SVR. Daugiau apie šį įgyvendinimą galite sužinoti perskaitę [šį dokumentą](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Įgyvendindami atliekame šiuos veiksmus:
 
-  1. Apibrėžkite modelį, iškviesdami `SVR()` ir perduodami modelio hiperparametrus: kernel, gamma, c ir epsilon
-  2. Paruoškite modelį mokymo duomenims, iškviesdami funkciją `fit()`
-  3. Atlikite prognozes, iškviesdami funkciją `predict()`
+  1. Apibrėžkite modelį iškviesdami `SVR()` ir nurodydami modelio hiperparametrus: branduolį, gama, c ir epsilon
+  2. Paruoškite modelį mokymo duomenims iškviesdami `fit()` funkciją
+  3. Atlikite prognozes iškviesdami `predict()` funkciją
 
-Dabar sukuriame SVR modelį. Čia naudojame [RBF branduolį](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel) ir nustatome hiperparametrus gamma, C ir epsilon kaip 0.5, 10 ir 0.05 atitinkamai.
+Dabar sukursime SVR modelį. Čia naudojame [RBF branduolį](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), o hiperparametrų gama, C ir epsilon reikšmės atitinkamai yra 0,5, 10 ir 0,05.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Modelio pritaikymas mokymo duomenims [^1]
+#### Pritaikykite modelį mokymo duomenims [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -200,7 +202,7 @@ SVR(C=10, cache_size=200, coef0=0.0, degree=3, epsilon=0.05, gamma=0.5,
     kernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False)
 ```
 
-#### Modelio prognozės [^1]
+#### Atlikite modelio prognozes [^1]
 
 ```python
 y_train_pred = model.predict(x_train).reshape(-1,1)
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Jūs sukūrėte savo SVR! Dabar reikia jį įvertinti.
+`y_train_pred` yra pritaikytos reikšmės: prognozės tiems patiems langams, iš kurių modelis mokėsi. `y_test_pred` yra 44 atskiros vienos valandos į priekį prognozės. Kiekvienai naudojamos keturios ankstesnės **stebėtos** apkrovos reikšmės, taigi tai nėra viena 44 valandų prognozė.
 
-### Įvertinkite savo modelį [^1]
+### Įvertinkite modelį [^1]
 
-Norėdami įvertinti, pirmiausia grąžinsime duomenis į pradinį mastelį. Tada, norėdami patikrinti našumą, nubraižysime originalų ir prognozuotą laiko eilučių grafiką bei atspausdinsime MAPE rezultatą.
+Pirmiausia, vertindami modelį, grąžinsime duomenis į pradinę skalę. Tada veikimui įvertinti nubraižysime pradines ir prognozuotas laiko eilutes bei išvesime MAPE rezultatą.
 
-Grąžinkite prognozuotus ir originalius duomenis į pradinį mastelį:
+Grąžinkite prognozuotas ir pradines išvesties reikšmes į pradinę skalę:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Patikrinkite modelio našumą mokymo ir testavimo duomenyse [^1]
+#### Patikrinkite modelio veikimą su mokymo ir testavimo duomenimis [^1]
 
-Iš duomenų rinkinio išgauname laiko žymes, kad parodytume x ašyje mūsų grafike. Atkreipkite dėmesį, kad naudojame pirmus ```timesteps-1``` duomenis kaip įvestį pirmai išvesčiai, todėl išvesties laiko žymės prasidės po to.
+Iš duomenų rinkinio paimame laiko žymas, kurios bus naudojamos grafiko x ašyje. Atkreipkite dėmesį, kad pirmosios išvesties įvestimi naudojame pirmąsias ```timesteps-1``` reikšmes, todėl išvesties laiko žymos prasidės vėliau.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![mokymo duomenų prognozė](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![mokymo duomenų prognozė](../../../../translated_images/lt/train-data-predict.3c4ef4e78553104f.webp)
 
-Atspausdinkite MAPE mokymo duomenims
+Išveskite mokymo duomenų MAPE
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![testavimo duomenų prognozė](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![testavimo duomenų prognozė](../../../../translated_images/lt/test-data-predict.8afc47ee7e52874f.webp)
 
-Atspausdinkite MAPE testavimo duomenims
+Išveskite testavimo duomenų MAPE
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Jūs pasiekėte labai gerą rezultatą testavimo duomenų rinkinyje!
+Ar nebūtų taip pat gerai tiesiog prognozuoti naujausią apkrovos reikšmę? Kiekvienam testavimo langui penktąją reikšmę prognozuokite pagal ketvirtąją. Palyginkite šio bazinio modelio MAPE su SVR MAPE toms pačioms 44 testavimo valandoms, naudodami pradines apkrovos matavimo vienetų reikšmes.
 
-### Patikrinkite modelio našumą visame duomenų rinkinyje [^1]
+### Patikrinkite modelio veikimą su visu duomenų rinkiniu [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![visų duomenų prognozė](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![viso duomenų rinkinio prognozė](../../../../translated_images/lt/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Labai gražūs grafikai, rodantys modelį su geru tikslumu. Puikiai padirbėta!
+
+
+Visos laiko eilutės grafikas padeda pastebėti laikotarpius, kai modelis nepagauna apkrovos pokyčių. Jo MAPE apima ir mokymo duomenis, todėl spręsdami, kaip gerai modelis prognozavo vėlesnes valandas, remkitės atskiru testavimo rezultatu.
 
 ---
 
 ## 🚀Iššūkis
 
-- Pabandykite keisti hiperparametrus (gamma, C, epsilon) kurdami modelį ir įvertinkite duomenis, kad pamatytumėte, kurie hiperparametrų rinkiniai duoda geriausius rezultatus testavimo duomenyse. Norėdami sužinoti daugiau apie šiuos hiperparametrus, galite perskaityti dokumentą [čia](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Pabandykite naudoti skirtingas branduolio funkcijas modelyje ir analizuokite jų našumą duomenų rinkinyje. Naudingą dokumentą galite rasti [čia](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Pabandykite naudoti skirtingas `timesteps` reikšmes, kad modelis galėtų pažvelgti atgal ir atlikti prognozę.
+- Norėdami išbandyti skirtingus parametrus, mokymo laikotarpio pabaigoje atidėkite dalį duomenų validavimui. Mokykite modelį su ankstesne dalimi, o validavimo valandas naudokite gama, C ir epsilon reikšmėms parinkti. Pasirinkę parametrus, galutiniam įvertinimui naudokite testavimo laikotarpį. [Sužinokite daugiau apie šiuos hiperparametrus](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Išbandykite modelį su skirtingomis branduolio funkcijomis ir išanalizuokite jo veikimą su duomenų rinkiniu. Naudingą dokumentą rasite [čia](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Pabandykite naudoti skirtingas reikšmes parametrui `timesteps` nurodančiam, kiek ankstesnių laiko žingsnių modelis turėtų peržiūrėti prieš prognozuodamas.
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Ši pamoka buvo skirta supažindinti su SVR taikymu laiko eilučių prognozavimui. Norėdami sužinoti daugiau apie SVR, galite perskaityti [šį tinklaraštį](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Ši [dokumentacija apie scikit-learn](https://scikit-learn.org/stable/modules/svm.html) pateikia išsamesnį paaiškinimą apie SVM apskritai, [SVR](https://scikit-learn.org/stable/modules/svm.html#regression) ir kitus įgyvendinimo aspektus, tokius kaip skirtingos [branduolio funkcijos](https://scikit-learn.org/stable/modules/svm.html#kernel-functions), kurias galima naudoti, ir jų parametrai.
+Šioje pamokoje pristatytas SVR taikymas laiko eilutėms prognozuoti. Daugiau apie SVR galite sužinoti perskaitę [šį tinklaraščio įrašą](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Šiame [scikit-learn dokumente](https://scikit-learn.org/stable/modules/svm.html) išsamiau paaiškinamos SVM apskritai, [SVR](https://scikit-learn.org/stable/modules/svm.html#regression) ir kitos įgyvendinimo detalės, pavyzdžiui, įvairios [branduolio funkcijos](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) bei jų parametrai.
 
 ## Užduotis
 
 [Naujas SVR modelis](assignment.md)
 
-## Kreditas
 
-[^1]: Tekstą, kodą ir rezultatus šioje dalyje pateikė [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
-[^2]: Tekstas, kodas ir rezultatai šioje dalyje buvo paimti iš [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
+
+## Padėkos
+
+
+[^1]: Šio skyriaus tekstą, kodą ir rezultatus pateikė [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Šio skyriaus tekstas, kodas ir rezultatai paimti iš [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

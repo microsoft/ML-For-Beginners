@@ -1,23 +1,25 @@
-# Postscript: ရိုးရာစက်မှုသင်ယူမှု၏ အမှန်တကယ်အသုံးချမှုများ
+# နောက်ဆက်တွဲ: ဂန္ထဝင်စက်သင်ယူမှု၏ လက်တွေ့ကမ္ဘာအသုံးချမှုများ
 
-ဒီသင်ခန်းစာအပိုင်းမှာ ရိုးရာစက်မှုသင်ယူမှု (Classical ML) ကို အသုံးချထားတဲ့ အမှန်တကယ်အသုံးချမှုများကို မိတ်ဆက်ပေးမှာဖြစ်ပါတယ်။ ကျွန်တော်တို့အင်တာနက်ကို လေ့လာပြီး neural networks, deep learning, AI စသည်တို့ကို အနည်းဆုံးအသုံးမပြုဘဲ ဒီနည်းလမ်းများကို အသုံးပြုထားတဲ့ whitepapers နဲ့ ဆောင်းပါးများကို ရှာဖွေခဲ့ပါတယ်။ စီးပွားရေးစနစ်များ၊ သဘာဝပတ်ဝန်းကျင်ဆိုင်ရာအသုံးချမှုများ၊ ငွေကြေး၊ အနုပညာနှင့်ယဉ်ကျေးမှု၊ အခြားသောနယ်ပယ်များတွင် ML ကို ဘယ်လိုအသုံးပြုထားသည်ကို လေ့လာပါ။
+ဤသင်ရိုးညွှန်းတမ်းအပိုင်းတွင် ဂန္ထဝင် ML ၏ လက်တွေ့ကမ္ဘာအသုံးချမှုအချို့ကို မိတ်ဆက်ပေးပါမည်။ ဤနည်းဗျူဟာများကို အသုံးပြုထားသည့် အသုံးချမှုများအကြောင်း သုတေသနစာတမ်းများနှင့် ဆောင်းပါးများကို အင်တာနက်ပေါ်တွင် ရှာဖွေစုစည်းထားပြီး၊ အာရုံကြောကွန်ရက်များ၊ နက်ရှိုင်းစွာသင်ယူမှုနှင့် AI ကို ဖြစ်နိုင်သမျှ ရှောင်ရှားထားပါသည်။ စီးပွားရေးစနစ်များ၊ ဂေဟဗေဒဆိုင်ရာအသုံးချမှုများ၊ ဘဏ္ဍာရေး၊ အနုပညာနှင့် ယဉ်ကျေးမှုတို့အပြင် အခြားနယ်ပယ်များတွင် ML ကို မည်သို့အသုံးပြုထားသည်ကို လေ့လာပါ။
 
-![chess](../../../9-Real-World/images/chess.jpg)
+![စစ်တုရင်](../../../translated_images/my/chess.e704a268781bdad8.webp)
 
-> ဓာတ်ပုံကို <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> မှ <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> တွင် ရိုက်ထားသည်။
-
+> ဓာတ်ပုံ <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> မှ <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  
 ## သင်ခန်းစာ
 
-1. [ML အတွက် အမှန်တကယ်အသုံးချမှုများ](1-Applications/README.md)
-2. [Responsible AI dashboard components ကို အသုံးပြု၍ စက်မှုသင်ယူမှု မော်ဒယ်များကို Debugging ပြုလုပ်ခြင်း](2-Debugging-ML-Models/README.md)
+1. [ML အတွက် လက်တွေ့ကမ္ဘာအသုံးချမှုများ](1-Applications/README.md)
+2. [Responsible AI ဒက်ရှ်ဘုတ်အစိတ်အပိုင်းများကို အသုံးပြု၍ စက်သင်ယူမှုမော်ဒယ်များကို အမှားရှာဖွေပြင်ဆင်ခြင်း](2-Debugging-ML-Models/README.md)
 
-## အကျိုးတူ
+## ကျေးဇူးတင်လွှာ
 
-"Real-World Applications" ကို [Jen Looper](https://twitter.com/jenlooper) နှင့် [Ornella Altunyan](https://twitter.com/ornelladotcom) တို့အပါအဝင် အဖွဲ့ဝင်များက ရေးသားခဲ့သည်။
+“လက်တွေ့ကမ္ဘာအသုံးချမှုများ” ကို ပါဝင်ရေးသားခဲ့သူများမှာ [Jen Looper](https://twitter.com/jenlooper) နှင့် [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-"Model Debugging in Machine Learning using Responsible AI dashboard components" ကို [Ruth Yakubu](https://twitter.com/ruthieyakubu) မှ ရေးသားခဲ့သည်။
+“Responsible AI ဒက်ရှ်ဘုတ်အစိတ်အပိုင်းများကို အသုံးပြု၍ မော်ဒယ်အမှားရှာဖွေပြင်ဆင်ခြင်း” ကို ရေးသားသူမှာ [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အတည်ပြုရမည့် အရင်းအမြစ်အဖြစ် သတ်မှတ်ပါ။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသည့် နားလည်မှုမှားမှုများ သို့မဟုတ် အဓိပ္ပာယ်မှားမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

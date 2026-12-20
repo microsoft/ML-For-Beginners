@@ -1,24 +1,24 @@
-# Sentimentų analizė su viešbučių apžvalgomis
+# Sentimentų analizė pagal viešbučių atsiliepimus
 
-Dabar, kai išsamiai išnagrinėjote duomenų rinkinį, metas filtruoti stulpelius ir pritaikyti NLP technikas, kad gautumėte naujų įžvalgų apie viešbučius.
+Dabar, kai išsamiai išnagrinėjote duomenų rinkinį, metas filtruoti stulpelius ir pritaikyti duomenų rinkiniui NLP metodus, kad gautumėte naujų įžvalgų apie viešbučius.
 
-## [Prieš paskaitą: testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Pasiruošimo paskaitai viktorina](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
 ### Filtravimo ir sentimentų analizės operacijos
 
-Kaip turbūt pastebėjote, duomenų rinkinyje yra keletas problemų. Kai kurie stulpeliai užpildyti nereikalinga informacija, kiti atrodo neteisingi. Net jei jie teisingi, neaišku, kaip buvo apskaičiuoti, ir atsakymų negalima savarankiškai patikrinti pagal jūsų pačių skaičiavimus.
+Tikriausiai pastebėjote, kad duomenų rinkinys turi keletą problemų. Kai kuriuose stulpeliuose pateikta nenaudinga informacija, o kitų reikšmės atrodo neteisingos. Net jei jos teisingos, neaišku, kaip jos apskaičiuotos, todėl atsakymų negalite nepriklausomai patikrinti savo skaičiavimais.
 
-## Užduotis: šiek tiek daugiau duomenų apdorojimo
+## Pratimas: dar šiek tiek apdorokime duomenis
 
-Išvalykite duomenis dar šiek tiek. Pridėkite stulpelius, kurie bus naudingi vėliau, pakeiskite kitų stulpelių reikšmes ir visiškai pašalinkite tam tikrus stulpelius.
+Dar šiek tiek išvalykite duomenis. Pridėkite vėliau naudingų stulpelių, pakeiskite reikšmes kituose stulpeliuose ir visiškai pašalinkite tam tikrus stulpelius.
 
 1. Pradinis stulpelių apdorojimas
 
    1. Pašalinkite `lat` ir `lng`
 
-   2. Pakeiskite `Hotel_Address` reikšmes taip (jei adresas turi miesto ir šalies pavadinimą, pakeiskite jį į tik miestą ir šalį).
+   2. Pakeiskite `Hotel_Address` reikšmes šiomis reikšmėmis (jei adrese nurodytas tas pats miestas ir šalis, pakeiskite jį į miesto ir šalies pavadinimą).
 
-      Štai vieninteliai miestai ir šalys duomenų rinkinyje:
+      Tai vieninteliai duomenų rinkinyje esantys miestai ir šalys:
 
       Amsterdamas, Nyderlandai
 
@@ -53,7 +53,7 @@ Išvalykite duomenis dar šiek tiek. Pridėkite stulpelius, kurie bus naudingi v
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Dabar galite užklausti duomenis pagal šalį:
+      Dabar galite pateikti šalies lygmens duomenų užklausą:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -65,36 +65,36 @@ Išvalykite duomenis dar šiek tiek. Pridėkite stulpelius, kurie bus naudingi v
       | Barselona, Ispanija       |    211     |
       | Londonas, Jungtinė Karalystė |    400     |
       | Milanas, Italija           |    162     |
-      | Paryžius, Prancūzija       |    458     |
-      | Viena, Austrija            |    158     |
+      | Paryžius, Prancūzija          |    458     |
+      | Viena, Austrija        |    158     |
 
-2. Viešbučių meta-apžvalgų stulpelių apdorojimas
+2. Apdorokite viešbučių metarecenzijų stulpelius
 
   1. Pašalinkite `Additional_Number_of_Scoring`
 
-  1. Pakeiskite `Total_Number_of_Reviews` į bendrą apžvalgų skaičių, kuris iš tikrųjų yra duomenų rinkinyje
+  1. Pakeiskite `Total_Number_of_Reviews` bendru šio viešbučio atsiliepimų, kurie iš tikrųjų yra duomenų rinkinyje, skaičiumi 
 
-  1. Pakeiskite `Average_Score` į mūsų pačių apskaičiuotą vidurkį
+  1. Pakeiskite `Average_Score` savo apskaičiuotu įverčiu
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Apžvalgų stulpelių apdorojimas
+3. Apdorokite atsiliepimų stulpelius
 
    1. Pašalinkite `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` ir `days_since_review`
 
-   2. Palikite `Reviewer_Score`, `Negative_Review` ir `Positive_Review` kaip yra,
+   2. Palikite `Reviewer_Score`, `Negative_Review`, o `Positive_Review` tokius, kokie yra,
      
-   3. Laikinai palikite `Tags`
+   3. Palikite `Tags` kol kas
 
-     - Kitame skyriuje atliksime papildomas filtravimo operacijas su žymomis, o tada žymos bus pašalintos
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Apžvalgininkų stulpelių apdorojimas
+4. Apdorokite recenzentų stulpelius
 
   1. Pašalinkite `Total_Number_of_Reviews_Reviewer_Has_Given`
   
@@ -102,23 +102,23 @@ Išvalykite duomenis dar šiek tiek. Pridėkite stulpelius, kurie bus naudingi v
 
 ### Žymų stulpeliai
 
-`Tag` stulpelis yra problemiškas, nes jame saugomas sąrašas (teksto forma). Deja, šio stulpelio poskyrių tvarka ir skaičius ne visada yra vienodi. Žmogui sunku nustatyti, kurios frazės yra svarbios, nes yra 515 000 eilučių ir 1427 viešbučiai, o kiekvienas turi šiek tiek skirtingas galimybes, kurias apžvalgininkas galėjo pasirinkti. Čia NLP yra labai naudingas. Galite nuskaityti tekstą, rasti dažniausiai pasitaikančias frazes ir jas suskaičiuoti.
+Šis `Tag` stulpelis kelia problemų, nes jame pateiktas sąrašas (tekstiniu formatu) saugomas stulpelyje. Deja, šio stulpelio poskyrių tvarka ir skaičius ne visada vienodi. Žmogui sunku nustatyti, kurios frazės yra svarbios, nes yra 515 000 eilučių ir 1427 viešbučiai, o kiekvienam jų recenzentai galėjo pasirinkti šiek tiek skirtingus variantus. Čia atsiskleidžia NLP privalumai. Galite peržiūrėti tekstą, rasti dažniausiai pasitaikančias frazes ir suskaičiuoti jų dažnį.
 
-Deja, mūsų nedomina pavieniai žodžiai, o kelių žodžių frazės (pvz., *Verslo kelionė*). Kelių žodžių dažnio paskirstymo algoritmas tokiam dideliam duomenų kiekiui (6762646 žodžių) galėtų užtrukti nepaprastai daug laiko, tačiau, nepažvelgus į duomenis, atrodo, kad tai būtina. Čia naudinga duomenų tyrimo analizė, nes jau matėte žymių pavyzdį, pvz., `[' Verslo kelionė  ', ' Vienišas keliautojas ', ' Vienvietis kambarys ', ' Praleido 5 naktis ', ' Pateikta iš mobiliojo įrenginio ']`, galite pradėti klausti, ar įmanoma labai sumažinti apdorojimo apimtį. Laimei, tai įmanoma - bet pirmiausia reikia atlikti keletą žingsnių, kad nustatytumėte svarbias žymas.
+Deja, mus domina ne pavieniai žodžiai, o kelių žodžių frazės (pvz., *Verslo kelionė*). Tokio didelio duomenų kiekio kelių žodžių dažnių pasiskirstymo skaičiavimo algoritmas (6 762 646 žodžiai) galėtų veikti nepaprastai ilgai, tad iš pirmo žvilgsnio atrodytų, jog tokių sąnaudų neišvengsite. Čia praverčia tiriamoji duomenų analizė: jau matėte tokių žymų pavyzdžių kaip `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , todėl galite pradėti svarstyti, ar įmanoma gerokai sumažinti apdorojamų duomenų kiekį. Laimei, įmanoma, bet pirmiausia turite atlikti kelis veiksmus, kad nustatytumėte, kurios žymos jus domina.
 
 ### Žymų filtravimas
 
-Prisiminkite, kad duomenų rinkinio tikslas yra pridėti sentimentus ir stulpelius, kurie padės pasirinkti geriausią viešbutį (sau arba galbūt klientui, kuris prašo sukurti viešbučių rekomendacijų botą). Turite savęs paklausti, ar žymos yra naudingos galutiniame duomenų rinkinyje. Štai viena interpretacija (jei duomenų rinkinys būtų reikalingas kitais tikslais, skirtingos žymos galėtų būti įtrauktos/neįtrauktos):
+Atminkite, kad duomenų rinkinio tikslas – pridėti sentimentų ir stulpelių, kurie padėtų išsirinkti geriausią viešbutį (sau arba galbūt klientui, kuriam kuriate viešbučių rekomendavimo robotą). Turite apsvarstyti, ar žymos bus naudingos galutiniame duomenų rinkinyje. Štai viena interpretacija (jei duomenų rinkinio prireiktų kitiems tikslams, būtų galima palikti kitokias žymas/ir neįtraukti į atranką):
 
-1. Kelionės tipas yra svarbus ir turėtų likti
-2. Svečio grupės tipas yra svarbus ir turėtų likti
-3. Kambario, apartamentų ar studijos tipas, kuriame svečias apsistojo, yra nesvarbus (visi viešbučiai turi iš esmės tuos pačius kambarius)
-4. Įrenginys, iš kurio pateikta apžvalga, yra nesvarbus
-5. Naktų, kurias apžvalgininkas praleido, skaičius *galėtų* būti svarbus, jei ilgesnės viešnagės būtų susijusios su viešbučio patikimu, tačiau tai abejotina ir greičiausiai nesvarbu
+1. Kelionės tipas yra svarbus, todėl šią žymą reikėtų palikti
+2. Svečių grupės tipas yra svarbus, todėl šią žymą reikėtų palikti
+3. Kambario, apartamentų ar studijos, kurioje svečias apsistojo, tipas nėra svarbus (visuose viešbučiuose kambariai iš esmės vienodi)
+4. Įrenginys, kuriuo pateiktas atsiliepimas, nėra svarbus
+5. Naktų, kurias recenzentas apsistojo, skaičius *galėtų* būti svarbus, jei ilgesnį apsistojimą sietumėte su didesniu pasitenkinimu viešbučiu, tačiau tai būtų pernelyg drąsi prielaida ir greičiausiai nesvarbu
 
-Apibendrinant, **palikite 2 žymų tipus ir pašalinkite kitus**.
+Apibendrinant, **palikite dviejų rūšių žymas, o kitas pašalinkite**.
 
-Pirmiausia, nenorite skaičiuoti žymų, kol jos nėra geresniame formate, todėl reikia pašalinti kvadratinius skliaustus ir kabutes. Tai galite padaryti keliais būdais, tačiau norite greičiausio, nes apdoroti daug duomenų gali užtrukti ilgai. Laimei, pandas turi paprastą būdą atlikti kiekvieną iš šių žingsnių.
+Pirmiausia nereikėtų skaičiuoti žymų, kol jos nėra tinkamai suformatuotos, todėl reikia pašalinti laužtinius skliaustus ir kabutes. Tai galima padaryti keliais būdais, tačiau rinkitės greičiausią, nes didelio duomenų kiekio apdorojimas gali užtrukti. Laimei, pandas leidžia lengvai atlikti kiekvieną iš šių veiksmų.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Kiekviena žyma tampa panaši į: `Verslo kelionė, Vienišas keliautojas, Vienvietis kambarys, Praleido 5 naktis, Pateikta iš mobiliojo įrenginio`. 
+Kiekviena žyma atrodys maždaug taip: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Tada susiduriame su problema. Kai kurios apžvalgos arba eilutės turi 5 stulpelius, kai kurios 3, kai kurios 6. Tai yra duomenų rinkinio kūrimo rezultatas ir sunku ištaisyti. Norite gauti kiekvienos frazės dažnio skaičių, tačiau jos yra skirtingoje tvarkoje kiekvienoje apžvalgoje, todėl skaičiavimas gali būti netikslus, o viešbutis gali negauti žymos, kurios jis nusipelnė.
+Toliau susiduriame su problema. Kai kuriuose atsiliepimuose, arba eilutėse, yra 5 stulpeliai, kai kuriuose – 3, o kituose – 6. Taip yra dėl to, kaip buvo sukurtas duomenų rinkinys, ir tai sunku ištaisyti. Norite suskaičiuoti kiekvienos frazės dažnį, tačiau kiekviename atsiliepime jos išdėstytos skirtinga tvarka, todėl rezultatas gali būti netikslus, o viešbučiui gali būti nepriskirta jam priklausanti žyma.
 
-Vietoj to, pasinaudosite skirtinga tvarka savo naudai, nes kiekviena žyma yra kelių žodžių, bet taip pat atskirta kableliu! Paprasčiausias būdas tai padaryti yra sukurti 6 laikinus stulpelius, kuriuose kiekviena žyma įterpiama į stulpelį, atitinkantį jos tvarką žymoje. Tada galite sujungti 6 stulpelius į vieną didelį stulpelį ir paleisti `value_counts()` metodą ant gauto stulpelio. Atspausdinus, pamatysite, kad buvo 2428 unikalios žymos. Štai nedidelis pavyzdys:
+Vietoj to pasinaudosite skirtinga tvarka, nes kiekviena žyma sudaryta iš kelių žodžių ir atskirta kableliu! Paprasčiausia sukurti 6 laikinuosius stulpelius ir į kiekvieną įterpti žymą pagal jos eilės numerį. Tada galite sujungti 6 stulpelius į vieną didelį stulpelį ir pritaikyti `value_counts()` metodą gautam stulpeliui. Išspausdinę rezultatą pamatysite, kad yra 2428 unikalios žymos. Štai nedidelis pavyzdys:
 
-| Žyma                           | Skaičius |
-| ------------------------------ | -------- |
-| Laisvalaikio kelionė           | 417778   |
-| Pateikta iš mobiliojo įrenginio| 307640   |
-| Pora                           | 252294   |
-| Praleido 1 naktį               | 193645   |
-| Praleido 2 naktis              | 133937   |
-| Vienišas keliautojas           | 108545   |
-| Praleido 3 naktis              | 95821    |
-| Verslo kelionė                 | 82939    |
-| Grupė                          | 65392    |
-| Šeima su mažais vaikais        | 61015    |
-| Praleido 4 naktis              | 47817    |
-| Dvivietis kambarys             | 35207    |
-| Standartinis dvivietis kambarys| 32248    |
-| Aukštesnės klasės dvivietis kambarys | 31393 |
-| Šeima su vyresniais vaikais    | 26349    |
-| Prabangus dvivietis kambarys   | 24823    |
-| Dvivietis arba dvynis kambarys | 22393    |
-| Praleido 5 naktis              | 20845    |
-| Standartinis dvivietis arba dvynis kambarys | 17483 |
-| Klasikinis dvivietis kambarys  | 16989    |
-| Aukštesnės klasės dvivietis arba dvynis kambarys | 13570 |
-| 2 kambariai                    | 12393    |
+| Žyma                            | Skaičius  |
+| ------------------------------ | ------ |
+| Poilsinė kelionė                   | 417778 |
+| Pateikta iš mobiliojo įrenginio | 307640 |
+| Pora                         | 252294 |
+| Apsistojo 1 nakčiai                 | 193645 |
+| Apsistojo 2 naktims                | 133937 |
+| Keliavo vienas                  | 108545 |
+| Apsistojo 3 naktims                | 95821  |
+| Verslo kelionė                  | 82939  |
+| Grupė                          | 65392  |
+| Šeima su mažais vaikais     | 61015  |
+| Apsistojo 4 naktims                | 47817  |
+| Dvivietis kambarys                    | 35207  |
+| Standartinis dvivietis kambarys           | 32248  |
+| Geresnysis dvivietis kambarys           | 31393  |
+| Šeima su vyresniais vaikais     | 26349  |
+| Liukso klasės dvivietis kambarys             | 24823  |
+| Dvivietis kambarys su viena arba dviem lovomis            | 22393  |
+| Apsistojo 5 naktims                | 20845  |
+| Standartinis dvivietis kambarys su viena arba dviem lovomis   | 17483  |
+| Klasikinis dvivietis kambarys            | 16989  |
+| Geresnysis dvivietis kambarys su viena arba dviem lovomis   | 13570  |
+| 2 kambariai                        | 12393  |
 
-Kai kurios dažnos žymos, pvz., `Pateikta iš mobiliojo įrenginio`, mums nėra naudingos, todėl gali būti protinga jas pašalinti prieš skaičiuojant frazių pasikartojimą, tačiau tai yra tokia greita operacija, kad galite jas palikti ir ignoruoti.
+Kai kurios dažnos žymos, pavyzdžiui, `Submitted from a mobile device` mums nenaudingos, todėl būtų protinga jas pašalinti prieš skaičiuojant frazių dažnį. Tačiau tai atliekama taip greitai, kad galite jas palikti ir tiesiog nepaisyti.
 
-### Viešnagės trukmės žymų pašalinimas
+### Apsistojimo trukmės žymų pašalinimas
 
-Šių žymų pašalinimas yra pirmas žingsnis, jis šiek tiek sumažina bendrą žymų skaičių, kurį reikia apsvarstyti. Atkreipkite dėmesį, kad jų nepašalinate iš duomenų rinkinio, tiesiog nusprendžiate jų neįtraukti į apžvalgų duomenų rinkinio skaičiavimus.
+Šių žymų pašalinimas yra pirmasis žingsnis, kuris šiek tiek sumažina nagrinėtinų žymų skaičių. Atkreipkite dėmesį, kad jų nešalinate iš duomenų rinkinio, o tik nusprendžiate nelaikyti jų reikšmėmis, kurių dažnį reikia skaičiuoti/atsiliepimų duomenų rinkinyje.
 
-| Viešnagės trukmė | Skaičius |
-| ---------------- | -------- |
-| Praleido 1 naktį | 193645   |
-| Praleido 2 naktis| 133937   |
-| Praleido 3 naktis| 95821    |
-| Praleido 4 naktis| 47817    |
-| Praleido 5 naktis| 20845    |
-| Praleido 6 naktis| 9776     |
-| Praleido 7 naktis| 7399     |
-| Praleido 8 naktis| 2502     |
-| Praleido 9 naktis| 1293     |
-| ...              | ...      |
+| Apsistojimo trukmė   | Skaičius  |
+| ---------------- | ------ |
+| Apsistojo 1 nakčiai   | 193645 |
+| Apsistojo 2 naktims | 133937 |
+| Apsistojo 3 naktims  | 95821  |
+| Apsistojo 4 naktims | 47817  |
+| Apsistojo 5 naktims  | 20845  |
+| Apsistojo 6 naktims | 9776   |
+| Apsistojo 7 naktims  | 7399   |
+| Apsistojo 8 naktims | 2502   |
+| Apsistojo 9 naktims  | 1293   |
+| ...              | ...    |
 
-Yra didelė kambarių, apartamentų, studijų, butų ir pan. įvairovė. Jie visi reiškia maždaug tą patį ir nėra svarbūs jums, todėl pašalinkite juos iš svarstymo.
+Yra daugybė kambarių, apartamentų, studijų, butų ir panašių variantų. Visi jie reiškia maždaug tą patį ir jums nėra svarbūs, todėl neįtraukite jų į nagrinėjimą.
 
-| Kambario tipas                | Skaičius |
-| ----------------------------- | -------- |
-| Dvivietis kambarys            | 35207    |
-| Standartinis dvivietis kambarys| 32248    |
-| Aukštesnės klasės dvivietis kambarys | 31393 |
-| Prabangus dvivietis kambarys  | 24823    |
-| Dvivietis arba dvynis kambarys| 22393    |
-| Standartinis dvivietis arba dvynis kambarys | 17483 |
-| Klasikinis dvivietis kambarys | 16989    |
-| Aukštesnės klasės dvivietis arba dvynis kambarys | 13570 |
+| Kambario tipas                  | Skaičius |
+| ----------------------------- | ----- |
+| Dvivietis kambarys                   | 35207 |
+| Standartinis dvivietis kambarys         | 32248 |
+| Geresnysis dvivietis kambarys          | 31393 |
+| Liukso klasės dvivietis kambarys           | 24823 |
+| Dvivietis kambarys su viena arba dviem lovomis           | 22393 |
+| Standartinis dvivietis kambarys su viena arba dviem lovomis | 17483 |
+| Klasikinis dvivietis kambarys           | 16989 |
+| Geresnysis dvivietis kambarys su viena arba dviem lovomis | 13570 |
 
-Galiausiai, ir tai yra malonu (nes tam nereikėjo daug apdorojimo), liksite su šiomis *naudingomis* žymomis:
+Galiausiai, ir tai džiugina, (nes apdoroti reikėjo visai nedaug,), liks šios *naudingos* žymos:
 
-| Žyma                                         | Skaičius |
-| -------------------------------------------- | -------- |
-| Laisvalaikio kelionė                         | 417778   |
-| Pora                                         | 252294   |
-| Vienišas keliautojas                         | 108545   |
-| Verslo kelionė                               | 82939    |
-| Grupė (sujungta su Keliautojai su draugais)  | 67535    |
-| Šeima su mažais vaikais                      | 61015    |
-| Šeima su vyresniais vaikais                  | 26349    |
-| Su augintiniu                                | 1405     |
+| Žyma                                           | Skaičius  |
+| --------------------------------------------- | ------ |
+| Poilsinė kelionė                                  | 417778 |
+| Pora                                        | 252294 |
+| Keliavo vienas                                | 108545 |
+| Verslo kelionė                                 | 82939  |
+| Grupė (kartu su žyma „Keliavo su draugais“) | 67535  |
+| Šeima su mažais vaikais                    | 61015  |
+| Šeima su vyresniais vaikais                   | 26349  |
+| Su augintiniu                                   | 1405   |
 
-Galite teigti, kad `Keliautojai su draugais` yra tas pats kaip `Grupė`, ir būtų teisinga juos sujungti, kaip parodyta aukščiau. Kodas, skirtas tinkamoms žymoms identifikuoti, yra [Tags notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Galima teigti, kad `Travellers with friends` yra tas pats, kas `Group` daugmaž, ir būtų pagrįsta šias dvi žymas sujungti, kaip parodyta pirmiau. Tinkamoms žymoms nustatyti skirtas kodas pateiktas [nešiojamojoje knygoje „Tags“](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Paskutinis žingsnis yra sukurti naujus stulpelius kiekvienai iš šių žymų. Tada, kiekvienai apžvalgos eilutei, jei `Tag` stulpelis atitinka vieną iš naujų stulpelių, pridėkite 1, jei ne, pridėkite 0. Galutinis rezultatas bus skaičius, kiek apžvalgininkų pasirinko šį viešbutį (bendrai) verslo ar laisvalaikio kelionei, arba, pavyzdžiui, su augintiniu, ir tai yra naudinga informacija rekomenduojant viešbutį.
+Paskutinis žingsnis – sukurti naujus stulpelius kiekvienai iš šių žymų. Tada kiekvienoje atsiliepimo eilutėje, jei `Tag` stulpelio reikšmė atitinka vieną iš naujų stulpelių, įrašykite 1, o jei ne – 0. Rezultatas parodys, kiek recenzentų pasirinko šį viešbutį (apibendrintai) pavyzdžiui, verslo ar poilsinei kelionei arba kelionei su augintiniu; ši informacija naudinga rekomenduojant viešbutį.
 
 ```python
 # Process the Tags into new columns
@@ -223,12 +223,12 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Išsaugokite savo failą
+### Išsaugokite failą
 
-Galiausiai, išsaugokite duomenų rinkinį dabartinėje būsenoje su nauju pavadinimu.
+Galiausiai išsaugokite dabartinį duomenų rinkinį nauju pavadinimu.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
@@ -237,11 +237,11 @@ df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 
 ## Sentimentų analizės operacijos
 
-Šiame paskutiniame skyriuje pritaikysite sentimentų analizę apžvalgų stulpeliams ir išsaugosite rezultatus duomenų rinkinyje.
+Šiame paskutiniame skyriuje atliksite atsiliepimų stulpelių sentimentų analizę ir išsaugosite rezultatus duomenų rinkinyje.
 
-## Užduotis: įkelkite ir išsaugokite filtruotus duomenis
+## Pratimas: įkelkite ir išsaugokite filtruotus duomenis
 
-Atkreipkite dėmesį, kad dabar įkeliate filtruotą duomenų rinkinį, kuris buvo išsaugotas ankstesniame skyriuje, **ne** originalų duomenų rinkinį.
+Atkreipkite dėmesį, kad dabar įkeliate filtruotą duomenų rinkinį, išsaugotą ankstesniame skyriuje, **o ne** pradinį duomenų rinkinį.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Stop žodžių pašalinimas
+### Stabdymo žodžių pašalinimas
 
-Jei atliktumėte sentimentų analizę neigiamų ir teigiamų apžvalgų stulpeliams, tai galėtų užtrukti ilgai. Testuota galingame nešiojamame kompiuteryje su greitu procesoriumi, tai užtruko 12–14 minučių, priklausomai nuo to, kuri sentimentų biblioteka buvo naudojama. Tai yra (santykinai) ilgas laikas, todėl verta ištirti, ar tai galima pagreitinti. 
+Jei atliktumėte neigiamų ir teigiamų atsiliepimų stulpelių sentimentų analizę, tai galėtų užtrukti ilgai. Bandymas galingame bandomajame nešiojamajame kompiuteryje su sparčiu procesoriumi, priklausomai nuo naudojamos sentimentų analizės bibliotekos, truko 12–14 minučių. Tai (palyginti) ilgai, todėl verta išsiaiškinti, ar šį procesą galima paspartinti. 
 
-Stop žodžių, arba dažnų anglų kalbos žodžių, kurie nekeičia sakinio sentimentų, pašalinimas yra pirmas žingsnis. Pašalinus juos, sentimentų analizė turėtų vykti greičiau, tačiau nebūti mažiau tiksli (nes stop žodžiai sentimentų nekeičia, tačiau jie sulėtina analizę). 
+Pirmasis žingsnis – pašalinti stabdymo žodžius, arba dažnus anglų kalbos žodžius, kurie nekeičia sakinio sentimento. Juos pašalinus, sentimentų analizė turėtų vykti greičiau ir neprarasti tikslumo, (nes stabdymo žodžiai neturi įtakos sentimentui, bet lėtina analizę). 
 
-Ilgiausia neigiama apžvalga buvo 395 žodžių, tačiau pašalinus stop žodžius, ji tapo 195 žodžių.
+Ilgiausiame neigiamame atsiliepime buvo 395 žodžiai, o pašalinus stabdymo žodžius liko 195 žodžiai.
 
-Stop žodžių pašalinimas taip pat yra greita operacija, pašalinus stop žodžius iš 2 apžvalgų stulpelių per 515 000 eilučių, tai užtruko 3,3 sekundės testavimo įrenginyje. Tai galėtų užtrukti šiek tiek daugiau ar mažiau laiko, priklausomai nuo jūsų įrenginio procesoriaus greičio, RAM, ar turite SSD, ir kitų veiksnių. Operacijos santykinis trumpumas reiškia, kad jei tai pagerina sentimentų analizės laiką, verta tai atlikti.
+Stabdymo žodžių šalinimas taip pat atliekamas greitai: bandomajame įrenginyje iš dviejų atsiliepimų stulpelių, apimančių 515 000 eilučių, jie pašalinti per 3,3 sekundės. Priklausomai nuo jūsų įrenginio procesoriaus spartos, RAM kiekio, ar naudojate SSD ir kitų veiksnių, tai gali užtrukti šiek tiek trumpiau arba ilgiau. Kadangi ši operacija trumpa, ją verta atlikti, jei ji paspartina sentimentų analizę.
 
 ```python
 from nltk.corpus import stopwords
@@ -294,10 +294,11 @@ df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 
 ### Sentimentų analizės atlikimas
 
-Dabar turėtumėte apskaičiuoti sentimentų analizę tiek neigiamų, tiek teigiamų apžvalgų stulpeliams ir išsaugoti rezultatą 2 naujuose stulpeliuose. Sentimentų testas bus palyginti jį su apžvalgininko įvertinimu už tą pačią apžvalgą. Pavyzdžiui, jei sentimentų analizė mano, kad neigiama apžvalga turėjo sentimentą 1 (labai teigiamas sentimentas) ir
-NLTK siūlo įvairius sentimentų analizės įrankius, kuriuos galite išbandyti ir pakeisti, kad pamatytumėte, ar sentimentų analizė yra tikslesnė ar mažiau tiksli. Čia naudojama VADER sentimentų analizė.
+Dabar turėtumėte apskaičiuoti abiejų teigiamų ir neigiamų atsiliepimų stulpelių sentimentus ir išsaugoti rezultatus 2 naujuose stulpeliuose. Sentimento rezultatus reikėtų palyginti su to paties atsiliepimo recenzento įverčiu. Pavyzdžiui, jei analizatorius mano, kad neigiamo atsiliepimo sentimentas yra 1 (itin teigiamas sentimentas) o teigiamo atsiliepimo sentimentas taip pat yra 1, tačiau recenzentas viešbučiui skyrė mažiausią galimą įvertį, vadinasi, atsiliepimo tekstas neatitinka įverčio arba sentimentų analizatorius neteisingai nustatė sentimentą. Kai kurie sentimentų įverčiai neišvengiamai bus visiškai klaidingi, ir dažnai tam bus paaiškinimas: pavyzdžiui, atsiliepimas gali būti itin sarkastiškas („Žinoma, man LABAI PATIKO miegoti kambaryje be šildymo“), o sentimentų analizatorius jį palaikys teigiamu, nors žmogus suprastų, kad tai sarkazmas. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, 2014 m. birželis.
+NLTK pateikia įvairių sentimentų analizatorių, su kuriais galite mokytis; galite juos keisti ir palyginti, ar sentimentai nustatomi daugiau ar mažiau tiksliai. Čia naudojama VADER sentimentų analizė.
+
+> Hutto, C.J. ir Gilbert, E.E. (2014). VADER: taupus taisyklėmis pagrįstas socialinių tinklų tekstų nuotaikų analizės modelis. Aštuntoji tarptautinė tinklaraščių ir socialinės medijos konferencija (ICWSM-14). Ann Arbor, MI, 2014 m. birželį.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Vėliau, kai būsite pasiruošę skaičiuoti sentimentus savo programoje, galite juos pritaikyti kiekvienai apžvalgai taip:
+Vėliau programoje, kai būsite pasirengę apskaičiuoti nuotaiką, galite tai pritaikyti kiekvienai apžvalgai taip:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Tai užtrunka maždaug 120 sekundžių mano kompiuteryje, tačiau laikas gali skirtis priklausomai nuo kompiuterio. Jei norite išspausdinti rezultatus ir patikrinti, ar sentimentai atitinka apžvalgą:
+Mano kompiuteryje tai užtrunka maždaug 120 sekundžių, tačiau kiekviename kompiuteryje trukmė skirsis. Jei norite išspausdinti rezultatus ir patikrinti, ar nuotaika atitinka apžvalgą:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Paskutinis dalykas, kurį reikia padaryti su failu prieš naudojant jį iššūkyje, yra jį išsaugoti! Taip pat turėtumėte apsvarstyti galimybę pertvarkyti visas naujas stulpelius, kad jie būtų patogesni naudoti (tai kosmetinis pakeitimas, skirtas žmogui).
+Paskutinis dalykas, kurį reikia padaryti su failu prieš naudojant jį iššūkyje, – išsaugoti jį! Taip pat turėtumėte apsvarstyti galimybę pertvarkyti visus naujus stulpelius, kad su jais būtų lengva dirbti (žmogui; tai tik kosmetinis pakeitimas).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Turėtumėte paleisti visą kodą iš [analizės užrašų knygelės](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (po to, kai paleidote [filtravimo užrašų knygelę](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), kad sugeneruotumėte Hotel_Reviews_Filtered.csv failą).
+Turėtumėte paleisti visą kodą [analizės užrašinėje](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (po to, kai paleidote [filtravimo užrašinę](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) kad sugeneruotumėte Hotel_Reviews_Filtered.csv failą).
 
-Apžvelkime žingsnius:
+Apibendrinant, veiksmai yra tokie:
 
-1. Originalus duomenų failas **Hotel_Reviews.csv** buvo analizuotas ankstesnėje pamokoje naudojant [tyrimo užrašų knygelę](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv buvo filtruotas naudojant [filtravimo užrašų knygelę](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), rezultatas - **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv buvo apdorotas naudojant [sentimentų analizės užrašų knygelę](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb), rezultatas - **Hotel_Reviews_NLP.csv**
-4. Naudokite Hotel_Reviews_NLP.csv NLP iššūkyje žemiau
+1. Pradinio duomenų rinkinio failas **Hotel_Reviews.csv** išnagrinėtas ankstesnėje pamokoje naudojant [duomenų tyrinėjimo užrašinę](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv failas filtruojamas naudojant [filtravimo užrašinę](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) taip gaunamas **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv failas apdorojamas naudojant [nuotaikų analizės užrašinę](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) taip gaunamas **Hotel_Reviews_NLP.csv**
+4. Naudokite Hotel_Reviews_NLP.csv toliau pateiktame NLP iššūkyje
 
-### Išvada
+### Išvados
 
-Pradėję turėjote duomenų rinkinį su stulpeliais ir duomenimis, tačiau ne visi jie buvo patikrinami ar naudojami. Jūs ištyrėte duomenis, išfiltravote nereikalingus, konvertavote žymes į naudingą informaciją, apskaičiavote savo vidurkius, pridėjote sentimentų stulpelius ir, tikėkimės, sužinojote įdomių dalykų apie natūralaus teksto apdorojimą.
+Pradžioje turėjote duomenų rinkinį su stulpeliais ir duomenimis, tačiau ne visus juos buvo galima patikrinti ar panaudoti. Išnagrinėjote duomenis, atmetėte nereikalingus, pavertėte žymas naudingais duomenimis, apskaičiavote savo vidurkius, pridėjote nuotaikų stulpelių ir, tikėkimės, sužinojote įdomių dalykų apie natūralios kalbos tekstų apdorojimą.
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ml/)
+## [Paskaitos pabaigos viktorina](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Iššūkis
 
-Dabar, kai jūsų duomenų rinkinys yra analizuotas sentimentų atžvilgiu, pabandykite pritaikyti strategijas, kurias išmokote šiame kurse (galbūt klasterizavimą?), kad nustatytumėte sentimentų tendencijas.
+Dabar, kai išanalizavote savo duomenų rinkinio nuotaikas, pažiūrėkite, ar galite pasitelkti šiame kurse išmoktas strategijas (galbūt grupavimą?) kad nustatytumėte su nuotaikomis susijusius dėsningumus. 
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Pereikite [šį mokymosi modulį](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott), kad sužinotumėte daugiau ir naudotumėte skirtingus įrankius sentimentų analizei tekste.
+Išbandykite [šį Learn modulį](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) kad sužinotumėte daugiau ir pasitelktumėte įvairius įrankius tekstų nuotaikoms tirti.
+## Užduotis 
 
-## Užduotis
-
-[Naudokite kitą duomenų rinkinį](assignment.md)
+[Išbandykite kitą duomenų rinkinį](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

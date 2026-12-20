@@ -1,16 +1,18 @@
-# Interviu su duomenų mokslininku
+# Pakalbinkite duomenų mokslininką
 
 ## Instrukcijos
 
-Jūsų įmonėje, vartotojų grupėje arba tarp draugų ar kolegų studentų pasikalbėkite su žmogumi, kuris profesionaliai dirba duomenų mokslininku. Parašykite trumpą rašinį (500 žodžių) apie jų kasdienes veiklas. Ar jie yra specialistai, ar dirba „pilno ciklo“ principu?
+Savo įmonėje, naudotojų grupėje arba tarp draugų ar bendramokslių pasikalbėkite su žmogumi, kuris profesionaliai dirba duomenų mokslininku. Parašykite trumpą darbą (500 žodžių) apie jų kasdienes užduotis. Ar jie yra specialistai, ar dirba „full stack“?
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai atlikta                                                                  | Tinkamai atlikta                                                  | Reikia patobulinimų   |
-| ---------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------- |
-|            | Pateiktas tinkamo ilgio rašinys su nurodytais šaltiniais, pateiktas .doc formatu | Rašinys prastai nurodytais šaltiniais arba trumpesnis nei reikalaujama | Rašinys nepateiktas  |
+| Kriterijai | Puikiai                                                                            | Patenkinamai                                                           | Reikia tobulinti     |
+| -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
+|          | Pateiktas tinkamo ilgio rašinys su nurodytais šaltiniais .doc faile | Rašinyje šaltiniai nurodyti netinkamai arba jis trumpesnis nei reikalaujama | Rašinys nepateiktas |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,17 +1,17 @@
-# အစားအသောက် အမျိုးအစား ခွဲခြားသူများ ၁
+# အစားအစာအမျိုးအစား ခွဲခြားကိရိယာများ ၁
 
-ဒီသင်ခန်းစာမှာ သင်ဟာ ယင်းအစားအသောက်အမျိုးအစားတွေနဲ့ပတ်သက်ပြီး ချိန်ညှိပြီး သန့်ရှင်းသော ဒေတာတစ်ခုကို မပြီးဆုံးခင်သင်ခန်းစာကနေ သိမ်းဆည်းထားတဲ့ ဒေတာ set ကိုအသုံးပြုပါမည်။
+ဤသင်ခန်းစာတွင်၊ အစားအစာအမျိုးအစားများအကြောင်း သန့်ရှင်းပြီး မညီမျှသောဒေတာများ ပါဝင်သည့် ယခင်သင်ခန်းစာမှ သိမ်းဆည်းထားသော ဒေတာအစုကို အသုံးပြုပါမည်။
 
-အဲဒီ dataset ကို အမျိုးအစားခွဲခြားသူမျိုးစုံနဲ့ သုံးပြီး _ပေးထားတဲ့ အစားအစာပစ္စည်း အုပ်စုတစ်ခုအပေါ်အခြေခံပြီး အမျိုးအစားခွဲခြားဖော်ထုတ်ခြင်း_ ပြုလုပ်မှာဖြစ်ပါတယ်။ ဒီအလုပ်လုပ်နေစဉ်အတွင်း အပိုင်းခွဲခြားလုပ်ငန်းများအတွက် algorithm တွေကို ဘယ်လိုအသုံးချနိုင်ကြောင်း အပိုများစွာ လေ့လာနိုင်မှာဖြစ်ပါတယ်။
+ဤဒေတာအစုကို အမျိုးအစားခွဲခြားကိရိယာ အမျိုးမျိုးနှင့် အသုံးပြုပြီး _ပါဝင်ပစ္စည်းအုပ်စုတစ်ခုအပေါ် အခြေခံ၍ သတ်မှတ်ထားသော အမျိုးသားအစားအစာအမျိုးအစားကို ခန့်မှန်းရန်_. ထိုသို့လုပ်ဆောင်ရင်း၊ အမျိုးအစားခွဲခြားခြင်းလုပ်ငန်းများအတွက် အယ်လ်ဂိုရစ်သမ်များကို မည်သို့အသုံးချနိုင်သည်ဆိုသည့် နည်းလမ်းအချို့အကြောင်း ပိုမိုလေ့လာရပါမည်။
 
-## [သင်ခန်းစာမတိုင်မီ စမ်းမေးပွဲ](https://ff-quizzes.netlify.app/en/ml/)
-# ပြင်ဆင်မှုပြုလုပ်ခြင်း
+## [သင်ခန်းစာမတိုင်မီ ဖြေဆိုရန် ဉာဏ်စမ်းမေးခွန်း](https://ff-quizzes.netlify.app/en/ml/quiz/21)
+# ပြင်ဆင်ခြင်း
 
-[သင်ခန်းစာ ၁](../1-Introduction/README.md) ပြီးဆုံးပြီးသားဖြစ်ကြောင်း သတ်မှတ်ပြီးသားဆိုထားပြီး၊ ဤသင်ခန်းစာလေးခုအတွက် root `/data` ဖိုလ်ဒါအတွင်း _cleaned_cuisines.csv_ ဖိုင်ရှိနေပြီးဖြစ်ကြောင်း သေချာစေပါ။
+သင် ပြီးမြောက်ခဲ့သည်ဟု ယူဆပါက [သင်ခန်းစာ ၁](../1-Introduction/README.md)ကို၊ _သန့်စင်ထားသော_cuisines.csv_ ဖိုင်သည် အမြစ် `/data` ဖိုင်တွဲထဲတွင် ရှိနေကြောင်း သေချာပါစေ။ ဤသင်ခန်းစာလေးခုအတွက် ဖြစ်သည်။
 
-## လေ့ကျင့်ခန်း - အမျိုးအစားခွဲခြားရန် ခန့်မှန်းခြင်း
+## လေ့ကျင့်ခန်း - အမျိုးသားအစားအစာအမျိုးအစားကို ခန့်မှန်းခြင်း
 
-1. ဒီသင်ခန်းစာ၏ _notebook.ipynb_ ဖိုလ်ဒါအတွင်းမှာ အဲဒီဖိုင်နဲ့ Pandas စာကြည့်တိုက်ကို တင်သွင်းပါ။
+1. ဤသင်ခန်းစာ၏ _notebook.ipynb_ ဖိုင်တွဲတွင် အဆိုပါဖိုင်ကို Pandas စာကြည့်တိုက်နှင့်အတူ ထည့်သွင်းပါ။
 
     ```python
     import pandas as pd
@@ -19,7 +19,7 @@
     cuisines_df.head()
     ```
 
-    ဒေတာဟာ ဒီလိုမျိုးပုံစံရှိပါတယ် -
+    ဒေတာများသည် အောက်ပါအတိုင်း ဖြစ်သည်-
 
 |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
 | --- | ---------- | ------- | ------ | -------- | ----- | ---------- | ----- | ------------ | ------- | -------- | --- | ------- | ----------- | ---------- | ----------------------- | ---- | ---- | --- | ----- | ------ | -------- |
@@ -30,24 +30,25 @@
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. ယခု အခြားစာကြည့်တိုက်များကို တင်သွင်းပါ။
+1. ယခု နောက်ထပ် စာကြည့်တိုက်များစွာကို ထည့်သွင်းပါ-
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. X နှင့် y ကို သင်ကြားရေးအတွက် နှစ်ခုသော dataframe များအဖြစ် ခွဲထုတ်ပါ။ `cuisine` ကို label အဖြစ်သတ်မှတ်နိုင်သည်။
+1. လေ့ကျင့်ရန်အတွက် X နှင့် y ကို သီးခြားဒေတာဖရိမ်နှစ်ခုအဖြစ် ခွဲပါ။ `cuisine` သည် အညွှန်းဒေတာဖရိမ် ဖြစ်နိုင်သည်။
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    ဒီလိုမျိုးရှိပါလိမ့်မယ် -
+    ၎င်းသည် အောက်ပါအတိုင်း ဖြစ်ပါမည်-
 
     ```output
     0    indian
@@ -58,14 +59,14 @@
     Name: cuisine, dtype: object
     ```
 
-1. `Unnamed: 0`နှင့် `cuisine` ကော်လံများကို `drop()` ဖြင့် ဖယ်ရှားပြီး training features အဖြစ် အခြားဒေတာများအား သိမ်းဆည်းပါ။
+1. ထို `Unnamed: 0` ကော်လံနှင့် `cuisine` ကော်လံကို ဖယ်ရှားပြီး၊ `drop()`ဟု အမည်ပေးပါ။ ကျန်ဒေတာများကို လေ့ကျင့်နိုင်သော အင်္ဂါရပ်များအဖြစ် သိမ်းဆည်းပါ-
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    သင့် features ဟာ ဒီလိုပုံစံရှိတော့မယ် -
+    သင့်အင်္ဂါရပ်များသည် အောက်ပါအတိုင်း ဖြစ်သည်-
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,116 +76,127 @@
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-ယခု သင့်မှာ သင်တန်းပေးဖို့ အဆင်သင့်ဖြစ်ပါပြီ။
+ယခု သင့်မော်ဒယ်ကို လေ့ကျင့်ရန် အသင့်ဖြစ်ပါပြီ!
 
-## သင့်အတွက် အမျိုးအစားခွဲခြားသူ ရွေးချယ်ခြင်း
+## အမျိုးအစားခွဲခြားကိရိယာကို ရွေးချယ်ခြင်း
 
-ဒေတာ သန့်ရှင်းပြီး သင်ကြားရန် ပြင်ဆင်ပြီး ဖြစ်တဲ့အခါ၊ အလုပ်အတွက် ဘယ် algorithm ကို သုံးမလဲ ဆိုတာဆုံးဖြတ်ရပါမယ်။
+ယခု သင့်ဒေတာသည် သန့်ရှင်းပြီး လေ့ကျင့်ရန် အသင့်ဖြစ်နေပြီဖြစ်သဖြင့် ဤလုပ်ငန်းအတွက် မည်သည့်အယ်လ်ဂိုရစ်သမ်ကို အသုံးပြုမည်ကို ဆုံးဖြတ်ရပါမည်။ 
 
-Scikit-learn ဟာ Classification ကို Supervised Learning အတွင်း ထည့်သွင်းပြီး၊ အဲဒီအုပ်စုမှာ သင်တွေ့နိုင်တဲ့ အမျိုးအစားလာလားဖြစ်စေ classification နည်းလမ်းမျိုးစုံကို ရှာတွေ့နိုင်ပါတယ်။ [အမျိုးမျိုး](https://scikit-learn.org/stable/supervised_learning.html) မှာ ရှိတာက ပထမကြည့်တဲ့အခါ စိတ်မချမ်းသာ ဖြစ်စေတတ်ပါတယ်။ အောက်ပါနည်းလမ်းများတွင် classification နည်းပညာများ ပါဝင်သည် -
+Scikit-learn တွင် အမျိုးအစားခွဲခြားခြင်းကို ကြီးကြပ်သင်ယူမှုအောက်တွင် အုပ်စုဖွဲ့ထားပြီး၊ ထိုအမျိုးအစားတွင် အမျိုးအစားခွဲရန် နည်းလမ်းများစွာကို တွေ့နိုင်ပါသည်။ [အမျိုးမျိုးအဖုံဖုံရှိမှု](https://scikit-learn.org/stable/supervised_learning.html) သည် ပထမမြင်ကွင်းတွင် အတော်ပင် ရှုပ်ထွေးစရာကောင်းသည်။ အောက်ပါနည်းလမ်းများအားလုံးတွင် အမျိုးအစားခွဲခြားနည်းစနစ်များ ပါဝင်သည်-
 
-- လိုင်းနီးယား မော်ဒယ်များ
-- Support Vector Machines
-- Stochastic Gradient Descent
-- အနီးဆုံးအိမ်နီးများ
-- Gaussian Processes
-- ဆုံးဖြတ်ရိုက်ပုံများ
-- Ensemble နည်းလမ်းများ (voting Classifier)
-- Multiclass နှင့် multioutput algorithm များ (multiclass နှင့် multilabel classification, multiclass-multioutput classification)
+- မျဉ်းဖြောင့်မော်ဒယ်များ
+- ပံ့ပိုးမှုဗက်တာစက်များ
+- စတոխတ်စတစ် ဂရက်ဒီယန့် လျော့ဆင်းမှု
+- အနီးဆုံးအိမ်နီးချင်းများ
+- ဂေါက်ရှန် လုပ်ငန်းစဉ်များ
+- ဆုံးဖြတ်ချက်သစ်ပင်များ
+- အစုဖွဲ့နည်းလမ်းများ (မဲပေးအမျိုးအစားခွဲခြားကိရိယာ)
+- အမျိုးအစားစုံနှင့် အထွက်စုံ အယ်လ်ဂိုရစ်သမ်များ (အမျိုးအစားစုံနှင့် အညွှန်းစုံ အမျိုးအစားခွဲခြားခြင်း၊ အမျိုးအစားစုံ-အထွက်စုံ အမျိုးအစားခွဲခြားခြင်း)
 
-> သင်ဟာ [နယူးရာလ်နက်ဝက်များဖြင့် ဒေတာပြုလုပ်ခြင်း](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification)ကိုပါ အသုံးပြုနိုင်သော်လည်း၊ ဒီသင်ခန်းစာ၏ ပတ်ဝန်းကျင်ဟာ အဲဒါနဲ့ မဟုတ်ပါ။
+> ဒေတာများကို အမျိုးအစားခွဲရန် [နျူရယ်ကွန်ရက်များကိုလည်း အသုံးပြုနိုင်သည်](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification)သို့သော် ၎င်းသည် ဤသင်ခန်းစာ၏ အကျယ်အဝန်းအပြင်ဘက်တွင် ရှိသည်။
 
-### ဘယ်အမျိုးအစားခွဲခြားသူကို ရွေးမလဲ?
+### မည်သည့်အမျိုးအစားခွဲခြားကိရိယာကို ရွေးချယ်သင့်သနည်း။
 
-ဒါဆို အမျိုးအစားခွဲခြားသူ ဘယ်အမျိုးကိုရွေးသင့်သလဲ? ပုံမှန်အားဖြင့် အမျိုးမျိုးကို တွန်းလှန် စမ်းသပ်ပြီး ရလဒ်ကောင်းလာလားကြည့်ရင် စမ်းသပ်နိုင်ပါတယ်။ Scikit-learn ဟာ [တပြိုင်နက်မှာ နှိုင်းယှဉ်ခြင်း](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) ကို dataset တစ်ခုကိုဖန်တီးပြီး နည်းလမ်းအချို့ (KNeighbors, SVC နှစ်မျိုး, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB နှင့် QuadraticDiscrinationAnalysis) နဲ့ အဆင်ပြေမှုကို မြင်ယောင် ပြထားပါတယ် -
+ထို့ကြောင့် မည်သည့်အမျိုးအစားခွဲခြားကိရိယာကို ရွေးချယ်သင့်သနည်း။ မကြာခဏဆိုသလို အများအပြားကို စမ်းသပ်ပြီး ရလဒ်ကောင်းတစ်ခုကို ရှာဖွေခြင်းသည် စမ်းသပ်ရန် နည်းလမ်းတစ်ခုဖြစ်သည်။ Scikit-learn တွင် ဖန်တီးထားသော ဒေတာအစုတစ်ခုအပေါ် [ဘေးချင်းယှဉ် နှိုင်းယှဉ်မှု](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) တစ်ခု ရှိပြီး KNeighbors၊ SVC နည်းလမ်းနှစ်မျိုး၊ GaussianProcessClassifier၊ DecisionTreeClassifier၊ RandomForestClassifier၊ MLPClassifier၊ AdaBoostClassifier၊ GaussianNB နှင့် QuadraticDiscrinationAnalysis တို့ကို နှိုင်းယှဉ်ကာ ရလဒ်များကို မြင်သာအောင် ပြသထားသည်- 
 
-![comparison of classifiers](../../../../translated_images/my/comparison.edfab56193a85e7f.webp)
-> Scikit-learn မှ အထောက်အထားစာတမ်းအတွင်း ဖန်တီးထားသော ပြဇာတ်များ ဖြစ်သည်။
+![အမျိုးအစားခွဲခြားကိရိယာများကို နှိုင်းယှဉ်ထားခြင်း](../../../../translated_images/my/comparison.edfab56193a85e7f.webp)
+> Scikit-learn ၏ စာရွက်စာတမ်းများမှ ဖန်တီးထားသော ပုံများ
 
-> AutoML က ဒီပြဿနာကို သွားရောက်ပြီး ဆန်းစစ်ကာ သင့်ဒေတာအတွက် အကောင်းဆုံး algorithm ကို ရွေးနိုင်စေပါတယ်။ [ဒီမှာ ကြိုးစားကြည့်ပါ](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML သည် ဤနှိုင်းယှဉ်မှုများကို cloud ပေါ်တွင် လုပ်ဆောင်ပေးခြင်းဖြင့် ဤပြဿနာကို လွယ်ကူစွာ ဖြေရှင်းပေးသည်။ သင့်ဒေတာအတွက် အကောင်းဆုံးအယ်လ်ဂိုရစ်သမ်ကို ရွေးချယ်နိုင်သည်။ ၎င်းကို [ဤနေရာတွင်](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### ပိုမိုကောင်းမွန်သောနည်းလမ်း
+### ပိုမိုကောင်းမွန်သော နည်းလမ်း
 
-လွဲမှားတွေးတာထက် ပိုကောင်းသောနည်းလမ်းကတော့ ဒီ [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott) ကို ဒင်းလိုက်ဒေါင်းလုတ် ယူပြီး အကြံဉာဏ်တွေကို လိုက်နာခြင်းဖြစ်ပါတယ်။ ဒီမှာ ကျွန်တော်တို့ multiclass ပြဿနာအတွက် ရွေးချယ်စရာ အတော်များများ ရှိကြောင်း တွေ့ရှိရပါသည်။
+ကျပန်းခန့်မှန်းခြင်းထက် ပိုမိုကောင်းမွန်သောနည်းလမ်းမှာ ဒေါင်းလုဒ်လုပ်နိုင်သည့် ဤစာရွက်ပေါ်ရှိ အကြံပြုချက်များကို လိုက်နာခြင်းဖြစ်သည်- [ML အကျဉ်းချုပ်စာရွက်](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)။ ဤနေရာတွင် ကျွန်ုပ်တို့၏ အမျိုးအစားစုံပြဿနာအတွက် ရွေးချယ်စရာအချို့ ရှိကြောင်း တွေ့ရှိရသည်-
 
-![cheatsheet for multiclass problems](../../../../translated_images/my/cheatsheet.07a475ea444d2223.webp)
-> Microsoft ၏ Algorithm Cheat Sheet မှ အစိတ်အပိုင်းတစ်ခုဖြစ်ပြီး multiclass classification အတွက် ရွေးချယ်နည်းများ ဖော်ပြထားသည်။
+![အမျိုးအစားစုံပြဿနာများအတွက် အကျဉ်းချုပ်စာရွက်](../../../../translated_images/my/cheatsheet.07a475ea444d2223.webp)
+> အမျိုးအစားစုံ အမျိုးအစားခွဲခြားမှုအတွက် ရွေးချယ်စရာများကို အသေးစိတ်ဖော်ပြထားသော Microsoft ၏ အယ်လ်ဂိုရစ်သမ် အကျဉ်းချုပ်စာရွက်မှ အပိုင်းတစ်ခု
 
-✅ ဒီ cheat sheet ကို ဒေါင်းလုဒ် ယူ၍ ပုံနှိပ်ထားပြီး နံရံပေါ်တွင် ပေါ်လာအောင် တပ်ထားပါ။
+✅ ဤအကျဉ်းချုပ်စာရွက်ကို ဒေါင်းလုဒ်လုပ်၊ ပုံနှိပ်ပြီး နံရံတွင် ချိတ်ဆွဲပါ!
 
-### အကြောင်းပြချက်များ
+### ဆင်ခြင်စဉ်းစားခြင်း
 
-ကြည့်ကြပါစို့ မတူညီသော လမ်းစဉ်များကို ငြင်းဆိုရာတွင် ကျွန်တော်တို့ ရှိတဲ့ကန့်သတ်ချက်များအရ -
+ကျွန်ုပ်တို့တွင်ရှိသော ကန့်သတ်ချက်များကို ထည့်သွင်းစဉ်းစားပြီး မတူညီသောနည်းလမ်းများကို ဆင်ခြင်ကြည့်ကြပါစို့-
 
-- **နယူးရာလ်နက်ဝက်များသည် များစွာကြီးလွန်းသည်**။ သန့်ရှင်းပြီး သေးငယ်သည့် dataset ဖြင့်၊ သင့်က နောက်ခံနက်ဘုတ်ဖြင့် ထည့်သင်ကြားခြင်း များ ပြုလုပ်နေသောကြောင့် Neural network များသည် အလေးမတင်နိုင်သည်။
-- **နှစ်သိမ့်အမျိုးအစား ခွဲခြားသူ မရှိပါ**။ နှစ်သိမ့် classifier မသုံးတော့သောကြောင့် one-vs-all ကို မသုံးပါ။
-- **Decision tree သို့မဟုတ် logistic regression ကောင်းကောင်းလည်ပတ်နိုင်သည်**။ Decision tree သို့မဟုတ် multiclass အချက်အလက်များအတွက် logistic regression အသုံးပြုနိုင်ပါတယ်။
-- **Multiclass Boosted Decision Trees သည် အခြားပြဿနာများဖြေရှင်းသည်**။ Multiclass boosted decision tree သည် ranking ကို ဖန်တီးရန် ဒီဇိုင်းပြုလုပ်သော nonparametric task များမှသာ အသုံးပြုသင့်သည်၊ သို့င်း ကျွန်ုပ်တို့အတွက် မသင့်တော်ပါ။
+- **နျူရယ်ကွန်ရက်များသည် အလွန်လေးလံသည်**. ကျွန်ုပ်တို့၏ ဒေတာအစုသည် သန့်ရှင်းသော်လည်း အနည်းငယ်သာရှိပြီး၊ notebook များမှတစ်ဆင့် လေ့ကျင့်မှုကို ဒေသတွင်းတွင် လုပ်ဆောင်နေသောကြောင့် ဤလုပ်ငန်းအတွက် နျူရယ်ကွန်ရက်များသည် အလွန်ကြီးလေးလွန်းသည်။
+- **အတန်းနှစ်ခုခွဲ အမျိုးအစားခွဲခြားကိရိယာတစ်ခုတွင် အမျိုးအစားစုံနည်းဗျူဟာ လိုအပ်သည်**. အစားအစာအမျိုးအစားတစ်ခုစီကို ကျန်အမျိုးအစားအားလုံးနှင့် ယှဉ်၍ ဒွိအမျိုးအစားခွဲခြားကိရိယာတစ်ခု လေ့ကျင့်ရန် one-vs-rest ကို အသုံးပြုနိုင်သည်။
+- **ဆုံးဖြတ်ချက်သစ်ပင် သို့မဟုတ် လော့ဂျစ်တစ် ရီဂရက်ရှင်းကို အသုံးပြုနိုင်သည်**. အမျိုးအစားစုံဒေတာအတွက် ဆုံးဖြတ်ချက်သစ်ပင်တစ်ခု သို့မဟုတ် လော့ဂျစ်တစ် ရီဂရက်ရှင်းကို အသုံးပြုနိုင်သည်။ 
+- **အမျိုးအစားစုံ Boosted Decision Trees သည် မတူညီသောပြဿနာကို ဖြေရှင်းသည်**. အမျိုးအစားစုံ boosted decision tree သည် အဆင့်သတ်မှတ်ချက်များ ဖန်တီးရန် ရည်ရွယ်ထားသော လုပ်ငန်းများကဲ့သို့ ပါရာမီတာမသတ်မှတ်ထားသော လုပ်ငန်းများအတွက် အသင့်တော်ဆုံးဖြစ်သောကြောင့် ကျွန်ုပ်တို့အတွက် အသုံးမဝင်ပါ။
 
-### Scikit-learn ကို အသုံးပြုခြင်း
+### Scikit-learn ကို အသုံးပြုခြင်း 
 
-ကျွန်တော်တို့ Scikit-learn ကို ဒေတာအား စစ်တမ်းဖော်မြူဆောင်ရန် သုံးမှာ ဖြစ်သည်။ သို့သော် logistic regression တွင် Scikit-learn မှာ parameter များ များစွာ အသုံးပြုနိုင်ပါသည်။ [parameter များကြည့်ပါ](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression)။
+ကျွန်ုပ်တို့၏ဒေတာကို ခွဲခြမ်းစိတ်ဖြာရန် Scikit-learn ကို အသုံးပြုပါမည်။ သို့သော် Scikit-learn တွင် လော့ဂျစ်တစ် ရီဂရက်ရှင်းကို အသုံးပြုရန် နည်းလမ်းများစွာရှိသည်။ ပေးပို့ရမည့် [ပါရာမီတာများ](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-အဓိကအားဖြင့် အရေးကြီးသော parameter နှစ်ခုရှိသည် - `multi_class` နှင့် `solver` - တိုင်းတာပြီး Scikit-learn ကို logistic regression လုပ်ရန် တောင်းဆိုသည့်အခါ သတ်မှတ်ရမည်။ `multi_class` သည် မတူညီသော လုပ်ဆောင်ချက်တစ်ခု လုပ်ဆောင်ပြီး၊ solver သည် ဘယ် algorithm ကို သုံးမယ်ဆိုတာ သတ်မှတ်သည်။ အားလုံးသော solver များသည် `multi_class` အားလုံးနှင့် တွဲဖက် အသုံးပြုလို့ မရပါ။
+အမျိုးအစားစုံနည်းဗျူဟာတစ်ခုနှင့် `solver` တစ်ခုကို ရွေးချယ်ရပါမည်။ Scikit-learn ကို လော့ဂျစ်တစ် ရီဂရက်ရှင်း လုပ်ဆောင်ရန် တောင်းဆိုသည့်အခါတွင် ဖြစ်သည်။ solver သည် မော်ဒယ်ကို ကိုက်ညီအောင် ပြုလုပ်ရာ၌ အသုံးပြုမည့် အယ်လ်ဂိုရစ်သမ်ကို ဆုံးဖြတ်ပေးသည်။ `multi_class` ပါရာမီတာကို Scikit-learn 1.5 တွင် အသုံးမပြုတော့ရန် သတ်မှတ်ခဲ့ပြီး နောက်ပိုင်းတွင် ဖယ်ရှားခဲ့သည်။ ထို့ကြောင့် `OneVsRestClassifier` ကို အသုံးပြု၍ one-vs-rest နည်းဗျူဟာကို တိတိကျကျ ရွေးချယ်ပါမည်။
 
-စာရွက်စာတမ်းအရ၊ multiclass တွင်၊ သင်ကြားရေး algorithm သည် -
+စာရွက်စာတမ်းများအရ အမျိုးအစားစုံဖြစ်သည့်အခါ လေ့ကျင့်ရေးအယ်လ်ဂိုရစ်သမ်သည်-
 
-- `multi_class` ကို `ovr` သတ်မှတ်ထားလျှင် **one-vs-rest (OvR) စနစ်ကို အသုံးပြုသည်**
-- `multi_class` ကို `multinomial` သတ်မှတ်ထားလျှင် **cross-entropy loss ကို အသုံးပြုသည်**။ (လောလောဆယ် ‘lbfgs’, ‘sag’, ‘saga’ နဲ့ ‘newton-cg’ solver တွေရဲ့ အတွက်သာ `multinomial` ကို ထောက်ပံ့သည်)"
+- **one-vs-rest (OvR) ပုံစံကို အသုံးပြုသည်** အခါတွင် `LogisticRegression` ကို အတွင်းထည့်သုံးထားသည် [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html)။ ၎င်းသည် အတန်းတစ်ခုစီအတွက် ဒွိအမျိုးအစားခွဲခြားကိရိယာတစ်ခုစီကို လေ့ကျင့်ပေးပြီး `liblinear` solver ကို အသုံးပြုနိုင်စေသည်။ ထို solver သည် ဒွိအမျိုးအစားခွဲခြားမှုကိုသာ ပံ့ပိုးသည်။
+- **multinomial cross-entropy loss ကို အသုံးပြုသည်** အခါတွင် `LogisticRegression` ကို အမျိုးအစားစုံ အမျိုးအစားခွဲခြားမှုကို ပံ့ပိုးသည့် solver နှင့် တိုက်ရိုက်အသုံးပြုသည်။ ဥပမာ `lbfgs`, `sag`, `saga`သို့မဟုတ် `newton-cg`.
 
-> 🎓 'scheme' ဆိုတာဟာ 'ovr' (one-vs-rest) သို့မဟုတ် 'multinomial' ဖြစ်နိုင်သည်။ Logistic regression သည် ဒုတိယအချိုးချင်း classification အတွက် ရည်ရွယ်ထားပြီး၎င်းဖြင့် multiclass classification ပြဿနာများကို ပိုမိုကောင်းမွန်စွာ ဖြေရှင်းနိုင်စေရန် အဲဒီစနစ်တွေကို အသုံးပြုသည်။ [source](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 ဤနေရာရှိ 'ပုံစံ' သည် 'ovr' (one-vs-rest) သို့မဟုတ် 'multinomial' ဖြစ်နိုင်သည်။ လော့ဂျစ်တစ် ရီဂရက်ရှင်းသည် ဒွိအမျိုးအစားခွဲခြားမှုကို ပံ့ပိုးရန် အဓိက ဒီဇိုင်းထုတ်ထားသောကြောင့် ဤပုံစံများက အမျိုးအစားစုံ အမျိုးအစားခွဲခြားမှုလုပ်ငန်းများကို ပိုမိုကောင်းမွန်စွာ ကိုင်တွယ်နိုင်စေသည်။ [ရင်းမြစ်](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'solver' သည် optimization ပြဿနာတွင် အသုံးပြုသော algorithm ကို သတ်မှတ်ထားသည်။ [source](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 'solver' ကို “အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်သည့် ပြဿနာတွင် အသုံးပြုမည့် အယ်လ်ဂိုရစ်သမ်” ဟု သတ်မှတ်ထားသည်။ [ရင်းမြစ်](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn သည်  solver များသည် ကွာခြားသော ဒေတာဖွဲ့စည်းမှုအမျိုးအစားများကို မည်သို့ ကိုင်တွယ်သည်ဆိုတာကို ရှင်းပြရန် အောက်ပါ အတန်းဇယားကို ပေးထားသည်။
+ဒေတာဖွဲ့စည်းပုံ အမျိုးမျိုးကြောင့် ဖြစ်ပေါ်လာသော စိန်ခေါ်မှုများကို solver များက မည်သို့ကိုင်တွယ်သည်ကို ရှင်းပြရန် Scikit-learn တွင် ဤဇယားကို ဖော်ပြထားသည်-
 
-![solvers](../../../../translated_images/my/solvers.5fc648618529e627.webp)
+![solver များ](../../../../translated_images/my/solvers.5fc648618529e627.webp)
 
-## လေ့ကျင့်ခန်း - ဒေတာခွဲခြမ်းခြားခြင်း
+## လေ့ကျင့်ခန်း - ဒေတာကို ခွဲခြားခြင်း
 
-မကြာသေးခင် သင်ခန်းစာတစ်ခုမှာ logistic regression ကို သင်ယူခဲ့တာဖြစ်လို့ ပထမဆုံး သင်ကြားမှုအတွက် logistic regression ကို အဓိကထားပြီး စမ်းသပ်ပါ။
-`train_test_split()` ကို ခေါ်ဆို၍ သင်နှင့် စမ်းသပ် ဘားကိုခွဲပါ -
+ယခင်သင်ခန်းစာတစ်ခုတွင် လော့ဂျစ်တစ် ရီဂရက်ရှင်းအကြောင်း မကြာသေးမီက လေ့လာခဲ့သောကြောင့် ပထမဆုံးလေ့ကျင့်မှုစမ်းသပ်ချက်အတွက် ၎င်းကို အာရုံစိုက်နိုင်သည်။
+ခေါ်ဆိုခြင်းဖြင့် သင့်ဒေတာကို လေ့ကျင့်ရေးနှင့် စမ်းသပ်ရေးအုပ်စုများအဖြစ် ခွဲပါ `train_test_split()`၊ အတန်းအချိုးအစားများကို `stratify`ဖြင့် ထိန်းသိမ်းပါ။ ထို့နောက် SMOTE ကို လေ့ကျင့်ရေးဒေတာတွင်သာ အသုံးပြုပါ-
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## လေ့ကျင့်ခန်း - logistic regression ကို အသုံးပြုပါ
+စမ်းသပ်ဒေတာအစုကို ပြန်လည်နမူနာမယူပါနှင့်။ ၎င်းတွင် သဘာဝအတန်းဖြန့်ဝေမှုအတိုင်း မူရင်းဟင်းချက်နည်းများသာ ပါဝင်သင့်သည်။ မခွဲမီ SMOTE ကို အသုံးပြုခြင်းသည် လေ့ကျင့်ရေးနှင့် စမ်းသပ်ရေးဒေတာအစုများအကြား အချက်အလက်ပေါက်ကြားစေပြီး အကဲဖြတ်ရမှတ်များကို မမှန်မကန် မြှင့်တင်နိုင်သည်။
 
-မိမိသည် multiclass ဖြစ်သောကြောင့် ဘယ် _scheme_ ကို အသုံးပြုမလဲ၊ ဘယ် _solver_ ကို သတ်မှတ်မလဲ ဆိုတာ ရွေးဖို့လိုပါသည်။ LogisticRegression ကို multi_class ကို `ovr` နှင့် solver ကို **liblinear** သတ်မှတ်၍ သင်ကြားပါ။
+## လေ့ကျင့်ခန်း - လော့ဂျစ်တစ် ရီဂရက်ရှင်းကို အသုံးပြုခြင်း
 
-1. multi_class ကို `ovr` သတ်မှတ်ထားပြီး solver ကို `liblinear` သတ်မှတ်ထားသော logistic regression ကို ဖန်တီးပါ။
+အမျိုးအစားစုံဖြစ်သည့်အတွက် မည်သည့် _ပုံစံ_ ကို အသုံးပြုမည်၊ မည်သည့် _solver_ ကို သတ်မှတ်မည်ကို ရွေးချယ်ရန် လိုအပ်သည်။ LogisticRegression ကို OneVsRestClassifier အတွင်း ထည့်သွင်းပြီး **liblinear** solver ကို အသုံးပြု၍ လေ့ကျင့်ပါ။
+
+1. solver ကို သတ်မှတ်ထားသော one-vs-rest လော့ဂျစ်တစ် ရီဂရက်ရှင်းတစ်ခု ဖန်တီးပါ- `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ ပုံမှန်အားဖြင့်သတ်မှတ်ထားသော `lbfgs` ကဲ့သို့ အခြား solver ကို စမ်းသုံးကြည့်ပါ။
+    ✅ ကဲ့သို့သော အခြား solver တစ်ခုကို စမ်းကြည့်ပါ `lbfgs`၊ ၎င်းကို မကြာခဏ ပုံသေတန်ဖိုးအဖြစ် သတ်မှတ်ထားသည်
 
-    > မှတ်ချက် - လိုအပ်လျှင် Pandas ၏ [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) function အသုံးပြုပြီး ဒေတာကို တန်းစီချခြင်း။
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    တိကျမှုမှာ **၈၀% ကျော်** ဖြစ်ကြောင်း တွေ့နိုင်ပါသည်!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. ဒေတာ အတန်းတစ်ခု (#50) ကို စမ်းသပ်ကာ ဒီမော်ဒယ်က ဘယ်လို သွားမလဲ ကြည့်နိုင်ပါသည် -
+1. ဒေတာတစ်တန်းကို စမ်းသပ်ကြည့်ခြင်းဖြင့် ဤမော်ဒယ်ကို လက်တွေ့အသုံးပြုနေပုံကို မြင်နိုင်သည် (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    ရလဒ် ကို ဤသို့ ပြသသည် -
+    ရလဒ်ကို အောက်ပါအတိုင်း ထုတ်ပြထားသည်-
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ အတန်း အရေအတွက် ပြောင်းပြီး ရလဒ်တွေ စစ်ဆေးကြည့်ပါ။
-1. Digging deeper, you can check for the accuracy of this prediction:
+   ✅ အခြားတန်းနံပါတ်တစ်ခုကို စမ်းကြည့်ပြီး ရလဒ်များကို စစ်ဆေးပါ
+
+1. ပိုမိုနက်ရှိုင်းစွာ လေ့လာရန်၊ ဤခန့်မှန်းချက်၏ တိကျမှုကို စစ်ဆေးနိုင်သည်-
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,52 +208,52 @@ X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisine
     topPrediction.head()
     ```
 
-    The result is printed - Indian cuisine is its best guess, with good probability:
+    ရလဒ်ကို အောက်ပါအတိုင်း ထုတ်ပြထားသည်—ကိုရီးယားဟင်းလျာသည် ဖြစ်နိုင်ခြေကောင်းကောင်းဖြင့် ၎င်း၏ အကောင်းဆုံးခန့်မှန်းချက်ဖြစ်သည်-
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Can you explain why the model is pretty sure this is an Indian cuisine?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Get more detail by printing a classification report, as you did in the regression lessons:
+1. Regression သင်ခန်းစာများတွင် ပြုလုပ်ခဲ့သည့်အတိုင်း classification report ကို ထုတ်ပြခြင်းဖြင့် အသေးစိတ်အချက်အလက်များကို ရယူပါ-
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | တိကျမှု | ပြန်လည်ရယူနိုင်မှု | F1-score | နမူနာအရေအတွက် |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | တရုတ်      | 0.72      | 0.71   | 0.72     | 133     |
+    | အိန္ဒိယ       | 0.92      | 0.95   | 0.94     | 179     |
+    | ဂျပန်     | 0.62      | 0.68   | 0.65     | 96      |
+    | ကိုရီးယား       | 0.85      | 0.77   | 0.81     | 240     |
+    | ထိုင်း         | 0.70      | 0.77   | 0.73     | 87      |
+    | မှန်ကန်မှု     |           |        | 0.79     | 735     |
+    | macro ပျမ်းမျှ    | 0.76      | 0.78   | 0.77     | 735     |
+    | အလေးချိန်ပေးထားသော ပျမ်းမျှ | 0.80      | 0.79   | 0.79     | 735     |
 
-## 🚀Challenge
+## 🚀 စိန်ခေါ်မှု
 
-ဒီသင်ခန်းစာမှာ သင်ဟာ သန့်ရှင်းပြီးပြင်ဆင်ထားတဲ့ ဒေတာကို အသုံးပြုပြီး ပစ္စည်းများအခြေပြု၍ နိုင်ငံတစ်ကာစားနပ်ရိက္ခာမျိုးကို ခန့်မှန်းနိုင်တဲ့ စက်မှုသင်ယူမှု မော်ဒယ်ကို တည်ဆောက်ခဲ့ပါသည်။ Scikit-learn က ဒေတာကို သတ်မှတ်ဖော်ကြားဖို့ ပေးသည့် အမျိုးအစားများအတွက် ရွေးချယ်စရာများစွာကို အချိန်ယူဖတ်ရှုပါ။ 'solver' အယူအဆိုနောက်က အကြောင်းအရာကို ပိုမိုနက်နဲစွာ လေ့လာပါ။
+ဤသင်ခန်းစာတွင် ပါဝင်ပစ္စည်းအမျိုးမျိုးကို အခြေခံ၍ အမျိုးသားဟင်းလျာအမျိုးအစားကို ခန့်မှန်းနိုင်သည့် machine learning မော်ဒယ်တစ်ခု တည်ဆောက်ရန် သန့်စင်ထားသော ဒေတာကို အသုံးပြုခဲ့သည်။ ဒေတာကို အမျိုးအစားခွဲရန် Scikit-learn က ပံ့ပိုးပေးထားသော ရွေးချယ်စရာများစွာကို အချိန်ယူဖတ်ရှုလေ့လာပါ။ နောက်ကွယ်တွင် ဘာတွေဖြစ်ပျက်နေသည်ကို နားလည်ရန် 'solver' သဘောတရားကို ပိုမိုနက်ရှိုင်းစွာ လေ့လာပါ။
 
-## [စာသင်ခန်း နှောင်း အကြံပေး စစ်ဆေးမှု](https://ff-quizzes.netlify.app/en/ml/)
+## [သင်ခန်းစာပြီးနောက် စာမေးပွဲ](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
 ## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
 
-Logistic regression နောက်က ဖြစ်ပေါ်လာတဲ့ နည်းဗေဒများကို [ဒီသင်ခန်းစာ](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf) တွင် နည်းပိုမို နက်နဲစွာ လေ့လာပါ။
-## အလုပ်တာဝန်
+logistic regression ၏ နောက်ကွယ်ရှိ သင်္ချာအကြောင်းကို [ဤသင်ခန်းစာ](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## တာဝန်ပေးစာ 
 
-[Solvers များကို လေ့လာပါ](assignment.md)
+[solver များကို လေ့လာပါ](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ကန်တော့ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း စက်ရုပ်ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မှန်ကန်မှုမရှိမှုများ ဖြစ်ပေါ်နိုင်ပါသည်။ မူလစာရွက်စာတမ်းကို မူရင်းဘာသာစကားဖြင့်သာ တရားဝင်အရင်းအမြစ်အဖြစ် သတ်မှတ်ရန်လိုအပ်ပါသည်။ အရေးကြီးသောအချက်အလက်များအတွက် ကျွမ်းကျင်သော လူ့ဘာသာ ပြန်ဆိုမှုကို သုံးသင့်ပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုမှုကြောင့် ဖြစ်ပေါ်လာသော မနားမသာနားလည်မှုများ သို့မဟုတ် အဓိပ္ပာယ်မှားချက်များအတွက် ကျွန်ုပ်တို့ အာမခံမှု မရှိပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
