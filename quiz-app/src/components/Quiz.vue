@@ -125,7 +125,7 @@ export default {
       if (!answer || !this.current) return "";
       const options = this.current.answerOptions;
       const chosen = options[answer.chosen];
-      if (answer.correct) return `✓ ${chosen.answerText}`;
+      if (answer.correct) return `✓ ${quizCopy.correct} ${chosen.answerText}`;
       return `✗ ${quizCopy.incorrect}. ${quizCopy.correctAnswer}: ${options[answer.correctIndex].answerText}`;
     },
     feedbackClass() {
