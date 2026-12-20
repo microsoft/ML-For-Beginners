@@ -99,4 +99,77 @@ h3,
   display: flex;
   margin: 4px auto;
 }
+.progress {
+  text-align: center;
+  color: #5a6685;
+  margin: 0 0 8px;
+}
+.btn:disabled {
+  cursor: default;
+}
+.btn.is-correct {
+  background-color: #1f7a3f;
+}
+.btn.is-wrong {
+  background-color: #b3261e;
+}
+.btn.is-muted {
+  opacity: 0.45;
+}
+.feedback {
+  text-align: center;
+  font-weight: 600;
+  margin: 10px 0 0;
+}
+.feedback.ok {
+  color: #1f7a3f;
+}
+.feedback.bad {
+  color: #b3261e;
+}
+.feedback span {
+  display: block;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 12px;
+}
+.actions .btn {
+  width: auto;
+  min-width: 40%;
+}
+.results .score {
+  text-align: center;
+  font-weight: 600;
+}
+.review {
+  margin-top: 12px;
+}
+.review h3 {
+  margin-bottom: 6px;
+}
+.review ol {
+  padding-left: 1.4em;
+}
+.review li {
+  margin-bottom: 10px;
+}
+.review-question {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.review-answer {
+  margin: 0;
+}
+.review-wrong {
+  color: #b3261e;
+}
+.review-right {
+  color: #1f7a3f;
+}
 </style>
