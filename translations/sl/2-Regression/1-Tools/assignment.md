@@ -2,17 +2,19 @@
 
 ## Navodila
 
-Oglejte si [Linnerudov nabor podatkov](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) v Scikit-learn. Ta nabor podatkov ima več [ciljnih spremenljivk](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): 'Sestavljen je iz treh vadbenih (podatkovnih) in treh fizioloških (ciljnih) spremenljivk, zbranih pri dvajsetih moških srednjih let v fitnes klubu'.
+Oglejte si [nabor podatkov Linnerud](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) v Scikit-learn. Ta nabor podatkov ima več [ciljnih spremenljivk](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): »Sestavljajo ga trije vadbeni (podatki) in tri fiziološke (ciljne) spremenljivke, zbrane pri dvajsetih moških srednjih let v fitnesu.«
 
-Z lastnimi besedami opišite, kako ustvariti regresijski model, ki bi prikazal razmerje med obsegom pasu in številom opravljenih trebušnjakov. Enako naredite za ostale podatkovne točke v tem naboru podatkov.
+S svojimi besedami opišite, kako ustvariti regresijski model, ki bi prikazal povezavo med obsegom pasu in številom opravljenih trebušnjakov. Enako naredite za druge podatkovne točke v tem naboru podatkov.
 
-## Merila
+## Ocenjevalna lestvica
 
-| Merilo                        | Odlično                              | Zadostno                     | Potrebna izboljšava        |
-| ----------------------------- | ------------------------------------- | ---------------------------- | -------------------------- |
-| Oddaja opisnega odstavka      | Oddan je dobro napisan odstavek      | Oddanih je nekaj stavkov     | Opis ni priložen           |
+| Merila                       | Odlično                           | Ustrezno                      | Potrebno izboljšati          |
+| ------------------------------ | ----------------------------------- | ----------------------------- | -------------------------- |
+| Oddajte opisni odstavek | Oddan je dobro napisan odstavek | Oddanih je nekaj stavkov | Opis ni podan |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

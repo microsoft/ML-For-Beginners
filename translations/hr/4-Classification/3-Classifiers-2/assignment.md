@@ -1,16 +1,18 @@
-# Parametri u igri
+# Poigravanje parametrima
 
 ## Upute
 
-Postoji mnogo parametara koji su zadani prilikom rada s ovim klasifikatorima. Intellisense u VS Code-u može vam pomoći da ih istražite. Usvojite jednu od tehnika strojnog učenja za klasifikaciju iz ove lekcije i ponovno obučite modele mijenjajući različite vrijednosti parametara. Izradite bilježnicu u kojoj ćete objasniti zašto neke promjene poboljšavaju kvalitetu modela, dok druge pogoršavaju. Budite detaljni u svom odgovoru.
+Pri radu s ovim klasifikatorima mnogi se parametri postavljaju prema zadanim postavkama. IntelliSense u VS Codeu može vam pomoći da ih istražite. U ovoj lekciji odaberite jednu od tehnika strojnog učenja za klasifikaciju i ponovno uvježbajte modele mijenjajući različite vrijednosti parametara. Izradite bilježnicu u kojoj ćete objasniti zašto neke promjene poboljšavaju kvalitetu modela, dok je druge pogoršavaju. Budite detaljni u odgovoru.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Primjeran                                                                                                              | Zadovoljavajući                                       | Potrebno poboljšanje          |
+| Kriteriji | Izvrsno                                                                                                              | Zadovoljavajuće                                              | Potrebno je poboljšati             |
 | -------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------- |
-|          | Predstavljena je bilježnica s potpuno izgrađenim klasifikatorom, podešenim parametrima i objašnjenim promjenama u tekstualnim okvirima | Bilježnica je djelomično predstavljena ili loše objašnjena | Bilježnica je puna grešaka ili manjkava |
+|          | Prikazana je bilježnica s potpuno izrađenim klasifikatorom, prilagođenim parametrima i objašnjenim promjenama u tekstualnim okvirima | Bilježnica je prikazana samo djelomično ili su objašnjenja nedostatna | Bilježnica sadrži pogreške ili nedostatke |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešne interpretacije koje mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

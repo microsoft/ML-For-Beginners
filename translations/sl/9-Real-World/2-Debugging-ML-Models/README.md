@@ -1,157 +1,170 @@
-# Postscript: Odpravljanje napak modelov strojnega učenja z uporabo komponent nadzorne plošče za odgovorno umetno inteligenco
+# Dodatek: odpravljanje napak v modelih strojnega učenja z uporabo komponent nadzorne plošče Responsible AI
+ 
 
-## [Predavanje kviz](https://ff-quizzes.netlify.app/en/ml/)
-
+## [Preizkus pred predavanjem](https://ff-quizzes.netlify.app/en/ml/)
+ 
 ## Uvod
 
-Strojno učenje vpliva na naša vsakodnevna življenja. Umetna inteligenca (UI) se vključuje v nekatere najpomembnejše sisteme, ki vplivajo na nas kot posameznike in na našo družbo, od zdravstva, financ, izobraževanja do zaposlovanja. Na primer, sistemi in modeli sodelujejo pri vsakodnevnih odločitvah, kot so zdravstvene diagnoze ali odkrivanje goljufij. Posledično so napredki v UI skupaj s pospešeno uporabo soočeni z razvijajočimi se družbenimi pričakovanji in naraščajočo regulacijo. Nenehno opažamo področja, kjer sistemi UI ne izpolnjujejo pričakovanj, razkrivajo nove izzive, in vlade začenjajo regulirati rešitve UI. Zato je pomembno, da so ti modeli analizirani, da zagotovijo pravične, zanesljive, vključujoče, pregledne in odgovorne rezultate za vse.
+Strojno učenje vpliva na naše vsakdanje življenje. Umetna inteligenca se uveljavlja v nekaterih najpomembnejših sistemih, ki vplivajo na nas kot posameznike in na družbo, od zdravstva, financ in izobraževanja do zaposlovanja. Sistemi in modeli so na primer del vsakodnevnih procesov odločanja, kot sta postavljanje diagnoz ali odkrivanje goljufij. Zaradi napredka na področju umetne inteligence in njene vse hitrejše uporabe se spreminjajo pričakovanja družbe in krepijo predpisi. Nenehno opažamo primere, ko sistemi umetne inteligence še vedno ne izpolnjujejo pričakovanj, razkrivajo nove izzive, vlade pa začenjajo urejati področje rešitev umetne inteligence. Zato je pomembno, da te modele analiziramo in vsem zagotovimo poštene, zanesljive, vključujoče, pregledne in odgovorne rezultate.
 
-V tem učnem načrtu bomo raziskali praktična orodja, ki jih lahko uporabimo za oceno, ali ima model težave z odgovorno UI. Tradicionalne tehnike odpravljanja napak pri strojnem učenju so običajno osnovane na kvantitativnih izračunih, kot so združena natančnost ali povprečna izguba napake. Predstavljajte si, kaj se lahko zgodi, ko podatki, ki jih uporabljate za gradnjo teh modelov, ne vključujejo določenih demografskih skupin, kot so rasa, spol, politično prepričanje, religija, ali pa te demografske skupine nesorazmerno predstavljajo. Kaj pa, če je izhod modela interpretiran tako, da daje prednost določeni demografski skupini? To lahko povzroči prekomerno ali nezadostno zastopanost teh občutljivih skupin, kar vodi do vprašanj pravičnosti, vključenosti ali zanesljivosti modela. Drug dejavnik je, da so modeli strojnega učenja pogosto obravnavani kot "črne škatle", kar otežuje razumevanje in razlago, kaj vpliva na napovedi modela. Vse to so izzivi, s katerimi se soočajo podatkovni znanstveniki in razvijalci UI, kadar nimajo ustreznih orodij za odpravljanje napak ali ocenjevanje pravičnosti in zanesljivosti modela.
+V tem učnem načrtu bomo obravnavali praktična orodja, s katerimi lahko ocenimo, ali ima model težave z odgovorno umetno inteligenco. Tradicionalne tehnike odpravljanja napak v strojnem učenju običajno temeljijo na kvantitativnih izračunih, kot sta skupna točnost ali povprečna izguba napake. Predstavljajte si, kaj se lahko zgodi, če podatki, ki jih uporabljate za gradnjo teh modelov, ne vključujejo določenih demografskih skupin, na primer glede na raso, spol, politična prepričanja ali veroizpoved, ali če so te skupine nesorazmerno zastopane. Kaj pa, če se rezultat modela razlaga tako, da daje prednost določeni demografski skupini? Zaradi tega so lahko te občutljive skupine glede na značilnosti preveč ali premalo zastopane, kar povzroči težave s poštenostjo, vključujočnostjo ali zanesljivostjo modela. Dodatna težava je, da modeli strojnega učenja veljajo za črne skrinjice, zato je težko razumeti in pojasniti, kaj vpliva na napoved modela. To so izzivi, s katerimi se srečujejo podatkovni znanstveniki in razvijalci umetne inteligence, kadar nimajo ustreznih orodij za odpravljanje napak ter ocenjevanje poštenosti ali zaupanja vrednosti modela.
 
-V tej lekciji se boste naučili odpravljati napake v svojih modelih z uporabo:
+V tej lekciji se boste naučili odpravljati napake v modelih z uporabo:
 
-- **Analize napak**: prepoznajte, kje v porazdelitvi podatkov ima model visoke stopnje napak.
-- **Pregleda modela**: izvedite primerjalno analizo med različnimi kohortami podatkov, da odkrijete razlike v metrikah uspešnosti modela.
-- **Analize podatkov**: raziščite, kje bi lahko prišlo do prekomerne ali nezadostne zastopanosti podatkov, kar lahko povzroči, da model daje prednost eni demografski skupini pred drugo.
-- **Pomembnosti značilnosti**: razumite, katere značilnosti vplivajo na napovedi modela na globalni ali lokalni ravni.
+-	**Analiza napak**: ugotovite, na katerih območjih porazdelitve podatkov ima model visoke stopnje napak.
+-	**Pregled modela**: izvedete primerjalno analizo različnih skupin podatkov in odkrijete razlike v metrikah učinkovitosti modela.
+-	**Analiza podatkov**: preverite, kje so vaši podatki lahko preveč ali premalo zastopani, kar lahko povzroči, da model daje prednost eni demografski skupini pred drugo.
+-	**Pomembnost značilnosti**: razumete, katere značilnosti vplivajo na napovedi modela na globalni ali lokalni ravni.
 
 ## Predpogoj
 
-Kot predpogoj si oglejte [Orodja za odgovorno UI za razvijalce](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Kot predpogoj si oglejte gradivo [Orodja Responsible AI za razvijalce](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif o orodjih za odgovorno UI](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![Animacija orodij Responsible AI](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Analiza napak
 
-Tradicionalne metrike uspešnosti modelov, ki se uporabljajo za merjenje natančnosti, so večinoma izračuni, osnovani na pravilnih in nepravilnih napovedih. Na primer, določitev, da je model natančen 89 % časa z izgubo napake 0,001, se lahko šteje za dobro uspešnost. Napake pa pogosto niso enakomerno porazdeljene v osnovnem naboru podatkov. Lahko dosežete 89 % natančnost modela, vendar ugotovite, da obstajajo različni deli vaših podatkov, kjer model odpove 42 % časa. Posledice teh vzorcev napak pri določenih skupinah podatkov lahko vodijo do vprašanj pravičnosti ali zanesljivosti. Ključno je razumeti področja, kjer model deluje dobro ali ne. Področja podatkov, kjer je veliko netočnosti modela, se lahko izkažejo za pomembne demografske skupine podatkov.
+Tradicionalne metrike učinkovitosti modela za merjenje točnosti večinoma temeljijo na izračunih pravilnih in napačnih napovedi. Ugotovitev, da je model na primer 89-odstotno točen in ima izgubo napake 0,001, lahko pomeni dobro učinkovitost. Napake pogosto niso enakomerno porazdeljene v osnovnem naboru podatkov. Model je lahko 89-odstotno točen, vendar ugotovite, da na različnih območjih podatkov odpove v 42 % primerov. Posledice teh vzorcev napak pri določenih skupinah podatkov lahko povzročijo težave s poštenostjo ali zanesljivostjo. Bistveno je razumeti, na katerih območjih model deluje dobro in na katerih ne. Območja podatkov, na katerih je v modelu veliko netočnosti, se lahko izkažejo za pomembno demografsko skupino.  
 
-![Analizirajte in odpravljajte napake modela](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-distribution.png)
+![Analizirajte napake modela in odpravljajte težave](../../../../translated_images/sl/ea-error-distribution.117452e1177c1dd8.webp)
 
-Komponenta za analizo napak na nadzorni plošči RAI prikazuje, kako so napake modela porazdeljene med različnimi kohortami s pomočjo vizualizacije drevesa. To je uporabno za prepoznavanje značilnosti ali področij, kjer je stopnja napak v vašem naboru podatkov visoka. Z opazovanjem, od kod prihaja večina netočnosti modela, lahko začnete raziskovati osnovni vzrok. Prav tako lahko ustvarite kohorte podatkov za izvedbo analize. Te kohorte podatkov pomagajo pri odpravljanju napak, da ugotovite, zakaj je uspešnost modela dobra v eni kohorti, a napačna v drugi.
+Komponenta za analizo napak na nadzorni plošči RAI s prikazom drevesa ponazarja, kako so napake modela porazdeljene med različnimi skupinami. To je uporabno za prepoznavanje značilnosti ali območij, na katerih je stopnja napak v naboru podatkov visoka. Ko vidite, od kod izvira večina netočnosti modela, lahko začnete raziskovati njihov temeljni vzrok. Ustvarite lahko tudi skupine podatkov za analizo. Te skupine pomagajo pri odpravljanju napak, saj lahko ugotovite, zakaj model v eni skupini deluje dobro, v drugi pa napačno.   
 
-![Analiza napak](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-cohort.png)
+![Analiza napak](../../../../translated_images/sl/ea-error-cohort.6886209ea5d438c4.webp)
 
-Vizualni kazalniki na zemljevidu drevesa pomagajo hitreje locirati problematična področja. Na primer, temnejši odtenek rdeče barve na vozlišču drevesa pomeni višjo stopnjo napak.
+Vizualni kazalniki na drevesnem zemljevidu omogočajo hitrejše iskanje problematičnih območij. Temnejši odtenek rdeče barve vozlišča na primer pomeni višjo stopnjo napak.  
 
-Toplotni zemljevid je še ena funkcionalnost vizualizacije, ki jo uporabniki lahko uporabijo za raziskovanje stopnje napak z uporabo ene ali dveh značilnosti, da najdejo prispevek k napakam modela v celotnem naboru podatkov ali kohortah.
+Toplotni zemljevid je še ena funkcija za vizualizacijo, s katero lahko uporabniki preiskujejo stopnjo napak na podlagi ene ali dveh značilnosti in ugotovijo, kaj prispeva k napakam modela v celotnem naboru podatkov ali v posameznih skupinah.
 
-![Toplotni zemljevid analize napak](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-heatmap.png)
+![Toplotni zemljevid analize napak](../../../../translated_images/sl/ea-heatmap.8d27185e28cee383.webp)
 
-Uporabite analizo napak, kadar potrebujete:
+Analizo napak uporabite, kadar želite:
 
-* Globoko razumevanje, kako so napake modela porazdeljene po naboru podatkov in po več vhodnih in značilnostnih dimenzijah.
-* Razčlenitev združenih metrik uspešnosti za samodejno odkrivanje napačnih kohort, da obvestite svoje ciljno usmerjene korake za odpravljanje težav.
+* Podrobno razumeti, kako so napake modela porazdeljene po naboru podatkov in po več vhodnih dimenzijah ter dimenzijah značilnosti.
+* Razčleniti skupne metrike učinkovitosti in samodejno odkriti skupine z napakami, da boste lahko načrtovali ciljno usmerjene ukrepe za njihovo ublažitev.
 
 ## Pregled modela
 
-Ocenjevanje uspešnosti modela strojnega učenja zahteva celostno razumevanje njegovega vedenja. To je mogoče doseči z analizo več kot ene metrike, kot so stopnja napak, natančnost, priklic, natančnost ali MAE (povprečna absolutna napaka), da bi odkrili razlike med metrikami uspešnosti. Ena metrika uspešnosti se lahko zdi odlična, vendar lahko netočnosti razkrije druga metrika. Poleg tega primerjava metrik za razlike v celotnem naboru podatkov ali kohortah pomaga osvetliti, kje model deluje dobro ali ne. To je še posebej pomembno pri opazovanju uspešnosti modela med občutljivimi in neobčutljivimi značilnostmi (npr. rasa, spol ali starost pacienta), da bi odkrili morebitno nepravičnost modela. Na primer, odkritje, da je model bolj napačen v kohorti z občutljivimi značilnostmi, lahko razkrije morebitno nepravičnost modela.
+Za ocenjevanje učinkovitosti modela strojnega učenja je treba celovito razumeti njegovo delovanje. To lahko dosežemo s pregledom več kot ene metrike, na primer stopnje napak, točnosti, priklica, natančnosti ali MAE (povprečna absolutna napaka) ter tako poiščemo razlike med metrikami učinkovitosti. Ena metrika učinkovitosti je lahko videti odlična, vendar se netočnosti lahko pokažejo pri drugi metriki. Poleg tega primerjava razlik med metrikami za celoten nabor podatkov ali za posamezne skupine pomaga razjasniti, na katerih območjih model deluje dobro in na katerih ne. To je še posebej pomembno pri pregledu učinkovitosti modela glede na občutljive in neobčutljive značilnosti (npr. rasa, spol ali starost pacienta) ter pri odkrivanju morebitne nepravičnosti modela. Če na primer ugotovimo, da ima model več napak v skupini z občutljivimi značilnostmi, lahko to razkrije morebitno nepravičnost modela.
 
-Komponenta Pregled modela na nadzorni plošči RAI pomaga ne le pri analizi metrik uspešnosti predstavitve podatkov v kohorti, temveč uporabnikom omogoča tudi primerjavo vedenja modela med različnimi kohortami.
+Komponenta Pregled modela na nadzorni plošči RAI ne pomaga le pri analizi metrik učinkovitosti predstavitve podatkov v posamezni skupini, temveč uporabnikom omogoča tudi primerjavo delovanja modela med različnimi skupinami.
 
-![Kohorte nabora podatkov - pregled modela na nadzorni plošči RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-dataset-cohorts.png)
+![Skupine podatkov – pregled modela na nadzorni plošči RAI](../../../../translated_images/sl/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-Funkcionalnost analize, osnovane na značilnostih, omogoča uporabnikom, da zožijo podskupine podatkov znotraj določene značilnosti, da prepoznajo anomalije na bolj podrobni ravni. Na primer, nadzorna plošča ima vgrajeno inteligenco za samodejno ustvarjanje kohort za uporabniško izbrano značilnost (npr. *"čas_v_bolnišnici < 3"* ali *"čas_v_bolnišnici >= 7"*). To omogoča uporabniku, da izolira določeno značilnost iz večje skupine podatkov, da preveri, ali je ključni dejavnik napačnih rezultatov modela.
+Funkcija analize na podlagi značilnosti v tej komponenti uporabnikom omogoča, da znotraj določene značilnosti zožijo izbor podskupin podatkov in tako na podrobni ravni prepoznajo anomalije. Nadzorna plošča ima na primer vgrajeno funkcijo, ki samodejno ustvari skupine za značilnost, ki jo izbere uporabnik (npr. *"time_in_hospital < 3"* ali *"time_in_hospital >= 7"*). Tako lahko uporabnik iz večje skupine podatkov izloči določeno značilnost in preveri, ali pomembno vpliva na napačne rezultate modela.
 
-![Kohorte značilnosti - pregled modela na nadzorni plošči RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-feature-cohorts.png)
+![Skupine značilnosti – pregled modela na nadzorni plošči RAI](../../../../translated_images/sl/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Komponenta Pregled modela podpira dva razreda metrik razlik:
+Komponenta Pregled modela podpira dve vrsti metrik razlik:
 
-**Razlike v uspešnosti modela**: Ti nabori metrik izračunajo razlike v vrednostih izbrane metrike uspešnosti med podskupinami podatkov. Tukaj je nekaj primerov:
+**Razlike v učinkovitosti modela**: Te metrike izračunajo razliko (razliko) med vrednostmi izbrane metrike učinkovitosti v podskupinah podatkov. Nekaj primerov:
 
-* Razlike v stopnji natančnosti
-* Razlike v stopnji napak
-* Razlike v natančnosti
-* Razlike v priklicu
-* Razlike v povprečni absolutni napaki (MAE)
+* Razlika v stopnji točnosti
+* Razlika v stopnji napak
+* Razlika v natančnosti
+* Razlika v priklicu
+* Razlika v povprečni absolutni napaki (MAE)
 
-**Razlike v stopnji izbire**: Ta metrika vsebuje razliko v stopnji izbire (ugodna napoved) med podskupinami. Primer tega je razlika v stopnjah odobritve posojil. Stopnja izbire pomeni delež podatkovnih točk v vsakem razredu, ki so razvrščene kot 1 (pri binarni klasifikaciji) ali porazdelitev vrednosti napovedi (pri regresiji).
+**Razlika v stopnji izbire**: Ta metrika predstavlja razliko v stopnji izbire (ugodne napovedi) med podskupinami. Primer je razlika v stopnji odobritve posojil. Stopnja izbire pomeni delež podatkovnih točk v vsakem razredu, ki so razvrščene kot 1 (pri binarni klasifikaciji) ali porazdelitev napovedanih vrednosti (pri regresiji).
 
 ## Analiza podatkov
 
-> "Če dovolj dolgo mučite podatke, bodo priznali karkoli." - Ronald Coase
+> »Če podatke dovolj dolgo mučite, bodo priznali karkoli.« – Ronald Coase
 
-Ta izjava se sliši skrajna, vendar drži, da je mogoče podatke manipulirati, da podpirajo katerikoli zaključek. Takšna manipulacija se lahko včasih zgodi nenamerno. Kot ljudje imamo vsi pristranskosti in pogosto je težko zavestno vedeti, kdaj vnašamo pristranskost v podatke. Zagotavljanje pravičnosti v UI in strojnem učenju ostaja kompleksen izziv.
+Ta izjava se sliši skrajno, vendar je res, da je mogoče podatke prirediti tako, da podpirajo kateri koli sklep. Do takšnega prirejanja lahko včasih pride nenamerno. Vsi ljudje smo pristranski in pogosto težko zavestno prepoznamo, kdaj vnašamo pristranskost v podatke. Zagotavljanje poštenosti v umetni inteligenci in strojnem učenju ostaja zapleten izziv. 
 
-Podatki so velika slepa pega za tradicionalne metrike uspešnosti modelov. Lahko imate visoke ocene natančnosti, vendar to ne odraža vedno osnovne pristranskosti podatkov, ki bi lahko bila prisotna v vašem naboru podatkov. Na primer, če ima nabor podatkov o zaposlenih 27 % žensk na izvršnih položajih v podjetju in 73 % moških na isti ravni, lahko model za oglaševanje delovnih mest, usposobljen na teh podatkih, cilja predvsem na moško občinstvo za višje položaje. Ta neuravnoteženost v podatkih je izkrivila napoved modela, da daje prednost enemu spolu. To razkriva vprašanje pravičnosti, kjer je v modelu UI prisotna spolna pristranskost.
+Podatki so velika slepa pega tradicionalnih metrik učinkovitosti modela. Model je lahko zelo točen, vendar to ne odraža vedno temeljne pristranskosti v podatkih, ki je lahko prisotna v naboru. Če je na primer med zaposlenimi v podjetju na vodstvenih položajih 27 % žensk in 73 % moških, lahko model umetne inteligence za oglaševanje delovnih mest, ki se uči na teh podatkih, oglase za višje položaje prikazuje predvsem moškemu občinstvu. To neravnovesje v podatkih je vplivalo na napoved modela, da daje prednost enemu spolu. To razkriva težavo s poštenostjo: model umetne inteligence je pristranski glede na spol.  
 
-Komponenta Analiza podatkov na nadzorni plošči RAI pomaga prepoznati področja, kjer je v naboru podatkov prisotna prekomerna ali nezadostna zastopanost. Uporabnikom pomaga diagnosticirati osnovni vzrok napak in vprašanj pravičnosti, ki so posledica neuravnoteženosti podatkov ali pomanjkanja zastopanosti določene skupine podatkov. To uporabnikom omogoča vizualizacijo naborov podatkov na podlagi napovedanih in dejanskih rezultatov, skupin napak in specifičnih značilnosti. Včasih lahko odkritje premalo zastopane skupine podatkov razkrije tudi, da se model ne uči dobro, kar vodi do visokih netočnosti. Model, ki ima pristranskost v podatkih, ni le vprašanje pravičnosti, temveč kaže, da model ni vključujoč ali zanesljiv.
+Komponenta Analiza podatkov na nadzorni plošči RAI pomaga prepoznati območja, na katerih so podatki v naboru preveč ali premalo zastopani. Uporabnikom pomaga diagnosticirati temeljni vzrok napak in težav s poštenostjo, ki so posledica neravnovesij v podatkih ali pomanjkljive zastopanosti določene skupine podatkov. Uporabniki lahko tako vizualizirajo nabore podatkov glede na napovedane in dejanske rezultate, skupine napak ter določene značilnosti. Včasih odkritje premalo zastopane skupine podatkov pokaže tudi, da se model ne uči dobro, kar pojasni veliko netočnost. Pristranskost podatkov v modelu ni zgolj težava s poštenostjo, temveč kaže tudi, da model ni vključujoč ali zanesljiv.
 
-![Komponenta Analiza podatkov na nadzorni plošči RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/dataanalysis-cover.png)
+![Komponenta Analiza podatkov na nadzorni plošči RAI](../../../../translated_images/sl/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
-Uporabite analizo podatkov, kadar potrebujete:
 
-* Raziskovanje statistike vašega nabora podatkov z izbiro različnih filtrov za razdelitev podatkov na različne dimenzije (znane tudi kot kohorte).
-* Razumevanje porazdelitve vašega nabora podatkov med različnimi kohortami in skupinami značilnosti.
-* Določitev, ali so vaša odkritja, povezana s pravičnostjo, analizo napak in vzročnostjo (pridobljena iz drugih komponent nadzorne plošče), posledica porazdelitve vašega nabora podatkov.
-* Odločitev, na katerih področjih zbrati več podatkov za zmanjšanje napak, ki izhajajo iz težav z zastopanostjo, šuma oznak, šuma značilnosti, pristranskosti oznak in podobnih dejavnikov.
+Analizo podatkov uporabite, kadar želite:
 
-## Razložljivost modela
+* Raziskati statistične podatke svojega nabora podatkov z izbiro različnih filtrov in razčlenitvijo podatkov po različnih dimenzijah (znanih tudi kot skupine).
+* Razumeti porazdelitev nabora podatkov med različnimi skupinami in skupinami značilnosti.
+* Ugotoviti, ali so vaše ugotovitve v zvezi s poštenostjo, analizo napak in vzročnostjo (pridobljene iz drugih komponent nadzorne plošče) posledica porazdelitve vašega nabora podatkov.
+* Odločiti se, na katerih območjih zbrati več podatkov, da bi ublažili napake zaradi težav z zastopanostjo, šuma oznak, šuma značilnosti, pristranskosti oznak in podobnih dejavnikov.
 
-Modeli strojnega učenja so pogosto obravnavani kot "črne škatle". Razumevanje, katere ključne značilnosti podatkov vplivajo na napovedi modela, je lahko zahtevno. Pomembno je zagotoviti preglednost, zakaj model poda določeno napoved. Na primer, če sistem UI napove, da je diabetični pacient v nevarnosti ponovne hospitalizacije v manj kot 30 dneh, bi moral biti sposoben zagotoviti podporne podatke, ki so privedli do te napovedi. Imati podporne kazalnike podatkov prinaša preglednost, ki pomaga zdravnikom ali bolnišnicam sprejemati dobro informirane odločitve. Poleg tega omogočanje razlage, zakaj je model podal določeno napoved za posameznega pacienta, omogoča odgovornost v skladu z zdravstvenimi predpisi. Ko uporabljate modele strojnega učenja na načine, ki vplivajo na življenja ljudi, je ključno razumeti in razložiti, kaj vpliva na vedenje modela. Razložljivost in interpretacija modela pomagata odgovoriti na vprašanja v scenarijih, kot so:
+## Interpretabilnost modela
 
-* Odpravljanje napak modela: Zakaj je moj model naredil to napako? Kako lahko izboljšam svoj model?
-* Sodelovanje človek-UI: Kako lahko razumem in zaupam odločitvam modela?
+Modeli strojnega učenja so običajno črne skrinjice. Ugotoviti, katere ključne značilnosti podatkov vplivajo na napoved modela, je lahko zahtevno. Pomembno je pojasniti, zakaj model poda določeno napoved. Če na primer sistem umetne inteligence napove, da obstaja tveganje, da bo diabetični pacient v manj kot 30 dneh ponovno sprejet v bolnišnico, bi moral navesti podatke, na katerih temelji napoved. Podatki, ki utemeljujejo napoved, zagotavljajo preglednost in pomagajo zdravnikom ali bolnišnicam sprejemati dobro informirane odločitve. Poleg tega možnost pojasnila, zakaj je model podal napoved za posameznega pacienta, omogoča odgovornost v okviru zdravstvenih predpisov. Kadar modele strojnega učenja uporabljate na načine, ki vplivajo na življenja ljudi, je ključnega pomena razumeti in pojasniti, kaj vpliva na delovanje modela. Pojasnljivost in interpretabilnost modela pomagata odgovoriti na vprašanja v primerih, kot so:
+
+* Odpravljanje napak v modelu: Zakaj je model naredil to napako? Kako lahko izboljšam model?
+* Sodelovanje človeka in umetne inteligence: Kako lahko razumem odločitve modela in jim zaupam?
 * Skladnost s predpisi: Ali moj model izpolnjuje zakonske zahteve?
 
-Komponenta Pomembnost značilnosti na nadzorni plošči RAI vam pomaga odpravljati napake in pridobiti celovito razumevanje, kako model podaja napovedi. Prav tako je uporabno orodje za strokovnjake za strojno učenje in odločevalce, da razložijo in pokažejo dokaze o značilnostih, ki vplivajo na vedenje modela, za skladnost s predpisi. Nato lahko uporabniki raziskujejo tako globalne kot lokalne razlage, da preverijo, katere značilnosti vplivajo na napovedi modela. Globalne razlage navajajo glavne značilnosti, ki so vplivale na splošno napoved modela. Lokalne razlage prikazujejo, katere značilnosti so privedle do napovedi modela za posamezen primer. Sposobnost ocenjevanja lokalnih razlag je prav tako koristna pri odpravljanju napak ali reviziji določenega primera, da bi bolje razumeli in interpretirali, zakaj je model podal pravilno ali napačno napoved.
+Komponenta Pomembnost značilnosti na nadzorni plošči RAI vam pomaga odpravljati napake in celovito razumeti, kako model podaja napovedi. Je tudi uporabno orodje za strokovnjake za strojno učenje in odločevalce, ki morajo pojasniti in dokazati, katere značilnosti vplivajo na delovanje modela, da zagotovijo skladnost s predpisi. Uporabniki lahko nato raziščejo globalne in lokalne razlage ter preverijo, katere značilnosti vplivajo na napoved modela. Globalne razlage navajajo najpomembnejše značilnosti, ki so vplivale na splošne napovedi modela. Lokalne razlage prikazujejo, katere značilnosti so vplivale na napoved modela za posamezen primer. Možnost vrednotenja lokalnih razlag je koristna tudi pri odpravljanju napak ali reviziji posameznega primera, saj pomaga bolje razumeti in razložiti, zakaj je model podal pravilno ali napačno napoved. 
 
-![Komponenta Pomembnost značilnosti na nadzorni plošči RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/9-feature-importance.png)
+![Komponenta Pomembnost značilnosti na nadzorni plošči RAI](../../../../translated_images/sl/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Globalne razlage: Na primer, katere značilnosti vplivajo na splošno vedenje modela za ponovno hospitalizacijo diabetikov?
-* Lokalne razlage: Na primer, zakaj je bil diabetični pacient, starejši od 60 let, z več prejšnjimi hospitalizacijami napovedan, da bo ponovno hospitaliziran ali ne v 30 dneh?
+* Globalne razlage: Katere značilnosti na primer vplivajo na splošno delovanje modela za napoved ponovnega sprejema diabetičnih pacientov v bolnišnico?
+* Lokalne razlage: Zakaj je bilo na primer napovedano, da bo diabetični pacient, starejši od 60 let in z več predhodnimi hospitalizacijami, v 30 dneh ponovno sprejet v bolnišnico ali ne?
 
-V procesu odpravljanja napak pri pregledu uspešnosti modela med različnimi kohortami Pomembnost značilnosti prikazuje, kakšen vpliv ima značilnost na kohorte. Pomaga razkriti anomalije pri primerjavi ravni vpliva značilnosti na napačne napovedi modela. Komponenta Pomembnost značilnosti lahko pokaže, katere vrednosti v značilnosti so pozitivno ali negativno vplivale na izid modela. Na primer, če je model podal napačno napoved, komponenta omogoča podrobno analizo in prepoznavanje, katere značilnosti ali vrednosti značilnosti so vplivale na napoved. Ta raven podrobnosti pomaga ne le pri odpravljanju napak, temveč zagotavlja preglednost in odgovornost v revizijskih situacijah. Na koncu lahko komponenta pomaga prepoznati vprašanja pravičnosti. Na primer, če občutljiva značilnost, kot je etnična pripadnost ali spol, močno vpliva na napoved modela, bi to lahko bil znak rasne ali spolne pristranskosti v modelu.
+Pri odpravljanju napak in pregledu učinkovitosti modela v različnih skupinah Pomembnost značilnosti prikaže, kako močno posamezna značilnost vpliva na te skupine. Pomaga razkriti anomalije pri primerjavi stopnje vpliva značilnosti na napačne napovedi modela. Komponenta Pomembnost značilnosti lahko pokaže, katere vrednosti značilnosti so pozitivno ali negativno vplivale na rezultat modela. Če je model na primer podal napačno napoved, lahko s to komponento podrobneje raziščete, katere značilnosti ali njihove vrednosti so vplivale nanjo. Ta raven podrobnosti pomaga pri odpravljanju napak, zagotavlja pa tudi preglednost in odgovornost pri revizijah. Komponenta vam lahko nazadnje pomaga prepoznati težave s poštenostjo. Če na primer občutljiva značilnost, kot sta etnična pripadnost ali spol, močno vpliva na napoved modela, je to lahko znak rasne ali spolne pristranskosti v modelu.
 
-![Pomembnost značilnosti](../../../../9-Real-World/2-Debugging-ML-Models/images/9-features-influence.png)
+![Pomembnost značilnosti](../../../../translated_images/sl/9-features-influence.3ead3d3f68a84029.webp)
 
-Uporabite razložljivost, kadar potrebujete:
+Interpretabilnost uporabite, kadar želite:
 
-* Določiti, kako zanesljive so napovedi vašega sistema UI, z razumevanjem, katere značilnosti so najpomembnejše za napovedi.
-* Pristopiti k odpravljanju napak modela tako, da ga najprej razumete in ugotovite, ali model uporablja ustrezne značilnosti ali zgolj napačne korelacije.
-* Razkriti morebitne vire nepravičnosti z razumevanjem, ali model temelji na občutljivih značilnostih ali na značil
-- **Prekomerna ali nezadostna zastopanost**. Ideja je, da določena skupina ni vidna v določenem poklicu, in vsaka storitev ali funkcija, ki to še naprej spodbuja, prispeva k škodi.
+* Ugotoviti, kako zaupanja vredne so napovedi vašega sistema umetne inteligence, tako da razumete, katere značilnosti so za napovedi najpomembnejše.
+* Odpravljati napake v modelu tako, da ga najprej razumete in ugotovite, ali uporablja smiselne značilnosti ali zgolj lažne korelacije.
+* Odkriti morebitne vire nepravičnosti tako, da ugotovite, ali model napovedi temelji na občutljivih značilnostih ali značilnostih, ki so z njimi močno povezane.
+* Okrepiti zaupanje uporabnikov v odločitve modela z ustvarjanjem lokalnih razlag, ki ponazarjajo njihove rezultate.
+* Opraviti regulativno revizijo sistema umetne inteligence za preverjanje modelov in spremljanje vpliva odločitev modela na ljudi.
 
-### Azure RAI nadzorna plošča
+## Zaključek
 
-[Azure RAI nadzorna plošča](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) temelji na odprtokodnih orodjih, ki so jih razvile vodilne akademske institucije in organizacije, vključno z Microsoftom. Ta orodja so ključna za podatkovne znanstvenike in razvijalce umetne inteligence, da bolje razumejo vedenje modelov, odkrijejo in odpravijo neželene težave v modelih umetne inteligence.
+Vse komponente nadzorne plošče RAI so praktična orodja, ki vam pomagajo graditi modele strojnega učenja, ki so manj škodljivi in družbi vzbujajo več zaupanja. Pomagajo preprečevati ogrožanje človekovih pravic, diskriminacijo ali izključevanje določenih skupin iz življenjskih priložnosti ter tveganje telesnih ali duševnih poškodb. Pomagajo tudi krepiti zaupanje v odločitve modela z ustvarjanjem lokalnih razlag, ki ponazarjajo njihove rezultate. Nekatere morebitne škodljive posledice lahko razvrstimo takole:
 
-- Naučite se uporabljati različne komponente tako, da si ogledate dokumentacijo nadzorne plošče RAI [docs.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
+- **Dodeljevanje**, če ima na primer en spol ali etnična skupina prednost pred drugo.
+- **Kakovost storitve**. Če model učite za en sam konkreten primer, čeprav je resničnost veliko bolj zapletena, bo storitev delovala slabo.
+- **Stereotipiziranje**. Pripisovanje vnaprej določenih lastnosti določeni skupini.
+- **Omalovaževanje**. Nepravično kritizirati in označiti nekaj ali nekoga.
+- **Prekomerna ali premajhna zastopanost**. Gre za to, da določena skupina ni zastopana v določenem poklicu, vsaka storitev ali funkcija, ki to še naprej spodbuja, pa prispeva k škodi.
 
-- Oglejte si nekaj primerov zvezkov nadzorne plošče RAI [sample notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) za odpravljanje težav pri bolj odgovornem scenariju umetne inteligence v Azure Machine Learning.
+### Nadzorna plošča Azure RAI
+ 
+[Nadzorna plošča Azure RAI](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) temelji na odprtokodnih orodjih, ki so jih razvile vodilne akademske ustanove in organizacije. Microsoftova orodja so podatkovnim znanstvenikom in razvijalcem UI v veliko pomoč pri boljšem razumevanju vedenja modelov ter odkrivanju in odpravljanju neželenih težav v modelih UI.
 
+- Naučite se uporabljati različne komponente tako, da si ogledate dokumentacijo nadzorne plošče RAI [dokumentacijo](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
+
+- Oglejte si nekaj [vzorčnih zvezkov](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) za odpravljanje napak v zahtevnejših scenarijih odgovorne UI v Azure Machine Learning. 
+  
 ---
-## 🚀 Izziv
+## 🚀 Izziv 
+ 
+Da bi preprečili vnos statističnih ali podatkovnih pristranskosti že na začetku, bi morali: 
 
-Da bi preprečili uvajanje statističnih ali podatkovnih pristranskosti, moramo:
+- poskrbeti za raznoliko ozadje in različne poglede ljudi, ki delajo na sistemih 
+- vlagati v nabore podatkov, ki odražajo raznolikost naše družbe 
+- razvijati boljše metode za odkrivanje in odpravljanje pristranskosti, ko se pojavijo 
 
-- zagotoviti raznolikost ozadij in perspektiv med ljudmi, ki delajo na sistemih
-- vlagati v podatkovne nabore, ki odražajo raznolikost naše družbe
-- razviti boljše metode za zaznavanje in odpravljanje pristranskosti, ko se pojavi
+Razmislite o primerih iz resničnega življenja, v katerih sta nepravičnost očitna pri izdelavi in uporabi modelov. Kaj bi morali še upoštevati? 
 
-Razmislite o resničnih scenarijih, kjer je nepoštenost očitna pri gradnji in uporabi modelov. Kaj bi še morali upoštevati?
+## [Preverjanje znanja po predavanju](https://ff-quizzes.netlify.app/en/ml/)
+## Pregled in samostojno učenje 
+ 
+V tej lekciji ste spoznali nekaj praktičnih orodij za vključevanje načel odgovorne UI v strojno učenje.  
 
-## [Kvizi po predavanju](https://ff-quizzes.netlify.app/en/ml/)
-## Pregled in samostojno učenje
+Za podrobnejšo obravnavo teh tem si oglejte delavnico: 
 
-V tej lekciji ste spoznali nekaj praktičnih orodij za vključevanje odgovorne umetne inteligence v strojno učenje.
+- Nadzorna plošča odgovorne UI: enotno mesto za uvajanje odgovorne UI v prakso, avtorici Besmira Nushi in Mehrnoosh Sameki
 
-Oglejte si ta delavnico za poglobitev v teme:
+[![Nadzorna plošča odgovorne UI: enotno mesto za uvajanje odgovorne UI v prakso](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-- Nadzorna plošča odgovorne umetne inteligence: Celovita rešitev za operacionalizacijo RAI v praksi, avtorja Besmira Nushi in Mehrnoosh Sameki
+> 🎥 Kliknite zgornjo sliko za ogled videoposnetka: Nadzorna plošča odgovorne UI: enotno mesto za uvajanje odgovorne UI v prakso, avtorici Besmira Nushi in Mehrnoosh Sameki
+ 
+Za več informacij o odgovorni UI in o tem, kako ustvariti bolj zaupanja vredne modele, si oglejte naslednja gradiva: 
 
-[![Nadzorna plošča odgovorne umetne inteligence: Celovita rešitev za operacionalizacijo RAI v praksi](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Nadzorna plošča odgovorne umetne inteligence: Celovita rešitev za operacionalizacijo RAI v praksi")
+- Microsoftova orodja nadzorne plošče RAI za odpravljanje napak v modelih strojnega učenja: [viri z orodji za odgovorno UI](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
-> 🎥 Kliknite zgornjo sliko za video: Nadzorna plošča odgovorne umetne inteligence: Celovita rešitev za operacionalizacijo RAI v praksi, avtorja Besmira Nushi in Mehrnoosh Sameki
+- Raziščite zbirko orodij za odgovorno UI: [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-Oglejte si naslednje materiale, da se naučite več o odgovorni umetni inteligenci in kako graditi bolj zaupanja vredne modele:
+- Microsoftov center z viri o RAI: [Viri o odgovorni UI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsoftova orodja nadzorne plošče RAI za odpravljanje težav pri modelih strojnega učenja: [Viri orodij odgovorne umetne inteligence](https://aka.ms/rai-dashboard)
-
-- Raziščite orodja odgovorne umetne inteligence: [Github](https://github.com/microsoft/responsible-ai-toolbox)
-
-- Microsoftov center virov za RAI: [Viri odgovorne umetne inteligence – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
-
-- Microsoftova raziskovalna skupina FATE: [FATE: Pravičnost, odgovornost, transparentnost in etika v umetni inteligenci - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Microsoftova raziskovalna skupina FATE: [FATE: Pravičnost, odgovornost, preglednost in etika na področju UI – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Naloga
 
@@ -159,5 +172,7 @@ Oglejte si naslednje materiale, da se naučite več o odgovorni umetni inteligen
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

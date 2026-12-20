@@ -1,20 +1,24 @@
 # Podrška
-## Kako prijaviti probleme i dobiti pomoć  
+## Kako prijaviti probleme i zatražiti pomoć  
 
-Prije nego što prijavite problem, provjerite naš [Vodič za rješavanje problema](TROUBLESHOOTING.md) za rješenja uobičajenih problema s instalacijom, postavljanjem i izvođenjem lekcija.
+Prije prijave problema provjerite naš [Vodič za otklanjanje poteškoća](TROUBLESHOOTING.md) za rješenja uobičajenih problema s instalacijom, postavljanjem i pokretanjem lekcija.
 
-Ovaj projekt koristi GitHub Issues za praćenje grešaka i zahtjeva za značajkama. Prije nego što prijavite novi problem, pretražite postojeće probleme kako biste izbjegli dupliciranje. Za nove probleme, prijavite svoju grešku ili zahtjev za značajkom kao novi Issue.
+Ovaj projekt koristi GitHub Issues za praćenje programskih pogrešaka i zahtjeva za novim značajkama. Pretražite postojeće 
+probleme prije prijave novih kako biste izbjegli duplikate. Za nove probleme prijavite pogrešku ili 
+zahtjev za novom značajkom kao novi problem.
 
-Za pomoć i pitanja o korištenju ovog projekta, također možete:
-- Provjeriti [Vodič za rješavanje problema](TROUBLESHOOTING.md)
-- Posjetiti naš [Discord kanal za rasprave #ml-for-beginners](https://aka.ms/foundry/discord)
+Za pomoć i pitanja o korištenju ovog projekta možete i:
+- Pogledati [Vodič za otklanjanje poteškoća](TROUBLESHOOTING.md)
+- Posjetiti naše [rasprave na Discordu #kanal ml-for-beginners](https://aka.ms/foundry/discord)
 - Prijaviti problem
 
-## Microsoftova politika podrške  
+## Microsoftova pravila podrške  
 
-Podrška za ovaj repozitorij ograničena je na gore navedene resurse.
+Podrška za ovo spremište ograničena je na gore navedene resurse.
 
 ---
 
-**Izjava o odricanju odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

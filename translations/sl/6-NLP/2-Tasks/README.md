@@ -1,46 +1,46 @@
 # Pogoste naloge in tehnike obdelave naravnega jezika
 
-Pri večini nalog obdelave *naravnega jezika* je treba besedilo razčleniti, analizirati in rezultate shraniti ali primerjati s pravili in podatkovnimi nabori. Te naloge omogočajo programerju, da iz besedila izpelje _pomen_, _namen_ ali zgolj _pogostost_ izrazov in besed.
+Pri večini *nalog obdelave naravnega jezika* je treba besedilo, ki ga obdelujemo, razčleniti, preučiti, rezultate pa shraniti ali navzkrižno povezati s pravili in nabori podatkov. Ta opravila programerju omogočajo, da izpelje _pomen_ ali _namen_ ali zgolj _pogostost_ izrazov in besed v besedilu.
 
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Odkrijmo pogoste tehnike, ki se uporabljajo pri obdelavi besedila. V kombinaciji s strojnim učenjem te tehnike omogočajo učinkovito analizo velikih količin besedila. Preden uporabimo strojno učenje za te naloge, pa moramo razumeti težave, s katerimi se srečuje specialist za obdelavo naravnega jezika.
+Spoznajmo pogoste tehnike, ki se uporabljajo pri obdelavi besedila. V kombinaciji s strojnim učenjem vam te tehnike pomagajo učinkovito analizirati velike količine besedila. Preden za te naloge uporabimo strojno učenje, pa spoznajmo težave, s katerimi se srečujejo strokovnjaki za obdelavo naravnega jezika.
 
 ## Pogoste naloge pri obdelavi naravnega jezika
 
-Obstajajo različni načini za analizo besedila, s katerim delate. Obstajajo naloge, ki jih lahko izvedete, in prek teh nalog lahko pridobite razumevanje besedila ter izpeljete zaključke. Te naloge običajno izvajate v zaporedju.
+Besedilo, s katerim delate, lahko analizirate na različne načine. Opravite lahko različne naloge, s katerimi si ustvarite predstavo o besedilu in oblikujete sklepe. Običajno jih izvajate po določenem zaporedju.
 
 ### Tokenizacija
 
-Prva stvar, ki jo mora večina algoritmov za obdelavo naravnega jezika narediti, je razdelitev besedila na tokene ali besede. Čeprav se to sliši preprosto, lahko upoštevanje ločil in različnih jezikovnih mej med besedami in stavki postane zapleteno. Morda boste morali uporabiti različne metode za določanje teh mej.
+Verjetno morajo večino algoritmov za obdelavo naravnega jezika najprej razdeliti besedilo na žetone oziroma besede. Čeprav se to sliši preprosto, je zaradi ločil in različnih ločil za besede in stavke v različnih jezikih lahko precej zapleteno. Za določitev meja boste morda morali uporabiti različne metode.
 
-![tokenizacija](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Tokenizacija stavka iz **Prevzetnosti in pristranosti**. Infografika avtorice [Jen Looper](https://twitter.com/jenlooper)
+![tokenizacija](../../../../translated_images/sl/tokenization.1641a160c66cd2d9.webp)
+> Tokenizacija stavka iz romana **Prevzetnost in pristranost**. Infografika: [Jen Looper](https://twitter.com/jenlooper)
 
-### Vdelave
+### Vektorske vložitve
 
-[Vdelave besed](https://wikipedia.org/wiki/Word_embedding) so način, kako besedilne podatke pretvoriti v številčno obliko. Vdelave so narejene tako, da se besede s podobnim pomenom ali besede, ki se pogosto uporabljajo skupaj, združijo v skupine.
+[Vektorske vložitve besed](https://wikipedia.org/wiki/Word_embedding) so način za numerično pretvorbo besedilnih podatkov. Besede z enakim pomenom ali besede, ki se pogosto uporabljajo skupaj, se pri vektorskih vložitvah združijo v skupine.
 
-![vdelave besed](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "Imam največje spoštovanje do vaših živcev, so moji stari prijatelji." - Vdelave besed za stavek iz **Prevzetnosti in pristranosti**. Infografika avtorice [Jen Looper](https://twitter.com/jenlooper)
+![vektorske vložitve besed](../../../../translated_images/sl/embedding.2cf8953c4b3101d1.webp)
+> »Zelo spoštujem vaše živce, saj so moji stari znanci.« – Vektorske vložitve besed za stavek iz romana **Prevzetnost in pristranost**. Infografika: [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Preizkusite [to zanimivo orodje](https://projector.tensorflow.org/) za eksperimentiranje z vdelavami besed. Klik na eno besedo pokaže skupine podobnih besed: 'igrača' se združi z 'disney', 'lego', 'playstation' in 'konzola'.
+✅ Preizkusite [to zanimivo orodje](https://projector.tensorflow.org/) za eksperimentiranje z vektorskimi vložitvami besed. Če kliknete besedo, se prikažejo skupine podobnih besed: »toy« se združi z besedami »disney«, »lego«, »playstation« in »console«.
 
-### Razčlenjevanje in označevanje delov govora
+### Razčlenjevanje in označevanje besednih vrst
 
-Vsako besedo, ki je bila tokenizirana, je mogoče označiti kot del govora - samostalnik, glagol ali pridevnik. Stavek `hitra rdeča lisica je skočila čez lenega rjavega psa` bi lahko bil označen kot lisica = samostalnik, skočila = glagol.
+Vsako tokenizirano besedo lahko označimo kot besedno vrsto – samostalnik, glagol ali pridevnik. Stavek `the quick red fox jumped over the lazy brown dog` bi lahko označili takole: fox = samostalnik, jumped = glagol.
 
-![razčlenjevanje](../../../../6-NLP/2-Tasks/images/parse.png)
+![razčlenjevanje](../../../../translated_images/sl/parse.d0c5bbe1106eae8f.webp)
 
-> Razčlenjevanje stavka iz **Prevzetnosti in pristranosti**. Infografika avtorice [Jen Looper](https://twitter.com/jenlooper)
+> Razčlenjevanje stavka iz romana **Prevzetnost in pristranost**. Infografika: [Jen Looper](https://twitter.com/jenlooper)
 
-Razčlenjevanje pomeni prepoznavanje, katere besede so med seboj povezane v stavku - na primer `hitra rdeča lisica je skočila` je zaporedje pridevnik-samostalnik-glagol, ki je ločeno od zaporedja `lenega rjavega psa`.
+Razčlenjevanje pomeni prepoznavanje besed, ki so v stavku med seboj povezane – na primer `the quick red fox jumped` je zaporedje pridevnik-samostalnik-glagol, ki se razlikuje od `lazy brown dog` zaporedja.  
 
-### Pogostost besed in fraz
+### Pogostost besed in besednih zvez
 
-Koristen postopek pri analizi velikega besedila je izdelava slovarja vseh besed ali fraz, ki nas zanimajo, in kako pogosto se pojavljajo. Fraza `hitra rdeča lisica je skočila čez lenega rjavega psa` ima pogostost besede "je" 2.
+Pri analizi obsežnega besedila je koristno sestaviti slovar vseh zanimivih besed ali besednih zvez in zabeležiti, kako pogosto se pojavijo. Besedna zveza `the quick red fox jumped over the lazy brown dog` se v besedilu pojavi dvakrat.
 
-Poglejmo primer besedila, kjer štejemo pogostost besed. Pesem Zmagovalci avtorja Rudyard Kiplinga vsebuje naslednjo kitico:
+Oglejmo si primer besedila, v katerem štejemo pogostost besed. Pesem The Winners Rudyarda Kiplinga vsebuje naslednjo kitico:
 
 ```output
 What the moral? Who rides may read.
@@ -51,76 +51,80 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Ker je pogostost fraz lahko občutljiva na velike in male črke ali ne, ima fraza `prijatelj` pogostost 2, `je` pogostost 6, in `potuje` pogostost 2.
+Ker je pogostost besednih zvez lahko po potrebi neobčutljiva na velike in male črke ali občutljiva nanje, se besedna zveza `a friend` pojavi dvakrat, `the` pa se pojavi šestkrat, in `travels` dvakrat.
 
 ### N-grami
 
-Besedilo je mogoče razdeliti na zaporedja besed določene dolžine, eno besedo (unigram), dve besedi (bigram), tri besede (trigram) ali poljubno število besed (n-grami).
+Besedilo lahko razdelimo na zaporedja besed določene dolžine: eno besedo (unigram), dve besedi (bigram), tri besede (trigram) ali poljubno število besed (n-gram).
 
-Na primer `hitra rdeča lisica je skočila čez lenega rjavega psa` z n-gramom dolžine 2 ustvari naslednje n-grame:
+Na primer, `the quick red fox jumped over the lazy brown dog` pri oceni n-grama 2 dobimo naslednje n-grame:
 
-1. hitra rdeča  
-2. rdeča lisica  
-3. lisica je  
-4. je skočila  
-5. skočila čez  
-6. čez lenega  
-7. lenega rjavega  
-8. rjavega psa  
+1. the quick 
+2. quick red 
+3. red fox
+4. fox jumped 
+5. jumped over 
+6. over the 
+7. the lazy 
+8. lazy brown 
+9. brown dog
 
-Lahko si to predstavljate kot drsno polje nad stavkom. Tukaj je prikazano za n-grame dolžine 3 besed, n-gram je poudarjen v vsakem stavku:
+Lažje si ga predstavljamo kot drseče okence nad stavkom. Spodaj je primer za n-grame s 3 besedami; v vsakem stavku je n-gram zapisan krepko:
 
-1.   <u>**hitra rdeča lisica**</u> je skočila čez lenega rjavega psa  
-2.   hitra **<u>rdeča lisica je</u>** skočila čez lenega rjavega psa  
-3.   hitra rdeča **<u>lisica je skočila</u>** čez lenega rjavega psa  
-4.   hitra rdeča lisica **<u>je skočila čez</u>** lenega rjavega psa  
-5.   hitra rdeča lisica je **<u>skočila čez lenega</u>** rjavega psa  
-6.   hitra rdeča lisica je skočila **<u>čez lenega rjavega</u>** psa  
-7.   hitra rdeča lisica je skočila čez <u>**lenega rjavega psa**</u>  
+1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
+2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
+3.   the quick **<u>red fox jumped</u>** over the lazy brown dog
+4.   the quick red **<u>fox jumped over</u>** the lazy brown dog
+5.   the quick red fox **<u>jumped over the</u>** lazy brown dog
+6.   the quick red fox jumped **<u>over the lazy</u>** brown dog
+7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
+8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
-![drsno okno n-gramov](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![drseče okno n-gramov](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-gram dolžine 3: Infografika avtorice [Jen Looper](https://twitter.com/jenlooper)
+> Vrednost n-grama 3: infografika: [Jen Looper](https://twitter.com/jenlooper)
 
-### Izvleček samostalniških fraz
+### Izluščanje samostalniških besednih zvez
 
-V večini stavkov je samostalnik, ki je predmet ali objekt stavka. V angleščini ga pogosto prepoznamo po besedah 'a', 'an' ali 'the', ki mu sledijo. Prepoznavanje predmeta ali objekta stavka z 'izvlekom samostalniške fraze' je pogosta naloga pri obdelavi naravnega jezika, ko poskušamo razumeti pomen stavka.
+V večini stavkov je samostalnik osebek ali predmet stavka. V angleščini ga pogosto prepoznamo po tem, da je pred njim »a«, »an« ali »the«. Prepoznavanje osebka ali predmeta stavka z »izluščanjem samostalniške besedne zveze« je pogosta naloga pri obdelavi naravnega jezika, ko poskušamo razumeti pomen stavka.
 
-✅ V stavku "Ne morem določiti ure, kraja, pogleda ali besed, ki so postavile temelje. To je bilo predolgo nazaj. Bil sem na sredini, preden sem vedel, da sem začel." Ali lahko prepoznate samostalniške fraze?
+✅ Ali lahko v stavku »Ne morem se spomniti ure, kraja, pogleda ali besed, ki so postavili temelje. Bilo je že tako dolgo nazaj. Bila sem sredi vsega, še preden sem vedela, da sem začela.« prepoznaš samostalniške besedne zveze?
 
-V stavku `hitra rdeča lisica je skočila čez lenega rjavega psa` sta 2 samostalniški frazi: **hitra rdeča lisica** in **lenega rjavega psa**.
+V stavku `the quick red fox jumped over the lazy brown dog` sta dve samostalniški besedni zvezi: **quick red fox** in **lazy brown dog**.
 
 ### Analiza sentimenta
 
-Stavek ali besedilo je mogoče analizirati glede sentimenta, ali je *pozitivno* ali *negativno*. Sentiment se meri v *polariteti* in *objektivnosti/subjektivnosti*. Polariteta se meri od -1.0 do 1.0 (negativno do pozitivno) in od 0.0 do 1.0 (najbolj objektivno do najbolj subjektivno).
+Stavek ali besedilo lahko analiziramo glede na sentiment oziroma na to, kako *pozitivno* ali *negativno* je. Sentiment merimo z *polarnostjo* in *objektivnostjo/subjektivnostjo*. Polarnost merimo na lestvici od -1,0 do 1,0 (od negativne do pozitivne) objektivnost pa na lestvici od 0,0 do 1,0 (od najbolj objektivne do najbolj subjektivne).
 
-✅ Kasneje boste izvedeli, da obstajajo različni načini za določanje sentimenta s strojnim učenjem, vendar je eden od načinov, da imamo seznam besed in fraz, ki jih človeški strokovnjak kategorizira kot pozitivne ali negativne, ter ta model uporabimo na besedilu za izračun polaritetne ocene. Ali vidite, kako bi to delovalo v nekaterih okoliščinah in manj dobro v drugih?
+✅ Pozneje boste izvedeli, da lahko sentiment določamo na različne načine s strojnim učenjem. Eden od načinov je seznam besed in besednih zvez, ki jih je strokovnjak razvrstil kot pozitivne ali negativne, nato pa ta model uporabimo za izračun ocene polarnosti besedila. Ali lahko predvidite, kdaj bi se to obneslo in kdaj manj dobro?
+
+Orodja za obdelavo naravnega jezika se vzorcev učijo iz besedila, uporabljenega za njihovo izdelavo, zato se lahko v različnih jezikih, narečjih in kulturnih okoljih vedejo različno. Ocena sentimenta lahko spregleda sarkazem, idiome, zanikanje ali okoliški pogovor. Oceno obravnavajte kot namig za nadaljnje raziskovanje, ne pa kot sodbo o osebi.
 
 ### Pregibanje
 
-Pregibanje omogoča, da vzamete besedo in pridobite njen edninsko ali množinsko obliko.
+S pregibanjem lahko iz besede tvorite njeno edninsko ali množinsko obliko.
 
-### Lemmatizacija
+### Lematizacija
 
-*Lema* je koren ali osnovna beseda za niz besed, na primer *letel*, *leti*, *letenje* imajo lemo glagola *leteti*.
+Lema *je koren ali iztočnica za skupino besed, na primer* besede *flew*, *flies*, *flying* imajo za lemo glagol *fly*.
 
-Na voljo so tudi uporabne baze podatkov za raziskovalce obdelave naravnega jezika, med njimi:
+Raziskovalci obdelave naravnega jezika imajo na voljo tudi uporabne podatkovne zbirke, zlasti:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) je baza podatkov besed, sinonimov, antonimov in mnogih drugih podrobnosti za vsako besedo v različnih jezikih. Izjemno je uporabna pri poskusih gradnje prevodov, črkovalnikov ali jezikovnih orodij kakršne koli vrste.
+[WordNet](https://wordnet.princeton.edu/) je podatkovna zbirka besed, sopomenk, protipomenk in številnih drugih podatkov za besede v različnih jezikih. Izjemno uporabna je pri izdelavi prevodov, črkovalnikov ali jezikovnih orodij vseh vrst.
 
 ## Knjižnice za obdelavo naravnega jezika
 
-Na srečo vam ni treba sami razvijati vseh teh tehnik, saj so na voljo odlične knjižnice za Python, ki obdelavo naravnega jezika in strojno učenje naredijo veliko bolj dostopno za razvijalce, ki niso specializirani za to področje. V naslednjih lekcijah boste spoznali več primerov teh knjižnic, tukaj pa boste izvedeli nekaj uporabnih primerov, ki vam bodo pomagali pri naslednji nalogi.
+Na srečo vam vseh teh tehnik ni treba izdelati sami, saj so na voljo odlične knjižnice Python, ki razvijalcem brez specializiranega znanja obdelave naravnega jezika ali strojnega učenja precej olajšajo delo. V naslednjih učnih urah boste spoznali še več primerov, tukaj pa boste izvedeli nekaj uporabnih primerov, ki vam bodo pomagali pri naslednji nalogi.
 
-### Vaja - uporaba knjižnice `TextBlob`
+### Vaja – uporaba knjižnice `TextBlob` library
 
-Uporabimo knjižnico TextBlob, saj vsebuje uporabne API-je za reševanje teh vrst nalog. TextBlob "stoji na ramenih velikanov [NLTK](https://nltk.org) in [pattern](https://github.com/clips/pattern) ter se lepo povezuje z obema." V svojem API-ju ima vgrajeno veliko strojnega učenja.
+Uporabimo knjižnico TextBlob, saj vsebuje uporabne API-je za tovrstne naloge. TextBlob »stoji na ramenih velikanov, kot sta [NLTK](https://nltk.org) in [pattern](https://github.com/clips/pattern), in se dobro ujema z obema.« V njegov API je vgrajenih precej zmogljivosti strojnega učenja.
 
-> Opomba: Priporočamo [hitri začetek](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) za TextBlob, ki je namenjen izkušenim Python razvijalcem.
+> Opomba: za TextBlob je na voljo uporaben vodnik [za hitri začetek](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) , ki ga priporočamo izkušenim razvijalcem Python. 
 
-Pri poskusu prepoznavanja *samostalniških fraz* TextBlob ponuja več možnosti izvlečkov za iskanje samostalniških fraz.
+Pri poskusu prepoznavanja *samostalniških besednih zvez*, TextBlob ponuja več možnosti za njihovo izluščanje. 
 
 1. Oglejte si `ConllExtractor`.
 
@@ -136,24 +140,24 @@ Pri poskusu prepoznavanja *samostalniških fraz* TextBlob ponuja več možnosti 
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Kaj se tukaj dogaja? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) je "Izvleček samostalniških fraz, ki uporablja razčlenjevanje kosov, trenirano na korpusu ConLL-2000." ConLL-2000 se nanaša na konferenco o računalniškem učenju naravnega jezika leta 2000. Vsako leto je konferenca gostila delavnico za reševanje težav obdelave naravnega jezika, leta 2000 pa je bila tema razčlenjevanje samostalniških fraz. Model je bil treniran na Wall Street Journalu, z "oddelki 15-18 kot podatki za treniranje (211727 tokenov) in oddelkom 20 kot testnimi podatki (47377 tokenov)". Postopke, ki so bili uporabljeni, si lahko ogledate [tukaj](https://www.clips.uantwerpen.be/conll2000/chunking/) in [rezultate](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Kaj se dogaja tukaj? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) je »izluščevalnik samostalniških besednih zvez, ki uporablja razčlenjevanje sestavnih delov, naučeno na učnem korpusu ConLL-2000«. ConLL-2000 se nanaša na konferenco o računalniškem učenju naravnega jezika iz leta 2000. Na konferenci je vsako leto potekala delavnica, namenjena zahtevnemu problemu s področja obdelave naravnega jezika; leta 2000 je bila tema razčlenjevanje samostalniških zvez. Model so naučili na gradivu časopisa Wall Street Journal, pri čemer so bili »razdelki 15–18 uporabljeni kot učni podatki (211727 žetonov) razdelek 20 pa kot testni podatki (47377 žetonov)«. Preberete lahko [članek o skupni nalogi](https://aclanthology.org/W00-0726/) in [rezultate](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Izziv - izboljšanje vašega bota z obdelavo naravnega jezika
+### Izziv – izboljšajte svojega klepetalnega bota z obdelavo naravnega jezika
 
-V prejšnji lekciji ste ustvarili zelo preprost Q&A bot. Zdaj boste Marvina naredili nekoliko bolj sočutnega, tako da boste analizirali vaš vnos glede sentimenta in natisnili odgovor, ki ustreza sentimentu. Prav tako boste morali prepoznati `samostalniško frazo` in o njej povprašati.
+V prejšnji učni uri ste izdelali zelo preprostega bota za vprašanja in odgovore. Zdaj boste Marvina naredili nekoliko bolj sočutnega tako, da boste analizirali sentiment uporabnikovega vnosa in izpisali ustrezen odgovor. Prepoznati boste morali tudi `noun_phrase` in ga vprašati o njem.
 
-Koraki pri gradnji boljšega pogovornega bota:
+Koraki za izdelavo boljšega pogovornega bota:
 
-1. Natisnite navodila, ki uporabnika obveščajo, kako komunicirati z botom  
-2. Začnite zanko  
-   1. Sprejmite uporabnikov vnos  
-   2. Če uporabnik zahteva izhod, izstopite  
-   3. Obdelajte uporabnikov vnos in določite ustrezen odgovor glede na sentiment  
-   4. Če je v sentimentu zaznana samostalniška fraza, jo postavite v množinsko obliko in povprašajte za več informacij o tej temi  
-   5. Natisnite odgovor  
-3. Vrnite se na korak 2  
+1. Izpišite navodila, ki uporabniku pojasnijo, kako naj komunicira z botom
+2. Začnite zanko 
+   1. Sprejmite uporabnikov vnos
+   2. Če uporabnik želi končati, zaključite izvajanje
+   3. Obdelajte uporabnikov vnos in določite ustrezen odgovor glede na sentiment
+   4. Če v sentimentu zaznate samostalniško besedno zvezo, jo pretvorite v množino in uporabnika prosite za več informacij o tej temi
+   5. Izpišite odgovor
+3. Vrnite se na 2. korak
 
-Tukaj je del kode za določanje sentimenta z uporabo TextBlob. Upoštevajte, da obstajajo samo štiri *stopnje* odziva na sentiment (lahko jih dodate več, če želite):
+Tukaj je izsek kode za določanje sentimenta s TextBlob. Upoštevajte, da so na voljo samo štiri *stopnje* odgovora glede na sentiment (če želite, jih lahko dodate več):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -166,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Tukaj je nekaj primerov izhoda, ki vas lahko vodi (uporabnikov vnos je na vrsticah, ki se začnejo z >):
+Tukaj je nekaj vzorčnih rezultatov za ponazoritev (uporabnikov vnos je v vrsticah, ki se začnejo z >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -189,29 +193,31 @@ Ena od možnih rešitev naloge je [tukaj](https://github.com/microsoft/ML-For-Be
 
 ✅ Preverjanje znanja
 
-1. Ali menite, da bi sočutni odgovori 'pretentali' nekoga, da bi mislil, da bot dejansko razume?  
-2. Ali prepoznavanje samostalniške fraze naredi bota bolj 'prepričljivega'?  
-3. Zakaj bi bilo izvlečenje 'samostalniške fraze' iz stavka koristno?  
+1. Ali menite, da bi sočutni odgovori koga »pretentali«, da bi mislil, da ga bot zares razume?
+2. Ali zaradi prepoznave samostalniške besedne zveze bot deluje bolj »prepričljivo«?
+3. Zakaj bi bilo koristno izluščiti »samostalniško besedno zvezo« iz stavka?
 
 ---
 
-Implementirajte bota iz prejšnjega preverjanja znanja in ga preizkusite na prijatelju. Ali ga lahko pretenta? Ali lahko naredite svojega bota bolj 'prepričljivega'?
+Izdelajte bota iz prejšnjega preverjanja znanja in ga preizkusite na prijatelju. Ga lahko pretenta? Ali lahko svojega bota naredite bolj »prepričljivega«?
 
 ## 🚀Izziv
 
-Izvedite nalogo iz prejšnjega preverjanja znanja in jo poskusite implementirati. Preizkusite bota na prijatelju. Ali ga lahko pretenta? Ali lahko naredite svojega bota bolj 'prepričljivega'?
+Izberite nalogo iz prejšnjega preverjanja znanja in jo poskusite izvesti. Bota preizkusite na prijatelju. Ga lahko pretenta? Ali lahko svojega bota naredite bolj »prepričljivega«?
 
-## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojni študij
 
-V naslednjih lekcijah boste izvedeli več o analizi sentimenta. Raziskujte to zanimivo tehniko v člankih, kot so ti na [KDNuggets](https://www.kdnuggets.com/tag/nlp).
+V naslednjih nekaj učnih urah boste izvedeli več o analizi sentimenta. Raziščite to zanimivo tehniko v člankih, kot so ti na spletnem mestu [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## Naloga 
 
-[Naredite, da bot odgovarja](assignment.md)
+[Naučite bota odgovarjati](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas opozarjamo, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

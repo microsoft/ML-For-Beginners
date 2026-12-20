@@ -1,16 +1,18 @@
-# Izgradite preporučitelj
+# Izradite sustav za preporuke
 
 ## Upute
 
-Na temelju vaših vježbi u ovoj lekciji, sada znate kako izraditi web aplikaciju temeljenu na JavaScriptu koristeći Onnx Runtime i konvertirani Onnx model. Eksperimentirajte s izradom novog preporučitelja koristeći podatke iz ovih lekcija ili iz drugih izvora (molimo da navedete izvor). Možete, primjerice, izraditi preporučitelj za kućne ljubimce na temelju različitih osobnih karakteristika ili preporučitelj glazbenih žanrova na temelju raspoloženja osobe. Budite kreativni!
+S obzirom na vježbe iz ove lekcije, sada znate kako izraditi web-aplikaciju temeljenu na JavaScriptu koristeći Onnx Runtime i konvertirani Onnx model. Eksperimentirajte s izradom novog sustava za preporuke koristeći podatke iz ovih lekcija ili podatke iz drugih izvora (molimo navedite izvor). Možete izraditi sustav za preporuke kućnih ljubimaca na temelju različitih osobina ličnosti ili sustav za preporuke glazbenih žanrova na temelju raspoloženja osobe. Budite kreativni!!
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno                                                               | Zadovoljavajuće                       | Potrebno poboljšanje              |
-| -------- | --------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|          | Predstavljena je web aplikacija i bilježnica, obje dobro dokumentirane i funkcionalne | Jedna od njih nedostaje ili ima nedostatke | Obje nedostaju ili imaju nedostatke |
+| Kriteriji | Izvrsno                                                              | Zadovoljavajuće                              | Potrebno poboljšati                 |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
+|          | Predstavljene su web-aplikacija i bilježnica, obje dobro dokumentirane i funkcionalne | Jedna od njih nedostaje ili ima nedostatke | Obje nedostaju ili imaju nedostatke |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,32 +1,32 @@
-# Predviđanje vremenskih serija pomoću Support Vector Regressor-a
+# Predviđanje vremenskih nizova regresorom potpornih vektora
 
-U prethodnoj lekciji naučili ste kako koristiti ARIMA model za predviđanje vremenskih serija. Sada ćemo se fokusirati na model Support Vector Regressor, koji se koristi za predviđanje kontinuiranih podataka.
+U prethodnoj ste lekciji naučili kako pomoću modela ARIMA predviđati vremenske nizove. Sada ćete upoznati model regresora potpornih vektora, koji se koristi za predviđanje kontinuiranih podataka.
 
-## [Pre-lecture kviz](https://ff-quizzes.netlify.app/en/ml/) 
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Uvod
 
-U ovoj lekciji otkrit ćete specifičan način izgradnje modela pomoću [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) za regresiju, ili **SVR: Support Vector Regressor**. 
+U ovoj ćete lekciji otkriti poseban način izrade modela pomoću [**SVM**: **s**troj **p**otpornih **v**ektora](https://en.wikipedia.org/wiki/Support-vector_machine) za regresiju, odnosno **SVR: regresor potpornih vektora**. 
 
-### SVR u kontekstu vremenskih serija [^1]
+### SVR u kontekstu vremenskih nizova [^1]
 
-Prije nego što razumijete važnost SVR-a u predviđanju vremenskih serija, evo nekoliko važnih pojmova koje trebate znati:
+Prije nego što shvatite važnost SVR-a u predviđanju vremenskih nizova, evo nekoliko važnih pojmova koje trebate poznavati:
 
-- **Regresija:** Tehnika nadziranog učenja za predviđanje kontinuiranih vrijednosti iz skupa ulaznih podataka. Ideja je prilagoditi krivulju (ili liniju) u prostoru značajki koja ima maksimalan broj podataka. [Kliknite ovdje](https://en.wikipedia.org/wiki/Regression_analysis) za više informacija.
-- **Support Vector Machine (SVM):** Vrsta modela nadziranog strojnog učenja koji se koristi za klasifikaciju, regresiju i otkrivanje odstupanja. Model je hiperravnina u prostoru značajki, koja u slučaju klasifikacije djeluje kao granica, a u slučaju regresije kao linija najboljeg pristajanja. U SVM-u se obično koristi Kernel funkcija za transformaciju skupa podataka u prostor s većim brojem dimenzija, kako bi se podaci lakše razdvojili. [Kliknite ovdje](https://en.wikipedia.org/wiki/Support-vector_machine) za više informacija o SVM-ovima.
-- **Support Vector Regressor (SVR):** Vrsta SVM-a, koja pronalazi liniju najboljeg pristajanja (koja je u slučaju SVM-a hiperravnina) s maksimalnim brojem podataka.
+- **Regresija:** Tehnika nadziranog učenja za predviđanje kontinuiranih vrijednosti na temelju zadanog skupa ulaznih podataka. Ideja je prilagoditi krivulju (ili pravac) u prostoru značajki tako da prolazi kroz najveći mogući broj podatkovnih točaka. [Kliknite ovdje](https://en.wikipedia.org/wiki/Regression_analysis) za više informacija.
+- **Stroj potpornih vektora (SVM):** Vrsta modela strojnog učenja s nadzorom koji se upotrebljava za klasifikaciju, regresiju i otkrivanje odstupajućih vrijednosti. Model je hiperravnina u prostoru značajki koja u slučaju klasifikacije služi kao granica, a u slučaju regresije kao pravac najboljeg pristajanja. U SVM-u se obično upotrebljava funkcija jezgre za preslikavanje skupa podataka u prostor s većim brojem dimenzija, kako bi se podaci mogli lako razdvojiti. [Kliknite ovdje](https://en.wikipedia.org/wiki/Support-vector_machine) za više informacija o SVM-ovima.
+- **Regresor potpornih vektora (SVR):** Vrsta SVM-a koja pronalazi pravac najboljeg pristajanja (koji je u slučaju SVM-a hiperravnina) i prolazi kroz najveći mogući broj podatkovnih točaka.
 
 ### Zašto SVR? [^1]
 
-U prethodnoj lekciji naučili ste o ARIMA modelu, koji je vrlo uspješna statistička linearna metoda za predviđanje vremenskih serija. Međutim, u mnogim slučajevima podaci vremenskih serija imaju *nelinearnost*, koju linearni modeli ne mogu mapirati. U takvim slučajevima sposobnost SVM-a da uzme u obzir nelinearnost podataka za regresijske zadatke čini SVR uspješnim u predviđanju vremenskih serija.
+U prethodnoj ste lekciji naučili o modelu ARIMA, vrlo uspješnoj linearnoj statističkoj metodi za predviđanje podataka vremenskih nizova. Međutim, u mnogim slučajevima podaci vremenskih nizova imaju *nelinearnost*, koju linearni modeli ne mogu obuhvatiti. U takvim slučajevima, mogućnost SVM-a da uzme u obzir nelinearnost podataka pri regresijskim zadacima čini SVR uspješnim u predviđanju vremenskih nizova.
 
-## Vježba - izgradnja SVR modela
+## Vježba – izrada modela SVR
 
-Prvi koraci za pripremu podataka isti su kao u prethodnoj lekciji o [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
+Prvih nekoliko koraka pripreme podataka jednako je kao u prethodnoj lekciji o modelu [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Otvorite mapu [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) u ovoj lekciji i pronađite datoteku [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb). [^2]
+Otvorite [_/radnu_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) mapu u ovoj lekciji i pronađite datoteku [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) .[^2]
 
-1. Pokrenite notebook i uvezite potrebne biblioteke: [^2]
+1. Pokrenite bilježnicu i uvezite potrebne biblioteke:  [^2]
 
    ```python
    import sys
@@ -47,7 +47,7 @@ Otvorite mapu [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/ma
    from common.utils import load_data, mape
    ```
 
-2. Učitajte podatke iz datoteke `/data/energy.csv` u Pandas dataframe i pogledajte ih: [^2]
+2. Učitajte podatke iz `/data/energy.csv` datoteke u Pandas podatkovni okvir i pregledajte ih:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
@@ -62,15 +62,15 @@ Otvorite mapu [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/ma
    plt.show()
    ```
 
-   ![puni podaci](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![cjeloviti podaci](../../../../translated_images/hr/full-data.a82ec9957e580e97.webp)
 
-   Sada ćemo izgraditi naš SVR model.
+   Sada izradimo model SVR.
 
-### Kreiranje skupa za treniranje i testiranje
+### Izrada skupova za treniranje i testiranje
 
-Sada su vaši podaci učitani, pa ih možete podijeliti na skup za treniranje i skup za testiranje. Zatim ćete preoblikovati podatke kako biste stvorili skup podataka temeljen na vremenskim koracima, što će biti potrebno za SVR. Model ćete trenirati na skupu za treniranje. Nakon što model završi s treniranjem, procijenit ćete njegovu točnost na skupu za treniranje, skupu za testiranje i zatim na cijelom skupu podataka kako biste vidjeli ukupnu izvedbu. Morate osigurati da skup za testiranje pokriva kasniji vremenski period od skupa za treniranje kako biste osigurali da model ne dobije informacije iz budućih vremenskih perioda [^2] (situacija poznata kao *Overfitting*).
+Prije izrade ulaznih prozora podijelite satna očitanja prema vremenu. Trenirajte na ranijim očitanjima, a testirajte na kasnijima. Ako promiješate očitanja prije podjele, model bi mogao učiti iz datuma koji su u budućnosti u odnosu na trenutak u kojem bi se prognoza izradila. [^2]
 
-1. Dodijelite dvomjesečno razdoblje od 1. rujna do 31. listopada 2014. skupu za treniranje. Skup za testiranje uključivat će dvomjesečno razdoblje od 1. studenog do 31. prosinca 2014.: [^2]
+1. Za treniranje upotrijebite razdoblje od 1. studenoga do 29. prosinca 2014. Posljednjih 48 sati, 30. i 31. prosinca, ostavite za testiranje: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
@@ -88,13 +88,15 @@ Sada su vaši podaci učitani, pa ih možete podijeliti na skup za treniranje i 
    plt.show()
    ```
 
-   ![podaci za treniranje i testiranje](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![podaci za treniranje i testiranje](../../../../translated_images/hr/train-test.ead0cecbfc341921.webp)
+
+
 
 ### Priprema podataka za treniranje
 
-Sada trebate pripremiti podatke za treniranje filtriranjem i skaliranjem podataka. Filtrirajte svoj skup podataka tako da uključuje samo potrebne vremenske periode i stupce, te skalirajte podatke kako biste osigurali da su projicirani u interval 0,1.
+Sada pripremite podatke za treniranje filtriranjem i skaliranjem. Filtrirajte skup podataka tako da obuhvati samo potrebna vremenska razdoblja i stupce, a zatim skalirajte podatke kako biste ih preslikali u interval od 0 do 1.
 
-1. Filtrirajte originalni skup podataka tako da uključuje samo prethodno navedene vremenske periode po skupu i samo potrebni stupac 'load' plus datum: [^2]
+1. Filtrirajte izvorni skup podataka tako da za svaki skup obuhvati samo prethodno navedena vremenska razdoblja i samo potreban stupac „load” te datum: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,7 +111,7 @@ Sada trebate pripremiti podatke za treniranje filtriranjem i skaliranjem podatak
    Test data shape:  (48, 1)
    ```
    
-2. Skalirajte podatke za treniranje u raspon (0, 1): [^2]
+2. Skalirajte podatke za treniranje tako da budu u rasponu (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
@@ -122,9 +124,9 @@ Sada trebate pripremiti podatke za treniranje filtriranjem i skaliranjem podatak
    test['load'] = scaler.transform(test)
    ```
 
-### Kreiranje podataka s vremenskim koracima [^1]
+### Izrada podataka s vremenskim koracima [^1]
 
-Za SVR, transformirate ulazne podatke u oblik `[batch, timesteps]`. Dakle, preoblikujete postojeće `train_data` i `test_data` tako da postoji nova dimenzija koja se odnosi na vremenske korake.
+Za SVR preoblikujte ulazne podatke tako da budu oblika `[batch, timesteps]`. Dakle, preoblikujte postojeće `train_data` i `test_data` tako da se doda nova dimenzija koja označava vremenske korake. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-Za ovaj primjer uzimamo `timesteps = 5`. Dakle, ulazi u model su podaci za prva 4 vremenska koraka, a izlaz će biti podaci za 5. vremenski korak.
+U ovom primjeru uzimamo `timesteps = 5`. Ulazi u model stoga su podaci za prva 4 vremenska koraka, a izlaz su podaci za 5. vremenski korak.
 
 ```python
 timesteps=5
 ```
 
-Pretvaranje podataka za treniranje u 2D tensor pomoću ugniježđenih list comprehensions:
+Pretvaranje podataka za treniranje u 2D tenzor pomoću ugniježđenog razumijevanja popisa:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -149,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-Pretvaranje podataka za testiranje u 2D tensor:
+Pretvaranje podataka za testiranje u 2D tenzor:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Odabir ulaza i izlaza iz podataka za treniranje i testiranje:
+ Odabir ulaza i izlaza iz podataka za treniranje i testiranje:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -177,19 +179,19 @@ print(x_test.shape, y_test.shape)
 
 ### Implementacija SVR-a [^1]
 
-Sada je vrijeme za implementaciju SVR-a. Za više informacija o ovoj implementaciji, možete se referirati na [ovu dokumentaciju](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Za našu implementaciju slijedimo ove korake:
+Sada je vrijeme za implementaciju SVR-a. Više o ovoj implementaciji možete pročitati u [ovoj dokumentaciji](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). U našoj implementaciji slijedimo ove korake:
 
-  1. Definirajte model pozivanjem `SVR()` i prosljeđivanjem hiperparametara modela: kernel, gamma, c i epsilon
-  2. Pripremite model za podatke za treniranje pozivanjem funkcije `fit()`
-  3. Napravite predviđanja pozivanjem funkcije `predict()`
+  1. Definirajte model pozivom funkcije `SVR()` i proslijedite hiperparametre modela: kernel, gamma, c i epsilon
+  2. Pripremite model za podatke za treniranje pozivom `fit()` funkcije
+  3. Izradite predviđanja pozivom `predict()` funkcije
 
-Sada kreiramo SVR model. Ovdje koristimo [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), i postavljamo hiperparametre gamma, C i epsilon na 0.5, 10 i 0.05.
+Sada izrađujemo model SVR. Ovdje upotrebljavamo [RBF jezgru](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), a hiperparametre gamma, C i epsilon postavljamo na 0.5, 10 odnosno 0.05.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Treniranje modela na podacima za treniranje [^1]
+#### Prilagođavanje modela podacima za treniranje [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Izgradili ste svoj SVR! Sada ga trebamo procijeniti.
+`y_train_pred` sadrži prilagođene vrijednosti: predviđanja za iste prozore iz kojih je model učio. `y_test_pred` sadrži 44 zasebne prognoze za jedan sat unaprijed. Svaka se temelji na prethodna četiri **opažena** opterećenja, pa se ne radi o jednoj prognozi za 44 sata.
 
 ### Procjena modela [^1]
 
-Za procjenu, prvo ćemo skalirati podatke natrag na našu originalnu skalu. Zatim, kako bismo provjerili izvedbu, prikazat ćemo originalni i predviđeni graf vremenskih serija, te ispisati rezultat MAPE-a.
+Za procjenu ćemo najprije vratiti podatke na izvornu skalu. Zatim ćemo radi provjere uspješnosti prikazati izvorni i predviđeni vremenski niz te ispisati rezultat MAPE-a.
 
-Skaliranje predviđenih i originalnih izlaza:
+Vratite predviđeni i izvorni izlaz na izvornu skalu:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Provjera izvedbe modela na podacima za treniranje i testiranje [^1]
+#### Provjera uspješnosti modela na podacima za treniranje i testiranje [^1]
 
-Izvlačimo vremenske oznake iz skupa podataka kako bismo ih prikazali na x-osi našeg grafa. Napominjemo da koristimo prvih ```timesteps-1``` vrijednosti kao ulaz za prvi izlaz, tako da vremenske oznake za izlaz počinju nakon toga.
+Iz skupa podataka izdvajamo vremenske oznake koje ćemo prikazati na osi x grafikona. Imajte na umu da prve ```timesteps-1``` vrijednosti upotrebljavamo kao ulaz za prvi izlaz, pa vremenske oznake izlaza počinju nakon njih.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-Prikaz predviđanja za podatke za treniranje:
+Prikažite predviđanja za podatke za treniranje:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![predviđanje podataka za treniranje](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![predviđanje za podatke za treniranje](../../../../translated_images/hr/train-data-predict.3c4ef4e78553104f.webp)
 
-Ispis MAPE-a za podatke za treniranje
+Ispišite MAPE za podatke za treniranje
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-Prikaz predviđanja za podatke za testiranje
+Prikažite predviđanja za podatke za testiranje
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![predviđanje podataka za testiranje](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![predviđanje za podatke za testiranje](../../../../translated_images/hr/test-data-predict.8afc47ee7e52874f.webp)
 
-Ispis MAPE-a za podatke za testiranje
+Ispišite MAPE za podatke za testiranje
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Imate vrlo dobar rezultat na skupu podataka za testiranje!
+Bi li jednostavno predviđanje posljednjeg opterećenja bilo jednako dobro? Za svaki testni prozor upotrijebite njegovo četvrto opterećenje za predviđanje petoga. Usporedite MAPE te osnovne metode s MAPE-om SVR-a za istih 44 testna sata, koristeći izvorne jedinice opterećenja.
 
-### Provjera izvedbe modela na cijelom skupu podataka [^1]
+### Provjera uspješnosti modela na cijelom skupu podataka [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![predviđanje cijelog skupa podataka](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![predviđanje za cjelovite podatke](../../../../translated_images/hr/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Vrlo lijepi grafovi, koji pokazuju model s dobrom točnošću. Bravo!
+
+
+Grafikon cijelog niza pomaže uočiti razdoblja u kojima model ne uspijeva pratiti promjene opterećenja. Njegov MAPE uključuje podatke za treniranje, stoga za procjenu uspješnosti prognoze kasnijih sati upotrijebite zaseban rezultat za testiranje.
 
 ---
 
 ## 🚀Izazov
 
-- Pokušajte prilagoditi hiperparametre (gamma, C, epsilon) prilikom kreiranja modela i procijeniti na podacima kako biste vidjeli koji skup hiperparametara daje najbolje rezultate na skupu podataka za testiranje. Za više informacija o ovim hiperparametrima, možete se referirati na dokument [ovdje](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Pokušajte koristiti različite kernel funkcije za model i analizirati njihove izvedbe na skupu podataka. Koristan dokument možete pronaći [ovdje](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Pokušajte koristiti različite vrijednosti za `timesteps` kako bi model gledao unatrag za predviđanje.
+- Da biste isprobali različite postavke, rezervirajte završni dio razdoblja treniranja za validaciju. Trenirajte na ranijem dijelu, a sate validacije upotrijebite za odabir vrijednosti gamma, C i epsilon. Nakon odabira postavki sačuvajte testno razdoblje za završnu provjeru. [Saznajte više o tim hiperparametrima](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Isprobajte različite funkcije jezgre za model i analizirajte njihovu uspješnost na skupu podataka. Koristan dokument možete pronaći [ovdje](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Pokušajte upotrijebiti različite vrijednosti za `timesteps` kako biste odredili koliko će se unatrag model osvrnuti pri predviđanju.
 
-## [Post-lecture kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Ova lekcija je bila uvod u primjenu SVR-a za predviđanje vremenskih serija. Za više informacija o SVR-u, možete se referirati na [ovaj blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Ova [dokumentacija o scikit-learn](https://scikit-learn.org/stable/modules/svm.html) pruža sveobuhvatnije objašnjenje o SVM-ovima općenito, [SVR-ima](https://scikit-learn.org/stable/modules/svm.html#regression) i također drugim detaljima implementacije kao što su različite [kernel funkcije](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) koje se mogu koristiti, i njihovi parametri.
+Ova je lekcija predstavila primjenu SVR-a za predviđanje vremenskih nizova. Više o SVR-u možete pročitati u [ovom blogu](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Ova [dokumentacija za scikit-learn](https://scikit-learn.org/stable/modules/svm.html) pruža opširnije objašnjenje SVM-ova općenito, [SVR-ova](https://scikit-learn.org/stable/modules/svm.html#regression) kao i drugih pojedinosti implementacije, primjerice različitih [funkcija jezgre](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) koje se mogu upotrijebiti i njihovih parametara.
 
 ## Zadatak
 
-[Novi SVR model](assignment.md)
+[Novi model SVR](assignment.md)
+
+
 
 ## Zasluge
 
-[^1]: Tekst, kod i izlaz u ovom odjeljku doprinio je [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
-[^2]: Tekst, kod i izlaz u ovom odjeljku preuzet je iz [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
+
+[^1]: Tekst, kod i izlaz u ovom odjeljku priložio je [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Tekst, kod i izlaz u ovom odjeljku preuzeti su iz [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

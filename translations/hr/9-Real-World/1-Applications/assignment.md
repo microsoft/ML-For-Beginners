@@ -1,18 +1,20 @@
-# Lov na blago s ML-om
+# Potraga za blagom uz ML
 
 ## Upute
 
-U ovoj lekciji ste naučili o mnogim stvarnim slučajevima koji su riješeni korištenjem klasičnog strojnog učenja (ML). Iako upotreba dubokog učenja, novih tehnika i alata u umjetnoj inteligenciji te primjena neuronskih mreža pomaže ubrzati razvoj alata u ovim sektorima, klasično ML, koristeći tehnike iz ovog kurikuluma, i dalje ima veliku vrijednost.
+U ovoj ste lekciji naučili o mnogim primjerima primjene u stvarnom životu koji su riješeni klasičnim strojnim učenjem. Iako su primjena dubokog učenja, novih tehnika i alata u umjetnoj inteligenciji te korištenje neuronskih mreža ubrzali razvoj alata koji pomažu u tim sektorima, klasično strojno učenje koje se služi tehnikama iz ovog kurikuluma i dalje je vrlo vrijedno.
 
-U ovom zadatku zamislite da sudjelujete na hackathonu. Iskoristite ono što ste naučili u kurikulumu kako biste predložili rješenje koristeći klasično ML za rješavanje problema u jednom od sektora obrađenih u ovoj lekciji. Napravite prezentaciju u kojoj ćete raspraviti kako ćete implementirati svoju ideju. Dodatni bodovi ako uspijete prikupiti uzorke podataka i izgraditi ML model koji podržava vaš koncept!
+U ovom zadatku zamislite da sudjelujete na hackathonu. Iskoristite ono što ste naučili u kurikulumu i predložite rješenje problema u jednom od sektora o kojima se govorilo u ovoj lekciji, koristeći klasično strojno učenje. Izradite prezentaciju u kojoj ćete objasniti kako ćete provesti svoju zamisao. Dobivate dodatne bodove ako prikupite ogledne podatke i izradite model strojnog učenja koji podupire vaš koncept!
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno                                                            | Zadovoljavajuće                                  | Potrebno poboljšanje   |
-| -------- | ------------------------------------------------------------------ | ------------------------------------------------ | ---------------------- |
-|          | Predstavljena je PowerPoint prezentacija - dodatni bodovi za izradu modela | Predstavljena je osnovna, ne-inovativna prezentacija | Rad je nepotpun       |
+| Kriteriji | Izvrsno                                                           | Zadovoljavajuće                                          | Potrebno poboljšati      |
+| -------- | ------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
+|          | Izrađena je PowerPoint prezentacija – dodatni bodovi za izradu modela | Izrađena je osnovna prezentacija bez inovativnih elemenata | Rad je nepotpun |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

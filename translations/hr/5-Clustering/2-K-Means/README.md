@@ -1,44 +1,44 @@
-# K-Means klasteriranje
+# Klasterizacija metodom K-Means
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije lekcije](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-U ovoj lekciji naučit ćete kako kreirati klastere koristeći Scikit-learn i nigerijski glazbeni dataset koji ste ranije uvezli. Pokrit ćemo osnove K-Means metode za klasteriranje. Imajte na umu da, kao što ste naučili u prethodnoj lekciji, postoji mnogo načina za rad s klasterima, a metoda koju koristite ovisi o vašim podacima. Isprobat ćemo K-Means jer je to najčešće korištena tehnika klasteriranja. Krenimo!
+U ovoj ćete lekciji naučiti kako izraditi klastere pomoću Scikit-learn biblioteke i skupa podataka o nigerijskoj glazbi koji ste ranije uvezli. Obradit ćemo osnove klasterizacije metodom K-Means. Imajte na umu da, kao što ste naučili u prethodnoj lekciji, postoji mnogo načina rada s klasterima, a metoda koju ćete upotrijebiti ovisi o vašim podacima. Isprobat ćemo K-Means jer je to najčešća tehnika klasterizacije. Započnimo!
 
-Pojmovi koje ćete naučiti:
+Pojmovi o kojima ćete učiti:
 
-- Silhouette ocjenjivanje
+- Siluetni rezultat
 - Metoda lakta
 - Inercija
 - Varijanca
 
 ## Uvod
 
-[K-Means klasteriranje](https://wikipedia.org/wiki/K-means_clustering) je metoda koja potječe iz područja obrade signala. Koristi se za podjelu i grupiranje podataka u 'k' klastera pomoću niza opažanja. Svako opažanje radi na grupiranju određenog podatka najbližem njegovom 'prosjeku', odnosno središnjoj točki klastera.
+[Klasterizacija metodom K-Means](https://wikipedia.org/wiki/K-means_clustering) metoda je izvedena iz područja obrade signala. Upotrebljava se za podjelu i razvrstavanje skupina podataka u „k” klastera na temelju niza opažanja. Svako opažanje služi za grupiranje zadane podatkovne točke s njezinom najbližom „srednjom vrijednošću” ili središnjom točkom klastera.
 
-Klasteri se mogu vizualizirati kao [Voronoi dijagrami](https://wikipedia.org/wiki/Voronoi_diagram), koji uključuju točku (ili 'sjeme') i njezinu odgovarajuću regiju.
+Klasteri se mogu prikazati kao [Voronoijevi dijagrami](https://wikipedia.org/wiki/Voronoi_diagram), koji uključuju točku (ili „sjeme”) i pripadajuće područje. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronoijev dijagram](../../../../translated_images/hr/voronoi.1dc1613fb0439b95.webp)
 
-> Infografika od [Jen Looper](https://twitter.com/jenlooper)
+> infografika autora [Jen Looper](https://twitter.com/jenlooper)
 
-Proces K-Means klasteriranja [izvodi se u tri koraka](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Postupak klasterizacije metodom K-Means [odvija se u tri koraka](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algoritam odabire k-broj središnjih točaka uzorkovanjem iz skupa podataka. Nakon toga, ponavlja:
+1. Algoritam odabire k središnjih točaka uzorkovanjem iz skupa podataka. Nakon toga ponavlja sljedeće korake:
     1. Dodjeljuje svaki uzorak najbližem centroidu.
-    2. Stvara nove centre uzimajući prosječnu vrijednost svih uzoraka dodijeljenih prethodnim centrima.
-    3. Zatim izračunava razliku između novih i starih centara i ponavlja dok se centri ne stabiliziraju.
+    2. Stvara nove centroide izračunavanjem srednje vrijednosti svih uzoraka dodijeljenih prethodnim centroidima.
+    3. Zatim izračunava razliku između novih i starih centroida te ponavlja postupak dok se centroidi ne stabiliziraju.
 
-Jedan nedostatak korištenja K-Means metode je činjenica da morate odrediti 'k', odnosno broj centara. Srećom, 'metoda lakta' pomaže procijeniti dobru početnu vrijednost za 'k'. Uskoro ćete je isprobati.
+Jedan je od nedostataka metode K-Means to što morate odrediti „k”, odnosno broj centroida. Srećom, „metoda lakta” pomaže u procjeni dobre početne vrijednosti za „k”. Isprobat ćete je za koji trenutak.
 
-## Preduvjeti
+## Preduvjet
 
-Radit ćete u datoteci [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) koja uključuje uvoz podataka i preliminarno čišćenje koje ste obavili u prethodnoj lekciji.
+U ovoj ćete lekciji raditi u datoteci [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) koja sadrži uvoz podataka i početno čišćenje koje ste obavili u prethodnoj lekciji.
 
-## Vježba - priprema
+## Vježba – priprema
 
-Započnite tako da ponovno pogledate podatke o pjesmama.
+Za početak još jednom pogledajte podatke o pjesmama.
 
-1. Kreirajte boxplot pozivajući `boxplot()` za svaki stupac:
+1. Izradite okvirni dijagram pozivom funkcije `boxplot()` za svaki stupac:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Započnite tako da ponovno pogledate podatke o pjesmama.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Ovi podaci su malo bučni: promatrajući svaki stupac kao boxplot, možete vidjeti outliere.
+    Podaci su pomalo šumoviti: promatrajući svaki stupac kao okvirni dijagram, možete uočiti odstupajuće vrijednosti.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/hr/boxplots.8228c29dabd0f292.webp)
 
-Možete proći kroz skup podataka i ukloniti ove outliere, ali to bi učinilo podatke prilično minimalnima.
+Mogli biste proći kroz skup podataka i ukloniti te odstupajuće vrijednosti, no tada bi u podacima ostalo vrlo malo vrijednosti.
 
-1. Za sada odaberite koje stupce ćete koristiti za vježbu klasteriranja. Odaberite one sa sličnim rasponima i kodirajte stupac `artist_top_genre` kao numeričke podatke:
+1. Za sada odaberite stupce koje ćete upotrijebiti u vježbi klasterizacije. Odaberite one sa sličnim rasponima vrijednosti i kodirajte stupac `artist_top_genre` kao brojčane podatke:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Možete proći kroz skup podataka i ukloniti ove outliere, ali to bi učinilo po
     y = le.transform(y)
     ```
 
-1. Sada trebate odabrati koliko klastera ciljati. Znate da postoje 3 glazbena žanra koja smo izdvojili iz skupa podataka, pa pokušajmo s 3:
+1. Sada trebate odabrati ciljani broj klastera. Znate da smo iz skupa podataka izdvojili 3 glazbena žanra, pa isprobajmo 3:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Možete proći kroz skup podataka i ukloniti ove outliere, ali to bi učinilo po
     y_cluster_kmeans
     ```
 
-Vidite ispisan niz s predviđenim klasterima (0, 1 ili 2) za svaki redak dataframea.
+Vidjet ćete ispisan niz s predviđenim klasterima (0, 1 ili 2) za svaki redak podatkovnog okvira.
 
-1. Koristite ovaj niz za izračunavanje 'silhouette ocjene':
+1. Upotrijebite ovaj niz za izračun „siluetnog rezultata”:
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Vidite ispisan niz s predviđenim klasterima (0, 1 ili 2) za svaki redak datafra
     score
     ```
 
-## Silhouette ocjena
+## Siluetni rezultat
 
-Tražite silhouette ocjenu bližu 1. Ova ocjena varira od -1 do 1, a ako je ocjena 1, klaster je gust i dobro odvojen od drugih klastera. Vrijednost blizu 0 predstavlja preklapajuće klastere s uzorcima vrlo blizu granice odluke susjednih klastera. [(Izvor)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Ciljajte na siluetni rezultat bliži vrijednosti 1. Taj se rezultat kreće od -1 do 1. Ako iznosi 1, klaster je gust i dobro odvojen od ostalih klastera. Vrijednost blizu 0 označava preklapanje klastera, pri čemu su uzorci vrlo blizu granice odlučivanja susjednih klastera. [(Izvor)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Naša ocjena je **.53**, dakle točno u sredini. To ukazuje da naši podaci nisu osobito prikladni za ovu vrstu klasteriranja, ali nastavimo.
+Naš je rezultat **.53**, dakle, točno na sredini. To znači da naši podaci nisu osobito prikladni za ovu vrstu klasterizacije, no nastavimo.
 
-### Vježba - izgradnja modela
+### Vježba – izrada modela
 
-1. Uvezite `KMeans` i započnite proces klasteriranja.
+1. Uvezite `KMeans` i započnite postupak klasterizacije.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ Naša ocjena je **.53**, dakle točno u sredini. To ukazuje da naši podaci nisu
     
     ```
 
-    Postoji nekoliko dijelova koji zaslužuju objašnjenje.
+    Nekoliko je dijelova ovdje vrijedno objašnjenja.
 
-    > 🎓 range: Ovo su iteracije procesa klasteriranja
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Određuje generiranje slučajnih brojeva za inicijalizaciju centara." [Izvor](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "sume kvadrata unutar klastera" mjere prosječnu kvadratnu udaljenost svih točaka unutar klastera do centra klastera. [Izvor](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inercija: K-Means algoritmi pokušavaju odabrati centre kako bi minimizirali 'inerciju', "mjeru koliko su klasteri interno koherentni." [Izvor](https://scikit-learn.org/stable/modules/clustering.html). Vrijednost se dodaje varijabli wcss pri svakoj iteraciji.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: U [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) možete koristiti 'k-means++' optimizaciju, koja "inicijalizira centre tako da budu (općenito) udaljeni jedni od drugih, što dovodi do vjerojatno boljih rezultata od slučajne inicijalizacije.
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
 ### Metoda lakta
 
-Ranije ste pretpostavili da, budući da ste ciljali 3 glazbena žanra, trebate odabrati 3 klastera. Ali je li to slučaj?
+Ranije ste zaključili da biste, s obzirom na to da ste odabrali 3 glazbena žanra, trebali odabrati 3 klastera. No je li to doista tako?
 
-1. Koristite 'metodu lakta' da budete sigurni.
+1. Upotrijebite „metodu lakta” da biste to provjerili.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Ranije ste pretpostavili da, budući da ste ciljali 3 glazbena žanra, trebate o
     plt.show()
     ```
 
-    Koristite varijablu `wcss` koju ste izgradili u prethodnom koraku za kreiranje grafikona koji pokazuje gdje je 'savijanje' u laktu, što ukazuje na optimalan broj klastera. Možda je to **zaista** 3!
+    Upotrijebite `wcss` varijablu koju ste izradili u prethodnom koraku da biste stvorili grafikon koji prikazuje gdje se nalazi „pregib” krivulje lakta, što označava optimalan broj klastera. Možda bi **bilo** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/hr/elbow.72676169eed744ff.webp)
 
-## Vježba - prikaz klastera
+## Vježba – prikaz klastera
 
-1. Pokušajte ponovno proces, ovaj put postavljajući tri klastera, i prikažite klastere kao scatterplot:
+1. Ponovite postupak, ali ovaj put postavite tri klastera i prikažite ih kao raspršeni dijagram:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,46 +207,48 @@ Ranije ste pretpostavili da, budući da ste ciljali 3 glazbena žanra, trebate o
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Točnost ovog modela nije baš dobra, a oblik klastera daje vam nagovještaj zašto.
+    Točnost ovog modela nije baš dobra, a oblik klastera daje vam naslutiti zašto. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/hr/clusters.b635354640d8e4fd.webp)
 
-    Ovi podaci su previše neuravnoteženi, premalo korelirani i postoji prevelika varijanca između vrijednosti stupaca da bi se dobro klasterirali. Zapravo, klasteri koji se formiraju vjerojatno su jako pod utjecajem ili iskrivljeni zbog tri kategorije žanrova koje smo gore definirali. To je bio proces učenja!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    U dokumentaciji Scikit-learn možete vidjeti da model poput ovog, s klasterima koji nisu dobro razgraničeni, ima problem 'varijance':
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografika iz Scikit-learn
+    ![problem models](../../../../translated_images/hr/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Varijanca
 
-Varijanca je definirana kao "prosjek kvadrata razlika od srednje vrijednosti" [(Izvor)](https://www.mathsisfun.com/data/standard-deviation.html). U kontekstu ovog problema klasteriranja, odnosi se na podatke kod kojih brojevi našeg skupa podataka imaju tendenciju previše odstupati od srednje vrijednosti.
+Varijanca se definira kao „prosjek kvadrata razlika od srednje vrijednosti” [(Izvor)](https://www.mathsisfun.com/data/standard-deviation.html). U kontekstu ovog problema klasterizacije, to se odnosi na podatke čije vrijednosti previše odstupaju od srednje vrijednosti. 
 
-✅ Ovo je odličan trenutak da razmislite o svim načinima na koje biste mogli ispraviti ovaj problem. Malo više prilagoditi podatke? Koristiti različite stupce? Koristiti drugačiji algoritam? Savjet: Pokušajte [skalirati svoje podatke](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) kako biste ih normalizirali i testirali druge stupce.
+✅ Ovo je odličan trenutak da razmislite o svim načinima na koje biste mogli riješiti taj problem. Dodatno prilagoditi podatke? Upotrijebiti druge stupce? Upotrijebiti drugi algoritam? Savjet: pokušajte [skalirati podatke](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) kako biste ih normalizirali, a zatim isprobajte druge stupce.
 
-> Pokušajte ovaj '[kalkulator varijance](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' kako biste bolje razumjeli koncept.
+> Isprobajte ovaj „[kalkulator varijance](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)” da biste bolje razumjeli taj pojam.
 
 ---
 
 ## 🚀Izazov
 
-Provedite neko vrijeme s ovim notebookom, prilagođavajući parametre. Možete li poboljšati točnost modela čišćenjem podataka (na primjer, uklanjanjem outliera)? Možete koristiti težine kako biste dali veću težinu određenim uzorcima podataka. Što još možete učiniti kako biste stvorili bolje klastere?
+Provedite neko vrijeme radeći u ovoj bilježnici i mijenjajući parametre. Možete li poboljšati točnost modela dodatnim čišćenjem podataka (primjerice, uklanjanjem odstupajućih vrijednosti)? Možete upotrijebiti težine kako biste određenim uzorcima podataka dali veću važnost. Što još možete učiniti da biste dobili bolje klastere?
 
-Savjet: Pokušajte skalirati svoje podatke. U notebooku postoji komentirani kod koji dodaje standardno skaliranje kako bi stupci podataka više nalikovali jedni drugima u smislu raspona. Primijetit ćete da, iako silhouette ocjena opada, 'savijanje' u grafu lakta postaje glađe. To je zato što ostavljanje podataka neskaliranima omogućuje podacima s manje varijance da imaju veću težinu. Pročitajte malo više o ovom problemu [ovdje](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Savjet: pokušajte skalirati podatke. U bilježnici se nalazi zakomentirani kod koji dodaje standardno skaliranje kako bi rasponi vrijednosti u stupcima bili međusobno sličniji. Vidjet ćete da se „pregib” na grafikonu lakta izravnava, iako se siluetni rezultat smanjuje. To je zato što neskalirani podaci daju veću važnost podacima s manjom varijancom. Pročitajte nešto više o ovom problemu [ovdje](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon lekcije](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Pogledajte simulator K-Means [poput ovog](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Možete koristiti ovaj alat za vizualizaciju uzoraka podataka i određivanje njihovih centara. Možete uređivati slučajnost podataka, broj klastera i broj centara. Pomaže li vam ovo da steknete ideju o tome kako se podaci mogu grupirati?
+Pogledajte K-Means simulator [kao što je ovaj](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Ovim alatom možete vizualizirati uzorke podataka i odrediti njihove centroide. Možete mijenjati nasumičnost podataka, broj klastera i broj centroida. Pomaže li vam to shvatiti kako se podaci mogu grupirati?
 
-Također, pogledajte [ovaj materijal o K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) sa Stanforda.
+Pogledajte i [ovaj priručnik o metodi K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) sa Stanforda.
 
 ## Zadatak
 
-[Isprobajte različite metode klasteriranja](assignment.md)
+[Isprobajte različite metode klasterizacije](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

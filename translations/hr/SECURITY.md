@@ -1,42 +1,48 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.5 BLOCK -->
+
 ## Sigurnost
 
-Microsoft ozbiljno shvaća sigurnost svojih softverskih proizvoda i usluga, uključujući sve repozitorije izvornog koda kojima upravljamo putem naših GitHub organizacija, koje uključuju [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin) i [naše GitHub organizacije](https://opensource.microsoft.com/).
+Microsoft ozbiljno shvaća sigurnost svojih softverskih proizvoda i usluga, što uključuje sva spremišta izvornog koda kojima upravlja putem svojih GitHub organizacija, uključujući [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), kao i [naše GitHub organizacije](https://opensource.microsoft.com/).
 
-Ako smatrate da ste pronašli sigurnosni propust u bilo kojem repozitoriju u vlasništvu Microsofta koji odgovara [Microsoftovoj definiciji sigurnosnog propusta](https://docs.microsoft.com/previous-versions/tn-archive/cc751383(v=technet.10)?WT.mc_id=academic-77952-leestott), molimo da ga prijavite na način opisan u nastavku.
+Ako smatrate da ste otkrili sigurnosnu ranjivost u bilo kojem repozitoriju u vlasništvu Microsofta koja odgovara [Microsoftovoj definiciji sigurnosne ranjivosti](https://docs.microsoft.com/previous-versions/tn-archive/cc751383(v=technet.10)?WT.mc_id=academic-77952-leestott), prijavite nam je na način opisan u nastavku.
 
 ## Prijava sigurnosnih problema
 
-**Molimo da ne prijavljujete sigurnosne propuste putem javnih GitHub problema.**
+**Nemojte prijavljivati sigurnosne ranjivosti putem javnih GitHub problema.**
 
-Umjesto toga, prijavite ih Microsoftovom centru za sigurnosne odgovore (MSRC) na [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
+Umjesto toga, prijavite ih Microsoftovu centru za sigurnosne odgovore (MSRC) na [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
 
-Ako preferirate prijavu bez prijave, pošaljite email na [secure@microsoft.com](mailto:secure@microsoft.com). Ako je moguće, šifrirajte svoju poruku našim PGP ključem; preuzmite ga sa stranice [Microsoft Security Response Center PGP Key](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
+Ako radije želite poslati prijavu bez prijave u sustav, pošaljite e-poruku na adresu [secure@microsoft.com](mailto:secure@microsoft.com). Ako je moguće, šifrirajte poruku našim PGP ključem; preuzmite ga sa stranice [PGP ključa Microsoftova centra za sigurnosne odgovore](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
 
-Trebali biste dobiti odgovor unutar 24 sata. Ako iz nekog razloga ne dobijete odgovor, molimo da nas kontaktirate putem emaila kako biste osigurali da smo primili vašu originalnu poruku. Dodatne informacije možete pronaći na [microsoft.com/msrc](https://www.microsoft.com/msrc).
+Odgovor biste trebali primiti u roku od 24 sata. Ako ga iz nekog razloga ne primite, pošaljite naknadnu e-poruku kako biste provjerili jesmo li primili vašu izvornu poruku. Dodatne informacije možete pronaći na [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-Molimo da uključite tražene informacije navedene u nastavku (koliko god možete pružiti) kako biste nam pomogli bolje razumjeti prirodu i opseg mogućeg problema:
+Navedite tražene informacije u nastavku (što više možete navesti) kako biste nam pomogli da bolje razumijemo prirodu i opseg mogućeg problema:
 
-  * Vrsta problema (npr. buffer overflow, SQL injekcija, cross-site scripting, itd.)
-  * Puni putovi izvornog file-a povezanog s manifestacijom problema
-  * Lokacija pogođenog izvornog koda (tag/grana/commit ili direktni URL)
-  * Bilo koja posebna konfiguracija potrebna za reprodukciju problema
-  * Korak-po-korak upute za reprodukciju problema
-  * Proof-of-concept ili exploit kod (ako je moguće)
-  * Utjecaj problema, uključujući kako napadač može iskoristiti problem
+  * Vrsta problema (npr. preljev međuspremnika, SQL injection, skriptiranje na različitim web-mjestima itd.)
+  * Pune putanje izvornih datotek(a) povezanih s pojavom problema
+  * Lokacija zahvaćenog izvornog koda (oznaka/grana/commit ili izravni URL)
+  * Posebna konfiguracija potrebna za reprodukciju problema
+  * Detaljne upute za reprodukciju problema
+  * Dokaz koncepta ili kod za iskorištavanje ranjivosti (ako je moguće)
+  * Utjecaj problema, uključujući način na koji bi napadač mogao iskoristiti problem
 
-Ove informacije pomoći će nam da brže obradimo vaš izvještaj.
+Te će nam informacije pomoći da brže obradimo vašu prijavu.
 
-Ako prijavljujete za nagradu za greške, detaljniji izvještaji mogu doprinijeti većem iznosu nagrade. Posjetite našu stranicu [Microsoft Bug Bounty Program](https://microsoft.com/msrc/bounty) za više detalja o našim aktivnim programima.
+Ako prijavljujete problem u okviru programa za nagrade za otkrivanje grešaka, potpunije prijave mogu pridonijeti većoj nagradi. Posjetite našu stranicu [Microsoftov program za nagrade za otkrivanje grešaka](https://microsoft.com/msrc/bounty) za više pojedinosti o našim aktivnim programima.
 
-## Preferirani jezici
+## Željeni jezici
 
-Preferiramo da sva komunikacija bude na engleskom jeziku.
+Prednost dajemo komunikaciji na engleskom jeziku.
 
-## Politika
+## Pravila
 
-Microsoft slijedi načelo [Koordiniranog otkrivanja ranjivosti](https://www.microsoft.com/en-us/msrc/cvd).
+Microsoft se pridržava načela [koordiniranog otkrivanja ranjivosti](https://www.microsoft.com/en-us/msrc/cvd).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

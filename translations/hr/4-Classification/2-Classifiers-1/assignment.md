@@ -1,14 +1,16 @@
 # Proučite rješavače
 ## Upute
 
-U ovoj lekciji ste naučili o raznim rješavačima koji uparuju algoritme s procesom strojnog učenja kako bi stvorili točan model. Pregledajte rješavače navedene u lekciji i odaberite dva. Svojim riječima usporedite i kontrastirajte ta dva rješavača. Koji tip problema rješavaju? Kako rade s različitim strukturama podataka? Zašto biste odabrali jedan umjesto drugog? 
-## Rubrika
+U ovoj ste lekciji naučili o različitim rješavačima koji kombiniraju algoritme s procesom strojnog učenja kako bi izradili točan model. Pregledajte rješavače navedene u lekciji i odaberite dva. Usporedite ih i istaknite njihove razlike vlastitim riječima. Kakve probleme rješavaju? Kako rade s različitim strukturama podataka? Zašto biste odabrali jedan umjesto drugoga? 
+## Rubrika za ocjenjivanje
 
-| Kriterij | Primjerno                                                                                      | Zadovoljavajuće                                 | Potrebno poboljšanje         |
+| Kriteriji | Izvrsno                                                                                      | Zadovoljavajuće                                         | Potrebno poboljšati            |
 | -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
-|          | Predan je .doc dokument s dva odlomka, svaki o jednom rješavaču, s promišljenom usporedbom.    | Predan je .doc dokument s jednim odlomkom       | Zadatak nije dovršen         |
+|          | Priložena je .doc datoteka s dva odlomka, po jednim o svakom rješavaču, u kojima se oni promišljeno uspoređuju. | Priložena je .doc datoteka sa samo jednim odlomkom | Zadatak nije dovršen |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,150 +1,153 @@
-# Postscript: Strojno učenje u stvarnom svijetu
+# Postskriptum: Strojno učenje u stvarnom svijetu
 
-![Sažetak strojnog učenja u stvarnom svijetu u obliku sketchnotea](../../../../sketchnotes/ml-realworld.png)
+
+![Sažetak strojnog učenja u stvarnom svijetu u obliku sketchnotea](../../../../translated_images/hr/ml-realworld.26ee274671615577.webp)
 > Sketchnote autorice [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-U ovom kurikulumu naučili ste mnoge načine pripreme podataka za treniranje i izradu modela strojnog učenja. Izradili ste niz klasičnih modela za regresiju, klasteriranje, klasifikaciju, obradu prirodnog jezika i vremenske serije. Čestitamo! Sada se možda pitate čemu sve to... koje su stvarne primjene ovih modela?
+U ovom ste kurikulumu naučili mnogo načina za pripremu podataka za treniranje i izradu modela strojnog učenja. Izradili ste niz klasičnih modela za regresiju, grupiranje, klasifikaciju, obradu prirodnog jezika i vremenske nizove. Čestitamo! Možda se sada pitate čemu sve to služi... koje su stvarne primjene tih modela?
 
-Iako je industrija pokazala veliki interes za AI, koji obično koristi duboko učenje, klasični modeli strojnog učenja i dalje imaju vrijedne primjene. Možda već danas koristite neke od tih primjena! U ovoj lekciji istražit ćete kako osam različitih industrija i područja primjene koriste ove vrste modela kako bi njihove aplikacije bile učinkovitije, pouzdanije, inteligentnije i korisnije za korisnike.
+Iako je umjetna inteligencija, koja se obično oslanja na duboko učenje, privukla veliko zanimanje industrije, klasični modeli strojnog učenja i dalje imaju vrijedne primjene. Možda neke od njih koristite i danas! U ovoj ćete lekciji istražiti kako osam različitih industrija i stručnih područja upotrebljava ove vrste modela kako bi njihove aplikacije bile učinkovitije, pouzdanije, inteligentnije i korisnije korisnicima.
 
-## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije lekcije](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Financije
 
-Financijski sektor nudi mnoge prilike za primjenu strojnog učenja. Mnogi problemi u ovom području mogu se modelirati i riješiti pomoću ML-a.
+Financijski sektor nudi brojne mogućnosti za strojno učenje. Mnogi problemi u ovom području mogu se modelirati i riješiti primjenom strojnog učenja.
 
 ### Otkrivanje prijevara s kreditnim karticama
 
-Ranije u tečaju naučili smo o [k-means klasteriranju](../../5-Clustering/2-K-Means/README.md), ali kako se ono može koristiti za rješavanje problema povezanih s prijevarama s kreditnim karticama?
+Ranije tijekom tečaja učili smo o [k-means grupiranju](../../5-Clustering/2-K-Means/README.md) ali kako se ono može upotrijebiti za rješavanje problema povezanih s prijevarama s kreditnim karticama?
 
-K-means klasteriranje korisno je u tehnici otkrivanja prijevara s kreditnim karticama koja se naziva **otkrivanje odstupanja**. Odstupanja, ili devijacije u opažanjima skupa podataka, mogu nam pokazati koristi li se kreditna kartica na uobičajen način ili se događa nešto neobično. Kao što je prikazano u povezanom radu, podatke o kreditnim karticama možete sortirati pomoću k-means algoritma klasteriranja i dodijeliti svaku transakciju klasteru na temelju toga koliko odstupa od norme. Zatim možete procijeniti najrizičnije klastere kako biste razlikovali prijevarne od legitimnih transakcija.
-[Referenca](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+k-means grupiranje korisno je u tehnici otkrivanja prijevara s kreditnim karticama koja se naziva **otkrivanje odstupajućih vrijednosti**. Odstupajuće vrijednosti ili odstupanja u opažanjima skupa podataka mogu nam pokazati upotrebljava li se kreditna kartica uobičajeno ili se događa nešto neobično. Kao što je prikazano u radu na poveznici u nastavku, podatke o kreditnim karticama možete razvrstati algoritmom k-means grupiranja te svaku transakciju dodijeliti grupi ovisno o tome koliko se čini odstupajućom. Zatim možete procijeniti najrizičnije grupe kako biste utvrdili sadrže li prijevarne ili legitimne transakcije.
+[Referenca](https://ijariie.com/manuscript/4783)
 
-### Upravljanje bogatstvom
+### Upravljanje imovinom
 
-U upravljanju bogatstvom, pojedinac ili tvrtka upravlja investicijama u ime svojih klijenata. Njihov je posao dugoročno održavati i povećavati bogatstvo, pa je ključno odabrati investicije koje dobro performiraju.
+Upravljanje imovinom podrazumijeva da pojedinac ili tvrtka upravlja ulaganjima u ime svojih klijenata. Njihov je posao dugoročno očuvati i povećati imovinu, stoga je nužno odabrati ulaganja koja ostvaruju dobre rezultate.
 
-Jedan od načina procjene performansi određene investicije je statistička regresija. [Linearna regresija](../../2-Regression/1-Tools/README.md) vrijedna je alatka za razumijevanje kako fond performira u odnosu na neki referentni pokazatelj. Također možemo zaključiti jesu li rezultati regresije statistički značajni, odnosno koliko bi mogli utjecati na investicije klijenta. Analizu možete dodatno proširiti koristeći višestruku regresiju, gdje se mogu uzeti u obzir dodatni faktori rizika. Za primjer kako bi to funkcioniralo za određeni fond, pogledajte rad u nastavku o procjeni performansi fonda pomoću regresije.
+Jedan od načina procjene uspješnosti određenog ulaganja jest statistička regresija. [Linearna regresija](../../2-Regression/1-Tools/README.md) vrijedan je alat za razumijevanje uspješnosti fonda u odnosu na određenu referentnu vrijednost. Možemo utvrditi i jesu li rezultati regresije statistički značajni odnosno koliko bi utjecali na ulaganja klijenta. Analizu možete dodatno proširiti višestrukom regresijom, koja uzima u obzir dodatne čimbenike rizika. Primjer primjene na određeni fond potražite u radu u nastavku, koji se bavi procjenom uspješnosti fonda regresijom.
 [Referenca](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Obrazovanje
 
-Obrazovni sektor također je vrlo zanimljivo područje za primjenu ML-a. Postoje zanimljivi problemi koje treba riješiti, poput otkrivanja varanja na testovima ili esejima, ili upravljanja pristranostima, namjernim ili nenamjernim, u procesu ocjenjivanja.
+Obrazovni sektor također je vrlo zanimljivo područje za primjenu strojnog učenja. Ondje postoje zanimljivi problemi koje treba riješiti, poput otkrivanja varanja na testovima ili u esejima te upravljanja pristranošću, namjernom ili nenamjernom, u postupku ocjenjivanja.
 
-### Predviđanje ponašanja studenata
+### Predviđanje ponašanja učenika
 
-[Coursera](https://coursera.com), pružatelj online otvorenih tečajeva, ima odličan tehnički blog gdje raspravlja o mnogim inženjerskim odlukama. U ovom studiju slučaja, nacrtali su regresijsku liniju kako bi istražili postoji li korelacija između niskog NPS (Net Promoter Score) ocjenjivanja i zadržavanja ili odustajanja od tečaja.
+[Coursera](https://www.coursera.org/), pružatelj otvorenih internetskih tečajeva, ima izvrstan tehnološki blog na kojem raspravlja o brojnim inženjerskim odlukama. U ovoj studiji slučaja prikazali su regresijski pravac kako bi istražili postoji li korelacija između niske ocjene NPS-a (Net Promoter Score) i zadržavanja polaznika na tečaju ili njihova odustajanja od njega.
 [Referenca](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
 ### Ublažavanje pristranosti
 
-[Grammarly](https://grammarly.com), asistent za pisanje koji provjerava pravopisne i gramatičke pogreške, koristi sofisticirane [sustave za obradu prirodnog jezika](../../6-NLP/README.md) u svojim proizvodima. Objavili su zanimljiv studij slučaja na svom tehničkom blogu o tome kako su se nosili s rodnom pristranošću u strojnim modelima, što ste naučili u našoj [uvodnoj lekciji o pravednosti](../../1-Introduction/3-fairness/README.md).
+[Grammarly](https://grammarly.com), pomoćnik za pisanje koji provjerava pravopisne i gramatičke pogreške, upotrebljava napredne [sustave za obradu prirodnog jezika](../../6-NLP/README.md) u svojim proizvodima. Na svom su tehnološkom blogu objavili zanimljivu studiju slučaja o tome kako su se nosili s rodnom pristranošću u strojnom učenju, o kojoj ste učili u našoj [uvodnoj lekciji o pravednosti](../../1-Introduction/3-fairness/README.md).
 [Referenca](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
 ## 👜 Maloprodaja
 
-Maloprodajni sektor definitivno može imati koristi od primjene ML-a, od stvaranja boljeg korisničkog iskustva do optimalnog upravljanja zalihama.
+Maloprodajni sektor svakako može imati koristi od strojnog učenja, bilo da je riječ o stvaranju boljeg korisničkog iskustva ili optimalnom upravljanju zalihama.
 
 ### Personalizacija korisničkog iskustva
 
-U Wayfairu, tvrtki koja prodaje kućne potrepštine poput namještaja, pomaganje kupcima da pronađu proizvode koji odgovaraju njihovom ukusu i potrebama je od ključne važnosti. U ovom članku, inženjeri iz tvrtke opisuju kako koriste ML i NLP za "prikazivanje pravih rezultata za kupce". Njihov Query Intent Engine izgrađen je za korištenje ekstrakcije entiteta, treniranja klasifikatora, ekstrakcije stavova i mišljenja te označavanja sentimenta u recenzijama kupaca. Ovo je klasičan primjer kako NLP funkcionira u online maloprodaji.
+Wayfair, tvrtka koja prodaje proizvode za dom poput namještaja, nastoji kupcima pomoći da pronađu odgovarajuće proizvode prema svom ukusu i potrebama. U ovom članku inženjeri tvrtke opisuju kako upotrebljavaju strojno učenje i obradu prirodnog jezika kako bi „prikazali kupcima odgovarajuće rezultate”. Posebno je zanimljivo da je njihov mehanizam za prepoznavanje namjere upita osmišljen tako da koristi izdvajanje entiteta, treniranje klasifikatora, izdvajanje značajki i mišljenja te označavanje sentimenta u recenzijama kupaca. Ovo je klasičan primjer primjene obrade prirodnog jezika u internetskoj maloprodaji.
 [Referenca](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
 ### Upravljanje zalihama
 
-Inovativne, agilne tvrtke poput [StitchFix](https://stitchfix.com), usluge kutija koja šalje odjeću potrošačima, uvelike se oslanjaju na ML za preporuke i upravljanje zalihama. Njihovi timovi za stiliziranje surađuju s timovima za nabavu: "jedan od naših znanstvenika za podatke eksperimentirao je s genetskim algoritmom i primijenio ga na odjeću kako bi predvidio što bi bio uspješan komad odjeće koji danas ne postoji. To smo predstavili timu za nabavu i sada to mogu koristiti kao alat."
+Inovativne i prilagodljive tvrtke poput [StitchFixa](https://stitchfix.com), usluge koja potrošačima šalje kutije s odjećom, uvelike se oslanjaju na strojno učenje za preporuke i upravljanje zalihama. Njihovi stilisti zapravo surađuju s timovima za nabavu: „jedan od naših podatkovnih znanstvenika eksperimentirao je s genetskim algoritmom i primijenio ga na odjeću kako bi predvidio koji bi odjevni predmet koji danas ne postoji bio uspješan. To smo predstavili timu za robu i sada to mogu koristiti kao alat.”
 [Referenca](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
 ## 🏥 Zdravstvo
 
-Sektor zdravstva može koristiti ML za optimizaciju istraživačkih zadataka, kao i logističkih problema poput ponovnog prijema pacijenata ili zaustavljanja širenja bolesti.
+Zdravstveni sektor može se koristiti strojnim učenjem za optimizaciju istraživačkih zadataka, ali i logističkih problema, poput ponovnog prijema pacijenata ili sprečavanja širenja bolesti.
 
 ### Upravljanje kliničkim ispitivanjima
 
-Toksičnost u kliničkim ispitivanjima veliki je problem za proizvođače lijekova. Koliko je toksičnosti prihvatljivo? U ovom istraživanju, analiza različitih metoda kliničkih ispitivanja dovela je do razvoja novog pristupa za predviđanje ishoda kliničkih ispitivanja. Konkretno, koristili su random forest za izradu [klasifikatora](../../4-Classification/README.md) koji može razlikovati skupine lijekova.
+Toksičnost u kliničkim ispitivanjima velika je briga proizvođača lijekova. Kolika je toksičnost prihvatljiva? U ovoj je studiji analiza različitih metoda kliničkih ispitivanja dovela do razvoja novog pristupa za predviđanje vjerojatnosti ishoda kliničkih ispitivanja. Konkretno, uspjeli su primijeniti nasumičnu šumu za izradu [klasifikatora](../../4-Classification/README.md) koji može razlikovati skupine lijekova.
 [Referenca](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
 ### Upravljanje ponovnim prijemom u bolnicu
 
-Bolničko liječenje je skupo, posebno kada se pacijenti moraju ponovno primiti. Ovaj rad raspravlja o tvrtki koja koristi ML za predviđanje potencijala ponovnog prijema pomoću [klasteriranja](../../5-Clustering/README.md) algoritama. Ovi klasteri pomažu analitičarima da "otkriju skupine ponovnih prijema koji mogu dijeliti zajednički uzrok".
+Bolničko liječenje skupo je, osobito kada se pacijenti moraju ponovno primiti. U ovom se radu govori o tvrtki koja upotrebljava strojno učenje za predviđanje vjerojatnosti ponovnog prijema pomoću algoritama za [grupiranje](../../5-Clustering/README.md) . Te grupe analitičarima pomažu „otkriti skupine ponovnih prijema koje možda imaju zajednički uzrok”.
 [Referenca](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
 ### Upravljanje bolestima
 
-Nedavna pandemija bacila je svjetlo na načine na koje strojno učenje može pomoći u zaustavljanju širenja bolesti. U ovom članku prepoznat ćete korištenje ARIMA, logističkih krivulja, linearne regresije i SARIMA. "Ovaj rad pokušava izračunati stopu širenja ovog virusa i tako predvidjeti smrti, oporavke i potvrđene slučajeve, kako bi nam pomogao da se bolje pripremimo i preživimo."
-[Referenca](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+Tijekom pandemije bolesti COVID-19 istraživači su usporedili modele SIR, linearne regresije, logističke funkcije i ARIMA kako bi prognozirali broj slučajeva.
+[Referenca](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
 ## 🌲 Ekologija i zelena tehnologija
 
-Priroda i ekologija sastoje se od mnogih osjetljivih sustava gdje interakcija između životinja i prirode dolazi u fokus. Važno je moći precizno mjeriti ove sustave i djelovati prikladno ako se nešto dogodi, poput šumskog požara ili pada populacije životinja.
+Priroda i ekologija obuhvaćaju mnoge osjetljive sustave u kojima su međudjelovanja životinja i prirode u središtu pozornosti. Važno je moći precizno mjeriti te sustave i primjereno reagirati ako se nešto dogodi, primjerice šumski požar ili smanjenje životinjske populacije.
 
 ### Upravljanje šumama
 
-Naučili ste o [Pojačanom učenju](../../8-Reinforcement/README.md) u prethodnim lekcijama. Može biti vrlo korisno kada pokušavate predvidjeti obrasce u prirodi. Konkretno, može se koristiti za praćenje ekoloških problema poput šumskih požara i širenja invazivnih vrsta. U Kanadi, grupa istraživača koristila je Pojačano učenje za izradu modela dinamike šumskih požara iz satelitskih snimaka. Koristeći inovativni "proces prostornog širenja (SSP)", zamislili su šumski požar kao "agenta na bilo kojoj ćeliji u krajoliku." "Skup akcija koje požar može poduzeti s lokacije u bilo kojem trenutku uključuje širenje na sjever, jug, istok ili zapad ili ne širenje.
+Učili ste o [učenju s potkrepljenjem](../../8-Reinforcement/README.md) u prethodnim lekcijama. Ono može biti vrlo korisno pri predviđanju obrazaca u prirodi. Konkretno, može se koristiti za praćenje ekoloških problema poput šumskih požara i širenja invazivnih vrsta. U Kanadi je skupina istraživača upotrijebila učenje s potkrepljenjem za izradu modela dinamike šumskih požara na temelju satelitskih snimki. Inovativnim „prostorno širećim procesom (SSP)” šumski su požar zamislili kao „agenta u bilo kojoj ćeliji krajolika”. „Skup radnji koje požar može poduzeti s određene lokacije u bilo kojem trenutku obuhvaća širenje prema sjeveru, jugu, istoku ili zapadu ili nesprečavanje širenja.”
 
-Ovaj pristup obrće uobičajeni RL postav budući da su dinamike odgovarajućeg Markovljevog procesa odlučivanja (MDP) poznata funkcija za trenutno širenje požara." Pročitajte više o klasičnim algoritmima koje je koristila ova grupa na poveznici u nastavku.
+Ovaj pristup obrće uobičajenu postavku učenja s potkrepljenjem jer je dinamika odgovarajućeg Markovljeva procesa odlučivanja (MDP) poznata funkcija neposrednog širenja šumskog požara.” Više o klasičnim algoritmima koje je ova skupina primijenila pročitajte na poveznici u nastavku.
 [Referenca](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
 ### Praćenje kretanja životinja
 
-Iako je duboko učenje stvorilo revoluciju u vizualnom praćenju kretanja životinja (možete izraditi vlastiti [tracker za polarne medvjede](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) ovdje), klasični ML i dalje ima svoje mjesto u ovom zadatku.
+Iako je duboko učenje revolucioniralo vizualno praćenje kretanja životinja (ovdje možete izraditi vlastiti [uređaj za praćenje polarnih medvjeda](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) klasično strojno učenje), ipak je i dalje korisno za ovaj zadatak.
 
-Senzori za praćenje kretanja domaćih životinja i IoT koriste ovu vrstu vizualne obrade, ali osnovnije ML tehnike korisne su za predobradu podataka. Na primjer, u ovom radu, držanje ovaca praćeno je i analizirano pomoću različitih algoritama klasifikatora. Možda ćete prepoznati ROC krivulju na stranici 335.
+Senzori za praćenje kretanja domaćih životinja i internet stvari koriste se ovom vrstom vizualne obrade, ali za predobradu podataka korisne su i jednostavnije tehnike strojnog učenja. Primjerice, u ovom su radu položaji ovaca praćeni i analizirani različitim algoritmima klasifikacije. Možda ćete prepoznati ROC krivulju na stranici 335.
 [Referenca](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
 ### ⚡️ Upravljanje energijom
-
-U našim lekcijama o [prognoziranju vremenskih serija](../../7-TimeSeries/README.md), spomenuli smo koncept pametnih parkirnih metara za generiranje prihoda za grad na temelju razumijevanja ponude i potražnje. Ovaj članak detaljno raspravlja o tome kako su klasteriranje, regresija i prognoziranje vremenskih serija kombinirani kako bi se predvidjela buduća potrošnja energije u Irskoj, na temelju pametnog mjerenja.
-[Referenca](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+  
+U našim lekcijama o [prognoziranju vremenskih nizova](../../7-TimeSeries/README.md)spomenuli smo ideju pametnih parkirnih automata koji bi gradu donosili prihod na temelju razumijevanja ponude i potražnje. U ovom se članku detaljno opisuje kako su grupiranje, regresija i prognoziranje vremenskih nizova zajedno pomogli predvidjeti buduću potrošnju energije u Irskoj na temelju pametnih brojila.
+[Referenca](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Osiguranje
 
-Sektor osiguranja još je jedno područje koje koristi ML za izradu i optimizaciju održivih financijskih i aktuarskih modela.
+Sektor osiguranja još je jedan sektor koji upotrebljava strojno učenje za izradu i optimizaciju održivih financijskih i aktuarskih modela. 
 
 ### Upravljanje volatilnošću
 
-MetLife, pružatelj životnog osiguranja, otvoreno govori o načinu na koji analizira i ublažava volatilnost u svojim financijskim modelima. U ovom članku primijetit ćete vizualizacije binarne i ordinalne klasifikacije. Također ćete otkriti vizualizacije prognoziranja.
-[Referenca](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+MetLife, osiguravatelj života, otvoreno govori o načinu na koji analizira i ublažava volatilnost u svojim financijskim modelima. U ovom ćete članku primijetiti vizualizacije binarne i ordinalne klasifikacije. Otkrit ćete i vizualizacije prognoza.
+[Referenca](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (arhivirana kopija)
 
 ## 🎨 Umjetnost, kultura i književnost
 
-U umjetnosti, primjerice u novinarstvu, postoje mnogi zanimljivi problemi. Otkrivanje lažnih vijesti veliki je problem jer se pokazalo da utječe na mišljenje ljudi, pa čak i na rušenje demokracija. Muzeji također mogu imati koristi od korištenja ML-a u svemu, od pronalaženja poveznica između artefakata do planiranja resursa.
+U umjetnosti, primjerice u novinarstvu, postoji mnogo zanimljivih problema. Otkrivanje lažnih vijesti velik je problem jer se pokazalo da one utječu na mišljenje ljudi, pa čak i ruše demokracije. Muzeji se također mogu koristiti strojnim učenjem za sve, od pronalaženja veza između artefakata do planiranja resursa.
 
 ### Otkrivanje lažnih vijesti
 
-Otkrivanje lažnih vijesti postalo je igra mačke i miša u današnjim medijima. U ovom članku, istraživači predlažu sustav koji kombinira nekoliko ML tehnika koje smo proučavali i testira najbolji model: "Ovaj sustav temelji se na obradi prirodnog jezika za ekstrakciju značajki iz podataka, a zatim se te značajke koriste za treniranje klasifikatora strojnog učenja kao što su Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD) i Logistic Regression (LR)."
+Otkrivanje lažnih vijesti postalo je igrom mačke i miša u današnjim medijima. U ovom članku istraživači predlažu ispitivanje sustava koji objedinjuje nekoliko tehnika strojnog učenja koje smo proučili te primjenu najboljeg modela: „Ovaj se sustav temelji na obradi prirodnog jezika za izdvajanje značajki iz podataka, a zatim se te značajke koriste za treniranje klasifikatora strojnog učenja kao što su Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD)i Logistic Regression(LR)."
 [Referenca](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Ovaj članak pokazuje kako kombiniranje različitih ML domena može proizvesti zanimljive rezultate koji mogu pomoći u zaustavljanju širenja lažnih vijesti i stvaranju stvarne štete; u ovom slučaju, poticaj je bilo širenje glasina o COVID tretmanima koje su izazvale nasilje.
+Ovaj članak pokazuje kako kombiniranje različitih područja strojnog učenja može dovesti do zanimljivih rezultata koji mogu pomoći u sprečavanju širenja lažnih vijesti i stvaranja stvarne štete; u ovom je slučaju povod bilo širenje glasina o liječenju bolesti COVID-19 koje su potaknule nasilje rulje.
 
-### Muzejski ML
+### Strojno učenje u muzejima
 
-Muzeji su na pragu AI revolucije u kojoj katalogiziranje i digitalizacija zbirki te pronalaženje poveznica između artefakata postaje lakše kako tehnologija napreduje. Projekti poput [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) pomažu u otkrivanju misterija nedostupnih zbirki poput Vatikanskih arhiva. No, poslovni aspekt muzeja također ima koristi od ML modela.
+Muzeji su na pragu revolucije umjetne inteligencije: s napretkom tehnologije postaje lakše katalogizirati i digitalizirati zbirke te pronalaziti veze među artefaktima. Projekti poput [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) pomažu otključati tajne nedostupnih zbirki, poput Vatikanskog arhiva. No i poslovanje muzeja može imati koristi od modela strojnog učenja.
 
-Na primjer, Umjetnički institut u Chicagu izradio je modele za predviđanje interesa publike i vremena kada će posjetiti izložbe. Cilj je stvoriti individualizirana i optimizirana iskustva posjetitelja svaki put kada korisnik posjeti muzej. "Tijekom fiskalne 2017. godine, model je predvidio posjećenost i prihode s točnošću od 1 posto, kaže Andrew Simnick, viši potpredsjednik u Umjetničkom institutu."
+Primjerice, Art Institute of Chicago izradio je modele za predviđanje onoga što zanima publiku i vremena kada će posjetiti izložbe. Cilj je stvoriti prilagođeno i optimizirano iskustvo za svakog posjetitelja pri svakom posjetu muzeju. „Tijekom fiskalne 2017. godine model je predvidio posjećenost i broj ulaznica s točnošću od 99 posto, kaže Andrew Simnick, viši potpredsjednik Art Institutea.”
 [Referenca](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
 ## 🏷 Marketing
 
 ### Segmentacija kupaca
 
-Najučinkovitije marketinške strategije ciljaju kupce na različite načine na temelju različitih grupiranja. U ovom članku raspravlja se o primjeni algoritama klasteriranja za podršku diferenciranom marketingu. Diferencirani marketing pomaže tvrtkama poboljšati prepoznatljivost brenda, dosegnuti više kupaca i ostvariti veći prihod.
-[Referenca](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+Najučinkovitije marketinške strategije obraćaju se kupcima na različite načine, ovisno o raznim skupinama kojima pripadaju. Analiza grupiranja može pomoći u prepoznavanju skupina kupaca radi usmjerenijeg marketinga. Saznajte više u ovom [pregledu analize grupiranja u marketingu](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Izazov
 
-Identificirajte još jedan sektor koji koristi neke od tehnika koje ste naučili u ovom kurikulumu i otkrijte kako koristi ML.
-## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/)
+Odredite još jedan sektor koji ima koristi od nekih tehnika koje ste naučili u ovom kurikulumu i istražite kako se ondje upotrebljava strojno učenje.
 
-## Pregled i samostalno učenje
+## [Kviz nakon lekcije](https://ff-quizzes.netlify.app/en/ml/quiz/50)
 
-Tim za podatkovnu znanost u Wayfairu ima nekoliko zanimljivih videa o tome kako koriste ML u svojoj tvrtki. Vrijedi [pogledati](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+## Ponavljanje i samostalno učenje
+
+Tim za podatkovnu znanost u Wayfairu objavio je nekoliko zanimljivih videozapisa o tome kako upotrebljavaju strojno učenje u svojoj tvrtki. Vrijedi ih [pogledati](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Zadatak
 
-[Potraga za ML](assignment.md)
+[Lov na primjene strojnog učenja](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

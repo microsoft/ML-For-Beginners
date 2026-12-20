@@ -1,105 +1,105 @@
 # Uvod v obdelavo naravnega jezika
 
-Ta lekcija zajema kratko zgodovino in pomembne koncepte *obdelave naravnega jezika* (ONJ), podpodročja *računalniške lingvistike*.
+Ta lekcija obravnava kratko zgodovino in pomembne pojme s področja *obdelave naravnega jezika*, podpodročja *računalniškega jezikoslovja*.
 
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ml/)
+## [Preizkus pred lekcijo](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Uvod
 
-ONJ, kot jo pogosto imenujemo, je eno najbolj znanih področij, kjer se strojno učenje uporablja in vključuje v produkcijsko programsko opremo.
+Obdelava naravnega jezika, kot ji pogosto pravimo, je eno najbolj znanih področij uporabe strojnega učenja v programski opremi, ki se uporablja v praksi.
 
-✅ Ali lahko pomislite na programsko opremo, ki jo uporabljate vsak dan in ki verjetno vključuje ONJ? Kaj pa vaši programi za urejanje besedil ali mobilne aplikacije, ki jih redno uporabljate?
+✅ Se lahko spomnite programske opreme, ki jo uporabljate vsak dan in verjetno vključuje obdelavo naravnega jezika? Kaj pa programi za urejanje besedil ali mobilne aplikacije, ki jih redno uporabljate?
 
 Naučili se boste:
 
-- **Ideje o jezikih**. Kako so se jeziki razvijali in katera so bila glavna področja raziskovanja.
-- **Definicije in koncepti**. Spoznali boste definicije in koncepte, kako računalniki obdelujejo besedilo, vključno z razčlenjevanjem, slovnico ter prepoznavanjem samostalnikov in glagolov. V tej lekciji so vključene nekatere naloge s kodiranjem, prav tako pa so predstavljeni pomembni koncepti, ki se jih boste naučili kodirati v naslednjih lekcijah.
+- **Zamisel o jezikih**. Kako so se jeziki razvijali in katera so bila glavna področja preučevanja.
+- **Definicije in pojmi**. Spoznali boste tudi definicije in pojme, povezane z računalniško obdelavo besedila, vključno z razčlenjevanjem, slovnico ter prepoznavanjem samostalnikov in glagolov. V tej lekciji je nekaj programerskih nalog, predstavljenih pa je tudi več pomembnih pojmov, za katere se boste v naslednjih lekcijah naučili napisati kodo.
 
-## Računalniška lingvistika
+## Računalniško jezikoslovje
 
-Računalniška lingvistika je področje raziskav in razvoja, ki že desetletja preučuje, kako lahko računalniki delujejo z jeziki, jih razumejo, prevajajo in komunicirajo z njimi. Obdelava naravnega jezika (ONJ) je sorodno področje, osredotočeno na to, kako računalniki obdelujejo 'naravne' ali človeške jezike.
+Računalniško jezikoslovje je raziskovalno in razvojno področje, ki se razvija že več desetletij ter preučuje, kako lahko računalniki delajo z jeziki, jih celo razumejo, prevajajo in z njimi komunicirajo. Obdelava naravnega jezika (ONJ) je sorodno področje, osredotočeno na to, kako lahko računalniki obdelujejo »naravne« oziroma človeške jezike.
 
-### Primer - narekovanje na telefonu
+### Primer – narekovanje v telefonu
 
-Če ste kdaj narekovali svojemu telefonu namesto tipkanja ali vprašali virtualnega asistenta, je vaš govor pretvorjen v besedilo in nato obdelan oziroma *razčlenjen* iz jezika, ki ste ga govorili. Zaznane ključne besede so nato obdelane v obliki, ki jo telefon ali asistent razume in na katero lahko ukrepa.
+Če ste kdaj narekovali besedilo telefonu namesto tipkanja ali zastavili vprašanje virtualnemu pomočniku, je bil vaš govor pretvorjen v besedilno obliko, nato pa obdelan oziroma *razčlenjen* iz jezika, v katerem ste govorili. Zaznane ključne besede so bile nato pretvorjene v obliko, ki jo je telefon ali pomočnik lahko razumel in na podlagi nje ukrepal.
 
-![razumevanje](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)  
-> Resnično razumevanje jezika je težko! Slika: [Jen Looper](https://twitter.com/jenlooper)
+![razumevanje](../../../../translated_images/sl/comprehension.619708fc5959b0f6.webp)
+> Pravo jezikovno razumevanje je težavno! Slika: [Jen Looper](https://twitter.com/jenlooper)
 
 ### Kako je ta tehnologija mogoča?
 
-To je mogoče, ker je nekdo napisal računalniški program, ki to omogoča. Pred nekaj desetletji so nekateri pisci znanstvene fantastike napovedovali, da bodo ljudje večinoma govorili s svojimi računalniki, ki bodo vedno natančno razumeli, kaj mislijo. Žal se je izkazalo, da je ta problem težji, kot so mnogi mislili. Čeprav je danes veliko bolje razumljen, še vedno obstajajo pomembni izzivi pri doseganju 'popolne' obdelave naravnega jezika, zlasti ko gre za razumevanje pomena stavka. To je še posebej težavno pri razumevanju humorja ali zaznavanju čustev, kot je sarkazem, v stavku.
+To je mogoče, ker je nekdo napisal računalniški program, ki to počne. Pred nekaj desetletji so nekateri pisci znanstvene fantastike napovedovali, da se bodo ljudje z računalniki večinoma pogovarjali, računalniki pa bodo vedno natančno razumeli, kaj ljudje mislijo. Žal se je izkazalo, da je ta problem težavnejši, kot so mnogi pričakovali. Čeprav ga danes razumemo veliko bolje, so pri doseganju »popolne« obdelave naravnega jezika še vedno precejšnji izzivi, zlasti pri razumevanju pomena stavka. To je še posebej težavno pri razumevanju humorja ali zaznavanju čustev, kot je sarkazem v stavku.
 
-Morda se zdaj spomnite šolskih ur, kjer je učitelj razlagal dele stavčne slovnice. V nekaterih državah se učenci učijo slovnice in lingvistike kot samostojnega predmeta, v mnogih pa so te teme vključene v učenje jezika: bodisi vašega prvega jezika v osnovni šoli (učenje branja in pisanja) bodisi morda drugega jezika v srednji šoli. Ne skrbite, če niste strokovnjak za razlikovanje med samostalniki in glagoli ali prislovi in pridevniki!
+Morda se zdaj spominjate šolskih ur, pri katerih je učitelj obravnaval stavčne člene. V nekaterih državah se učenci slovnice in jezikoslovja učijo kot samostojnega predmeta, v mnogih drugih pa sta ti temi del učenja jezika: bodisi prvega jezika v osnovni šoli (učenja branja in pisanja) bodisi morda drugega jezika v višjih razredih osnovne šole ali v srednji šoli. Ne skrbite, če ne znate zanesljivo razlikovati samostalnikov od glagolov ali prislovov od pridevnikov!
 
-Če se vam zdi težko razlikovati med *enostavnim sedanjikom* in *sedanjim trpnikom*, niste edini. To je izziv za mnoge ljudi, tudi za naravne govorce jezika. Dobra novica je, da so računalniki zelo dobri pri uporabi formalnih pravil, in naučili se boste pisati kodo, ki lahko *razčleni* stavek tako dobro kot človek. Večji izziv, ki ga boste raziskali kasneje, je razumevanje *pomena* in *čustev* stavka.
+Če vam je težko razlikovati med *enostavnim sedanjikom* in *sedanjim trajnim časom*, niste edini. To je težavno za mnoge ljudi, tudi za materne govorce jezika. Dobra novica je, da računalniki zelo dobro uporabljajo formalna pravila in naučili se boste napisati kodo, ki bo znala *razčleniti* stavek tako dobro kot človek. Večji izziv, ki ga boste raziskali pozneje, je razumevanje *pomena*, in *sentimenta*, stavka.
 
-## Predznanje
+## Predpogoji
 
-Za to lekcijo je glavni pogoj sposobnost branja in razumevanja jezika te lekcije. Ni matematičnih nalog ali enačb za reševanje. Čeprav je avtor to lekcijo napisal v angleščini, je prevedena tudi v druge jezike, zato morda berete prevod. Obstajajo primeri, kjer se uporablja več različnih jezikov (za primerjavo različnih slovničnih pravil jezikov). Ti *niso* prevedeni, vendar je razlagalno besedilo prevedeno, zato bi moral biti pomen jasen.
+Glavni predpogoj za to lekcijo je, da znate brati in razumeti jezik, v katerem je napisana. Ni vam treba reševati matematičnih nalog ali enačb. Čeprav je avtor lekcijo prvotno napisal v angleščini, je prevedena tudi v druge jezike, zato morda berete prevod. V njej so primeri, v katerih je uporabljenih več različnih jezikov (za primerjavo različnih slovničnih pravil teh jezikov). Ti primeri *niso* prevedeni, prevedeno pa je pojasnjevalno besedilo, zato bi moral biti pomen jasen.
 
-Za naloge s kodiranjem boste uporabljali Python, primeri pa so napisani v Pythonu 3.8.
+Pri programerskih nalogah boste uporabljali Python, primeri pa so napisani za Python 3.8.
 
 V tem razdelku boste potrebovali in uporabljali:
 
-- **Razumevanje Pythona 3**. Razumevanje programskega jezika Python 3, ta lekcija uporablja vnos, zanke, branje datotek, tabele.
-- **Visual Studio Code + razširitev**. Uporabili bomo Visual Studio Code in njegovo razširitev za Python. Lahko pa uporabite tudi IDE za Python po svoji izbiri.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) je poenostavljena knjižnica za obdelavo besedila v Pythonu. Sledite navodilom na strani TextBlob za namestitev na vaš sistem (namestite tudi korpuse, kot je prikazano spodaj):
+- **znanje Pythona 3**.  Znanje programskega jezika Python 3; v tej lekciji boste uporabljali vhodne podatke, zanke, branje datotek in polja.
+- **Visual Studio Code + razširitev**. Uporabljali bomo Visual Studio Code in njegovo razširitev za Python. Uporabite lahko tudi poljubno razvojno okolje za Python.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) je poenostavljena knjižnica za obdelavo besedila v Pythonu. Upoštevajte navodila na spletnem mestu TextBlob in jo namestite v svoj sistem (namestite tudi korpuse, kot je prikazano spodaj):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Nasvet: Python lahko zaženete neposredno v okolju VS Code. Preverite [dokumentacijo](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) za več informacij.
+> 💡 Nasvet: Python lahko izvajate neposredno v okoljih VS Code. Za več informacij si oglejte [dokumentacijo](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) .
 
-## Pogovor z računalniki
+## Pogovarjanje s stroji
 
-Zgodovina poskusov, da bi računalniki razumeli človeški jezik, sega desetletja nazaj. Eden prvih znanstvenikov, ki je razmišljal o obdelavi naravnega jezika, je bil *Alan Turing*.
+Zgodovina poskusov, da bi računalniki razumeli človeški jezik, sega več desetletij v preteklost. Eden prvih znanstvenikov, ki so se ukvarjali z obdelavo naravnega jezika, je bil *Alan Turing*.
 
-### 'Turingov test'
+### »Turingov test«
 
-Ko je Turing v 50. letih raziskoval *umetno inteligenco*, je razmišljal, ali bi lahko izvedli pogovorni test, kjer bi človek in računalnik (prek tipkanja) komunicirala, pri čemer človek ne bi bil prepričan, ali se pogovarja z drugim človekom ali računalnikom.
+Ko je Turing raziskoval *umetno inteligenco* v petdesetih letih 20. stoletja, je razmišljal, ali bi lahko človeka in računalnik preizkusili s pogovorom (prek pisne korespondence) pri katerem človek ne bi vedel, ali se pogovarja z drugim človekom ali z računalnikom.
 
-Če po določenem času pogovora človek ne bi mogel ugotoviti, ali odgovori prihajajo od računalnika ali ne, bi lahko rekli, da računalnik *razmišlja*?
+Če človek po določenem času pogovora ne bi mogel ugotoviti, ali so odgovore podali računalniki, ali bi lahko rekli, da računalnik *razmišlja*?
 
-### Navdih - 'igra posnemanja'
+### Navdih – »igra posnemanja«
 
-Ideja za to je prišla iz družabne igre *Igra posnemanja*, kjer je zasliševalec sam v sobi in mora ugotoviti, kdo od dveh oseb (v drugi sobi) je moški in kdo ženska. Zasliševalec lahko pošilja zapiske in mora poskušati oblikovati vprašanja, kjer pisni odgovori razkrivajo spol skrivnostne osebe. Seveda se igralci v drugi sobi trudijo zavajati zasliševalca z odgovori, ki ga zmedejo, hkrati pa dajejo vtis, da odgovarjajo iskreno.
+Zamisel za to izvira iz družabne igre z imenom *Igra posnemanja* pri kateri je zasliševalec sam v sobi in mora ugotoviti, katera od dveh oseb (v drugi sobi) je moški in katera ženska. Zasliševalec lahko pošilja sporočila in skuša zastaviti vprašanja, katerih pisni odgovori bi razkrili spol neznane osebe. Seveda si igralca v drugi sobi prizadevata pretentati zasliševalca: odgovarjata tako, da ga zavedeta ali zmedeta, hkrati pa dajeta vtis iskrenih odgovorov.
 
 ### Razvoj Elize
 
-V 60. letih je znanstvenik z MIT, *Joseph Weizenbaum*, razvil [*Elizo*](https://wikipedia.org/wiki/ELIZA), računalniškega 'terapevta', ki je postavljal vprašanja in dajal vtis, da razume odgovore. Vendar pa, čeprav je Eliza lahko razčlenila stavek in prepoznala določene slovnične strukture in ključne besede, da bi dala razumen odgovor, ni mogla *razumeti* stavka. Če je bila Elizi predstavljena poved v obliki "**Jaz sem** <u>žalosten</u>", bi morda preuredila in zamenjala besede v stavku, da bi oblikovala odgovor "Kako dolgo ste **vi** <u>žalostni</u>?".
+V šestdesetih letih 20. stoletja je znanstvenik z MIT-a z imenom *Joseph Weizenbaum* razvil [*Elizo*](https://wikipedia.org/wiki/ELIZA), računalniškega »terapevta«, ki je človeku postavljal vprašanja in ustvarjal vtis, da razume njegove odgovore. Čeprav je Eliza lahko razčlenila stavek in prepoznala določene slovnične strukture ter ključne besede, da je lahko podala smiseln odgovor, pa ni mogoče reči, da *razume* stavek. Če bi Elizi predstavili stavek v obliki "**Žalosten sem** <u>žalosten</u>«, bi lahko besede v stavku preuredila in zamenjala ter oblikovala odgovor »Kako dolgo ste že **vi** <u>žalostni</u>". 
 
-To je dalo vtis, da Eliza razume izjavo in postavlja nadaljnje vprašanje, medtem ko je v resnici le spreminjala čas in dodajala nekaj besed. Če Eliza ni mogla prepoznati ključne besede, za katero je imela odgovor, bi namesto tega podala naključen odgovor, ki bi lahko ustrezal številnim različnim izjavam. Elizo je bilo mogoče zlahka pretentati, na primer, če je uporabnik napisal "**Ti si** <u>kolo</u>", bi morda odgovorila "Kako dolgo sem **jaz** <u>kolo</u>?", namesto bolj smiselnega odgovora.
+?«. Tako je ustvarila vtis, da je razumela izjavo in zastavila nadaljnje vprašanje, v resnici pa je spremenila čas in dodala nekaj besed. Če Eliza ni prepoznala ključne besede, za katero je imela pripravljen odgovor, je namesto tega podala naključen odgovor, primeren za številne različne izjave. Elizo je bilo mogoče zlahka pretentati: če je na primer uporabnik napisal "**Vi ste** eno <u>kolo</u>«, bi morda odgovorila »Kako dolgo sem že **jaz** eno <u>kolo</u>?« namesto da bi podala bolj premišljen odgovor.
 
-[![Pogovor z Elizo](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Pogovor z Elizo")
+[![Pogovor z Elizo](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Kliknite zgornjo sliko za video o izvirnem programu ELIZA
+> 🎥 Kliknite zgornjo sliko za ogled videoposnetka o izvirnem programu ELIZA
 
-> Opomba: Izvirni opis [Elize](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract), objavljen leta 1966, lahko preberete, če imate račun ACM. Alternativno lahko o Elizi preberete na [Wikipediji](https://wikipedia.org/wiki/ELIZA).
+> Opomba: Izvirni opis programa [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) iz leta 1966 si lahko preberete, če imate račun ACM. Lahko pa o Elizi preberete na [Wikipediji](https://wikipedia.org/wiki/ELIZA)
 
-## Vaja - kodiranje osnovnega pogovornega bota
+## Vaja – programiranje preprostega pogovornega bota
 
-Pogovorni bot, kot je Eliza, je program, ki pridobiva uporabniški vnos in daje vtis, da razume in inteligentno odgovarja. Za razliko od Elize naš bot ne bo imel več pravil, ki bi dajala vtis inteligentnega pogovora. Namesto tega bo imel bot le eno sposobnost: nadaljevati pogovor z naključnimi odgovori, ki bi lahko delovali v skoraj vsakem trivialnem pogovoru.
+Pogovorni bot, kot je bila Eliza, je program, ki pridobi uporabnikov vnos ter daje vtis, da ga razume in se nanj inteligentno odziva. Za razliko od Elize naš bot ne bo imel več pravil, ki bi ustvarjala vtis inteligentnega pogovora. Imel bo samo eno zmožnost: nadaljevati pogovor z naključnimi odgovori, ki bi lahko ustrezali skoraj vsakemu preprostemu pogovoru.
 
 ### Načrt
 
-Koraki pri gradnji pogovornega bota:
+Koraki za izdelavo pogovornega bota:
 
-1. Natisnite navodila, kako naj uporabnik komunicira z botom.
-2. Zaženite zanko:
-   1. Sprejmite uporabniški vnos.
-   2. Če uporabnik zahteva izhod, izstopite.
-   3. Obdelajte uporabniški vnos in določite odgovor (v tem primeru je odgovor naključna izbira iz seznama možnih splošnih odgovorov).
-   4. Natisnite odgovor.
-3. Vrni se na korak 2.
+1. Izpišite navodila, ki uporabniku pojasnijo, kako naj komunicira z botom
+2. Začnite zanko
+   1. Sprejmite uporabnikov vnos
+   2. Če želi uporabnik končati, zaključite izvajanje
+   3. Obdelajte uporabnikov vnos in določite odgovor (V tem primeru naključno izberite odgovor s seznama možnih splošnih odgovorov)
+   4. Izpišite odgovor
+3. Vrnite se na 2. korak
 
-### Gradnja bota
+### Izdelava bota
 
-Zdaj bomo ustvarili bota. Začeli bomo z definiranjem nekaterih fraz.
+Zdaj izdelajmo bota. Začeli bomo z določitvijo nekaj fraz.
 
-1. Ustvarite tega bota sami v Pythonu z naslednjimi naključnimi odgovori:
+1. Sami ustvarite tega bota v Pythonu z naslednjimi naključnimi odgovori:
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Zdaj bomo ustvarili bota. Začeli bomo z definiranjem nekaterih fraz.
                         "Did you catch the game last night?"]
     ```
 
-    Tukaj je nekaj primerov izhoda za orientacijo (uporabniški vnos je na vrsticah, ki se začnejo z `>`):
+    Tukaj je primer izhoda, ki vam bo v pomoč (uporabnikov vnos je v vrsticah, ki se začnejo z `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,32 +133,32 @@ Zdaj bomo ustvarili bota. Začeli bomo z definiranjem nekaterih fraz.
     It was nice talking to you, goodbye!
     ```
 
-    Ena možna rešitev naloge je [tukaj](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py).
+    Ena od možnih rešitev naloge je [tukaj](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Ustavi se in razmisli
+    ✅ Stop and consider
 
-    1. Ali menite, da bi naključni odgovori 'pretentali' nekoga, da bi mislil, da bot dejansko razume?
-    2. Katere funkcije bi bot potreboval, da bi bil bolj učinkovit?
-    3. Če bi bot resnično 'razumel' pomen stavka, ali bi moral 'zapomniti' pomen prejšnjih stavkov v pogovoru?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
-## 🚀 Izziv
+## 🚀Izziv
 
-Izberite enega od zgornjih elementov "ustavi se in razmisli" in ga poskusite implementirati v kodi ali napišite rešitev na papirju z uporabo psevdo kode.
+Izberite enega od zgornjih razdelkov »Ustavi se in razmisli« ter ga poskusite implementirati v kodi ali pa rešitev zapišite na papir v psevdokodi.
 
-V naslednji lekciji boste spoznali številne druge pristope k razčlenjevanju naravnega jezika in strojnega učenja.
+V naslednji lekciji boste spoznali še več drugih pristopov k razčlenjevanju naravnega jezika in strojnemu učenju.
 
-## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ml/)
+## [Preizkus po lekciji](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-Oglejte si spodnje reference za dodatne priložnosti za branje.
+Za dodatno branje si oglejte spodnje reference.
 
 ### Reference
 
-1. Schubert, Lenhart, "Computational Linguistics", *The Stanford Encyclopedia of Philosophy* (Spring 2020 Edition), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "About WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
+1. Schubert, Lenhart, »Računalniško jezikoslovje«, *Stanfordova enciklopedija filozofije* (izdaja, pomlad 2020), Edward N. Zalta (ur.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Univerza Princeton, »O WordNetu« [WordNet](https://wordnet.princeton.edu/). Univerza Princeton. 2010. 
 
 ## Naloga 
 
@@ -166,5 +166,7 @@ Oglejte si spodnje reference za dodatne priložnosti za branje.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

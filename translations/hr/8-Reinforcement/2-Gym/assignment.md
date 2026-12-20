@@ -1,48 +1,49 @@
-# Treniranje Mountain Car
+# Vježbajte Mountain Car
 
-[OpenAI Gym](http://gym.openai.com) je dizajniran na način da svi okoliši pružaju isti API - tj. iste metode `reset`, `step` i `render`, te iste apstrakcije **prostora akcija** i **prostora opažanja**. Stoga bi trebalo biti moguće prilagoditi iste algoritme za učenje pojačanjem različitim okruženjima uz minimalne promjene koda.
+[Gymnasium](https://gymnasium.farama.org/) osmišljena je tako da sva okruženja pružaju isti API, odnosno iste metode `reset`, `step` i `render`, kao i iste apstrakcije za **prostor akcija** i **prostor opažanja**. Konkretno, `reset()` vraća `(observation, info)`, `step(action)` vraća `(observation, reward, terminated, truncated, info)`, a iscrtavanje se konfigurira putem `render_mode` pri pozivu `gym.make(...)`. Stoga bi iste algoritme učenja potkrepljivanjem trebalo biti moguće prilagoditi različitim okruženjima uz minimalne izmjene koda.
 
 ## Okruženje Mountain Car
 
-[Okruženje Mountain Car](https://gym.openai.com/envs/MountainCar-v0/) sadrži automobil zaglavljen u dolini:
+[okruženje Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) sadrži automobil zaglavljen u dolini:
 
-Cilj je izaći iz doline i dohvatiti zastavu, izvodeći pri svakom koraku jednu od sljedećih akcija:
+<img src="../../../../translated_images/hr/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
+
+Cilj je izaći iz doline i uhvatiti zastavicu tako da se u svakom koraku izvede jedna od sljedećih radnji:
 
 | Vrijednost | Značenje |
 |---|---|
 | 0 | Ubrzaj ulijevo |
-| 1 | Ne ubrzavaj |
+| 1 | Nemoj ubrzavati |
 | 2 | Ubrzaj udesno |
 
-Glavni trik ovog problema je, međutim, da motor automobila nije dovoljno snažan da prijeđe planinu u jednom pokušaju. Stoga je jedini način za uspjeh vožnja naprijed-nazad kako bi se stvorio zamah.
+Međutim, glavni je trik ovog problema u tome što motor automobila nije dovoljno snažan da se uspinje uz planinu u jednom pokušaju. Stoga je jedini način za uspjeh voziti naprijed-natrag kako bi se stvorio zamah.
 
-Prostor opažanja sastoji se od samo dvije vrijednosti:
+Prostor opažanja sastoji se od samo dviju vrijednosti:
 
-| Br. | Opažanje  | Min | Max |
+| Br. | Opažanje  | Min. | Maks. |
 |-----|--------------|-----|-----|
-|  0  | Pozicija automobila | -1.2| 0.6 |
+|  0  | Položaj automobila | -1.2| 0.6 |
 |  1  | Brzina automobila | -0.07 | 0.07 |
 
-Sustav nagrađivanja za Mountain Car je prilično izazovan:
+Sustav nagrađivanja za Mountain Car prilično je zamršen:
 
- * Nagrada od 0 dodjeljuje se ako agent dosegne zastavu (pozicija = 0.5) na vrhu planine.
- * Nagrada od -1 dodjeljuje se ako je pozicija agenta manja od 0.5.
+ * Agent dobiva nagradu od `-1` u svakom vremenskom koraku do završetka epizode, čime se potiče da dođe do zastavice u što manjem broju koraka (registrirani prag nagrade iznosi `-110`).
 
-Epizoda završava ako je pozicija automobila veća od 0.5 ili ako duljina epizode premaši 200 koraka.
-
+Epizoda završava kada automobil dosegne zastavicu na položaju `>= 0.5` (`terminated=True`), ili kada se dosegne vremensko ograničenje od 200 koraka (`truncated=True`).
 ## Upute
 
-Prilagodite naš algoritam za učenje pojačanjem kako biste riješili problem Mountain Car. Počnite s postojećim kodom iz [notebook.ipynb](../../../../8-Reinforcement/2-Gym/notebook.ipynb), zamijenite okruženje, promijenite funkcije za diskretizaciju stanja i pokušajte natjerati postojeći algoritam da trenira uz minimalne izmjene koda. Optimizirajte rezultat podešavanjem hiperparametara.
+Prilagodite naš algoritam učenja potkrepljivanjem kako biste riješili problem Mountain Car. Započnite s postojećim [notebook.ipynb](notebook.ipynb) kodom, zamijenite okruženje, promijenite funkcije diskretizacije stanja i pokušajte osposobiti postojeći algoritam uz minimalne izmjene koda. Optimizirajte rezultat prilagođavanjem hiperparametara.
 
-> **Napomena**: Podešavanje hiperparametara vjerojatno će biti potrebno kako bi algoritam konvergirao.
+> **Napomena**: Vjerojatno će biti potrebno prilagoditi hiperparametre kako bi algoritam konvergirao. 
+## Kriteriji ocjenjivanja
 
-## Rubrika
-
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
+| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšati |
 | -------- | --------- | -------- | ----------------- |
-|          | Algoritam Q-Learning uspješno je prilagođen iz primjera CartPole uz minimalne izmjene koda i sposoban je riješiti problem dohvaćanja zastave u manje od 200 koraka. | Novi algoritam Q-Learning preuzet je s interneta, ali je dobro dokumentiran; ili je postojeći algoritam prilagođen, ali ne postiže željene rezultate. | Student nije uspio uspješno prilagoditi nijedan algoritam, ali je napravio značajne korake prema rješenju (implementirao diskretizaciju stanja, strukturu podataka Q-Tablice itd.) |
+|          | Algoritam Q-učenja uspješno je prilagođen iz primjera CartPole uz minimalne izmjene koda te može riješiti problem hvatanja zastavice u manje od 200 koraka. | Usvojen je novi algoritam Q-učenja pronađen na internetu, ali je dobro dokumentiran; ili je prilagođen postojeći algoritam, ali ne postiže željene rezultate | Student nije uspio uspješno prilagoditi nijedan algoritam, ali je napravio znatne korake prema rješenju (implementirana diskretizacija stanja, struktura podataka Q-tablice itd.) |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

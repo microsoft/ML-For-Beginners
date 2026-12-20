@@ -1,17 +1,17 @@
 # Klasifikatori kuhinja 1
 
-U ovoj lekciji koristit ćete skup podataka koji ste spremili iz prošle lekcije, pun izbalansiranih, čistih podataka o kuhinjama.
+U ovoj ćete lekciji upotrijebiti skup podataka koji ste spremili u prethodnoj lekciji, a koji sadrži čiste, neuravnotežene podatke o kuhinjama.
 
-Koristit ćete ovaj skup podataka s različitim klasifikatorima kako biste _predvidjeli određenu nacionalnu kuhinju na temelju grupe sastojaka_. Istovremeno ćete naučiti više o nekim načinima na koje se algoritmi mogu koristiti za zadatke klasifikacije.
+Upotrijebit ćete ovaj skup podataka s različitim klasifikatorima kako biste _predvidjeli nacionalnu kuhinju na temelju skupine sastojaka_. Pritom ćete saznati više o nekim načinima na koje se algoritmi mogu iskoristiti za zadatke klasifikacije.
 
-## [Kvizz prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # Priprema
 
-Pod pretpostavkom da ste dovršili [Lekciju 1](../1-Introduction/README.md), provjerite da li u korijenskoj mapi `/data` za ove četiri lekcije postoji datoteka _cleaned_cuisines.csv_.
+Ako ste dovršili [Lekciju 1](../1-Introduction/README.md), provjerite postoji li datoteka _očišćena_cuisines.csv_ u korijenskoj `/data` mapi za ove četiri lekcije.
 
-## Vježba - predvidi nacionalnu kuhinju
+## Vježba – predviđanje nacionalne kuhinje
 
-1. Uvježbajte u mapi _notebook.ipynb_ ove lekcije te uvezite tu datoteku zajedno s Pandas knjižnicom:
+1. U mapi _notebook.ipynb_ ove lekcije uvezite tu datoteku i biblioteku Pandas:
 
     ```python
     import pandas as pd
@@ -30,17 +30,18 @@ Pod pretpostavkom da ste dovršili [Lekciju 1](../1-Introduction/README.md), pro
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. Sada uvezite još nekoliko knjižnica:
+1. Sada uvezite još nekoliko biblioteka:
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Podijelite koordinate X i y u dva podatkovna okvira za treniranje. `cuisine` može biti podatkovni okvir oznaka:
+1. Podijelite koordinate X i y u dva podatkovna okvira za treniranje. `cuisine` može biti podatkovni okvir s oznakama:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
@@ -58,14 +59,14 @@ Pod pretpostavkom da ste dovršili [Lekciju 1](../1-Introduction/README.md), pro
     Name: cuisine, dtype: object
     ```
 
-1. Izbrišite stupce `Unnamed: 0` i `cuisine` pozivom na `drop()`. Ostatak podataka spremite kao značajke za treniranje:
+1. Uklonite taj `Unnamed: 0` stupac i `cuisine` stupac, nazvavši ga `drop()`. Ostatak podataka spremite kao značajke za treniranje:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    Vaše značajke izgledaju ovako:
+    Značajke izgledaju ovako:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,116 +76,127 @@ Pod pretpostavkom da ste dovršili [Lekciju 1](../1-Introduction/README.md), pro
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-Sada ste spremni za treniranje vašeg modela!
+Sada ste spremni istrenirati model!
 
 ## Odabir klasifikatora
 
-Sada kada su vam podaci čisti i spremni za treniranje, morate odlučiti koji algoritam koristiti za taj posao.
+Sada kada su vaši podaci čisti i spremni za treniranje, trebate odlučiti koji algoritam upotrijebiti. 
 
-Scikit-learn grupira klasifikaciju pod Nadzorovano učenje, i u toj kategoriji pronaći ćete mnogo načina za klasifikaciju. [Raznolikost](https://scikit-learn.org/stable/supervised_learning.html) može u početku biti zbunjujuća. Sljedeće metode uključuju tehnike klasifikacije:
+Scikit-learn svrstava klasifikaciju u nadzirano učenje, a u toj kategoriji možete pronaći mnoge načine klasifikacije. [Raznolikost](https://scikit-learn.org/stable/supervised_learning.html) na prvi pogled može djelovati prilično zbunjujuće. Sve sljedeće metode uključuju tehnike klasifikacije:
 
 - Linearni modeli
-- Strojevi potpornih vektora
+- Metode potpornih vektora
 - Stohastički gradijentni spust
-- Najbliži susjedi
+- Metode najbližih susjeda
 - Gaussovi procesi
-- Odluke stabala
-- Metode ansambla (voting Classifier)
-- Multiklasni i multiizlazni algoritmi (multiklasna i multilabel klasifikacija, multiklasno-multiizlazna klasifikacija)
+- Stabla odlučivanja
+- Metode ansambla (klasifikator glasovanja)
+- Višeklasni algoritmi i algoritmi s više izlaza (višeklasna klasifikacija i klasifikacija s više oznaka, višeklasna klasifikacija s više izlaza)
 
-> Također možete koristiti [neuronske mreže za klasifikaciju podataka](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ali to je izvan opsega ove lekcije.
+> Za klasifikaciju podataka možete upotrijebiti i [neuronske mreže](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), no to nadilazi opseg ove lekcije.
 
 ### Koji klasifikator odabrati?
 
-Dakle, koji klasifikator odabrati? Često je isprobavanje nekoliko njih i traženje dobrog rezultata dobar način testiranja. Scikit-learn nudi [usporedni prikaz jedan pored drugoga](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) na kreiranom skupu podataka, uspoređujući KNeighbors, SVC na dva načina, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB i QuadraticDiscrinationAnalysis, prikazujući rezultate vizualizirano:
+Dakle, koji biste klasifikator trebali odabrati? Često je dobar način provjere pokrenuti nekoliko njih i potražiti dobar rezultat. Scikit-learn nudi [usporedbu usporedno](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) na generiranom skupu podataka, u kojoj se uspoređuju KNeighbors, SVC na dva načina, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB i QuadraticDiscrinationAnalysis, a rezultati su prikazani vizualno: 
 
 ![usporedba klasifikatora](../../../../translated_images/hr/comparison.edfab56193a85e7f.webp)
-> Grafikon generiran u dokumentaciji Scikit-learn
+> Grafikoni generirani u dokumentaciji Scikit-learna
 
-> AutoML rješava ovaj problem uredno izvođenjem ovih usporedbi u oblaku, omogućujući vam izbor najboljeg algoritma za vaše podatke. Isprobajte [ovdje](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML uredno rješava taj problem tako što pokreće te usporedbe u oblaku, pa možete odabrati najbolji algoritam za svoje podatke. Isprobajte ga [ovdje](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
 ### Bolji pristup
 
-Bolji način nego nasumično pogađati je pratiti ideje na ovom preuzimljivom [ML Cheat sheetu](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Ovdje otkrivamo da za naš problem s više klasa imamo neke izbore:
+Međutim, umjesto nasumičnog pogađanja, bolje je slijediti smjernice u ovom dokumentu za preuzimanje [sažetak ML-a](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Ovdje vidimo da za naš višeklasni problem imamo nekoliko mogućnosti:
 
-![cheatsheet za probleme s više klasa](../../../../translated_images/hr/cheatsheet.07a475ea444d2223.webp)
-> Dio Microsoftovog Algorithm Cheat Sheeta, s detaljima opcija za višeklasnu klasifikaciju
+![sažetak za višeklasne probleme](../../../../translated_images/hr/cheatsheet.07a475ea444d2223.webp)
+> Odjeljak Microsoftova sažetka algoritama koji prikazuje mogućnosti višeklasne klasifikacije
 
-✅ Preuzmite ovaj cheat sheet, isprintajte ga i zalijepite na zid!
+✅ Preuzmite ovaj sažetak, ispišite ga i objesite na zid!
 
-### Razmišljanje
+### Obrazloženje
 
-Pogledajmo možemo li racionalno pristupiti različitim pristupima s obzirom na uvjete koje imamo:
+Pokušajmo razmotriti različite pristupe s obzirom na ograničenja koja imamo:
 
-- **Neuronske mreže su preteške**. S obzirom na naš čisti, ali minimalni skup podataka i činjenicu da treniramo lokalno preko bilježnica, neuronske mreže su preteške za ovaj zadatak.
-- **Nema klasifikatora za dvije klase**. Ne koristimo klasifikator za dvije klase, pa je opcija jedan-protiv-svih isključena.
-- **Stablo odluke ili logistička regresija mogu funkcionirati**. Stablo odluke bi moglo funkcionirati, ili logistička regresija za višeklasne podatke.
-- **Višeklasno pojačano stablo odluke rješava drugačiji problem**. Višeklasno pojačano stablo odluke najprikladnije je za neparametarske zadatke, npr. zadatke dizajnirane za izradu rangiranja, pa nije korisno za nas.
+- **Neuronske mreže prezahtjevne su**. S obzirom na to da je naš skup podataka čist, ali malen, te da treniranje lokalno provodimo u bilježnicama, neuronske su mreže prezahtjevne za ovaj zadatak.
+- **Za dvoklasni klasifikator potrebna je višeklasna strategija**. Možemo upotrijebiti strategiju jedan naspram svih kako bismo istrenirali binarni klasifikator za svaku kuhinju u odnosu na sve ostale.
+- **Stablo odlučivanja ili logistička regresija mogli bi poslužiti**. Moglo bi poslužiti stablo odlučivanja ili logistička regresija za višeklasne podatke. 
+- **Višeklasna stabla odlučivanja s pojačanjem rješavaju drukčiji problem**. Višeklasno stablo odlučivanja s pojačanjem najprikladnije je za neparametarske zadatke, primjerice zadatke osmišljene za izradu rangiranja, pa nam nije korisno.
 
-### Korištenje Scikit-learn
+### Upotreba Scikit-learna 
 
-Koristit ćemo Scikit-learn za analizu naših podataka. Međutim, postoji mnogo načina za korištenje logističke regresije u Scikit-learnu. Pogledajte [parametre koje treba proslijediti](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+Za analizu podataka upotrijebit ćemo Scikit-learn. Međutim, logističku regresiju u Scikit-learnu možete upotrijebiti na mnogo načina. Pogledajte [parametre koje treba proslijediti](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-U suštini postoje dva važna parametra - `multi_class` i `solver` - koje trebamo specificirati kad tražimo od Scikit-learna da izvrši logističku regresiju. Vrijednost `multi_class` specificira određeno ponašanje. Vrijednost `solver` označava koji algoritam se koristi. Nisu svi rješavači (solvers) kompatibilni sa svim vrijednostima `multi_class`.
+Moramo odabrati višeklasnu strategiju i `solver` kada zatražimo od Scikit-learna da provede logističku regresiju. Rješavač određuje koji se algoritam upotrebljava za prilagodbu modela. Parametar `multi_class` zastarjelim je proglašen u Scikit-learnu 1.5 i od tada je uklonjen, pa upotrebljavamo `OneVsRestClassifier` kako bismo izričito odabrali strategiju jedan naspram svih.
 
-Prema dokumentaciji, kod višeklasne varijante, algoritam treniranja:
+Prema dokumentaciji, u višeklasnom slučaju algoritam treniranja:
 
-- **Koristi shemu jedan-protiv-ostalih (OvR)** ako je opcija `multi_class` postavljena na `ovr`
-- **Koristi cross-entropy loss** ako je opcija `multi_class` postavljena na `multinomial`. (Trenutno opcija `multinomial` podržana je samo kod rješavača ‘lbfgs’, ‘sag’, ‘saga’ i ‘newton-cg’)."
+- **Upotrebljava shemu jedan naspram svih (OvR) kada je** obavijen omotačem `LogisticRegression` Ovo trenira jedan binarni klasifikator po klasi i omogućuje nam upotrebu [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html)rješavača, koji podržava samo binarnu klasifikaciju. `liblinear` Upotrebljava gubitak multinomijalne unakrsne entropije
+- **kada se** izravno upotrebljava s rješavačem koji podržava višeklasnu klasifikaciju, kao što su `LogisticRegression` , ili `lbfgs`, `sag`, `saga`🎓 Ovdje shema može biti „ovr” `newton-cg`.
 
-> 🎓 'shema' ovdje može biti 'ovr' (jedan-protiv-ostalih) ili 'multinomial'. Budući da je logistička regresija izvorno dizajnirana za binarnu klasifikaciju, ove sheme joj omogućuju da bolje rukuje višeklasnim zadacima. [izvor](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> jedan naspram svih (ili „multinomial”. Budući da je logistička regresija zapravo osmišljena za podršku binarnoj klasifikaciji, te joj sheme omogućuju bolju obradu višeklasnih zadataka klasifikacije.) izvor [🎓 „Rješavač” se definira kao „algoritam koji se upotrebljava u optimizacijskom problemu”.](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'solver' je definiran kao "algoritam koji se koristi u problemu optimizacije". [izvor](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> izvor [Scikit-learn nudi ovu tablicu koja objašnjava kako rješavači obrađuju različite izazove koje predstavljaju različite vrste struktura podataka:](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn nudi ovu tablicu za objašnjenje kako rješavači rukuju različitim izazovima koje predstavljaju različite strukture podataka:
+rješavači
 
-![rješavači](../../../../translated_images/hr/solvers.5fc648618529e627.webp)
+![Vježba – podjela podataka](../../../../translated_images/hr/solvers.5fc648618529e627.webp)
 
-## Vježba - razdvojite podatke
+## Za prvi pokušaj treniranja možemo se usredotočiti na logističku regresiju jer ste je nedavno upoznali u prethodnoj lekciji.
 
-Možemo se usredotočiti na logističku regresiju za naš prvi pokušaj treniranja budući da ste o njoj nedavno učili u prethodnoj lekciji.
-Podijelite svoje podatke u grupe za treniranje i testiranje pozivom `train_test_split()`:
+Podijelite podatke na skupove za treniranje i testiranje pozivom funkcije
+, uz očuvanje udjela klasa pomoću `train_test_split()`. Zatim primijenite SMOTE samo na podatke za treniranje: `stratify`Nikada nemojte ponovno uzorkovati testni skup: on treba sadržavati samo izvorne recepte s njihovom prirodnom raspodjelom klasa. Primjena SMOTE-a prije podjele uzrokuje curenje informacija između skupova za treniranje i testiranje te može napuhati evaluacijske rezultate.
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Vježba - primijenite logističku regresiju
+Vježba – primjena logističke regresije
 
-Budući da koristite višeklasni slučaj, morate odabrati koju _shemu_ ćete koristiti i koji _rješavač_ postaviti. Koristite LogisticRegression s višeklasnim postavkama i rješavačem **liblinear** za treniranje.
+## Budući da se radi o višeklasnom slučaju, trebate odabrati koju
 
-1. Kreirajte logističku regresiju s `multi_class` postavljenim na `ovr` i rješavačem postavljenim na `liblinear`:
+shemu _ćete upotrijebiti i koji ćete_ rješavač _postaviti. Omotajte LogisticRegression u OneVsRestClassifier i upotrijebite rješavač_ liblinear **za treniranje.** Izradite logističku regresiju jedan naspram svih s rješavačem postavljenim na
+
+1. ✅ Isprobajte neki drugi rješavač, primjerice `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Isprobajte drugi rješavač poput `lbfgs`, koji je često zadani
+    , koji je često zadana vrijednost `lbfgs`, koja je često zadana vrijednost
 
-    > Napomena, koristite Pandas funkciju [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) za spljoštenje podataka kad je potrebno.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    Točnost je dobra, preko **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Možete vidjeti ovaj model u akciji testiranjem jednog reda podataka (#50):
+1. Ovaj model možete vidjeti na djelu tako da testirate jedan redak podataka (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Rezultat je ispisan:
+    Rezultat se ispisuje:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
    ✅ Isprobajte drugi broj retka i provjerite rezultate
-1. Kopajući dublje, možete provjeriti točnost ove predikcije:
+
+1. Ako želite saznati više, možete provjeriti točnost ovog predviđanja:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,52 +208,52 @@ Budući da koristite višeklasni slučaj, morate odabrati koju _shemu_ ćete kor
     topPrediction.head()
     ```
 
-    Rezultat je ispisan - indijska kuhinja je najbolja procjena, s dobrom vjerojatnošću:
+    Rezultat se ispisuje – korejska kuhinja najbolja je pretpostavka modela, uz visoku vjerojatnost:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Možete li objasniti zašto je model prilično siguran da je ovo indijska kuhinja?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Dobijte više detalja ispisivanjem izvještaja o klasifikaciji, kao što ste to činili u lekcijama o regresiji:
+1. Prikažite više pojedinosti ispisivanjem izvješća o klasifikaciji, kao što ste učinili u lekcijama o regresiji:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | preciznost | odziv | f1-mjera | broj uzoraka |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | kineska      | 0.72      | 0.71   | 0.72     | 133     |
+    | indijska       | 0.92      | 0.95   | 0.94     | 179     |
+    | japanska     | 0.62      | 0.68   | 0.65     | 96      |
+    | korejska       | 0.85      | 0.77   | 0.81     | 240     |
+    | tajlandska         | 0.70      | 0.77   | 0.73     | 87      |
+    | točnost     |           |        | 0.79     | 735     |
+    | makro prosjek    | 0.76      | 0.78   | 0.77     | 735     |
+    | ponderirani prosjek | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀Izazov
 
-U ovoj lekciji ste koristili očišćene podatke za izgradnju modela strojnog učenja koji može predvidjeti nacionalnu kuhinju na temelju niza sastojaka. Odvojite malo vremena da proučite mnoge opcije koje Scikit-learn pruža za klasifikaciju podataka. Istražite dublje koncept 'solver' kako biste razumjeli što se događa iza scene.
+U ovoj ste lekciji upotrijebili očišćene podatke za izradu modela strojnog učenja koji može predvidjeti nacionalnu kuhinju na temelju niza sastojaka. Odvojite malo vremena za pregled brojnih mogućnosti koje Scikit-learn nudi za klasifikaciju podataka. Istražite pobliže pojam „solver” kako biste razumjeli što se događa u pozadini.
 
-## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon lekcije](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Istražite malo više matematiku iza logističke regresije u [ovoj lekciji](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
-## Zadatak
+Pobliže istražite matematiku koja stoji iza logističke regresije u [ovoj lekciji](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## Zadatak 
 
-[Proučite solvere](assignment.md)
+[Proučite algoritme solvera](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje od odgovornosti**:
-Ovaj je dokument preveden korištenjem AI usluge za prijevod [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na njegovom izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakve nesporazume ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

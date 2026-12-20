@@ -1,18 +1,18 @@
-# Raziščite Orodjarno za odgovorno umetno inteligenco
+# Raziščite orodjarno Responsible AI Toolbox
 
 ## Navodila
 
-V tej lekciji ste spoznali Orodjarno za odgovorno umetno inteligenco, "projekt odprte kode, ki ga vodi skupnost, da pomaga podatkovnim znanstvenikom analizirati in izboljšati sisteme umetne inteligence." Za to nalogo raziščite eno od RAI Toolbox [zvezkov](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb) in poročajte o svojih ugotovitvah v referatu ali predstavitvi.
+V tej lekciji ste spoznali orodjarno Responsible AI Toolbox, »odprtokodni projekt, ki ga vodi skupnost in podatkovnim znanstvenikom pomaga analizirati sisteme UI ter jih izboljševati«. Pri tej nalogi raziščite enega od [zvezkov](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb) in svoje ugotovitve predstavite v seminarski nalogi ali predstavitvi.
 
-## Merila
+## Merila ocenjevanja
 
-| Merila | Odlično | Zadostno | Potrebuje izboljšave |
+| Merila | Odlično | Zadovoljivo | Potrebne so izboljšave |
 | -------- | --------- | -------- | ----------------- |
-|          | Predložen je referat ali predstavitev v PowerPointu, ki obravnava sisteme Fairlearn, zvezek, ki je bil izveden, in zaključke, pridobljene z izvajanjem | Predložen je referat brez zaključkov | Referat ni predložen |
+|          |  Predstavljena je seminarska naloga ali predstavitev PowerPoint, v kateri so obravnavani sistemi Fairlearn, izvedeni zvezek in sklepi, izpeljani na podlagi njegove izvedbe        |   Predstavljena je seminarska naloga brez sklepov       |  Seminarska naloga ni predstavljena                 |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Opozorilo**:  
-Ta dokument je bil preveden z uporabo storitve za avtomatski prevod [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, upoštevajte, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v izvorni jezik velja za avtoritativni vir. Za ključne informacije priporočamo strokovni prevod, opravljen s strani človeka. Ne odgovarjamo za morebitne nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

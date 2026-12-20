@@ -1,16 +1,18 @@
-# Intervju s podatkovnim znanstvenikom
+# Intervjuirajte podatkovnog znanstvenika
 
 ## Upute
 
-U vašoj tvrtki, korisničkoj grupi, među prijateljima ili kolegama studentima, razgovarajte s nekim tko profesionalno radi kao podatkovni znanstvenik. Napišite kratki rad (500 riječi) o njihovim svakodnevnim zadacima. Jesu li specijalisti ili rade 'full stack'?
+U svojoj tvrtki, korisničkoj grupi ili među prijateljima ili kolegama studentima razgovarajte s nekim tko se profesionalno bavi podatkovnom znanošću. Napišite kratak rad (od 500 riječi) o njegovim svakodnevnim poslovima. Je li riječ o specijalistu ili radi kao full-stack stručnjak?
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Primjerno                                                                            | Zadovoljavajuće                                                   | Potrebno poboljšanje  |
+| Kriteriji | Izvrsno                                                                            | Zadovoljavajuće                                                           | Potrebno poboljšati     |
 | -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
-|          | Esej odgovarajuće duljine, s navedenim izvorima, predan u .doc formatu               | Esej je loše pripisan ili kraći od tražene duljine                | Esej nije predan      |
+|          | Predan je rad odgovarajuće duljine, s navedenim izvorima, u obliku .doc datoteke | U radu su izvori loše navedeni ili je kraći od propisane duljine | Rad nije predan |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

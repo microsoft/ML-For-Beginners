@@ -1,14 +1,15 @@
-# Istraživanje Vizualizacija
+# Istraživanje vizualizacija
 
-Postoji nekoliko različitih biblioteka dostupnih za vizualizaciju podataka. Kreirajte neke vizualizacije koristeći podatke o bundevama iz ove lekcije s matplotlib i seaborn u uzorku bilježnice. Koje biblioteke su lakše za rad?
+Dostupno je nekoliko različitih biblioteka za vizualizaciju podataka. U ovoj lekciji izradite nekoliko vizualizacija pomoću podataka o bundevama, koristeći matplotlib i seaborn u oglednoj bilježnici. S kojim je bibliotekama lakše raditi?
+## Kriteriji ocjenjivanja
 
-## Rubrika
-
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno Poboljšanje |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
 | -------- | --------- | -------- | ----------------- |
-|          | Bilježnica je predana s dvije istraživačke/vizualizacijske analize         |   Bilježnica je predana s jednom istraživačkom/vizualizacijskom analizom       |  Bilježnica nije predana                 |
+|          | Predana je bilježnica s dva istraživanja/vizualizacije         |   Predana je bilježnica s jednim istraživanjem/vizualizacije       |  Bilježnica nije predana                 |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

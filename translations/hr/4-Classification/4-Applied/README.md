@@ -1,32 +1,32 @@
-# Izgradnja web aplikacije za preporuku kuhinja
+# Izradite web-aplikaciju za preporuku jela
 
-U ovoj lekciji izgradit ćete model klasifikacije koristeći neke od tehnika koje ste naučili u prethodnim lekcijama, uz ukusni dataset kuhinja koji se koristi kroz cijeli ovaj serijal. Osim toga, izradit ćete malu web aplikaciju za korištenje spremljenog modela, koristeći Onnx web runtime.
+U ovoj ćete lekciji izraditi klasifikacijski model koristeći neke tehnike koje ste naučili u prethodnim lekcijama i ukusni skup podataka o jelima koji se upotrebljava u cijeloj ovoj seriji. Osim toga, izradit ćete malu web-aplikaciju koja upotrebljava spremljeni model koristeći Onnxovo web-izvršno okruženje.
 
-Jedna od najkorisnijih praktičnih primjena strojnog učenja je izrada sustava za preporuke, a danas možete napraviti prvi korak u tom smjeru!
+Jedna od najkorisnijih praktičnih primjena strojnog učenja jest izrada sustava za preporuke, a danas možete napraviti prvi korak u tom smjeru!
 
-[![Predstavljanje ove web aplikacije](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Primijenjeno ML")
+[![Predstavljamo ovu web-aplikaciju](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Kliknite na sliku iznad za video: Jen Looper izrađuje web aplikaciju koristeći klasificirane podatke o kuhinjama
+> 🎥 Kliknite gornju sliku za videozapis: Jen Looper izrađuje web-aplikaciju koristeći klasificirane podatke o jelima
 
-## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
-U ovoj lekciji naučit ćete:
+U ovoj ćete lekciji naučiti:
 
 - Kako izraditi model i spremiti ga kao Onnx model
-- Kako koristiti Netron za pregled modela
-- Kako koristiti svoj model u web aplikaciji za inferenciju
+- Kako upotrebljavati Netron za pregled modela
+- Kako upotrebljavati model u web-aplikaciji za izvođenje zaključivanja
 
 ## Izradite svoj model
 
-Izrada primijenjenih ML sustava važan je dio korištenja ovih tehnologija za poslovne sustave. Možete koristiti modele unutar svojih web aplikacija (i tako ih koristiti u offline kontekstu ako je potrebno) koristeći Onnx.
+Izrada sustava strojnog učenja za praktičnu primjenu važan je dio iskorištavanja ovih tehnologija u poslovnim sustavima. Modele možete upotrebljavati unutar svojih web-aplikacija (i tako ih po potrebi upotrebljavati i izvan mreže) koristeći Onnx.
 
-U [prethodnoj lekciji](../../3-Web-App/1-Web-App/README.md) izradili ste regresijski model o viđenjima NLO-a, "pickle-ali" ga i koristili u Flask aplikaciji. Iako je ova arhitektura vrlo korisna za znati, radi se o full-stack Python aplikaciji, a vaši zahtjevi mogu uključivati korištenje JavaScript aplikacije.
+U [prethodnoj lekciji](../../3-Web-App/1-Web-App/README.md)izradili ste regresijski model za opažanja NLO-a, „ukiselili” ga i upotrijebili u aplikaciji Flask. Iako je ova arhitektura vrlo korisna, riječ je o Pythonovoj aplikaciji s punim skupom tehnologija, a vaši zahtjevi mogu uključivati i JavaScript aplikaciju. 
 
-U ovoj lekciji možete izraditi osnovni sustav temeljen na JavaScriptu za inferenciju. No, prvo morate trenirati model i konvertirati ga za korištenje s Onnx-om.
+U ovoj lekciji možete izraditi osnovni sustav za zaključivanje temeljen na JavaScriptu. No najprije morate trenirati model i pretvoriti ga za upotrebu s Onnxom.
 
-## Vježba - treniranje modela klasifikacije
+## Vježba – treniranje klasifikacijskog modela
 
-Prvo, trenirajte model klasifikacije koristeći očišćeni dataset kuhinja koji smo koristili.
+Najprije istrenirajte klasifikacijski model koristeći očišćeni skup podataka o jelima koji smo upotrijebili. 
 
 1. Započnite uvozom korisnih biblioteka:
 
@@ -35,23 +35,23 @@ Prvo, trenirajte model klasifikacije koristeći očišćeni dataset kuhinja koji
     import pandas as pd 
     ```
 
-    Trebat će vam '[skl2onnx](https://onnx.ai/sklearn-onnx/)' za pomoć pri konverziji vašeg Scikit-learn modela u Onnx format.
+    Trebat će vam „[skl2onnx](https://onnx.ai/sklearn-onnx/)” za pretvaranje modela Scikit-learn u format Onnx.
 
-1. Zatim radite s podacima na isti način kao u prethodnim lekcijama, čitajući CSV datoteku koristeći `read_csv()`:
+1. Zatim obradite svoje podatke na isti način kao u prethodnim lekcijama tako da pročitate CSV datoteku koristeći `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Uklonite prva dva nepotrebna stupca i spremite preostale podatke kao 'X':
+1. Uklonite prva dva nepotrebna stupca i preostale podatke spremite kao „X”:
 
     ```python
     X = data.iloc[:,2:]
     X.head()
     ```
 
-1. Spremite oznake kao 'y':
+1. Oznake spremite kao „y”:
 
     ```python
     y = data[['cuisine']]
@@ -59,11 +59,11 @@ Prvo, trenirajte model klasifikacije koristeći očišćeni dataset kuhinja koji
     
     ```
 
-### Započnite rutinu treniranja
+### Započnite postupak treniranja
 
-Koristit ćemo biblioteku 'SVC' koja ima dobru točnost.
+Upotrijebit ćemo biblioteku „SVC”, koja ima dobru točnost.
 
-1. Uvezite odgovarajuće biblioteke iz Scikit-learn:
+1. Uvezite odgovarajuće biblioteke iz Scikit-learna:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,52 +72,58 @@ Koristit ćemo biblioteku 'SVC' koja ima dobru točnost.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Odvojite skupove za treniranje i testiranje:
+1. Odvojite skupove za treniranje i testiranje uz očuvanje udjela klasa, a zatim uravnotežite samo skup za treniranje:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Izradite SVC model klasifikacije kao što ste to učinili u prethodnoj lekciji:
+    Primjena SMOTE-a prije razdvajanja može uzrokovati curenje podataka i napuhati rezultate evaluacije. Ostavite testni skup nepromijenjen: trebao bi sadržavati samo izvorne recepte s njihovom prirodnom raspodjelom klasa.
+
+1. Izradite SVC klasifikacijski model kao u prethodnoj lekciji:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Sada testirajte svoj model pozivajući `predict()`:
+1. Sada testirajte svoj model pozivom funkcije `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. Ispišite izvještaj o klasifikaciji kako biste provjerili kvalitetu modela:
+1. Ispišite izvješće o klasifikaciji kako biste provjerili kvalitetu modela:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    Kao što smo vidjeli prije, točnost je dobra:
+    Evo primjera izvješća za izvorne testne recepte (rezultati se mogu razlikovati ovisno o verzijama biblioteka):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### Konvertirajte svoj model u Onnx
+### Pretvorite svoj model u Onnx
 
-Pobrinite se da konverziju obavite s odgovarajućim brojem tenzora. Ovaj dataset ima 380 navedenih sastojaka, pa morate zabilježiti taj broj u `FloatTensorType`:
+Obavezno izvršite pretvorbu s ispravnim brojem tenzora. Ovaj skup podataka sadrži 380 navedenih sastojaka, pa taj broj morate navesti u `FloatTensorType`:
 
-1. Konvertirajte koristeći broj tenzora 380.
+1. Pretvorite koristeći broj tenzora 380.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Pobrinite se da konverziju obavite s odgovarajućim brojem tenzora. Ovaj dataset
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Kreirajte onx i spremite kao datoteku **model.onnx**:
+1. Stvorite onx i spremite ga kao datoteku **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Pobrinite se da konverziju obavite s odgovarajućim brojem tenzora. Ovaj dataset
         f.write(onx.SerializeToString())
     ```
 
-    > Napomena: možete proslijediti [opcije](https://onnx.ai/sklearn-onnx/parameterized.html) u svom skriptu za konverziju. U ovom slučaju, postavili smo 'nocl' na True i 'zipmap' na False. Budući da je ovo model klasifikacije, imate opciju ukloniti ZipMap koji proizvodi popis rječnika (nije potrebno). `nocl` se odnosi na uključivanje informacija o klasama u model. Smanjite veličinu svog modela postavljanjem `nocl` na 'True'.
+    > Imajte na umu da u skripti za pretvorbu možete proslijediti [opcije](https://onnx.ai/sklearn-onnx/parameterized.html) U ovom smo slučaju postavili „nocl” na True, a „zipmap” na False. Budući da je riječ o klasifikacijskom modelu, možete ukloniti ZipMap, koji stvara popis rječnika (nije potrebno). `nocl` odnosi se na uključivanje informacija o klasama u model. Smanjite veličinu modela postavljanjem `nocl` na „True”. 
 
 Pokretanjem cijele bilježnice sada ćete izraditi Onnx model i spremiti ga u ovu mapu.
 
 ## Pregledajte svoj model
 
-Onnx modeli nisu baš vidljivi u Visual Studio Code-u, ali postoji vrlo dobar besplatan softver koji mnogi istraživači koriste za vizualizaciju modela kako bi se osigurali da je pravilno izrađen. Preuzmite [Netron](https://github.com/lutzroeder/Netron) i otvorite svoju model.onnx datoteku. Možete vidjeti svoj jednostavni model vizualiziran, s njegovih 380 ulaza i klasifikatorom:
+Onnx modele nije lako pregledavati u Visual Studio Codeu, ali postoji vrlo dobar besplatan softver kojim se mnogi istraživači koriste za vizualizaciju modela i provjeru je li ispravno izrađen. Preuzmite [Netron](https://github.com/lutzroeder/Netron) i otvorite datoteku model.onnx. Možete vidjeti vizualizaciju jednostavnog modela s 380 ulaza i navedenim klasifikatorom:
 
-![Netron vizualizacija](../../../../4-Classification/4-Applied/images/netron.png)
+![Prikaz u Netronu](../../../../translated_images/hr/netron.a05f39410211915e.webp)
 
-Netron je koristan alat za pregled vaših modela.
+Netron je koristan alat za pregled modela.
 
-Sada ste spremni koristiti ovaj zgodni model u web aplikaciji. Izradimo aplikaciju koja će biti korisna kada pogledate u svoj hladnjak i pokušate odrediti koju kombinaciju svojih preostalih sastojaka možete koristiti za pripremu određene kuhinje, prema vašem modelu.
+Sada ste spremni upotrijebiti ovaj zgodan model u web-aplikaciji. Izradimo aplikaciju koja će vam dobro doći kada pogledate u hladnjak i pokušate odgonetnuti koju kombinaciju preostalih sastojaka možete upotrijebiti za pripremu određenog jela, prema procjeni vašeg modela.
 
-## Izradite web aplikaciju za preporuke
+## Izradite web-aplikaciju za preporuke
 
-Možete koristiti svoj model izravno u web aplikaciji. Ova arhitektura također omogućuje lokalno pokretanje, pa čak i offline ako je potrebno. Započnite stvaranjem datoteke `index.html` u istoj mapi gdje ste spremili svoju datoteku `model.onnx`.
+Model možete upotrebljavati izravno u web-aplikaciji. Ova vam arhitektura omogućuje i lokalno pokretanje, pa čak i izvanmrežnu upotrebu ako je potrebno. Započnite izradom `index.html` datoteke u istoj mapi u koju ste spremili datoteku `model.onnx` .
 
-1. U ovoj datoteci _index.html_, dodajte sljedeći markup:
+1. U ovoj datoteci _index.html_, dodajte sljedeću oznaku:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Možete koristiti svoj model izravno u web aplikaciji. Ova arhitektura također 
     </html>
     ```
 
-1. Sada, radeći unutar oznaka `body`, dodajte malo markupa za prikaz popisa checkboxova koji odražavaju neke sastojke:
+1. Sada, unutar oznaka `body` , dodajte malo oznaka za prikaz popisa potvrdnih okvira koji predstavljaju neke sastojke:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ Možete koristiti svoj model izravno u web aplikaciji. Ova arhitektura također 
             </div> 
     ```
 
-    Primijetite da je svakom checkboxu dodijeljena vrijednost. To odražava indeks gdje se sastojak nalazi prema datasetu. Jabuka, na primjer, u ovom abecednom popisu zauzima peti stupac, pa je njezina vrijednost '4' jer počinjemo brojati od 0. Možete konzultirati [tablicu sastojaka](../../../../4-Classification/data/ingredient_indexes.csv) kako biste otkrili indeks određenog sastojka.
+    Primijetite da je svakom potvrdnom okviru dodijeljena vrijednost. Ona predstavlja indeks na kojem se sastojak nalazi u skupu podataka. Primjerice, u ovom abecednom popisu jabuka zauzima peti stupac, pa je njezina vrijednost „4”, jer brojanje počinjemo od 0. Možete pogledati [proračunsku tablicu sastojaka](../../../../4-Classification/data/ingredient_indexes.csv) kako biste pronašli indeks određenog sastojka.
 
-    Nastavljajući rad u datoteci index.html, dodajte blok skripte gdje se model poziva nakon završnog zatvaranja `</div>`.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. Prvo, uvezite [Onnx Runtime](https://www.onnxruntime.ai/):
+1. Najprije uvezite [Onnx Runtime](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime se koristi za omogućavanje pokretanja vaših Onnx modela na širokom rasponu hardverskih platformi, uključujući optimizacije i API za korištenje.
+    > Onnx Runtime omogućuje pokretanje Onnx modela na širokom rasponu hardverskih platformi, uz optimizacije i API za njihovu upotrebu.
 
-1. Kada je Runtime na mjestu, možete ga pozvati:
+1. Kada je Runtime postavljen, možete ga pozvati:
 
     ```html
     <script>
@@ -276,35 +282,34 @@ Možete koristiti svoj model izravno u web aplikaciji. Ova arhitektura također 
     </script>
     ```
 
-U ovom kodu događa se nekoliko stvari:
+U ovom se kodu događa nekoliko stvari:
 
-1. Kreirali ste niz od 380 mogućih vrijednosti (1 ili 0) koje se postavljaju i šalju modelu za inferenciju, ovisno o tome je li checkbox označen.
-2. Kreirali ste niz checkboxova i način za određivanje jesu li označeni u funkciji `init` koja se poziva kada aplikacija započne. Kada je checkbox označen, niz `ingredients` se mijenja kako bi odražavao odabrani sastojak.
-3. Kreirali ste funkciju `testCheckboxes` koja provjerava je li neki checkbox označen.
-4. Koristite funkciju `startInference` kada se pritisne gumb i, ako je neki checkbox označen, započinjete inferenciju.
-5. Rutina inferencije uključuje:
+1. Stvorili ste polje s 380 mogućih vrijednosti (1 ili 0) koje će se postaviti i poslati modelu radi izvođenja zaključivanja, ovisno o tome je li potvrdni okvir za neki sastojak označen.
+2. Stvorili ste polje potvrdnih okvira i način utvrđivanja jesu li označeni u funkciji `init` koja se poziva pri pokretanju aplikacije. Kada se označi potvrdni okvir, polje `ingredients` mijenja se kako bi odražavalo odabrani sastojak.
+3. Stvorili ste funkciju `testCheckboxes` koja provjerava je li označen neki potvrdni okvir.
+4. Upotrebljavate funkciju `startInference` kada se pritisne gumb; ako je označen neki potvrdni okvir, pokrećete zaključivanje.
+5. Postupak zaključivanja obuhvaća:
    1. Postavljanje asinkronog učitavanja modela
-   2. Kreiranje Tensor strukture za slanje modelu
-   3. Kreiranje 'feeds' koji odražava `float_input` ulaz koji ste kreirali prilikom treniranja modela (možete koristiti Netron za provjeru tog naziva)
-   4. Slanje ovih 'feeds' modelu i čekanje odgovora
+   2. Izradu strukture Tensor za slanje modelu
+   3. Izradu „feeds” koji odražavaju `float_input` ulaz koji ste stvorili prilikom treniranja modela (naziv možete provjeriti u Netronu)
+   4. Slanje tih „feeds” modelu i čekanje odgovora
 
 ## Testirajte svoju aplikaciju
 
-Otvorite terminal sesiju u Visual Studio Code-u u mapi gdje se nalazi vaša datoteka index.html. Osigurajte da imate [http-server](https://www.npmjs.com/package/http-server) instaliran globalno i upišite `http-server` na promptu. Trebao bi se otvoriti localhost i možete pregledati svoju web aplikaciju. Provjerite koja kuhinja se preporučuje na temelju različitih sastojaka:
+Otvorite terminal u Visual Studio Codeu u mapi u kojoj se nalazi datoteka index.html. Provjerite jeste li globalno instalirali [http-server](https://www.npmjs.com/package/http-server) i upišite `http-server` u odzivnik. Trebala bi se otvoriti lokalna adresa, na kojoj možete pogledati svoju web-aplikaciju. Provjerite koja se jela preporučuju na temelju različitih sastojaka:
 
-![web aplikacija sa sastojcima](../../../../4-Classification/4-Applied/images/web-app.png)
+![web-aplikacija za sastojke](../../../../translated_images/hr/web-app.4c76450cabe20036.webp)
 
-Čestitamo, izradili ste web aplikaciju za 'preporuke' s nekoliko polja. Odvojite malo vremena za proširenje ovog sustava!
-
+Čestitamo, izradili ste web-aplikaciju za „preporuke” s nekoliko polja. Odvojite malo vremena za nadogradnju ovog sustava!
 ## 🚀Izazov
 
-Vaša web aplikacija je vrlo minimalna, pa je nastavite proširivati koristeći sastojke i njihove indekse iz podataka [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv). Koje kombinacije okusa funkcioniraju za stvaranje određenog nacionalnog jela?
+Vaša je web-aplikacija vrlo jednostavna, stoga je nastavite nadograđivati koristeći sastojke i njihove indekse iz [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) podataka. Koje kombinacije okusa odgovaraju određenom nacionalnom jelu?
 
-## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Iako je ova lekcija samo dotaknula korisnost stvaranja sustava za preporuke za sastojke hrane, ovo područje primjena strojnog učenja vrlo je bogato primjerima. Pročitajte više o tome kako se ovi sustavi izrađuju:
+Iako smo se u ovoj lekciji samo dotaknuli korisnosti izrade sustava za preporuku sastojaka za jela, ovo područje primjene strojnog učenja obiluje primjerima. Pročitajte više o izradi takvih sustava:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
@@ -316,5 +321,7 @@ Iako je ova lekcija samo dotaknula korisnost stvaranja sustava za preporuke za s
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prijevod [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

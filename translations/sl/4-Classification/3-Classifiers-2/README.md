@@ -1,44 +1,44 @@
-# Razvrščevalci kuhinj 2
+# Klasifikatorji kuhinj 2
 
-V tej drugi lekciji o razvrščanju boste raziskali več načinov razvrščanja številskih podatkov. Naučili se boste tudi posledic izbire enega razvrščevalca namesto drugega.
+V tej drugi lekciji o klasifikaciji boste raziskali več načinov za klasifikacijo številskih podatkov. Spoznali boste tudi posledice izbire enega klasifikatorja namesto drugega.
 
-## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz pred lekcijo](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
-### Predpogoj
+### Predpogoji
 
-Predvidevamo, da ste opravili prejšnje lekcije in imate v vaši mapi `data` očiščeno podatkovno zbirko imenovano _cleaned_cuisines.csv_ v korenu te 4-lekcijske mape.
+Predpostavljamo, da ste opravili prejšnje lekcije in imate očiščen nabor podatkov v svoji `data` mapi z imenom _cleaned_cuisines.csv_ v korenski mapi te mape s štirimi lekcijami.
 
 ### Priprava
 
-Naložili smo vašo datoteko _notebook.ipynb_ z očiščeno podatkovno zbirko in jo razdelili v podatkovni okvir X in y, pripravljena za proces gradnje modela.
+Naložili smo vašo datoteko _notebook.ipynb_ z očiščenim naborom podatkov in ga razdelili na podatkovna okvira X in y, pripravljena za postopek gradnje modela.
 
-## Zemljevid razvrščanja
+## Zemljevid klasifikacije
 
-Prej ste spoznali različne možnosti, ki jih imate pri razvrščanju podatkov z uporabo Microsoftovega prevarantskega lista. Scikit-learn ponuja podoben, a bolj podroben prevarantski list, ki lahko še dodatno pomaga zožiti vaše ocenovalce (drug izraz za razvrščevalce):
+V prejšnjih lekcijah ste spoznali različne možnosti za klasifikacijo podatkov z uporabo Microsoftovega goljufijskega lista. Scikit-learn ponuja podoben, vendar podrobnejši goljufijski list, ki vam lahko dodatno pomaga zožiti izbor ocenjevalnikov (drug izraz za klasifikatorje):
 
-![ML Map from Scikit-learn](../../../../translated_images/sl/map.e963a6a51349425a.webp)
-> Namig: [obiščite ta zemljevid na spletu](https://scikit-learn.org/stable/tutorial/machine_learning_map/) in klikajte po poti, da preberete dokumentacijo.
+![Zemljevid ML iz Scikit-learn](../../../../translated_images/sl/map.e963a6a51349425a.webp)
+> Namig: [obiščite ta zemljevid v spletu](https://scikit-learn.org/stable/tutorial/machine_learning_map/) in klikajte po poti, da preberete dokumentacijo.
 
 ### Načrt
 
-Ta zemljevid je zelo koristen, ko imate jasen vpogled v svoje podatke, saj lahko ‘hodite’ po njegovih poteh do odločitve:
+Ta zemljevid je zelo uporaben, ko dobro poznate svoje podatke, saj se lahko po njegovih poteh »sprehodite« do odločitve:
 
 - Imamo >50 vzorcev
-- Želimo napovedati kategorijo
+- Napovedati želimo kategorijo
 - Imamo označene podatke
 - Imamo manj kot 100.000 vzorcev
-- ✨ Lahko izberemo Linear SVC
-- Če to ne deluje, ker imamo številske podatke
-    - Lahko poskusimo s ✨ KNeighbors Classifier
-      - Če tudi to ne deluje, poskusimo ✨ SVC in ✨ Ensemble Classifiers
+- ✨ Izberemo lahko Linear SVC
+- Če to ne deluje, lahko zaradi številskih podatkov
+    - preizkusimo ✨ klasifikator KNeighbors 
+      - Če to ne deluje, preizkusimo ✨ SVC in ✨ ansambelske klasifikatorje
 
-To je zelo uporabna slediti.
+To je zelo uporabna pot, ki ji lahko sledite.
 
-## Vaja - razdelite podatke
+## Vaja – razdelitev podatkov
 
-Sledi tej poti, začnemo z uvozom nekaterih knjižnic, ki jih bomo uporabili.
+Če sledimo tej poti, moramo najprej uvoziti nekaj knjižnic, ki jih bomo uporabili.
 
-1. Uvoz potrebnih knjižnic:
+1. Uvozite potrebne knjižnice:
 
     ```python
     from sklearn.neighbors import KNeighborsClassifier
@@ -50,31 +50,38 @@ Sledi tej poti, začnemo z uvozom nekaterih knjižnic, ki jih bomo uporabili.
     import numpy as np
     ```
 
-1. Razdelite svoje trening in testne podatke:
+1. Razdelite podatke na učni in testni nabor:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-## Linearni SVC razvrščevalec
+Testni nabor pustite brez ponovnega vzorčenja, da bo vseboval samo izvirne recepte z njihovo naravno porazdelitvijo razredov. SMOTE zaženite šele po razdelitvi in samo na učnih podatkih, da preprečite uhajanje informacij v vrednotenje. Spodnji rezultati so primeri; ocene se lahko razlikujejo glede na različice knjižnic in naključnost klasifikatorja.
 
-Support-Vector clustering (SVC) je del družine metod strojnega učenja Support-Vector machines (SVM) (o njih več spodaj). Pri tej metodi lahko izberete 'jedro' (kernel), da določite, kako zgrupirate oznake. Parameter 'C' se nanaša na 'regularizacijo', ki uravnava vpliv parametrov. Jedro je lahko eno izmed [več](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); tukaj ga nastavimo na 'linear', da zagotovimo uporabo linearnega SVC. Privzeto je Probability nastavljeno na 'false'; tukaj smo ga nastavili na 'true', da zberemo ocene verjetnosti. Za naključno stanje smo nastavili '0', da premešamo podatke za verjetnosti.
+## Klasifikator Linear SVC
 
-### Vaja - uporabite linearen SVC
+Gručenje s podpornimi vektorji (SVC) je podrazred družine tehnik strojnega učenja Support-Vector Machines (več o tem preberite spodaj). Pri tej metodi lahko izberete »jedro«, ki določa, kako se oznake razvrstijo v gruče. Parameter »C« se nanaša na »regularizacijo«, ki uravnava vpliv parametrov. Jedro je lahko eno od [več možnosti](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); tukaj ga nastavimo na »linear«, da uporabimo Linear SVC. Privzeta vrednost za Probability je »false«; tukaj jo nastavimo na »true«, da pridobimo ocene verjetnosti. Naključno stanje nastavimo na »0«, da premešamo podatke in pridobimo verjetnosti.
 
-Začnite z ustvarjanjem tabele razvrščevalcev. Postopoma boste dodajali elemente v to tabelo, ko boste testirali.
+### Vaja – uporaba Linear SVC
+
+Najprej ustvarite polje klasifikatorjev. Ko jih preizkušamo, boste v to polje postopoma dodajali nove. 
 
 1. Začnite z Linear SVC:
 
     ```python
     C = 10
-    # Ustvari različne klasifikatorje.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
     ```
 
-2. Naučite svoj model z uporabo Linear SVC in izpišite poročilo:
+2. Naučite model z uporabo Linear SVC in izpišite poročilo:
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,159 +91,159 @@ Začnite z ustvarjanjem tabele razvrščevalcev. Postopoma boste dodajali elemen
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
     Rezultat je precej dober:
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-## K-najbližjih sosedov razvrščevalec
+## Klasifikator K-Neighbors
 
-K-najbližjih sosedov spada v družino metod strojnega učenja "neighbors", ki se lahko uporabljajo tako za nadzorovano kot nenadzorovano učenje. Pri tej metodi se ustvari preddefinirano število točk in podatki se zbirajo okoli teh točk, tako da je mogoče napovedati posplošene oznake za podatke.
+K-Neighbors spada v družino metod strojnega učenja »neighbors«, ki se lahko uporabljajo tako za nadzorovano kot nenadzorovano učenje. Pri tej metodi se ustvari vnaprej določeno število točk, okoli katerih se zberejo podatki, tako da je mogoče napovedati posplošene oznake za podatke.
 
-### Vaja - uporabite K-najbližjih sosedov
+### Vaja – uporaba klasifikatorja K-Neighbors
 
-Prejšnji razvrščevalec je bil dober in je deloval dobro s podatki, vendar morda lahko dosežemo boljšo natančnost. Poskusite s K-najbližjih sosedov.
+Prejšnji klasifikator je bil dober in je dobro deloval s podatki, vendar bi morda lahko dosegli še večjo natančnost. Preizkusite klasifikator K-Neighbors.
 
-1. Dodajte vrstico v svojo tabelo razvrščevalcev (dodajte vejico za Linear SVC elementom):
+1. Dodajte vrstico v polje klasifikatorjev (za element Linear SVC dodajte vejico):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
     ```
 
-    Rezultat je malo slabši:
+    Rezultat je nekoliko slabši:
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
-    ✅ Spoznajte [K-najbližjih sosedov](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
+    ✅ Več o tem: [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
-## Support Vector razvrščevalec
+## Klasifikator Support Vector
 
-Support-Vector razvrščevalci so del družine [Support-Vector Machines](https://wikipedia.org/wiki/Support-vector_machine) metod strojnega učenja, ki se uporabljajo za razvrščanje in regresijo. SVM “preslika trening primere v točke v prostoru”, da maksimira razdaljo med dvema kategorijama. Kasnejši podatki so preslikani v ta prostor, da je mogoče napovedati njihovo kategorijo.
+Klasifikatorji Support-Vector so del družine metod strojnega učenja [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) ki se uporabljajo za klasifikacijo in regresijske naloge. SVM »preslikajo učne primere v točke v prostoru«, da povečajo razdaljo med dvema kategorijama. Nadaljnji podatki se preslikajo v ta prostor, da je mogoče napovedati njihovo kategorijo.
 
-### Vaja - uporabite Support Vector razvrščevalec
+### Vaja – uporaba klasifikatorja Support Vector
 
-Poskusimo doseči malo boljšo natančnost s Support Vector razvrščevalcem.
+Poskusimo doseči nekoliko večjo natančnost s klasifikatorjem Support Vector.
 
-1. Dodajte vejico za K-najbližjih sosedov elementom in nato dodajte to vrstico:
+1. Za elementom K-Neighbors dodajte vejico, nato pa dodajte to vrstico:
 
     ```python
     'SVC': SVC(),
     ```
 
-    Rezultat je precej dober!
+    Rezultat je zelo dober!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
-    ✅ Spoznajte [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
+    ✅ Več o tem: [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
 
-## Ensemble razvrščevalci
+## Ansambelski klasifikatorji
 
-Pojdimo do konca poti, čeprav je bil prejšnji test precej dober. Poskusimo nekaj 'Ensemble razvrščevalcev', natančneje Random Forest in AdaBoost:
+Sledimo poti vse do konca, čeprav je bil prejšnji preizkus precej uspešen. Preizkusimo še nekaj »ansambelskih klasifikatorjev«, zlasti Random Forest in AdaBoost:
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-Rezultat je zelo dober, še posebej za Random Forest:
+Rezultati nam omogočajo primerjavo Random Forest in AdaBoost na istem izvirnem testnem naboru receptov:
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
-✅ Spoznajte [Ensemble razvrščevalce](https://scikit-learn.org/stable/modules/ensemble.html)
+✅ Več o tem: [ansambelski klasifikatorji](https://scikit-learn.org/stable/modules/ensemble.html)
 
-Ta metoda strojnega učenja "združuje napovedi več osnovnih ocenjevalcev", da izboljša kakovost modela. V našem primeru smo uporabili Random Trees in AdaBoost.
+Ta metoda strojnega učenja »združuje napovedi več osnovnih ocenjevalnikov«, da izboljša kakovost modela. V našem primeru smo uporabili Random Trees in AdaBoost. 
 
-- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), metoda povprečenja, gradi 'gosto' drevo 'odločilnih dreves' vpeto z naključnostjo, da prepreči prekomerno prileganje (overfitting). Parameter n_estimators je nastavljen na število dreves.
+- [Naključni gozd](https://scikit-learn.org/stable/modules/ensemble.html#forest), metoda povprečenja, zgradi »gozd« »odločitvenih dreves«, ki jim je dodana naključnost za preprečevanje prekomernega prilagajanja. Parameter n_estimators je nastavljen na število dreves.
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) prilagodi razvrščevalec na podatkovno množico in nato prilagodi kopije tega razvrščevalca na isti podatkovni množici. Osredotoča se na uteži nepravilno razvrščenih elementov in prilagaja prileganje za naslednjega razvrščevalca, da to popravi.
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) prilagodi klasifikator naboru podatkov, nato pa temu istemu naboru prilagodi njegove kopije. Osredotoči se na uteži napačno klasificiranih elementov in prilagodi prileganje naslednjega klasifikatorja, da popravi napake.
 
 ---
 
 ## 🚀Izziv
 
-Vsaka od teh tehnik ima veliko parametrov, ki jih lahko spreminjate. Raziskujte privzete nastavitve vsakega in razmislite, kaj bi pomenilo prilagajanje teh parametrov za kakovost modela.
+Vsaka od teh tehnik ima veliko parametrov, ki jih lahko prilagodite. Raziščite privzete vrednosti parametrov za vsako tehniko in razmislite, kaj bi njihovo spreminjanje pomenilo za kakovost modela.
 
-## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz po lekciji](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-V teh lekcijah je veliko strokovnega besedišča, zato si vzemite trenutek za pregled [tega seznama](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) uporabne terminologije!
+V teh lekcijah je veliko strokovnih izrazov, zato si vzemite trenutek za pregled [tega seznama](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) uporabnih izrazov!
 
-## Domača naloga
+## Naloga 
 
-[Igra s parametri](assignment.md)
+[Igranje s parametri](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zavrnitev odgovornosti**:
-Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatski prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku velja za avtoritativni vir. Za pomembne informacije priporočamo strokovni prevod s strani človeka. Za morebitna nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda, ne prevzemamo odgovornosti.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,18 @@
-# Vodič za rješavanje problema
+# Vodič za otklanjanje poteškoća
 
-Ovaj vodič pomaže u rješavanju uobičajenih problema pri radu s kurikulumom "Strojno učenje za početnike". Ako ovdje ne pronađete rješenje, provjerite naše [Discord rasprave](https://aka.ms/foundry/discord) ili [otvorite problem](https://github.com/microsoft/ML-For-Beginners/issues).
+Ovaj vodič pomaže vam riješiti uobičajene probleme pri radu s nastavnim planom Machine Learning for Beginners. Ako ovdje ne pronađete rješenje, pogledajte naše [Rasprave na Discordu](https://aka.ms/foundry/discord) ili [prijavite problem](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Sadržaj
 
-- [Problemi s instalacijom](../..)
-- [Problemi s Jupyter Notebookom](../..)
-- [Problemi s Python paketima](../..)
-- [Problemi s R okruženjem](../..)
-- [Problemi s aplikacijom za kviz](../..)
-- [Problemi s podacima i putanjama datoteka](../..)
-- [Uobičajene poruke o greškama](../..)
-- [Problemi s performansama](../..)
-- [Okruženje i konfiguracija](../..)
+- [Problemi s instalacijom](#installation-issues)
+- [Problemi s Jupyterovim bilježnicama](#jupyter-notebook-issues)
+- [Problemi s paketima za Python](#python-package-issues)
+- [Problemi s okruženjem R](#r-environment-issues)
+- [Problemi s aplikacijom za kvizove](#quiz-application-issues)
+- [Problemi s podacima i putanjama datoteka](#data-and-file-path-issues)
+- [Uobičajene poruke o pogreškama](#common-error-messages)
+- [Problemi s performansama](#performance-issues)
+- [Okruženje i konfiguracija](#environment-and-configuration)
 
 ---
 
@@ -23,11 +23,11 @@ Ovaj vodič pomaže u rješavanju uobičajenih problema pri radu s kurikulumom "
 **Problem**: `python: command not found`
 
 **Rješenje**:
-1. Instalirajte Python 3.8 ili noviji s [python.org](https://www.python.org/downloads/)
+1. Instalirajte Python 3.11 ili noviji s web-mjesta [python.org](https://www.python.org/downloads/)
 2. Provjerite instalaciju: `python --version` ili `python3 --version`
-3. Na macOS/Linuxu možda ćete morati koristiti `python3` umjesto `python`
+3. Na sustavima macOS/Linux možda ćete morati upotrijebiti `python3` umjesto `python`
 
-**Problem**: Konflikti zbog više verzija Pythona
+**Problem**: Sukob uzrokuje više verzija Pythona
 
 **Rješenje**:
 ```bash
@@ -47,17 +47,17 @@ source ml-env/bin/activate
 
 **Rješenje**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**Problem**: Jupyter se ne otvara u pregledniku
+**Problem**: Jupyter se ne pokreće u pregledniku
 
 **Rješenje**:
 ```bash
@@ -70,13 +70,14 @@ jupyter notebook --browser=chrome
 
 ### Instalacija R-a
 
-**Problem**: R paketi se ne instaliraju
+**Problem**: Paketi za R ne mogu se instalirati
 
 **Rješenje**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
@@ -93,71 +94,71 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Problemi s Jupyter Notebookom
+## Problemi s Jupyterovim bilježnicama
 
-### Problemi s kernelom
+### Problemi s jezgrom
 
-**Problem**: Kernel se stalno gasi ili ponovno pokreće
+**Problem**: Jezgra se stalno zaustavlja ili ponovno pokreće
 
 **Rješenje**:
-1. Ponovno pokrenite kernel: `Kernel → Restart`
+1. Ponovno pokrenite jezgru: `Kernel → Restart`
 2. Očistite izlaz i ponovno pokrenite: `Kernel → Restart & Clear Output`
-3. Provjerite probleme s memorijom (pogledajte [Problemi s performansama](../..))
-4. Pokušajte pokrenuti ćelije pojedinačno kako biste identificirali problematični kod
+3. Provjerite postoje li problemi s memorijom (pogledajte [Problemi s performansama](#performance-issues))
+4. Pokušajte zasebno pokretati ćelije kako biste pronašli problematičan kod
 
-**Problem**: Odabran je pogrešan Python kernel
+**Problem**: Odabrana je pogrešna jezgra Pythona
 
 **Rješenje**:
-1. Provjerite trenutni kernel: `Kernel → Change Kernel`
+1. Provjerite trenutačnu jezgru: `Kernel → Change Kernel`
 2. Odaberite ispravnu verziju Pythona
-3. Ako kernel nedostaje, kreirajte ga:
+3. Ako jezgra nedostaje, izradite je:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Problem**: Kernel se ne pokreće
+**Problem**: Jezgra se ne pokreće
 
 **Rješenje**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Problemi s ćelijama u notebooku
+### Problemi s ćelijama bilježnice
 
-**Problem**: Ćelije se izvršavaju, ali ne prikazuju izlaz
-
-**Rješenje**:
-1. Provjerite je li ćelija još uvijek u procesu izvršavanja (potražite indikator `[*]`)
-2. Ponovno pokrenite kernel i izvršite sve ćelije: `Kernel → Restart & Run All`
-3. Provjerite konzolu preglednika za JavaScript greške (F12)
-
-**Problem**: Ćelije se ne mogu pokrenuti - nema odgovora na klik "Run"
+**Problem**: Ćelije se pokreću, ali ne prikazuju izlaz
 
 **Rješenje**:
-1. Provjerite radi li Jupyter server još uvijek u terminalu
-2. Osvježite stranicu u pregledniku
-3. Zatvorite i ponovno otvorite notebook
-4. Ponovno pokrenite Jupyter server
+1. Provjerite radi li ćelija još uvijek (potražite `[*]` pokazatelj)
+2. Ponovno pokrenite jezgru i pokrenite sve ćelije: `Kernel → Restart & Run All`
+3. Provjerite ima li pogrešaka JavaScripta u konzoli preglednika (F12)
+
+**Problem**: Nije moguće pokrenuti ćelije – nema odgovora nakon klika na „Pokreni”
+
+**Rješenje**:
+1. Provjerite radi li Jupyterov poslužitelj još uvijek u terminalu
+2. Osvježite stranicu preglednika
+3. Zatvorite i ponovno otvorite bilježnicu
+4. Ponovno pokrenite Jupyterov poslužitelj
 
 ---
 
-## Problemi s Python paketima
+## Problemi s paketima za Python
 
-### Greške pri uvozu
+### Pogreške pri uvozu
 
 **Problem**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **Rješenje**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Problem**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,15 +166,15 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Rješenje**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### Konflikti verzija
+### Sukobi verzija
 
-**Problem**: Greške zbog nekompatibilnosti verzija paketa
+**Problem**: Pogreške zbog nekompatibilnosti verzija paketa
 
 **Rješenje**:
 ```bash
@@ -181,29 +182,31 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Problem**: `pip install` ne uspijeva zbog grešaka s dozvolama
+**Problem**: `pip install` uzrokuje pogreške zbog nedovoljnih dopuštenja
 
 **Rješenje**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### Problemi s učitavanjem podataka
 
-**Problem**: `FileNotFoundError` pri učitavanju CSV datoteka
+**Problem**: `FileNotFoundError` prilikom učitavanja CSV datoteka
 
 **Rješenje**:
 ```python
@@ -220,11 +223,11 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## Problemi s R okruženjem
+## Problemi s okruženjem R
 
 ### Instalacija paketa
 
-**Problem**: Instalacija paketa ne uspijeva zbog grešaka pri kompilaciji
+**Problem**: Instalacija paketa ne uspijeva zbog pogrešaka pri kompilaciji
 
 **Rješenje**:
 ```r
@@ -240,42 +243,38 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**Problem**: `tidyverse` se ne instalira
+**Problem**: `tidyverse` ne može se instalirati
 
 **Rješenje**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### Problemi s RMarkdownom
 
-**Problem**: RMarkdown se ne renderira
+**Problem**: RMarkdown se ne prikazuje
 
 **Rješenje**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Problemi s aplikacijom za kviz
+## Problemi s aplikacijom za kvizove
 
-### Izgradnja i instalacija
+### Izrada i instalacija
 
 **Problem**: `npm install` ne uspijeva
 
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**Problem**: Port 8080 je već zauzet
+**Problem**: Priključak 8080 već se upotrebljava
 
 **Rješenje**:
 ```bash
@@ -310,7 +309,7 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Greške pri izgradnji
+### Pogreške pri izradi
 
 **Problem**: `npm run build` ne uspijeva
 
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Problem**: Greške pri provjeri sintakse sprječavaju izgradnju
+**Problem**: Pogreške pri lintanju onemogućuju izradu
 
 **Rješenje**:
 ```bash
@@ -343,10 +342,10 @@ npm run lint -- --fix
 
 ### Problemi s putanjama
 
-**Problem**: Datoteke s podacima nisu pronađene pri pokretanju notebooka
+**Problem**: Datoteke s podacima nisu pronađene pri pokretanju bilježnica
 
 **Rješenje**:
-1. **Uvijek pokrećite notebooke iz direktorija u kojem se nalaze**
+1. **Bilježnice uvijek pokrećite iz direktorija u kojem se nalaze**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
@@ -360,32 +359,32 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Koristite apsolutne putanje ako je potrebno**
+3. **Po potrebi upotrijebite apsolutne putanje**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### Nedostaju datoteke s podacima
+### Nedostajuće datoteke s podacima
 
-**Problem**: Datoteke s datasetima nedostaju
+**Problem**: Nedostaju datoteke skupa podataka
 
 **Rješenje**:
-1. Provjerite trebaju li podaci biti u repozitoriju - većina datasetova je uključena
-2. Neke lekcije mogu zahtijevati preuzimanje podataka - provjerite README lekcije
-3. Provjerite jeste li povukli najnovije promjene:
+1. Provjerite trebaju li se podaci nalaziti u repozitoriju – većina skupova podataka uključena je u njega
+2. Za neke lekcije potrebno je preuzeti podatke – pogledajte README lekcije
+3. Provjerite jeste li preuzeli najnovije promjene:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## Uobičajene poruke o greškama
+## Uobičajene poruke o pogreškama
 
-### Greške s memorijom
+### Pogreške s memorijom
 
-**Greška**: `MemoryError` ili kernel se gasi pri obradi podataka
+**Pogreška**: `MemoryError` ili se jezgra zaustavi tijekom obrade podataka
 
 **Rješenje**:
 ```python
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Problemi s grafovima
+### Problemi s grafičkim prikazom
 
-**Problem**: Grafovi se ne prikazuju u Jupyteru
+**Problem**: Grafikoni se ne prikazuju u Jupyteru
 
 **Rješenje**:
 ```python
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**Problem**: Grafovi iz Seaborna izgledaju drugačije ili uzrokuju greške
+**Problem**: Grafikoni Seaborna izgledaju drukčije ili uzrokuju pogreške
 
 **Rješenje**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Unicode/Encoding greške
+### Unicode/Pogreške kodiranja
 
 **Problem**: `UnicodeDecodeError` pri čitanju datoteka
 
@@ -467,14 +466,14 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Problemi s performansama
 
-### Sporo izvršavanje notebooka
+### Sporo izvršavanje bilježnica
 
-**Problem**: Notebooki se vrlo sporo izvršavaju
+**Problem**: Bilježnice se vrlo sporo izvršavaju
 
 **Rješenje**:
-1. **Ponovno pokrenite kernel kako biste oslobodili memoriju**: `Kernel → Restart`
-2. **Zatvorite nepotrebne notebooke** kako biste oslobodili resurse
-3. **Koristite manje uzorke podataka za testiranje**:
+1. **Ponovno pokrenite jezgru da biste oslobodili memoriju**: `Kernel → Restart`
+2. **Zatvorite bilježnice koje ne upotrebljavate** kako biste oslobodili resurse
+3. **Za testiranje upotrijebite manje uzorke podataka**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
@@ -485,9 +484,9 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
    %timeit operation()  # Time with multiple runs
    ```
 
-### Visoka potrošnja memorije
+### Velika potrošnja memorije
 
-**Problem**: Sustav ostaje bez memorije
+**Problem**: Sustavu ponestaje memorije
 
 **Rješenje**:
 ```python
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Problem**: Paketi su instalirani, ali nisu dostupni u notebooku
+**Problem**: Paketi su instalirani, ali nisu pronađeni u bilježnici
 
 **Rješenje**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Problemi s Gitom
 
-**Problem**: Ne mogu povući najnovije promjene - konflikti pri spajanju
+**Problem**: Nije moguće preuzeti najnovije promjene – sukobi pri spajanju
 
 **Rješenje**:
 ```bash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### Integracija s VS Codeom
 
-**Problem**: Jupyter notebooki se ne otvaraju u VS Codeu
+**Problem**: Jupyterove bilježnice ne otvaraju se u VS Codeu
 
 **Rješenje**:
-1. Instalirajte Python ekstenziju u VS Codeu
-2. Instalirajte Jupyter ekstenziju u VS Codeu
-3. Odaberite ispravan Python interpreter: `Ctrl+Shift+P` → "Python: Select Interpreter"
+1. Instalirajte proširenje za Python u VS Codeu
+2. Instalirajte proširenje za Jupyter u VS Codeu
+3. Odaberite ispravan interpreter za Python: `Ctrl+Shift+P` → „Python: Select Interpreter”
 4. Ponovno pokrenite VS Code
 
 ---
 
 ## Dodatni resursi
 
-- **Discord rasprave**: [Postavljajte pitanja i dijelite rješenja u kanalu #ml-for-beginners](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [Moduli za ML za početnike](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Video tutorijali**: [YouTube playlist](https://aka.ms/ml-beginners-videos)
-- **Praćenje problema**: [Prijavite greške](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Rasprave na Discordu**: [Postavljajte pitanja i dijelite rješenja na kanalu #ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [moduli ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Videozapisi s uputama**: [Popis za reprodukciju na YouTubeu](https://aka.ms/ml-beginners-videos)
+- **Praćenje problema**: [Prijavite pogreške](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## Još uvijek imate problema?
+## I dalje imate problema?
 
-Ako ste isprobali gore navedena rješenja i još uvijek imate poteškoća:
+Ako ste isprobali gornja rješenja, a problemi i dalje postoje:
 
-1. **Pretražite postojeće probleme**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Provjerite rasprave na Discordu**: [Discord Discussions](https://aka.ms/foundry/discord)
+1. **Pretražite postojeće probleme**: [Problemi na GitHubu](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Provjerite rasprave na Discordu**: [Rasprave na Discordu](https://aka.ms/foundry/discord)
 3. **Otvorite novi problem**: Uključite:
-   - Vaš operativni sustav i verziju
-   - Python/R verziju
-   - Poruku o grešci (cijeli traceback)
-   - Korake za reprodukciju problema
-   - Što ste već pokušali
+   - operacijski sustav i verziju
+   - verziju Pythona/verziju R-a
+   - poruku o pogrešci (cijeli zapis poziva)
+   - korake za ponavljanje problema
+   - što ste već pokušali
 
-Tu smo da pomognemo! 🚀
+Ovdje smo da vam pomognemo! 🚀
 
 ---
 
-**Izjava o odricanju odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

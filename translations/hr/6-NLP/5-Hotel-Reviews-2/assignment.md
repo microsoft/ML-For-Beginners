@@ -2,15 +2,17 @@
 
 ## Upute
 
-Sada kada ste naučili kako koristiti NLTK za dodjelu sentimenta tekstu, isprobajte drugi skup podataka. Vjerojatno ćete trebati obraditi podatke, pa kreirajte bilježnicu i dokumentirajte svoj proces razmišljanja. Što otkrivate?
+Sada kada ste naučili kako pomoću NLTK-a dodijeliti sentiment tekstu, isprobajte drugi skup podataka. Vjerojatno ćete ga morati dodatno obraditi, stoga izradite bilježnicu i dokumentirajte svoj način razmišljanja. Što ste otkrili?
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno                                                                                                           | Zadovoljavajuće                           | Potrebno poboljšanje   |
+| Kriteriji | Izvrsno                                                                                                         | Zadovoljavajuće                                  | Potrebno poboljšanje      |
 | -------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
-|          | Predstavljena je kompletna bilježnica i skup podataka s dobro dokumentiranim ćelijama koje objašnjavaju kako se sentiment dodjeljuje | Bilježnica nedostaje dobrih objašnjenja   | Bilježnica je manjkava |
+|          | Prikazani su potpuna bilježnica i skup podataka, uz dobro dokumentirane ćelije koje objašnjavaju kako se tekstu dodjeljuje sentiment | U bilježnici nedostaju dobra objašnjenja | Bilježnica sadrži nedostatke |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden koristeći AI uslugu za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

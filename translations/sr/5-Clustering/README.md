@@ -1,31 +1,31 @@
-# Модели кластерисања за машинско учење
+# Модели груписања за машинско учење
 
-Кластерисање је задатак машинског учења где се циља проналажење објеката који личе једни на друге и груписање у групе које се зову кластери. Оно што кластерисање разликује од других приступа у машинском учењу јесте да се све одвија аутоматски, у ствари, може се рећи да је супротно од надгледаног учења.
+Груписање је задатак машинског учења чији је циљ да пронађе објекте сличне једне другима и распореди их у групе које се називају кластерима. Оно што груписање разликује од других приступа машинском учењу јесте то што се све одвија аутоматски; заправо, може се рећи да је супротно надгледаном учењу.
 
-## Регионална тема: модели кластерисања за музички укус нигеријске публике 🎧
+## Регионална тема: модели груписања за музички укус публике у Нигерији 🎧
 
-Нигеријска разнолика публика има разнолике музичке укусе. Користећи податке прикупљене са Spotify-а (инспирисано [овим чланком](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), погледајмо неке од популарних песама у Нигерији. Овај скуп података укључује информације о „плесности“ песама, акустичности, јачини звука, „говорности“, популарности и енергији. Биће занимљиво открити обрасце у овим подацима!
+Публика у Нигерији има разноврсне музичке укусе. На основу података прикупљених са Spotifyја (инспирисаних [овим чланком](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), погледајмо музику популарну у Нигерији. Овај скуп података садржи податке о оцени „погодности за плес“, „акустичности“, гласноћи, „говорности“, популарности и енергији различитих песама. Биће занимљиво открити обрасце у овим подацима!
 
-![Плато за плочу](../../../translated_images/sr/turntable.f2b86b13c53302dc.webp)
+![Грамофонска плоча](../../../translated_images/sr/turntable.f2b86b13c53302dc.webp)
 
-> Фотографија <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Марцела Ласкоски</a> на <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Фотографија аутора <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> на <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-У овој серији лекција открићете нове начине анализе података користећи технике кластерисања. Кластерисање је посебно корисно када ваш скуп података нема ознаке. Ако скуп има ознаке, онда су технике класификације које сте научили у претходним лекцијама можда корисније. Али у случајевима када желите да групишете необележене податке, кластерисање је одличан начин да откријете обрасце.
+У овом низу лекција открићете нове начине анализе података помоћу техника груписања. Груписање је посебно корисно када вашем скупу података недостају ознаке. Ако скуп има ознаке, онда би технике класификације, попут оних које сте упознали у претходним лекцијама, могле бити корисније. Али када желите да групишете неозначене податке, груписање је одличан начин за откривање образаца.
 
-> Постоје корисни алати са мало кода који вам могу помоћи да научите како радити са моделима кластерисања. Испробајте [Azure ML за овај задатак](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Постоје корисни алати са мало или нимало кода који вам могу помоћи да научите како се ради са моделима груписања. Испробајте [Azure ML за овај задатак](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Лекције
 
-1. [Увод у кластерисање](1-Visualize/README.md)
-2. [K-Means кластерисање](2-K-Means/README.md)
+1. [Увод у груписање](1-Visualize/README.md)
+2. [Груписање методом K-Means](2-K-Means/README.md)
 
 ## Заслуге
 
-Ове лекције је написала 🎶 Јен Лупер (https://www.twitter.com/jenlooper) уз корисне сугестије Ришита Даљија (https://rishit_dagli/) и Мухамада Сакиба Кхана Инана (https://twitter.com/Sakibinan).
+Ове лекције је уз 🎶 написала [Jen Looper](https://www.twitter.com/jenlooper) уз корисне рецензије које је дао [Rishit Dagli](https://twitter.com/rishit_dagli) и [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-Скуп података [Нигеријске песме](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) потиче са Kaggle-а као прикупљен са Spotify-а.
+Скуп података [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) преузет је са Kaggle-а; подаци у њему прикупљени су са Spotifyја.
 
-Корисни примери K-Means-а који су помогли у стварању ове лекције укључују ову [истраживачку серију](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), овај [уводни нотебук](https://www.kaggle.com/prashant111/k-means-clustering-with-python) и овај [хипотетички пример НВО-а](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Корисни примери методе K-Means који су помогли у изради ове лекције обухватају ово [истраживање скупа података iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ову [уводну бележницу](https://www.kaggle.com/prashant111/k-means-clustering-with-python)и хипотетички пример невладине организације аутора ankandash, корисника Kaggle-а, који више није доступан.
 
 ---
 

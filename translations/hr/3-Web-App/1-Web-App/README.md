@@ -1,58 +1,58 @@
-# Izgradnja web aplikacije za korištenje ML modela
+# Izradite web-aplikaciju za korištenje ML modela
 
-U ovoj lekciji, trenirat ćete ML model na skupu podataka koji je doslovno van ovog svijeta: _viđenja NLO-a tijekom prošlog stoljeća_, preuzetih iz NUFORC baze podataka.
+U ovoj ćete lekciji trenirati ML model na skupu podataka koji je izvan ovog svijeta: _opažanjima NLO-a tijekom posljednjeg stoljeća_, preuzetima iz baze podataka NUFORC-a.
 
 Naučit ćete:
 
-- Kako 'pickle-ati' trenirani model
-- Kako koristiti taj model u Flask aplikaciji
+- kako „ukiseliti” istrenirani model
+- kako koristiti taj model u aplikaciji Flask
 
-Nastavit ćemo koristiti bilježnice za čišćenje podataka i treniranje modela, ali možete napraviti korak dalje istražujući kako koristiti model "u divljini", da tako kažemo: u web aplikaciji.
+Nastavit ćemo koristiti bilježnice za čišćenje podataka i treniranje modela, no možete otići korak dalje i istražiti kako koristiti model „u divljini”, da tako kažemo: u web-aplikaciji.
 
-Da biste to učinili, trebate izgraditi web aplikaciju koristeći Flask.
+Za to trebate izraditi web-aplikaciju koristeći Flask.
 
-## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
-## Izgradnja aplikacije
+## Izrada aplikacije
 
-Postoji nekoliko načina za izgradnju web aplikacija koje koriste modele strojnog učenja. Vaša web arhitektura može utjecati na način na koji je model treniran. Zamislite da radite u tvrtki gdje je tim za podatkovnu znanost trenirao model koji žele da koristite u aplikaciji.
+Postoji nekoliko načina za izradu web-aplikacija koje koriste modele strojnog učenja. Vaša web-arhitektura može utjecati na način treniranja modela. Zamislite da radite u tvrtki u kojoj je skupina za znanost o podacima istrenirala model koji želite koristiti u aplikaciji.
 
-### Razmatranja
+### Što treba uzeti u obzir
 
-Postoji mnogo pitanja koja trebate postaviti:
+Trebate si postaviti mnoga pitanja:
 
-- **Je li to web aplikacija ili mobilna aplikacija?** Ako gradite mobilnu aplikaciju ili trebate koristiti model u IoT kontekstu, možete koristiti [TensorFlow Lite](https://www.tensorflow.org/lite/) i koristiti model u Android ili iOS aplikaciji.
-- **Gdje će model biti smješten?** U oblaku ili lokalno?
-- **Podrška za offline rad.** Mora li aplikacija raditi offline?
-- **Koja tehnologija je korištena za treniranje modela?** Odabrana tehnologija može utjecati na alate koje trebate koristiti.
-    - **Korištenje TensorFlow-a.** Ako trenirate model koristeći TensorFlow, na primjer, taj ekosustav omogućuje konverziju TensorFlow modela za korištenje u web aplikaciji pomoću [TensorFlow.js](https://www.tensorflow.org/js/).
-    - **Korištenje PyTorch-a.** Ako gradite model koristeći biblioteku poput [PyTorch](https://pytorch.org/), imate opciju izvesti ga u [ONNX](https://onnx.ai/) (Open Neural Network Exchange) formatu za korištenje u JavaScript web aplikacijama koje mogu koristiti [Onnx Runtime](https://www.onnxruntime.ai/). Ova opcija će biti istražena u budućoj lekciji za model treniran pomoću Scikit-learn.
-    - **Korištenje Lobe.ai ili Azure Custom Vision.** Ako koristite ML SaaS (Software as a Service) sustav poput [Lobe.ai](https://lobe.ai/) ili [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) za treniranje modela, ovaj tip softvera pruža načine za izvoz modela za mnoge platforme, uključujući izgradnju prilagođenog API-ja koji se može upitati u oblaku putem vaše online aplikacije.
+- **Je li riječ o web-aplikaciji ili mobilnoj aplikaciji?** Ako izrađujete mobilnu aplikaciju ili model trebate koristiti u kontekstu IoT-a, možete upotrijebiti [TensorFlow Lite](https://www.tensorflow.org/lite/) i koristiti model u aplikaciji za Android ili iOS.
+- **Gdje će se nalaziti model?** U oblaku ili lokalno?
+- **Podrška za izvanmrežni rad.** Mora li aplikacija raditi izvan mreže?
+- **Koja je tehnologija korištena za treniranje modela?** Odabrana tehnologija može utjecati na alate koje ćete trebati koristiti.
+    - **Korištenje TensorFlowa.** Ako, primjerice, trenirate model koristeći TensorFlow, taj vam ekosustav omogućuje pretvorbu TensorFlow modela za korištenje u web-aplikaciji pomoću [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **Korištenje PyTorcha.** Ako izrađujete model pomoću biblioteke kao što je [PyTorch](https://pytorch.org/), možete ga izvesti u formatu [ONNX](https://onnx.ai/) (Open Neural Network Exchange) za korištenje u JavaScript web-aplikacijama koje mogu upotrebljavati [Onnx Runtime](https://www.onnxruntime.ai/). Ta će se mogućnost obraditi u budućoj lekciji za model istreniran pomoću Scikit-learn.
+    - **Korištenje alata Lobe.ai ili Azure Custom Vision.** Ako za treniranje modela koristite ML SaaS (softver kao uslugu) sustav kao što je [Lobe.ai](https://lobe.ai/) ili [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) , ta vrsta softvera nudi načine izvoza modela za mnoge platforme, uključujući izradu prilagođenog API-ja koji vaša mrežna aplikacija može pozivati u oblaku.
 
-Također imate priliku izgraditi cijelu Flask web aplikaciju koja bi mogla trenirati model unutar web preglednika. To se također može učiniti koristeći TensorFlow.js u JavaScript kontekstu.
+Možete izraditi i cijelu web-aplikaciju Flask koja bi mogla trenirati sam model u web-pregledniku. To se može učiniti i pomoću TensorFlow.js-a u JavaScript okruženju.
 
-Za naše potrebe, budući da radimo s bilježnicama temeljenim na Pythonu, istražimo korake koje trebate poduzeti kako biste izvezli trenirani model iz takve bilježnice u format čitljiv Python-izgrađenoj web aplikaciji.
+Budući da smo za svoje potrebe radili s bilježnicama temeljenima na Pythonu, istražimo korake potrebne za izvoz istreniranog modela iz takve bilježnice u format koji može čitati web-aplikacija izrađena u Pythonu.
 
-## Alat
+## Alati
 
-Za ovaj zadatak trebate dva alata: Flask i Pickle, oba se pokreću na Pythonu.
+Za ovaj zadatak potrebna su vam dva alata: Flask i Pickle; oba rade u Pythonu.
 
-✅ Što je [Flask](https://palletsprojects.com/p/flask/)? Definiran kao 'mikro-okvir' od strane svojih kreatora, Flask pruža osnovne značajke web okvira koristeći Python i motor za predloške za izgradnju web stranica. Pogledajte [ovaj modul za učenje](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) kako biste vježbali izgradnju s Flaskom.
+✅ Što je [Flask](https://palletsprojects.com/p/flask/)? Flask, koji njegovi tvorci opisuju kao „mikro-okvir”, pruža osnovne značajke web-okvira koristeći Python i mehanizam za predloške za izradu web-stranica. Pogledajte [ovaj modul Learn](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) kako biste vježbali izradu aplikacija pomoću Flaska.
 
-✅ Što je [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 je Python modul koji serijalizira i de-serijalizira strukturu Python objekta. Kada 'pickle-ate' model, serijalizirate ili "spljoštavate" njegovu strukturu za korištenje na webu. Budite oprezni: pickle nije inherentno siguran, pa budite oprezni ako vas se potiče da 'un-pickle-ate' datoteku. Pickle-ana datoteka ima sufiks `.pkl`.
+✅ Što je [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 Pythonov je modul koji serijalizira i deserijalizira strukturu Pythonova objekta. Kad model „ukiselite”, serijalizirate ili spljoštite njegovu strukturu za korištenje na webu. Budite oprezni: pickle nije sam po sebi siguran, stoga pripazite ako se od vas zatraži da „odkiselite” datoteku. Datoteka pickle ima nastavak `.pkl`.
 
-## Vježba - očistite svoje podatke
+## Vježba – očistite podatke
 
-U ovoj lekciji koristit ćete podatke iz 80.000 viđenja NLO-a, prikupljenih od strane [NUFORC](https://nuforc.org) (Nacionalni centar za prijavu NLO-a). Ovi podaci imaju zanimljive opise viđenja NLO-a, na primjer:
+U ovoj ćete lekciji koristiti podatke o 80 000 opažanja NLO-a koje je prikupio [NUFORC](https://nuforc.org) (Nacionalni centar za prijavu NLO-a). Ti podaci sadrže neke zanimljive opise opažanja NLO-a, primjerice:
 
-- **Dugi opis primjera.** "Čovjek izlazi iz zrake svjetlosti koja obasjava travnato polje noću i trči prema parkiralištu Texas Instrumentsa".
-- **Kratki opis primjera.** "svjetla su nas progonila".
+- **Dugačak primjer opisa.** „Muškarac izlazi iz snopa svjetlosti koji obasjava travnato polje noću i trči prema parkiralištu tvrtke Texas Instruments.”
+- **Kratak primjer opisa.** „Svjetla su nas pratila.”
 
-[ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) proračunska tablica uključuje stupce o `grad`, `država` i `zemlja` gdje se viđenje dogodilo, oblik objekta (`shape`) te njegovu `širinu` i `dužinu`.
+Proračunska tablica [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) sadrži stupce o `city`, `state` te `country` mjestu opažanja, objektu `shape` i njegovu `latitude` i `longitude`.
 
-U praznoj [bilježnici](../../../../3-Web-App/1-Web-App/notebook.ipynb) uključene u ovu lekciju:
+U praznoj [bilježnici](notebook.ipynb) priloženoj uz ovu lekciju:
 
-1. importirajte `pandas`, `matplotlib` i `numpy` kao što ste to učinili u prethodnim lekcijama i importirajte proračunsku tablicu ufos. Možete pogledati uzorak skupa podataka:
+1. uvezite `pandas`, `matplotlib`, kao u prethodnim lekcijama, pa uvezite proračunsku tablicu ufos. Možete pogledati ogledni skup podataka: `numpy` kao što ste učinili u prethodnim lekcijama, pa uvezite proračunsku tablicu ufos. Možete pogledati ogledni skup podataka:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ U praznoj [bilježnici](../../../../3-Web-App/1-Web-App/notebook.ipynb) uključe
     ufos.head()
     ```
 
-1. Pretvorite podatke ufos u mali dataframe sa svježim naslovima. Provjerite jedinstvene vrijednosti u polju `Country`.
+1. Pretvorite podatke ufos u mali okvir podataka s novim nazivima. Provjerite jedinstvene vrijednosti u polju `Country` polju.
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,19 +70,19 @@ U praznoj [bilježnici](../../../../3-Web-App/1-Web-App/notebook.ipynb) uključe
     ufos.Country.unique()
     ```
 
-1. Sada možete smanjiti količinu podataka s kojima trebamo raditi tako da odbacite sve null vrijednosti i uvezete samo viđenja između 1-60 sekundi:
+1. Sada možete smanjiti količinu podataka koju trebamo obraditi tako da uklonite sve vrijednosti null i uvezete samo opažanja koja traju između 1 i 60 sekundi:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
     ufos.info()
     ```
 
-1. Importirajte Scikit-learnovu biblioteku `LabelEncoder` za pretvaranje tekstualnih vrijednosti za zemlje u broj:
+1. Uvezite `LabelEncoder` biblioteku Scikit-learn za pretvorbu tekstualnih vrijednosti država u brojeve:
 
-    ✅ LabelEncoder kodira podatke abecedno
+    ✅ LabelEncoder kodira podatke abecednim redom
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -92,7 +92,7 @@ U praznoj [bilježnici](../../../../3-Web-App/1-Web-App/notebook.ipynb) uključe
     ufos.head()
     ```
 
-    Vaši podaci trebali bi izgledati ovako:
+    Vaši bi podaci trebali izgledati ovako:
 
     ```output
     	Seconds	Country	Latitude	Longitude
@@ -103,11 +103,11 @@ U praznoj [bilježnici](../../../../3-Web-App/1-Web-App/notebook.ipynb) uključe
     24	3.0		3		51.783333	-0.783333
     ```
 
-## Vježba - izgradite svoj model
+## Vježba – izradite model
 
-Sada se možete pripremiti za treniranje modela dijeljenjem podataka u skup za treniranje i testiranje.
+Sada se možete pripremiti za treniranje modela tako da podijelite podatke na skup za treniranje i skup za testiranje.
 
-1. Odaberite tri značajke na kojima želite trenirati kao svoj X vektor, a y vektor će biti `Country`. Želite moći unijeti `Seconds`, `Latitude` i `Longitude` i dobiti ID zemlje kao rezultat.
+1. Odaberite tri značajke na kojima želite trenirati kao vektor X, a vektor y bit će `Country`. Želite moći unijeti `Seconds`, `Latitude` i `Longitude` te dobiti identifikator države kao rezultat.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -120,12 +120,12 @@ Sada se možete pripremiti za treniranje modela dijeljenjem podataka u skup za t
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
     ```
 
-1. Trenirajte svoj model koristeći logističku regresiju:
+1. Istrenirajte model koristeći logističku regresiju:
 
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -134,32 +134,38 @@ Sada se možete pripremiti za treniranje modela dijeljenjem podataka u skup za t
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-Točnost nije loša **(oko 95%)**, što nije iznenađujuće, jer `Country` i `Latitude/Longitude` koreliraju.
+Točnost nije loša **(oko 95 %)**, , što nije iznenađujuće jer `Country` i `Latitude/Longitude` koreliraju.
 
-Model koji ste kreirali nije baš revolucionaran jer biste trebali moći zaključiti `Country` iz njegovih `Latitude` i `Longitude`, ali ovo je dobra vježba za pokušaj treniranja od sirovih podataka koje ste očistili, izvezli, a zatim koristili ovaj model u web aplikaciji.
+Model koji ste izradili nije osobito revolucionaran jer biste trebali moći zaključiti `Country` na temelju njegova `Latitude` i `Longitude`, no ovo je dobra vježba za treniranje modela iz sirovih podataka koje ste očistili i izvezli te zatim za korištenje tog modela u web-aplikaciji.
 
-## Vježba - 'pickle-ajte' svoj model
+## Vježba – „ukiselite” model
 
-Sada je vrijeme da _pickle-ate_ svoj model! To možete učiniti u nekoliko linija koda. Jednom kada je _pickle-an_, učitajte svoj pickle-ani model i testirajte ga na uzorku podataka koji sadrži vrijednosti za sekunde, širinu i dužinu.
+Sada je vrijeme da _ukiselite_ svoj model! To možete učiniti u nekoliko redaka koda. Nakon što ga _ukiselite_, učitajte svoj ukiseljeni model i testirajte ga na oglednom polju podataka koje sadrži vrijednosti za sekunde, geografsku širinu i geografsku dužinu,
 
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
-Model vraća **'3'**, što je kod zemlje za UK. Nevjerojatno! 👽
+Model vraća **'3'**, što je kôd države za Ujedinjeno Kraljevstvo. Ludo! 👽
 
-## Vježba - izgradite Flask aplikaciju
+Učitajte samo pickle datoteku koju ste sami izradili ili dobili iz pouzdanog izvora: učitavanje pickle datoteke može izvršiti Pythonov kôd. Istrenirajte i spremite model u istom Python okruženju koje koristite za Flask kako bi se verzije biblioteka podudarale.
 
-Sada možete izgraditi Flask aplikaciju koja poziva vaš model i vraća slične rezultate, ali na vizualno privlačniji način.
+> **Neka ovo ostane lokalna demonstracija za učenje.** Aplikacija postavlja `debug=False`, no Flaskov ugrađeni razvojni poslužitelj namijenjen je i dalje lokalnom vježbanju, a ne produkciji. Nemojte ga izlagati kao javnu uslugu; za implementaciju slijedite [Flaskove smjernice za produkciju](https://flask.palletsprojects.com/en/stable/deploying/).
 
-1. Započnite stvaranjem mape nazvane **web-app** pored datoteke _notebook.ipynb_ gdje se nalazi vaša datoteka _ufo-model.pkl_.
+## Vježba – izradite aplikaciju Flask
 
-1. U toj mapi stvorite još tri mape: **static**, s mapom **css** unutar nje, i **templates**. Sada biste trebali imati sljedeće datoteke i direktorije:
+Sada možete izraditi aplikaciju Flask koja poziva vaš model i vraća slične rezultate, ali na vizualno privlačniji način.
+
+1. Započnite izradom mape pod nazivom **web-app** pokraj datoteke _notebook.ipynb_ u kojoj se nalazi datoteka _ufo-model.pkl_ .
+
+1. U toj mapi izradite još tri mape: **static**, s mapom **css** unutar nje te mapom **templates**. Sada biste trebali imati sljedeće datoteke i direktorije:
 
     ```output
     web-app/
@@ -170,9 +176,13 @@ Sada možete izgraditi Flask aplikaciju koja poziva vaš model i vraća slične 
     ufo-model.pkl
     ```
 
-    ✅ Pogledajte mapu rješenja za pregled gotove aplikacije
+    ✅ Pogledajte mapu rješenja kako biste vidjeli dovršenu aplikaciju
 
-1. Prva datoteka koju treba stvoriti u mapi _web-app_ je datoteka **requirements.txt**. Kao _package.json_ u JavaScript aplikaciji, ova datoteka navodi ovisnosti potrebne za aplikaciju. U **requirements.txt** dodajte linije:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. Prva datoteka koju treba izraditi u mapi _web-app_ jest **requirements.txt** . Kao i _package.json_ u JavaScript aplikaciji, ova datoteka navodi ovisnosti koje aplikacija zahtijeva. U datoteku **requirements.txt** dodajte retke:
 
     ```text
     scikit-learn
@@ -181,25 +191,25 @@ Sada možete izgraditi Flask aplikaciju koja poziva vaš model i vraća slične 
     flask
     ```
 
-1. Sada pokrenite ovu datoteku navigacijom do _web-app_:
+1. Sada pokrenite ovu datoteku tako da prijeđete u mapu _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. U svom terminalu upišite `pip install`, kako biste instalirali biblioteke navedene u _requirements.txt_:
+1. U terminal upišite `pip install`, kako biste instalirali biblioteke navedene u datoteci _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Sada ste spremni stvoriti još tri datoteke za dovršetak aplikacije:
+1. Sada ste spremni izraditi još tri datoteke kako biste dovršili aplikaciju:
 
-    1. Stvorite **app.py** u korijenu.
-    2. Stvorite **index.html** u direktoriju _templates_.
-    3. Stvorite **styles.css** u direktoriju _static/css_.
+    1. Izradite **app.py** u korijenskoj mapi.
+    2. Izradite **index.html** u direktoriju _templates_ .
+    3. Izradite **styles.css** u direktoriju _static/css_ .
 
-1. Izgradite datoteku _styles.css_ s nekoliko stilova:
+1. Izradite sadržaj datoteke _styles.css_ s nekoliko stilova:
 
     ```css
     body {
@@ -233,7 +243,7 @@ Sada možete izgraditi Flask aplikaciju koja poziva vaš model i vraća slične 
     }
     ```
 
-1. Zatim izgradite datoteku _index.html_:
+1. Zatim izradite sadržaj datoteke _index.html_ :
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +262,9 @@ Sada možete izgraditi Flask aplikaciju koja poziva vaš model i vraća slične 
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +278,30 @@ Sada možete izgraditi Flask aplikaciju koja poziva vaš model i vraća slične 
     </html>
     ```
 
-    Pogledajte predloške u ovoj datoteci. Primijetite 'mustache' sintaksu oko varijabli koje će biti pružene od strane aplikacije, poput teksta predikcije: `{{}}`. Tu je i obrazac koji šalje predikciju na rutu `/predict`.
+    Pogledajte predloške u ovoj datoteci. Obratite pozornost na sintaksu „mustache” oko varijabli koje će aplikacija pružiti, kao što je tekst predviđanja: `{{}}`. Tu je i obrazac koji šalje predviđanje na rutu `/predict` .
 
-    Konačno, spremni ste izgraditi Python datoteku koja pokreće korištenje modela i prikaz predikcija:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. U `app.py` dodajte:
+1. U datoteku `app.py` dodajte:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +311,29 @@ Sada možete izgraditi Flask aplikaciju koja poziva vaš model i vraća slične 
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,45 +346,50 @@ Sada možete izgraditi Flask aplikaciju koja poziva vaš model i vraća slične 
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Savjet: kada dodate [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) dok pokrećete web aplikaciju koristeći Flask, sve promjene koje napravite u svojoj aplikaciji bit će odmah vidljive bez potrebe za ponovnim pokretanjem servera. Pazite! Nemojte omogućiti ovaj način rada u produkcijskoj aplikaciji.
+    > 💡 Savjet: za ovaj primjer isključite način rada za otklanjanje pogrešaka. Flaskov ugrađeni poslužitelj služi za lokalno učenje, a ne za produkcijsko udomljavanje.
 
-Ako pokrenete `python app.py` ili `python3 app.py` - vaš web server se pokreće lokalno, i možete ispuniti kratki obrazac kako biste dobili odgovor na svoje goruće pitanje o tome gdje su NLO-i viđeni!
+Ako pokrenete `python app.py` ili `python3 app.py` – vaš će se web-poslužitelj pokrenuti lokalno i moći ćete ispuniti kratak obrazac kako biste dobili odgovor na goruće pitanje o tome gdje su opaženi NLO-i!
 
-Prije nego što to učinite, pogledajte dijelove `app.py`:
+Prije toga pogledajte dijelove datoteke `app.py`:
 
-1. Prvo se učitavaju ovisnosti i aplikacija se pokreće.
-1. Zatim se model importira.
-1. Zatim se index.html prikazuje na početnoj ruti.
+1. Najprije se učitavaju ovisnosti i pokreće aplikacija.
+1. Zatim se uvozi model.
+1. Potom se na početnoj ruti prikazuje index.html.
 
-Na ruti `/predict`, nekoliko stvari se događa kada se obrazac pošalje:
+Na ruti `/predict` nekoliko se stvari događa nakon slanja obrasca:
 
-1. Varijable obrasca se prikupljaju i pretvaraju u numpy niz. Zatim se šalju modelu i vraća se predikcija.
-2. Zemlje koje želimo prikazati ponovno se prikazuju kao čitljiv tekst iz njihovog predviđenog koda zemlje, i ta vrijednost se vraća na index.html kako bi se prikazala u predlošku.
+1. Aplikacija provjerava sadrži li obrazac točno jednu vrijednost za svako imenovano polje. Broj sekundi mora biti između 1 i 60, u skladu s podacima za treniranje; geografska širina mora biti između -90 i 90 stupnjeva, a geografska dužina između -180 i 180 stupnjeva. Decimalne su vrijednosti dopuštene. Ako vrijednosti nedostaju, ako ih ima previše ili su ponovljene, ako nisu numeričke ili konačne, ili su izvan dopuštenog raspona, obrazac se vraća uz objašnjenje i HTTP status `400` (neispravan zahtjev).
+1. Valjane se vrijednosti smještaju u DataFrame s jednim retkom, s istim nazivima stupaca i istim redoslijedom kao u podacima za treniranje: `Seconds`, `Latitude`, `Longitude`. Redoslijed polja u poslanom obrascu ne mijenja značenje značajki.
+2. Države koje želimo prikazati ponovno se prikazuju kao čitljiv tekst na temelju predviđenog koda države, a ta se vrijednost šalje natrag u index.html kako bi se prikazala u predlošku.
 
-Korištenje modela na ovaj način, s Flaskom i pickle-anim modelom, relativno je jednostavno. Najteže je razumjeti kakvog oblika moraju biti podaci koji se šalju modelu kako bi se dobila predikcija. Sve ovisi o tome kako je model treniran. Ovaj ima tri podatkovne točke koje treba unijeti kako bi se dobila predikcija.
+Korištenje modela na ovaj način, uz Flask i ukiseljeni model, prilično je jednostavno. Najteže je razumjeti kakav oblik podataka treba poslati modelu da bi se dobilo predviđanje. To u potpunosti ovisi o tome kako je model istreniran. Za ovaj model potrebno je unijeti tri podatkovne točke kako bi se dobilo predviđanje.
 
-U profesionalnom okruženju, možete vidjeti koliko je dobra komunikacija važna između ljudi koji treniraju model i onih koji ga koriste u web ili mobilnoj aplikaciji. U našem slučaju, to je samo jedna osoba, vi!
+Da biste provjerili dovršeni primjer, pokrenite `python -m unittest discover -s solution/web-app -p test_app.py -v` iz direktorija ove lekcije. Testovi izvršavaju Pythonove ćelije bilježnice s rješenjem u privremenoj kopiji, generiraju vlastiti model i provjeravaju valjana predviđanja, redoslijed polja, nevaljane ulaze, lokaciju modela i postavku za otklanjanje pogrešaka. Neće prebrisati vaš model ni bilježnicu.
+
+U profesionalnom okruženju možete vidjeti koliko je dobra komunikacija nužna između onih koji treniraju model i onih koji ga koriste u web- ili mobilnoj aplikaciji. U našem je slučaju riječ o jednoj osobi – vama!
 
 ---
 
 ## 🚀 Izazov
 
-Umjesto rada u bilježnici i uvoza modela u Flask aplikaciju, mogli biste trenirati model direktno unutar Flask aplikacije! Pokušajte pretvoriti svoj Python kod iz bilježnice, možda nakon što su vaši podaci očišćeni, kako biste trenirali model unutar aplikacije na ruti nazvanoj `train`. Koji su prednosti i nedostaci ovog pristupa?
+Umjesto da radite u bilježnici i uvozite model u aplikaciju Flask, mogli biste trenirati model izravno unutar aplikacije Flask! Pokušajte pretvoriti svoj Python kod u bilježnici, možda nakon što očistite podatke, kako biste trenirali model unutar aplikacije na ruti nazvanoj `train`. Koje su prednosti i nedostaci ovog pristupa?
 
-## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/)
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Postoji mnogo načina za izgradnju web aplikacije koja koristi ML modele. Napravite popis načina na koje biste mogli koristiti JavaScript ili Python za izgradnju web aplikacije koja koristi strojno učenje. Razmotrite arhitekturu: treba li model ostati u aplikaciji ili živjeti u oblaku? Ako je ovo drugo, kako biste mu pristupili? Nacrtajte arhitektonski model za primijenjeno ML web rješenje.
+Postoji mnogo načina za izradu web-aplikacije koja koristi ML modele. Napravite popis načina na koje biste mogli upotrijebiti JavaScript ili Python za izradu web-aplikacije koja iskorištava strojno učenje. Razmotrite arhitekturu: treba li model ostati u aplikaciji ili se nalaziti u oblaku? Ako je potonje, kako biste mu pristupili? Nacrtajte arhitektonski model rješenja za web-aplikaciju koja primjenjuje strojno učenje.
 
 ## Zadatak
 
-[Isprobajte drugačiji model](assignment.md)
+[Isprobajte drugi model](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
