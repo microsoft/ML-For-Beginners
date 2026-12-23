@@ -24,7 +24,7 @@ nltk>=3.9,<4
 textblob>=0.19,<1
 
 # Lesson 7-TimeSeries
-statsmodels>=0.14,<1
+statsmodels>=0.15.0,<1
 
 # Lesson 3-Web-App and 4-Classification/4-Applied
 flask>=3.1,<4
