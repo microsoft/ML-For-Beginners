@@ -17,7 +17,7 @@ Usando reinforcement learning e un simulatore (il gioco), si può imparare a gio
 
 In questa lezione si sperimenterà del codice in Python. Si dovrebbe essere in grado di eseguire il codice di Jupyter Notebook da questa lezione, sul proprio computer o da qualche parte nel cloud.
 
-Si può aprire [il notebook della lezione](notebook.ipynb) e seguire questa lezione per sviluppare.
+Si può aprire [il notebook della lezione](../notebook.ipynb) e seguire questa lezione per sviluppare.
 
 > **Nota:** Se si sta aprendo questo codice dal cloud, occorre anche recuperare il file [`rlboard.py`](../rlboard.py) , che viene utilizzato nel codice del notebook. Aggiungerlo alla stessa directory del notebook.
 
