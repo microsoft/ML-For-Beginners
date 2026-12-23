@@ -125,11 +125,11 @@ jobs:
             !**/translations/
             !**/translated_images/
           sparse-checkout-cone-mode: false
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           r-version: release
           use-public-rspm: true
-      - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-pandoc@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
       # summarytools imports R's tcltk package, which links to the Tcl/Tk runtime libraries.
       - name: Install the Tcl/Tk runtime
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libtcl8.6 libtk8.6
@@ -149,7 +149,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       # Installs pak from its pre-built binary repository, then installs binary packages
       # and their Ubuntu system requirements. "hard" skips the packages' Suggests.
-      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           packages: ${{ steps.r-packages.outputs.packages }}
           dependencies: '"hard"'
