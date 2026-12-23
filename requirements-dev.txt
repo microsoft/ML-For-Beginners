@@ -2,6 +2,6 @@
 # Install with:   python -m pip install -r requirements.txt -r requirements-dev.txt
 
 nbclient>=0.11.0
-nbformat>=5.10
+nbformat>=5.11.1
 nbmake>=1.5
 pytest>=9.2.0
