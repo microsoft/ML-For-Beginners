@@ -17,7 +17,7 @@ matplotlib>=3.9,<4
 seaborn>=0.13,<0.14
 
 # Lesson 4-Classification (balancing classes)
-imbalanced-learn>=0.14,<0.15
+imbalanced-learn>=0.14.2,<0.15
 
 # Lesson 6-NLP
 nltk>=3.9,<4
