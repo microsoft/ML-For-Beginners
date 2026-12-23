@@ -27,8 +27,8 @@
 		"node": ">=22"
 	},
 	"devDependencies": {
-		"marked": "^18.4.0",
+		"marked": "^18.4.2",
 		"parse5": "^8.1.1",
-		"playwright-core": "^1.65.2"
+		"playwright-core": "^1.66.0"
 	}
 }
