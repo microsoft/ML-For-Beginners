@@ -213,7 +213,7 @@ After each forecast, add only the first newly observed load and drop the oldest 
     test_shifted = test.copy()
 
     for t in range(1, HORIZON):
-        test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
+        test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='h')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
