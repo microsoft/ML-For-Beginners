@@ -224,7 +224,7 @@ Treat the following questions as coding tasks and attempt to answer them without
    3. What are the next top 10 most frequently found nationalities, and their frequency count?
 
       ```python
-      print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
+      print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq.iloc[0]) + " reviews.")
       # Notice there is a leading space on the values, strip() removes that for printing
       # What is the top 10 most common nationalities and their frequencies?
       print("The next 10 highest frequency reviewer nationalities are:")
@@ -254,7 +254,7 @@ Treat the following questions as coding tasks and attempt to answer them without
       nat_df = df[df["Reviewer_Nationality"] == nat]   
       # Now get the hotel freq
       freq = nat_df["Hotel_Name"].value_counts()
-      print("The most reviewed hotel for " + str(nat).strip() + " was " + str(freq.index[0]) + " with " + str(freq[0]) + " reviews.") 
+      print("The most reviewed hotel for " + str(nat).strip() + " was " + str(freq.index[0]) + " with " + str(freq.iloc[0]) + " reviews.") 
       
    The most reviewed hotel for United Kingdom was Britannia International Hotel Canary Wharf with 3833 reviews.
    The most reviewed hotel for United States of America was Hotel Esther a with 423 reviews.

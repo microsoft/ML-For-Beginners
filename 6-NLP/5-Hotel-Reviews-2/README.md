@@ -80,7 +80,7 @@ Clean the data just a bit more. Add columns that will be useful later, change th
   # Drop `Additional_Number_of_Scoring`
   df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
-  df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
+  df.Total_Number_of_Reviews = df.groupby('Hotel_Name')['Hotel_Name'].transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
