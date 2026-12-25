@@ -315,7 +315,7 @@ taskkill /PID <PID> /F
 
 **Solution**:
 ```bash
-# Check Node.js version (should be 14+)
+# Use Node.js 22.13+ in the 22.x series, or Node.js 24 or newer
 node --version
 
 # Update Node.js if needed
