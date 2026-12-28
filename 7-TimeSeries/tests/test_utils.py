@@ -87,6 +87,37 @@ class TimeSeriesCompatibilityTests(unittest.TestCase):
                 self.assertTrue(np.isnan(tensors["target"][-1]).all())
                 np.testing.assert_array_equal(tensors["target"][0], [1, 2])
 
+    def test_mape_supports_series_numpy_arrays_and_lists(self):
+        cases = (
+            ("series", pd.Series([110.0, 180.0]), pd.Series([100.0, 200.0]), 0.1),
+            (
+                "series_non_default_index",
+                pd.Series([110.0, 180.0], index=[10, 20]),
+                pd.Series([100.0, 200.0], index=[10, 20]),
+                0.1,
+            ),
+            ("ndarray_1d", np.array([110.0, 180.0]), np.array([100.0, 200.0]), 0.1),
+            (
+                "ndarray_2d",
+                np.array([[110.0, 180.0], [90.0, 220.0]]),
+                np.array([[100.0, 200.0], [100.0, 200.0]]),
+                0.1,
+            ),
+            ("list_ints", [110, 180], [100, 200], 0.1),
+            (
+                "mixed_ndarray_series",
+                np.array([110.0, 180.0]),
+                pd.Series([100.0, 200.0]),
+                0.1,
+            ),
+            ("exact_match", np.array([100.0, 200.0]), np.array([100.0, 200.0]), 0.0),
+        )
+        for path in HELPERS:
+            helper = load_helper(path)
+            for name, predictions, actuals, expected in cases:
+                with self.subTest(helper=str(path.relative_to(ROOT)), case=name):
+                    self.assertAlmostEqual(helper.mape(predictions, actuals), expected)
+
 
 if __name__ == "__main__":
     unittest.main()
