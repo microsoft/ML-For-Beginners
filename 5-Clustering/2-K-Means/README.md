@@ -132,7 +132,7 @@ You see an array printed out with predicted clusters (0, 1,or 2) for each row of
 
 Look for a silhouette score closer to 1. This score varies from -1 to 1, and if the score is 1, the cluster is dense and well-separated from other clusters. A value near 0 represents overlapping clusters with samples very close to the decision boundary of the neighboring clusters. [(Source)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Our score is **.53**, so right in the middle. This indicates that our data is not particularly well-suited to this type of clustering, but let's continue.
+Our score is **.55**, so right in the middle. This indicates that our data is not particularly well-suited to this type of clustering, but let's continue.
 
 ### Exercise - build a model
 
@@ -186,7 +186,7 @@ Previously, you surmised that, because you have targeted 3 song genres, you shou
 
     ```python
     from sklearn.cluster import KMeans
-    kmeans = KMeans(n_clusters = 3)
+    kmeans = KMeans(n_clusters = 3, random_state=seed)
     kmeans.fit(X)
     labels = kmeans.predict(X)
     plt.scatter(df['popularity'],df['danceability'],c = labels)
@@ -195,23 +195,19 @@ Previously, you surmised that, because you have targeted 3 song genres, you shou
     plt.show()
     ```
 
-1. Check the model's accuracy:
+1. Compare the clusters with the known genres. The adjusted Rand index checks which songs are grouped together, so renaming the clusters does not change the score. A score of 1 means the groups match exactly. A score near 0 means the agreement is close to what chance would give.
 
     ```python
-    labels = kmeans.labels_
-    
-    correct_labels = sum(y == labels)
-    
-    print("Result: %d out of %d samples were correctly labeled." % (correct_labels, y.size))
-    
-    print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
+    from sklearn.metrics import adjusted_rand_score
+
+    print(f'Adjusted Rand index: {adjusted_rand_score(y, labels):.2f}')
     ```
 
-    This model's accuracy is not very good, and the shape of the clusters gives you a hint why. 
+    The score is close to 0, so these clusters agree only weakly with the known genres, even though genre was one of the columns in the fit.
 
     ![clusters](images/clusters.png)
 
-    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
+    The chart shows what happened: K-means split the songs into three bands of popularity. That column has a much wider range than the others, so it decides the groups. That was a learning process!
 
     In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
@@ -230,7 +226,7 @@ Variance is defined as "the average of the squared differences from the Mean" [(
 
 ## 🚀Challenge
 
-Spend some time with this notebook, tweaking parameters. Can you improve the accuracy of the model by cleaning  the data more (removing outliers, for example)? You can use weights to give more weight to given data samples. What else can you do to create better clusters?
+Spend some time with this notebook, tweaking parameters. Can you improve the agreement with the known genres by cleaning the data more (removing outliers, for example)? You can use weights to give more weight to given data samples. What else can you do to create better clusters?
 
 Hint: Try to scale your data. There's commented code in the notebook that adds standard scaling to make the data columns resemble each other more closely in terms of range. You'll find that while the silhouette score goes down, the 'kink' in the elbow graph smooths out. This is because leaving the data unscaled allows data with less variance to carry more weight. Read a bit more on this problem [here](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
