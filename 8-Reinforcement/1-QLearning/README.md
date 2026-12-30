@@ -280,7 +280,7 @@ walk(m,qpolicy_strict)
 
 ## 🚀Challenge
 
-> **Task 1:** Modify the `walk` function to limit the maximum length of path by a certain number of steps (say, 100), and watch the code above return this value from time to time when the Q-Table is trained for only 50 epochs. Then create the Q-Table again and run all the epochs before you continue.
+> **Task 1:** Modify the `walk` function to limit the maximum length of path by a certain number of steps (say, 100), and watch the code above return this value from time to time when the Q-Table is trained for only 50 epochs. Count every move that the policy tries in the inner loop, including the rejected ones, because `n` does not grow while `walk` tries the same move again and again. Then create the Q-Table again and run all the epochs before you continue.
 
 > **Task 2:** Modify the `walk` function so that it does not go back to the places where it has already been previously. This will prevent `walk` from looping, however, the agent can still end up being "trapped" in a location from which it is unable to escape.
 
