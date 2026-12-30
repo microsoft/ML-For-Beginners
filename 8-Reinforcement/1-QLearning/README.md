@@ -201,9 +201,9 @@ Given the equation above, we can now write pseudo-code for our learning algorith
    1. Repeat
         1. Select an action *a* at state *s*
         2. Execute action by moving to a new state *s'*
-        3. If we encounter end-of-game condition, or total reward is too small - exit simulation  
-        4. Compute reward *r* at the new state
-        5. Update Q-Function according to Bellman equation: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        3. Compute reward *r* at the new state
+        4. Update Q-Function according to Bellman equation: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*. If the game ends at *s'*, there is no future reward, so use *r* alone in place of *r+γ max<sub>a'</sub>Q(s',a')*
+        5. If we encounter end-of-game condition, or total reward is too small - exit simulation  
         6. *s* ← *s'*
         7. Update the total reward and decrease α.
 
@@ -246,13 +246,15 @@ for epoch in range(5000):
         m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
         r = reward(m)
         cum_reward += r
-        if r == end_reward or cum_reward < -1000:
-            lpath.append(n)
-            break
+        done = r == end_reward or r == goal_reward
         alpha = np.exp(-n / 10e5)
         gamma = 0.5
         ai = action_idx[a]
-        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        future_q = 0 if done else Q[x + dpos[0], y + dpos[1]].max() # no future reward when the game is over
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * future_q)
+        if done or cum_reward < -1000:
+            lpath.append(n)
+            break
         n += 1
 ```
 
@@ -274,11 +276,11 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
-> If you try the code above several times, you may notice that sometimes it "hangs", and you need to press the STOP button in the notebook to interrupt it. This happens because there could be situations when two states "point" to each other in terms of optimal Q-Value, in which case the agents ends up moving between those states indefinitely.
+> After all the epochs, the code above almost always finds an apple. To see what a Q-Table with too little training does, create the Q-Table again (code block 6), run the learning algorithm for only 50 epochs, and try the code above several times. You may notice that sometimes it "hangs", and you need to press the STOP button in the notebook to interrupt it. This happens because two states can "point" to each other in terms of optimal Q-Value, in which case the agent ends up moving between those states indefinitely, or because the best action in a state still leads into the water or off the board, in which case `walk` tries the same move again and again.
 
 ## 🚀Challenge
 
-> **Task 1:** Modify the `walk` function to limit the maximum length of path by a certain number of steps (say, 100), and watch the code above return this value from time to time.
+> **Task 1:** Modify the `walk` function to limit the maximum length of path by a certain number of steps (say, 100), and watch the code above return this value from time to time when the Q-Table is trained for only 50 epochs. Count every move that the policy tries in the inner loop, including the rejected ones, because `n` does not grow while `walk` tries the same move again and again. Then create the Q-Table again and run all the epochs before you continue.
 
 > **Task 2:** Modify the `walk` function so that it does not go back to the places where it has already been previously. This will prevent `walk` from looping, however, the agent can still end up being "trapped" in a location from which it is unable to escape.
 
@@ -296,7 +298,7 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-After running this code, you should get a much smaller average path length than before, in the range of 3-6.
+After running this code, you should get a much smaller average path length than before, in the range of 5-8.
 
 ## Investigating the learning process
 
@@ -306,11 +308,11 @@ As we have mentioned, the learning process is a balance between exploration and 
 
 The learnings can be summarized as:
 
-- **Average path length increases**. What we see here is that at first, the average path length increases. This is probably due to the fact that when we know nothing about the environment, we are likely to get trapped in bad states, water or wolf. As we learn more and start using this knowledge, we can explore the environment for longer, but we still do not know where the apples are very well.
+- **Average path length increases**. In the first hundred or so epochs, at the very left of the chart, the average path length increases. This is probably due to the fact that when we know nothing about the environment, we are likely to get trapped in bad states, water or wolf. As we learn more and start using this knowledge, we can explore the environment for longer, but we still do not know where the apples are very well.
 
-- **Path length decrease, as we learn more**. Once we learn enough, it becomes easier for the agent to achieve the goal, and the path length starts to decrease. However, we are still open to exploration, so we often diverge away from the best path, and explore new options, making the path longer than optimal.
+- **Path length levels off, as we learn more**. Once we learn enough, it becomes easier for the agent to achieve the goal: almost every simulation ends at an apple, and the average path length stays about the same. However, we are still open to exploration, so we often diverge away from the best path, and explore new options, making the path longer than optimal.
 
-- **Length increase abruptly**. What we also observe on this graph is that at some point, the length increased abruptly. This indicates the stochastic nature of the process, and that we can at some point "spoil" the Q-Table coefficients by overwriting them with new values. This ideally should be minimized by decreasing learning rate (for example, towards the end of training, we only adjust Q-Table values by a small value).
+- **Length varies a lot**. What we also observe on this graph is that some paths are much longer than others, even late in the training. This indicates the stochastic nature of the process. We can also at some point "spoil" the Q-Table coefficients by overwriting them with new values. This ideally should be minimized by decreasing learning rate (for example, towards the end of training, we only adjust Q-Table values by a small value).
 
 Overall, it is important to remember that the success and quality of the learning process significantly depends on parameters, such as learning rate, learning rate decay, and discount factor. Those are often called **hyperparameters**, to distinguish them from **parameters**, which we optimize during training (for example, Q-Table coefficients). The process of finding the best hyperparameter values is called **hyperparameter optimization**, and it deserves a separate topic.
 
