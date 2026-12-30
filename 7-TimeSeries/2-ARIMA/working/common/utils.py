@@ -75,36 +75,22 @@ class TimeSeriesTensor(UserDict):
         #     feature - the input feature to be shifted
         #     time step - the time step for the RNN in which the data is input. These labels
         #         are centred on time t. the forecast creation time
-        df = self.dataset.copy()
-        
-        idx_tuples = []
-        for t in range(1, H+1):
-            df['t+'+str(t)] = df[self.target].shift(t*-1, freq=freq)
-            idx_tuples.append(('target', 'y', 't+'+str(t)))
+        # Keep each feature under its full tensor key, even when another input reuses it.
+        columns = {}
+        for t in range(1, H + 1):
+            columns[('target', 'y', f't+{t}')] = self.dataset[self.target].shift(-t, freq=freq)
 
-        for name, structure in self.tensor_structure.items():
-            rng = structure[0]
-            dataset_cols = structure[1]
-            
+        for name, (rng, dataset_cols) in self.tensor_structure.items():
             for col in dataset_cols:
-            
-            # do not shift non-sequential 'static' features
                 if rng is None:
-                    df['context_'+col] = df[col]
-                    idx_tuples.append((name, col, 'static'))
-
+                    columns[(name, col, 'static')] = self.dataset[col]
                 else:
                     for t in rng:
-                        sign = '+' if t > 0 else ''
-                        shift = str(t) if t != 0 else ''
-                        period = 't'+sign+shift
-                        shifted_col = name+'_'+col+'_'+period
-                        df[shifted_col] = df[col].shift(t*-1, freq=freq)
-                        idx_tuples.append((name, col, period))
-                
-        df = df.drop(self.dataset.columns, axis=1)
-        idx = pd.MultiIndex.from_tuples(idx_tuples, names=['tensor', 'feature', 'time step'])
-        df.columns = idx
+                        period = f't{t:+d}' if t else 't'
+                        columns[(name, col, period)] = self.dataset[col].shift(-t, freq=freq)
+
+        df = pd.DataFrame(columns, index=self.dataset.index)
+        df.columns.names = ['tensor', 'feature', 'time step']
 
         if drop_incomplete:
             df = df.dropna(how='any')

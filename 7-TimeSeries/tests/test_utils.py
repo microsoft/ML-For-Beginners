@@ -70,6 +70,35 @@ class TimeSeriesCompatibilityTests(unittest.TestCase):
                     tensors.subset_data(tensors.dataframe.iloc[1:3])
                     np.testing.assert_array_equal(tensors["target"], expected_targets[1:3])
 
+    def test_static_feature_can_feed_two_tensors(self):
+        dataset = pd.DataFrame(
+            {"load": [10, 20, 30], "site": [7, 7, 7], "capacity": [100, 100, 100]},
+            index=pd.date_range("2020-01-01", periods=3, freq="h"),
+        )
+        structure = {
+            "context": (None, ["site", "capacity"]),
+            "location": (None, ["site"]),
+        }
+        for path in HELPERS:
+            with self.subTest(helper=str(path.relative_to(ROOT))):
+                inputs = load_helper(path).TimeSeriesTensor(dataset, "load", 1, structure)
+                np.testing.assert_array_equal(inputs["target"], [[20], [30]])
+                np.testing.assert_array_equal(inputs["context"], [[7, 100], [7, 100]])
+                np.testing.assert_array_equal(inputs["location"], [[7], [7]])
+
+    def test_input_column_named_like_a_horizon_keeps_its_values(self):
+        dataset = pd.DataFrame(
+            {"load": [10, 20, 30], "t+1": [12, 18, 25]},
+            index=pd.date_range("2020-01-01", periods=3, freq="h"),
+        )
+        for path in HELPERS:
+            with self.subTest(helper=str(path.relative_to(ROOT))):
+                inputs = load_helper(path).TimeSeriesTensor(
+                    dataset, "load", 1, {"forecast": (range(1), ["t+1"])}
+                )
+                np.testing.assert_array_equal(inputs["target"], [[20], [30]])
+                np.testing.assert_array_equal(inputs["forecast"], [[[12]], [[18]]])
+
     def test_tensor_can_retain_incomplete_samples(self):
         dataset = pd.DataFrame(
             {"load": np.arange(6, dtype=float)},
