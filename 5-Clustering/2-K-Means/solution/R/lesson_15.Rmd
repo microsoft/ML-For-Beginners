@@ -65,7 +65,7 @@ A fundamental question that arises in clustering is this: how do you know how ma
 
 We'll pick off right from where we stopped in the [previous lesson](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/solution/R/lesson_14-R.ipynb), where we analysed the data set, made lots of visualizations and filtered the data set to observations of interest. Be sure to check it out!
 
-We'll require some packages to knock-off this module. You can have them installed as: `install.packages(c('tidyverse', 'tidymodels', 'cluster', 'summarytools', 'plotly', 'paletteer', 'factoextra', 'patchwork'))`
+We'll require some packages to knock-off this module. You can have them installed as: `install.packages(c('tidyverse', 'tidymodels', 'cluster', 'summarytools', 'plotly', 'paletteer', 'factoextra', 'patchwork', 'mclust'))`
 
 Alternatively, the script below checks whether you have the packages required to complete this module and installs them for you in case some are missing.
 
@@ -73,6 +73,9 @@ Alternatively, the script below checks whether you have the packages required to
 suppressWarnings(if(!require("pacman")) install.packages("pacman"))
 
 pacman::p_load('tidyverse', 'tidymodels', 'cluster', 'summarytools', 'plotly', 'paletteer', 'factoextra', 'patchwork')
+if (!requireNamespace("mclust", quietly = TRUE)) {
+  install.packages("mclust")
+}
 ```
 
 Let's hit the ground running!
@@ -311,25 +314,14 @@ ggplotly(clust_plt)
 
 Perhaps we would have expected that each cluster (represented by different colors) would have distinct genres (represented by different shapes).
 
-Let's take a look at the model's accuracy.
+Compare the clusters with the known genres. The adjusted Rand index checks which songs are grouped together, so renaming the clusters does not change the score. A score of 1 means the groups match exactly. A score near 0 means the agreement is close to what chance would give.
 
-```{r ordinal_encode}
-# Assign genres to predefined integers
-label_count <- results %>% 
-  group_by(artist_top_genre) %>% 
-  mutate(id = cur_group_id()) %>% 
-  ungroup() %>% 
-  summarise(correct_labels = sum(.cluster == id))
-
-
-# Print results  
-cat("Result:", label_count$correct_labels, "out of", nrow(results), "samples were correctly labeled.")
-
-cat("\nAccuracy score:", label_count$correct_labels/nrow(results))
-
+```{r genre_agreement}
+ari <- mclust::adjustedRandIndex(results$artist_top_genre, results$.cluster)
+cat(sprintf("Adjusted Rand index: %.2f\n", ari))
 ```
 
-This model's accuracy is not bad, but not great. It may be that the data may not lend itself well to K-Means Clustering. This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above.
+The score is close to 0, so these clusters agree only weakly with the known genres. In this fit, we used genre only as a reference for the comparison.
 
 Nevertheless, that was quite a learning process!
 
@@ -349,7 +341,7 @@ Variance is defined as "the average of the squared differences from the Mean" [(
 
 ## **🚀Challenge**
 
-Spend some time with this notebook, tweaking parameters. Can you improve the accuracy of the model by cleaning the data more (removing outliers, for example)? You can use weights to give more weight to given data samples. What else can you do to create better clusters?
+Spend some time with this notebook, tweaking parameters. Can you improve the agreement with the known genres by cleaning the data more (removing outliers, for example)? You can use weights to give more weight to given data samples. What else can you do to create better clusters?
 
 Hint: Try to scale your data. There's commented code in the notebook that adds standard scaling to make the data columns resemble each other more closely in terms of range. You'll find that while the silhouette score goes down, the 'kink' in the elbow graph smooths out. This is because leaving the data unscaled allows data with less variance to carry more weight. Read a bit more on this problem [here](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 

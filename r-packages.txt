@@ -23,4 +23,5 @@ paletteer
 patchwork
 cluster
 factoextra
+mclust
 nnet
