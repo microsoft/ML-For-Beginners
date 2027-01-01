@@ -250,6 +250,7 @@ import nltk as nltk
 from nltk.corpus import stopwords
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
 nltk.download('vader_lexicon')
+nltk.download('stopwords')
 
 # Load the filtered hotel reviews from CSV
 df = pd.read_csv('../data/Hotel_Reviews_Filtered.csv')
