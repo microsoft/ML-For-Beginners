@@ -268,7 +268,7 @@ If you were to run Sentiment Analysis on the Negative and Positive review column
 
 Removing stop words, or common English words that do not change the sentiment of a sentence, is the first step. By removing them, the sentiment analysis should run faster, but not be less accurate (as these words do not affect sentiment, but they do slow down the analysis). 
 
-NLTK's stop word list also contains words that do affect sentiment, such as "not", "but" and "very", so keep those. Without "not", "The room was not clean" gets a positive score.
+NLTK's stop word list also contains words that do affect sentiment, such as "not", "but" and "very", so keep those. Without "not", "The room was not clean" gets a positive score. VADER applies a negation to the three words after it, so keep those words as well. Otherwise "The room was not big but it was clean" becomes "The room not big but clean", and "not" reaches "clean".
 
 The longest negative review was 395 words, but after removing the stop words, it is 195 words.
 
@@ -276,6 +276,7 @@ Removing the stop words is also a fast operation, removing the stop words from 2
 
 ```python
 from nltk.corpus import stopwords
+from nltk.sentiment.vader import VaderConstants
 
 # Load the hotel reviews from CSV
 df = pd.read_csv("../data/Hotel_Reviews_Filtered.csv")
@@ -287,8 +288,11 @@ start = time.time()
 # VADER uses negations, "but" and degree words to score a sentence, so keep them
 keep = {"no", "nor", "not", "but", "very", "more", "most", "so"}
 cache = {word for word in stopwords.words("english") if word not in keep and not word.endswith("n't")}
+# A negation affects the next three words, so keep those too: dropping them would move it closer to later words
+negated = VaderConstants().negated
 def remove_stopwords(review):
-    text = " ".join([word for word in review.split() if word not in cache])
+    words = review.split()
+    text = " ".join([word for i, word in enumerate(words) if word not in cache or negated(words[max(0, i - 3):i])])
     return text
 
 # Remove the stop words from both columns
