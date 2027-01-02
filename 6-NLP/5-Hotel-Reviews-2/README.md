@@ -266,7 +266,9 @@ df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 
 If you were to run Sentiment Analysis on the Negative and Positive review columns, it could take a long time. Tested on a powerful test laptop with fast CPU,it took 12 - 14 minutes depending on which sentiment library was used. That's a (relatively) long time, so worth investigating if that can be speeded up. 
 
-Removing stop words, or common English words that do not change the sentiment of a sentence, is the first step. By removing them, the sentiment analysis should run faster, but not be less accurate (as the stop words do not affect sentiment, but they do slow down the analysis). 
+Removing stop words, or common English words that do not change the sentiment of a sentence, is the first step. By removing them, the sentiment analysis should run faster, but not be less accurate (as these words do not affect sentiment, but they do slow down the analysis). 
+
+NLTK's stop word list also contains words that do affect sentiment, such as "not", "but" and "very", so keep those. Without "not", "The room was not clean" gets a positive score.
 
 The longest negative review was 395 words, but after removing the stop words, it is 195 words.
 
@@ -282,7 +284,9 @@ df = pd.read_csv("../data/Hotel_Reviews_Filtered.csv")
 # Ryan Han (ryanxjhan on Kaggle) has a great post measuring performance of different stop words removal approaches
 # https://www.kaggle.com/ryanxjhan/fast-stop-words-removal # using the approach that Ryan recommends
 start = time.time()
-cache = set(stopwords.words("english"))
+# VADER uses negations, "but" and degree words to score a sentence, so keep them
+keep = {"no", "nor", "not", "but", "very", "more", "most", "so"}
+cache = {word for word in stopwords.words("english") if word not in keep and not word.endswith("n't")}
 def remove_stopwords(review):
     text = " ".join([word for word in review.split() if word not in cache])
     return text
